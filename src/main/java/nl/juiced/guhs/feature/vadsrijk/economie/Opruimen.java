@@ -185,7 +185,7 @@ public final class Opruimen {
         if (slot == hand(p)) {
             return K + "gedragen";
         }
-        if (vergrendeld(s)) {
+        if (vergrendeld(s) || Rollen.GRAP.contains(Rollen.van(s).type())) {   // (1.11: the joke Piepcape is never salvaged or sold)
             return K + "vergrendeld";
         }
         return "";

@@ -69,9 +69,18 @@ public record GuhActionPayload(int entityId, Action action, int value, String te
         return TYPE;
     }
 
+    /** 1.11 Piepcape: is this guh too angry at this player for a tap (it only says "BOOS! PIEPPIEP!")? Set by feature/vadsrijk/piepcape. */
+    public static java.util.function.BiPredicate<GuhEntity, Player> BOOS = (guh, player) -> false;
+
     public static void handle(GuhActionPayload payload, IPayloadContext context) {
         Player player = context.player();
         if (!(player.level().getEntity(payload.entityId()) instanceof GuhEntity guh)) {
+            return;
+        }
+        if (payload.action() == Action.TAP && BOOS.test(guh, player)) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                nl.juiced.guhs.feature.vadsrijk.piepcape.PiepBoos.zegBoos(guh, sp);
+            }
             return;
         }
         // Only the owner, and only when reasonably close (bigger guhs have bigger reach).

@@ -55,6 +55,13 @@ public final class Bazenboek {
         }
     }
 
+    /** 1.11: a guaranteed first-kill reward of boss {@code baas} for the "rare drops" list (e.g. the Piepcape of Graaf Piepvel). */
+    public record EersteDrop(String baas, Component naam, java.util.function.Predicate<ServerPlayer> heeft) {
+    }
+
+    /** Filled by the slices that give such a reward (piepcape). */
+    public static final List<EersteDrop> EERSTE_DROPS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     /** One boss of the tab. */
     public static final class Baas {
         public final String id;
@@ -305,7 +312,7 @@ public final class Bazenboek {
     }
 
     /** Has this player beaten boss {@code b} (statistics, or an old first-kill key: then it is seeded as "at least once")? */
-    static boolean verslagen(ServerPlayer p, Baas b) {
+    public static boolean verslagen(ServerPlayer p, Baas b) {
         if (BaasStats.alle(p).getCompoundOrEmpty(b.id).getIntOr("kills", 0) > 0) {
             return true;
         }
@@ -422,6 +429,12 @@ public final class Bazenboek {
                     : kans((int) Math.round(KerkerLoot.PET_KANS * 100), Component.translatable("vadsrijk.vint.pech.per.clear"), pech, KerkerLoot.PET_PITY);
             l.add(drop(p, Component.translatable(K + "drop.huisdier", Component.translatable("vadsrijk.huisdier." + b.grotPet + ".naam")), regel, pech,
                     KerkerLoot.PET_PITY, heeft));
+        }
+        for (EersteDrop e : EERSTE_DROPS) {   // 1.11: other guaranteed first-kill rewards (the Piepcape)
+            if (e.baas().equals(b.id)) {
+                boolean heeft = e.heeft().test(p);
+                l.add(drop(p, e.naam(), Component.translatable(heeft ? K + "drop.heb" : K + "drop.eerste"), 0, 0, heeft));
+            }
         }
         for (Huisdier h : Huisdieren.alle()) {   // the first-kill pets ("baaskill:<type>")
             if (b.types.contains(h.baas())) {
