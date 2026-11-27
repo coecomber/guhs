@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "aan=true,facing=north": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld"
+    },
+    "aan=false,facing=north": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld_uit"
+    },
+    "aan=true,facing=east": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld",
+      "y": 90
+    },
+    "aan=false,facing=east": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld_uit",
+      "y": 90
+    },
+    "aan=true,facing=south": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld",
+      "y": 180
+    },
+    "aan=false,facing=south": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld_uit",
+      "y": 180
+    },
+    "aan=true,facing=west": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld",
+      "y": 270
+    },
+    "aan=false,facing=west": {
+      "model": "guhs:block/vadswatt/vw_guhbeeld_uit",
+      "y": 270
+    }
+  }
+}

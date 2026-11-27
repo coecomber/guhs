@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "vorm=x": {
+      "model": "guhs:block/vadswatt/vw_smalspoor",
+      "y": 90
+    },
+    "vorm=z": {
+      "model": "guhs:block/vadswatt/vw_smalspoor"
+    },
+    "vorm=bocht_ne": {
+      "model": "guhs:block/vadswatt/vw_smalspoor_bocht"
+    },
+    "vorm=bocht_nw": {
+      "model": "guhs:block/vadswatt/vw_smalspoor_bocht",
+      "y": 270
+    },
+    "vorm=bocht_se": {
+      "model": "guhs:block/vadswatt/vw_smalspoor_bocht",
+      "y": 90
+    },
+    "vorm=bocht_sw": {
+      "model": "guhs:block/vadswatt/vw_smalspoor_bocht",
+      "y": 180
+    }
+  }
+}

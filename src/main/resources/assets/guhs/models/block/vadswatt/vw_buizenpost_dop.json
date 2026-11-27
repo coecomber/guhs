@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glas_blauw": {
+      "sprite": "guhs:block/vadswatt/glas_blauw",
+      "force_translucent": true
+    },
+    "particle": "guhs:block/vadswatt/glas_blauw"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#glas_blauw"
+        }
+      }
+    }
+  ]
+}

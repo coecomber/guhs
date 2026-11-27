@@ -366,6 +366,10 @@
     "guhs:dadelpalm_plaat",
     "guhs:dadelpalm_hek",
     "guhs:slijmhuisje",
-    "guhs:slijmhuisje_deel"
+    "guhs:slijmhuisje_deel",
+    "guhs:vw_gevelconsole_hout",
+    "guhs:vw_watertank",
+    "guhs:vw_regenton",
+    "guhs:vw_sproeibloembak"
   ]
 }

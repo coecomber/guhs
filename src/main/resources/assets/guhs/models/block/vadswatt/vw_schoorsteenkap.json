@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "koper_glad": "guhs:block/vadswatt/koper_glad",
+    "messing_donker": "guhs:block/vadswatt/messing_donker",
+    "particle": "guhs:block/vadswatt/koper_glad"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#koper_glad"
+        },
+        "east": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#koper_glad"
+        },
+        "south": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#koper_glad"
+        },
+        "west": {
+          "uv": [
+            3,
+            13,
+            13,
+            16
+          ],
+          "texture": "#koper_glad"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#koper_glad"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#koper_glad",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3,
+        5
+      ],
+      "to": [
+        11,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            11,
+            11,
+            13
+          ],
+          "texture": "#messing_donker"
+        },
+        "east": {
+          "uv": [
+            5,
+            11,
+            11,
+            13
+          ],
+          "texture": "#messing_donker"
+        },
+        "south": {
+          "uv": [
+            5,
+            11,
+            11,
+            13
+          ],
+          "texture": "#messing_donker"
+        },
+        "west": {
+          "uv": [
+            5,
+            11,
+            11,
+            13
+          ],
+          "texture": "#messing_donker"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#messing_donker"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#messing_donker"
+        }
+      }
+    }
+  ]
+}

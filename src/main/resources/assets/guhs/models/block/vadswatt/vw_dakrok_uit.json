@@ -1,0 +1,501 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "dakschubben": "guhs:block/vadswatt/dakschubben",
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "ijzer": "guhs:block/vadswatt/ijzer",
+    "gloed_uit": "guhs:block/vadswatt/gloed_uit",
+    "messing_donker": "guhs:block/vadswatt/messing_donker",
+    "particle": "guhs:block/vadswatt/dakschubben"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        12,
+        11
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#dakschubben"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ],
+          "texture": "#dakschubben",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#dakschubben",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            16,
+            4
+          ],
+          "texture": "#dakschubben",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#dakschubben",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#dakschubben"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        6
+      ],
+      "to": [
+        16,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#dakschubben"
+        },
+        "east": {
+          "uv": [
+            5,
+            4,
+            10,
+            8
+          ],
+          "texture": "#dakschubben",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            8
+          ],
+          "texture": "#dakschubben"
+        },
+        "west": {
+          "uv": [
+            6,
+            4,
+            11,
+            8
+          ],
+          "texture": "#dakschubben",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            11
+          ],
+          "texture": "#dakschubben"
+        },
+        "down": {
+          "uv": [
+            0,
+            5,
+            16,
+            10
+          ],
+          "texture": "#dakschubben"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        1
+      ],
+      "to": [
+        16,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            12
+          ],
+          "texture": "#dakschubben"
+        },
+        "east": {
+          "uv": [
+            10,
+            8,
+            15,
+            12
+          ],
+          "texture": "#dakschubben",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            12
+          ],
+          "texture": "#dakschubben"
+        },
+        "west": {
+          "uv": [
+            1,
+            8,
+            6,
+            12
+          ],
+          "texture": "#dakschubben",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            16,
+            6
+          ],
+          "texture": "#dakschubben"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            16,
+            15
+          ],
+          "texture": "#dakschubben"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#messing_glad",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            14,
+            12,
+            16,
+            13
+          ],
+          "texture": "#messing_glad",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            2,
+            13
+          ],
+          "texture": "#messing_glad",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        2,
+        2.5
+      ],
+      "to": [
+        8.5,
+        4,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            14
+          ],
+          "texture": "#ijzer"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            12,
+            13.5,
+            14
+          ],
+          "texture": "#ijzer"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            14
+          ],
+          "texture": "#ijzer"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            12,
+            3.5,
+            14
+          ],
+          "texture": "#ijzer"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            2.5,
+            8.5,
+            3.5
+          ],
+          "texture": "#ijzer"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            12.5,
+            8.5,
+            13.5
+          ],
+          "texture": "#ijzer"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0,
+        1.5
+      ],
+      "to": [
+        9.5,
+        2.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            16
+          ],
+          "texture": "#gloed_uit"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            13.5,
+            14.5,
+            16
+          ],
+          "texture": "#gloed_uit"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            16
+          ],
+          "texture": "#gloed_uit"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            13.5,
+            4.5,
+            16
+          ],
+          "texture": "#gloed_uit"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            1.5,
+            9.5,
+            4.5
+          ],
+          "texture": "#gloed_uit"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            11.5,
+            9.5,
+            14.5
+          ],
+          "texture": "#gloed_uit",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2.5,
+        1
+      ],
+      "to": [
+        10,
+        3,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13,
+            10,
+            13.5
+          ],
+          "texture": "#messing_donker"
+        },
+        "east": {
+          "uv": [
+            11,
+            13,
+            15,
+            13.5
+          ],
+          "texture": "#messing_donker"
+        },
+        "south": {
+          "uv": [
+            6,
+            13,
+            10,
+            13.5
+          ],
+          "texture": "#messing_donker"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            5,
+            13.5
+          ],
+          "texture": "#messing_donker"
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            10,
+            5
+          ],
+          "texture": "#messing_donker"
+        },
+        "down": {
+          "uv": [
+            6,
+            11,
+            10,
+            15
+          ],
+          "texture": "#messing_donker"
+        }
+      }
+    }
+  ]
+}

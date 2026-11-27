@@ -13,7 +13,9 @@ What it does (vanilla rules, see LEESMIJ_BOUWREGELS.md):
                 and `up` like WallBlock.shouldRaisePost;
   * panes/bars  connect to panes/bars, walls and sturdy faces (mod: *_ruit, *_tralies);
   * chains      (iron/copper chain, guhs:vadstouw) get the axis along their chain neighbours;
-  * line blocks (guhs:vlaggetjes, guhs:feestslingers) get the horizontal axis along their line / their posts;
+  * line blocks (guhs:vlaggetjes, guhs:feestslingers, guhs:vw_waslijn) get the horizontal axis along their line / their posts;
+  * tubes       (1.11 Vadswatt: guhs:vw_gloeibuis, guhs:vw_buizenpost) get north/east/south/west/up/down = true toward a tube of
+                the same kind or one of its partners (BUIS_PARTNERS), like their Java updateShape (zone7/deco/VwBlok);
   * gaps        a fence/wall/pane/garland LINE (>= 3 pieces) with a diagonal step gets the corner filled (outside of the
                 curve, preferably over the void), and a step of 1 up gets the lower post raised by one, so lines read as
                 lines. Two lone posts are never joined.
@@ -49,7 +51,11 @@ D = [(0, 0, -1), (1, 0, 0), (0, 0, 1), (-1, 0, 0), (0, 1, 0), (0, -1, 0)]
 NAAM = ["north", "east", "south", "west"]
 TEGEN = [2, 3, 0, 1, 5, 4]
 
-GEEN, HEK, MUUR, RUIT, KETTING, LIJN, POORT = range(7)
+GEEN, HEK, MUUR, RUIT, KETTING, LIJN, POORT, BUIS = range(8)
+# 1.11 Vadswatt deco tubes (guhs_vw_tools/DECO_IDS.md): tube id -> the blocks it connects to (6 directions)
+BUIS_PARTNERS = {"vw_gloeibuis": {"vw_gloeibuis", "vw_klephuisje", "vw_vadsvat", "vw_buizenverdeler"},
+                 "vw_buizenpost": {"vw_buizenpost", "vw_postzuil"}}
+ZES = ["north", "east", "south", "west", "up", "down"]
 LUCHT = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void"}
 UITZONDERING = ("leaves", "bladeren", "_blad", "barrier", "carved_pumpkin", "jack_o_lantern", "melon", "pumpkin",
                 "shulker_box")
@@ -119,8 +125,10 @@ class Regels:
             return POORT, None
         if kort == "vadstouw":
             return KETTING, None
-        if kort in ("vlaggetjes", "feestslingers"):
+        if kort in ("vlaggetjes", "feestslingers", "vw_waslijn"):
             return LIJN, None
+        if kort in BUIS_PARTNERS:
+            return BUIS, kort
         return GEEN, None
 
     # ------------------------------------------------------------ sturdy faces
@@ -462,6 +470,11 @@ def verbind_vol(vol, pal, id_fn, rand=0, vullen=True, R=None, log=None, lijst=No
                     p["axis"] = "y" if tel["y"] == best else ("x" if tel["x"] == best else "z")
             p.setdefault("axis", "y")
             p.setdefault("waterlogged", "false")
+        elif k == BUIS:
+            partners = BUIS_PARTNERS[L.groep[a]]
+            for d in range(6):
+                b = get(x + D[d][0], y + D[d][1], z + D[d][2])
+                p[ZES[d]] = "true" if b and L.basis[b].split(":")[-1] in partners else "false"
         elif k == LIJN:
             tel = {"x": 0, "z": 0}
             for as_, ds in (("x", (1, 3)), ("z", (0, 2))):

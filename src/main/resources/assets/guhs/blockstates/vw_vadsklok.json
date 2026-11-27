@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "aan=true,facing=north,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=true,facing=north,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=true,facing=north,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=false,facing=north,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=false,facing=north,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=false,facing=north,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok"
+    },
+    "aan=true,facing=east,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=true,facing=east,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=true,facing=east,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=false,facing=east,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=false,facing=east,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=false,facing=east,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 90
+    },
+    "aan=true,facing=south,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=true,facing=south,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=true,facing=south,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=false,facing=south,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=false,facing=south,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=false,facing=south,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 180
+    },
+    "aan=true,facing=west,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    },
+    "aan=true,facing=west,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    },
+    "aan=true,facing=west,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    },
+    "aan=false,facing=west,maat=1": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    },
+    "aan=false,facing=west,maat=2": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    },
+    "aan=false,facing=west,maat=3": {
+      "model": "guhs:block/vadswatt/vw_vadsklok",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "aan=true,axis=y": {
+      "model": "guhs:block/vadswatt/vw_ontladingsboog"
+    },
+    "aan=false,axis=y": {
+      "model": "guhs:block/vadswatt/vw_leeg"
+    },
+    "aan=true,axis=x": {
+      "model": "guhs:block/vadswatt/vw_ontladingsboog",
+      "x": 90,
+      "y": 90
+    },
+    "aan=false,axis=x": {
+      "model": "guhs:block/vadswatt/vw_leeg",
+      "x": 90,
+      "y": 90
+    },
+    "aan=true,axis=z": {
+      "model": "guhs:block/vadswatt/vw_ontladingsboog",
+      "x": 90
+    },
+    "aan=false,axis=z": {
+      "model": "guhs:block/vadswatt/vw_leeg",
+      "x": 90
+    }
+  }
+}

@@ -32,7 +32,8 @@ Walls also get their side heights (`low`, or `tall` under a covering block) and 
 |---|---|
 | panes and bars | panes/bars, walls, sturdy faces |
 | chains and `vadstouw` | the axis along their chain neighbours |
-| `vlaggetjes` and `feestslingers` | the horizontal axis along their garland, or between the posts they hang from |
+| `vlaggetjes`, `feestslingers` and `vw_waslijn` | the horizontal axis along their garland, or between the posts they hang from |
+| tubes `vw_gloeibuis`, `vw_buizenpost` (1.11 Vadswatt) | `north`..`down` toward the same tube or its partners (`BUIS_PARTNERS` in `verbind.py`; see `guhs_vw_tools/DECO_IDS.md`) |
 
 **Gaps:**
 - A line of at least 3 pieces with a diagonal step gets the corner filled, on the outside of the curve.

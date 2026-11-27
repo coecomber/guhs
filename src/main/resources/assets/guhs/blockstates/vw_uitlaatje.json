@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "aan=true,facing=up": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje"
+    },
+    "aan=false,facing=up": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit"
+    },
+    "aan=true,facing=down": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje",
+      "x": 180
+    },
+    "aan=false,facing=down": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit",
+      "x": 180
+    },
+    "aan=true,facing=north": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje",
+      "x": 90
+    },
+    "aan=false,facing=north": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit",
+      "x": 90
+    },
+    "aan=true,facing=east": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje",
+      "x": 90,
+      "y": 90
+    },
+    "aan=false,facing=east": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit",
+      "x": 90,
+      "y": 90
+    },
+    "aan=true,facing=south": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje",
+      "x": 90,
+      "y": 180
+    },
+    "aan=false,facing=south": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit",
+      "x": 90,
+      "y": 180
+    },
+    "aan=true,facing=west": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje",
+      "x": 90,
+      "y": 270
+    },
+    "aan=false,facing=west": {
+      "model": "guhs:block/vadswatt/vw_uitlaatje_uit",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

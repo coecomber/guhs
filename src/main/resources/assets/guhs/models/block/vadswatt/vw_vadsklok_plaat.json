@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "vadsklok_plaat": "guhs:block/vadswatt/vadsklok_plaat",
+    "messing_donker": "guhs:block/vadswatt/messing_donker",
+    "particle": "guhs:block/vadswatt/vadsklok_plaat"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#vadsklok_plaat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#messing_donker"
+        }
+      }
+    }
+  ]
+}
