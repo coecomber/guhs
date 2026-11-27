@@ -176,11 +176,25 @@ def kabel(W, p0, p1, doorzak=4.0, k=None, stap=0.5):
     L = np.linalg.norm(p1 - p0)
     n = int(L / stap) + 1
     as_ = "x" if abs(p1[0] - p0[0]) >= abs(p1[2] - p0[2]) else "z"
+    soort = "copper_chain" if not VP.STIL else "oxidized_copper_chain"
+    vorig = None
     for i in range(n + 1):
         t = i / n
         p = p0 + (p1 - p0) * t
         p[1] -= doorzak * 4 * t * (1 - t)
-        zet(W, math.floor(p[0]), math.floor(p[1]), math.floor(p[2]), k or ketting(as_, "copper_chain" if not VP.STIL else "oxidized_copper_chain"))
+        cel = (math.floor(p[0]), math.floor(p[1]), math.floor(p[2]))
+        # [zone 7 kaart] fill every diagonal step with axis steps (x / z first, then y): no loose diagonal pieces
+        stukken = [cel] if vorig is None else VP.lijn4(vorig, cel)[1:]
+        for c in stukken:
+            if k:
+                zet(W, c[0], c[1], c[2], k)
+            else:
+                d = (c[0] - vorig[0], c[1] - vorig[1], c[2] - vorig[2]) if vorig is not None else (1 if as_ == "x" else 0, 0, 0)
+                a_ = "y" if d[1] else ("x" if d[0] else ("z" if d[2] else as_))
+                zet(W, c[0], c[1], c[2], ketting(a_, soort))
+            vorig = c
+        if not stukken:
+            vorig = cel
 
 
 def mast(W, x, z, y0, h, arm=3, as_="x", k="koper2"):

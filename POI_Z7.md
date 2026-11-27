@@ -37,6 +37,7 @@ Local frame: world = local + (3840, -1472) (local 0,0 = De Grote Vadscentrale). 
 | `anker_stormvanger` | 4015, 84, -1892 |
 | `anker_tram_perron` | 3932, 108, -1380 |
 | `anker_tram_ring` | 3840, 110, -1472 |
+| `anker_vadsschip` | 3900, 62, -2034 |
 | `anker_vadsschroef` | 3588, 62, -1322 |
 | `anker_windvlieger_1` | 4225, 72, -1711 |
 | `anker_windvlieger_2` | 4277, 75, -1683 |
@@ -86,6 +87,10 @@ Local frame: world = local + (3840, -1472) (local 0,0 = De Grote Vadscentrale). 
 | `meermast` | 3990, 64, -1307 |
 | `mijnpoort` | 3840, 67, -1741 |
 | `mijnpoort_binnen` | 3840, 64, -1717 |
+| `noordhaven` | 3900, 64, -2010 |
+| `noordhaven_havenmeester` | 3950, 68, -1995 |
+| `noordhaven_pakhuis` | 3862, 64, -2006 |
+| `noordhaven_vuurtoren` | 3845, 64, -2033 |
 | `oostpoort` | 4102, 64, -1472 |
 | `oostpoort_binnen` | 4078, 64, -1472 |
 | `ophaalbrug` | 3840, 66, -1223 |

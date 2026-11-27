@@ -60,6 +60,7 @@ public final class Z7WereldPlekken {
             Map.entry("anker_stormvanger", new BlockPos(4015, 84, -1892)),
             Map.entry("anker_tram_perron", new BlockPos(3932, 108, -1380)),
             Map.entry("anker_tram_ring", new BlockPos(3840, 110, -1472)),
+            Map.entry("anker_vadsschip", new BlockPos(3900, 62, -2034)),
             Map.entry("anker_vadsschroef", new BlockPos(3588, 62, -1322)),
             Map.entry("anker_windvlieger_1", new BlockPos(4225, 72, -1711)),
             Map.entry("anker_windvlieger_2", new BlockPos(4277, 75, -1683)),
@@ -109,6 +110,10 @@ public final class Z7WereldPlekken {
             Map.entry("meermast", new BlockPos(3990, 64, -1307)),
             Map.entry("mijnpoort", new BlockPos(3840, 67, -1741)),
             Map.entry("mijnpoort_binnen", new BlockPos(3840, 64, -1717)),
+            Map.entry("noordhaven", new BlockPos(3900, 64, -2010)),
+            Map.entry("noordhaven_havenmeester", new BlockPos(3950, 68, -1995)),
+            Map.entry("noordhaven_pakhuis", new BlockPos(3862, 64, -2006)),
+            Map.entry("noordhaven_vuurtoren", new BlockPos(3845, 64, -2033)),
             Map.entry("oostpoort", new BlockPos(4102, 64, -1472)),
             Map.entry("oostpoort_binnen", new BlockPos(4078, 64, -1472)),
             Map.entry("ophaalbrug", new BlockPos(3840, 66, -1223)),
@@ -175,7 +180,7 @@ public final class Z7WereldPlekken {
     public static final List<String> KAMPVUREN = List.of("kampvuur_hoevepoort", "kampvuur_noordweg", "kampvuur_oostweg", "kampvuur_poortplein", "kampvuur_zijdeoever");
 
     /** The reserved spots of the moving contraptions (id without "anker_"). */
-    public static final List<String> ANKERS = List.of("bubbelbatterijen", "guhrad", "hemelorrery", "klokspits_parade", "ophaalbrug_deel", "poortwachter", "raderkade_1", "raderkade_2", "raderkade_3", "raderkade_4", "raderlift", "stoomcarrousel", "stoomgeisers", "stormvanger", "tram_perron", "tram_ring", "vadsschroef", "windvlieger_1", "windvlieger_2", "windvlieger_3", "zonnekroon");
+    public static final List<String> ANKERS = List.of("bubbelbatterijen", "guhrad", "hemelorrery", "klokspits_parade", "ophaalbrug_deel", "poortwachter", "raderkade_1", "raderkade_2", "raderkade_3", "raderkade_4", "raderlift", "stoomcarrousel", "stoomgeisers", "stormvanger", "tram_perron", "tram_ring", "vadsschip", "vadsschroef", "windvlieger_1", "windvlieger_2", "windvlieger_3", "zonnekroon");
 
     private Z7WereldPlekken() {
     }

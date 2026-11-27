@@ -93,7 +93,14 @@ ANKERS = {
     "guhrad": (0, 96, 30, "south", (24, 26, 6), "[guhrad] het reuzen-Guhrad voor de zuidgevel van de Centrale: GEEN statisch rad meer in de tegels (de contraptie tekent het)"),
     "tram_ring": (0, 110, 0, "up", (131, 2, 131), "zweeftramkabel op een ring r 131 rond (0,0), y +46 (110); masten + kabel statisch, geen cabines"),
     "tram_perron": (93, 108, 93, "up", (9, 2, 9), "tramperron +44 op de Radertoren van het Raderstation"),
+    "vadsschip": (60, 62, -562, "north", (6, 8, 20), "[vadsschip] ligplaats van het grote vadskracht-stoomschip in de Noordhaven: "
+                 "anker = midden van de ligplaats op het wateroppervlak (y 62), boeg naar het noorden (open zee); ligplaats 40 lang "
+                 "(z), 12 breed (x), diepgang 7 (bodem y 55); pieren aan weerszijden (x-12..x-9 en x+11..x+14)"),
 }
+
+# the steamship's departure: waypoints (LOCAL x, y, z) over open water from the berth to the edge of the sea (ZeeVulling ends at
+# world z -2304); the ship sails north, a gentle bend east
+SCHIP_ROUTE = [(60, 62, -562), (60, 62, -600), (64, 62, -660), (78, 62, -730), (100, 62, -790), (120, 62, -828)]
 
 # campfires (zonekaart: Zijde-oever, Hoevepoort, Oostweg, Noordweg + the Poortplein in town)
 KAMPVUREN = {
@@ -168,6 +175,14 @@ def plekken_md(pad, echte=None):
           "- stoomcarrousel y 65 -> 64; zonnekroon y 77 -> 64 (flattened meadow); stormvanger y 98 -> 84 (flattened hill top); "
           "windvlieger_1..3: y 78/81/92 -> 72/75/86 and facing NORTH -> SOUTH (kites fly to +z).",
           "- guhrad: no static wheel/cradle in the tiles any more (the GUHRAD contraption draws it)."]
+    r += ["", "## Vadsschip: berth and departure route", "",
+          "`anker_vadsschip` = the centre of the berth on the water surface (y 62), bow facing NORTH (open sea). Berth 40 long "
+          "(along z), 12 wide (along x), draught 7 (sea floor y 55 in the berth). Piers on both sides, the Noordhaven quay to the "
+          "south. Departure route (world x, y, z waypoints over open water, the last one at the edge of the sea):", "",
+          "| # | world x, y, z |", "|---|---|"]
+    for i, (x, y, z) in enumerate(SCHIP_ROUTE):
+        X, Y, Z = wereld(x, y, z)
+        r.append(f"| {i} | {X}, {Y}, {Z} |")
     r += ["", "## Landmarks, gates, campfires", "", "| id | world x, y, z |", "|---|---|"]
     for k, (x, y, z) in sorted(P.items()):
         pos = bron.get(k)

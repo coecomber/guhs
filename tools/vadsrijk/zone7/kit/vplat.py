@@ -156,6 +156,19 @@ def vadsleiding(W, pts, hoog=4, elke=7):
         if not geldig:
             continue
         y = min(max(geldig), Y0 + 26) + hoog
+        if VP.DECO:   # [zone 7 kaart] guhs:vw_gloeibuis on guhs:vw_aquaductpijler bokjes
+            VT_ = __import__("vtech")
+            VT_.gloeibuis(W, [(a[0], y, a[1]), (c[0], y, c[1])])
+            for (x, z, g) in gs:
+                if g is None or g >= y:
+                    continue
+                zet(W, math.floor(x), g - 1, math.floor(z), "steen")
+                for yy in range(g, y - 1):
+                    zet(W, math.floor(x), yy, math.floor(z), "guhs:vw_aquaductpijler")
+                zet(W, math.floor(x), y - 1, math.floor(z), f"guhs:vw_aquaductpijler_kop[aan={VP.aan()}]")
+            if gs[-1][2] is not None:
+                VT.klephuisje(W, math.floor(c[0]), math.floor(c[1]), y)
+            continue
         p_a = (a[0] + 0.5, y + 0.5, a[1] + 0.5)
         p_c = (c[0] + 0.5, y + 0.5, c[1] + 0.5)
         W.buis([p_a, p_c], [0.75, 0.75], b("glas"))
@@ -398,7 +411,8 @@ def platteland_extra(W):
     import vtech as VT
     for (x1, z1, x2, z2, g) in EXTRA_AKKERS:
         VT.akker(W, x1, z1, x2, z2, g, sproeiers=(g != "minecraft:pink_tulip"))
-        VL.heg(W, [(x1 - 2, z1 - 2), (x2 + 2, z1 - 2), (x2 + 2, z2 + 2), (x1 - 2, z2 + 2), (x1 - 2, z1 - 2)])
+        xm = (x1 + x2) // 2   # [zone 7 kaart] a gap in the hedge (south side) so you can walk into the field
+        VL.heg(W, [(xm + 2, z2 + 2), (x2 + 2, z2 + 2), (x2 + 2, z1 - 2), (x1 - 2, z1 - 2), (x1 - 2, z2 + 2), (xm - 2, z2 + 2)])
     for (x1, z1, x2, z2, g) in VT.AKKERS:
         VL.heg(W, [(x1 - 2, z1 - 2), (x2 + 2, z1 - 2)])
     for (x1, z1, x2, z2, s) in BOOMGAARDEN:

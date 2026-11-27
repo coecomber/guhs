@@ -65,6 +65,8 @@ SHOTS = {
                            nevel=(0.2, 500), zon_box=(-120, 52, 150, 120, 150, 320), gloed=0.8),
     "vogel": lambda: schiet(venster(-280, 40, -280, 280, 230, 320), "z7_vogelvlucht", (250, Y0 + 210, 300), (-5, Y0 + 10, -15), 56,
                             nevel=(0.1, 1400), zon_box=(-280, 40, -280, 280, 230, 320), gloed=1.0),
+    "haven": lambda: schiet(venster(-40, 40, -576, 160, 140, -470), "z7_noordhaven", (125, Y0 + 26, -488), (45, Y0 + 4, -566), 60,
+                            nevel=(0.12, 600), zon_box=(-40, 40, -576, 160, 140, -470), gloed=0.8),
     "platteland": lambda: schiet(venster(120, 40, -560, 600, 175, -100), "z7_platteland", (300, Y0 + 62, -110), (345, Y0 + 6, -390), 62,
                                  nevel=(0.2, 700), zon_box=(120, 40, -560, 600, 175, -100), gloed=0.9),
 }
