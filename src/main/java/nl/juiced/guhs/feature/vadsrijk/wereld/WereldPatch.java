@@ -59,7 +59,7 @@ public final class WereldPatch {
     private static final Logger LOGGER = LogUtils.getLogger();
     /** The central return portals of the safe towns (tools/vadsrijk/stadsleven/terugportalen.py writes their json). */
     public static final List<String> PORTALEN = List.of("portaal_zwamzoet", "portaal_knuffelkamp", "portaal_kandijkom", "portaal_kandijkom_dok", "portaal_honingtak",
-            "portaal_lampionhaven", "portaal_hoogvads", "portaal_luchthaven", "portaal_rozenkloof", "portaal_saffraanpoort");
+            "portaal_lampionhaven", "portaal_hoogvads", "portaal_luchthaven", "portaal_rozenkloof", "portaal_saffraanpoort", "portaal_vadswatt");
     /** 1.10.4: the STAMP patches ({@link WereldStempel}: a region of the map tiles, cell by cell, over several ticks). */
     public static final List<String> AMBACHT = List.of("ambachtseiland", "kamp_pad");
     /** 1.11 stapjes: half steps on the built walking routes, per zone (tools/vadsrijk/stapjes.py --patch, group "stapjes"). */

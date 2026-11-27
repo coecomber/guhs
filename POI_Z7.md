@@ -125,6 +125,7 @@ Local frame: world = local + (3840, -1920) (local 0,0 = De Grote Vadscentrale). 
 | `stoomwals_7` | 4130, 64, -1890 |
 | `taarttoren_oost` | 3935, 64, -1971 |
 | `taarttoren_west` | 3690, 64, -2009 |
+| `terugportaal_vadswatt` | 3830, 64, -1860 |
 | `teslatoren` | 4170, 64, -2345 |
 | `toren_academietoren` | 3948, 64, -2153 |
 | `toren_gieterstoren` | 3626, 64, -2040 |

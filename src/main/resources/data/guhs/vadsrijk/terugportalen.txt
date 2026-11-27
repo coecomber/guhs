@@ -10,3 +10,4 @@ terugportaal hoogvads 2713 219 -518 z terugportaal_hoogvads 2715 219 -518 5
 terugportaal luchthaven 2620 217 -455 x terugportaal_luchthaven 2620 217 -453 5
 terugportaal rozenkloof 3392 69 -720 x terugportaal_rozenkloof 3392 69 -718 6
 terugportaal saffraanpoort 3746 71 -873 x terugportaal_saffraanpoort 3746 71 -871 6
+terugportaal vadswatt 3830 64 -1858 x terugportaal_vadswatt 3830 64 -1860 7

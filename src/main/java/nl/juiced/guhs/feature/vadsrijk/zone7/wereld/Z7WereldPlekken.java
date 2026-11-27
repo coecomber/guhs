@@ -148,6 +148,7 @@ public final class Z7WereldPlekken {
             Map.entry("stoomwals_7", new BlockPos(4130, 64, -1890)),
             Map.entry("taarttoren_oost", new BlockPos(3935, 64, -1971)),
             Map.entry("taarttoren_west", new BlockPos(3690, 64, -2009)),
+            Map.entry("terugportaal_vadswatt", new BlockPos(3830, 64, -1860)),
             Map.entry("teslatoren", new BlockPos(4170, 64, -2345)),
             Map.entry("toren_academietoren", new BlockPos(3948, 64, -2153)),
             Map.entry("toren_gieterstoren", new BlockPos(3626, 64, -2040)),

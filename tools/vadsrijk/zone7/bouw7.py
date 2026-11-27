@@ -1488,6 +1488,35 @@ def kampvuren(W):
         plek(W, k, x, g, z)
 
 
+def terugportaal(W):
+    """1.11: Vadswatt's central return portal (like every safe town) on the Centrale plein, at the spot written in
+    data/guhs/vadsrijk/terugportalen.txt by tools/vadsrijk/stadsleven/terugportalen.py (same look, same blocks as its live patch
+    portaal_vadswatt.json); stamped here too so a zone-7 regeneration keeps it."""
+    import os
+    import sys
+    vr = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    data = os.path.join(vr, "..", "..", "src", "main", "resources", "data", "guhs", "vadsrijk", "terugportalen.txt")
+    plek_ = None
+    for r in open(data, encoding="utf-8"):
+        d = r.split()
+        if len(d) >= 10 and d[0] == "terugportaal" and d[1] == "vadswatt":
+            plek_ = (int(d[2]) - PL.DX, int(d[3]), int(d[4]) - PL.DZ, d[5], (int(d[7]) - PL.DX, int(d[8]), int(d[9]) - PL.DZ))
+    if plek_ is None:
+        W.log("terugportaal vadswatt: niet in terugportalen.txt (run stadsleven/terugportalen.py --stad vadswatt --droog)")
+        return
+    sys.path.insert(0, os.path.join(vr, "stadsleven"))
+    import terugportalen as TP
+    cx, y, cz, as_, poi = plek_
+    for u in range(-5, 6):                          # clear above the floor + its walking ring
+        for w in range(-3, 4):
+            x, _, z = TP.wereld(cx, 0, cz, as_, u, 0, w)
+            doos(W, x, y, z, x, y + TP.VRIJ, z, "minecraft:air")
+    for (u, v, w, st) in TP.ontwerp(as_):
+        x, yy, z = TP.wereld(cx, y, cz, as_, u, v, w)
+        zet(W, x, yy, z, st)
+    plek(W, "terugportaal_vadswatt", *poi)
+
+
 def plan_plekken(W):
     """Plan spots that no builder recorded (poi7 snaps them onto the ground)."""
     for k, v in PL.P.items():
@@ -1533,6 +1562,7 @@ def bouw(W, log=print):
     log(f"platteland + Noordhaven ({time.time() - t0:.0f} s)")
     ankers(W)
     kampvuren(W)
+    terugportaal(W)
     import putjes7
     putjes7.vul_putjes(W, log=log)
     steun_lijnen(W)
