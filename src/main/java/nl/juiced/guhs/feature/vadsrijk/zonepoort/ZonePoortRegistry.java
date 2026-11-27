@@ -38,14 +38,14 @@ public final class ZonePoortRegistry {
     private static void commando(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> z = Commands.literal("zones").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> status(c.getSource()));
-        z.then(Commands.literal("open").then(Commands.argument("n", IntegerArgumentType.integer(1, 6)).executes(c -> {
+        z.then(Commands.literal("open").then(Commands.argument("n", IntegerArgumentType.integer(1, ZonePoort.MAX_ZONE)).executes(c -> {
             int n = IntegerArgumentType.getInteger(c, "n");
             ZonePoortConfig.zet(n);
             for (ServerPlayer p : c.getSource().getServer().getPlayerList().getPlayers()) {
                 Spelers.sync(p);   // (the HUD bar: the soft cap moved; the quest tracker follows within a second by itself)
             }
             c.getSource().sendSuccess(() -> Component.literal("Het Vadsrijk: zones 1-" + n + " open"
-                    + (n >= 6 ? " (alles open)." : "; zone " + (n + 1) + "-6 binnenkort. Opgeslagen in guhs-vadsrijk-zones.toml.")), true);
+                    + (n >= ZonePoort.MAX_ZONE ? " (alles open)." : "; zone " + (n + 1) + "-" + ZonePoort.MAX_ZONE + " binnenkort. Opgeslagen in guhs-vadsrijk-zones.toml.")), true);
             return n;
         })));
         // X-INT (dev): see the release view as an op in creative. "alsspeler aan" = the gate treats EVERY player as a normal
@@ -110,8 +110,8 @@ public final class ZonePoortRegistry {
 
     private static int status(CommandSourceStack s) {
         int n = ZonePoort.open();
-        s.sendSuccess(() -> Component.literal("Het Vadsrijk: zones 1-" + n + " open" + (n >= 6 ? " (alles)." : ", zone " + (n + 1) + "-6 binnenkort.")
-                + " Per speler: naar zone N+1 na het hoofdverhaal + " + ZonePoortConfig.boek() + "% Verkenningsboek van zone N; level-plafond = top van de hoogste betreden zone + " + ZonePoort.CAP_EXTRA + "." + " Ops/creative mogen overal in. Wijzig met /guhs vadsrijk zones open <1-6>."), false);
+        s.sendSuccess(() -> Component.literal("Het Vadsrijk: zones 1-" + n + " open" + (n >= ZonePoort.MAX_ZONE ? " (alles)." : ", zone " + (n + 1) + "-" + ZonePoort.MAX_ZONE + " binnenkort.")
+                + " Per speler: naar zone N+1 na het hoofdverhaal + " + ZonePoortConfig.boek() + "% Verkenningsboek van zone N; level-plafond = top van de hoogste betreden zone + " + ZonePoort.CAP_EXTRA + "." + " Ops/creative mogen overal in. Wijzig met /guhs vadsrijk zones open <1-" + ZonePoort.MAX_ZONE + ">."), false);
         return n;
     }
 }
