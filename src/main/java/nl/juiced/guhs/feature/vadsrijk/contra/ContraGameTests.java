@@ -8,6 +8,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import nl.juiced.guhs.feature.vadsrijk.contra.schip.SchipData;
+import nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen;
+import nl.juiced.guhs.feature.vadsrijk.contra.schip.Vaarroute;
+import nl.juiced.guhs.feature.vadsrijk.contra.schip.Vadsschip;
 import nl.juiced.guhs.gametest.GuhTest;
 
 /**
@@ -25,7 +29,7 @@ public class ContraGameTests {
                 "anchor block + block entity registered for every state");
         for (ContraSoort s : ContraSoort.values()) {
             Voxels v = Bouwwerken.frame(s, null);
-            helper.assertTrue(!v.leeg(), "a frame for " + s);
+            helper.assertTrue(!v.leeg() || s == ContraSoort.VADSSCHIP, "a frame for " + s);
             helper.assertTrue(v.get(0, 0, 0) == null, "the frame never overwrites the anchor: " + s);
         }
         // the batteries, turned to the east, far enough from the test plot's neighbours
@@ -46,6 +50,35 @@ public class ContraGameTests {
         Contrapties.weg(sl, be);
         helper.assertTrue(sl.getBlockState(anker).isAir() && sl.getBlockState(sokkel).isAir(), "removing takes the anchor and its frame");
         helper.succeed();
+    }
+
+    /**
+     * VW-SCHIP: the route starts and ends at the berth and goes far out; a berth anchor brings its ship, which lies still with a
+     * walkable deck.
+     */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void vadsschipLigtAan(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        Vaarroute r = Schepen.route(Schepen.ligplaats(), Direction.NORTH);
+        helper.assertTrue(r.stand(0).aanLig() && r.stand(Vaarroute.VERTREK + r.duur + 1).aanLig(), "at the berth before and after the trip");
+        Vaarroute.Stand ver = r.stand(Vaarroute.VERTREK + r.duur * 0.4f);
+        helper.assertTrue(!ver.aanLig() && Math.hypot(ver.x(), ver.z()) > 150, "out at sea halfway: " + ver);
+        helper.assertTrue(r.duur > 60 && r.duur < 400, "a trip of a few minutes: " + r.duur);
+        SchipData d = SchipData.get(sl.getServer());
+        long oud = d.start;
+        d.start = sl.getGameTime() - (long) ((Vaarroute.VERTREK + r.duur + 10) * 20);   // (lying at the berth now)
+        BlockPos anker = helper.absolutePos(new BlockPos(1, 2, 1));
+        Contrapties.plaats(sl, anker, ContraSoort.VADSSCHIP, Direction.NORTH);
+        helper.succeedWhen(() -> {
+            java.util.List<Vadsschip> l = sl.getEntitiesOfClass(Vadsschip.class, new net.minecraft.world.phys.AABB(anker).inflate(24));
+            helper.assertTrue(l.size() == 1, "one ship at its anchor: " + l.size());
+            Vadsschip s = l.get(0);
+            helper.assertTrue(s.aanLig(), "it lies still");
+            helper.assertTrue(s.getParts()[0].canBeCollidedWith(null), "the deck is walkable while it lies still");
+            s.discard();
+            sl.removeBlock(anker, false);
+            d.start = oud;
+        });
     }
 
     private static boolean lit(BlockState s) {

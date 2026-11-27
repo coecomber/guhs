@@ -26,6 +26,7 @@ SOORTEN = {
     "vadsschroef": "De Vadsschroef",
     "stoomcarrousel": "De Stoomcarrousel",
     "guhrad": "Het Reuzen-Guhrad",
+    "vadsschip": "Het Vadsschip (ligplaats)",
 }
 
 TEKSTEN = {
@@ -39,6 +40,13 @@ TEKSTEN = {
     K + "cmd.onbekend": "Die contraptie ken ik niet: %s",
     K + "cmd.vadswatt": "Vadswatt: %s van de %s contrapties nieuw neergezet (de rest stond er al).",
     K + "cmd.geen_rijk": "Het Vadsrijk is er niet (geen Vadsrijk-wereld geladen).",
+    "entity.guhs.vw_vadsschip": "Het Vadsschip",
+    K + "schip.teaser.0": "Binnenkort varen we naar verre landen, njeg!",
+    K + "schip.teaser.1": "Kapitein Stoomsnor: 'De vadsketel moet nog even warm draaien. Straks varen we naar verre landen!'",
+    K + "schip.teaser.2": "Het Vadsschip maakt alleen nog proefvaartjes. Verre landen? Binnenkort, vahoeg!",
+    K + "schip.vanboord": "Iedereen van boord! Het Vadsschip gaat op proefvaart. Tot straks!",
+    K + "cmd.schip.vertrek": "Het Vadsschip toetert en vertrekt!",
+    K + "cmd.schip.interval": "Het Vadsschip vaart nu elke %s seconden uit.",
 }
 TEKSTEN.update({K + "soort." + k: v for k, v in SOORTEN.items()})
 

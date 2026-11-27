@@ -58,7 +58,8 @@ public final class VadswattAnkers {
             new Soort("windvlieger_1", ContraSoort.WINDVLIEGER, Direction.SOUTH),
             new Soort("windvlieger_2", ContraSoort.WINDVLIEGER, Direction.SOUTH),
             new Soort("windvlieger_3", ContraSoort.WINDVLIEGER, Direction.SOUTH),
-            new Soort("guhrad", ContraSoort.GUHRAD, Direction.SOUTH));
+            new Soort("guhrad", ContraSoort.GUHRAD, Direction.SOUTH),
+            new Soort("vadsschip", ContraSoort.VADSSCHIP, Direction.NORTH));
 
     /** Every machine with its spot (spots the world slice does not have are left out). */
     public static final List<Anker> ALLE = alle();
@@ -66,7 +67,8 @@ public final class VadswattAnkers {
     private static List<Anker> alle() {
         List<Anker> l = new ArrayList<>();
         for (Soort s : SOORTEN) {
-            BlockPos p = Z7WereldPlekken.plek("anker_" + s.id());
+            BlockPos p = s.soort() == ContraSoort.VADSSCHIP ? nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.ligplaats()
+                    : Z7WereldPlekken.plek("anker_" + s.id());
             if (p != null) {
                 l.add(new Anker(s.id(), s.soort(), p, s.facing()));
             }

@@ -79,6 +79,7 @@ public final class Contrapties {
         nl.juiced.guhs.world.TikWacht.post("Contrapties:bouw", e -> bouwWachtrij());
         NeoForge.EVENT_BUS.addListener(Contrapties::commando);
         VadswattAnkers.register();
+        nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.register(modBus);   // VW-SCHIP: Het Vadsschip
     }
 
     static void teBouwen(ContraBlokEntity be) {
@@ -149,6 +150,19 @@ public final class Contrapties {
                                 .executes(c -> zet(c, StringArgumentType.getString(c, "richting"))))))
                 .then(Commands.literal("weg").executes(Contrapties::wegCmd))
                 .then(Commands.literal("vadswatt").executes(Contrapties::vadswatt))
+                .then(Commands.literal("vadsschip")
+                        .then(Commands.literal("vertrek").executes(c -> {
+                            nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.vertrekNu(c.getSource().getLevel());
+                            c.getSource().sendSuccess(() -> Component.translatable(K + "cmd.schip.vertrek"), true);
+                            return 1;
+                        }))
+                        .then(Commands.literal("interval").then(Commands.argument("seconden", IntegerArgumentType.integer(60, 86400))
+                                .executes(c -> {
+                                    int s = nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.interval(c.getSource().getLevel(),
+                                            IntegerArgumentType.getInteger(c, "seconden"));
+                                    c.getSource().sendSuccess(() -> Component.translatable(K + "cmd.schip.interval", s), true);
+                                    return s;
+                                }))))
                 .then(Commands.literal("lijst").executes(Contrapties::lijst))
                 .then(Commands.literal("vulling")
                         .then(Commands.literal("alle").then(Commands.argument("niveau", IntegerArgumentType.integer(0, 4))
@@ -173,6 +187,7 @@ public final class Contrapties {
             case VADSSCHROEF -> new int[]{8, 3};
             case STOOMCARROUSEL -> new int[]{16, 0};
             case GUHRAD -> new int[]{40, 24};
+            case VADSSCHIP -> new int[]{30, -1};
         };
     }
 
@@ -196,6 +211,9 @@ public final class Contrapties {
             facing = i < 0 ? Direction.SOUTH : new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}[i];
         } else {
             facing = Direction.getApproximateNearest(-voor.x, 0, -voor.z);   // the front looks at the player
+            if (s == ContraSoort.VADSSCHIP) {
+                facing = facing.getOpposite();   // (the ship sails away from you)
+            }
         }
         ContraBlokEntity be = plaats(sl, new BlockPos(x, y, z), s, facing);
         if (be == null) {

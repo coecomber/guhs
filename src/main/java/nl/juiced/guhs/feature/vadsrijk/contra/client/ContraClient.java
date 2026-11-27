@@ -24,7 +24,10 @@ public final class ContraClient {
     }
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(Contrapties.BE.get(), ContraRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerBlockEntityRenderer(Contrapties.BE.get(), ContraRenderer::new);
+            e.registerEntityRenderer(nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.SCHIP.get(), VadsschipRenderer::new);   // VW-SCHIP
+        });
         modBus.addListener((RegisterRenderPipelinesEvent e) -> e.registerPipeline(Tekenaar.GLOED_PIJP));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tik());
     }

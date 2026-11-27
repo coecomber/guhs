@@ -49337,5 +49337,13 @@
   "vadsrijk.economie.smid.grapje": "Daar valt niks aan te verbeteren: dat is een grapje!",
   "subtitles.guhs.piepcape.pauw_alarm": "Guh slaat pauwalarm",
   "subtitles.guhs.piepcape.pauw_antwoord": "Guhs roepen het pauwalarm door",
-  "subtitles.guhs.piepcape.boze_piep": "Boze piep!"
+  "subtitles.guhs.piepcape.boze_piep": "Boze piep!",
+  "entity.guhs.vw_vadsschip": "Het Vadsschip",
+  "vadsrijk.contra.schip.teaser.0": "Binnenkort varen we naar verre landen, njeg!",
+  "vadsrijk.contra.schip.teaser.1": "Kapitein Stoomsnor: 'De vadsketel moet nog even warm draaien. Straks varen we naar verre landen!'",
+  "vadsrijk.contra.schip.teaser.2": "Het Vadsschip maakt alleen nog proefvaartjes. Verre landen? Binnenkort, vahoeg!",
+  "vadsrijk.contra.schip.vanboord": "Iedereen van boord! Het Vadsschip gaat op proefvaart. Tot straks!",
+  "vadsrijk.contra.cmd.schip.vertrek": "Het Vadsschip toetert en vertrekt!",
+  "vadsrijk.contra.cmd.schip.interval": "Het Vadsschip vaart nu elke %s seconden uit.",
+  "vadsrijk.contra.soort.vadsschip": "Het Vadsschip (ligplaats)"
 }
