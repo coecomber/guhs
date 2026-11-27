@@ -82,10 +82,11 @@ TWIJFEL = 1                             # route only between route blocks (paths
 ROUTE = 2
 PAD_WOORDEN = ("dirt_path", "klinker", "circuit_", "_weg", "straat", "stoep", "plavei")
 BOUW_WOORDEN = ("planks", "planken", "brick", "baksteen", "bakstenen", "tiles", "tegel", "polished", "gepolijst", "smooth_", "cut_",
-                "chiseled_", "quartz", "marmer_gepolijst", "copper", "messing", "gladde_", "lakhout", "vadshout", "bleekhout",
+                "chiseled_", "quartz", "marmer_gepolijst", "copper", "messing", "lakhout", "vadshout", "bleekhout",
                 "bielzenhout", "kegelbaanhout", "wolkjeshout", "purpur", "prismarine", "steen_tegels", "parket", "vloer")
 TWIJFEL_WOORDEN = ("gravel", "cobblestone", "cobbled_", "coarse_dirt", "packed_mud", "sandstone", "stripped_", "rooted_dirt",
-                   "mika_steen", "zandsteen", "_steen", "stenen", "marmer")
+                   "mika_steen", "zandsteen", "_steen", "stenen", "marmer",
+                   "gladde_")   # gladde_knuffelsteen is also the cliff rock of zone 4's Mysterie-eiland (kust.LAND)
 NOOIT = ("dakpan", "_dak", "dak_", "kroonlijst", "lichtlijst", "zuil", "muur", "wall", "glass", "glas", "ruit", "wool", "wolblok",
          "wolkenblok", "tentdoek",
          "powder", "basalt", "leaves", "blad", "log", "_wood", "hoed", "stam", "kaarsenrand", "lamp", "froglight", "lantern",
@@ -710,13 +711,26 @@ def naloop(tegels=None, map_=VB.UIT, praat=True, droog=False, rapport=False, zon
         # fences/walls/panes next to a block that became a stair connect differently: the connection pass on those tiles
         VB.naloop(sorted({(x // T, z // T) for (x, y, z, *_r) in alle_wijz}), map_, praat=praat, werkers=2)
     if rapport:
+        if droog and not alle_wijz and log:
+            # a dry run that finds nothing new: report everything the ledger holds (all runs so far) + this run's leftovers
+            alle_wijz = []
+            for k, v in lees_log(map_).items():
+                x, y, z = (int(q) for q in k.split(","))
+                if zones and (x // T, z // T) not in tegels_van_zones(zones, [(x // T, z // T)]):
+                    continue
+                alle_wijz.append((x, y, z, v[0], v[1], v[2]))
+                per_zone[zone_van(x, z)] += 1
+                per_zone_soort[(zone_van(x, z), v[2][0])] += 1
+            droog = "ledger"
         schrijf_rapport(alle_wijz, per_zone, per_zone_soort, tel, voorbeelden, droog, len(lijst))
     return alle_wijz
 
 
 def schrijf_rapport(wijz, per_zone, per_zone_soort, tel, vb, droog, n_tegels):
     r = ["# STAPJES_RAPPORT: half steps on the built walking routes (tools/vadsrijk/stapjes.py)", "",
-         f"GENERATED {time.strftime('%Y-%m-%d %H:%M')}{' (dry run)' if droog else ''}: {n_tegels} tiles, {len(wijz)} blocks.",
+         f"GENERATED {time.strftime('%Y-%m-%d %H:%M')}"
+         f"{' (all steps in the ledger stapjes_log.json; a dry run found nothing new)' if droog == 'ledger' else ' (dry run)' if droog else ''}: "
+         f"{n_tegels} tiles, {len(wijz)} blocks.",
          "(a) = the higher route block became a stair, (b) = a stair/slab put on the lower block in front of it.", "",
          "| zone | stapjes | (a) | (b) |", "|---|---|---|---|"]
     for k in sorted(per_zone):
@@ -825,6 +839,39 @@ def maak_patches(map_=VB.UIT, droog=False):
     return namen
 
 
+def terug(doos, materiaal=None, map_=VB.UIT):
+    """Put the ledger cells inside doos (x0, z0, x1, z1) back to their state before the pass (only those whose before/after state
+    contains `materiaal`, when given), when the tile still holds the pass's state; drop them from the ledger. For a spot where the
+    pass got it wrong: fix the rule, run this, then the pass again on those tiles."""
+    log = lees_log(map_)
+    TG = VB._Tegels(map_)
+    x0, z0, x1, z1 = doos
+    per = collections.defaultdict(list)
+    for k, v in list(log.items()):
+        x, y, z = (int(q) for q in k.split(","))
+        if not (x0 <= x <= x1 and z0 <= z <= z1):
+            continue
+        if materiaal and materiaal not in v[0] and materiaal not in v[1]:
+            continue
+        per[(x // T, z // T)].append((x, y, z, v[0], v[1], k))
+    n = 0
+    for t, lijst in sorted(per.items()):
+        w = TG.dicht(t)
+        if w is None:
+            continue
+        w = w.copy()
+        for (x, y, z, oud, nw, k) in lijst:
+            if TG.pal[w[x % T, y, z % T]] == nw:
+                w[x % T, y, z % T] = TG.id(oud)
+                n += 1
+            del log[k]
+        TG.schrijf(t, w, extra=TG.nbt(t))
+        TG.cache[t] = w
+    schrijf_log(log, map_)
+    print(f"stapjes --terug: {n} cellen teruggezet in {len(per)} tegels: {';'.join(f'{a},{b}' for a, b in sorted(per))}")
+    return sorted(per)
+
+
 # ------------------------------------------------------------------------------------------------ hooks
 def na(tegels=None, map_=VB.UIT):
     """Run naloop in its own process (the zone makers have kit modules with clashing names on sys.path)."""
@@ -859,10 +906,15 @@ def main():
     ap.add_argument("--droog", action="store_true", help="count only, write nothing")
     ap.add_argument("--rapport", action="store_true", help="write STAPJES_RAPPORT.md")
     ap.add_argument("--zonder-bereik", action="store_true", help="ignore _cache/bereikt_vloer.npz (material rules only)")
+    ap.add_argument("--terug", default=None, help="x0,z0,x1,z1[,materiaal]: put the pass's cells in this box back (see terug())")
     ap.add_argument("--patch", action="store_true", help="(re)build the live stamp patches stapjes_<zone> from the ledger")
     a = ap.parse_args()
     if a.patch:
         maak_patches(a.map, droog=a.droog)
+        return
+    if a.terug:
+        d = a.terug.split(",")
+        terug(tuple(int(v) for v in d[:4]), d[4] if len(d) > 4 else None, a.map)
         return
     tegels = None
     if a.alleen:
