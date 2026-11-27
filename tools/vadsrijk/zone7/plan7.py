@@ -95,7 +95,7 @@ ANKERS = {
     "tram_perron": (93, 108, 93, "up", (9, 2, 9), "tramperron +44 op de Radertoren van het Raderstation"),
     "vadsschip": (60, 62, -562, "north", (6, 8, 20), "[vadsschip] ligplaats van het grote vadskracht-stoomschip in de Noordhaven: "
                  "anker = midden van de ligplaats op het wateroppervlak (y 62), boeg naar het noorden (open zee); ligplaats 40 lang "
-                 "(z), 12 breed (x), diepgang 7 (bodem y 55); pieren aan weerszijden (x-12..x-9 en x+11..x+14)"),
+                 "(z), 12 breed (x), diepgang 7 (bodem y 52); pieren aan weerszijden (x-12..x-9 en x+11..x+14)"),
 }
 
 # the steamship's departure: waypoints (LOCAL x, y, z) over open water from the berth to the edge of the sea (ZeeVulling ends at
@@ -177,7 +177,7 @@ def plekken_md(pad, echte=None):
           "- guhrad: no static wheel/cradle in the tiles any more (the GUHRAD contraption draws it)."]
     r += ["", "## Vadsschip: berth and departure route", "",
           "`anker_vadsschip` = the centre of the berth on the water surface (y 62), bow facing NORTH (open sea). Berth 40 long "
-          "(along z), 12 wide (along x), draught 7 (sea floor y 55 in the berth). Piers on both sides, the Noordhaven quay to the "
+          "(along z), 12 wide (along x), draught 7 (sea floor y 52 in the harbour basin). Piers on both sides, the Noordhaven quay to the "
           "south. Departure route (world x, y, z waypoints over open water, the last one at the edge of the sea):", "",
           "| # | world x, y, z |", "|---|---|"]
     for i, (x, y, z) in enumerate(SCHIP_ROUTE):
