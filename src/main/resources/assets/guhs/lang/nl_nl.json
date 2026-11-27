@@ -49324,5 +49324,18 @@
   "vadsrijk.contra.soort.stoomcarrousel": "De Stoomcarrousel",
   "vadsrijk.contra.cmd.vadswatt": "Vadswatt: %s van de %s contrapties nieuw neergezet (de rest stond er al).",
   "vadsrijk.contra.cmd.geen_rijk": "Het Vadsrijk is er niet (geen Vadsrijk-wereld geladen).",
-  "vadsrijk.contra.soort.guhrad": "Het Reuzen-Guhrad"
+  "vadsrijk.contra.soort.guhrad": "Het Reuzen-Guhrad",
+  "item.guhs.vr_z3_baas_piepcape": "Piepcape",
+  "vadsrijk.loot.z3baas_piepcape": "Piepcape",
+  "vadsrijk.loot.z3baas_piepcape.flavour.0": "\"Van de fijnste afgeschudde wintervachtjes!\" - Graaf Piepvel. De muisjes vinden hem minder fijn. De guhs ook.",
+  "vadsrijk.bazen.effect.z3baas_piepcape": "Geen stats, puur een grapje. Maar elke guh, Blub en Schilly ruikt de pieppiepmuisje-velletjes... en wordt BOOS.",
+  "vadsrijk.kleding.ding.kaap.piepcape": "Piepcape",
+  "vadsrijk.kleding.ding.kaap.piepcape.bron": "Versla Graaf Piepvel in de Pelszaal (zone 3). Pas op: guhs worden er BOOS van!",
+  "vadsrijk.piepcape.gekregen": "Graaf Piepvel laat zijn reservecape vallen: de Piepcape! Gemaakt van pieppiepmuisje-velletjes. Geen stats, puur een grapje... maar guhs vinden hem NIET grappig. Doe hem aan in je cape-vak, of thuis als look in je Garderobe (O).",
+  "vadsrijk.piepcape.boos": "%s: ..... BOOS! PIEPPIEP!!!!!",
+  "vadsrijk.bazenboek.drop.cape": "Cape: %s",
+  "vadsrijk.economie.smid.grapje": "Daar valt niks aan te verbeteren: dat is een grapje!",
+  "subtitles.guhs.piepcape.pauw_alarm": "Guh slaat pauwalarm",
+  "subtitles.guhs.piepcape.pauw_antwoord": "Guhs roepen het pauwalarm door",
+  "subtitles.guhs.piepcape.boze_piep": "Boze piep!"
 }

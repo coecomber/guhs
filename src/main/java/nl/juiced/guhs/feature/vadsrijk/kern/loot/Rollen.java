@@ -31,6 +31,8 @@ public final class Rollen {
     public static java.util.function.ToDoubleFunction<Slot> SLOT_BUDGET = s -> 1.0;
     /** T-ITEMS: the "Vertrouwd" growth of a piece: base stats and weapon damage x this (default 1). */
     public static java.util.function.ToDoubleFunction<Uitrusting> ERF_FACTOR = u -> 1.0;
+    /** 1.11: joke pieces (the Piepcape): base types that never give any stat, whatever is done to them (stars, gems, levels). */
+    public static final java.util.Set<String> GRAP = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** T-ITEMS: the budget factor of a piece (its base type's slot). */
     public static double budget(Uitrusting u) {
@@ -58,7 +60,7 @@ public final class Rollen {
     public static Stats stats(Uitrusting u) {
         Stats s = new Stats();
         BasisType t = u.basisType();
-        if (t == null || u.verpluisd()) {
+        if (t == null || u.verpluisd() || GRAP.contains(u.type())) {   // (1.11: a joke piece gives nothing)
             return s;
         }
         s.plus(t.statsOp(u.level()).maal(u.zeldzaamheid().factor * ERF_FACTOR.applyAsDouble(u)));   // T-ITEMS: x Vertrouwd

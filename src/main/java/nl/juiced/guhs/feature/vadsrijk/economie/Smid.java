@@ -111,6 +111,9 @@ public final class Smid {
         if (u.verpluisd()) {
             return new String[] {"", "vadsrijk.economie.smid.eerst_repareren"};
         }
+        if (Rollen.GRAP.contains(u.type())) {
+            return new String[] {"", "vadsrijk.economie.smid.grapje"};   // (1.11: the Piepcape: nothing to improve)
+        }
         if (u.sterren() >= SterRegels.MAX) {
             return new String[] {"", "vadsrijk.economie.smid.max"};
         }

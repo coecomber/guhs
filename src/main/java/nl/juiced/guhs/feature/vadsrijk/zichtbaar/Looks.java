@@ -18,7 +18,7 @@ public final class Looks {
     public static final List<Slot> VOLGORDE = List.of(Slot.SIERADEN);
 
     public static final Set<String> KAPEN = Set.of("knuffelcapeje", "sporencape", "galmcape", "buitcape", "wortelcape", "schemercape",
-            "lampioncape", "vliegercape", "wolkwachtcape");
+            "lampioncape", "vliegercape", "wolkwachtcape", "piepcape");   // (1.11: piepcape = feature/vadsrijk/piepcape)
     public static final Set<String> HANDSCHOENEN = Set.of("pluiswantjes", "kloddergrijpers", "ijswantjes", "kristalhandschoenen",
             "bloesemhandjes", "schorshandschoenen", "schelpenwanten", "koraalwantjes", "wolkwachthandschoenen");
     public static final Set<String> ARMBANDEN = Set.of("pluisarmband", "rozenarmbandje", "kristalarmband", "honingarmband", "harsarmband",

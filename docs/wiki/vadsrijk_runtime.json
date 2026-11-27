@@ -23980,6 +23980,22 @@
           "elementschade": 12.0
         }
       }
+    },
+    {
+      "id": "z3baas_piepcape",
+      "item": "guhs:vr_z3_baas_piepcape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 1,
+      "per_level": {
+        "1": {},
+        "10": {},
+        "20": {},
+        "30": {},
+        "40": {},
+        "50": {}
+      }
     }
   ],
   "loottabellen": {

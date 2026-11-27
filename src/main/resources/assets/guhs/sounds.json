@@ -10096,5 +10096,53 @@
       }
     ],
     "subtitle": "subtitles.guhs.muziekdoosje.dansje"
+  },
+  "piepcape.pauw_alarm": {
+    "sounds": [
+      "guhs:piepcape_pauw_alarm"
+    ],
+    "subtitle": "subtitles.guhs.piepcape.pauw_alarm"
+  },
+  "piepcape.pauw_antwoord": {
+    "sounds": [
+      "guhs:piepcape_pauw_antwoord1",
+      "guhs:piepcape_pauw_antwoord2"
+    ],
+    "subtitle": "subtitles.guhs.piepcape.pauw_antwoord"
+  },
+  "piepcape.boze_piep": {
+    "sounds": [
+      {
+        "name": "guhs:piep_ambient1",
+        "pitch": 0.72
+      },
+      {
+        "name": "guhs:piep_ambient2",
+        "pitch": 0.72
+      },
+      {
+        "name": "guhs:piep_ambient3",
+        "pitch": 0.72
+      },
+      {
+        "name": "guhs:piep_ambient4",
+        "pitch": 0.72
+      },
+      {
+        "name": "guhs:piep_ambient5",
+        "pitch": 0.72
+      },
+      {
+        "name": "guhs:guh_hurt1",
+        "pitch": 1.25,
+        "volume": 0.8
+      },
+      {
+        "name": "guhs:guh_hurt2",
+        "pitch": 1.25,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.guhs.piepcape.boze_piep"
   }
 }

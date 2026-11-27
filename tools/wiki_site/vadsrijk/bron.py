@@ -121,6 +121,10 @@ def _lees_json(pad, standaard=None):
         return standaard
 
 
+# 1.11: boss items that are not a Benoemd roll but guaranteed once at the first kill (feature/vadsrijk/piepcape): the joke Piepcape
+EERSTE_KILL = {"z3baas_piepcape": ("piepvel", "legendarisch")}
+
+
 class Bron:
     def __init__(self, root):
         self.root = root
@@ -628,6 +632,8 @@ class Bron:
         for f in glob.glob(os.path.join(java, "**", "*Loot.java"), recursive=True):
             for m in rx.finditer(open(f, encoding="utf-8").read()):
                 out[m[1]] = dict(zeldzaamheid=m[2].lower(), baas=m[3], kans=float(m[4]))
+        for iid, (baas, zz) in EERSTE_KILL.items():   # 1.11: guaranteed once, at the first kill (100 %)
+            out[iid] = dict(zeldzaamheid=zz, baas=baas, kans=1.0)
         return out
 
     def _kristallen(self, rt):
