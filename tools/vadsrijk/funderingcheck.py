@@ -39,7 +39,7 @@ TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structu
 JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
 ZONES = {"1": (-11, -11, 11, 18),   # X-Z1GROND: the zone-1 map grid only (wereld/kaart.py TX/TZ; was -20,-16,15,20 = zone 2 too)
           "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5),
-         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7)}
+         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -32, 69, -19)}   # zone 7: Vadswatt
 MAX_GAT = 6
 HOOGTE_ZONES = ("1", "2")   # X-Z1GROND: zones checked against the generator's own ground heights (funderingcheck_hoogte.py)
 
@@ -87,7 +87,8 @@ def steden(zone):
         return uit
     pat = re.compile(r'new Gebied\("[^"]+",\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*"[^"]*",\s*\d+,\s*\d+,\s*true\)')
     namen = {"1": "wereld/WereldPlekken.java", "2": "zone2/wereld/Z2WereldPlekken.java", "3": "zone3/wereld/Z3WereldPlekken.java",
-             "4": "zone4/wereld/Z4WereldPlekken.java", "5": "zone5/wereld/Z5WereldPlekken.java"}
+             "4": "zone4/wereld/Z4WereldPlekken.java", "5": "zone5/wereld/Z5WereldPlekken.java",
+             "7": "zone7/wereld/Z7WereldPlekken.java"}
     p = os.path.join(JAVA, namen.get(zone, ""))
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:

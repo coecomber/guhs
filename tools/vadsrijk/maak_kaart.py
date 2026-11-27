@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--zonder-bouwsels", action="store_true")
     ap.add_argument("--audit", action="store_true", help="afterwards: walkability audit (AUDIT_VADSRIJK.md) + the safe spots json for "
                     "the unstuck key (tools/vadsrijk/audit/audit.py, ~80 s)")
-    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "alle"))   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
+    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "7", "alle"))   # zone 7: Vadswatt   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
     ap.add_argument("--werkers", type=int, default=6)   # [zone 3] parallel tile workers for zone 3
     ap.add_argument("--geen-pak", action="store_true", help="U-GROOTTE: skip packing + verifying the tiles into kaart.gpak "
                     "(gradlew kaartPak does it anyway before every build)")
@@ -102,6 +102,8 @@ def _main(a):
         return zone5(a)
     if a.zone == "6":   # U-Z6WERELD: only the zone-6 map (tools/vadsrijk/zone6, Het Zijdeland)
         return zone6(a)
+    if a.zone == "7":   # zone 7: only the Vadswatt map (tools/vadsrijk/zone7) + the zone-6 seam strip
+        return zone7(a)
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(UIT, exist_ok=True)
     t0 = time.time()
@@ -177,6 +179,7 @@ def _main(a):
         zone4(a)          # [T-Z4WERELD] and the zone-4 map
         zone5(a)          # T-Z5WERELD: and zone 5 LAST (its tiles tx 38..39 keep zone 4's blocks below y 118)
         zone6(a)          # U-Z6WERELD: Het Zijdeland (own tiles tx 51..66, no overlap)
+        zone7(a)          # zone 7: Vadswatt (own tiles tx 55..69, tz -32..-19) + the seam in zone 6's north row (after zone 6)
 
 
 def zone2(a):   # [zone 2] De Splinterpieken: own grid (local), written at world tiles tx 6..15, tz -23..-13 (T-WERELD), POI_Z2.md, Z2WereldPlekken.java
@@ -218,6 +221,15 @@ def zone6(a):   # U-Z6WERELD: Het Zijdeland: own process (its render kit shares 
     if a.alleen:
         cmd += ["--alleen", a.alleen]
     subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def zone7(a):   # zone 7: Vadswatt: own process (its kit shares module names), tiles tx 55..69, tz -32..-19; then the seam strip
+    cmd = [sys.executable, os.path.join(HIER, "zone7", "maak7.py")]   # in zone 6's tile row tz -18 (zone7/naad7.py)
+    if a.alleen:
+        cmd += ["--alleen", a.alleen]
+    subprocess.run(cmd, cwd=ROOT, check=True)
+    if not a.alleen:
+        subprocess.run([sys.executable, os.path.join(HIER, "zone7", "naad7.py")], cwd=ROOT, check=True)
 
 
 AMBACHT_PLEKKEN = os.path.join(HIER, "kamp", "ambacht_plekken.json")

@@ -34,8 +34,10 @@ public final class VadsrijkZones {
     public static final int Z4_DX = 0, Z4_DZ = 0;
     public static final int Z5_DX = 0, Z5_DZ = 0;
     public static final int Z6_DX = 0, Z6_DZ = 0;   // U-Z6WERELD
+    /** Zone 7 Vadswatt: local = relative to De Grote Vadscentrale (tools/vadsrijk/zone7/plan7.py DX/DZ). */
+    public static final int Z7_DX = 3840, Z7_DZ = -1472;
 
-    /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD). */
+    /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD; zone 7 Vadswatt). */
     public enum Zone {
         KAMP("kamp", KAMP_DX, KAMP_DZ, -512, 832, -193, 1215),
         Z1("z1", Z1_DX, Z1_DZ, -704, -704, 767, 639),
@@ -44,7 +46,13 @@ public final class VadsrijkZones {
         Z4("z4", Z4_DX, Z4_DZ, 1728, -768, 2559, -257),
         Z5("z5", Z5_DX, Z5_DZ, 2432, -768, 3199, -257),
         /** U-Z6WERELD: Het Zijdeland, the first part of the mainland (zone box x 3280..4180, z -1060..-460 + a coast margin). */
-        Z6("z6", Z6_DX, Z6_DZ, 3264, -1152, 4287, -385);
+        Z6("z6", Z6_DX, Z6_DZ, 3264, -1152, 4287, -385),
+        /**
+         * Zone 7 Vadswatt (Het Vadswattse Land), north-east of the Zijdeland. Its map tiles are x 3520..4479, z -2048..-1153; this box
+         * (the zone gate) stops at the canal: east of the west canal's centre (x 3585) and north of the south canal's centre (z -1222),
+         * so the dune strip south/west of the canal (still in zone 7's tiles) counts as the Zijdeland side (Barrieres.VRIJ).
+         */
+        Z7("z7", Z7_DX, Z7_DZ, 3585, -2048, 4479, -1223);
 
         public final String id;
         public final int dx, dz;
@@ -92,6 +100,7 @@ public final class VadsrijkZones {
     public static final int[] LAND_Z4 = {1740, -716, 2540, -266};
     public static final int[] LAND_Z5 = {2440, -660, 3150, -380};
     public static final int[] LAND_Z6 = {3280, -1060, 4180, -460};   // U-Z6WERELD
+    public static final int[] LAND_Z7 = {3565, -2030, 4440, -1160};   // zone 7 Vadswatt
 
     // ------------------------------------------------------------------------------------------------ helpers
     /** The zone whose tile box holds x/z (zone 4 wins the zone-4/5 overlap: use {@link #zoneVan(double, double, double)}). */
@@ -146,6 +155,10 @@ public final class VadsrijkZones {
 
     public static boolean inZone6(double x, double z) {   // U-Z6WERELD
         return Zone.Z6.inVak(x, z);
+    }
+
+    public static boolean inZone7(double x, double z) {   // zone 7 Vadswatt
+        return Zone.Z7.inVak(x, z);
     }
 
     /** Old camp coordinates -> world. */
