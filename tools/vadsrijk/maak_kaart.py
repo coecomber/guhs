@@ -81,6 +81,8 @@ def main():
     vrijpad.na_sinds(_t_verbind)
     verbind.na_sinds(_t_verbind)                # W-INT: vrijpad took pieces out of lines: connect the states again (stable:
                                                 # vrijpad keeps the railing corners the pass fills)
+    import stapjes                              # 1.11 STAPJES: half steps (stairs/slabs) on every 1-block rise of a built walking
+    stapjes.na_sinds(_t_verbind)                # route (LEESMIJ_BOUWREGELS §3); runs the connection pass again on the tiles it changes
     if a.audit and not a.alleen and a.zone in ("1", "alle"):   # (was at the end of zone 1, before the pass)
         subprocess.run([sys.executable, os.path.join(HIER, "audit", "audit.py")], cwd=ROOT, check=True)
     if a.audit and not a.alleen:                # U-HEKKEN: the connection check (AUDIT_VERBIND.md), must be ~0
