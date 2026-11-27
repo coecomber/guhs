@@ -342,6 +342,36 @@ public class VadsrijkPatchGameTests {
         helper.succeed();
     }
 
+    /** 1.11 stapjes: the per-zone half-step stamps load, only put stairs/slabs, never touch a block entity; the policy keeps player blocks. */
+    @GuhTest(template = "empty", batch = B, timeoutTicks = 100)
+    public static void stapjesStempelsLaden(GameTestHelper helper) {
+        int totaal = 0;
+        for (String naam : WereldPatch.STAPJES) {
+            WereldStempel.Stempel st = WereldStempel.laad(naam).orElse(null);
+            helper.assertTrue(st != null, "stamp " + naam + " loads");
+            helper.assertTrue(st.dim().equals(Vadsrijk.DIM) && st.beleid() == WereldStempel.Beleid.STAPJES, naam + ": Vadsrijk + policy stapjes");
+            for (int i = 0; i < st.cellen(); i++) {
+                BlockState n = st.nieuw(i);
+                helper.assertTrue(n.is(BlockTags.STAIRS) || n.is(BlockTags.SLABS), naam + ": only stairs/slabs, not " + n);
+                helper.assertTrue(!st.oud(i).hasBlockEntity(), naam + ": no block entity replaced");
+            }
+            totaal += st.cellen();
+        }
+        helper.assertTrue(totaal > 1000 && WereldPatch.GROEPEN.get("stapjes").equals(WereldPatch.STAPJES)
+                && !WereldPatch.GROEPEN.get("ambacht").contains("stapjes_z1"), "group stapjes: " + totaal);
+        BlockState steen = Blocks.STONE_BRICKS.defaultBlockState(), trap = Blocks.STONE_BRICK_STAIRS.defaultBlockState(),
+                lucht = Blocks.AIR.defaultBlockState(), kist = Blocks.CHEST.defaultBlockState();
+        var b = WereldStempel.Beleid.STAPJES;
+        helper.assertTrue(WereldStempel.oordeel(b, steen, steen, trap) == WereldStempel.Oordeel.PLAATS
+                && WereldStempel.oordeel(b, lucht, steen, trap) == WereldStempel.Oordeel.BEZET          // dug out: no stair in the air
+                && WereldStempel.oordeel(b, Blocks.OAK_PLANKS.defaultBlockState(), steen, trap) == WereldStempel.Oordeel.BEZET
+                && WereldStempel.oordeel(b, lucht, lucht, trap) == WereldStempel.Oordeel.PLAATS
+                && WereldStempel.oordeel(b, Blocks.COBBLESTONE.defaultBlockState(), lucht, trap) == WereldStempel.Oordeel.BEZET
+                && WereldStempel.oordeel(b, kist, lucht, trap) == WereldStempel.Oordeel.BEZET
+                && WereldStempel.oordeel(b, trap, steen, trap) == WereldStempel.Oordeel.AL_GOED, "policy stapjes");
+        helper.succeed();
+    }
+
     /**
      * The real kamp_pad stamp, moved into the test world over its generated states: a chest and a barrel put on the path and planks
      * where a tree trunk stood stay; everything else becomes the path; herstel brings the trees back.

@@ -61,12 +61,15 @@ public final class WereldPatch {
     public static final List<String> PORTALEN = List.of("portaal_zwamzoet", "portaal_knuffelkamp", "portaal_kandijkom", "portaal_kandijkom_dok", "portaal_honingtak",
             "portaal_lampionhaven", "portaal_hoogvads", "portaal_luchthaven", "portaal_rozenkloof", "portaal_saffraanpoort");
     /** 1.10.4: the STAMP patches ({@link WereldStempel}: a region of the map tiles, cell by cell, over several ticks). */
-    public static final List<String> STEMPELS = List.of("ambachtseiland", "kamp_pad");
+    public static final List<String> AMBACHT = List.of("ambachtseiland", "kamp_pad");
+    /** 1.11 stapjes: half steps on the built walking routes, per zone (tools/vadsrijk/stapjes.py --patch, group "stapjes"). */
+    public static final List<String> STAPJES = List.of("stapjes_kamp", "stapjes_z1", "stapjes_z2", "stapjes_z3", "stapjes_z4", "stapjes_z5");
+    public static final List<String> STEMPELS = java.util.stream.Stream.concat(AMBACHT.stream(), STAPJES.stream()).toList();
     /** The registry: every patch name that has a json under data/guhs/vadsrijk/patch/. Add new patches here. */
     public static final List<String> NAMEN = java.util.stream.Stream.of(java.util.stream.Stream.of("spiegelzaal"), PORTALEN.stream(), STEMPELS.stream())
             .flatMap(x -> x).toList();
     /** Named groups ({@code /guhs vadsrijk patch <groep> [--echt]} runs every member). */
-    public static final Map<String, List<String>> GROEPEN = Map.of("alle-portalen", PORTALEN, "ambacht", STEMPELS);
+    public static final Map<String, List<String>> GROEPEN = Map.of("alle-portalen", PORTALEN, "ambacht", AMBACHT, "stapjes", STAPJES);
     static final Pattern BESTAND = Pattern.compile("vr_patch_backup_[a-z0-9_]+_\\d+\\.nbt");
     /** Most cells one box patch may hold (a typo in a box must not fill a mountain). Stamps ({@link #STEMPELS}) have no cap. */
     static final int MAX_CELLEN = 20_000;
