@@ -17,12 +17,12 @@
 | saffraan_a (weg) | 945 | 945 | 0 | 0 | 0.00 at None |
 | a_s (weg) | 1097 | 1097 | 0 | 0 | 0.00 at None |
 | zijde_vadswatt (weg) | 456 | 456 | 0 | 0 | 0.00 at None |
-| tunnel_w (tunnel) | 971 | 971 | 0 | 2 | 1.00 at (4445, -1400) |
+| tunnel_w (tunnel) | 971 | 971 | 0 | 0 | 0.00 at None |
 | tunnel_z (tunnel) | 770 | 770 | 0 | 0 | 0.00 at None |
 | vadswatt_b (weg) | 1111 | 1111 | 0 | 0 | 0.00 at None |
-| pas_no (pas) | 829 | 829 | 0 | 1 | 1.00 at (5181, -1756) |
+| pas_no (pas) | 829 | 829 | 0 | 0 | 0.00 at None |
 | vadswatt_c (weg) | 1038 | 1038 | 0 | 0 | 0.00 at None |
-| b_keizer (weg) | 764 | 764 | 0 | 1 | 1.00 at (5978, -2473) |
+| b_keizer (weg) | 764 | 764 | 0 | 0 | 0.00 at None |
 | c_keizer (weg) | 638 | 638 | 0 | 0 | 0.00 at None |
 | s_b (weg) | 1163 | 1163 | 0 | 0 | 0.00 at None |
 
