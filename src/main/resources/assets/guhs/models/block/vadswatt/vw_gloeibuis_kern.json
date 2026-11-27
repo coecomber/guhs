@@ -1,82 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "glas_roze": {
-      "sprite": "guhs:block/vadswatt/glas_roze",
-      "force_translucent": true
-    },
     "kern": "guhs:block/vadswatt/kern",
-    "particle": "guhs:block/vadswatt/glas_roze"
+    "particle": "guhs:block/vadswatt/kern"
   },
   "elements": [
-    {
-      "from": [
-        3,
-        3,
-        3
-      ],
-      "to": [
-        13,
-        13,
-        13
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        },
-        "east": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        },
-        "south": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        },
-        "west": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        },
-        "up": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        },
-        "down": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#glas_roze"
-        }
-      }
-    },
     {
       "from": [
         6,

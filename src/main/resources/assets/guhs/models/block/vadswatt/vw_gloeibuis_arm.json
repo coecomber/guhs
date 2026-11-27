@@ -123,30 +123,11 @@
         1
       ],
       "faces": {
-        "north": {
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ],
-          "texture": "#messing_glad",
-          "cullface": "north"
-        },
         "east": {
           "uv": [
             15,
             2,
             16,
-            14
-          ],
-          "texture": "#messing_glad"
-        },
-        "south": {
-          "uv": [
-            2,
-            2,
-            14,
             14
           ],
           "texture": "#messing_glad"

@@ -133,6 +133,59 @@
         "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
         "x": 90
       }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_dop",
+        "x": 90
+      }
     }
   ]
 }

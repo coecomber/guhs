@@ -330,9 +330,10 @@ def maak_modellen():
     model("vw_leeg", [], particle="gloed")
 
     # --- gloeibuis: core + arms (north arm, rotated by the multipart)
-    model("vw_gloeibuis_kern", [box((3, 3, 3), (13, 13, 13), "glas_roze"), box((6, 6, 6), (10, 10, 10), "kern")], "translucent")
+    model("vw_gloeibuis_kern", [box((6, 6, 6), (10, 10, 10), "kern")], "translucent")
     model("vw_gloeibuis_arm", [box((3, 3, 0), (13, 13, 3), "glas_roze", "ewud"), box((6, 6, 0), (10, 10, 6), "kern", "ewud"),
-                               box((2, 2, 0), (14, 14, 1), MS, "nesw" "ud")], "translucent")
+                               box((2, 2, 0), (14, 14, 1), MS, "ewud")], "translucent")
+    model("vw_gloeibuis_dop", [box((3, 3, 3), (13, 13, 3), "glas_roze", "n")], "translucent")
 
     # --- aquaduct
     model("vw_aquaductpijler", [box((2, 0, 2), (14, 16, 14), "mc:cut_copper"), box((1.5, 7, 1.5), (14.5, 8, 14.5), MS, "neswud")])
@@ -760,9 +761,9 @@ def buis_multipart(id_):
             parts.append({"when": {"aan": aan}, "apply": _v(mref("vw_gloeibuis_kern", uit))})
         for d_, (x, y) in rot.items():
             parts.append({"when": {d_: "true", "aan": aan}, "apply": _v(mref(arm, uit), x, y)})
-    if id_ == "vw_buizenpost":
-        for d_, (x, y) in rot.items():
-            parts.append({"when": {d_: "false"}, "apply": _v(mref("vw_buizenpost_dop"), x, y)})
+    dop = "vw_gloeibuis_dop" if id_ == "vw_gloeibuis" else "vw_buizenpost_dop"
+    for d_, (x, y) in rot.items():
+        parts.append({"when": {d_: "false"}, "apply": _v(mref(dop), x, y)})
     return {"multipart": parts}
 
 
@@ -794,8 +795,8 @@ def trap_plaat():
 
 # ================================================================================================ items, loot, tags, lang
 ITEM_MODEL = {
-    "vw_gloeibuis": lambda: samen("vw_gloeibuis_kern") + verschuif(MODELLEN["vw_gloeibuis_arm"]["els"], (0, 0, 0))
-    + draai_z_arm("vw_gloeibuis_arm"),
+    "vw_gloeibuis": lambda: samen("vw_gloeibuis_kern", "vw_gloeibuis_arm") + draai_z_arm("vw_gloeibuis_arm")
+    + [box((3, 3, 3), (13, 13, 13), "glas_roze", "ewud"), box((6, 6, 6), (10, 10, 10), "kern")],
     "vw_buizenpost": lambda: samen("vw_buizenpost_arm") + draai_z_arm("vw_buizenpost_arm")
     + [box((2, 2, 2), (14, 14, 14), "glas_blauw", "ewud")] + samen("vw_buizenpost_capsule"),
     "vw_vadsvat": lambda: samen("vw_vadsvat_kap"),
