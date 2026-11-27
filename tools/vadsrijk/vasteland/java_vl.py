@@ -25,10 +25,11 @@ X0, Z0, X1, Z1 = 3136, -4352, 7232, 320
 MARGE = 48
 
 
-def vrij_rijen():
+def vrij_rijen(marge=MARGE):
     G = PL.grof()
     land = G["C"] > 0
-    land = ndimage.binary_dilation(land, iterations=MARGE // PL.K)
+    if marge:
+        land = ndimage.binary_dilation(land, iterations=marge // PL.K)
     rijen = []
     for z in range(Z0, Z1, CEL):
         bits = []
@@ -62,7 +63,14 @@ def gangen():
 
 def main():
     rijen = vrij_rijen()
+    land_rijen = vrij_rijen(0)
     poly = PL.keizer()[3]
+    zones = []
+    for key, naam in (("A", "vl_kieszone_a"), ("B", "vl_kieszone_b"), ("C", "vl_kieszone_c"), ("S", "vl_kleine_zone")):
+        v = np.array(PL.vorm(key))[::2]
+        zones.append(f'            new Veld("{naam}", new int[] {{{", ".join(str(int(round(q))) for q in v[:, 0])}}}, '
+                     f'new int[] {{{", ".join(str(int(round(q))) for q in v[:, 1])}}})')
+    land_txt = ",\n".join(f'            "{r}"' for r in land_rijen)
     kx = ", ".join(str(int(round(v))) for v in poly[:, 0])
     kz = ", ".join(str(int(round(v))) for v in poly[:, 1])
     g = gangen()
@@ -89,19 +97,74 @@ public final class VastelandVorm {{
     private static final String[] RIJEN = {{
 {rij_txt}}};
 
+    /** The land itself (no margin), same layout: for the biomes. */
+    private static final String[] LAND = {{
+{land_txt}}};
+
     public static boolean inGebied(double x, double z) {{
         return x >= X0 && x < X1 && z >= Z0 && z < Z1;
     }}
 
-    /** On the mainland or in its swimming margin? */
-    public static boolean vrij(double x, double z) {{
+    private static boolean bit(String[] rijen, double x, double z) {{
         if (!inGebied(x, z)) {{
             return false;
         }}
         int r = (int) Math.floor((z - Z0) / CEL), k = (int) Math.floor((x - X0) / CEL);
-        String rij = RIJEN[r];
-        int v = Character.digit(rij.charAt(k >> 2), 16);
+        int v = Character.digit(rijen[r].charAt(k >> 2), 16);
         return (v >> (3 - (k & 3)) & 1) == 1;
+    }}
+
+    /** On the mainland or in its swimming margin? */
+    public static boolean vrij(double x, double z) {{
+        return bit(RIJEN, x, z);
+    }}
+
+    // ------------------------------------------------------------------------------------------------ placeholder biomes
+    /** A planned zone's rough outline (schets3 blob): only for its placeholder biome name. */
+    private record Veld(String biome, int[] xs, int[] zs) {{
+        boolean bevat(double x, double z) {{
+            boolean in = false;
+            for (int i = 0, j = xs.length - 1; i < xs.length; j = i++) {{
+                if ((zs[i] > z) != (zs[j] > z) && x < (double) (xs[j] - xs[i]) * (z - zs[i]) / (zs[j] - zs[i]) + xs[i]) {{
+                    in = !in;
+                }}
+            }}
+            return in;
+        }}
+    }}
+
+    private static final Veld[] VELDEN = {{
+{(","+chr(10)).join(zones)}}};
+
+    /**
+     * The placeholder biome id (without "vadsrijk_") of the mainland at x/z, or null (the sea; zone 6/7 answer for their own
+     * boxes first): Het Keizerrijk, De Paradijsbergen, Het Verborgen Paradijs, the planned zones, else Het Niemandsland.
+     */
+    public static String biome(int x, int z) {{
+        if (!inGebied(x, z)) {{
+            return null;
+        }}
+        if (inKeizer(x + 0.5, z + 0.5)) {{
+            return "vl_keizerrijk";
+        }}
+        if (Math.abs(x - RING_X) < RING_RO + 30 && Math.abs(z - RING_Z) < RING_RO + 30) {{
+            double[] r = ring(x + 0.5, z + 0.5);
+            if (r[0] <= r[1]) {{
+                return "vl_paradijs";
+            }}
+            if (r[0] < r[2]) {{
+                return "vl_paradijsbergen";
+            }}
+        }}
+        if (!bit(LAND, x + 0.5, z + 0.5)) {{
+            return null;
+        }}
+        for (Veld v : VELDEN) {{
+            if (v.bevat(x + 0.5, z + 0.5)) {{
+                return v.biome();
+            }}
+        }}
+        return "vl_niemandsland";
     }}
 
     // ------------------------------------------------------------------------------------------------ the Keizerzone

@@ -228,6 +228,34 @@ def main():
     r.append("- closed water bodies >= 300 columns (lakes/ponds, not rivers): " + (", ".join(
         f"{n} at ~({int(np.mean(np.nonzero(lab == q)[0])) + X0}, {int(np.mean(np.nonzero(lab == q)[1])) + Z0})" for n, q in dicht)
         or "none"))
+    # straight water edges (artificial coasts / channels): a run of > 40 land cells along x or z that all have water on the same side
+    nat = (top >= 0) & ~w62 & (top < 100)              # (not under the ring: the tunnel culvert)
+    # not the cities' own canals deep inside zone 6/7 (more than 120 blocks from their box edge)
+    GX, GZ = np.meshgrid(xs, zs, indexing="ij")
+    for b in (PL.Z6, PL.Z7):
+        nat &= ~((GX > b[0] + 120) & (GX < b[2] - 120) & (GZ > b[1] + 120) & (GZ < b[3] - 120))
+    del GX, GZ
+    water_ = w62 | (top == -9999)
+    lijnen = []
+    for naam, buur, as_ in (("noord", np.roll(water_, 1, axis=1), 0), ("zuid", np.roll(water_, -1, axis=1), 0),
+                            ("west", np.roll(water_, 1, axis=0), 1), ("oost", np.roll(water_, -1, axis=0), 1)):
+        m = nat & buur
+        arr = m if as_ == 0 else m.T
+        for j in range(arr.shape[1]):
+            kol = arr[:, j]
+            if kol.sum() < 41:
+                continue
+            d = np.diff(np.r_[0, kol.astype(np.int8), 0])
+            st, en = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+            for a0, a1 in zip(st, en):
+                if a1 - a0 > 40:
+                    if as_ == 0:
+                        lijnen.append((a1 - a0, naam, (int(a0 + X0), int(j + Z0)), (int(a1 + X0), int(j + Z0))))
+                    else:
+                        lijnen.append((a1 - a0, naam, (int(j + X0), int(a0 + Z0)), (int(j + X0), int(a1 + Z0))))
+    lijnen.sort(reverse=True)
+    r.append(f"- straight water edges > 40 blocks (coast/river/canal, land side + water side): **{len(lijnen)}**"
+             + "".join(chr(10) + f"  - {n} blocks, water {k}, {a_} .. {b_}" for n, k, a_, b_ in lijnen[:25]))
     r.append("")
     print(f"rivieren ({time.time() - t0:.0f} s)", flush=True)
     # 5. ring + Keizer wall

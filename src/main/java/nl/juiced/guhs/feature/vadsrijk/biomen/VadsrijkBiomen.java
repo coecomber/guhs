@@ -37,7 +37,10 @@ public final class VadsrijkBiomen {
             "zijdeland_rozenkloof", "zijdeland_saffraanpoort", "zijdeland_toren", "zijdeland_moederoase", "zijdeland_ruinedal",
             "zijdeland_zoutvlakte", "zijdeland_palmenkloven", "zijdeland_roze_duinen", "zijdeland",
             // zone 7 "Vadswatt", one biome per area (Z7Wereld.biome)
-            "vadswatt_proefveld", "vadswatt_kopermijn", "vadswatt_stad", "vadswatt_hoeves", "vadswatt_oever", "vadswatt");
+            "vadswatt_proefveld", "vadswatt_kopermijn", "vadswatt_stad", "vadswatt_hoeves", "vadswatt_oever", "vadswatt",
+            // 1.11 Het Grote Vasteland: placeholder biomes of the mainland outside zone 6/7 (indeling.VastelandVorm.biome)
+            "vl_niemandsland", "vl_paradijs", "vl_paradijsbergen", "vl_kieszone_a", "vl_kieszone_b", "vl_kieszone_c", "vl_kleine_zone",
+            "vl_keizerrijk");
     /** U-OVERGANG: every id incl. the sea-band biomes (tools/features/vadsrijk_u_overgang.py band_ids(), same order). */
     public static final List<String> IDS = metZeeband(BASIS);
     public static final int ZEE = IDS.indexOf("zee"), KLOOF = IDS.indexOf("kloof"), TUSSENLAND = IDS.indexOf("tussenland");
@@ -127,6 +130,10 @@ public final class VadsrijkBiomen {
         if (z7 != null) {
             return IDS.indexOf(z7);
         }
+        String vl = nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.biome(x, z);   // 1.11: the mainland's placeholder biomes
+        if (vl != null) {
+            return IDS.indexOf(vl);
+        }
         int zee = zeeband(x, y, z);   // U-OVERGANG: the open sea between the zones = a colour band, not area boxes
         if (zee != GEEN_BAND) {
             return zee;
@@ -156,6 +163,10 @@ public final class VadsrijkBiomen {
         String z7 = nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7Wereld.biome(x, z);   // zone 7 Vadswatt
         if (z7 != null) {
             return IDS.indexOf(z7);
+        }
+        String vl = nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.biome(x, z);   // 1.11: the mainland's placeholder biomes
+        if (vl != null) {
+            return IDS.indexOf(vl);
         }
         int zee = zeeband(x, 64, z);   // U-OVERGANG
         if (zee != GEEN_BAND) {
