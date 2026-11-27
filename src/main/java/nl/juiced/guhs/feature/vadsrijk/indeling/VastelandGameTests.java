@@ -1,0 +1,87 @@
+package nl.juiced.guhs.feature.vadsrijk.indeling;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import nl.juiced.guhs.feature.vadsrijk.kern.wereld.KaartFeature;
+import nl.juiced.guhs.gametest.GuhTest;
+
+/**
+ * 1.11 Het Grote Vasteland (tools/vadsrijk/vasteland): one focused test. The map holds the placeholder mainland tiles (the
+ * Vadsstroom bridge, the paradise's west tunnel, a closed Keizer gate) and their chunks place with the right blocks; the
+ * barrier makes the mainland one free area (the no-man's-land between zone 6 and 7, the basin, the tunnels) but keeps everybody
+ * off the paradise ring and out of the Keizerzone; the sea filler covers the new sea edge.
+ */
+public class VastelandGameTests {
+    private static final String B = "vadsrijk_vasteland";
+
+    /** Places the chunk of world x/z (from its tile) far away and counts the blocks whose id contains one of the words. */
+    private static int[] tel(GameTestHelper helper, int wx, int wz, int y0, int y1, String... woorden) {
+        ServerLevel sl = helper.getLevel();
+        int tx = Math.floorDiv(wx, 64), tz = Math.floorDiv(wz, 64);
+        int lcx = Math.floorMod(wx, 64) / 16, lcz = Math.floorMod(wz, 64) / 16;
+        StructureTemplate t = KaartFeature.tegel(sl, tx, tz).orElse(null);
+        helper.assertTrue(t != null, "mainland tile " + tx + "," + tz + " is in the map");
+        int cx = 22000 + lcx * 2, cz = 22000 + lcz * 2;
+        sl.getChunk(cx, cz);
+        int x0 = cx * 16, z0 = cz * 16;
+        BoundingBox chunk = new BoundingBox(x0, sl.getMinY(), z0, x0 + 15, sl.getMaxY(), z0 + 15);
+        StructurePlaceSettings s = new StructurePlaceSettings().setBoundingBox(chunk).setIgnoreEntities(true).setKnownShape(true);
+        BlockPos hoek = new BlockPos(x0 - lcx * 16, 0, z0 - lcz * 16);
+        t.placeInWorld(sl, hoek, hoek, s, sl.getRandom(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        KaartFeature.vergeet(sl, tx, tz);
+        int[] n = new int[woorden.length];
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int y = y0; y < y1; y++) {
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    String id = BuiltInRegistries.BLOCK.getKey(sl.getBlockState(m.set(x0 + x, y, z0 + z)).getBlock()).getPath();
+                    for (int i = 0; i < woorden.length; i++) {
+                        if (id.contains(woorden[i])) {
+                            n[i]++;
+                        }
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    @GuhTest(template = "empty", batch = B, timeoutTicks = 400)
+    public static void vastelandLaadtEnSluit(GameTestHelper helper) {
+        // 1. tiles: the Vadsstroom bridge (stone bricks over water), the west tunnel (lined, lit), a closed Keizer gate (iron bars)
+        int[] brug = tel(helper, 3880, -1390, 50, 80, "stone_brick", "water");
+        helper.assertTrue(brug[0] > 20 && brug[1] > 300, "the Vadsstroom bridge chunk: stone bricks " + brug[0] + ", water " + brug[1]);
+        int[] tunnel = tel(helper, 4552, -1400, 58, 80, "stone_brick", "sea_lantern", "water");
+        helper.assertTrue(tunnel[0] > 30 && tunnel[1] >= 1 && tunnel[2] > 10,
+                "the west tunnel chunk: stone bricks " + tunnel[0] + ", lights " + tunnel[1] + ", culvert water " + tunnel[2]);
+        int[] poort = tel(helper, 6085, -2670, 60, 200, "iron_bars", "deepslate");
+        helper.assertTrue(poort[0] > 10 && poort[1] > 100, "a Keizer gate: bars " + poort[0] + ", deepslate " + poort[1]);
+        // 2. the barrier: one free mainland, a forbidden ring + Keizerzone
+        helper.assertTrue(Barrieres.vrij(3880, 67, -1390), "the Vadsstroom bridge (no-man's-land) is free");
+        helper.assertTrue(Barrieres.vrij(4000, 66, -1300), "the no-man's-land between zone 6 and 7 is free");
+        helper.assertTrue(Barrieres.vrij(3730, 70, -760) && Barrieres.vrij(3840, 64, -1828), "zone 6 and zone 7 stay free");
+        helper.assertTrue(Barrieres.vrij(5200, 70, -480) && Barrieres.vrij(5480, 76, -2280), "kieszone A and B are free");
+        helper.assertTrue(Barrieres.vrij(4950, 66, -1250), "the paradise basin is free");
+        helper.assertTrue(Barrieres.vrij(4550, 66, -1399) && Barrieres.vrij(4950, 77, -1000), "inside both tunnels is free");
+        helper.assertTrue(Barrieres.vrij(5170, 115, -1730), "the pass is free");
+        helper.assertTrue(!Barrieres.vrij(4950, 224, -1774), "the ring's crest is forbidden");
+        helper.assertTrue(!Barrieres.vrij(4550, 217, -1399), "the ring above the west tunnel is forbidden");
+        helper.assertTrue(!Barrieres.vrij(6250, 146, -3150), "the Keizerzone is forbidden");
+        helper.assertTrue(!Barrieres.vrij(7100, 62, -1000), "the open sea far off the east coast pushes back");
+        helper.assertTrue("keizer".equals(Barrieres.soort(6250, 146, -3150, false))
+                && "bergring".equals(Barrieres.soort(4950, 224, -1774, false)), "barrier kinds");
+        Language taal = Language.getInstance();
+        helper.assertTrue(taal.has("vadsrijk.indeling.barriere.keizer") && taal.has("vadsrijk.indeling.barriere.bergring")
+                && taal.has("vadsrijk.indeling.barriere.vasteland") && taal.has("vadsrijk.vasteland.bord.a.1"), "texts");
+        // 3. the sea filler reaches the new sea edge (north of the Keizerzone, east of the continent)
+        helper.assertTrue(ZeeVulling.inZee(7100, -4200) && ZeeVulling.inZee(3300, -4280), "ZeeVulling covers the continent's seas");
+        helper.succeed();
+    }
+}

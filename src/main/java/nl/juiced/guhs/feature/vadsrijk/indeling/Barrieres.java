@@ -80,13 +80,18 @@ public final class Barrieres {
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */
     public static boolean inZeegebied(double x, double z) {
-        return x > -1300 && x < 4700 && z > -2752 && z < 1700;   // U-Z6WERELD: x 3500 -> 4700 (zone 6 + its sea); zone 7: z -1900 -> -2752 (its north coast)
+        // U-Z6WERELD: x 3500 -> 4700 (zone 6 + its sea); zone 7: z -1900 -> -2752; 1.11 continent: the whole Grote Vasteland
+        // (ZeeVulling's box: x up to 7167, z from -4288)
+        return x > -1300 && x < ZeeVulling.MAX_X + 1 && z > ZeeVulling.MIN_Z && z < 1700;
     }
 
     private static final Map<UUID, Vec3> LAATST_VRIJ = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> MELDING = new ConcurrentHashMap<>();
 
     public static boolean vrij(double x, double y, double z) {
+        if (VastelandVorm.verboden(x, y, z)) {         // 1.11: the Keizerzone + the paradise ring (tunnels/pass excepted)
+            return false;
+        }
         if (!inZeegebied(x, z)) {
             return true;
         }
@@ -95,7 +100,7 @@ public final class Barrieres {
                 return true;
             }
         }
-        return false;
+        return VastelandVorm.vrij(x, z);              // 1.11: the whole mainland (+ a swimming margin) is ONE free area
     }
 
     /** The nearest free area to x/y/z (by how far outside it you are, relative to its size). */
@@ -114,6 +119,17 @@ public final class Barrieres {
 
     /** Which barrier you are in (for the message): by the two nearest zones and the height. */
     public static String soort(double x, double y, double z, boolean inWater) {
+        if (VastelandVorm.inGebied(x, z)) {             // 1.11 continent
+            if (VastelandVorm.inKeizer(x, z)) {
+                return "keizer";
+            }
+            if (VastelandVorm.inRing(x, y, z)) {
+                return "bergring";
+            }
+            if (x > 3330 && !VastelandVorm.vrij(x, z)) {
+                return "vasteland";
+            }
+        }
         if (x > 4150 && z > -1250 && z < -300) {          // U-Z6WERELD: east of the Zijdeland (zone 7 later)
             return "oostgrens";
         }
@@ -180,6 +196,10 @@ public final class Barrieres {
 
     private static void duw(ServerLevel sl, ServerPlayer p, long t) {
         double x = p.getX(), y = p.getY(), z = p.getZ();
+        if (VastelandVorm.verboden(x, y, z) || (x > 3330 && VastelandVorm.inGebied(x, z))) {
+            duwVasteland(sl, p, t);
+            return;
+        }
         Vrij v = dichtste(x, y, z);
         double buiten = (v.maat(x, z) - 1) * Math.min(v.rx(), v.rz());
         Vec3 terug = LAATST_VRIJ.get(p.getUUID());
@@ -217,6 +237,57 @@ public final class Barrieres {
                 sl.sendParticles(ParticleTypes.END_ROD, x, y + 1.2, z, 2, 1.0, 0.5, 1.0, 0.01);
             } else if (s.equals("mist") || s.equals("oostgrens")) {
                 sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 1, z, 6, 1.5, 0.6, 1.5, 0.01);
+            } else {
+                sl.sendParticles(ParticleTypes.CLOUD, x, y + 1, z, 8, 1.0, 0.5, 1.0, 0.05);
+            }
+        }
+        meld(p, s, t, false);
+    }
+
+    /**
+     * 1.11 continent: the Keizerzone, the paradise ring and the sea off the mainland push you back the way you came (towards your
+     * last free spot): the ring and the Keizer wall are a hard border (a teleport back when you got more than 24 blocks in),
+     * never a slow drift towards some zone centre on the other side of the continent.
+     */
+    private static void duwVasteland(ServerLevel sl, ServerPlayer p, long t) {
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        Vec3 terug = LAATST_VRIJ.get(p.getUUID());
+        Entity rijdt = p.getRootVehicle();
+        String s = soort(x, y, z, p.isInWater());
+        Vec3 naar;
+        if (terug != null) {
+            naar = new Vec3(terug.x - x, 0, terug.z - z);
+            if (naar.lengthSqr() > 24 * 24 || (s.equals("bergring") && y > terug.y + 12)) {
+                if (rijdt != p) {
+                    p.stopRiding();
+                }
+                p.teleport(new TeleportTransition(sl, terug, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
+                meld(p, s, t, true);
+                return;
+            }
+        } else if (s.equals("keizer")) {
+            naar = new Vec3(x - VastelandVorm.KEIZER_X, 0, z - VastelandVorm.KEIZER_Z);   // (no free spot known: out of the zone)
+        } else if (s.equals("bergring")) {
+            double[] r = VastelandVorm.ring(x, z);
+            double uit = r[0] > (r[1] + r[2]) / 2 ? 1 : -1;
+            naar = new Vec3((x - VastelandVorm.RING_X) * uit, 0, (z - VastelandVorm.RING_Z) * uit);
+        } else {
+            naar = new Vec3(5000 - x, 0, -1800 - z);                                         // the sea off the coast: to the land
+        }
+        if (naar.lengthSqr() < 1e-4) {
+            return;
+        }
+        Entity e = rijdt != p ? rijdt : p;
+        Vec3 duw = naar.normalize().scale(0.45);
+        Vec3 dm = e.getDeltaMovement();
+        e.setDeltaMovement(dm.x * 0.3 + duw.x, Math.min(dm.y, s.equals("vasteland") ? dm.y : 0.0), dm.z * 0.3 + duw.z);
+        e.hurtMarked = true;
+        p.hurtMarked = true;
+        if (t % 8 == 0) {
+            if (p.isInWater()) {
+                sl.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, x, y + 0.3, z, 14, 0.8, 0.4, 0.8, 0.05);
+            } else if (s.equals("keizer")) {
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 1, z, 8, 1.0, 0.6, 1.0, 0.01);
             } else {
                 sl.sendParticles(ParticleTypes.CLOUD, x, y + 1, z, 8, 1.0, 0.5, 1.0, 0.05);
             }

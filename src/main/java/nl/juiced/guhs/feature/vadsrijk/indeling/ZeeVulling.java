@@ -24,7 +24,7 @@ public final class ZeeVulling {
     }
 
     /** The island sea (zone 1-5 + margin): outside it a chunk without a tile stays void (proeftuin, far tests). */
-    public static final int MIN_X = -1280, MAX_X = 4672, MIN_Z = -2752, MAX_Z = 1728;   // U-Z6WERELD: MAX_X 3600 -> 4672 (zone 6 + its sea); zone 7: MIN_Z -1920 -> -2752 (the sea north of Vadswatt)
+    public static final int MIN_X = -1280, MAX_X = 7167, MIN_Z = -4288, MAX_Z = 1728;   // 1.11 continent (schets3): the whole Grote Vasteland + its seas (zeenaad.ZEE_VAK)
     public static final int ZEE = 62, DIEP = 49;
 
     public static boolean inZee(int x, int z) {
