@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vadswatt/vw_gondelwand"
+    },
+    "aan=false": {
+      "model": "guhs:block/vadswatt/vw_gondelwand_uit"
+    }
+  }
+}

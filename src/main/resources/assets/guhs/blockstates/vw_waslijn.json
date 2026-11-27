@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "guhs:block/vadswatt/vw_waslijn"
+    },
+    "axis=z": {
+      "model": "guhs:block/vadswatt/vw_waslijn",
+      "y": 90
+    }
+  }
+}

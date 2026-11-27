@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mc_dark_oak_planks": "minecraft:block/dark_oak_planks",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        12,
+        4
+      ],
+      "to": [
+        13,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            12,
+            4
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#mc_dark_oak_planks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            16,
+            4
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#mc_dark_oak_planks",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            12
+          ],
+          "texture": "#mc_dark_oak_planks"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7,
+        9
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            9
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            9
+          ],
+          "texture": "#mc_dark_oak_planks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            9,
+            4,
+            16,
+            9
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "up": {
+          "uv": [
+            4,
+            9,
+            12,
+            16
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            7
+          ],
+          "texture": "#mc_dark_oak_planks"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        13
+      ],
+      "to": [
+        11,
+        7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            3,
+            14
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "south": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#mc_dark_oak_planks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            13,
+            9,
+            16,
+            14
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "up": {
+          "uv": [
+            5,
+            13,
+            11,
+            16
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#mc_dark_oak_planks"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        11,
+        4
+      ],
+      "to": [
+        13,
+        12,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            12,
+            5
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            6
+          ],
+          "texture": "#mc_dark_oak_planks"
+        },
+        "down": {
+          "uv": [
+            3,
+            10,
+            13,
+            12
+          ],
+          "texture": "#mc_dark_oak_planks"
+        }
+      }
+    }
+  ]
+}

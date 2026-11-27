@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "guhs:block/vadswatt/vw_uikoepel_plaat"
+    },
+    "type=double": {
+      "model": "guhs:block/vadswatt/vw_uikoepel"
+    },
+    "type=top": {
+      "model": "guhs:block/vadswatt/vw_uikoepel_plaat_top"
+    }
+  }
+}

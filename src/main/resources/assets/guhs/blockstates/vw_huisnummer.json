@@ -1,0 +1,304 @@
+{
+  "variants": {
+    "aan=true,cijfer=0,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0"
+    },
+    "aan=true,cijfer=1,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1"
+    },
+    "aan=true,cijfer=2,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2"
+    },
+    "aan=true,cijfer=3,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3"
+    },
+    "aan=true,cijfer=4,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4"
+    },
+    "aan=true,cijfer=5,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5"
+    },
+    "aan=true,cijfer=6,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6"
+    },
+    "aan=true,cijfer=7,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7"
+    },
+    "aan=true,cijfer=8,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8"
+    },
+    "aan=true,cijfer=9,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9"
+    },
+    "aan=false,cijfer=0,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0_uit"
+    },
+    "aan=false,cijfer=1,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1_uit"
+    },
+    "aan=false,cijfer=2,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2_uit"
+    },
+    "aan=false,cijfer=3,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3_uit"
+    },
+    "aan=false,cijfer=4,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4_uit"
+    },
+    "aan=false,cijfer=5,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5_uit"
+    },
+    "aan=false,cijfer=6,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6_uit"
+    },
+    "aan=false,cijfer=7,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7_uit"
+    },
+    "aan=false,cijfer=8,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8_uit"
+    },
+    "aan=false,cijfer=9,facing=north": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9_uit"
+    },
+    "aan=true,cijfer=0,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0",
+      "y": 90
+    },
+    "aan=true,cijfer=1,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1",
+      "y": 90
+    },
+    "aan=true,cijfer=2,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2",
+      "y": 90
+    },
+    "aan=true,cijfer=3,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3",
+      "y": 90
+    },
+    "aan=true,cijfer=4,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4",
+      "y": 90
+    },
+    "aan=true,cijfer=5,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5",
+      "y": 90
+    },
+    "aan=true,cijfer=6,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6",
+      "y": 90
+    },
+    "aan=true,cijfer=7,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7",
+      "y": 90
+    },
+    "aan=true,cijfer=8,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8",
+      "y": 90
+    },
+    "aan=true,cijfer=9,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9",
+      "y": 90
+    },
+    "aan=false,cijfer=0,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=1,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=2,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=3,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=4,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=5,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=6,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=7,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=8,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8_uit",
+      "y": 90
+    },
+    "aan=false,cijfer=9,facing=east": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9_uit",
+      "y": 90
+    },
+    "aan=true,cijfer=0,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0",
+      "y": 180
+    },
+    "aan=true,cijfer=1,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1",
+      "y": 180
+    },
+    "aan=true,cijfer=2,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2",
+      "y": 180
+    },
+    "aan=true,cijfer=3,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3",
+      "y": 180
+    },
+    "aan=true,cijfer=4,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4",
+      "y": 180
+    },
+    "aan=true,cijfer=5,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5",
+      "y": 180
+    },
+    "aan=true,cijfer=6,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6",
+      "y": 180
+    },
+    "aan=true,cijfer=7,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7",
+      "y": 180
+    },
+    "aan=true,cijfer=8,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8",
+      "y": 180
+    },
+    "aan=true,cijfer=9,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9",
+      "y": 180
+    },
+    "aan=false,cijfer=0,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=1,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=2,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=3,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=4,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=5,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=6,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=7,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=8,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8_uit",
+      "y": 180
+    },
+    "aan=false,cijfer=9,facing=south": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9_uit",
+      "y": 180
+    },
+    "aan=true,cijfer=0,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0",
+      "y": 270
+    },
+    "aan=true,cijfer=1,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1",
+      "y": 270
+    },
+    "aan=true,cijfer=2,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2",
+      "y": 270
+    },
+    "aan=true,cijfer=3,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3",
+      "y": 270
+    },
+    "aan=true,cijfer=4,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4",
+      "y": 270
+    },
+    "aan=true,cijfer=5,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5",
+      "y": 270
+    },
+    "aan=true,cijfer=6,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6",
+      "y": 270
+    },
+    "aan=true,cijfer=7,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7",
+      "y": 270
+    },
+    "aan=true,cijfer=8,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8",
+      "y": 270
+    },
+    "aan=true,cijfer=9,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9",
+      "y": 270
+    },
+    "aan=false,cijfer=0,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_0_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=1,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_1_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=2,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_2_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=3,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_3_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=4,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_4_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=5,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_5_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=6,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_6_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=7,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_7_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=8,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_8_uit",
+      "y": 270
+    },
+    "aan=false,cijfer=9,facing=west": {
+      "model": "guhs:block/vadswatt/vw_huisnummer_9_uit",
+      "y": 270
+    }
+  }
+}

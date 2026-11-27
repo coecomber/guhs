@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "guhs:block/vadswatt/vw_raketromp"
+    },
+    "axis=x": {
+      "model": "guhs:block/vadswatt/vw_raketromp",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "guhs:block/vadswatt/vw_raketromp",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "seinpaal": "guhs:block/vadswatt/seinpaal",
+    "gloed_uit": "guhs:block/vadswatt/gloed_uit",
+    "ijzer": "guhs:block/vadswatt/ijzer",
+    "particle": "guhs:block/vadswatt/messing_glad"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        14
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#messing_glad"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            2,
+            10
+          ],
+          "texture": "#messing_glad"
+        },
+        "south": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#messing_glad",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            14,
+            6,
+            16,
+            10
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            6,
+            14,
+            10,
+            16
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        13
+      ],
+      "to": [
+        12,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            16,
+            9
+          ],
+          "texture": "#seinpaal"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            3,
+            9
+          ],
+          "texture": "#seinpaal"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            12,
+            9
+          ],
+          "texture": "#seinpaal"
+        },
+        "west": {
+          "uv": [
+            13,
+            6,
+            14,
+            9
+          ],
+          "texture": "#seinpaal",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            13,
+            12,
+            14
+          ],
+          "texture": "#seinpaal"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            12,
+            3
+          ],
+          "texture": "#seinpaal"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        10,
+        12.5
+      ],
+      "to": [
+        13,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "texture": "#gloed_uit"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            3.5,
+            6
+          ],
+          "texture": "#gloed_uit"
+        },
+        "south": {
+          "uv": [
+            11,
+            4,
+            13,
+            6
+          ],
+          "texture": "#gloed_uit"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            4,
+            14,
+            6
+          ],
+          "texture": "#gloed_uit"
+        },
+        "up": {
+          "uv": [
+            11,
+            12.5,
+            13,
+            14
+          ],
+          "texture": "#gloed_uit"
+        },
+        "down": {
+          "uv": [
+            11,
+            2,
+            13,
+            3.5
+          ],
+          "texture": "#gloed_uit"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        5,
+        12
+      ],
+      "to": [
+        16,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            4,
+            11
+          ],
+          "texture": "#ijzer"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            4,
+            11
+          ],
+          "texture": "#ijzer",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            12,
+            9,
+            16,
+            11
+          ],
+          "texture": "#ijzer"
+        },
+        "west": {
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ],
+          "texture": "#ijzer"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            16,
+            14
+          ],
+          "texture": "#ijzer"
+        },
+        "down": {
+          "uv": [
+            12,
+            2,
+            16,
+            4
+          ],
+          "texture": "#ijzer"
+        }
+      }
+    }
+  ]
+}

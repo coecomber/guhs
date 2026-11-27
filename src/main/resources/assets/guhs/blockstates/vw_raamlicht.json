@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vadswatt/vw_raamlicht"
+    },
+    "aan=false": {
+      "model": "guhs:block/vadswatt/vw_raamlicht_uit"
+    }
+  }
+}

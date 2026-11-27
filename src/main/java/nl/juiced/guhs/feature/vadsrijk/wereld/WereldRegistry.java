@@ -144,6 +144,7 @@ public final class WereldRegistry {
         nl.juiced.guhs.feature.vadsrijk.zone5.wereld.Z5WereldRegistry.register(modBus);   // T-Z5WERELD: zone 5 Hoogvads (map, blocks, areas)
         nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldRegistry.register(modBus);   // U-Z6WERELD: zone 6 Het Zijdeland (map, blocks, areas)
         nl.juiced.guhs.feature.vadsrijk.zone4.dieren.Z4DierenRegistry.register(modBus);   // T-Z4DIEREN Ouwe Dobber + guh kites
+        nl.juiced.guhs.feature.vadsrijk.zone7.deco.VwDecoRegistry.register(modBus);   // 1.11 Vadswatt deco blocks (guhs:vw_*)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
