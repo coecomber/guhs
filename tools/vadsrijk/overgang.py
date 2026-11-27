@@ -207,15 +207,33 @@ def groep_van(tx, tz):
     return None
 
 
+def _vasteland_gemengd():
+    """1.11 continent: zone-6 tiles that vasteland/meng_vl.py already blended into the mainland (their edge is land now; the
+    blend keeps its own original). A tile zone 6 rewrote no longer matches and gets the seam pass again (then the blend)."""
+    import hashlib
+    import json
+    pad = os.path.join(HIER, "vasteland", "meng_staat.json")
+    if not os.path.exists(pad):
+        return set()
+    uit = set()
+    for k, h in json.load(open(pad, encoding="utf-8")).items():
+        tx, tz = (int(v) for v in k.split(","))
+        f = os.path.join(UIT, f"t_{tx}_{tz}.nbt")
+        if os.path.exists(f) and hashlib.sha1(open(f, "rb").read()).hexdigest() == h:
+            uit.add((tx, tz))
+    return uit
+
+
 def te_doen():
     """Every existing tile within BAND of its group's edge, or within WOLK_BEREIK of the zone-3 box (cloud continuation)."""
+    gemengd = _vasteland_gemengd()
     uit = []
     for f in os.listdir(UIT):
         if not (f.startswith("t_") and f.endswith(".nbt")):
             continue
         tx, tz = (int(v) for v in f[2:-4].split("_"))
         g = groep_van(tx, tz)
-        if g is None:
+        if g is None or (tx, tz) in gemengd:
             continue
         x0, z0, x1, z1 = _groep_box(g)
         tx0, tz0 = tx * T, tz * T

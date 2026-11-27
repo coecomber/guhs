@@ -67,6 +67,12 @@ def zone(tx, tz):
         return "zone 4"
     if 38 <= tx <= 48 and -12 <= tz <= -5:
         return "zone 5 (+ shared z4 tiles 38..39)"
+    if 51 <= tx <= 66 and -18 <= tz <= -7:
+        return "zone 6"
+    if 55 <= tx <= 69 and -39 <= tz <= -26:
+        return "zone 7"
+    if tx >= 50:
+        return "Het Grote Vasteland (1.11 placeholder)"
     return "edges / open sea"
 
 

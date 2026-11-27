@@ -16,6 +16,9 @@ import numpy as np
 
 ZEE = 62
 DIEP = 49
+# the procedural sea's box (ZeeVulling.MIN_X/MIN_Z/MAX_X/MAX_Z, inclusive world blocks): every chunk inside it without a map tile
+# gets this open sea. 1.11 continent (schets3): the whole Grote Vasteland + its seas (x up to 7167, z from -4288)
+ZEE_VAK = (-1280, -4288, 7167, 1728)
 Z3_STAM = (1404, -576)
 # the zone-3 tile box (world blocks, inclusive) = VadsrijkZones.Zone.Z3
 Z3_BOX = (1024, -1024, 1727, -129)

@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--zonder-bouwsels", action="store_true")
     ap.add_argument("--audit", action="store_true", help="afterwards: walkability audit (AUDIT_VADSRIJK.md) + the safe spots json for "
                     "the unstuck key (tools/vadsrijk/audit/audit.py, ~80 s)")
-    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "7", "alle"))   # zone 7: Vadswatt   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
+    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "7", "vasteland", "alle"))   # zone 7: Vadswatt   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
     ap.add_argument("--werkers", type=int, default=6)   # [zone 3] parallel tile workers for zone 3
     ap.add_argument("--geen-pak", action="store_true", help="U-GROOTTE: skip packing + verifying the tiles into kaart.gpak "
                     "(gradlew kaartPak does it anyway before every build)")
@@ -66,6 +66,8 @@ def main():
     sys.path.insert(0, HIER)
     import overgang                             # U-OVERGANG: zone edges onto the shared open sea (floor, floor block, clouds)
     overgang.main()
+    if a.zone in ("6", "vasteland", "alle") and not a.alleen:   # 1.11 continent: zone 6's north/east/south ring into the mainland
+        subprocess.run([sys.executable, os.path.join(HIER, "vasteland", "meng_vl.py")], cwd=ROOT, check=True)
     sys.path.insert(0, os.path.join(HIER, "stadsleven"))   # U-LEVEN-STAD: a pink playground in every hub town (before the
     import speeltuin                                         # connection pass: its fences come out connected)
     os.environ["GUHS_VERBIND_LATER"] = "1"                   # (the pass below covers its tiles)
@@ -104,6 +106,8 @@ def _main(a):
         return zone6(a)
     if a.zone == "7":   # zone 7: only the Vadswatt map (tools/vadsrijk/zone7)
         return zone7(a)
+    if a.zone == "vasteland":   # 1.11: the placeholder mainland around zone 6/7 (tools/vadsrijk/vasteland; zone 7 first)
+        return vasteland(a)
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(UIT, exist_ok=True)
     t0 = time.time()
@@ -180,6 +184,7 @@ def _main(a):
         zone5(a)          # T-Z5WERELD: and zone 5 LAST (its tiles tx 38..39 keep zone 4's blocks below y 118)
         zone6(a)          # U-Z6WERELD: Het Zijdeland (own tiles tx 51..66, no overlap)
         zone7(a)          # zone 7: Vadswatt (own tiles tx 55..69, tz -39..-26)
+        vasteland(a)      # 1.11: Het Grote Vasteland (every tile outside the zone boxes; eases onto zone 7's real edges)
 
 
 def zone2(a):   # [zone 2] De Splinterpieken: own grid (local), written at world tiles tx 6..15, tz -23..-13 (T-WERELD), POI_Z2.md, Z2WereldPlekken.java
@@ -225,6 +230,13 @@ def zone6(a):   # U-Z6WERELD: Het Zijdeland: own process (its render kit shares 
 
 def zone7(a):   # zone 7: Vadswatt: own process (its kit shares module names), tiles tx 55..69, tz -39..-26 (continent layout)
     cmd = [sys.executable, os.path.join(HIER, "zone7", "maak7.py")]
+    if a.alleen:
+        cmd += ["--alleen", a.alleen]
+    subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def vasteland(a):   # 1.11: Het Grote Vasteland (tools/vadsrijk/vasteland/maak_vl.py; zone 6's blend runs after overgang in main())
+    cmd = [sys.executable, os.path.join(HIER, "vasteland", "maak_vl.py")]
     if a.alleen:
         cmd += ["--alleen", a.alleen]
     subprocess.run(cmd, cwd=ROOT, check=True)
