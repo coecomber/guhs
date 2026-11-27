@@ -49,7 +49,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.loot.Zeldzaamheid;
  * </ul>
  */
 public final class Z6RaidLoot {
-    public static final int LEVEL = 70;
+    public static final int LEVEL = 66;   // 1.11 revamp: the raid is lv 66 (was 70; VASTELAND_REVAMP ronde 1-3)
     public static final String SET = "sterrenzijde";
     public static final List<String> STUKKEN = List.of("sterrenzijde_tulband", "sterrenzijde_mantel", "sterrenzijde_pofbroek", "sterrenzijde_teenslofjes");
     public static final List<Slot> SLOTS = List.of(Slot.HOOFD, Slot.BORST, Slot.BENEN, Slot.VOETEN);

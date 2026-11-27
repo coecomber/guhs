@@ -29,7 +29,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HIER, "..", ".."))
 QDIR = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk", "npc")
-MAX = 70
+MAX = 100   # (1.11: Levels.MAX 70 -> 100)
 
 
 def stap(l):
@@ -82,7 +82,7 @@ ZONES = {
     5: dict(naam="Hoogvads", file="quests_z5.json", doel=60, mob="std",
             gebieden={"z5_buikgangen": (57, 59), "z5_wolkrand": (58, 60), "z5_staartvlakte": (58, 60), "z5_schuilnest": (58, 60)},
             kerker=("Wolkengrot", 58, 60, 60, 60)),
-    6: dict(naam="Het Zijdeland", file="quests_z6.json", doel=69, mob="std",
+    6: dict(naam="Het Zijdeland", file="quests_z6.json", doel=66, mob="std",   # (1.11 revamp: band 60-65, raid lv 66; was 69)
             gebieden={"duinen": (60, 62), "palmenkloven": (62, 64), "zoutvlakte": (64, 66), "ruinedal": (66, 68), "moederoase": (68, 70)},
             kerker=("Zingende Zoutgrot", 64, 66, 66, 67)),
 }
@@ -370,12 +370,12 @@ def hoofd_runs_tabel(kpm, onderweg, runs):
 
 
 def keten_samenvatting(kpm):
-    """X-ZONE1: the chain for 0 / 2 / 5 kills on the way, and where main+side reaches the cap 70."""
+    """X-ZONE1: the chain for 0 / 2 / 5 kills on the way, and where main+side reaches Levels.MAX."""
     w = print
     w("")
     w("### Keten bij 0 / 2 / 5 kills onderweg per quest (uit-level per zone, A = alleen hoofd, B = hoofd + zij + bazen)")
     w("")
-    w("| Kills onderweg | " + " | ".join(f"z{z} A / B" for z in range(1, 7)) + " | B haalt 70 bij |")
+    w("| Kills onderweg | " + " | ".join(f"z{z} A / B" for z in range(1, 7)) + " | B haalt het max-level bij |")
     w("|---|" + "---|" * 7)
     for ow in (0, 2, 5):
         ra, rb = keten(False, 0, kpm, ow), keten(True, 0, kpm, ow)

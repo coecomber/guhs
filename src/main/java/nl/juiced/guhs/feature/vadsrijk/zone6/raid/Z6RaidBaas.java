@@ -46,7 +46,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone3.bazen.Z3Baas;
  * </ul>
  */
 public abstract class Z6RaidBaas extends Z3Baas {
-    public static final int LEVEL = 70;
+    public static final int LEVEL = 66;   // 1.11 revamp: the raid is lv 66 (was 70; VASTELAND_REVAMP ronde 1-3)
     public static final int STERGOUD = 0xFFD86A, STERWIT = 0xE8F0FF, ZAND = 0xF2B48C, SPIEGEL = 0xBFEAFF;
     /** Gametests: a fixed group size (0 = the raid's). */
     public int testN;
@@ -66,10 +66,10 @@ public abstract class Z6RaidBaas extends Z3Baas {
     /** The floor (1-4). */
     public abstract int verdieping();
 
-    /** Base HP at lv 70 for ONE player-equivalent (x {@link Z6Schaal#factor} for the group). */
+    /** Base HP at the raid level (was lv 70, 66 since 1.11) for ONE player-equivalent (x {@link Z6Schaal#factor} for the group). */
     protected abstract double basisHp();
 
-    /** Base hit at lv 70 (x {@link Z6Schaal#schadeFactor}). */
+    /** Base hit at the raid level (x {@link Z6Schaal#schadeFactor}). */
     protected abstract double basisKlap();
 
     /** Is this the floor's real boss (chests, the raid's progress)? The companions/images/clones say false. */

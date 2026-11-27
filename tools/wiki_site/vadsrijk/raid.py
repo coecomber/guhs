@@ -103,8 +103,8 @@ def data(bron):
     it = lambda i, d: bron.t("item.guhs.vr_z6raid_" + i, d)  # noqa: E731
     set_ids = re.findall(r'"(sterrenzijde_[a-z]+)"', loot) or ["sterrenzijde_tulband", "sterrenzijde_mantel", "sterrenzijde_pofbroek", "sterrenzijde_teenslofjes"]
     kist = [
-        dict(soort="set", naam="Sterrenzijde-set (1 stuk)", kans=1.0, nl="zeker, elke clear (eerst een stuk dat je nog niet hebt); Legendarisch, lv 70",
-             en="sure, every clear (a piece you don't have yet first); Legendary, lv 70", items=["z6raid_" + s for s in set_ids]),
+        dict(soort="set", naam="Sterrenzijde-set (1 stuk)", kans=1.0, nl="zeker, elke clear (eerst een stuk dat je nog niet hebt); Legendarisch, lv 66",
+             en="sure, every clear (a piece you don't have yet first); Legendary, lv 66", items=["z6raid_" + s for s in set_ids]),
         dict(soort="wapen", naam="Raidwapen voor jouw klasse", kans=kans["WAPEN"], nl=f"{kans['WAPEN'] * 100:g}%; zeker bij je eerste clear",
              en=f"{kans['WAPEN'] * 100:g}%; sure on your first clear", items=["z6raid_ringbreker", "z6raid_komeetboog", "z6raid_sterrenstaf"]),
         dict(soort="trofee", naam=it("ringreplica", "Ringreplica"), kans=kans["REPLICA"], nl=f"{kans['REPLICA'] * 100:g}%; zeker bij je eerste clear",
@@ -121,7 +121,7 @@ def data(bron):
     ]
     munten = re.search(r"Resultaat\(uit, (\d+) \+ r\.nextInt\((\d+)\)\)", loot)
     klein = re.search(r"Resultaat\(items, (\d+) \+ r\.nextInt\((\d+)\)\)", loot)
-    return dict(naam=bron.t("vadsrijk.z6raid.titel", "De Sterrendovende Toren"), spelers=[2, 10], level=70, verdiepingen=vds, kist=kist,
+    return dict(naam=bron.t("vadsrijk.z6raid.titel", "De Sterrendovende Toren"), spelers=[2, 10], level=66, verdiepingen=vds, kist=kist,
                 munten=[int(munten[1]), int(munten[1]) + int(munten[2])] if munten else [2500, 3500],
                 tussenkist=dict(munten=[int(klein[1]), int(klein[1]) + int(klein[2])] if klein else [700, 1100], setkans=0.30),
                 titels=[bron.t("gui.guhs.titels.naam.z6raid_ringbreker", "Ringbreker"), bron.t("gui.guhs.titels.naam.z6raid_sterrenaansteker", "Sterrenaansteker")],
@@ -196,7 +196,7 @@ def paginas(b):
             f'<h2>{t("Scaling", "Schalen")}</h2>{schaal}{hp}'
             + _loottabel(b, R, P)
             + f'</div><aside class="zij"><div class="kaartje">{_vak(b, R, P)}</div></aside></div></div>{verstopt}')
-    b.schrijf(P, R["naam"], "The Star-Dousing Tower", main, "bazen/index.html", beschrijving=f'{R["naam"]}: de eerste raid van Het Vadsrijk (2-10 spelers, lv 70).')
+    b.schrijf(P, R["naam"], "The Star-Dousing Tower", main, "bazen/index.html", beschrijving=f'{R["naam"]}: de eerste raid van Het Vadsrijk (2-10 spelers, lv 66).')
     # one page per floor
     for i, v in enumerate(R["verdiepingen"]):
         P = f'raid/{v["id"]}.html'

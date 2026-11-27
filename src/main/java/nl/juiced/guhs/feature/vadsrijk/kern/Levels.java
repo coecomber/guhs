@@ -12,9 +12,12 @@ public final class Levels {
     // xp, about as much as 30->50; the zone-4/5 mobs give xp by their level, so that is ~4-6 h over zones 4+5)
     // U-Z6VERHAAL: zone 6 Het Zijdeland (lv 60-70): the cap goes to 70; the same curve simply continues (lv 60->70 = ~190k xp,
     // a bit more than 50->60; zone-6 mobs give xp by their level, the story ~45 % of a level per main step)
-    public static final int MAX = 70;
+    // 1.11 (VASTELAND_REVAMP "Correctie levelplafond"): the cap is 100 as soon as a player enters zone 6 (ZonePoort.plafond); above
+    // 100 only after Keizer-Mika (later). The same curve simply continues to 100 (lv 70->100 = ~0.91M xp, 60->70 was ~0.2M); the mainland's xp pace
+    // (a steeper curve above 70 or less xp per source) is a later balance step, see the 1.11 revamp report.
+    public static final int MAX = 100;
     /** The generic level cap (the same as the class cap). */
-    public static final int MAX_GENERIEK = 70;   // U-Z6VERHAAL: was 60
+    public static final int MAX_GENERIEK = 100;   // U-Z6VERHAAL: was 60; 1.11: was 70
     /** Xp curve scales (1 = the zone-1 curve); tunable separately in the balans config. */
     public static volatile double SCHAAL_KLASSE = 1, SCHAAL_GENERIEK = 1;
 

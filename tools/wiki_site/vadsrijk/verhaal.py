@@ -243,7 +243,7 @@ def verhaal(b):
                       f'<p><a href="zones/zone{zn}.html">{t("Zone page", "Zonepagina")}: {ESC(zonenaam.get(zn, ""))}</a></p>{meer}</div></article>'
                       + verstopt(zn))
         if nr == 2 and b.d.get("raid"):   # U-SITE round 3: the raid closes part II
-            delen += (f'<article class="vh-hoofdstuk" data-zone="6" style="--zk:{zonekleur.get(6, "#e07a5f")}"><div><span class="nr">{t("Zone 6 · raid", "Zone 6 · raid")} &middot; lv 70</span>'
+            delen += (f'<article class="vh-hoofdstuk" data-zone="6" style="--zk:{zonekleur.get(6, "#e07a5f")}"><div><span class="nr">{t("Zone 6 · raid", "Zone 6 · raid")} &middot; lv 66</span>'
                       f'<h3>{ESC(b.d["raid"]["naam"])}</h3>'
                       + p("The tower at the Mother Oasis where the stars were put out: four floors for 2 to 10 players, with the Sand Guard, the Mirror Vizier, the Dimmed Constellations and, on the roof, Duchess Ringeling.",
                           "De toren bij de Moederoase waar de sterren zijn gedoofd: vier verdiepingen voor 2 tot 10 spelers, met de Zandwachter, de Spiegelvizier, de Gedoofde Sterrenbeelden en op het dak Hertogin Ringeling.")

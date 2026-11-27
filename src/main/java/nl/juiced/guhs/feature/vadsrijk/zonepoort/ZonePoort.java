@@ -65,7 +65,7 @@ public final class ZonePoort {
     static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0};
     /**
      * 1.10.2: the top level of each zone (index = zone; 0 = the camp counts as zone 1). The per-player level cap is the top of the
-     * highest zone you ENTERED + {@link #CAP_EXTRA}: zone 1 -> 22, 2 -> 32, 3 -> 52, 4 -> 58, 5 -> 62, 6 -> 70 (= Levels.MAX: no cap).
+     * highest zone you ENTERED + {@link #CAP_EXTRA}: zone 1 -> 22, 2 -> 32, 3 -> 52, 4 -> 58, 5 -> 62; zone 6: none (1.11: cap 100).
      * 1.10.18: +5 -> +2. Zones 4 (50-56) and 5 (56-60) are narrow: with +5 a zone-3 completionist entered zone 4 at its top (55)
      * and walked through zone 5 above its whole range.
      */
@@ -484,12 +484,16 @@ public final class ZonePoort {
     // ---- the soft cap -------------------------------------------------------------------------------------------------------------
 
     /**
-     * The level cap now for this player (0 = none: bypass, or level 70 is allowed). 1.10.2: per player, the top level of the highest
-     * zone he has ENTERED + {@link #CAP_EXTRA} (25 for someone who never set foot in zone 2), whatever the server gate.
+     * The level cap now for this player (0 = none: bypass, or Levels.MAX is allowed). 1.10.2: per player, the top level of the highest
+     * zone he has ENTERED + {@link #CAP_EXTRA} (25 for someone who never set foot in zone 2), whatever the server gate. 1.11
+     * (VASTELAND_REVAMP "Correctie levelplafond"): only zones 1-5; once a player entered zone 6 there is no cap below Levels.MAX (100).
      */
     public static int plafond(ServerPlayer p) {
         if (vrij(p)) {
             return 0;
+        }
+        if (hoogste(p) >= 6) {
+            return 0;   // (1.11: the mainland, cap 100)
         }
         int cap = Math.min(Levels.MAX, TOP[hoogste(p)] + CAP_EXTRA);
         return cap >= Levels.MAX ? 0 : cap;
