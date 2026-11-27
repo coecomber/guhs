@@ -74,10 +74,12 @@ public final class WereldStempel {
     static final int SCAN_PER_TICK = 16_000;
 
     public enum Beleid {
-        ZEE, KAMP_PAD;
+        ZEE, KAMP_PAD,
+        /** 1.11 stapjes (tools/vadsrijk/stapjes.py): only the generated block itself; an added stair only into air/grass on a floor. */
+        STAPJES;
 
         static Beleid van(String s) {
-            return "kamp_pad".equals(s) ? KAMP_PAD : ZEE;
+            return "kamp_pad".equals(s) ? KAMP_PAD : "stapjes".equals(s) ? STAPJES : ZEE;
         }
     }
 
@@ -187,6 +189,9 @@ public final class WereldStempel {
         if (nu.hasBlockEntity()) {
             return Oordeel.BEZET;                         // never a chest, sign, furnace...
         }
+        if (b == Beleid.STAPJES) {                        // a route block that becomes a stair: only while it is still the generated
+            return nu == oud || oud.isAir() && (nu.isAir() || plant(nu)) ? Oordeel.PLAATS : Oordeel.BEZET;   // one; a stair put in
+        }                                                 // front of a step: only into air / grass (see Klus#scan for the floor)
         if (nu == oud || nu.isAir() || plant(nu)) {
             return Oordeel.PLAATS;                        // still the generated block, or air / grass / flowers / leaves
         }
@@ -321,7 +326,11 @@ public final class WereldStempel {
                 level.getChunk(cx, cz);
                 for (int i = van; i < tot; i++) {
                     BlockState nu = level.getBlockState(s.plek(i));
-                    switch (oordeel(s.beleid, nu, s.oud(i), s.nieuw(i))) {
+                    Oordeel o = oordeel(s.beleid, nu, s.oud(i), s.nieuw(i));
+                    if (o == Oordeel.PLAATS && s.beleid == Beleid.STAPJES && !stapjeKan(level, s.plek(i), s.oud(i))) {
+                        o = Oordeel.BEZET;
+                    }
+                    switch (o) {
                         case AL_GOED -> alGoed++;
                         case BEZET -> bezet++;
                         case PLAATS -> {
@@ -331,6 +340,14 @@ public final class WereldStempel {
                     }
                 }
             }
+        }
+
+        /** stapjes: an added stair needs its floor (a player may have dug it out); a block that becomes a stair nothing on top. */
+        private static boolean stapjeKan(ServerLevel level, BlockPos p, BlockState oud) {
+            if (oud.isAir()) {
+                return level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP);
+            }
+            return level.getBlockState(p.above()).isAir();
         }
 
         private boolean schrijfBackup() {

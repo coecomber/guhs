@@ -99,3 +99,46 @@ reached cell, arenas without an exit, airship boarding distances, one-way areas,
   `gradle_slot.sh <tree> runGameTestServer -Pgt=BereikDoelenGameTests` (every `*Plekken` field, NPCs, arenas, spawners,
   airship lines, puzzles, teleport links). Rerun it after changing NPC/POI/quest/link code, then rerun the check.
 - Release bar: main-quest targets and NPCs 100 %, side quests and secrets ~99 %; explain every exception in the NOTITIES.
+
+## 3. Half steps on every built walking route: run, never jump (user rule, 1.11 STAPJES 2026-11-27)
+
+**The rule (the user):** "Always use half slabs, stairs etc. at bridges, building entrances etc., so there is always half a block of
+difference. As a player it feels much better to just run over it than to jump every time and lose all your speed. That holds for
+many places, also retroactively (e.g. the long stone stairs to the Zwamtempel in zone 1)." And: "in plain nature it is of course
+acceptable" (full-block steps stay in nature).
+
+So, on every BUILT or DESIGNATED walkable route (paths and roads, plank walks, bridges and bridge heads, building entrances and
+door thresholds, stairs and staircases, quays and piers, terraces, town squares and streets, tunnels with a built floor):
+- every rise is a **stair block** (half + half) or a **bottom slab** (half): never a full-block step that needs a jump;
+- a long climb is a real staircase (stair blocks), not a stack of full blocks;
+- a bridge head and a raised entrance blend into the ground with a slab or a stair;
+- a 2-block rise on a route is a 2-step stair (a stair on the lower block + the upper block a stair), or it is a wall: then the
+  route goes around it;
+- the stair has the route's material (stone bricks -> stone brick stairs, planks -> their stairs, deepslate, sandstone,
+  copper/brass `vw_messing_trap`, the mod's `*_trap` / `*_plaat`); a dirt path gets wooden trail steps (spruce);
+- 2 air blocks stay free above every step (3 above a stair put on the lower block), doors keep a full block under them.
+
+Natural ground (grass, dirt, rock, sand hillsides, cliffs, forest floor, beaches) keeps its full-block steps.
+
+**How it is guaranteed:** the shared pass `tools/vadsrijk/stapjes.py` runs after the connection/walking passes:
+- `maak_kaart.py` (every `--zone`, also `--alleen`) runs it at the end on every tile written in that run (`stapjes.na_sinds`), after
+  `verbind`/`vrijpad`/`verbind`; `zone3/maak3.py`, `zone4/maak4.py`, `zone5/maak5.py` run it themselves when started directly.
+- It works per tile with an 8-block halo; it is idempotent; it runs the connection pass again on the tiles it changed.
+- It only touches 1-block rises where the higher block is route material that continues on the high side (so curbs, planter rims,
+  wall tops and benches stay), the lower block is route material too (or natural ground at a narrow route head of at most 7 cells:
+  a bridge head, an entrance, a path start), both cells are on the walk network of `bereikcheck.py`
+  (`tools/vadsrijk/_cache/bereikt_vloer.npz`: run `bereikcheck.py` first after building a NEW area, or pass `--zonder-bereik`), and
+  not in a puzzle box. First choice: the higher block becomes a stair (never adds height); else a stair on the lower block (only
+  with 3 free blocks above it, not on an NPC/POI stand spot, and when no other neighbour gets a too-high step).
+- Every change goes into the ledger `tools/vadsrijk/stapjes_log.json`; `python tools/vadsrijk/stapjes.py --patch` turns it into the
+  live stamp patches `data/guhs/vadsrijk/patch/stapjes_<zone>.json` (group `/guhs vadsrijk patch stapjes [--echt]`, beleid
+  `stapjes`: a cell only changes while it still holds the generated block; an added stair only into air on a floor).
+
+### What a generator author must do
+
+1. **Build the steps yourself where you can** (stairs/slabs in the kit): the pass is a safety net, it picks the plain stair.
+2. **Route materials**: a new floor block is a route block when its name has `planks`/`planken`, `brick`/`baksteen`, `tiles`/`tegel`,
+   `polished`/`gepolijst`, `smooth_`, `cut_`, `klinker`, `dirt_path`, ... (`Materialen.soort` in `stapjes.py`). Give a new mod floor
+   block a `<naam>_trap` (and `_plaat`) so the pass can use it, or add it to `FALLBACK`.
+3. **Check**: `python tools/vadsrijk/stapjes.py --droog --rapport` writes `STAPJES_RAPPORT.md` (per zone the steps it would add,
+   the spots, the 2-block rises it only reports). After a regen the dry run should find ~0 new steps.

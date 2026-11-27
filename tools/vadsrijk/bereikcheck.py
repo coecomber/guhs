@@ -1214,6 +1214,10 @@ def main():
              "deco": deco_op_pad(U), "spook": spook_op_rand(U)}
     tellers = schrijf_rapport(U, extra, a.zone)
     os.makedirs(CACHE, exist_ok=True)
+    # 1.11 stapjes: the reached walking cells (x, feet y, z) for tools/vadsrijk/stapjes.py (only steps ON the walk network)
+    fr = U.FR.astype(bool)
+    np.savez_compressed(os.path.join(CACHE, "bereikt_vloer.npz"), x=U.K.x[fr].astype(np.int32), y=U.K.b[fr].astype(np.int16),
+                        z=U.K.z[fr].astype(np.int32))
     with open(os.path.join(CACHE, "bereik.json"), "w", encoding="utf-8") as f:
         json.dump({"doelen": [{k: v for k, v in d.items() if not k.startswith("_")} for d in U.doelen]}, f, default=str)
     print(f"  {os.path.relpath(RAPPORT, ROOT)} ({time.time() - t0:.0f} s)")

@@ -1,6 +1,6 @@
 # BEREIK_RAPPORT: kan een survival-speler overal komen? (W-BEREIK)
 
-**GENERATED** by `python tools/vadsrijk/bereikcheck.py` (2026-11-09 20:20). Global flood over all 1305+ tiles from the start spawn, airship lines, lifts and hatches as edges. Player model and sources: see the docstring of the script.
+**GENERATED** by `python tools/vadsrijk/bereikcheck.py` (2026-11-27 16:55). Global flood over all 1516+ tiles from the start spawn, airship lines, lifts and hatches as edges. Player model and sources: see the docstring of the script.
 
 A target counts as **reached** when a reached stand cell lies within its radius (NPC 3.5 blocks, quest POI 5, area 10, boss 12, spawner = its radius) and height window. "via" = which zone entries reach it (the start reaches everything that is reached).
 
@@ -8,22 +8,29 @@ A target counts as **reached** when a reached stand cell lies within its radius 
 
 | zone | hoofdquest-doelen | zijquest-doelen | NPC's | geheimen/verzamelplekken | baasarena's (deur) | mob-spawners | puzzels | overige plekken |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 24/24 | 40/40 | 52/52 | 61/61 | 1/1 | **318/325** | 7/7 | **308/320** |
-| 2 | 28/28 | 13/13 | 62/62 | 63/63 | - | **50/112** | 7/7 | **420/432** |
-| 3 | 43/43 | 11/11 | 61/61 | 83/83 | 8/8 | **92/147** | 7/7 | **558/565** |
-| 4 | 24/24 | 26/26 | 48/48 | 121/121 | 1/1 | 20/20 | 1/1 | **344/346** |
-| 5 | 23/23 | 28/28 | 50/50 | 36/36 | 3/3 | 21/21 | 1/1 | **406/408** |
-| 6 | 37/37 | **37/38** | 54/54 | **45/47** | 2/2 | 39/39 | - | 420/420 |
+| 1 | 34/34 | 40/40 | 53/53 | **64/66** | 1/1 | **307/314** | 7/7 | **337/357** |
+| 2 | 30/30 | 13/13 | 62/62 | 63/63 | - | **50/112** | 7/7 | **422/434** |
+| 3 | 46/46 | 11/11 | 61/61 | 83/83 | 8/8 | **92/147** | 7/7 | **559/566** |
+| 4 | 26/26 | 26/26 | 48/48 | 121/121 | 1/1 | 20/20 | 1/1 | **345/347** |
+| 5 | 20/20 | 33/33 | 50/50 | 36/36 | 3/3 | 21/21 | 1/1 | **408/410** |
+| 6 | 32/32 | **45/46** | 54/54 | **45/47** | 2/2 | 39/39 | - | 422/422 |
 
 Reached ONLY with a gap jump (1-2 blocks, the hat paths / rooftops): 1 quest/NPC/secret targets: `npc:z2_kasguh`
 
 Runtime-built areas (not in the tiles, not checked here): the guild valley (-12000, 12000), De Verzonken Sterrenwacht (Z6Bouw.sterrenwacht: rooms under the Ruinedal, entered by the hatch link); Raid binnentoren (Z6RaidBouw: the template raid_binnentoren, placed at runtime); Raid binnentoren top (Z6RaidBouw).
 
-Targets outside the map tiles (areas built at runtime, e.g. the guild valley; not checked): `npc:bond_pleinwachter`, `npc:bond_bord_vallei`, `npc:z6raid_zaalwachter`, `arena:z6wezens:astrolabiumwachter`, `arena:z6wezens:glimmertje`, `arena:z6wezens:sterrenguh`, `arena:z6raid:zandwachter`, `arena:z6raid:spiegelvizier`, `arena:z6raid:sterrenbeelden`, `arena:z6raid:ringeling`, `mobs:kern:proeftuin_oost`, `mobs:kern:proeftuin_west`, `mobs:z6wezens:kerker_ingang#dover`, `mobs:z6wezens:kerker_ingang#wachter`, `mobs:z6wezens:kerker_kaarten#dover`, `mobs:z6wezens:kerker_kaarten#ring`, `mobs:z6wezens:kerker_kaarten#ster`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.aantal_bomen`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.arena_boormeester_straal`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.arena_spiegelzucht_straal`, `plek:zone6.verhaal.Z6VerhaalPlekken.TOREN_TOP`, `plek:zone6.wereld.Z6WereldPlekken.ALLE.raid_toren_binnen`, `plek:zone6.wereld.Z6WereldPlekken.ALLE.toren_top`, `plek:zone6.wezens.Z6WezensPlekken.KERKER_AANKOMST`, `plek:zone6.wezens.Z6WezensPlekken.KERKER_UITGANG`, `plek:zone6.wezens.Z6WezensPlekken.INGANGSHAL`, `plek:zone6.wezens.Z6WezensPlekken.RINGENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.KAARTENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.VUURSCHALENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.KOEPEL`
+Targets outside the map tiles (areas built at runtime, e.g. the guild valley; not checked): `npc:bond_pleinwachter`, `npc:bond_bord_vallei`, `npc:z6raid_zaalwachter`, `arena:z6wezens:astrolabiumwachter`, `arena:z6wezens:glimmertje`, `arena:z6wezens:sterrenguh`, `arena:z6raid:zandwachter`, `arena:z6raid:spiegelvizier`, `arena:z6raid:sterrenbeelden`, `arena:z6raid:ringeling`, `mobs:kern:proeftuin_oost`, `mobs:kern:proeftuin_west`, `mobs:z6wezens:kerker_ingang#dover`, `mobs:z6wezens:kerker_ingang#wachter`, `mobs:z6wezens:kerker_kaarten#dover`, `mobs:z6wezens:kerker_kaarten#ring`, `mobs:z6wezens:kerker_kaarten#ster`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.arena_boormeester_straal`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.arena_spiegelzucht_straal`, `plek:zone2.wereld.Z2WereldPlekken.ALLE.aantal_bomen`, `plek:zone6.verhaal.Z6VerhaalPlekken.TOREN_TOP`, `plek:zone6.wereld.Z6WereldPlekken.ALLE.toren_top`, `plek:zone6.wereld.Z6WereldPlekken.ALLE.raid_toren_binnen`, `plek:zone6.wezens.Z6WezensPlekken.KERKER_AANKOMST`, `plek:zone6.wezens.Z6WezensPlekken.KERKER_UITGANG`, `plek:zone6.wezens.Z6WezensPlekken.INGANGSHAL`, `plek:zone6.wezens.Z6WezensPlekken.RINGENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.KAARTENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.VUURSCHALENZAAL`, `plek:zone6.wezens.Z6WezensPlekken.KOEPEL`
 
 Quest targets the game cannot place (no NPC/POI with that id): 0
 
 ## Zone 1 - Zwamzoet + Knuffelkamp
+
+### Niet bereikt: geheimen/verzamelplekken (2)
+
+| doel | plek | dichtstbijzijnde bereikte cel (afstand) | quests |
+|---|---|---|---|
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bloemenwei.max` | -639, 100, 1067 | -639, 87, 1065 (13.2) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bloemenwei.min` | -665, 72, 1041 | -672, 77, 1039 (8.8) |  |
 
 ### Niet bereikt: mob-spawners (7)
 
@@ -37,13 +44,21 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | `mobs:wezens:druipgrotten_schacht_richel_3#knaag` | -483, 68, -477 | -466, 44, -476 (29.4) |  |
 | `mobs:wezens:druipgrotten_schacht_richel_4#kristalklodder` | -507, 81, -476 | -519, 87, -468 (15.6) |  |
 
-### Niet bereikt: overige plekken (12)
+### Niet bereikt: overige plekken (20)
 
 | doel | plek | dichtstbijzijnde bereikte cel (afstand) | quests |
 |---|---|---|---|
 | `plek:bazen.BazenPlekken.K2_HINTS.2` | 334, 157, -446 | 334, 152, -446 (5.0) |  |
 | `plek:bazen.BazenPlekken.K2_HINTS.3` | 326, 157, -446 | 326, 152, -446 (5.0) |  |
-| `plek:wereld.WereldPlekken.ALLE.deur_zwamtempel.max` | 336, 175, -392 | 336, 152, -391 (23.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bijenhofje.max` | -619, 100, 1082 | -619, 88, 1082 (11.5) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bijenhofje.min` | -633, 72, 1072 | -638, 76, 1082 (11.9) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bosje.max` | -570, 100, 1008 | -571, 86, 1008 (14.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_bosje.min` | -602, 72, 980 | -602, 86, 980 (14.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_groeve.max` | -636, 100, 1012 | -639, 91, 1008 (10.3) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_groeve.min` | -668, 72, 980 | -668, 63, 980 (9.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_visvijver.max` | -574, 100, 1078 | -574, 87, 1078 (13.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.ambacht_visvijver.min` | -594, 72, 1066 | -591, 84, 1070 (13.0) |  |
+| `plek:wereld.WereldPlekken.ALLE.deur_zwamtempel.max` | 336, 175, -392 | 336, 152, -393 (23.0) |  |
 | `plek:wereld.WereldPlekken.ALLE.druipschacht_balkon` | -500, 85, -487 | -511, 89, -495 (14.2) |  |
 | `plek:wereld.WereldPlekken.ALLE.druipschacht_bodem` | -496, 32, -487 | -476, 44, -496 (25.0) |  |
 | `plek:wereld.WereldPlekken.ALLE.druipschacht_meer` | -495, 31, -477 | -471, 43, -488 (29.0) |  |
@@ -111,14 +126,14 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | `mobs:z2wezens:knuffelmeer_3_ijspuffer` | 457, 140, -1074 | 463, 114, -1068 (27.3) |  |
 | `mobs:z2wezens:knuffelmeer_4_ijspuffer` | 464, 140, -1051 | 464, 114, -1064 (29.1) |  |
 | `mobs:z2wezens:knuffelmeer_6_schotsbijter` | 455, 140, -909 | 461, 129, -929 (23.4) |  |
-| `mobs:z2wezens:knuffelmeer_7_versteende_wacht` | 456, 140, -874 | 468, 100, -879 (42.1) |  |
+| `mobs:z2wezens:knuffelmeer_7_versteende_wacht` | 456, 140, -874 | 469, 100, -874 (42.1) |  |
 | `mobs:z2wezens:knuffelmeer_8_ijspuffer` | 489, 140, -1117 | 493, 114, -1122 (26.8) |  |
 | `mobs:z2wezens:knuffelmeer_9_schotsbijter` | 492, 140, -1101 | 477, 115, -1106 (29.6) |  |
 | `mobs:z2wezens:splinterkloof_0_kloofgier` | 488, 140, -1413 | 509, 125, -1400 (28.9) |  |
 | `mobs:z2wezens:splinterkloof_16_kristalspin` | 666, 140, -1197 | 662, 123, -1186 (20.6) |  |
 | `mobs:z2wezens:splinterkloof_17_mika_mijnwerker` | 718, 140, -1399 | 719, 123, -1399 (17.0) |  |
 | `mobs:z2wezens:splinterkloof_18_kloofgier` | 699, 140, -1340 | 694, 125, -1342 (15.9) |  |
-| `mobs:z2wezens:splinterkloof_24_kristalspin` | 801, 140, -1301 | 792, 157, -1297 (19.6) |  |
+| `mobs:z2wezens:splinterkloof_24_kristalspin` | 801, 140, -1301 | 790, 156, -1298 (19.6) |  |
 | `mobs:z2wezens:splinterkloof_25_kloofgier` | 819, 140, -1273 | 810, 158, -1266 (21.3) |  |
 | `mobs:z2wezens:splinterkloof_27_kloofgier` | 859, 140, -1322 | 859, 176, -1322 (36.0) |  |
 | `mobs:z2wezens:splinterkloof_28_mika_boorder` | 905, 140, -1348 | 921, 160, -1348 (25.6) |  |
@@ -133,7 +148,7 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.galmwolf_naald` | 886, 146, -1014 | 898, 125, -1019 (24.7) |  |
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.gondel_berg_kabel` | 886, 159, -1134 | 886, 151, -1134 (8.0) |  |
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.gondel_kabel_berg` | 886, 159, -1134 | 886, 151, -1134 (8.0) |  |
-| `plek:zone2.wereld.Z2WereldPlekken.ALLE.ijsval_1` | 544, 66, -1181 | 545, 66, -1192 (11.0) |  |
+| `plek:zone2.wereld.Z2WereldPlekken.ALLE.ijsval_1` | 544, 66, -1181 | 544, 65, -1192 (11.0) |  |
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.ijsval_2` | 774, 66, -1182 | 770, 67, -1190 (9.0) |  |
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.ijsval_4` | 884, 66, -1214 | 886, 67, -1210 (4.6) |  |
 | `plek:zone2.wereld.Z2WereldPlekken.ALLE.klokkentoren_top` | 704, 126, -1062 | 704, 91, -1062 (35.0) |  |
@@ -185,7 +200,7 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | `mobs:z3wezens:wortelvelden_111_rotzwijn` | 1606, 80, -608 | 1607, 63, -609 (17.1) |  |
 | `mobs:z3wezens:wortelvelden_112_wortelslang` | 1605, 80, -586 | 1605, 63, -586 (17.0) |  |
 | `mobs:z3wezens:wortelvelden_113_mika_schimmelboer` | 1614, 80, -569 | 1614, 63, -569 (17.0) |  |
-| `mobs:z3wezens:wortelvelden_114_wortelslang` | 1609, 80, -540 | 1607, 68, -537 (12.5) |  |
+| `mobs:z3wezens:wortelvelden_114_wortelslang` | 1609, 80, -540 | 1606, 68, -538 (12.5) |  |
 | `mobs:z3wezens:wortelvelden_72_mika_schimmelboer` | 1206, 80, -652 | 1206, 63, -652 (17.0) |  |
 | `mobs:z3wezens:wortelvelden_73_rotzwijn` | 1205, 80, -640 | 1205, 63, -640 (17.0) |  |
 | `mobs:z3wezens:wortelvelden_74_mika_schimmelboer` | 1194, 80, -613 | 1194, 63, -613 (17.0) |  |
@@ -209,9 +224,9 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | doel | plek | dichtstbijzijnde bereikte cel (afstand) | quests |
 |---|---|---|---|
 | `plek:zone3.bazen.Z3BazenPlekken.ADERLOOP_A` | 1294, 29, -564 | 1303, 29, -564 (9.0) |  |
-| `plek:zone3.bazen.Z3BazenPlekken.ROOF_ZIT_2` | 1530, 200, -587 | 1526, 199, -588 (4.2) |  |
+| `plek:zone3.bazen.Z3BazenPlekken.ROOF_ZIT_2` | 1530, 200, -587 | 1526, 199, -586 (4.2) |  |
 | `plek:zone3.wereld.Z3WereldPlekken.ALLE.ei` | 1404, 26, -576 | 1406, 21, -574 (5.7) |  |
-| `plek:zone3.wereld.Z3WereldPlekken.ALLE.kruinroofvogel_zit_2` | 1530, 200, -587 | 1526, 199, -588 (4.2) |  |
+| `plek:zone3.wereld.Z3WereldPlekken.ALLE.kruinroofvogel_zit_2` | 1530, 200, -587 | 1526, 199, -586 (4.2) |  |
 | `plek:zone3.wereld.Z3WereldPlekken.ALLE.piepvel_kooi_3` | 1396, 67, -584 | 1396, 61, -584 (6.0) |  |
 | `plek:zone3.wereld.Z3WereldPlekken.ALLE.piepvel_kooi_4` | 1411, 69, -584 | 1411, 61, -584 (8.0) |  |
 | `plek:zone3.wezens.Z3WezensPlekken.HOLEN.de_harsreus` | 1409, 218, -595 | 1407, 213, -593 (5.3) |  |
@@ -264,14 +279,14 @@ Quest targets the game cannot place (no NPC/POI with that id): 0
 | `z3bazen:kruinroofvogel` | 1288, 229, -549 | 1857 (1507) | **339** bv. (1237, 201, -530) | ja |
 | `z3bazen:taleggio` | 1609, 160, -782 | 720 (704) | **13** bv. (1602, 177, -826) | ja |
 | `z3bazen:brokkel` | 1609, 160, -782 | 792 (689) | **103** bv. (1642, 201, -873) | ja |
-| `z3bazen:roquefort` | 1609, 160, -782 | 1000 (822) | **201** bv. (1677, 232, -826) | **NEE** (1646, 224, -799) |
+| `z3bazen:roquefort` | 1609, 160, -782 | 1000 (822) | **181** bv. (1677, 232, -826) | **NEE** (1646, 224, -799) |
 | `z3bazen:piepvel` | 1405, 61, -590 | 2010 (770) | **1126** bv. (1389, 75, -581) | ja |
 | `z3bazen:wortelwurger` | 1327, 31, -576 | 1345 (1009) | **336** bv. (1399, 21, -454) | ja |
 | `z3bazen:nestwachter` | 1327, 31, -576 | 1253 (1009) | **244** bv. (1478, 34, -497) | ja |
 | `z3bazen:bleu` | 1327, 31, -576 | 1529 (1257) | **272** bv. (1495, 34, -565) | ja |
 | `z3bazen:vahoegnir` | 1396, 293, -587 | 2690 (2353) | **302** bv. (1382, 303, -576) | ja |
 | `z3imker:mika_imker` | 1457, 157, -565 | 509 (509) | **199** bv. (1450, 155, -577) | ja |
-| `z4bazen:zeeslurf` | 2185, 65, -585 | 3013 (2800) | **207** bv. (2162, 48, -565) | ja |
+| `z4bazen:zeeslurf` | 2185, 65, -585 | 3282 (2801) | **474** bv. (2162, 48, -565) | ja |
 | `z4bazen:vliegervanger` | 2165, 67, -700 | 431 (363) | **6** bv. (2154, 79, -704) | ja |
 | `z5wezens:zilverstaart` | 2587, 167, -520 | 1538 (797) | **741** bv. (2586, 172, -520) | ja |
 | `z5wezens:gorgonzola` | 2780, 166, -520 | 503 (503) | 0 | ja |
@@ -287,13 +302,13 @@ Boarding geometry belongs to slice w-schepen; this only reports.
 | lijn | haven | pier (bereikt?) | dichtste cel bij het schip | afstand oog-romp |
 |---|---|---|---|---|
 | kamp_z1 | `haven_kamp_z1_vertrek` | -229, 87, 1008 (ja) | (-228, 85, 1011) | 2.0 |
-| kamp_z1 | `haven_z1_kamp_vertrek` | 30, 65, 470 (ja) | (13, 63, 467) | 0.4 |
+| kamp_z1 | `haven_z1_kamp_vertrek` | 30, 65, 470 (ja) | (14, 63, 467) | 0.4 |
 | z1_z2 | `haven_z1_z2_vertrek` | 150, 127, -657 (ja) | (147, 127, -657) | 3.0 |
 | z1_z2 | `haven_z2_z1_vertrek` | 704, 91, -880 (ja) | (701, 91, -880) | 3.0 |
-| z2_z3 | `haven_z2_z3_vertrek` | 984, 117, -856 (ja) | (984, 117, -859) | 3.0 |
-| z2_z3 | `haven_z3_z2_vertrek` | 1186, 167, -602 (ja) | (1185, 165, -604) | 2.0 |
+| z2_z3 | `haven_z2_z3_vertrek` | 984, 117, -856 (ja) | (984, 117, -857) | 3.0 |
+| z2_z3 | `haven_z3_z2_vertrek` | 1186, 167, -602 (ja) | (1185, 165, -603) | 2.0 |
 | z3_z4 | `haven_z3_z4_vertrek` | 1622, 167, -485 (ja) | (1623, 165, -484) | 2.0 |
-| z3_z4 | `haven_z4_z3_vertrek` | 1791, 71, -470 (ja) | (1791, 71, -471) | 3.0 |
+| z3_z4 | `haven_z4_z3_vertrek` | 1791, 71, -470 (ja) | (1791, 71, -473) | 3.0 |
 | z4_z5 | `haven_z4_z5_vertrek` | 2524, 73, -565 (ja) | (2524, 73, -567) | 3.0 |
 | z4_z5 | `haven_z5_z4_vertrek` | 2630, 217, -352 (ja) | (2629, 217, -352) | 3.0 |
 | z5_z6 | `haven_z5_z6_vertrek` | 2966, 210, -520 (ja) | (2966, 210, -521) | 3.0 |
@@ -355,7 +370,7 @@ Boarding geometry belongs to slice w-schepen; this only reports.
 
 ## Eenrichtingsgebieden (bereikt, maar geen weg terug naar een zone-ingang; >= 6 kolommen)
 
-133 groepen. De grootste 60:
+135 groepen. De grootste 60:
 
 | plek (laagste) | kolommen | y | water | onder de kaart |
 |---|---|---|---|---|
@@ -386,6 +401,7 @@ Boarding geometry belongs to slice w-schepen; this only reports.
 | 1337, 81, -644 | 67 | 81..84 |  |  |
 | 1280, 215, -648 | 66 | 215..220 |  |  |
 | 1402, 204, -610 | 66 | 204..210 |  |  |
+| 4429, 69, -1241 | 58 | 69..73 |  |  |
 | 393, 112, -601 | 52 | 112..137 |  |  |
 | 720, 94, -1041 | 41 | 94..96 |  |  |
 | 2606, 225, -568 | 37 | 225..225 |  |  |
@@ -414,7 +430,6 @@ Boarding geometry belongs to slice w-schepen; this only reports.
 | 22, 93, -647 | 22 | 93..104 |  |  |
 | 1401, 159, -611 | 22 | 159..165 |  |  |
 | 1689, 211, -817 | 22 | 211..218 |  |  |
-| 1691, 218, -810 | 22 | 218..219 |  |  |
 | 465, 97, -401 | 21 | 97..98 |  |  |
 | 642, 95, -1060 | 21 | 95..98 |  |  |
 | 700, 95, -1118 | 21 | 95..98 |  |  |
@@ -422,17 +437,17 @@ Boarding geometry belongs to slice w-schepen; this only reports.
 
 ## Deuren
 
-- ok (beide kanten open en bereikt): 196
-- ijzeren (nep/op slot) deuren: 33
+- ok (beide kanten open en bereikt): 200
+- ijzeren (nep/op slot) deuren: 1738
 - deur tegen een muur / zonder binnenkant (houten deur, nep): 0
 - deur bereikt maar de binnenkant niet: 0
 - deur naast een bereikte straat maar zelf niet bereikbaar: 0
 
 
-## Lantaarns/kettingen op looplijnen (95)
+## Lantaarns/kettingen op looplijnen (132)
 
 Blocking deco standing on a walked floor (2+ walked neighbours at that height) or hanging at head height over a walked floor.
-per zone: zone 1: 40, zone 2: 19, zone 3: 15, zone 5: 16, zone 6: 5
+per zone: zone 1: 40, zone 2: 19, zone 3: 15, zone 5: 16, zone 6: 42
 
 - -1, 64, -26 `lantern` staat
 - -19, 175, -51 `lantern` staat
@@ -500,9 +515,9 @@ per zone: zone 1: 40, zone 2: 19, zone 3: 15, zone 5: 16, zone 6: 5
 - 1400, 97, -550 `lantern` staat
 - 1400, 115, -550 `lantern` staat
 - 1400, 151, -550 `lantern` staat
-- 1469, 232, -636 `lantern` staat
 - 1413, 168, -578 `iron_chain` hangt
 - 1413, 234, -578 `iron_chain` hangt
+- 1469, 232, -636 `lantern` staat
 - 1467, 158, -567 `iron_chain` hangt
 - 1467, 158, -563 `iron_chain` hangt
 - 1412, 168, -574 `iron_chain` hangt
@@ -529,6 +544,43 @@ per zone: zone 1: 40, zone 2: 19, zone 3: 15, zone 5: 16, zone 6: 5
 - 3426, 74, -686 `iron_chain` hangt
 - 3414, 89, -741 `iron_chain` hangt
 - 3487, 107, -674 `messing_lantaarn` staat
+- 3677, 66, -1807 `copper_lantern` hangt
+- 3673, 66, -1805 `copper_lantern` hangt
+- 3832, 64, -1227 `copper_lantern` staat
+- 3832, 64, -1217 `copper_lantern` staat
+- 3834, 68, -1230 `copper_chain` hangt
+- 3835, 67, -1471 `copper_lantern` staat
+- 3793, 67, -1438 `copper_lantern` staat
+- 3835, 67, -1481 `copper_lantern` staat
+- 3848, 64, -1227 `copper_lantern` staat
+- 3848, 64, -1217 `copper_lantern` staat
+- 3845, 66, -1224 `copper_chain` staat
+- 3845, 67, -1228 `copper_chain` hangt
+- 3845, 67, -1227 `copper_chain` hangt
+- 3845, 67, -1226 `copper_chain` hangt
+- 3845, 67, -1471 `copper_lantern` staat
+- 3886, 67, -1438 `copper_lantern` staat
+- 3845, 67, -1481 `copper_lantern` staat
+- 3936, 109, -1384 `copper_chain` hangt
+- 3937, 109, -1384 `copper_chain` hangt
+- 3935, 109, -1383 `copper_chain` hangt
+- 3936, 109, -1383 `copper_chain` hangt
+- 3934, 109, -1382 `copper_chain` hangt
+- 3935, 109, -1382 `copper_chain` hangt
+- 3934, 109, -1381 `copper_chain` hangt
+- 3929, 109, -1377 `copper_chain` hangt
+- 3928, 109, -1376 `copper_chain` hangt
+- 3929, 109, -1376 `copper_chain` hangt
+- 3926, 109, -1375 `copper_chain` hangt
+- 3927, 109, -1375 `copper_chain` hangt
+- 3928, 109, -1375 `copper_chain` hangt
+- 3925, 109, -1374 `copper_chain` hangt
+- 3926, 109, -1374 `copper_chain` hangt
+- 3924, 109, -1373 `copper_chain` hangt
+- 3925, 109, -1373 `copper_chain` hangt
+- 3924, 109, -1372 `copper_chain` staat
+- 4074, 65, -1224 `copper_lantern` staat
+- 4208, 66, -1315 `copper_lantern` hangt
 
 ## Spookrelingen: gouden kaarsenrand (geen botsing) op een looprand (0)
 

@@ -249,3 +249,5 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # U-HEKKEN: connection pass
     import verbind
     verbind.na_sinds(_t_verbind)
+    import stapjes                                     # 1.11 STAPJES: half steps on the walking routes (+ verbind again)
+    stapjes.na_sinds(_t_verbind)
