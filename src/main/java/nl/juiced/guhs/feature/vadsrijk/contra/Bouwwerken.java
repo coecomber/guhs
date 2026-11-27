@@ -131,6 +131,8 @@ public final class Bouwwerken {
             case BUBBELBATTERIJEN -> batterijen(v, be);
             case VADSSCHROEF -> vadsschroef(v);
             case STOOMCARROUSEL -> carrousel(v);
+            case VADSSCHIP -> {
+            }
             case GUHRAD -> v.blok(0, 0, -4, 0, 0, -6, CUB).blok(-1, -1, -6, 1, 1, -6, GOUD);
         }
         v.wis(0, 0, 0);

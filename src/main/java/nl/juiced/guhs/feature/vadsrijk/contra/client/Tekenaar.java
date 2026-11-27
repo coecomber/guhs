@@ -59,7 +59,12 @@ final class Tekenaar {
     final float afstand;
 
     Tekenaar(float yaw, int licht, float afstand) {
-        this.nu = new Matrix4f().translate(0.5f, 0, 0.5f).rotateY((float) Math.toRadians(yaw));
+        this(yaw, licht, afstand, true);
+    }
+
+    /** {@code blokMidden}: the origin is the bottom centre of a block (block entities); false: the pose's origin (entities). */
+    Tekenaar(float yaw, int licht, float afstand, boolean blokMidden) {
+        this.nu = (blokMidden ? new Matrix4f().translate(0.5f, 0, 0.5f) : new Matrix4f()).rotateY((float) Math.toRadians(yaw));
         this.licht = licht;
         this.afstand = afstand;
     }

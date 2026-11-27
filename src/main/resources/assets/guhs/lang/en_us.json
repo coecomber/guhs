@@ -49324,5 +49324,13 @@
   "vadsrijk.contra.soort.stoomcarrousel": "De Stoomcarrousel",
   "vadsrijk.contra.cmd.vadswatt": "Vadswatt: %s van de %s contrapties nieuw neergezet (de rest stond er al).",
   "vadsrijk.contra.cmd.geen_rijk": "Het Vadsrijk is er niet (geen Vadsrijk-wereld geladen).",
-  "vadsrijk.contra.soort.guhrad": "Het Reuzen-Guhrad"
+  "vadsrijk.contra.soort.guhrad": "Het Reuzen-Guhrad",
+  "entity.guhs.vw_vadsschip": "Het Vadsschip",
+  "vadsrijk.contra.schip.teaser.0": "Binnenkort varen we naar verre landen, njeg!",
+  "vadsrijk.contra.schip.teaser.1": "Kapitein Stoomsnor: 'De vadsketel moet nog even warm draaien. Straks varen we naar verre landen!'",
+  "vadsrijk.contra.schip.teaser.2": "Het Vadsschip maakt alleen nog proefvaartjes. Verre landen? Binnenkort, vahoeg!",
+  "vadsrijk.contra.schip.vanboord": "Iedereen van boord! Het Vadsschip gaat op proefvaart. Tot straks!",
+  "vadsrijk.contra.cmd.schip.vertrek": "Het Vadsschip toetert en vertrekt!",
+  "vadsrijk.contra.cmd.schip.interval": "Het Vadsschip vaart nu elke %s seconden uit.",
+  "vadsrijk.contra.soort.vadsschip": "Het Vadsschip (ligplaats)"
 }

@@ -22,7 +22,9 @@ public enum ContraSoort implements StringRepresentable {
     VADSSCHROEF(-4, -4, -23, 9, 22, 2, 160),
     STOOMCARROUSEL(-11, -1, -11, 11, 17, 11, 128),
     /** Extra: het reuzen-Guhrad on the Centrale (anchor = the hub). */
-    GUHRAD(-24, -24, -7, 24, 24, 4, 256);
+    GUHRAD(-24, -24, -7, 24, 24, 4, 256),
+    /** Het Vadsschip's berth: the anchor only keeps the ship entity (schip.Vadsschip); it draws nothing itself. */
+    VADSSCHIP(-6, -4, -20, 6, 12, 20, 64);
 
     public final int x0, y0, z0, x1, y1, z1;
     /** Draw distance in blocks (the client also needs the chunk to be within its render distance). */

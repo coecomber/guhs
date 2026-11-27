@@ -62,4 +62,15 @@ public class ContraBlok extends BaseEntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ContraBlokEntity(pos, state);
     }
+
+    /** Only the Vadsschip's berth ticks (server): it keeps its ship alive. Every other machine never ticks. */
+    @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level,
+            BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (level.isClientSide() || state.getValue(SOORT) != ContraSoort.VADSSCHIP) {
+            return null;
+        }
+        return createTickerHelper(type, Contrapties.BE.get(), nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen::ankerTik);
+    }
 }
