@@ -15,7 +15,8 @@ import nl.juiced.guhs.feature.vadsrijk.contra.Voxels;
  * so the tubs swap places. One tub carries a little boat with a guh. The pylon at x-7 is the frame.
  */
 final class RaderliftModel extends Model {
-    private static final float AS_X = -7f, AS_Y = 7.5f, ARM = 7f, RUST = 30f, DRAAI = 12f;
+    private static final float AS_X = -7f, AS_Y = nl.juiced.guhs.feature.vadsrijk.contra.Bouwwerken.LIFT_AS_Y,
+            ARM = nl.juiced.guhs.feature.vadsrijk.contra.Bouwwerken.LIFT_ARM, RUST = 30f, DRAAI = 12f;
     private static final float[] ARM_X = {-5.25f, 4.75f};
     private Mesh arm, as, bak, boot;
 
@@ -25,14 +26,14 @@ final class RaderliftModel extends Model {
         // one curved arm (both ends) in the YZ plane, half a block thick, with a gold hub
         for (int kant = -1; kant <= 1; kant += 2) {
             double px = 0, pz = 0;
-            for (int i = 1; i <= 28; i++) {
-                double u = i / 28.0, r = 14 * u, a = Math.toRadians(28 * Math.sin(Math.PI * u)) * kant;
+            for (int i = 1; i <= 30; i++) {
+                double u = i / 30.0, r = 15 * u, a = Math.toRadians(28 * Math.sin(Math.PI * u)) * kant;
                 double y = kant * r * Math.cos(a), z = r * Math.sin(a);
                 v.lijn(0.5, px, pz, 0.5, y, z, 0, CU);
                 px = y;
                 pz = z;
             }
-            v.ringX(0, 0, kant * 14, 0, 0, 1.6, GOUD);
+            v.ringX(0, 0, kant * 15, 0, 0, 1.6, GOUD);
         }
         v.ringX(0, 0, 0, 0, 0, 4.2, GOUD).ringX(0, 0, 0, 0, 0, 2.5, CUB);
         arm = Mesh.bouwer().voxels(v, 0.5f, 0.5f, 0, 0).klaar();

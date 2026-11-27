@@ -9,15 +9,15 @@ import nl.juiced.guhs.feature.vadsrijk.contra.Voxels;
 
 /**
  * 13 De Poortwachter: a giant friendly guh automaton knee-deep in the canal by the Zuidpoort. Legs and barrel torso are the frame;
- * moving: the big pink head (turns to the player near him, blinks, breathes), the +x arm turning the bridge crank (8 s of
- * cranking every 45 s; +x = east at facing south, toward the Zuidpoort bridge), the -x arm holding up a swinging lantern and
- * waving at a player who comes close, a glowing chest core. Anchor = feet level on the plinth, the water reaches his knees.
+ * moving: the big pink head (turns to the player near him, blinks, breathes), his right arm (-x at facing south) turning the
+ * crank of the bridge winch on the pier west of him (8 s of cranking every 45 s), the left arm holding up a swinging lantern
+ * and waving at a player who comes close, a glowing chest core. Anchor = the canal's top water block; the water reaches his knees.
  */
 final class PoortwachterModel extends Model {
-    private static final float NEK_Y = 15f;
-    /** Crank side (+x: toward the bridge east of him at facing south) and lantern side (-x). */
-    private static final float[] SCHOUDER_R = {3.9f, 12.2f, 0}, SCHOUDER_L = {-3.9f, 12.2f, 0};
-    private static final float[] SLINGER = {8.6f, 11f, 0f};
+    private static final float NEK_Y = 14f;
+    /** Crank side (-x: his right hand, toward the bridge winch on the pier west of him) and lantern side (+x). */
+    private static final float[] SCHOUDER_R = {-3.9f, 11.2f, 0}, SCHOUDER_L = {3.9f, 11.2f, 0};
+    private static final float[] SLINGER = {-8.6f, 10f, 0f};
     private static final float CYCLUS = 45f, DRAAIEN = 8f;
     private Mesh hoofd, ogen, leden, arm, gewricht, slinger, lantaarn;
 
@@ -118,17 +118,17 @@ final class PoortwachterModel extends Model {
         int ronde = (int) Math.floor(tt / CYCLUS);
         float slag = ronde * 720f + 720f * zacht(fase / DRAAIEN);
         float c = (float) Math.toRadians(slag);
-        float[] hand = {SLINGER[0] - 0.9f, SLINGER[1] + 1.6f * (float) Math.sin(c), SLINGER[2] + 1.6f * (float) Math.cos(c)};
+        float[] hand = {SLINGER[0] + 0.9f, SLINGER[1] + 1.6f * (float) Math.sin(c), SLINGER[2] + 1.6f * (float) Math.cos(c)};
         t.push().zet(SLINGER[0], SLINGER[1], SLINGER[2]).draaiX(-slag).deel(slinger).pop();
-        float[] elR = {(SCHOUDER_R[0] + hand[0]) / 2 + 0.4f, (SCHOUDER_R[1] + hand[1]) / 2 - 1.6f, (SCHOUDER_R[2] + hand[2]) / 2 + 1.0f};
+        float[] elR = {(SCHOUDER_R[0] + hand[0]) / 2 - 0.4f, (SCHOUDER_R[1] + hand[1]) / 2 - 1.6f, (SCHOUDER_R[2] + hand[2]) / 2 + 1.0f};
         t.push().zet(SCHOUDER_R[0], SCHOUDER_R[1], SCHOUDER_R[2]).deel(gewricht).pop();
         lid(t, SCHOUDER_R, elR);
         lid(t, elR, hand);
         // ---- left arm: lantern up, waving when a player is close ----
         boolean zwaai = hor < 24 && (tt % 14f) < 3.2f;
         float zw = zwaai ? (float) Math.sin((tt % 14f) * 7f) : 0;
-        float[] handL = {-6.6f - zw * 1.3f, 17.2f + (zwaai ? 1.2f : 0) + adem, 1.4f};
-        float[] elL = {-6.2f, 13.6f, 1.2f};
+        float[] handL = {6.6f + zw * 1.3f, 16.2f + (zwaai ? 1.2f : 0) + adem, 1.4f};
+        float[] elL = {6.2f, 12.6f, 1.2f};
         t.push().zet(SCHOUDER_L[0], SCHOUDER_L[1], SCHOUDER_L[2]).deel(gewricht).pop();
         lid(t, SCHOUDER_L, elL);
         lid(t, elL, handL);
@@ -139,8 +139,8 @@ final class PoortwachterModel extends Model {
         t.halo(lx, ly, handL[2], 2.2f, alfa(0xFFFFC060, 0.55f));
         // ---- chest core ----
         float puls = 0.7f + 0.3f * (float) Math.sin(tt * 2.4f);
-        t.halo(0, 9.5f, 2.6f, 2.0f * puls, alfa(VADS, 0.7f));
-        t.blokje(0, 9.5f, 2.2f, 0.6f * puls, alfa(VADS_WIT, 0.6f));
+        t.halo(0, 8.5f, 2.6f, 2.0f * puls, alfa(VADS, 0.7f));
+        t.blokje(0, 8.5f, 2.2f, 0.6f * puls, alfa(VADS_WIT, 0.6f));
     }
 
     @Override
@@ -157,7 +157,7 @@ final class PoortwachterModel extends Model {
         }
         if (level.getRandom().nextFloat() < 0.2f) {
             int kant = level.getRandom().nextBoolean() ? 2 : -2;
-            Vec3 w = s.wereld(kant + (level.getRandom().nextFloat() - 0.5f) * 3, 3.0f, (level.getRandom().nextFloat() - 0.5f) * 3);
+            Vec3 w = s.wereld(kant + (level.getRandom().nextFloat() - 0.5f) * 3, 1.0f, (level.getRandom().nextFloat() - 0.5f) * 3);
             level.addParticle(ParticleTypes.SPLASH, w.x, w.y, w.z, 0, 0.05, 0);
         }
     }

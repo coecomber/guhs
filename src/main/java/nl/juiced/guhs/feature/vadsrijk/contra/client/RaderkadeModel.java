@@ -7,13 +7,13 @@ import nl.juiced.guhs.feature.vadsrijk.contra.Bouwwerken;
 import nl.juiced.guhs.feature.vadsrijk.contra.Voxels;
 
 /**
- * 07 De Raderkade: one giant copper/gold water wheel in the canal before the south wall (place four). It turns with the water (one
- * turn per 14 s), dipping ~3 blocks into the canal; a pink guh face on the hub stays upright; the caught vads runs as glow beads
- * along the axle (frame) into the generator house behind the quay wall, whose dome then glows. Radius 8.5, 3.75 wide, centre
- * {@link Bouwwerken#RAD_Y} above the anchor.
+ * 07 De Raderkade: one giant copper/gold water wheel in a niche of the quay before the south wall (place four). It turns with the
+ * water (one turn per 14 s), dipping ~3.5 blocks into the canal; a pink guh face on the hub stays upright; the caught vads climbs
+ * as glow beads up the glowing pipe in the pillar beside the niche (frame) to the collector box. Radius 7.2, 3 wide, centre
+ * ({@link Bouwwerken#RAD_Y}, {@link Bouwwerken#RAD_Z}) from the anchor in the niche's back wall.
  */
 final class RaderkadeModel extends Model {
-    private static final float SCHAAL = 0.625f;
+    private static final float SCHAAL = 0.53f;
     private Mesh rad, gezicht;
 
     @Override
@@ -53,18 +53,18 @@ final class RaderkadeModel extends Model {
     void teken(Tekenaar t, Staat s) {
         float tt = s.t + s.fase;
         float hoek = tt * 360f / 14f;
-        t.push().zet(0, Bouwwerken.RAD_Y, 0);
+        t.push().zet(0, Bouwwerken.RAD_Y, Bouwwerken.RAD_Z);
         t.push().draaiZ(-hoek).deel(rad).pop();
         t.push().zet(0, 0, 4 * SCHAAL + 0.05f).deel(gezicht).pop();
         t.pop();
         if (t.dichtbij(96)) {
-            // vads running along the axle into the generator house
+            // vads climbing the rising pipe beside the niche (x 8, z 3, y -3..13) to the collector box
             for (int i = 0; i < 4; i++) {
-                float f = (tt * 0.5f + i / 4f) % 1f;
-                t.blokje(0, Bouwwerken.RAD_Y, -1.5f - f * 5.5f, 0.18f, VADS);
+                float y = -3 + ((tt * 2.2f + i * 4f) % 16f);
+                t.blokje(8, y + 0.5f, 3, 0.2f, VADS);
             }
             float puls = 0.7f + 0.3f * (float) Math.sin(tt * 1.6f + s.fase);
-            t.halo(0, 10.4f, -8.5f, 2.2f * puls, alfa(VADS, 0.55f));
+            t.halo(8, 14.6f, 2.5f, 1.8f * puls, alfa(VADS, 0.55f));
         }
     }
 
@@ -72,7 +72,7 @@ final class RaderkadeModel extends Model {
     void tik(Staat s, ClientLevel level) {
         if (level.getRandom().nextFloat() < 0.6f) {
             float x = (level.getRandom().nextFloat() - 0.5f) * 12, z = (level.getRandom().nextFloat() - 0.5f) * 3.5f;
-            Vec3 w = s.wereld(x, 0.1f + level.getRandom().nextFloat() * 0.6f, z);
+            Vec3 w = s.wereld(x, -3f + level.getRandom().nextFloat() * 0.6f, Bouwwerken.RAD_Z + z);
             level.addParticle(level.getRandom().nextBoolean() ? ParticleTypes.SPLASH : ParticleTypes.FALLING_WATER, w.x, w.y, w.z, 0, 0.1, 0);
         }
     }

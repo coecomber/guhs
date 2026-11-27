@@ -161,11 +161,11 @@ public final class Contrapties {
     /** How far in front of the player the preview lands, and how high above the ground its anchor sits. */
     private static int[] voorbeeld(ContraSoort s) {
         return switch (s) {
-            case RADERKADE -> new int[]{14, 3};
+            case RADERKADE -> new int[]{14, 8};
             case ZONNEKROON -> new int[]{50, 0};
             case STORMVANGER -> new int[]{20, 0};
             case WINDVLIEGER -> new int[]{14, 0};
-            case POORTWACHTER -> new int[]{16, 0};
+            case POORTWACHTER -> new int[]{16, 5};
             case STOOMGEISERS -> new int[]{18, 0};
             case HEMELORRERY -> new int[]{18, 0};
             case RADERLIFT -> new int[]{16, 2};
@@ -249,6 +249,7 @@ public final class Contrapties {
         ContraBlokEntity be = l.get(0);
         ContraSoort s = be.soort();
         BlockPos pos = be.getBlockPos();
+        VadswattAnkers.weggehaald(p.level(), pos);
         weg(p.level(), be);
         c.getSource().sendSuccess(() -> Component.translatable(K + "cmd.weg", Component.translatable(K + "soort." + s.naam()),
                 pos.getX() + " " + pos.getY() + " " + pos.getZ()), true);

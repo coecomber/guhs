@@ -70,12 +70,17 @@ public final class Bouwwerken {
     public static final int[][] TORENS = {{0, -4, 26, 18}, {-5, -1, 21, 14}, {5, -1, 21, 14}, {-3, 4, 21, 11}, {3, 4, 21, 11}};
     /** Stoomgeisers: the ring radius of the small jets (the zone-7 plaza's own basins) and of the floor lamps. */
     public static final int GEISER_RING = 8, LAMP_RING = 6;
-    /** Raderkade: the wheel's centre height above the anchor (the anchor is the first air block above the canal water). */
-    public static final float RAD_Y = 5.5f;
-    /** Windvlieger: the cable leaves the winch dome here (the anchor sits on the roof of the zone's winch house). */
-    public static final float LIER_Y = 5.2f;
-    /** Vadsschroef: the screw runs from (0, -0.5, 0) up to this end (forward, +z) inside the drive house. */
-    public static final float SCHROEF_Y = 8.5f, SCHROEF_Z = 28.5f;
+    /**
+     * Raderkade: the wheel's centre (the anchor sits in the niche's back wall at axle height; the niche is x -7..7, y -7..7,
+     * z 1..3, canal water in it up to y -4).
+     */
+    public static final float RAD_Y = 0.5f, RAD_Z = 2f;
+    /** Windvlieger: the cable leaves the top of the winch house dome here. */
+    public static final float LIER_Y = 12f;
+    /** Vadsschroef: the screw runs from (0, -0.5, 0) up and back (-z) to this end, inside the drive house by the terrace tank. */
+    public static final float SCHROEF_Y = 12.5f, SCHROEF_Z = -19.5f;
+    /** Raderlift: the axle height and the arm length (tub water: lower y+0.9, upper y+15.9 = the aqueduct's water). */
+    public static final float LIFT_AS_Y = 8f, LIFT_ARM = 7.5f;
 
     private static List<int[]> spiegels() {
         List<int[]> l = new ArrayList<>();
@@ -133,11 +138,13 @@ public final class Bouwwerken {
     }
 
     private static void raderkade(Voxels v) {
-        // the axle from the hub back (-z) into the generator house behind the quay wall: a glowing pipe (deco Gloeibuis) with a
-        // gold bearing on the wall
-        BlockState buis = met(met(deco("vw_gloeibuis", CUB), "north", "true"), "south", "true");
-        v.blok(0, 5, -2, 0, 5, -6, buis);
-        v.blok(-1, 4, -5, 1, 6, -5, GOUD);
+        // the rising pipe in the pillar right of the niche (glowing deco Gloeibuis, copper bands), free-standing above the
+        // pillar, with a collector box on top
+        BlockState buis = met(met(deco("vw_gloeibuis", GLAS), "up", "true"), "down", "true");
+        for (int y = -3; y <= 12; y++) {
+            v.zet(8, y, 3, (y + 3) % 4 == 0 ? CUB : buis);
+        }
+        v.blok(7, 13, 2, 9, 13, 3, CUB).blok(7, 14, 2, 9, 14, 3, GOUD);
     }
 
     private static void zonnekroon(Voxels v) {
@@ -185,21 +192,32 @@ public final class Bouwwerken {
     }
 
     private static void windvlieger(Voxels v) {
-        // on the zone's winch house roof: the winch drum (copper ends) and a little onion dome
-        v.zet(-1, 0, 0, CUB).zet(1, 0, 0, CUB);
-        v.ui(0.5, 0.5, 1, 1.7, 3, CUOB);
-        v.zet(0, 4, 0, GOUD);
+        // the winch house (5x5, door to the front) with an onion dome
+        for (int y = 0; y <= 4; y++) {
+            for (int x = -2; x <= 2; x++) {
+                for (int z = -2; z <= 2; z++) {
+                    boolean rand = Math.abs(x) == 2 || Math.abs(z) == 2;
+                    boolean deur = z == 2 && x == 0 && y <= 1;
+                    if (rand && !deur) {
+                        v.zet(x, y, z, Math.abs(x) == 2 && Math.abs(z) == 2 ? CUB : (y == 4 ? CU : BAKSTEEN));
+                    }
+                }
+            }
+        }
+        v.blok(-2, 5, -2, 2, 5, 2, CU);
+        v.ui(0.5, 0.5, 6, 2.6, 5, CUOB);
+        v.zet(0, 11, 0, GOUD);
     }
 
     private static void poortwachter(Voxels v) {
-        // legs from the plinth (anchor = feet level) up through the canal, gold knee bands just above the water
-        v.blok(-3, 0, -1, -1, 2, 1, CUB).blok(1, 0, -1, 3, 2, 1, CUB);
-        v.blok(-3, 3, -1, -1, 3, 1, GOUD).blok(1, 3, -1, 3, 3, 1, GOUD);
+        // legs from the canal bottom (anchor = the top water block) up, gold knee bands just above the water
+        v.blok(-3, -5, -1, -1, 1, 1, CUB).blok(1, -5, -1, 3, 1, 1, CUB);
+        v.blok(-3, 2, -1, -1, 2, 1, GOUD).blok(1, 2, -1, 3, 2, 1, GOUD);
         // the torso: an oxidized copper barrel with gold belts and a glass chest window (the core glows behind it)
-        v.cilinderY(0.5, 0.5, 4, 13, 3.6, 0, CUO);
-        v.ringY(6, 6, 0.5, 0.5, 2.6, 3.6, GOUD).ringY(12, 12, 0.5, 0.5, 2.6, 3.6, GOUD);
-        v.blok(-1, 8, 3, 1, 10, 3, GLAS);
-        v.blok(-1, 14, -1, 1, 14, 1, CUB);
+        v.cilinderY(0.5, 0.5, 3, 12, 3.6, 0, CUO);
+        v.ringY(5, 5, 0.5, 0.5, 2.6, 3.6, GOUD).ringY(11, 11, 0.5, 0.5, 2.6, 3.6, GOUD);
+        v.blok(-1, 7, 3, 1, 9, 3, GLAS);
+        v.blok(-1, 13, -1, 1, 13, 1, CUB);
     }
 
     private static void stoomgeisers(Voxels v) {
@@ -232,7 +250,7 @@ public final class Bouwwerken {
     private static void raderlift(Voxels v) {
         v.blok(-8, -2, -1, -7, 6, 1, BAKSTEEN);
         v.blok(-8, -2, -1, -8, 6, -1, CUB).blok(-8, -2, 1, -8, 6, 1, CUB);
-        v.blok(-7, 7, -1, -7, 7, 1, GOUD).blok(-8, 7, -1, -8, 8, 1, CUB);
+        v.blok(-7, 7, 0, -7, 8, 0, GOUD).blok(-8, 7, -1, -8, 9, 1, CUB).blok(-7, 9, -1, -7, 9, 1, CUB);
     }
 
     private static void batterijen(Voxels v, ContraBlokEntity be) {
@@ -270,26 +288,33 @@ public final class Bouwwerken {
     private static void vadsschroef(Voxels v) {
         v.blok(0, -3, 0, 0, -2, 0, CUB);
         v.blok(-1, -3, -1, 1, -3, 1, CU);
-        // the drive house at the top end: the screw enters its back wall, the spout leaves its front wall to the reservoir
-        for (int y = 2; y <= 9; y++) {
+        // the drive house at the top end (on copper legs): the screw enters its front wall, the chute leaves to +x over the
+        // terrace tank's rim (tank water x 3..8, z -21..-15, surface y+12)
+        for (int y = 10; y <= 15; y++) {
             for (int x = -2; x <= 2; x++) {
-                for (int z = 26; z <= 30; z++) {
-                    boolean rand = Math.abs(x) == 2 || z == 26 || z == 30;
+                for (int z = -22; z <= -18; z++) {
+                    boolean rand = Math.abs(x) == 2 || z == -22 || z == -18;
                     if (!rand) {
                         continue;
                     }
-                    if (z == 26 && x * x + (y - 7.2) * (y - 7.2) < 7) {
+                    if (z == -18 && x * x + (y - 11.5) * (y - 11.5) < 7) {
                         continue;   // (the hole for the screw)
                     }
-                    v.zet(x, y, z, Math.abs(x) == 2 && (z == 26 || z == 30) ? CUB : (y == 9 ? CU : BAKSTEEN));
+                    if (x == 2 && z == -20 && (y == 12 || y == 13)) {
+                        continue;   // (the opening to the chute)
+                    }
+                    v.zet(x, y, z, Math.abs(x) == 2 && (z == -22 || z == -18) ? CUB : (y == 15 ? CU : BAKSTEEN));
                 }
             }
         }
-        v.blok(-2, 1, 26, 2, 1, 30, CU).blok(-2, 10, 26, 2, 10, 30, CU);
-        v.ui(0.5, 28.5, 11, 2.6, 5, CUOB);
-        v.zet(0, 16, 28, GOUD);
-        // the spout toward the reservoir (+z)
-        v.blok(0, 7, 31, 0, 7, 32, CU).zet(-1, 8, 31, CU).zet(1, 8, 31, CU);
+        for (int y = 2; y <= 9; y++) {
+            v.zet(-2, y, -22, CUB).zet(-2, y, -18, CUB).zet(2, y, -22, CUB).zet(2, y, -18, CUB);
+        }
+        v.blok(-2, 9, -22, 2, 9, -18, CU).blok(-2, 16, -22, 2, 16, -18, CU);
+        v.ui(0.5, -19.5, 17, 2.6, 4, CUOB);
+        v.zet(0, 21, -20, GOUD);
+        // the chute over the tank's rim
+        v.blok(3, 12, -20, 4, 12, -20, CU).blok(3, 13, -21, 4, 13, -21, CU).blok(3, 13, -19, 4, 13, -19, CU);
     }
 
     private static void carrousel(Voxels v) {
