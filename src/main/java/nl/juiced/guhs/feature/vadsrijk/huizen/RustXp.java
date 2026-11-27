@@ -30,7 +30,7 @@ public final class RustXp {
 
     static long max(ServerPlayer p) {
         int lv = Math.min(Levels.MAX_GENERIEK, Math.max(1, Spelers.level(p)));
-        return (long) (Levels.xpVoorGeneriek(lv) * MAX_LEVELS);
+        return (long) (Levels.beloningXpGeneriek(lv) * MAX_LEVELS);
     }
 
     /** Adds the rest for {@code uren} hours away; returns what was added. */
@@ -39,7 +39,7 @@ public final class RustXp {
             return 0;
         }
         int lv = Math.min(Levels.MAX_GENERIEK, Math.max(1, Spelers.level(p)));
-        long erbij = (long) (Levels.xpVoorGeneriek(lv) * PER_UUR_PROCENT / 100.0 * uren);
+        long erbij = (long) (Levels.beloningXpGeneriek(lv) * PER_UUR_PROCENT / 100.0 * uren);
         long oud = pot(p), nieuw = Math.min(max(p), oud + erbij);
         tag(p).putLong("rust", nieuw);
         Spelers.opgeslagen(p);

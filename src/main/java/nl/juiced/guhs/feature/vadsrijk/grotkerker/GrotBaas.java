@@ -104,7 +104,7 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
     public int xp() {
         int l = Math.max(1, Math.min(Levels.MAX - 1, mobLevel()));
         Kerker k = kerker();
-        return (int) Math.max(150, Math.round(Levels.xpVoor(l) * xpFactor(k == null ? 1 : k.zone())));
+        return (int) Math.max(150, Math.round(Levels.beloningXp(l) * xpFactor(k == null ? 1 : k.zone())));
     }
 
     /**

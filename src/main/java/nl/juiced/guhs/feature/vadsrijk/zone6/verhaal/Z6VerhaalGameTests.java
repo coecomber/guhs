@@ -226,7 +226,7 @@ public class Z6VerhaalGameTests {
         helper.succeed();
     }
 
-    /** 1.11: Levels.MAX 100 (was 70: zone 6); the per-player cap is gone once a player entered zone 6. */
+    /** 1.11: Levels.MAX 100 (was 70: zone 6), slower above lv 66; the per-player cap is gone once a player entered zone 6. */
     @GuhTest(template = "empty", batch = B)
     public static void levelCap100(GameTestHelper helper) {
         helper.assertTrue(Levels.MAX == 100 && Levels.MAX_GENERIEK == 100, "the cap is 100");
@@ -237,6 +237,15 @@ public class Z6VerhaalGameTests {
         double sprong = Levels.xpVoor(71) / (double) Levels.xpVoor(70), ervoor = Levels.xpVoor(70) / (double) Levels.xpVoor(69);
         helper.assertTrue(Math.abs(sprong - ervoor) < 0.01, "smooth past 70: " + sprong + " vs " + ervoor);
         helper.assertTrue(Levels.levelVan(Long.MAX_VALUE / 4) == 100 && Levels.skillpunten(100) == 99, "capped at 100, 99 skill points");
+        // 1.11: the mainland slow-down: up to lv 66 the old curve exactly, above it x (1 + 0.05 per level); rewards keep the plain curve
+        for (int l = 1; l <= Levels.TRAAG_VANAF; l++) {
+            long oud = Math.max(1, Math.round((40 + 25 * Math.pow(l, 1.6)) * Levels.SCHAAL_KLASSE));
+            helper.assertTrue(Levels.xpVoor(l) == oud && Levels.beloningXp(l) == oud, "lv " + l + ": the old curve, bit for bit");
+        }
+        for (int l : new int[] {67, 70, 80, 99}) {
+            double f = Levels.xpVoor(l) / (double) Levels.beloningXp(l);
+            helper.assertTrue(Math.abs(f - (1 + 0.05 * (l - 66))) < 0.001, "lv " + l + ": x" + (1 + 0.05 * (l - 66)) + " the plain step, got x" + f);
+        }
         ServerPlayer p = GuhMockPlayer.of(helper);
         Spelers.zetLevel(p, 100);
         helper.assertTrue(Spelers.level(p) == 100, "a player can be level 100: " + Spelers.level(p));

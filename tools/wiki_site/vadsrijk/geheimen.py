@@ -273,10 +273,10 @@ VERBORGEN = [
          hint=("At the top of the tower someone sad is waiting.", "Boven in de toren wacht iemand die verdrietig is."),
          plek=("zone6", "raid_toren_poort", (4123, 85, -688)),
          plekken=[(("Her floor (the 4th)", "Haar verdieping (de 4e)"), ("zone6", "arena:z6raid:ringeling", (4140, 52, -688)))],
-         tekst=("The last boss of the raid De Sterrendovende Toren at the Moederoase (2-10 players, lv 70). Her book row stays "
+         tekst=("The last boss of the raid De Sterrendovende Toren at the Moederoase (2-10 players, lv 66). Her book row stays "
                 "??? until you cheer her up: climb all four floors with your group. Afterwards she is your friend in "
                 "Saffraanpoort.",
-                "De laatste baas van de raid De Sterrendovende Toren bij de Moederoase (2-10 spelers, lv 70). Haar regel in het "
+                "De laatste baas van de raid De Sterrendovende Toren bij de Moederoase (2-10 spelers, lv 66). Haar regel in het "
                 "boek blijft ??? tot je haar opvrolijkt: klim met je groepje alle vier de verdiepingen op. Daarna is ze je "
                 "vriendin in Saffraanpoort."),
          beloning=("A raid chest (every clear), the title 'Friend of Ringeling' and her book row.",

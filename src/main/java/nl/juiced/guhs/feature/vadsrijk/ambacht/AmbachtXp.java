@@ -125,6 +125,6 @@ public final class AmbachtXp {
     /** Generic xp of one action for this player (only the generic level, never the class). */
     public static long generiek(ServerPlayer p) {
         int lv = Math.max(1, Math.min(Levels.MAX_GENERIEK - 1, Spelers.level(p)));
-        return Math.max(1, Math.round(Levels.xpVoorGeneriek(lv) * GENERIEK_DEEL));
+        return Math.max(1, Math.round(Levels.beloningXpGeneriek(lv) * GENERIEK_DEEL));
     }
 }

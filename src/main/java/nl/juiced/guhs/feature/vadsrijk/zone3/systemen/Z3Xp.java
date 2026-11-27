@@ -23,7 +23,7 @@ public final class Z3Xp {
 
     private static int deel(int level, double deel) {
         int l = Math.max(1, Math.min(Levels.MAX - 1, level));
-        return (int) Math.max(1, Math.round(Levels.xpVoor(l) * deel));
+        return (int) Math.max(1, Math.round(Levels.beloningXp(l) * deel));
     }
 
     /** Xp of a normal zone-3 mob of this level (elites: kern gives 3x). */

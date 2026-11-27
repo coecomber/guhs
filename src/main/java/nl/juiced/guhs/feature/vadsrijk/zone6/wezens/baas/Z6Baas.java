@@ -60,7 +60,7 @@ public abstract class Z6Baas extends Z3Baas {
     @Override
     public int xp() {
         int l = Math.max(1, Math.min(Levels.MAX - 1, mobLevel()));
-        return (int) Math.max(1, Math.round(Levels.xpVoor(l) * 0.35));
+        return (int) Math.max(1, Math.round(Levels.beloningXp(l) * 0.35));
     }
 
     @Override

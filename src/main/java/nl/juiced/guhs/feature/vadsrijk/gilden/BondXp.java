@@ -280,7 +280,7 @@ public final class BondXp {
         }
         double uren = Math.min(72, (KLOK.getAsLong() - uit) / 3_600_000.0);
         SpelerData d = Spelers.data(p);
-        long perLevel = Levels.xpVoorGeneriek(Math.max(1, d.level()));
+        long perLevel = Levels.beloningXpGeneriek(Math.max(1, d.level()));   // (1.11: the plain curve, a reward)
         long max = Math.round(perLevel * rustMax(b.level()));
         long nieuw = Math.min(max, rust(p) + Math.round(perLevel * f * uren));
         if (nieuw > rust(p)) {

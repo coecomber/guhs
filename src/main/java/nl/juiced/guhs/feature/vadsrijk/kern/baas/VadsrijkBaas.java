@@ -620,7 +620,7 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
      */
     public long baasXp(boolean eerste) {
         int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
-        long stap = nl.juiced.guhs.feature.vadsrijk.kern.Levels.xpVoor(l);
+        long stap = nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l);
         long eersteXp = Math.max(1, Math.min(xp(), Math.round(stap * EERSTE_DEEL)));
         return eerste ? eersteXp : Math.min(eersteXp, Math.max(1, Math.round(stap * HERHAAL_DEEL)));
     }

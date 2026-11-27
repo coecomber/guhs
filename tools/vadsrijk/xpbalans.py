@@ -1,12 +1,13 @@
 """W-BALANS: xp balance per zone of Het Vadsrijk (zones 1-6).
 
 Reads the quest data (src/main/resources/data/guhs/vadsrijk/npc/quests*.json) and models the rest from the Java formulas:
-  * curve      kern/Levels.java          stap(l) = round(40 + 25 * l^1.6)   (generic level gates quests)
+  * curve      kern/Levels.java          stap(l) = round(40 + 25 * l^1.6), above lv 66 x (1 + 0.05 * (l - 66)) (1.11 traag)
+               (generic level gates quests); every xp SOURCE pays by basis(l) = the plain curve (Levels.beloningXp)
   * mobs z1    wezens/mob/*.java          ~16 + 3*lv
   * mobs z2    zone2/wezens/mob/*.java    ~34 + 4*lv
-  * mobs z3-6  Z3Xp.mob / Z5Wezen.xp5 / Z6Wezen.xp   stap(lv)/55 * gewicht (gewicht ~1)
+  * mobs z3-6  Z3Xp.mob / Z5Wezen.xp5 / Z6Wezen.xp   basis(lv)/55 * gewicht (gewicht ~1)
   * elite      3x a normal mob (kern)
-  * bosses     z3-z6 0.35 * stap(lv) (Z3Xp.baas, Z5Baas, Z6Baas); z1/z2 fixed formulas
+  * bosses     z3-z6 0.35 * basis(lv) (Z3Xp.baas, Z5Baas, Z6Baas); z1/z2 fixed formulas
   * dungeon    grotkerker/GrotKerker + KerkerData: solo run = 3 + 4 pack mobs + 1 elite + GrotBaas
                (1101-balans: max(150, f*stap(baasLv)), f = 0.50 in zones 1-2 and 0.63 in zones 3-6, so a run ~= 0.8 level of baasLv;
                was max(150, 0.15*stap(baasLv)))
@@ -32,9 +33,22 @@ QDIR = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk"
 MAX = 100   # (1.11: Levels.MAX 70 -> 100)
 
 
-def stap(l):
+TRAAG_VANAF, TRAAG_PER_LEVEL = 66, 0.05   # (1.11: Levels.TRAAG_VANAF / TRAAG_PER_LEVEL)
+
+
+def basis(l):
+    """The plain curve: what one level used to cost; the base of every xp reward (Levels.beloningXp)."""
     l = max(1, min(MAX - 1, l))
     return max(1, round(40 + 25 * l ** 1.6))
+
+
+def stap(l):
+    """The xp needed from level l to l + 1 (Levels.xpVoor): the plain curve, slower above lv 66."""
+    l = max(1, min(MAX - 1, l))
+    x = 40 + 25 * l ** 1.6
+    if l > TRAAG_VANAF:
+        x *= 1 + TRAAG_PER_LEVEL * (l - TRAAG_VANAF)
+    return max(1, round(x))
 
 
 TOT = [0, 0]
@@ -94,11 +108,11 @@ def mob_xp(zone, lv):
         return 16 + 3 * lv
     if m == "z2":
         return 34 + 4 * lv
-    return max(1, round(stap(lv) / 55.0))
+    return max(1, round(basis(lv) / 55.0))
 
 
 def baas_std(lv):
-    return max(1, round(stap(min(lv, MAX - 1)) * 0.35))
+    return max(1, round(basis(min(lv, MAX - 1)) * 0.35))
 
 
 # boss xp per quest event / objective (estimated boss levels from the registries; z3 bosses cap at lv 50 in Z3Xp)
@@ -179,7 +193,7 @@ def kerker_xp(zone):
     mid = (lo + hi) / 2
     pack = 7 * mob_xp(zone, round(mid))
     elite = 3 * mob_xp(zone, elv)
-    baas = max(150, round(stap(blv) * KERKER_BAAS_F[zone]))
+    baas = max(150, round(basis(blv) * KERKER_BAAS_F[zone]))
     return pack + elite + baas
 
 

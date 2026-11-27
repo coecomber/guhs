@@ -65,7 +65,7 @@ public abstract class Z5Wezen extends Z2Wezen {
     /** Xp: 1/55 of a level at this creature's level (kern's curve, clamped to the cap) times a weight. */
     protected int xp5(double factor) {
         int l = Math.max(1, Math.min(Levels.MAX - 1, mobLevel()));
-        return (int) Math.max(1, Math.round(Levels.xpVoor(l) / 55.0 * factor));
+        return (int) Math.max(1, Math.round(Levels.beloningXp(l) / 55.0 * factor));
     }
 
     @Override
