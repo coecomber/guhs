@@ -226,19 +226,29 @@ public class Z6VerhaalGameTests {
         helper.succeed();
     }
 
+    /** 1.11: Levels.MAX 100 (was 70: zone 6); the per-player cap is gone once a player entered zone 6. */
     @GuhTest(template = "empty", batch = B)
-    public static void levelCap70(GameTestHelper helper) {
-        helper.assertTrue(Levels.MAX == 70 && Levels.MAX_GENERIEK == 70, "the cap is 70");
+    public static void levelCap100(GameTestHelper helper) {
+        helper.assertTrue(Levels.MAX == 100 && Levels.MAX_GENERIEK == 100, "the cap is 100");
         for (int l = 1; l <= Levels.MAX; l++) {
             helper.assertTrue(Levels.levelVan(Levels.totaalVoor(l)) == l && Levels.generiekVan(Levels.totaalVoorGeneriek(l)) == l, "level " + l + " round trip");
             helper.assertTrue(l == Levels.MAX || Levels.xpVoor(l + 1) > Levels.xpVoor(l), "the curve rises at " + l);
         }
-        double sprong = Levels.xpVoor(61) / (double) Levels.xpVoor(60), ervoor = Levels.xpVoor(60) / (double) Levels.xpVoor(59);
-        helper.assertTrue(Math.abs(sprong - ervoor) < 0.01, "smooth past 60: " + sprong + " vs " + ervoor);
-        helper.assertTrue(Levels.levelVan(Long.MAX_VALUE / 4) == 70 && Levels.skillpunten(70) == 69, "capped at 70, 69 skill points");
+        double sprong = Levels.xpVoor(71) / (double) Levels.xpVoor(70), ervoor = Levels.xpVoor(70) / (double) Levels.xpVoor(69);
+        helper.assertTrue(Math.abs(sprong - ervoor) < 0.01, "smooth past 70: " + sprong + " vs " + ervoor);
+        helper.assertTrue(Levels.levelVan(Long.MAX_VALUE / 4) == 100 && Levels.skillpunten(100) == 99, "capped at 100, 99 skill points");
         ServerPlayer p = GuhMockPlayer.of(helper);
-        Spelers.zetLevel(p, 70);
-        helper.assertTrue(Spelers.level(p) == 70, "a player can be level 70: " + Spelers.level(p));
+        Spelers.zetLevel(p, 100);
+        helper.assertTrue(Spelers.level(p) == 100, "a player can be level 100: " + Spelers.level(p));
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.TEST_STRENG = true;
+        try {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, 5);
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.plafond(p) == 62, "zone 5: cap 62");
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, 6);
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.plafond(p) == 0, "zone 6 entered: no cap below 100");
+        } finally {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.TEST_STRENG = false;
+        }
         Spelers.zetLevel(p, 1);
         helper.succeed();
     }
