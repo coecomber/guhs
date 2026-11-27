@@ -41,7 +41,36 @@ TEGEN = {"north": "south", "south": "north", "west": "east", "east": "west"}
 BLOEM = ["minecraft:potted_red_tulip", "minecraft:potted_azure_bluet", "minecraft:potted_pink_tulip", "minecraft:potted_fern",
          "minecraft:potted_allium", "minecraft:potted_cornflower"]
 
-STATS = {"huizen": 0, "terras": 0, "erker": 0, "torentje": 0, "winkel": 0}
+STATS = {"huizen": 0, "terras": 0, "erker": 0, "torentje": 0, "winkel": 0, "deco": 0}
+# [zone 7 kaart] the district of the house being built (stadlayout.WIJKEN index: 0 Ambacht, 1 Uitvinders, 2 Station, 3 Haven,
+# 4 Hoeden, 5 Markt) and its street kind: chooses the small vadskracht contraptions (wow_01..06) on roofs and facades
+WIJK = [-1]
+SOORT = ["straat"]
+NOK = [0, 0]          # per house: ridge contraptions left, clockwork birds left
+
+
+def _deco(s):
+    STATS["deco"] += 1
+    return s
+
+
+def _nok(Bw, i, y, j, r, front):
+    """Something on a ridge cell: per district a turbine / sunflower, sometimes a clockwork bird."""
+    if not VP.DECO:
+        if r.rand() < 0.08:
+            Bw.zet(i, y, j, staaf("y"))
+        return
+    w = WIJK[0]
+    v = r.rand()
+    if NOK[0] > 0 and w in (0, 3) and v < 0.2:
+        NOK[0] -= 1
+        Bw.zet(i, y, j, _deco(f"guhs:vw_dakwindroos[aan={VP.aan()},facing=west]"))
+    elif NOK[0] > 0 and w == 1 and v < 0.2:
+        NOK[0] -= 1
+        Bw.zet(i, y, j, _deco(f"guhs:vw_zonnebloempaneel[aan={VP.aan()}]"))
+    elif NOK[1] > 0 and v > 0.9:
+        NOK[1] -= 1
+        Bw.zet(i, y, j, _deco(f"guhs:vw_automaatvogeltje[aan={VP.aan()},facing={front}]"))
 
 
 def _raster(poly, x0, z0, nx, nz):
@@ -92,7 +121,7 @@ class Bouw:
         return self.W.wget(self.x0 + i, y, self.z0 + j) in ("minecraft:air", "minecraft:cave_air")
 
 
-def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
+def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None, wijk=-1, soort="straat"):
     poly = np.asarray(poly, float)
     F, B = poly[:4], poly[4:][::-1]
     r = VB.rng_van(seed, 77)
@@ -107,6 +136,10 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
     if M0.sum() < 10:
         return
     STATS["huizen"] += 1
+    WIJK[0], SOORT[0] = wijk, soort
+    NOK[0] = (1 + (r.rand() < 0.3)) if r.rand() < 0.45 else 0
+    NOK[1] = 1 if r.rand() < 0.07 else 0
+    voor = DIRN.get((int(round(-n[0])), int(round(-n[1]))), "south") if abs(n[0]) != abs(n[1]) else "south"
     stijl = STIJLEN[int(np.searchsorted(np.cumsum(_SW), r.rand()))][0]
     if VP.STIL:
         pass
@@ -145,7 +178,8 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
             if onder.any():   # the jetty's underside: upside-down stairs (consoles)
                 for (dx, dz), m in dirs.items():
                     for (i, j) in np.argwhere(m & onder):
-                        Bw.zet(i, y, j, trap(band if band in ("steen", "baksteen", "hout") else "steen", TEGEN[DIRN[(dx, dz)]], "top"))
+                        Bw.zet(i, y, j, (f"guhs:vw_gevelconsole{'_hout' if band in ('hout', 'balk') else ''}[facing={DIRN[(dx, dz)]}]"
+                                         if VP.DECO else trap(band if band in ("steen", "baksteen", "hout") else "steen", TEGEN[DIRN[(dx, dz)]], "top")))
         # windows / door / shop front on the facades
         for (dx, dz), m in dirs.items():
             u_as = (-dz, dx)
@@ -161,6 +195,8 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
                                 Bw.zet(i - dx, yy, j - dz, "raamlicht")
                         if Bw.leeg_op(i + dx, y + 3, j + dz):
                             Bw.zet(i + dx, y + 3, j + dz, plaat("kkoper" if u % 2 else "kkoper2", "top"))
+                        if VP.DECO and u % 11 == 5 and Bw.leeg_op(i + dx, y + 4, j + dz):
+                            Bw.zet(i + dx, y + 4, j + dz, _deco(f"guhs:vw_lichtreclame[aan={VP.aan()},facing={fac}]"))
                     elif u % stap == 1:
                         for yy in (y + 2, y + 3):
                             Bw.zet(i, yy, j, "glas")
@@ -168,14 +204,17 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
                     continue
                 if u % stap == 1 or (raamsoort == "breed" and u % stap == 2):
                     hoog = 3 if raamsoort == "hoog" else 2
+                    uurwerk = VP.DECO and r.rand() < 0.012
                     for k in range(hoog):
-                        Bw.zet(i, y + 1 + k, j, "glas")
+                        Bw.zet(i, y + 1 + k, j, _deco(f"guhs:vw_uurwerkraam[aan={VP.aan()},facing={fac}]") if uurwerk and k == 0 else "glas")
                         Bw.zet(i - dx, y + 1 + k, j - dz, "raamlicht")
                     if raamsoort == "rond":
                         Bw.zet(i, y + 3, j, "rooster")
                     if Bw.leeg_op(i + dx, y, j + dz):
                         Bw.zet(i + dx, y, j + dz, plaat("steen" if r.rand() < 0.7 else "kkoper", "top"))
-                        if r.rand() < 0.18:
+                        if VP.DECO and r.rand() < 0.015:
+                            Bw.zet(i + dx, y, j + dz, _deco(f"guhs:vw_sproeibloembak[aan={VP.aan()},facing={fac}]"))
+                        elif r.rand() < 0.18:
                             Bw.zet(i + dx, y + 1, j + dz, BLOEM[r.randint(len(BLOEM))])
                     if raamsoort in ("smal", "hoog") and r.rand() < 0.45:
                         for (ii, jj) in ((i + dz, j - dx), (i - dz, j + dx)):
@@ -187,7 +226,9 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
         Mtop = M
     top = y
     # front door (iron: a fake door) + a copper lamp beside it
-    _deur(Bw, M0, F, n, x0, z0, r)
+    deur = _deur(Bw, M0, F, n, x0, z0, r)
+    if VP.DECO and deur is not None:
+        _gevel_deco(Bw, M0, Mtop, deur, top, r, straatw)
     # extras of the plan
     if extra is not None:
         if extra[0] == "erker" and nf >= 3:
@@ -201,7 +242,7 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
     if terras:
         _terras(Bw, Mtop, top, r)
     else:
-        _dak(Bw, Mtop, top, r)
+        _dak(Bw, Mtop, top, r, voor)
     # a rain pipe down one front corner (from the eaves to above the door height)
     if r.rand() < 0.5:
         rand, dirs = _rand(M0)
@@ -212,9 +253,13 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
             if len(c):
                 i, j = c[0]
                 if Bw.leeg_op(i + dx, Y0 + 4, j + dz):
+                    turbine = VP.DECO and (SOORT[0] == "steeg" or r.rand() < 0.15)
                     for yy in range(Y0 + 3, top):
                         if Bw.leeg_op(i + dx, yy, j + dz):
-                            Bw.zet(i + dx, yy, j + dz, f"guhs:regenpijp[facing={TEGEN[DIRN[(dx, dz)]]}]")
+                            Bw.zet(i + dx, yy, j + dz, _deco(f"guhs:vw_regenpijpturbine[aan={VP.aan()}]") if turbine and yy == Y0 + 5
+                                   else f"guhs:regenpijp[facing={TEGEN[DIRN[(dx, dz)]]}]")
+                    if turbine and r.rand() < 0.5 and Bw.leeg_op(i + dx, Y0, j + dz):
+                        Bw.zet(i + dx, Y0, j + dz, _deco(f"guhs:vw_regenton[aan={VP.aan()},facing={DIRN[(dz, -dx)]}]"))
             break
     return top
 
@@ -231,7 +276,7 @@ def _deur(Bw, M0, F, n, x0, z0, r):
             if d < bd:
                 beste, bd = (i, j, dx, dz), d
     if beste is None:
-        return
+        return None
     i, j, dx, dz = beste
     fac = TEGEN[DIRN[(dx, dz)]]
     Bw.zet(i, Y0, j, f"minecraft:iron_door[facing={fac},half=lower,hinge=left,open=false,powered=false]")
@@ -241,6 +286,34 @@ def _deur(Bw, M0, F, n, x0, z0, r):
         if 0 <= ii < M0.shape[0] and 0 <= jj < M0.shape[1] and M0[ii, jj]:
             Bw.zet(ii, Y0 + 2, jj, "lamp")
             break
+    return beste
+
+
+def _gevel_deco(Bw, M0, Mtop, deur, top, r, straatw):
+    """[zone 7 kaart] small things at the front: house number, a cornice, a post pillar with its glass tube (Stationswijk),
+    a steam boiler (workshops on wide streets)."""
+    i, j, dx, dz = deur
+    fac = DIRN[(dx, dz)]
+    zij = [(i + dz, j - dx), (i - dz, j + dx)]
+    if r.rand() < 0.30:
+        a, c = zij[1]
+        if Bw.leeg_op(a + dx, Y0 + 2, c + dz):
+            Bw.zet(a + dx, Y0 + 2, c + dz, _deco(f"guhs:vw_huisnummer[aan={VP.aan()},cijfer={1 + r.randint(9)},facing={fac}]"))
+    if r.rand() < 0.4:   # a cornice along the front at the eaves
+        rand, dirs = _rand(Mtop)
+        for (i2, j2) in np.argwhere(dirs.get((dx, dz), np.zeros(Mtop.shape, bool))):
+            if Bw.leeg_op(i2 + dx, top - 1, j2 + dz):
+                Bw.zet(i2 + dx, top - 1, j2 + dz, f"guhs:vw_kroonlijst[facing={fac}]")
+    a, c = zij[0]
+    if WIJK[0] == 2 and r.rand() < 0.22 and Bw.leeg_op(a + dx, Y0, c + dz):
+        Bw.zet(a + dx, Y0, c + dz, _deco(f"guhs:vw_postzuil[aan={VP.aan()},facing={fac}]"))
+        y = Y0 + 1
+        while y < top - 1 and Bw.leeg_op(a + dx, y, c + dz):
+            Bw.zet(a + dx, y, c + dz, f"guhs:vw_buizenpost[aan={VP.aan()},down=false,east=false,north=false,south=false,up=false,west=false]")
+            y += 1
+        Bw.zet(a + dx, y, c + dz, f"guhs:vw_buizenverdeler[facing={fac}]")
+    elif WIJK[0] in (0, 3) and straatw >= 5 and r.rand() < 0.06 and Bw.leeg_op(a + dx, Y0, c + dz):
+        Bw.zet(a + dx, Y0, c + dz, _deco(f"guhs:vw_gevelketel[aan={VP.aan()},facing={fac}]"))
 
 
 def _erker(Bw, q, M0, x0, z0, nx, nz, mat):
@@ -270,7 +343,7 @@ def _torentje(W, c, rr, top, r):
     VM.koepel(W, cx, cz, top + 4, rr + 0.5, r.choice(["ui", "spits", "ui"]), spits=r.rand() < 0.5)
 
 
-def _dak(Bw, M, top, r):
+def _dak(Bw, M, top, r, voor="south"):
     """Hipped roof that follows the footprint: stairs climb towards the inside, ridge of full blocks, chimneys."""
     D = ndimage.distance_transform_cdt(np.pad(M, 1), metric="chessboard")[1:-1, 1:-1]
     k = DAK[r.randint(len(DAK))]
@@ -297,8 +370,8 @@ def _dak(Bw, M, top, r):
             Bw.zet(i, y, j, plaat(k, "bottom") if (i + j) % 7 else b(k))
         else:
             Bw.zet(i, y, j, b(k))
-            if d >= 2 and r.rand() < 0.08:
-                Bw.zet(i, y + 1, j, staaf("y"))
+            if d >= 2:
+                _nok(Bw, i, y + 1, j, r, voor)
     # chimneys
     cel = np.argwhere(M & (D >= 2))
     for _ in range(min(len(cel), 1 + int(r.rand() < 0.6))):
@@ -307,6 +380,9 @@ def _dak(Bw, M, top, r):
         hh = top + dt + 2 + r.randint(3)
         for yy in range(top, hh):
             Bw.zet(i, yy, j, "baksteen")
+        if VP.DECO and r.rand() < 0.4:
+            Bw.zet(i, hh, j, _deco(f"guhs:vw_schoorsteenkap[aan={VP.aan()}]"))
+            continue
         Bw.zet(i, hh, j, plaat("steen", "bottom"))
         if r.rand() < 0.6:
             Bw.zet(i, hh + 1, j, "schoorsteenpot")
@@ -345,7 +421,14 @@ def _terras(Bw, M, top, r):
                 bezet.add((i + a, j + c))
     _keus = [["tank", "duif", "bak", "vent"], ["kas", "bak", "bak", "fluit"], ["tank", "bak", "vent", "fluit"],
              ["duif", "kas", "vent"], ["bak", "bak", "tank"]]
-    dingen = _keus[r.randint(len(_keus))]
+    dingen = list(_keus[r.randint(len(_keus))])
+    if VP.DECO:
+        if WIJK[0] == 1:
+            dingen += ["zon", "zon"] if r.rand() < 0.5 else ["zon"]
+        elif WIJK[0] in (0, 3) and r.rand() < 0.5:
+            dingen += ["propeller"]
+        elif r.rand() < 0.15:
+            dingen += ["ventilator"]
     for ding in dingen:
         for (i, j) in cel:
             if not vrij(i, j, 1):
@@ -381,6 +464,12 @@ def _terras(Bw, M, top, r):
             elif ding == "vent":
                 Bw.zet(i, y, j, "rooster")
                 Bw.zet(i, y + 1, j, "ventkap")
+            elif ding == "zon":
+                Bw.zet(i, y, j, _deco(f"guhs:vw_zonnebloempaneel[aan={VP.aan()}]"))
+            elif ding == "propeller":
+                Bw.zet(i, y, j, _deco(f"guhs:vw_propellerbloem[aan={VP.aan()},facing=west]"))
+            elif ding == "ventilator":
+                Bw.zet(i, y, j, _deco(f"guhs:vw_dakventilator[aan={VP.aan()}]"))
             elif ding == "fluit":
                 Bw.zet(i, y, j, "kkoper")
                 Bw.zet(i, y + 1, j, staaf("y"))

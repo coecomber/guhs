@@ -87,6 +87,35 @@ GLOEI = {M + "pink_stained_glass", M + "pink_concrete_powder", M + "pearlescent_
          M + "magma_block", G + "lampion_roze", M + "copper_torch", M + "end_rod"}
 
 
+def aan():
+    """[zone 7 kaart] the lit/silent state of the deco blocks."""
+    return "false" if STIL else "true"
+
+
+def richting(dx, dz):
+    """Axis direction (dx, dz) -> facing name (dominant axis)."""
+    if abs(dx) >= abs(dz):
+        return "east" if dx > 0 else "west"
+    return "south" if dz > 0 else "north"
+
+
+def lijn4(p0, p1):
+    """[zone 7 kaart] the cells of a 4-connected (x, y or z steps, no diagonals) line from p0 to p1 (for tubes)."""
+    import math as _m
+    a = [int(_m.floor(v)) for v in p0]
+    c = [int(_m.floor(v)) for v in p1]
+    uit = [tuple(a)]
+    cur = list(a)
+    n = max(abs(c[0] - a[0]), abs(c[1] - a[1]), abs(c[2] - a[2]), 1)
+    for i in range(1, n + 1):
+        doel = [round(a[k] + (c[k] - a[k]) * i / n) for k in range(3)]
+        for k in range(3):
+            while cur[k] != doel[k]:
+                cur[k] += 1 if doel[k] > cur[k] else -1
+                uit.append(tuple(cur))
+    return uit
+
+
 def b(k):
     if not isinstance(k, str):
         return k

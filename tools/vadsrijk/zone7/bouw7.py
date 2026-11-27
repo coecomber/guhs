@@ -234,6 +234,10 @@ def pleinen(W):
         S.v[:, j + 1:j + 6, :][np.broadcast_to(m[:, None, :], S.v[:, j + 1:j + 6, :].shape)] = 0
         plek(W, "plein_" + nm.lower().replace(" ", "_"), p[0], Y0, p[1] + 2)
         cx, cz = math.floor(p[0]), math.floor(p[1])
+        if VP.DECO:
+            a_ = 0.7 + i
+            kx, kz = math.floor(p[0] + math.cos(a_) * (r - 1.5)), math.floor(p[1] + math.sin(a_) * (r - 1.5))
+            zet(W, kx, Y0, kz, f"guhs:vw_knabbelautomaat[aan={VP.aan()},facing={VP.richting(-math.cos(a_), -math.sin(a_))}]")
         if nm in ("Spiraalplein", "Dokplein", "Klokplein", "Poortplein"):
             continue
         soort = i % 3
@@ -538,8 +542,11 @@ def academie(W):
         for y in range(Y0 + 22, Y0 + 32):
             zet(W, math.floor(x), y, math.floor(z), "kkoper" if y % 3 else "messing")
         for y in (Y0 + 25, Y0 + 28, Y0 + 31):
-            VB.ring(W, (math.floor(x) + 0.5, y, math.floor(z) + 0.5), 2.2, "y", 1, "kkoper1", 1.0)
-        zet(W, math.floor(x), Y0 + 32, math.floor(z), "gloed")
+            if VP.DECO:
+                zet(W, math.floor(x), y, math.floor(z), f"guhs:vw_spoelring[aan={VP.aan()}]")
+            else:
+                VB.ring(W, (math.floor(x) + 0.5, y, math.floor(z) + 0.5), 2.2, "y", 1, "kkoper1", 1.0)
+        zet(W, math.floor(x), Y0 + 32, math.floor(z), f"guhs:vw_teslabol[aan={VP.aan()}]" if VP.DECO else "gloed")
     # the proeftuin + the coil path (side chain U)
     W.cilinder(cx, cz, 20, Y0 - 1, Y0 - 1, b("gras"))
     for k in range(6):
@@ -597,7 +604,9 @@ def stadsgebouwen(W):
     blob_gebouw(W, "stadhuis", SL.STADHUIS, 11, 22, 31, onder="steen", mat="baksteen_mokka", band="messing", dak="kkoper3")
     x, z = SL.STADHUIS
     W.cilinder(x + 0.5, z + 0.5, 3.0, Y0 + 22, Y0 + 34, b("baksteen_mokka"))
-    VM.koepel(W, x + 0.5, z + 0.5, Y0 + 35, 3.6, "ui")
+    top = VM.koepel(W, x + 0.5, z + 0.5, Y0 + 35, 3.6, "ui", spits=not VP.DECO)
+    if VP.DECO:
+        zet(W, x, top, z, f"guhs:vw_windwijzer[aan={VP.aan()}]")
     blob_gebouw(W, "buispostkantoor", SL.BUISPOST, 8, 14, 32, onder="baksteen_donker", mat="kkoper1", band="messing", glasdak=True)
     blob_gebouw(W, "koekjesbakkerij", SL.BAKKERIJ, 9, 13, 33, onder="baksteen", mat="baksteen_roze", band="hout")
     x, z = SL.BAKKERIJ
@@ -618,8 +627,49 @@ def huizen(W):
         if rng.rand() < 0.08:
             h += 10
         h = max(10, min(44, h))
-        H7.huis(W, poly, h, seed=idx + 1, extra=extra, straatw=float(w))
+        wk = int(SL.wijk_van(np.array([c[0]]), np.array([c[1]]))[0])
+        H7.huis(W, poly, h, seed=idx + 1, extra=extra, straatw=float(w), wijk=wk, soort="steeg" if w <= 3.5 else "straat")
     W.log(f"huizen: {H7.STATS} ({time.time() - t0:.0f} s)")
+    if VP.DECO:
+        waslijnen(W)
+
+
+def waslijnen(W):
+    """[zone 7 kaart] washing lines with a motor pulley across the alleys (steegjes 3 wide), every ~16 blocks, 7-10 up."""
+    n = 0
+    for s in SL.straten():
+        if s.soort != "steeg":
+            continue
+        pts = s.pts
+        cum = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        for t in np.arange(5, cum[-1] - 3, 16):
+            k = min(len(pts) - 2, int(np.searchsorted(cum, t)))
+            p = pts[k]
+            tg = pts[k + 1] - pts[k]
+            nx_, nz_ = (0, 1) if abs(tg[0]) >= abs(tg[1]) else (1, 0)     # the line runs across the alley (axis-aligned)
+            y = Y0 + 7 + int(t) % 4
+            x0_, z0_ = math.floor(p[0]), math.floor(p[1])
+            if W.wget(x0_, y, z0_) != "minecraft:air":
+                continue
+            kanten = []
+            for sd in (-1, 1):
+                for d in range(1, 6):
+                    xx, zz = x0_ + nx_ * sd * d, z0_ + nz_ * sd * d
+                    if W.wget(xx, y, zz) != "minecraft:air":
+                        kanten.append(d)
+                        break
+                else:
+                    kanten.append(None)
+            if None in kanten:
+                continue
+            as_ = "x" if nx_ else "z"
+            cellen = [(x0_ + nx_ * d, z0_ + nz_ * d) for d in range(-kanten[0] + 1, kanten[1])]
+            for (xx, zz) in cellen:
+                zet(W, xx, y, zz, f"guhs:vw_waslijn[axis={as_}]")
+            for sd, (xx, zz) in ((-1, cellen[0]), (1, cellen[-1])):
+                zet(W, xx, y, zz, f"guhs:vw_waslijnkatrol[aan={VP.aan()},facing={VP.richting(-nx_ * sd, -nz_ * sd)}]")
+            n += 1
+    W.log(f"waslijnen: {n}")
 
 
 # ===================================================================================================== wall + gates
@@ -633,6 +683,13 @@ def muur(W):
         if S is None:
             continue
         VM.muur_lijn(S, tuple(p0), tuple(p1), h=16, boog=0.0, nat=water_fn, seed=i, dak=True)
+    # banners on the outer face of the wall, alternately pink and magenta (every ~30 blocks, not over the water arcades)
+    for k in range(0, n, 18):
+        q, tg, nv, _ = SL.op_muur(*m[k])
+        bx, bz = q[0] + nv[0] * 3.0, q[1] + nv[1] * 3.0
+        if water_fn(np.array([bx + nv[0] * 2]), np.array([bz + nv[1] * 2]))[0] and k % 36:
+            continue
+        VM.vaandel(W, bx, Y0 + 11, bz, tg[0], tg[1], L=8, w=3, kleur="roze_wol" if (k // 18) % 2 else "minecraft:magenta_wool")
     f = SL.muur_features()
     for k, (q, nv, st, nm) in enumerate(f["torens"]):
         VM.toren(W, q[0], q[1], h=28 + (k % 3) * 3, r=5.5, stijl=st, seed=k, buiten=(nv[0], nv[1]))
@@ -932,6 +989,7 @@ def platteland(W):
     for (x, z, soort) in VW.BOERDERIJEN:
         VPL.hoeve(W, x, z, None)
         plek(W, "boerderij_" + soort, x, None, z + 4)
+    dicht_water(W, 260, -320, 580, -110)
     # the Stoomwals track: the field boss rolls its rounds over the eastern fields (a rolled, flattened dirt loop)
     VL.pad(W, VW.STOOMWALS, breed=5, k="minecraft:coarse_dirt", lantaarns=0)
     weg_profiel(W, "stoomwals", VW.STOOMWALS)
@@ -988,6 +1046,30 @@ def platteland(W):
     zet(W, kx - 2, g + 5, kz + 2, "lantaarn_h")
     plek(W, "kopermijn_ingang", kx, g, kz + 4)
     plek(W, "kopermijn_kamer", kx, g - 13, kz - 32)
+
+
+def dicht_water(W, x1, z1, x2, z2, y1=Y0 - 4, y2=Y0 + 40):
+    """Seal open water sides in a box (the brook on the hills): every air cell beside or under a water cell becomes gravel /
+    mossy cobble, so nothing can leak once a block update reaches it."""
+    S = sub(W, x1, z1, x2, z2)
+    w = W.id("minecraft:water[level=0]")
+    a, c = W.vy(y1), W.vy(y2)
+    for _ in range(3):
+        v = S.v[:, a:c, :]
+        wat = v == w
+        lucht = v == 0
+        buur = np.zeros_like(wat)
+        buur[1:] |= wat[:-1]
+        buur[:-1] |= wat[1:]
+        buur[:, :, 1:] |= wat[:, :, :-1]
+        buur[:, :, :-1] |= wat[:, :, 1:]
+        buur[:, :-1, :] |= wat[:, 1:, :]
+        dicht = lucht & buur
+        if not dicht.any():
+            break
+        hz = (np.arange(v.shape[0])[:, None, None] + np.arange(v.shape[2])[None, None, :]) % 3 == 0
+        v[dicht & hz] = W.id("minecraft:mossy_cobblestone")
+        v[dicht & ~hz] = W.id("minecraft:gravel")
 
 
 # ===================================================================================================== contraption bases

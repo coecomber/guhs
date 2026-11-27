@@ -78,6 +78,14 @@ def klokspits(W, cx, cz, h=58):
     yc = Y0 + h - 6
     for (k, as_, d) in (("z", "z", 1), ("z", "z", -1), ("x", "x", 1), ("x", "x", -1)):
         c = (cx + 0.5 + (d * 6 if as_ == "x" else 0), yc, cz + 0.5 + (d * 6 if as_ == "z" else 0))
+        if VP.DECO:   # [zone 7 kaart] the real vadsklok (3x3) on all four faces
+            f = {("x", 1): "east", ("x", -1): "west", ("z", 1): "south", ("z", -1): "north"}[(as_, d)]
+            ux, uz = (0, 1) if as_ == "x" else (1, 0)
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    zet(W, math.floor(c[0]) + ux * i, yc + j, math.floor(c[2]) + uz * i, "minecraft:air")
+            zet(W, math.floor(c[0]), yc, math.floor(c[2]), f"guhs:vw_vadsklok[aan={VP.aan()},facing={f},maat=2]")
+            continue
         schijf(W, c, 3.6, as_, 1, "papier")
         ring(W, c, 4.2, as_, 1, "messing", 1.2)
         zet(W, math.floor(c[0]), yc + 1, math.floor(c[2]), "zwart")
@@ -176,7 +184,8 @@ def bloementoren(W, cx, cz, h=48):
             t = j * 2 * math.pi / 10
             vx, vz = math.floor(tx + math.cos(t) * 6.6), math.floor(tz + math.sin(t) * 6.6)
             for i in range(1, 2 + (j * 7 + k) % 5):
-                zet(W, vx, y - i, vz, "minecraft:cave_vines_plant[berries=%s]" % ("true" if i % 2 else "false"), keep=True)
+                zet(W, vx, y - i, vz, f"guhs:vw_gloeiranken[aan={VP.aan()}]" if VP.DECO else
+                    "minecraft:cave_vines_plant[berries=%s]" % ("true" if i % 2 else "false"), keep=True)
     VM.koepel(W, cx + 0.5, cz + 0.5, Y0 + h + 1, 5.5, "ui")
     W.label(cx, Y0 + h + 22, cz, "Bloementoren (hangende tuinen)")
 
