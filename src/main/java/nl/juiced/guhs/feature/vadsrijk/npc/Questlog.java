@@ -275,6 +275,10 @@ public final class Questlog {
 
     /** Hands in: takes the collected items, gives the reward, marks it done. The caller shows the dialogue and the action. */
     public static void voltooi(ServerPlayer p, Quest q) {
+        // 1.11 revamp: what a merged step's gone first part already paid (HoofdlijnMigratie), taken off the reward below
+        CompoundTag oud = quests(p).getCompoundOrEmpty(q.id());
+        long alXp = oud.getLongOr(HoofdlijnMigratie.AL_XP, 0L), alMunten = oud.getLongOr(HoofdlijnMigratie.AL_MUNTEN, 0L);
+        boolean alLoot = oud.getBooleanOr(HoofdlijnMigratie.AL_LOOT, false);
         for (int i = 0; i < q.doelen().size(); i++) {
             Quest.Doel d = q.doelen().get(i);
             if (d.type() == Quest.Doel.Type.VERZAMEL && !HOUD.equals(d.bron())) {   // (1.10.4: "houd" = only checked, the next step uses them)
@@ -285,7 +289,7 @@ public final class Questlog {
         t.putInt("s", KLAAR);
         quests(p).put(q.id(), t);
         nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.questKlaar(p, q.id());   // 1.10.2: a finished quest of zone N = zone N entered (level cap)
-        Beloningen.geef(p, q);
+        Beloningen.geef(p, q, alXp, alMunten, alLoot);
         p.sendSystemMessage(Component.translatable("vadsrijk.npc.quest_af", Component.translatable(q.titelKey())).withStyle(ChatFormatting.GOLD));
         NpcFtb.klaar(p, q);
         NpcMarkers.vies(p);

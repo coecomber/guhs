@@ -23,9 +23,18 @@ public final class Beloningen {
     }
 
     static void geef(ServerPlayer p, Quest q) {
+        geef(p, q, 0, 0, false);
+    }
+
+    /**
+     * 1.11 revamp: minus what was already paid ({@code alXp} json xp, {@code alMunten} coins, {@code alLoot} the loot roll) by the gone
+     * first part of a merged main step (HoofdlijnMigratie), so a player who finished that part before the update is not paid twice.
+     */
+    static void geef(ServerPlayer p, Quest q, long alXp, long alMunten, boolean alLoot) {
         Quest.Beloning b = q.beloning();
-        if (b.xp() > 0) {
-            Spelers.geefXpDoel(p, Math.max(1, Math.round(b.xp() * xpFactor(q))), q.hoofd() ? "hoofdquest" : "quest", remLevel(q));
+        long xp = Math.max(0, b.xp() - alXp), munten = Math.max(0, b.munten() - alMunten);
+        if (xp > 0) {
+            Spelers.geefXpDoel(p, Math.max(1, Math.round(xp * xpFactor(q))), q.hoofd() ? "hoofdquest" : "quest", remLevel(q));
         }
         List<ItemStack> buit = new ArrayList<>();
         if (b.wapen()) {
@@ -34,15 +43,15 @@ public final class Beloningen {
                 buit.add(Rollen.stack(Rollen.rol(t, Math.max(1, Spelers.level(p)), Zeldzaamheid.ONGEWOON, p.getRandom())));
             }
         }
-        if (!b.loot().isEmpty()) {
+        if (!b.loot().isEmpty() && !alLoot) {
             BasisType t = stukVoor(p, nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(q.id()));
             if (t != null) {
                 buit.add(Rollen.stack(Rollen.rol(t, Math.max(1, Spelers.level(p)), Zeldzaamheid.van(b.loot()), p.getRandom())));
             }
         }
-        if (!buit.isEmpty() || b.munten() > 0) {
+        if (!buit.isEmpty() || munten > 0) {
             // (kern's loot drop: the rarity beam, personal pick-up; the coins go straight into the purse)
-            LootBundel.laatVallen(p, p.position().add(p.getLookAngle().multiply(1.5, 0, 1.5)).add(0, 1, 0), new LootTabel.Resultaat(buit, b.munten()), 1);
+            LootBundel.laatVallen(p, p.position().add(p.getLookAngle().multiply(1.5, 0, 1.5)).add(0, 1, 0), new LootTabel.Resultaat(buit, munten), 1);
             if (!buit.isEmpty()) {
                 Tips.toon(p, "vadsrijk.npc.tip.loot");
             }

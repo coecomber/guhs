@@ -69,6 +69,7 @@ public final class NpcRegistry {
         NpcHaken.registreer();
         SchatKistjes.registreer();   // 1.10.15: real chests at the secret treasures
         Escortes.init();
+        HoofdlijnMigratie.registreer();   // 1.11 revamp: zone 5/6 main lines 10 -> 5 steps
         nl.juiced.guhs.world.TikWacht.post("NpcRegistry:71", e -> {
             Npcs.tick(e.getServer());
             NpcHaken.tick(e.getServer());
