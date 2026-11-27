@@ -130,6 +130,9 @@ Natural ground (grass, dirt, rock, sand hillsides, cliffs, forest floor, beaches
   (`tools/vadsrijk/_cache/bereikt_vloer.npz`: run `bereikcheck.py` first after building a NEW area, or pass `--zonder-bereik`), and
   not in a puzzle box. First choice: the higher block becomes a stair (never adds height); else a stair on the lower block (only
   with 3 free blocks above it, not on an NPC/POI stand spot, and when no other neighbour gets a too-high step).
+- Not a route: roofs and domes (open sky above a room with a built or reached floor), cut copper (zone 7's roofs and onion
+  domes), `koepel*` blocks, natural ground; a bottom slab one block below the next slab becomes a stair of its material.
+- Zones: `--zones kamp,z1,...,z7,vl` (`vl` = the mainland tiles outside every zone box); `vasteland/maak_vl.py` runs the pass too.
 - Every change goes into the ledger `tools/vadsrijk/stapjes_log.json`; `python tools/vadsrijk/stapjes.py --patch` turns it into the
   live stamp patches `data/guhs/vadsrijk/patch/stapjes_<zone>.json` (group `/guhs vadsrijk patch stapjes [--echt]`, beleid
   `stapjes`: a cell only changes while it still holds the generated block; an added stair only into air on a floor).

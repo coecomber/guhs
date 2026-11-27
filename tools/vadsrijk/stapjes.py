@@ -427,9 +427,9 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
         A_trap = sch(staan_half & (TD == d), -dx, -1, -dz)       # a stair run going up toward B that stops one step short
         A_ok = (A_vol | A_trap) & sch(bereikt & ~DAK, -dx, -1, -dz)
         A_route = sch(route, -dx, -1, -dz)
-        # B continues on the high side: the next cell is standable route at the same height .. 2 higher (or a half below)
+        # B continues on the high side: the next cell is standable route at the same height or 1 higher (or a half below)
         verder = np.zeros_like(PAS)
-        for oy in (0, 1, 2):
+        for oy in (0, 1):        # (not 2: a stair must never face a 2-block wall)
             verder |= sch(staan & route, dx, oy, dz)
         Bok = staan_vol & route & bereikt & verder & ~DAK
         # TWEE: a 2-block rise between two route floors (A at y - 2, nothing standable between): a 2-step stair when the step
@@ -488,6 +488,9 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
         if (ax + x0, fy, az + z0) in poi:
             return False
         sA = 2 * fy
+        bx, bz = ax - D4[d][0], az - D4[d][1]           # behind the stair: a floor at about the same height (no stub on a ledge)
+        if not (0 <= bx < w.shape[0] and 0 <= bz < w.shape[2]) or not any(sA - 1 <= s <= sA + 1 for s in oppervlak(bx, fy, bz)):
+            return False
         for e in range(4):
             if e == d:
                 continue
@@ -509,6 +512,21 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
                 return False
         return True
 
+    def vlak_verder(x, y, z, d):
+        nx, nz = x + D4[d][0], z + D4[d][1]
+        return bool(staan[nx, y, nz] and route[nx, y, nz])
+    # B continues at its own height (or a half lower), or the block beyond it (one higher) becomes a stair in the same direction
+    # too (chains resolved from the top): never a stair whose tall half still faces a full-block step (a 1:1 slope partly done)
+    geldig = set(kand_set)
+    while True:
+        weg = {c for c in geldig if not vlak_verder(*c) and (c[0] + D4[c[3]][0], c[1] + 1, c[2] + D4[c[3]][1], c[3]) not in geldig}
+        if not weg:
+            break
+        geldig -= weg
+
+    def keten_ok(x, y, z, d):
+        return (x, y, z, d) in geldig
+
     # choose per B one facing: the one where the route goes on up, else the longest step line
     perB = collections.defaultdict(list)
     for (x, y, z, d, a_route, b_kern) in kandidaten:
@@ -523,6 +541,9 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
                 tel["natuur_lang"] += 1
                 continue
             hoger = any(s > 2 * y + 2 for s in oppervlak(x + dx, y + 1, z + dz))
+            if not keten_ok(x, y, z, d):
+                tel["keten"] += 1
+                continue
             bruikbaar.append((not hoger, -kop_lengte(x, y, z, d), d, b_kern))
         if not bruikbaar:
             continue
@@ -601,7 +622,9 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
         trap_b = M.trap(sB)
         mat_a = trap_b or M.trap(sA)
         reden = None
-        if kop2(x, y, z, d) > MAX_KOP:
+        if not (vlak_verder(x, y, z, d) or (x + dx, y + 1, z + dz, d) in geldig):
+            reden = "plek"
+        elif kop2(x, y, z, d) > MAX_KOP:
             reden = "lang"
         elif not trap_b or not mat_a:
             reden = "materiaal"
