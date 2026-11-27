@@ -93,12 +93,12 @@ def land(W):
     water, zijde, d_kan, eiland = VW.water_masker(X, Z)
     haven = haven_masker(X, Z)
     water = water | haven
-    zijde = zijde & ~water
+    zijde = np.zeros_like(zijde)        # continent layout: no Zijdeland bank any more, the land round the moat is meadow
     stad = (binnen | (dmuur <= 6)) & ~water
     n1 = SK.vnoise(X, Z, cell=70, seed=7, oct=3)
     n2 = SK.vnoise(X, Z, cell=24, seed=9, oct=2)
     H = np.full(X.shape, float(Y0 - 1))
-    duin = np.clip((d_kan - 20) / 90.0, 0, 1) * np.clip((PL.LZ1 - Z) / 26.0, 0, 1)
+    duin = np.clip((d_kan - 20) / 90.0, 0, 1) * np.clip((PL.LZ1 - Z) / 40.0, 0, 1)
     H = np.where(zijde, Y0 - 1 + duin * np.clip(n1 * 14 + n2 * 3, 0, None) + np.clip(d_kan - 6, 0, 3) * 0.3, H)
     landm = ~stad & ~zijde & ~water
     uit = np.where(binnen, 0, dmuur)
@@ -106,8 +106,13 @@ def land(W):
     H = np.where(landm, H + VT.relief(X, Z), H)
     H = np.where(eiland, Y0, H)
     # the outer coast (north, east, west; the south only east of zone 6's tiles): the land sinks into the open sea
-    e = np.minimum(np.minimum(X - PL.LX0, PL.LX1 - X), Z - PL.LZ0)
-    e = np.minimum(e, (PL.LZ1 - Z) + np.clip(430 - X, 0, None) * 20)
+    # west / south / east: the terrain eases to the continent's blend height at the tile edge (ZONE7_PLEKKEN.md)
+    eL = np.minimum(np.minimum(X - PL.LX0, PL.LX1 - X), PL.LZ1 - Z)
+    wL = np.clip(eL / PL.RAND_LAND, 0, 1)
+    wL = wL * wL * (3 - 2 * wL)
+    tgt = PL.RAND_Y + (ZN.ruis2(X + PL.DX, Z + PL.DZ, 30, 5) - 0.5) * 4.0
+    H = np.where(landm, tgt + (H - tgt) * wL, H)
+    e = Z - PL.LZ0                      # only the north coast sinks into the sea
     kust = np.clip(e / PL.RAND, 0, 1)
     kust = kust * kust * (3 - 2 * kust)
     WX, WZ = X + PL.DX, Z + PL.DZ
@@ -754,7 +759,7 @@ def kanaal(W):
         VB.doos(W, -3, y - 1, z, 3, y - 1, z, "minecraft:dirt_path")
         VB.doos(W, -3, y, z, 3, y + 3, z, "minecraft:air")
     weg_profiel(W, "zuidweg", [(0, z) for z in range(VW.KANAAL_Z[1] + 2, PL.LZ1 + 1, 4)])
-    plek(W, "zuidweg_zijdeland", 0, None, 312)
+    plek(W, "zuidweg_zuidrand", 0, None, 314)
 
 
 def haven(W):
@@ -963,6 +968,7 @@ def kerker(W):
 
 # ===================================================================================================== countryside
 def platteland(W):
+    VT.stuwdam = lambda *a, **k: None   # (continent layout: no river to the south-west, so no dam)
     VT.platteland(W)
     for (x, z) in VW.MOLENS:
         g = VL.grond(W, x, z)
@@ -976,7 +982,7 @@ def platteland(W):
         "noordweg": [(0, -266), (4, -300), (30, -380), (58, -470), (60, -540), (62, -600)],
         "oostweg": [(262, 0), (300, 30), (400, 52), (480, 64), (560, 44), (639, 40)],
         "hoeveweg": [(240, -146), (244, -150)],
-        "kadepad": [(-232, -30), (-236, -90), (-222, -160), (-190, -260), (-160, -380), (-150, -440)],
+        "kadepad": [(-238, -30), (-240, -90), (-228, -150), (-205, -210), (-214, -300), (-210, -380), (-150, -440)],
         "mijnpad": [(-150, -440), (-100, -420), (-60, -440), (30, -380)],
         "proefveldweg": [(400, 52), (420, -60), (430, -150)],
     }
@@ -1021,6 +1027,23 @@ def platteland(W):
                 if gg is not None and gg > WATER_Y + 1:
                     zet(W, xx, gg, zz, rng.choice(["minecraft:pink_tulip", "minecraft:allium", "minecraft:oxeye_daisy",
                                                    "minecraft:cornflower", "minecraft:short_grass"]))
+    for i in range(160):                # the meadows south of the moat (was the Zijdeland bank)
+        x = int(rng.uniform(-310, 630))
+        z = int(rng.uniform(272, 314))
+        if abs(x) < 14 or abs(x - 372) < 14:
+            continue
+        v = rng.rand()
+        if v < 0.35:
+            VL.boom(W, x, z, rng.choice(["eik", "kers", "berk"]), seed=900 + i)
+        elif v < 0.55:
+            VL.struik(W, x, z, rng.choice(["eik", "azalea"]))
+        else:
+            for j in range(6):
+                xx, zz = x + int(rng.randint(-4, 5)), z + int(rng.randint(-4, 5))
+                gg = VL.grond(W, xx, zz)
+                if gg is not None and gg > WATER_Y + 1 and "grass_block" in W.wget(xx, gg - 1, zz):
+                    zet(W, xx, gg, zz, rng.choice(["minecraft:pink_tulip", "minecraft:oxeye_daisy", "minecraft:cornflower",
+                                                   "minecraft:short_grass"]))
     VL.boomgaard(W, 300, 120, 340, 150, "appel", stap=6, seed=300)
     VL.boomgaard(W, 440, -120, 480, -96, "kers", stap=6, seed=440)
     # Kopermijn entrance: an arch in a little hill + a tunnel down to a first chamber (spaces only; the mine comes later)
@@ -1218,6 +1241,240 @@ def ankers(W):
     plek(W, "anker_tram_ring", 0, Y0 + 46, 0)
 
 
+# ===================================================================================================== the Noordhaven (test client 1)
+def noordhaven(W):
+    """De Noordhaven at the end of the Noordweg (world ~3900, -2040): a stone quay with bollards, two timber piers round the berth
+    of the big vadskracht steamship (anker_vadsschip, the contraption slice's entity), a mole with a striped lighthouse, the
+    harbour master's house, a warehouse, two cranes, cargo, lanterns and a glowing vads conduit to the tanks on the quay."""
+    X1, X2, ZQ, ZL = -12, 132, -546, -512           # the harbour box: quay line ZQ, land up to ZL
+    S = sub(W, X1, PL.LZ0, X2, ZL)
+    X, Z = S.XX, S.ZZ
+    kern = (X >= 0) & (X <= 120) & (Z >= ZQ + 1) & (Z <= -530)
+    d = np.maximum(np.maximum(0 - X, X - 120), np.maximum(ZQ + 1 - Z, Z - (-530))).clip(0, None)
+    t = np.clip(d / 18.0, 0, 1)
+    t = t * t * (3 - 2 * t)
+    land = Z > ZQ
+    Hold = S.H
+    Hn = np.floor(Y0 - 1 + (np.maximum(Hold, WATER_Y) - (Y0 - 1)) * t)
+    nul = np.zeros(X.shape)
+    S.kolom(Hn + 1, nul + Y0 + 45, "minecraft:air", mask=land)
+    S.kolom(nul + 40, Hn - 1, b("steen"), mask=land)
+    S.kolom(Hn, Hn, b("gras"), mask=land)
+    S.kolom(Hn - 3, Hn - 1, b("aarde"), mask=land & (t > 0))
+    pave = S.kies(["minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:cobblestone"], [0.55, 0.3, 0.15], X, 0, Z, seed=91)
+    S.kolom(nul + Y0 - 1, nul + Y0 - 1, None, mask=kern, laagfn=lambda y, m: pave)
+    # the basin: water to y 62 over a dredged floor (52; the berth 55)
+    zee = (Z <= ZQ) & (X >= X1) & (X <= X2)
+    S.kolom(nul + 40, nul + 52, b("steen"), mask=zee)
+    S.kolom(nul + 52, nul + 52, "minecraft:sand", mask=zee)
+    S.kolom(nul + 53, nul + WATER_Y, "minecraft:water[level=0]", mask=zee)
+    S.kolom(nul + WATER_Y + 1, nul + Y0 + 60, "minecraft:air", mask=zee)
+    # quay wall + bollards
+    doos(W, 0, 50, ZQ, 120, Y0 - 1, ZQ, "steen")
+    doos(W, 0, Y0 - 1, ZQ, 120, Y0 - 1, ZQ, "minecraft:polished_andesite")
+    for x in range(3, 120, 6):
+        if 44 <= x <= 76:
+            continue
+        zet(W, x, Y0, ZQ + 1, "minecraft:stone_brick_wall")
+    # two timber piers round the berth (x 54..66), and a stone mole with the lighthouse in the west
+    for (pa, pb) in ((46, 49), (71, 74)):
+        for z in range(PL.LZ0, ZQ):
+            doos(W, pa, Y0 - 1, z, pb, Y0 - 1, z, "minecraft:spruce_planks")
+            if z % 4 == 0:
+                for x in (pa, pb):
+                    doos(W, x, 52, z, x, Y0 - 2, z, "minecraft:spruce_log[axis=y]")
+        for z in range(PL.LZ0 + 2, ZQ, 8):
+            VB.lantaarnpaal(W, pa if pa < 60 else pb, Y0, z, 3)
+        for z in range(PL.LZ0 + 4, ZQ - 2, 8):
+            zet(W, pb if pa < 60 else pa, Y0, z, "minecraft:spruce_fence")
+    doos(W, 0, 50, PL.LZ0, 9, Y0 - 1, ZQ, "steen")
+    doos(W, 0, Y0 - 1, PL.LZ0, 9, Y0 - 1, ZQ, "minecraft:stone_bricks")
+    lx, lz = 4, PL.LZ0 + 9
+    W.cilinder(lx + 0.5, lz + 0.5, 5.0, Y0, Y0 + 1, b("steen"))
+    for y in range(Y0 + 2, Y0 + 32):
+        W.cilinder(lx + 0.5, lz + 0.5, 3.6, y, y, b("baksteen_roze") if (y // 4) % 2 else "minecraft:white_terracotta")
+    for y in range(Y0 + 6, Y0 + 30, 6):
+        zet(W, lx, y, lz + 3, "glas")
+    zet(W, lx, Y0 + 1, lz + 5, trap("steen", "north"))      # run-over rule: two steps up the plinth to the door
+    zet(W, lx, Y0 + 2, lz + 5, "minecraft:air")
+    zet(W, lx, Y0, lz + 6, trap("steen", "north"))
+    zet(W, lx, Y0 + 1, lz + 6, "minecraft:air")
+    zet(W, lx, Y0 + 2, lz + 4, "minecraft:iron_door[facing=north,half=lower,hinge=left,open=false,powered=false]")
+    zet(W, lx, Y0 + 3, lz + 4, "minecraft:iron_door[facing=north,half=upper,hinge=left,open=false,powered=false]")
+    yg = Y0 + 32
+    W.cilinder(lx + 0.5, lz + 0.5, 5.4, yg, yg, plaat("kkoper2", "top"))
+    W.cilinder(lx + 0.5, lz + 0.5, 5.4, yg + 1, yg + 1, "minecraft:waxed_copper_bars", hollow=0.9)
+    W.cilinder(lx + 0.5, lz + 0.5, 3.0, yg + 1, yg + 4, b("glas"), hollow=1.0)
+    W.cilinder(lx + 0.5, lz + 0.5, 1.8, yg + 1, yg + 4, b("gloed"))
+    top = VM.koepel(W, lx + 0.5, lz + 0.5, yg + 5, 3.6, "ui", spits=not VP.DECO)
+    if VP.DECO:
+        zet(W, lx, top, lz, f"guhs:vw_windwijzer[aan={VP.aan()}]")
+    plek(W, "noordhaven_vuurtoren", lx + 1, Y0, lz + 6)
+    # harbour master's house + warehouse on the quay
+    import ostijl as O
+    hal(W, O.blob(104, -526, 7, n=8, var=0.15, seed=81), 12, onder="baksteen_donker", mat="baksteen_mokka", band="kkoper1",
+        terras=True, seed=81)
+    if VP.DECO:
+        zet(W, 104, Y0 + 13, -526, f"guhs:vw_dakwindroos[aan={VP.aan()},facing=west]")
+    plek(W, "noordhaven_havenmeester", 104, Y0, -517)
+    hal(W, [(10, -532), (34, -532), (36, -520), (8, -520)], 10, onder="baksteen", mat="hout", band="balk", raam=4, seed=82)
+    plek(W, "noordhaven_pakhuis", 22, Y0, -534)
+    # cranes on the quay edge, reaching over the water
+    VB.kraan(W, 38, ZQ + 2, Y0, 24, 12, (0, -1))
+    VB.kraan(W, 82, ZQ + 2, Y0, 22, 12, (0, -1))
+    VB.raderboot(W, 26, -561, WATER_Y, 14, "z", seed=11)      # paddle steamers moored beside the piers
+    VB.raderboot(W, 100, -562, WATER_Y, 16, "z", seed=12)
+    # cargo: crates, barrels, hay, vads tanks
+    r = VB.rng_van(4, 7, 1)
+    for (cx, cz) in ((18, -541), (24, -540), (90, -541), (96, -540), (112, -541)):
+        for dx in range(2):
+            for dz in range(2):
+                for dy in range(int(r.randint(1, 3))):
+                    zet(W, cx + dx, Y0 + dy, cz + dz, r.choice(["minecraft:barrel[facing=up,open=false]", "minecraft:spruce_planks",
+                                                                  "minecraft:hay_block[axis=y]", "minecraft:barrel[facing=north,open=false]"]))
+    for i, x in enumerate((60, 64, 68)):
+        VT.vadsvat(W, x + 30, -536, Y0, 1.6, 3)
+    # the glowing vads conduit from the harbour house along the back of the quay to the tanks (on aquaduct pillars)
+    VT.gloeibuis(W, [(96, Y0 + 6, -532), (60, Y0 + 6, -532)])
+    for x in range(60, 97, 6):
+        if VP.DECO:
+            doos(W, x, Y0, -532, x, Y0 + 4, -532, "guhs:vw_aquaductpijler")
+            zet(W, x, Y0 + 5, -532, f"guhs:vw_aquaductpijler_kop[aan={VP.aan()}]")
+        else:
+            doos(W, x, Y0, -532, x, Y0 + 5, -532, "kkoper2")
+    VT.klephuisje(W, 58, -532, Y0 + 6)
+    for x in range(4, 121, 10):
+        if not (44 <= x <= 76):
+            VB.lantaarnpaal(W, x, Y0, ZQ + 3, 4)
+    plek(W, "noordhaven", 60, Y0, -538)
+    contraptie(W, "vadsschip", "vadsschip", 60, WATER_Y, -562, "north")
+
+
+# ===================================================================================================== supports (test client 1)
+_LIJN = ("chain", "vadstouw", "vw_gloeibuis", "vw_buizenpost", "vw_waslijn")
+_ZACHT = ("air", "water", "leaves", "short_grass", "tall_grass", "fern", "flower", "tulip", "allium", "daisy", "bluet", "poppy",
+          "lantern", "lampion", "torch", "carpet", "vine", "chain", "sign", "bush", "sugar_cane", "lily", "petals", "sapling",
+          "button", "cave_vines", "gloeiranken", "vadstouw", "gloeibuis", "buizenpost", "ontladingsboog", "vw_waslijn")
+
+
+def _vast_lijst(W):
+    uit = []
+    for s in W.pal:
+        n = s.split("[")[0]
+        zacht = any(w in n for w in _ZACHT) and not n.endswith(("katrol", "postzuil", "klephuisje", "buizenverdeler"))
+        uit.append(not zacht)
+    v = np.array(uit, bool)
+    v[0] = False
+    return v
+
+
+def steun_lijnen(W, y1=46, y2=240):
+    """Every cable/chain/conduit run (face to face) must be held by something solid at both ends: an unsupported end gets a
+    post down to the ground (a lattice mast under a cable, an aquaduct pillar under a gloeibuis); runs with no hold at all and
+    a short length go. Returns (runs, posts, removed)."""
+    vast = _vast_lijst(W)
+    lijn = np.array([any(w in s.split("[")[0] for w in _LIJN) and "katrol" not in s for s in W.pal], bool)
+    a, c = W.vy(y1), W.vy(y2)
+    m = lijn[W.v[:, a:c, :]]
+    cel = set(zip(*[t.tolist() for t in np.nonzero(m)]))
+    cel = {(i, j + a, k) for (i, j, k) in cel}
+    gezien, runs = set(), []
+    for c0 in cel:
+        if c0 in gezien:
+            continue
+        stapel, run = [c0], []
+        gezien.add(c0)
+        while stapel:
+            p = stapel.pop()
+            run.append(p)
+            for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                q = (p[0] + d[0], p[1] + d[1], p[2] + d[2])
+                if q in cel and q not in gezien:
+                    gezien.add(q)
+                    stapel.append(q)
+        runs.append(run)
+    X, Y, Zs = W.v.shape
+    lucht = (W.id("minecraft:air"), W.id("minecraft:cave_air"))
+
+    def gesteund(p, run_set):
+        for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            q = (p[0] + d[0], p[1] + d[1], p[2] + d[2])
+            if q in run_set or not (0 <= q[0] < X and 0 <= q[1] < Y and 0 <= q[2] < Zs):
+                continue
+            if vast[W.v[q]]:
+                return True
+        return False
+
+    def paal(p, buis):
+        i, j, k = p
+        y = j - 1
+        while y > 0 and (W.v[i, y, k] in lucht or W.pal[W.v[i, y, k]].startswith("minecraft:water")) and j - y < 60:
+            y -= 1
+        if j - y >= 60 or y <= 0:
+            return False
+        for yy in range(y + 1, j):
+            W.v[i, yy, k] = W.id("guhs:vw_aquaductpijler" if buis else "guhs:vw_vakwerkmast")
+        if buis and j - 1 > y + 1:
+            W.v[i, j - 1, k] = W.id(f"guhs:vw_aquaductpijler_kop[aan={VP.aan()}]")
+        return True
+    palen = weg = 0
+    for run in runs:
+        rs = set(run)
+        uiteinden = [p for p in run if sum((p[0] + d[0], p[1] + d[1], p[2] + d[2]) in rs for d in
+                                           ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))) <= 1] or run[:1]
+        if len({(p[0], p[2]) for p in run}) == 1:      # a vertical hanging chain: held at the top is enough
+            top = max(run, key=lambda p: p[1])
+            if gesteund(top, rs) or any(gesteund(p, rs) for p in run):
+                continue
+        los = [p for p in uiteinden if not gesteund(p, rs)]
+        if not los:
+            continue
+        if len(los) == len(uiteinden) and not any(gesteund(p, rs) for p in run) and len(run) < 8:
+            for p in run:
+                W.v[p] = 0
+            weg += 1
+            continue
+        buis = "gloeibuis" in W.pal[W.v[los[0]]] or "buizenpost" in W.pal[W.v[los[0]]]
+        for p in los:
+            palen += paal(p, buis)
+    W.log(f"steun: {len(runs)} lijnen, {palen} palen gezet, {weg} losse stukjes weg")
+    return len(runs), palen, weg
+
+
+def bomen_opruimen(W, y1=56, y2=160):
+    """No floating tree parts: a group of logs + leaves (26-connected) must have a log standing on real ground (or, without
+    logs, a leaf touching something solid); the rest (crowns cut by a later flattening, a tree on a cable) goes."""
+    from scipy import ndimage
+    vast = _vast_lijst(W)
+    naam = [s.split("[")[0] for s in W.pal]
+    is_log = np.array([n.endswith(("_log", "_wood")) and "stripped" not in n for n in naam])
+    is_blad = np.array([n.endswith("_leaves") for n in naam])
+    a, c = W.vy(y1), W.vy(y2)
+    V = W.v[:, a:c, :]
+    B = is_log[V] | is_blad[V]
+    lab, n = ndimage.label(B, structure=np.ones((3, 3, 3), bool))
+    if n == 0:
+        return 0
+    logs = is_log[V]
+    Sv = vast[V] & ~B
+    grond = np.zeros_like(B)
+    grond[:, 1:, :] = logs[:, 1:, :] & Sv[:, :-1, :]
+    raak = np.zeros_like(B)
+    for ax in range(3):
+        for s in (1, -1):
+            raak |= np.roll(Sv, s, axis=ax)
+    raak &= B
+    idx = np.arange(1, n + 1)
+    ng = ndimage.sum(grond, lab, idx)
+    nl = ndimage.sum(logs, lab, idx)
+    nr = ndimage.sum(raak, lab, idx)
+    weg = idx[((nl > 0) & (ng == 0)) | ((nl == 0) & (nr == 0))]
+    if len(weg):
+        V[np.isin(lab, weg)] = 0
+    W.log(f"bomen: {n} groepen, {len(weg)} zwevende weg")
+    return len(weg)
+
+
 # ===================================================================================================== campfires + spots
 def kampvuren(W):
     for k, (x, y, z) in PL.KAMPVUREN.items():
@@ -1271,12 +1528,14 @@ def bouw(W, log=print):
     kanaal(W)
     log(f"muur + kanaal ({time.time() - t0:.0f} s)")
     VW.oevergroen(W)
-    VL.zijdeland_rand(W)
     platteland(W)
-    log(f"platteland ({time.time() - t0:.0f} s)")
+    noordhaven(W)
+    log(f"platteland + Noordhaven ({time.time() - t0:.0f} s)")
     ankers(W)
     kampvuren(W)
     import putjes7
     putjes7.vul_putjes(W, log=log)
+    steun_lijnen(W)
+    bomen_opruimen(W)
     plan_plekken(W)
     log(f"ankers + kampvuren ({time.time() - t0:.0f} s)")

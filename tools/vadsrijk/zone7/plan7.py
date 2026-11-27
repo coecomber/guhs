@@ -5,26 +5,28 @@ renders-vadswatt/_bron/outlines/stadlayout.py) works in LOCAL coordinates relati
 x east, z south, y = real game y (street level Y0 = 64). World = local + (DX, DZ); both are multiples of 64, so a local
 tile (lx, lz) is world tile (lx + DX/64, lz + DZ/64).
 
-Placement (VASTELAND_REVAMP ronde 11 + 14-15): north-east of the Zijdeland, the canal (the river of Saffraanpoort) along the
-south and west of the city is the border with the Zijdeland, the countryside lies north and east. The canal runs at local
-z 238..262 = world z -1234..-1210, north of zone 6's coast (zone-6 tiles end at z -1152, its land at ~-1114); the Zuidweg
-from the Ophaalbrug (world x 3840) runs south to Saffraanpoort (3762, -846). A strip of dunes south of the canal (local
-z 262..319) is zone 7's tile margin but belongs to the Zijdeland side (zone gate: VadsrijkZones.Z7 box ends at the canal).
+Placement: the approved continent layout (guhs1100-avontuur/wereldkaart/vadsrijk_continent_schets3.png, Z7_SCHUIF -448):
+Vadswatt lies ~450 blocks north of the Zijdeland on the mainland; the land in between (the river De Vadsstroom, its bridge,
+the roads) is the continent slice's (111-vw-land). The city keeps its wall with a water moat (south canal + west canal) and
+the Zuidpoort/Ophaalbrug over it; the moat drains to the sea on the north coast (west canal) and south out of the tiles (a
+stream at local x ~370 that the continent's Vadswatt stream continues). The Noordhaven faces the open sea to the north.
+Outer edges: north = coast; west/south/east = natural grass/hills that end at the tile edge at y 64..70 (stand) for the
+continent's blend.
 """
 import math
 
-DX, DZ = 3840, -1472                 # world = local + (DX, DZ)
+DX, DZ = 3840, -1920                 # world = local + (DX, DZ)   (continent layout: was -1472, 448 = 7 tiles north)
 T, HOOG = 64, 320
 LX0, LX1, LZ0, LZ1 = -320, 639, -576, 319          # local tile box (inclusive blocks)
 TX0, TX1 = (LX0 + DX) // T, (LX1 + DX) // T          # world tiles 55..69
-TZ0, TZ1 = (LZ0 + DZ) // T, (LZ1 + DZ) // T          # world tiles -32..-19
+TZ0, TZ1 = (LZ0 + DZ) // T, (LZ1 + DZ) // T          # world tiles -39..-26
 Y_MIN, Y_MAX = 0, 262
 VENSTER = (LX0, Y_MIN, LZ0, LX1 + 1, Y_MAX, LZ1 + 1)  # the one local window (= all tiles)
 LEVELS = (62, 70)
-GATE_Z = 250                          # local z of the canal centre at the bridge: the zone gate line (Java box ends here)
-WEST_GATE_X = -255                    # the west canal centre
-
-RAND = 44                             # outer coast (north, east, west): the land sinks into the sea over this many blocks
+RAND = 44                             # the north coast: the land sinks into the sea over this many blocks
+RAND_LAND = 40                        # west/south/east: the terrain eases to the edge height over this many blocks
+RAND_Y = 65                           # ... the top block y at those edges (stand 66; hills keep 63..69)
+MOAT_UIT_X = (364, 382)               # the moat's south outflow stream leaves the tiles here (local x range at z 319)
 
 
 def wereld(x, y, z):
@@ -41,7 +43,7 @@ GEBIEDEN = [
     ("z7_kopermijn", -200, -520, -60, -400, "vadswatt_kopermijn", "De Kopermijn", (66, 68), False),
     ("z7_vadswatt", -236, -262, 256, 240, "vadswatt_stad", "Vadswatt", (62, 64), True),
     ("z7_hoeves", 100, -330, 540, -140, "vadswatt_hoeves", "De Vadshoeves", (64, 66), False),
-    ("z7_zijdeoever", LX0, 251, LX1, LZ1, "vadswatt_oever", "De Zijde-oever", (62, 62), False),
+    ("z7_zijdeoever", LX0, 251, LX1, LZ1, "vadswatt_oever", "De Zuidoever", (62, 62), False),
     ("z7_land", LX0, LZ0, LX1, LZ1, "vadswatt", "Het Vadswattse Land", (62, 70), False),
 ]
 
@@ -57,14 +59,14 @@ def _p(pid, x, y, z):
 
 Y0 = 64
 for k, v in {
-    # the crossing from the Zijdeland
-    "zuidweg_zijdeland": (0, None, 312), "brughoofd": (0, None, 270), "ophaalbrug": (0, 64, 250),
+    # the south gate over the moat
+    "zuidweg_zuidrand": (0, None, 314), "brughoofd": (0, None, 270), "ophaalbrug": (0, 64, 250),
     "ophaalbrug_scharnier": (0, 64, 238), "zuidpoort": (0, 64, 226), "zuidpoort_klok": (0, 86, 222),
     "poortplein": (0, 64, 206),
     # centre
     "centrale_plein": (0, 64, 52), "centrale_deur": (0, 67, 46), "centrale_guhrad": (0, 96, 30),
     "centrale_koepel": (0, 130, -4), "kerker_ingang": (0, 67, -4),
-    "uitkijk_duinen": (-70, None, 300), "uitkijk_centrale_dak": (0, 150, -4),
+    "uitkijk_zuidoever": (-70, None, 300), "uitkijk_centrale_dak": (0, 150, -4),
 }.items():
     _p(k, *v)
 
@@ -93,11 +95,18 @@ ANKERS = {
     "guhrad": (0, 96, 30, "south", (24, 26, 6), "[guhrad] het reuzen-Guhrad voor de zuidgevel van de Centrale: GEEN statisch rad meer in de tegels (de contraptie tekent het)"),
     "tram_ring": (0, 110, 0, "up", (131, 2, 131), "zweeftramkabel op een ring r 131 rond (0,0), y +46 (110); masten + kabel statisch, geen cabines"),
     "tram_perron": (93, 108, 93, "up", (9, 2, 9), "tramperron +44 op de Radertoren van het Raderstation"),
+    "vadsschip": (60, 62, -562, "north", (6, 8, 20), "[vadsschip] ligplaats van het grote vadskracht-stoomschip in de Noordhaven: "
+                 "anker = midden van de ligplaats op het wateroppervlak (y 62), boeg naar het noorden (open zee); ligplaats 40 lang "
+                 "(z), 12 breed (x), diepgang 7 (bodem y 52); pieren aan weerszijden (x-12..x-9 en x+11..x+14)"),
 }
+
+# the steamship's departure: waypoints (LOCAL x, y, z) over open water from the berth to the edge of the sea (ZeeVulling ends at
+# world z -2304); the ship sails north, a gentle bend east
+SCHIP_ROUTE = [(60, 62, -562), (60, 62, -600), (64, 62, -660), (78, 62, -730), (100, 62, -790), (120, 62, -828)]
 
 # campfires (zonekaart: Zijde-oever, Hoevepoort, Oostweg, Noordweg + the Poortplein in town)
 KAMPVUREN = {
-    "kampvuur_zijdeoever": (-60, None, 300),
+    "kampvuur_zuidoever": (-60, None, 300),
     "kampvuur_poortplein": (-14, 64, 200),
     "kampvuur_hoevepoort": (262, None, -186),
     "kampvuur_oostweg": (480, None, 60),
@@ -117,7 +126,6 @@ for k, v in {
     "teslatoren": (330, None, -425), "zeppelinwrak": (430, None, -410), "kopermijn_ingang": (-150, None, -456),
     "knabbelhoeve": (300, None, -195), "pluishoeve": (430, None, -255), "wortelhoeve": (-90, None, -360),
     "raderhoeve": (150, None, -212), "weerheuvel": (175, None, -405), "windpark": (424, None, -200),
-    "stuwdam": (-300, None, 300),
 }.items():
     _p(k, *v)
 
@@ -142,12 +150,26 @@ def plekken_md(pad, echte=None):
           "the anchors below are reserved (kept free of houses/streets) at exactly these spots."), "",
          "## Frame", "",
          f"- World = local + ({DX}, {DZ}); local (0, 0) = the centre of De Grote Vadscentrale. y is never shifted.",
+         "- **Relocated (continent layout, schets3):** the whole zone moved 448 blocks NORTH (world z - 448; x unchanged): every "
+         "position below is the new one. The contraption code reads `Z7WereldPlekken` (`anker_*`) live.",
          f"- Street level: stand y **{Y0}** (pavement top block y {Y0 - 1}). Canal water surface y 62 (= the open sea).",
          f"- Tile box (zone-7 map tiles): world x **{LX0 + DX}..{LX1 + DX}**, z **{LZ0 + DZ}..{LZ1 + DZ}** "
          f"(tiles tx {TX0}..{TX1}, tz {TZ0}..{TZ1}), ~960 x 896.",
-         f"- Zone gate (Java `VadsrijkZones.Zone.Z7`): x {WEST_GATE_X + DX}..{LX1 + DX}, z {LZ0 + DZ}..{GATE_Z + DZ} "
-         "(north of the canal centre and east of the west canal); the dune strip south/west of the canal counts as the Zijdeland.",
-         f"- Facing: north = -z, south = +z (towards the Zijdeland), east = +x.", "",
+         f"- Zone gate (Java `VadsrijkZones.Zone.Z7`): the whole tile box x {LX0 + DX}..{LX1 + DX}, z {LZ0 + DZ}..{LZ1 + DZ}.",
+         "- Facing: north = -z, south = +z, east = +x.", "",
+         "## For the continent slice (111-vw-land): edges, moat, roads", "",
+         f"- **North edge** (z {LZ0 + DZ}): coast; the land sinks into the sea over the last {RAND} blocks; the Noordhaven "
+         f"(x {wereld(0, 0, 0)[0]}..{wereld(120, 0, 0)[0]}) faces open sea to the north. Keep the sea north of z {LZ0 + DZ}.",
+         f"- **West / south / east edges**: natural grass land (dirt below, stone deeper); over the last {RAND_LAND} blocks the "
+         f"terrain eases to a top block y {RAND_Y} (stand y {RAND_Y + 1}), with gentle noise of +-2 (no straight steps, no water, no "
+         "walls). Blend your land to that.",
+         f"- **Exits**: the Zuidweg leaves the south edge at x {wereld(0, 0, 0)[0]} (dirt path, 7 wide, z {LZ1 + DZ}); the "
+         f"Oostweg leaves the east edge at z {wereld(0, 0, 40)[2]} (x {LX1 + DX}); the moat's outflow stream leaves the south edge at "
+         f"x {wereld(MOAT_UIT_X[0], 0, 0)[0]}..{wereld(MOAT_UIT_X[1], 0, 0)[0]} (water surface y 62, ~3 deep): continue it as the "
+         "Vadswatt stream to De Vadsstroom.",
+         f"- **City moat** (inside the tiles, a city feature): the south canal at z {wereld(0, 0, 238)[2]}..{wereld(0, 0, 262)[2]} "
+         f"from the west canal to x {wereld(360, 0, 0)[0]}; the west canal at x ~{wereld(-266, 0, 0)[0]}..{wereld(-244, 0, 0)[0]} "
+         f"running north to the coast. Water surface y 62. The Zuidpoort + Ophaalbrug cross it at x {wereld(0, 0, 0)[0]}.", "",
          "## Contraption anchors", "",
          "Centre of the reserved space, facing, and the half sizes (dx, dy, dz) of the box kept free around it. "
          "`grond` = the y of the ground there (see the real file after the build).", "",
@@ -157,17 +179,14 @@ def plekken_md(pad, echte=None):
         pos = bron.get("anker_" + k)
         pos_s = f"{pos[0]}, {pos[1]}, {pos[2]}" if pos else w(x, y, z)
         r.append(f"| `{k}` | {pos_s} | {f} | {hs[0]}, {hs[1]}, {hs[2]} | {wat} |")
-    r += ["", "## Changes since the first REAL version (2026-11-27 morning, the one VadswattAnkers copied)", "",
-          "The anchors were re-laid to the frame rules of CONTRA_IDS.md. Sync VadswattAnkers to the table above:",
-          "- raderkade_1..4: z -1229 -> -1238, y 63 -> 66 (anchor in the niche back wall; canal from z -1234; niche air to y+15).",
-          "- poortwachter: x 3814 -> 3821, y 60 -> 62 (canal water surface y 62, bottom y 56; pier + winch house at x 3805..3808).",
-          "- raderlift: facing EAST -> SOUTH (upper tub along x at z -1223..-1221, water surface y 77; lower basin = canal y 62).",
-          "- bubbelbatterijen: (3886, 65, -1512) -> (3871, 67, -1497) on the Centrale terrace, facing SOUTH -> NORTH.",
-          "- vadsschroef: x 3596 -> 3588, facing EAST -> WEST (the screw climbs east; terrace tank x 3603..3609, water y 73; it no "
-          "longer crosses the wall: the outlet runs through a culvert at z -1318..-1315).",
-          "- stoomcarrousel y 65 -> 64; zonnekroon y 77 -> 64 (flattened meadow); stormvanger y 98 -> 84 (flattened hill top); "
-          "windvlieger_1..3: y 78/81/92 -> 72/75/86 and facing NORTH -> SOUTH (kites fly to +z).",
-          "- guhrad: no static wheel/cradle in the tiles any more (the GUHRAD contraption draws it)."]
+    r += ["", "## Vadsschip: berth and departure route", "",
+          "`anker_vadsschip` = the centre of the berth on the water surface (y 62), bow facing NORTH (open sea). Berth 40 long "
+          "(along z), 12 wide (along x), draught 7 (sea floor y 52 in the harbour basin). Piers on both sides, the Noordhaven quay to the "
+          "south. Departure route (world x, y, z waypoints over open water, the last one at the edge of the sea):", "",
+          "| # | world x, y, z |", "|---|---|"]
+    for i, (x, y, z) in enumerate(SCHIP_ROUTE):
+        X, Y, Z = wereld(x, y, z)
+        r.append(f"| {i} | {X}, {Y}, {Z} |")
     r += ["", "## Landmarks, gates, campfires", "", "| id | world x, y, z |", "|---|---|"]
     for k, (x, y, z) in sorted(P.items()):
         pos = bron.get(k)

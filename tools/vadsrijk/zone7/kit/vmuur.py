@@ -367,8 +367,8 @@ def zuidpoort(W, cx=0, z=225):
     def top_(i):
         return Y0 + 14 - int(abs(i) ** 1.6 * 0.42)
     for i in range(-4, 5):
-        doos(W, cx + i, Y0 + 1, z - 7, cx + i, top_(i), zf + 1, "minecraft:air")
-    doos(W, cx - 4, Y0, z - 7, cx + 4, Y0, zf + 1, "steen2")
+        doos(W, cx + i, Y0, z - 7, cx + i, top_(i), zf + 1, "minecraft:air")   # [zone 7 kaart] from the street level
+    doos(W, cx - 4, Y0 - 1, z - 7, cx + 4, Y0 - 1, zf + 1, "steen2")   # [zone 7 kaart] gate floor flush with the street
     for i in range(-5, 6):
         zet(W, cx + i, top_(i * 0.85) + 1, zf, "messing")
         zet(W, cx + i, top_(i * 0.85) + 1, zf + 1, "messing")
@@ -452,14 +452,18 @@ def ophaalbrug(W, cx, z1, z2, yw):
     zm = (z1 + z2) / 2.0
     half = (z2 - z1) / 2.0
     for z in range(z1, z2 + 1):
-        lift = int(round(1.5 * (1 - ((z - zm) / half) ** 2)))
-        y = Y0 + lift
+        # [zone 7 kaart] run-over rule: the deck rises in HALF steps (slabs), from the street level at both ends
+        l2 = int(round(3 * (1 - ((z - zm) / half) ** 2)))
+        y = Y0 - 1 + l2 // 2
         doos(W, cx - 5, y, z, cx + 5, y, z, "kkoper1" if z % 4 else "messing")
+        doos(W, cx - 5, y + 1, z, cx + 5, y + 4, z, "minecraft:air")
+        if l2 % 2:
+            doos(W, cx - 5, y + 1, z, cx + 5, y + 1, z, plaat("kkoper1", "bottom"))
         doos(W, cx - 5, y - 1, z, cx + 5, y - 1, z, "hout")
         doos(W, cx - 6, y - 2, z, cx + 6, y - 2, z, trap("steen", "south", "top") if False else "steen")
         for s in (-1, 1):
-            zet(W, cx + s * 6, y, z, "messing")
-            zet(W, cx + s * 6, y + 1, z, "minecraft:waxed_copper_bars")
+            zet(W, cx + s * 6, y + 1, z, "messing")
+            zet(W, cx + s * 6, y + 2, z, "minecraft:waxed_copper_bars")
             zet(W, cx + s * 7, y - 1, z, "glas" if z % 5 else "kkoper")
         # boogspanten
         for s in (-1, 1):
@@ -470,7 +474,7 @@ def ophaalbrug(W, cx, z1, z2, yw):
                 for yy in range(y + 2, Y0 + 1 + hb):
                     zet(W, cx + s * 6, yy, z, ketting("y", "copper_chain"))
     # naad van het ophaalbare middendeel
-    doos(W, cx - 5, Y0 + 1, int(zm), cx + 5, Y0 + 1, int(zm), "messing")
+    doos(W, cx - 5, Y0, int(zm), cx + 5, Y0, int(zm), plaat("messing", "bottom"))
     # pijlers met ijsbrekers
     for zz in (int(zm) - 5, int(zm) + 5):
         doos(W, cx - 7, yw - 6, zz - 1, cx + 7, Y0 - 2, zz + 1, "steen")
@@ -487,8 +491,9 @@ def ophaalbrug(W, cx, z1, z2, yw):
         kabel(W, (cx + s * 6.5, Y0 + 12, z1 - 4), (cx + s * 5, Y0 + 2, int(zm)), doorzak=1.5)
     # brughoofd op de Zijdeland-oever: lage poortboog met twee spitstorentjes en guh-beelden
     zb = z2 + 9
-    doos(W, cx - 9, Y0 - 3, z2 + 1, cx + 9, Y0 - 1, zb + 5, "steen")
-    doos(W, cx - 9, Y0, z2 + 1, cx + 9, Y0, zb + 5, "steen2")
+    doos(W, cx - 9, Y0 - 3, z2 + 1, cx + 9, Y0 - 2, zb + 5, "steen")
+    doos(W, cx - 9, Y0 - 1, z2 + 1, cx + 9, Y0 - 1, zb + 5, "steen2")   # [zone 7 kaart] bridgehead flush with the road
+    doos(W, cx - 9, Y0, z2 + 1, cx + 9, Y0 + 2, zb + 5, "minecraft:air")
     for s in (-1, 1):
         px = cx + s * 7
         doos(W, px - 1, Y0, zb, px + 1, Y0 + 9, zb + 2, "baksteen")

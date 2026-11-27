@@ -24,15 +24,41 @@ def grond(W, x, z):
     """y van het eerste luchtblok boven het terrein (None buiten het venster)."""
     if not W.binnen(x, Y0, z):
         return None
+    T = getattr(W, "terrein", None)   # [zone 7 kaart] the ground as laid by the land + streets (bouw7: fundering7.terrein_top)
+    if T is not None:
+        t = int(T[W.vx(x), W.vz(z)])
+        return None if t < 0 else t + 1
     h = W.hoogte(x, z)
     if h is None:
         return None
     return int(round(h)) + 1
 
 
+GROND_OK = ("grass_block", "dirt", "sand", "moss", "podzol", "mud", "gravel", "roze_zand", "sandstone", "terracotta")
+
+
+def _vrij_voor_boom(W, x, y, z, h, r):
+    """[zone 7 kaart] a tree only on real ground, with its trunk and the middle of its crown in free air."""
+    onder = W.wget(x, y - 1, z)
+    if not any(w in onder for w in GROND_OK) or "dirt_path" in onder:
+        return False
+    for i in range(h + int(r) + 1):
+        if W.wget(x, y + i, z) not in ("minecraft:air", "minecraft:cave_air", "minecraft:short_grass", "minecraft:fern"):
+            return False
+    for dx in (-2, 0, 2):
+        for dz in (-2, 0, 2):
+            s = W.wget(x + dx, y + h, z + dz)
+            if s.endswith(("_log]", "_leaves]")) or "_log[" in s or "_leaves[" in s:
+                return False
+    return True
+
+
 def boom(W, x, z, soort="eik", h=None, r=None, seed=0, y=None):
     y = grond(W, x, z) if y is None else y
     if y is None or y > Y0 + 40:
+        return
+    rng0 = VB.rng_van(x, z, seed, 17)
+    if not _vrij_voor_boom(W, x, y, z, h or 6, r or 3.0):
         return
     rng = VB.rng_van(x, z, seed, 17)
     h = h or int(4 + rng.randint(0, 4))
@@ -123,6 +149,15 @@ def pad(W, pts, breed=2, k="minecraft:dirt_path", lantaarns=0):
                     xx, zz = math.floor(x) + dx, math.floor(z) + dz
                     y = grond(W, xx, zz)
                     if y is not None and y < Y0 + 30:
+                        boven = W.wget(xx, y, zz)   # [zone 7 kaart] never a path under a building; plants on it go
+                        if boven not in ("minecraft:air", "minecraft:cave_air"):
+                            if any(w in boven for w in ("wheat", "carrots", "beetroots", "potatoes", "grass", "fern", "tulip",
+                                                         "allium", "daisy", "cornflower", "bush", "leaves", "flower")):
+                                zet(W, xx, y, zz, "minecraft:air")
+                                if "leaves" in W.wget(xx, y + 1, zz):
+                                    zet(W, xx, y + 1, zz, "minecraft:air")
+                            else:
+                                continue
                         zet(W, xx, y - 1, zz, k)
             n += 1
             if lantaarns and n % (lantaarns * 2) == 0:
@@ -213,7 +248,14 @@ def zijdeland_rand(W):
                  k=("minecraft:smooth_sandstone", "minecraft:terracotta", "minecraft:sandstone", "minecraft:pink_terracotta"))
         elif v < 0.8:
             y = grond(W, x, z)
-            if y is not None:
-                zet(W, x, y, z, "minecraft:dead_bush" if v < 0.65 else "minecraft:short_grass")
+            if y is not None:   # [zone 7 kaart] grass only on grass, a dry bush now and then on sand (no random tufts)
+                onder = W.wget(x, y - 1, z)
+                if "grass_block" in onder:
+                    for dx in range(-1, 2):
+                        for dz in range(-1, 2):
+                            if "grass_block" in W.wget(x + dx, y - 1, z + dz) and (dx + dz + i) % 2 == 0:
+                                zet(W, x + dx, y, z + dz, "minecraft:short_grass", keep=True)
+                elif v < 0.56:
+                    zet(W, x, y, z, "minecraft:dead_bush")
         else:
             struik(W, x, z, "azalea" if v < 0.9 else "eik")

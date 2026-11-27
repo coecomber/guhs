@@ -75,15 +75,12 @@ public final class Barrieres {
             new Vrij("z4", 2184, -491, 426, 270, -64),           // (T-INT: fitted to t-z4wereld's real islands, clouds excluded: max 0.947; the Wolkenval stays a barrier)
             new Vrij("z5", 2795, -520, 420, 200, 150),
             new Vrij("z6", 3730, -760, 470, 330, -64),            // U-Z6WERELD: Het Zijdeland (the mainland west coast x ~3292; De Roze Kliffen + de Zijdewind across the strait)
-            // zone 7 Vadswatt: the dune strip between zone 6's north coast and the Vadswatt canal counts as the Zijdeland (walk up to
-            // the Ophaalbrug); north of the canal centre / east of the west canal it is zone 7 (VadsrijkZones.Z7, closed by the gate)
-            new Vrij("z6", 3910, -1186, 400, 37, -64),
-            new Vrij("z7", 4030, -1600, 470, 450, -64),
+            new Vrij("z7", 4000, -2048, 490, 460, -64),           // zone 7 Vadswatt (relocated, continent layout; closed by the gate)
             new Vrij("proeftuin", 3096, 3096, 140, 140, -64));
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */
     public static boolean inZeegebied(double x, double z) {
-        return x > -1300 && x < 4700 && z > -2304 && z < 1700;   // U-Z6WERELD: x 3500 -> 4700 (zone 6 + its sea); zone 7: z -1900 -> -2304
+        return x > -1300 && x < 4700 && z > -2752 && z < 1700;   // U-Z6WERELD: x 3500 -> 4700 (zone 6 + its sea); zone 7: z -1900 -> -2752 (its north coast)
     }
 
     private static final Map<UUID, Vec3> LAATST_VRIJ = new ConcurrentHashMap<>();

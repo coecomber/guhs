@@ -30,7 +30,7 @@ _lees = A.lees_plekken
 def lees_plekken():
     alle, kampvuren, deuren, vast = _lees()
     kampvuren = kampvuren or [v for k, v in sorted(alle.items()) if k.startswith("kampvuur_")]   # (zone 7 lists campfire ids)
-    alle["aankomst"] = alle.get("zuidweg_zijdeland", alle.get("poortplein"))
+    alle["aankomst"] = alle.get("zuidweg_zuidrand", alle.get("poortplein"))
     alle["respawn"] = alle["aankomst"]
     return alle, kampvuren, deuren, vast
 

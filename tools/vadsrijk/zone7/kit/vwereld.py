@@ -128,7 +128,13 @@ def water_masker(X, Z):
     xc, hwx = kanaal_xc(Z), kanaal_hwx(Z)
     zuid = (np.abs(Z - zc) <= hw) & (X >= xc - hwx)
     west = (np.abs(X - xc) <= hwx) & (Z <= zc + hw)
-    rivier = (np.abs((X + Z) / math.sqrt(2)) < 13) & (X < xc) & (Z > zc)
+    # [zone 7 kaart] continent layout: the canal is the city's moat. It ends east of the city at x ~360 and drains SOUTH out
+    # of the tiles (a stream the continent's Vadswatt stream continues); no river to the south-west any more
+    zuid = zuid & ((X <= 360) | ((X - 360) ** 2 + (Z - zc) ** 2 <= hw ** 2))
+    sx = 370 + 6 * np.sin(Z / 17.0) + 3 * np.sin(Z / 7.0)
+    beek = (np.abs(X - sx) <= 4.5) & (Z >= zc) & (Z <= 330)
+    zuid = zuid | beek
+    rivier = np.zeros(np.shape(X), bool)
     ez = float(kanaal_zc(EILAND[0]))
     eiland = (X - EILAND[0]) ** 2 + (Z - ez) ** 2 <= EILAND[1] ** 2
     water = (zuid | west | rivier) & ~eiland

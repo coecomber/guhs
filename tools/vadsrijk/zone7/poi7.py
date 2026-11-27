@@ -79,8 +79,8 @@ public final class Z7WereldPlekken {{
     public static final int TEGEL_X0 = {PL.TX0}, TEGEL_X1 = {PL.TX1}, TEGEL_Z0 = {PL.TZ0}, TEGEL_Z1 = {PL.TZ1};
     /** The tile box (never visible). */
     public static final int MIN_X = {PL.TX0 * 64}, MAX_X = {PL.TX1 * 64 + 63}, MIN_Z = {PL.TZ0 * 64}, MAX_Z = {PL.TZ1 * 64 + 63};
-    /** De Grote Vadscentrale (the map's origin) and the zone gate line (the canal centre): north of it is zone 7. */
-    public static final int CENTRALE_X = {PL.DX}, CENTRALE_Z = {PL.DZ}, GRENS_Z = {PL.GATE_Z + PL.DZ}, GRENS_X = {PL.WEST_GATE_X + PL.DX};
+    /** De Grote Vadscentrale (the map's origin) and the city moat: the south canal's centre line (z) and the west canal's (x). */
+    public static final int CENTRALE_X = {PL.DX}, CENTRALE_Z = {PL.DZ}, GRACHT_Z = {250 + PL.DZ}, GRACHT_X = {-255 + PL.DX};
     public static final int MIN_LEVEL = {PL.LEVELS[0]}, MAX_LEVEL = {PL.LEVELS[1]};
 
     /** An area: box (x/z), biome id ("vadsrijk_" + biome), level band, town (safe)? First match wins; the last one is the zone. */

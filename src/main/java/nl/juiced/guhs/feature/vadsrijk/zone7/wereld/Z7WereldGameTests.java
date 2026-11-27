@@ -24,7 +24,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 /**
  * Zone 7 "Vadswatt" (batch vadsrijk_z7wereld), one focused test: the map pack holds every zone-7 tile and the Ophaalbrug's chunk
  * places with its copper bridge over canal water; the gate/areas/biomes know zone 7 (closed at the live setting openZones 6, open
- * at 7); every contraption anchor and campfire lies in zone 7's tiles; the Zijdeland strip south of the canal is zone 6.
+ * at 7); every contraption anchor and campfire lies in zone 7's tiles (relocated 448 north: tiles tz -39..-26).
  */
 public class Z7WereldGameTests {
     private static final String B = "vadsrijk_z7wereld";
@@ -39,7 +39,7 @@ public class Z7WereldGameTests {
                 Optional<StructureTemplate> t = KaartFeature.tegel(sl, tx, tz);
                 helper.assertTrue(t.isPresent(), "zone-7 tile " + tx + "," + tz + " is in the map");
                 n++;
-                if (tx != Math.floorDiv(Z7WereldPlekken.CENTRALE_X, 64) || tz != Math.floorDiv(Z7WereldPlekken.GRENS_Z, 64)) {
+                if (tx != Math.floorDiv(Z7WereldPlekken.CENTRALE_X, 64) || tz != Math.floorDiv(Z7WereldPlekken.GRACHT_Z, 64)) {
                     KaartFeature.vergeet(sl, tx, tz);
                 }
             }
@@ -80,9 +80,9 @@ public class Z7WereldGameTests {
         var plein = Z7WereldPlekken.plek("centrale_plein");
         helper.assertTrue(VadsrijkZones.zoneVan(plein.getX(), plein.getZ()) == VadsrijkZones.Zone.Z7, "the Centrale is zone 7");
         helper.assertTrue(ZonePoort.zoneOp(plein.getX(), 64, plein.getZ()) == 7, "zoneOp: 7");
-        var oever = Z7WereldPlekken.plek("zuidweg_zijdeland");
-        helper.assertTrue(ZonePoort.zoneOp(oever.getX(), 64, oever.getZ()) == 6 && Barrieres.vrij(oever.getX(), 64, oever.getZ()),
-                "the dune strip south of the canal is the Zijdeland (zone 6), free land");
+        var zuid = Z7WereldPlekken.plek("zuidweg_zuidrand");
+        helper.assertTrue(ZonePoort.zoneOp(zuid.getX(), 64, zuid.getZ()) == 7, "the meadow south of the moat is zone 7 (continent layout)");
+        helper.assertTrue(VadsrijkZones.zoneVan(3840, -1100) != VadsrijkZones.Zone.Z7, "the old canal row (now continent land) is not zone 7");
         helper.assertTrue(Barrieres.vrij(plein.getX(), 64, plein.getZ()), "zone 7 is free land (no barrier push)");
         Integer oud = ZonePoortConfig.TEST;
         try {

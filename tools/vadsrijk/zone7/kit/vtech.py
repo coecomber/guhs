@@ -529,6 +529,10 @@ def hoogspanningslijn(W, pts, h=30, stap=34):
 
 
 def _grond(W, x, z):
+    T = getattr(W, "terrein", None)   # [zone 7 kaart] the real ground (never a tree crown or a roof)
+    if T is not None and W.binnen(x, Y0, z):
+        t = int(T[W.vx(x), W.vz(z)])
+        return Y0 if t < 0 or t > Y0 + 30 else t + 1
     hgt = W.hoogte(x, z) if W.binnen(x, Y0, z) else None
     if hgt is None or hgt > Y0 + 30:
         return Y0
