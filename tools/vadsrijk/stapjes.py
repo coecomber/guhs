@@ -82,12 +82,12 @@ TWIJFEL = 1                             # route only between route blocks (paths
 ROUTE = 2
 PAD_WOORDEN = ("dirt_path", "klinker", "circuit_", "_weg", "straat", "stoep", "plavei")
 BOUW_WOORDEN = ("planks", "planken", "brick", "baksteen", "bakstenen", "tiles", "tegel", "polished", "gepolijst", "smooth_", "cut_",
-                "chiseled_", "quartz", "marmer_gepolijst", "copper", "messing", "lakhout", "vadshout", "bleekhout",
+                "chiseled_", "quartz", "marmer_gepolijst", "messing", "lakhout", "vadshout", "bleekhout",
                 "bielzenhout", "kegelbaanhout", "wolkjeshout", "purpur", "prismarine", "steen_tegels", "parket", "vloer")
 TWIJFEL_WOORDEN = ("gravel", "cobblestone", "cobbled_", "coarse_dirt", "packed_mud", "sandstone", "stripped_", "rooted_dirt",
                    "mika_steen", "zandsteen", "_steen", "stenen", "marmer",
-                   "gladde_")   # gladde_knuffelsteen is also the cliff rock of zone 4's Mysterie-eiland (kust.LAND)
-NOOIT = ("dakpan", "_dak", "dak_", "kroonlijst", "lichtlijst", "zuil", "muur", "wall", "glass", "glas", "ruit", "wool", "wolblok",
+                   "gladde_", "copper")   # copper: also zone 7's onion domes (uikoepel); gladde_knuffelsteen is also the cliff rock of zone 4's Mysterie-eiland (kust.LAND)
+NOOIT = ("dakpan", "_dak", "dak_", "koepel", "kroonlijst", "lichtlijst", "zuil", "muur", "wall", "glass", "glas", "ruit", "wool", "wolblok",
          "wolkenblok", "tentdoek",
          "powder", "basalt", "leaves", "blad", "log", "_wood", "hoed", "stam", "kaarsenrand", "lamp", "froglight", "lantern",
          "shroomlight", "glowstone", "sea_lantern", "ice", "ijs", "snow", "sneeuw", "slime", "slijm", "honey", "gezicht",
@@ -181,6 +181,17 @@ class Materialen:
             return f + ("_trap" if f.startswith("guhs:") else "_stairs") if (f.startswith("guhs:") or kort(f) in V_TRAP) else None
         return None
 
+    def trap_van_plaat(self, naam):
+        """the stair of a slab's material (X_slab -> X_stairs, guhs:X_plaat -> guhs:X_trap), or None."""
+        n = naam.split("[")[0]
+        if n.startswith("guhs:") and n.endswith("_plaat"):
+            t = n[:-6] + "_trap"
+            return t if t in set(self.mod_trap.values()) else None
+        k = kort(n)
+        if k.endswith("_slab") and k[:-5] in V_TRAP:
+            return "minecraft:" + k[:-5] + "_stairs"
+        return None
+
     def plaat(self, naam):
         n = naam.split("[")[0]
         if n.startswith("guhs:"):
@@ -195,6 +206,8 @@ class Materialen:
         k = kort(n)
         if any(w in k for w in NOOIT) and not k.endswith(("_planks", "_planken")):
             r = NATUUR
+        elif "copper" in k:
+            r = NATUUR            # zone 7's cut copper is its roofs and onion domes (vpalet kkoper*, uikoepel)
         elif any(w in k for w in PAD_WOORDEN) or any(w in k for w in BOUW_WOORDEN):
             r = ROUTE
         elif any(w in k for w in TWIJFEL_WOORDEN):
@@ -374,6 +387,21 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
     else:
         bereikt = np.ones_like(PAS)
     TD = trapd_l[w]
+    # ROOFS and DOMES are no route (climbable, so the walk network reaches them): a floor with open sky above it over a ROOM: a
+    # shell of at most 2 blocks, then air down to a floor that is a reached walk cell or a built (route) floor, 4..22 below.
+    # Tower spirals (covered), bridges (water / a drop under them) and the hollowed terrain skin (its inner shell is natural
+    # rock nobody reaches) stay routes.
+    PASa = np.isin(C, BC.PASSABLE)
+    vrij_boven = np.flip(np.logical_and.accumulate(np.flip(PASa, axis=1), axis=1), axis=1)
+    open_lucht = sch(vrij_boven, 0, 1, 0)
+    LUCHTc = C == BC.AIR
+    kamervloer = staan & (route | (bereikt if R is not None else np.zeros_like(PAS)))
+    rij = sch(LUCHTc, 0, -3, 0)
+    kamer = np.zeros_like(rij)
+    for k in range(4, 23):
+        kamer |= rij & sch(kamervloer, 0, -k, 0)
+        rij &= sch(LUCHTc, 0, -k, 0)
+    DAK = open_lucht & kamer
     LU = lucht_l[w]
 
     def get(x, y, z):
@@ -390,24 +418,33 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
     redenen = {}
     kandidaten = []
     twee = []
+    platen = []
     kern = np.zeros_like(PAS)
     kern[H - 1:T + H + 1, :, H - 1:T + H + 1] = True
     for d, (dx, dz) in enumerate(D4):
         # B at (x, y, z), A at (x - dx, y - 1, z - dz)
         A_vol = sch(staan_vol, -dx, -1, -dz)
         A_trap = sch(staan_half & (TD == d), -dx, -1, -dz)       # a stair run going up toward B that stops one step short
-        A_ok = (A_vol | A_trap) & sch(bereikt, -dx, -1, -dz)
+        A_ok = (A_vol | A_trap) & sch(bereikt & ~DAK, -dx, -1, -dz)
         A_route = sch(route, -dx, -1, -dz)
         # B continues on the high side: the next cell is standable route at the same height .. 2 higher (or a half below)
         verder = np.zeros_like(PAS)
         for oy in (0, 1, 2):
             verder |= sch(staan & route, dx, oy, dz)
-        Bok = staan_vol & route & bereikt & verder
+        Bok = staan_vol & route & bereikt & verder & ~DAK
         # TWEE: a 2-block rise between two route floors (A at y - 2, nothing standable between): a 2-step stair when the step
         # line is narrow (a path / stair head) and there is room, else reported
-        T2 = Bok & sch(staan_vol & route & bereikt, -dx, -2, -dz) & ~sch(staan, -dx, -1, -dz) & kern
+        T2 = Bok & sch(staan_vol & route & bereikt & ~DAK, -dx, -2, -dz) & ~sch(staan, -dx, -1, -dz) & kern
         for (x, y, z) in np.argwhere(T2):
             twee.append((int(x), int(y), int(z), d))
+        # slab -> slab one block higher (a slab "staircase" with a full-block step): the LOWER slab becomes a stair of its
+        # material facing up (its front half stays where the slab was, its back half meets the higher slab)
+        SL = staan_half & (C == BC.SLAB) & route & bereikt & ~DAK
+        P3 = SL & sch(SL, dx, 1, dz) & sch(verder, dx, 1, dz)
+        P3[:H] = P3[-H:] = False
+        P3[:, :, :H] = P3[:, :, -H:] = False
+        for (x, y, z) in np.argwhere(P3):
+            platen.append((int(x), int(y), int(z), d))
         P = Bok & A_ok
         if not P.any():
             continue
@@ -418,7 +455,7 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
         Ph = Bok & A_ok & kern & ~Pa
         for (x, y, z) in np.argwhere(Pa | Ph):
             kandidaten.append((int(x), int(y), int(z), d, bool(A_route[x, y, z]), bool(Pa[x, y, z])))
-    if not kandidaten and not twee:
+    if not kandidaten and not twee and not platen:
         return []
     kand_set = {(x, y, z, d) for (x, y, z, d, _, _) in kandidaten}
 
@@ -532,6 +569,15 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
                 continue
             zet[(ax, ay + 1, az)] = ("plaat", pl, d)
         redenen[(ax, ay + 1, az)] = "b"
+    for (x, y, z, d) in platen:
+        if (x, y, z) in zet or in_puzzel(x, y, z):
+            continue
+        mat = M.trap_van_plaat(TG.pal[w[x, y, z]])
+        if not mat:
+            tel["plaat_geen_trap"] += 1
+            continue
+        zet[(x, y, z)] = ("trap", mat, d)
+        redenen[(x, y, z)] = "b3"
     # 2-block rises: B becomes a stair (a) AND a stair goes on A in front of it (b): 4 half steps
     twee_set = set(twee)
 
@@ -615,7 +661,10 @@ def zone_van(x, z):
         a0, b0, a1, b1 = IN.TEGELS[k]
         if a0 <= tx <= a1 and b0 <= tz <= b1:
             return k
-    return "zee"
+    return "vl" if tx >= VL_TX0 else "zee"
+
+
+VL_TX0 = 50          # 1.11 Het Grote Vasteland: the mainland tiles (vasteland/plan_vl.py TX0..) outside the zone 6/7 boxes = "vl"
 
 
 def tegels_van_zones(zones, alle):
@@ -623,6 +672,8 @@ def tegels_van_zones(zones, alle):
     for (tx, tz) in alle:
         binnen = [k for k, (a0, b0, a1, b1) in IN.TEGELS.items() if a0 <= tx <= a1 and b0 <= tz <= b1]
         if binnen and all(k in zones for k in binnen):
+            gekozen.add((tx, tz))
+        elif not binnen and "vl" in zones and tx >= VL_TX0:
             gekozen.add((tx, tz))
     return gekozen
 
@@ -770,7 +821,8 @@ def schrijf_rapport(wijz, per_zone, per_zone_soort, tel, vb, droog, n_tegels):
 
 
 # ------------------------------------------------------------------------------------------------ live stamp patches
-PATCH_ZONES = ("kamp", "z1", "z2", "z3", "z4", "z5")
+PATCH_ZONES = ("kamp", "z1", "z2", "z3", "z4", "z5", "z6")   # (zone 7 + the mainland are new land: their chunks generate from
+                                                              #  the new tiles; a live stamp there would only find sea)
 
 
 def maak_patches(map_=VB.UIT, droog=False):
@@ -872,6 +924,56 @@ def terug(doos, materiaal=None, map_=VB.UIT):
     return sorted(per)
 
 
+def dak_terug(map_=VB.UIT):
+    """Put back every ledger cell that sits on a roof/dome (the DAK rule of pas_tegel, judged on the current tiles); returns the
+    tiles. (For cells made before the roof rule existed.)"""
+    log = lees_log(map_)
+    TG = VB._Tegels(map_)
+
+    def blok(x, y, z):
+        v = TG.dicht((x // T, z // T))
+        return "minecraft:air" if v is None else TG.pal[v[x % T, y, z % T]]
+
+    def kl(x, y, z):
+        s = blok(x, y, z)
+        return BC.AIR if s.split("[")[0] in VB.LUCHT else BC.klasse(s)
+
+    M = Materialen()
+
+    def is_dak(x, y, z):          # floor block at y (the DAK rule of pas_tegel, with a built floor as the room floor)
+        if any(kl(x, yy, z) not in BC.PASSABLE for yy in range(y + 1, HOOG)):
+            return False
+        for k in range(3, 23):
+            c = kl(x, y - k, z)
+            if c == BC.AIR:
+                continue
+            if k < 4 or c not in (BC.SOLID, BC.SLAB, BC.STAIR):
+                return False
+            return M.soort(blok(x, y - k, z)) == ROUTE or c != BC.SOLID
+        return False
+    weg = []
+    for k, v in log.items():
+        x, y, z = (int(q) for q in k.split(","))
+        vloer_y = y if v[2].startswith("a") or v[2] == "b3" else y - 1
+        if is_dak(x, vloer_y, z):
+            weg.append((x, y, z, v[0], v[1], k))
+    per = collections.defaultdict(list)
+    for c in weg:
+        per[(c[0] // T, c[2] // T)].append(c)
+    for t, lijst in sorted(per.items()):
+        w = TG.dicht(t).copy()
+        for (x, y, z, oud, nw, k) in lijst:
+            if TG.pal[w[x % T, y, z % T]] == nw:
+                w[x % T, y, z % T] = TG.id(oud)
+            del log[k]
+        TG.schrijf(t, w, extra=TG.nbt(t))
+        TG.cache[t] = w
+    schrijf_log(log, map_)
+    print(f"stapjes --dak-terug: {len(weg)} cellen op daken/koepels teruggezet in {len(per)} tegels: "
+          f"{';'.join(f'{a},{b}' for a, b in sorted(per))}")
+    return sorted(per)
+
+
 # ------------------------------------------------------------------------------------------------ hooks
 def na(tegels=None, map_=VB.UIT):
     """Run naloop in its own process (the zone makers have kit modules with clashing names on sys.path)."""
@@ -901,16 +1003,21 @@ def na_sinds(t0, map_=VB.UIT):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--alleen", default=None, help="tx,tz;tx,tz;...")
-    ap.add_argument("--zones", default=None, help="kamp,z1,...: only the tiles of these zone boxes (indeling.TEGELS)")
+    ap.add_argument("--zones", default=None, help="kamp,z1,...,z7,vl: only the tiles of these zone boxes (indeling.TEGELS); "
+                    "vl = the mainland tiles outside every box (tx >= 50)")
     ap.add_argument("--map", default=VB.UIT)
     ap.add_argument("--droog", action="store_true", help="count only, write nothing")
     ap.add_argument("--rapport", action="store_true", help="write STAPJES_RAPPORT.md")
     ap.add_argument("--zonder-bereik", action="store_true", help="ignore _cache/bereikt_vloer.npz (material rules only)")
     ap.add_argument("--terug", default=None, help="x0,z0,x1,z1[,materiaal]: put the pass's cells in this box back (see terug())")
+    ap.add_argument("--dak-terug", action="store_true", help="put back the ledger cells that sit on roofs/domes")
     ap.add_argument("--patch", action="store_true", help="(re)build the live stamp patches stapjes_<zone> from the ledger")
     a = ap.parse_args()
     if a.patch:
         maak_patches(a.map, droog=a.droog)
+        return
+    if a.dak_terug:
+        dak_terug(a.map)
         return
     if a.terug:
         d = a.terug.split(",")

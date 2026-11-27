@@ -499,6 +499,9 @@ def main(argv=None):
         verbind.na(met_lijnen)
         vrijpad.naloop(met_lijnen)
         verbind.na(met_lijnen)
+    if os.environ.get("GUHS_VERBIND_LATER") != "1" and a.uit == UIT:   # 1.11 STAPJES: half steps on the roads/bridges/tunnels
+        import stapjes                                                  # (LEESMIJ_BOUWREGELS §3; + verbind on its tiles)
+        stapjes.na([t for t in lijst if not PL.in_zonevak(*t)])
     return lijnen
 
 
