@@ -89,7 +89,7 @@ class Bouw:
     def leeg_op(self, i, y, j):
         if not (0 <= i < self.nx and 0 <= j < self.nz):
             return False
-        return self.W.wget(self.x0 + i, y, self.z0 + j) == 0
+        return self.W.wget(self.x0 + i, y, self.z0 + j) in ("minecraft:air", "minecraft:cave_air")
 
 
 def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
@@ -158,19 +158,19 @@ def huis(W, poly, h, seed, extra=None, straatw=5.0, terras=None):
                         if u % 4 != 0:
                             for yy in (y + 1, y + 2):
                                 Bw.zet(i, yy, j, "glas")
-                                Bw.zet(i - dx, yy, j - dz, "raamlicht" if not VP.STIL else "zwart")
+                                Bw.zet(i - dx, yy, j - dz, "raamlicht")
                         if Bw.leeg_op(i + dx, y + 3, j + dz):
                             Bw.zet(i + dx, y + 3, j + dz, plaat("kkoper" if u % 2 else "kkoper2", "top"))
                     elif u % stap == 1:
                         for yy in (y + 2, y + 3):
                             Bw.zet(i, yy, j, "glas")
-                            Bw.zet(i - dx, yy, j - dz, "raamlicht" if not VP.STIL else "zwart")
+                            Bw.zet(i - dx, yy, j - dz, "raamlicht")
                     continue
                 if u % stap == 1 or (raamsoort == "breed" and u % stap == 2):
                     hoog = 3 if raamsoort == "hoog" else 2
                     for k in range(hoog):
                         Bw.zet(i, y + 1 + k, j, "glas")
-                        Bw.zet(i - dx, y + 1 + k, j - dz, "raamlicht" if not VP.STIL else "zwart")
+                        Bw.zet(i - dx, y + 1 + k, j - dz, "raamlicht")
                     if raamsoort == "rond":
                         Bw.zet(i, y + 3, j, "rooster")
                     if Bw.leeg_op(i + dx, y, j + dz):
@@ -308,8 +308,8 @@ def _dak(Bw, M, top, r):
         for yy in range(top, hh):
             Bw.zet(i, yy, j, "baksteen")
         Bw.zet(i, hh, j, plaat("steen", "bottom"))
-        if r.rand() < 0.5:
-            Bw.zet(i, hh + 1, j, "minecraft:decorated_pot[cracked=false,facing=north,waterlogged=false]")
+        if r.rand() < 0.6:
+            Bw.zet(i, hh + 1, j, "schoorsteenpot")
 
 
 def _een(shape, i, j):
@@ -358,7 +358,7 @@ def _terras(Bw, M, top, r):
                 for a in (-1, 0, 1):
                     for c in (-1, 0, 1):
                         for yy in (y + 1, y + 2, y + 3):
-                            Bw.zet(i + a, yy, j + c, "kkoper2" if abs(a) + abs(c) < 2 else "kkoper3")
+                            Bw.zet(i + a, yy, j + c, "watertank" if abs(a) + abs(c) < 2 else "kkoper3")
                 Bw.zet(i, y + 4, j, plaat("kkoper3", "bottom"))
             elif ding == "duif":
                 for a in (-1, 0, 1):
@@ -380,7 +380,7 @@ def _terras(Bw, M, top, r):
                                               "minecraft:allium"]))
             elif ding == "vent":
                 Bw.zet(i, y, j, "rooster")
-                Bw.zet(i, y + 1, j, staaf("y"))
+                Bw.zet(i, y + 1, j, "ventkap")
             elif ding == "fluit":
                 Bw.zet(i, y, j, "kkoper")
                 Bw.zet(i, y + 1, j, staaf("y"))

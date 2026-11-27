@@ -72,7 +72,7 @@ for k, v in {
 ANKERS = {
     # id: (x, y, z, facing, reserved half sizes (dx, dy, dz), what) -- laid out per guhs_vw_tools/CONTRA_IDS.md ([soort]):
     # the anchor block guhs:vw_contraptie[soort=..,facing=..] builds its own frame and draws the moving parts.
-    "raderkade_1": (72, 66, 234, "south", (8, 14, 3), "[raderkade] waterrad 1: anker in de achterwand van de nis (15 breed, 3 diep) in de kade voor de zuidmuur"),
+    "raderkade_1": (72, 66, 234, "south", (8, 14, 3), "[raderkade] waterrad 1: anker in de achterwand van de nis (15 breed, 3 diep, water tot y 62, lucht tot y+15) in de kade voor de zuidmuur"),
     "raderkade_2": (99, 66, 234, "south", (8, 14, 3), "[raderkade] waterrad 2"),
     "raderkade_3": (126, 66, 234, "south", (8, 14, 3), "[raderkade] waterrad 3"),
     "raderkade_4": (153, 66, 234, "south", (8, 14, 3), "[raderkade] waterrad 4"),
@@ -81,7 +81,7 @@ ANKERS = {
     "stoomgeisers": (-30, 64, 74, "south", (11, 20, 11), "[stoomgeisers] vrij rond plein (r 13.5) bij de Klokspits; orgel achteraan (noord)"),
     "klokspits_parade": (-70, 80, 98, "south", (6, 6, 6), "automatenparade in de Klokspits (geen contraptie-soort; plek gereserveerd)"),
     "hemelorrery": (120, 87, -147, "south", (13, 12, 13), "[hemelorrery] dak van de aula-rotonde van de Academie (massief r 9.5, vrij tot +12)"),
-    "raderlift": (-97, 62, 250, "south", (12, 17, 9), "[raderlift] onderbekken = het kanaal bij de sluis; bovenaquaduct (water y+14) loopt naar +x"),
+    "raderlift": (-97, 62, 250, "south", (12, 17, 9), "[raderlift] onderbekken = het kanaal bij de sluis; bovenaquaduct (water y 77 = y+15, 3 breed langs x, z-1..z+1) loopt naar +x, bovenbekken x+31..x+35"),
     "bubbelbatterijen": (31, 67, -25, "north", (9, 24, 7), "[bubbelbatterijen] op het bordes van de Centrale (N van het schip), meters naar het noorden"),
     "vadsschroef": (-252, 62, 150, "west", (22, 20, 4), "[vadsschroef] inlaat in het westkanaal; klimt oostwaarts naar de terrastank (water y+11) buiten de muur, duiker door de muur naar het stadsreservoir"),
     "stoomcarrousel": (38, 64, 92, "south", (10, 16, 10), "[stoomcarrousel] midden op het Marktplein (vrij rond 21 breed)"),
@@ -90,7 +90,7 @@ ANKERS = {
     "windvlieger_1": (385, None, -239, "south", (12, 52, 24), "[windvlieger] lierhuisje 1 op de windrug, vlieger waait naar +z"),
     "windvlieger_2": (437, None, -211, "south", (12, 52, 24), "[windvlieger] lierhuisje 2"),
     "windvlieger_3": (489, None, -183, "south", (12, 52, 24), "[windvlieger] lierhuisje 3"),
-    "guhrad": (0, 96, 30, "south", (24, 26, 6), "het reuzen-Guhrad aan de zuidgevel van de Centrale (statisch gebouwd)"),
+    "guhrad": (0, 96, 30, "south", (24, 26, 6), "[guhrad] het reuzen-Guhrad voor de zuidgevel van de Centrale: GEEN statisch rad meer in de tegels (de contraptie tekent het)"),
     "tram_ring": (0, 110, 0, "up", (131, 2, 131), "zweeftramkabel op een ring r 131 rond (0,0), y +46 (110); masten + kabel statisch, geen cabines"),
     "tram_perron": (93, 108, 93, "up", (9, 2, 9), "tramperron +44 op de Radertoren van het Raderstation"),
 }
@@ -101,7 +101,7 @@ KAMPVUREN = {
     "kampvuur_poortplein": (-14, 64, 200),
     "kampvuur_hoevepoort": (262, None, -186),
     "kampvuur_oostweg": (480, None, 60),
-    "kampvuur_noordweg": (60, None, -500),
+    "kampvuur_noordweg": (70, None, -500),
 }
 for k, v in KAMPVUREN.items():
     _p(k, *v)
@@ -110,8 +110,8 @@ for k, v in KAMPVUREN.items():
 for k, v in {
     "wijstoren": (-92, 64, -52), "wijstoren_top": (-92, 141, -70),
     "raderstation": (100, 64, 84), "academie": (140, 64, -128), "gieterij": (-125, 64, -140),
-    "klokspits": (-70, 64, 106), "markt": (38, 64, 112), "binnenhaven": (-150, 64, 140), "sluis": (-97, 64, 232),
-    "vadsspiraal": (160, 64, -20), "tweelingtorens": (-150, 64, 20), "hoogkas": (-62, 64, -156), "glazen_passage": (0, 64, -66),
+    "klokspits": (-70, 64, 106), "markt": (38, 64, 112), "binnenhaven": (-150, 64, 140), "sluis": (-97, 64, 214),
+    "vadsspiraal": (160, 64, -20), "tweelingtorens": (-152, None, 20), "hoogkas": (-62, 64, -156), "glazen_passage": (0, 64, -66),
     "meermast": (150, 64, 166), "stadhuis": (52, 64, -80), "buispostkantoor": (78, 64, 150), "koekjesbakkerij": (-72, 64, 136),
     "pijpensteeg": (32, 64, 180), "mijnpoort": (0, None, -270), "oostpoort": (264, None, 0), "hoevepoort": (240, None, -146),
     "teslatoren": (330, None, -425), "zeppelinwrak": (430, None, -410), "kopermijn_ingang": (-150, None, -456),
@@ -142,7 +142,7 @@ def plekken_md(pad, echte=None):
           "the anchors below are reserved (kept free of houses/streets) at exactly these spots."), "",
          "## Frame", "",
          f"- World = local + ({DX}, {DZ}); local (0, 0) = the centre of De Grote Vadscentrale. y is never shifted.",
-         f"- Street level: stand y **{Y0}** (pavement top block y {Y0 - 1}). Canal water surface y 61.",
+         f"- Street level: stand y **{Y0}** (pavement top block y {Y0 - 1}). Canal water surface y 62 (= the open sea).",
          f"- Tile box (zone-7 map tiles): world x **{LX0 + DX}..{LX1 + DX}**, z **{LZ0 + DZ}..{LZ1 + DZ}** "
          f"(tiles tx {TX0}..{TX1}, tz {TZ0}..{TZ1}), ~960 x 896.",
          f"- Zone gate (Java `VadsrijkZones.Zone.Z7`): x {WEST_GATE_X + DX}..{LX1 + DX}, z {LZ0 + DZ}..{GATE_Z + DZ} "
@@ -157,6 +157,17 @@ def plekken_md(pad, echte=None):
         pos = bron.get("anker_" + k)
         pos_s = f"{pos[0]}, {pos[1]}, {pos[2]}" if pos else w(x, y, z)
         r.append(f"| `{k}` | {pos_s} | {f} | {hs[0]}, {hs[1]}, {hs[2]} | {wat} |")
+    r += ["", "## Changes since the first REAL version (2026-11-27 morning, the one VadswattAnkers copied)", "",
+          "The anchors were re-laid to the frame rules of CONTRA_IDS.md. Sync VadswattAnkers to the table above:",
+          "- raderkade_1..4: z -1229 -> -1238, y 63 -> 66 (anchor in the niche back wall; canal from z -1234; niche air to y+15).",
+          "- poortwachter: x 3814 -> 3821, y 60 -> 62 (canal water surface y 62, bottom y 56; pier + winch house at x 3805..3808).",
+          "- raderlift: facing EAST -> SOUTH (upper tub along x at z -1223..-1221, water surface y 77; lower basin = canal y 62).",
+          "- bubbelbatterijen: (3886, 65, -1512) -> (3871, 67, -1497) on the Centrale terrace, facing SOUTH -> NORTH.",
+          "- vadsschroef: x 3596 -> 3588, facing EAST -> WEST (the screw climbs east; terrace tank x 3603..3609, water y 73; it no "
+          "longer crosses the wall: the outlet runs through a culvert at z -1318..-1315).",
+          "- stoomcarrousel y 65 -> 64; zonnekroon y 77 -> 64 (flattened meadow); stormvanger y 98 -> 84 (flattened hill top); "
+          "windvlieger_1..3: y 78/81/92 -> 72/75/86 and facing NORTH -> SOUTH (kites fly to +z).",
+          "- guhrad: no static wheel/cradle in the tiles any more (the GUHRAD contraption draws it)."]
     r += ["", "## Landmarks, gates, campfires", "", "| id | world x, y, z |", "|---|---|"]
     for k, (x, y, z) in sorted(P.items()):
         pos = bron.get(k)

@@ -207,7 +207,7 @@ def straten(W):
                 tg = tg / (np.hypot(*tg) + 1e-9)
                 for sd in (-1, 1):
                     q = p + np.array([-tg[1], tg[0]]) * sd * (s.w / 2.0 - 0.6)
-                    if W.wget(math.floor(q[0]), Y0, math.floor(q[1])) == 0 and SL.binnen(q[0], q[1], 4)[0]:
+                    if W.wget(math.floor(q[0]), Y0, math.floor(q[1])) == "minecraft:air" and SL.binnen(q[0], q[1], 4)[0]:
                         VB.lantaarnpaal(W, math.floor(q[0]), Y0, math.floor(q[1]), 4 if s.soort != "laan" else 5)
     W.log(f"straten: {n}")
     # the Zuidlaan's tree rows (28 wide, z 62..229)
@@ -281,7 +281,7 @@ def hal(W, poly, h, onder="baksteen_donker", mat="baksteen", band="kkoper2", dak
                     if (y - Y0) % 7 in (0, 6):
                         continue
                     Bw.zet(i, y, j, "glas")
-                    Bw.zet(i - dx, y, j - dz, "raamlicht" if not VP.STIL else "zwart")
+                    Bw.zet(i - dx, y, j - dz, "raamlicht")
             elif u % raam == 3 and r.rand() < 0.5:
                 Bw.zet(i, Y0 + 2, j, "lamp")
     top = Y0 + h
@@ -360,7 +360,6 @@ def wijstoren(W, cx=-92, cz=-70):
     for kk in range(3):
         S.kolom(nul + Y0 + 75 - kk, nul + Y0 + 75 - kk, b("grauw_steen"), mask=(rr <= 14.5 - kk * 2.2) & (rr > 13.0 - kk * 2.2) & ~acht(9.5))
     # the stairwell: a square spiral (5x5 ring around a 3x3 core) from the ground floor to the platform
-    _spiraaltrap(W, trap_x, trap_z, Y0 + 2, Y0 + 77, "grauw_steen")
     # door in the south face + a little silence lock (vestibule)
     zf = cz + 15
     for x in range(cx - 2, cx + 3):
@@ -368,7 +367,10 @@ def wijstoren(W, cx=-92, cz=-70):
             for z in range(zf - 2, zf + 2):
                 zet(W, x, y, z, "minecraft:air")
     for x in range(cx - 2, cx + 3):
-        zet(W, x, Y0 + 1, zf + 2, b("grauw_steen"))
+        zet(W, x, Y0 + 1, zf + 2, trap("grauw_steen", "north"))
+        zet(W, x, Y0 + 1, zf + 3, "minecraft:air")
+        zet(W, x, Y0, zf + 3, trap("grauw_steen", "north"))
+        zet(W, x, Y0 + 1, zf + 4, "minecraft:air")
     # Posterzaal: 16 posters on the inner walls (+2) and 4 light columns
     for k in range(8):
         a = k * math.pi / 4
@@ -392,6 +394,7 @@ def wijstoren(W, cx=-92, cz=-70):
     doos(W, cx - 2, hy + 7, cz - 2, cx + 2, hy + 8, cz + 1, "grauw")
     doos(W, cx - 1, hy + 7, cz + 2, cx + 1, hy + 8, cz + 10, "grauw")
     doos(W, cx - 1, hy + 9, cz + 9, cx + 1, hy + 9, cz + 10, "grauw2")
+    _spiraaltrap(W, trap_x, trap_z, Y0 + 2, Y0 + 77, "grauw_steen", start=3)   # (last step on the west side: the platform)
     plek(W, "wijstoren", cx, Y0, zf + 3)
     plek(W, "wijstoren_posterzaal", cx, Y0 + 3, cz + 6)
     plek(W, "wijstoren_omroep", cx + 4, Y0 + 33, cz)
@@ -400,9 +403,10 @@ def wijstoren(W, cx=-92, cz=-70):
     plek(W, "wijstoren_top", cx, hy + 9, cz)
 
 
-def _spiraaltrap(W, cx, cz, y1, y2, mat):
+def _spiraaltrap(W, cx, cz, y1, y2, mat, start=0):
     """Square spiral stair: 16 cells around a 3x3 core (cx..cx+2, cz..cz+2), one step up per cell, stairs facing the climb,
-    air above (the floors get a hole)."""
+    air above (the floors get a hole). y2 - 1 = the floor block of the arrival level (the last step lies there);
+    start = the ring cell of the first step (so the last one lands beside the arrival floor)."""
     ring = []
     for x in range(cx - 1, cx + 4):
         ring.append((x, cz - 1))
@@ -417,11 +421,11 @@ def _spiraaltrap(W, cx, cz, y1, y2, mat):
         for y in range(y1, y2 + 4):
             zet(W, x, y, z, "minecraft:air")
     y = y1
-    i = 0
+    i = start
     while y < y2:
         x, z = ring[i % len(ring)]
-        nx_, nz_ = ring[(i + 1) % len(ring)]
-        f = H7.DIRN.get((int(np.sign(nx_ - x)), int(np.sign(nz_ - z))), "north")
+        px_, pz_ = ring[(i - 1) % len(ring)]     # face the way you arrive: you always step onto a stair's low side
+        f = H7.DIRN.get((int(np.sign(x - px_)), int(np.sign(z - pz_))), "north")
         zet(W, x, y, z, trap(mat, f))
         if y - 1 >= y1:
             zet(W, x, y - 1, z, mat)
@@ -472,6 +476,8 @@ def raderstation(W):
     doos(W, cx - 9, yp + 6, cz - 9, cx + 9, yp + 6, cz + 9, plaat("kkoper3", "bottom"))
     VM.koepel(W, cx + 0.5, cz + 0.5, yp + 7, 5.5, "ui")
     VB.tandwiel(W, (cx + 0.5, Y0 + 30, cz + 8.5), 4.5, "z", 1, "messing", "koper", spaken=6)
+    doos(W, 94, Y0, 94, 97, Y0 + 3, 97, "minecraft:air")
+    _spiraaltrap(W, 98, 98, Y0, yp, "baksteen", start=7)   # (the last step on the north side: the platform)
     plek(W, "raderstation", math.cos(math.radians(38)) * 150, Y0, math.sin(math.radians(38)) * 150)
     plek(W, "raderstation_perron", cx + 3, yp, cz)
     plek(W, "anker_tram_perron", cx, yp, cz)
@@ -679,6 +685,8 @@ def kanaal(W):
     VB.raderboot(W, -60, int(VW.kanaal_zc(-60)) - 3, WATER_Y, 14, "x", seed=6)
     VB.raderboot(W, -205, int(VW.kanaal_zc(-205)) + 1, WATER_Y, 12, "x", seed=7)
     VB.raderboot(W, 215, int(VW.kanaal_zc(215)) - 2, WATER_Y, 14, "x", seed=8)
+    for zz in (VW.KANAAL_Z[0] - 1, VW.KANAAL_Z[0], VW.KANAAL_Z[1], VW.KANAAL_Z[1] + 1):
+        doos(W, VW.SLUIS[0] - 3, WATER_Y + 2, zz, VW.SLUIS[1] + 3, WATER_Y + 2, zz, "minecraft:air")
     VM.ophaalbrug(W, 0, VW.KANAAL_Z[0] - 1, VW.KANAAL_Z[1] + 1, WATER_Y)
     plek(W, "ophaalbrug", 0, Y0 + 2, 250)
     plek(W, "brughoofd", 0, Y0 + 1, 272)
@@ -705,7 +713,7 @@ def haven(W):
         nx_, nz_ = (x - cx), (z - cz)
         L = math.hypot(nx_, nz_) or 1
         px, pz = x + nx_ / L * 2.0, z + nz_ / L * 2.0
-        if W.wget(math.floor(px), Y0, math.floor(pz)) == 0 and not water_fn(np.array([px]), np.array([pz]))[0]:
+        if W.wget(math.floor(px), Y0, math.floor(pz)) == "minecraft:air" and not water_fn(np.array([px]), np.array([pz]))[0]:
             if k % 8 == 0:
                 VB.lantaarnpaal(W, math.floor(px), Y0, math.floor(pz), 4)
             else:
@@ -763,6 +771,15 @@ def stadstorens(W):
 def centrale(W):
     VB.centrale(W, 0, 0)
     plek(W, "centrale_plein", 0, Y0, 54)
+    for (z0, sd, xs) in ((46, 1, range(-8, 9)), (-34, -1, range(24, 39)), (-34, -1, range(-38, -23))):
+        f = "north" if sd > 0 else "south"
+        for x in xs:
+            zet(W, x, Y0 + 2, z0, trap("steen", f))
+            zet(W, x, Y0 + 1, z0 + sd, "steen")
+            zet(W, x, Y0 + 2, z0 + sd, "minecraft:air")
+            zet(W, x, Y0 + 1, z0 + sd, trap("steen", f))
+            zet(W, x, Y0, z0 + 2 * sd, trap("steen", f))
+            zet(W, x, Y0 + 1, z0 + 2 * sd, "minecraft:air")
     # a way in: the south door (between the Guhrad's legs) to the Asput with the hatch of the kerker
     doos(W, -2, Y0 + 3, -4, 2, Y0 + 7, 23, "minecraft:air")
     doos(W, -2, Y0 + 2, -4, 2, Y0 + 2, 23, "glad")
@@ -772,6 +789,15 @@ def centrale(W):
         zet(W, x, Y0 + 3, z, "lantaarn")
     plek(W, "centrale_asput", 0, Y0 + 3, -1)
     kerker(W)
+
+
+def _schil(W, S, m, y1, y2, wand):
+    """Re-skin the rock round a room/corridor: only solid voxels become wall (carved spaces stay open at every height)."""
+    lucht = W.id("minecraft:cave_air")
+    w = W.id(b(wand))
+    for y in range(int(y1), int(y2) + 1):
+        sl = S.v[:, W.vy(y), :]
+        sl[m & (sl != 0) & (sl != lucht)] = w
 
 
 def _vrij(W, S, y):
@@ -786,8 +812,7 @@ def _kamer(W, cx, cz, r, y1, y2, rz=None, wand="baksteen_donker", vloer="tuf"):
     q = ((S.XX - cx) / r) ** 2 + ((S.ZZ - cz) / rz) ** 2
     nul = np.zeros(S.XX.shape)
     rr_ = ((S.XX - cx) / (r + 1.5)) ** 2 + ((S.ZZ - cz) / (rz + 1.5)) ** 2
-    vrij = _vrij(W, S, y1)
-    S.kolom(nul + y1 - 1, nul + y2 + 1, b(wand), mask=(rr_ <= 1) & ~vrij)
+    _schil(W, S, rr_ <= 1, y1 - 1, y2 + 1, wand)
     S.kolom(nul + y1, nul + y2, "minecraft:cave_air", mask=q <= 1)
     S.kolom(nul + y1 - 1, nul + y1 - 1, b(vloer), mask=q <= 1)
 
@@ -799,7 +824,7 @@ def _gang(W, pts, w, y1, y2, wand="baksteen_donker", vloer="tuf"):
     S = sub(W, x1, z1, x2, z2)
     d = _lijn_afstand(S.XX, S.ZZ, pts)
     nul = np.zeros(S.XX.shape)
-    S.kolom(nul + y1 - 1, nul + y2 + 1, b(wand), mask=(d <= w / 2 + 1.2) & ~_vrij(W, S, y1))
+    _schil(W, S, d <= w / 2 + 1.2, y1 - 1, y2 + 1, wand)
     S.kolom(nul + y1, nul + y2, "minecraft:cave_air", mask=d <= w / 2)
     S.kolom(nul + y1 - 1, nul + y1 - 1, b(vloer), mask=d <= w / 2)
 
@@ -811,7 +836,6 @@ def kerker(W):
     B1, B2 = Y0 - 19, Y0 - 12
     C1, C2 = Y0 - 36, Y0 - 22
     # the hatch from the Asput (Centrale floor +3) down to layer A
-    _spiraaltrap(W, -1, -5, A1, Y0 + 2, "baksteen_donker")
     _kamer(W, 0.5, -3.5, 5, A1, A2)
     _kamer(W, -30, -4, 18, A1, A2, rz=12)
     _kamer(W, 24, -6, 9, A1, A2)
@@ -823,9 +847,9 @@ def kerker(W):
         W.bol((x + 0.5, A1 + 5, z + 0.5), 2.2, b("kkoper3"), ymin=A1 + 5)
     for k, x in enumerate((19, 24, 29)):
         zet(W, x, A1 + 1, -12, "lamp")
+    _spiraaltrap(W, -1, -5, A1, Y0 + 3, "baksteen_donker")
     # stairs to layer B at (40, 14)
     _kamer(W, 40.5, 14.5, 4, B1, A1 + 3)
-    _spiraaltrap(W, 39, 13, B1, A1, "baksteen_donker")
     _gang(W, [(40, 14), (36, 28), (20, 38), (0, 42), (-20, 38), (-36, 26), (-42, 10)], 5, B1, B1 + 5)
     _kamer(W, -42, 2, 9, B1, B2)
     _gang(W, [(-42, -6), (-36, -16), (-24, -22)], 4, B1, B1 + 4)
@@ -837,7 +861,6 @@ def kerker(W):
     zet(W, 30, B1, -19, "minecraft:campfire[facing=north,lit=false,signal_fire=false,waterlogged=false]")
     # down to layer C: a spiral in the reuzenrad room's core ring + the Voorkamer
     _kamer(W, -28, -30, 9, C2 - 6, C2)
-    _spiraaltrap(W, -24, -24, C2 - 6, B1, "baksteen_donker")
     _gang(W, [(-22, -22), (-16, -14), (-12, -10)], 5, C2 - 6, C2 - 1)
     _kamer(W, 0.5, -3.5, 18, C1, C2, wand="grauw", vloer="grauw_steen")
     _gang(W, [(-12, -10), (-6, -6)], 5, C1, C2 - 1)
@@ -850,14 +873,27 @@ def kerker(W):
     _kamer(W, 34, -4, 4, C1, C1 + 6)
     # a ramp from the Voorkamer down to the core hall floor (C2-6 -> C1)
     ytop = C2 - 7                       # the Voorkamer corridor's floor block
+    for x in range(-16, -10):            # a landing where the corridor meets the ramp (the hall gang cut its floor away)
+        for z in range(-12, -6):
+            if W.wget(x, ytop, z) in ("minecraft:air", "minecraft:cave_air"):
+                zet(W, x, ytop, z, "tuf")
     for i in range(1, ytop - (C1 - 1) + 1):
         x = -11 + i
-        y = ytop - i
+        y = ytop + 1 - i
         if y <= C1 - 1:
             break
         doos(W, x, C1 - 1, -10, x, y - 1, -8, "tuf")
         doos(W, x, y, -10, x, y, -8, trap("steen", "west"))
         doos(W, x, y + 1, -10, x, y + 4, -8, "minecraft:cave_air")
+    # the spirals last: every room/corridor carve above would cut into them
+    _spiraaltrap(W, 39, 13, B1, A1, "baksteen_donker")
+    for x in range(37, 44):                # a square landing round the spiral at layer A's floor
+        for z in range(11, 18):
+            if not (38 <= x <= 42 and 12 <= z <= 16):
+                zet(W, x, A1 - 1, z, "tuf")
+                for yy in range(A1, A1 + 4):
+                    zet(W, x, yy, z, "minecraft:cave_air")
+    _spiraaltrap(W, -24, -24, C2 - 6, B1, "baksteen_donker")
     plek(W, "kerker_ingang", 0, Y0 + 3, -1)
     plek(W, "kerker_ketelzaal", -30, A1, -4)
     plek(W, "kerker_drukkamer", 24, A1, -6)
@@ -934,8 +970,8 @@ def platteland(W):
     g = VL.grond(W, kx, kz) or Y0
     W.bol((kx + 0.5, g - 2, kz - 8.5), 14, b("steen"), ry=9, ymin=g - 2)
     W.bol((kx + 0.5, g + 3, kz - 8.5), 13.5, b("gras"), ry=8.5, ymin=g + 6, keep=False)
-    for i in range(26):
-        y = g + 0 - i // 2
+    for i in range(-9, 26):
+        y = g - max(0, i) // 2
         doos(W, kx - 2, y, kz - i, kx + 2, y + 4, kz - i, "minecraft:cave_air")
         doos(W, kx - 2, y - 1, kz - i, kx + 2, y - 1, kz - i, "minecraft:rail[shape=north_south,waterlogged=false]" if False else "tuf")
         if i % 5 == 0:
@@ -995,9 +1031,9 @@ def ankers(W):
         doos(W, x - 7, ay - 7, az + 1, x + 7, WATER_Y, az + 3, "minecraft:water[level=0]")
         doos(W, x - 8, ay - 8, az + 1, x - 8, ay + 8, az + 3, "steen")
         doos(W, x + 8, ay - 8, az + 1, x + 8, ay + 8, az + 3, "steen")
-        doos(W, x - 8, ay + 8, az + 1, x + 8, ay + 8, az + 3, "baksteen")
+        doos(W, x - 8, ay + 8, az + 1, x + 8, ay + 15, az + 3, "minecraft:air")   # the wheel reaches y+14: open sky
         for sd in (-1, 1):
-            zet(W, x + sd * 8, ay + 9, az + 3, "lantaarn")
+            zet(W, x + sd * 9, Y0, az + 2, "lantaarn")
         contraptie(W, f"raderkade_{i + 1}", "raderkade", x, ay, az, "south")
     # 13 Poortwachter: knee-deep in the canal west of the bridge, looking south at the arrivals; his right hand turns the crank
     # of the bridge winch on a pier west of him (x-8, y+10)
@@ -1014,7 +1050,7 @@ def ankers(W):
     lx, lz = -97, 250
     doos(W, lx - 6, WATER_Y + 1, lz - 9, lx + 12, WATER_Y + 17, lz + 9, "minecraft:air")
     doos(W, lx - 6, WATER_Y - 4, lz - 9, lx + 12, WATER_Y, lz + 9, "minecraft:water[level=0]")
-    ty = WATER_Y + 14
+    ty = WATER_Y + 15                 # (the contraption slice's upper tub: water surface y 77)
     for x in range(lx + 6, lx + 30):
         doos(W, x, ty - 1, lz - 2, x, ty - 1, lz + 2, "kkoper2")
         doos(W, x, ty, lz - 2, x, ty + 1, lz - 2, "kkoper2")
@@ -1103,9 +1139,8 @@ def ankers(W):
 # ===================================================================================================== campfires + spots
 def kampvuren(W):
     for k, (x, y, z) in PL.KAMPVUREN.items():
-        g = y if y is not None else (VL.grond(W, x, z) or Y0)
-        if W.wget(x, g - 1, z) == 0:
-            g = VL.grond(W, x, z) or g
+        g = y if y is not None else int(W.H[W.vx(x), W.vz(z)]) + 1
+        doos(W, x - 3, g - 1, z - 3, x + 3, g - 1, z + 3, "minecraft:coarse_dirt" if y is None else "steen2")
         doos(W, x - 3, g, z - 3, x + 3, g + 3, z + 3, "minecraft:air")
         zet(W, x, g, z, "minecraft:campfire[facing=north,lit=false,signal_fire=false,waterlogged=false]")
         for (dx, dz, f) in ((0, -2, "south"), (0, 2, "north")):
@@ -1159,5 +1194,7 @@ def bouw(W, log=print):
     log(f"platteland ({time.time() - t0:.0f} s)")
     ankers(W)
     kampvuren(W)
+    import putjes7
+    putjes7.vul_putjes(W, log=log)
     plan_plekken(W)
     log(f"ankers + kampvuren ({time.time() - t0:.0f} s)")

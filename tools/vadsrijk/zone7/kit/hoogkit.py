@@ -50,7 +50,7 @@ def _repo_zip():
     os.makedirs(os.path.dirname(uit), exist_ok=True)
     sys.path.insert(0, os.path.join(ROOT, "tools", "features"))
     namen = []
-    for mod in ("vadsrijk_t_z5blokken", "vadsrijk_u_z6blokken", "vadsrijk_vw_deco"):   # [zone 7 kaart] + the Vadswatt deco blocks (if merged)
+    for mod in ("vadsrijk_t_z5blokken", "vadsrijk_u_z6blokken", "vadswatt_deco"):   # [zone 7 kaart] + the Vadswatt deco blocks (if merged)
         try:
             namen += list(__import__(mod).BLOKKEN)
         except Exception:  # noqa

@@ -89,7 +89,7 @@ def guhbeeld(W, x, z, y0, kant=(0, 1), k="koper3", sokkel="steen", lamp=True, s=
             "lantaarn")
 
 
-def koepel(W, cx, cz, y, r, stijl="ui", k="kkoper3", rib="messing", spits=True):
+def koepel(W, cx, cz, y, r, stijl="ui", k="uikoepel", rib="messing", spits=True):   # [zone 7 kaart] k: vw_uikoepel
     """Koepel op een ronde trommel: 'ui' (uivormig), 'spits' (hoge naald), 'lantaarn' (glazen lantaarnkoepel)."""
     if stijl == "ui":
         H = int(r * 2.4) + 2

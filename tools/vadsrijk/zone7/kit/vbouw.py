@@ -449,11 +449,9 @@ def centrale(W, cx=0, cz=0, y0=Y0):
     # het reuzen-Guhrad voor de zuidgevel, in een messing wieg
     gy = y0 + 48
     gz = cz + 32
-    guhrad(W, (cx, gy, gz), 40, 8)
-    for s in (-1, 1):
-        for i in range(14):
-            doos(W, cx + s * (10 + i * 1.6), y0 + 2, gz - 6, cx + s * (12 + i * 1.6), y0 + 2 + i * 2.6, gz - 5, "messing")
-            doos(W, cx + s * (10 + i * 1.6), y0 + 2, gz + 5, cx + s * (12 + i * 1.6), y0 + 2 + i * 2.6, gz + 6, "messing")
+    # [zone 7 kaart] the Guhrad itself + its cradle are the contraption slice's moving GUHRAD (anchor 0, Y0+32, 30): no static copy
+    if getattr(W, "statisch_guhrad", False):
+        guhrad(W, (cx, gy, gz), 40, 8)
     # tandwielen die het rad aan het gebouw koppelen
     tandwiel(W, (cx - 26, y0 + 20, cz + 24), 8, "z", 2, "messing", "koper")
     tandwiel(W, (cx + 26, y0 + 20, cz + 24), 8, "z", 2, "messing", "koper", fase=0.2)

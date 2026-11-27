@@ -74,8 +74,7 @@ def heuvels(X, Z):
         d = np.hypot(dx, dz)
         vlak = np.maximum(vlak, np.clip(1 - d / 16.0, 0, 1))
     h *= (1 - vlak)
-    ter = SK.vnoise(X, Z, cell=160, seed=41, oct=1) > 0.25
-    h = np.where(ter, np.floor(h / 2.0) * 2.0, h)
+    # [zone 7 kaart] no 2-block terraces (unclimbable steps in the game; loopcheck VAL)
     return h
 
 
@@ -121,7 +120,8 @@ def hoeve(W, cx, cz, naam=None):
     # wei met hekje en guhs
     for x in range(cx - 4, cx + 22):
         for z in (cz - 22, cz - 14):
-            zet(W, x, Y0, z, "minecraft:spruce_fence")
+            zet(W, x, Y0, z, "minecraft:spruce_fence" if not (z == cz - 14 and x in (cx + 8, cx + 9))
+                else "minecraft:spruce_fence_gate[facing=south,in_wall=false,open=false,powered=false]")   # [zone 7 kaart] a gate
     for z in range(cz - 22, cz - 13):
         for x in (cx - 4, cx + 22):
             zet(W, x, Y0, z, "minecraft:spruce_fence")

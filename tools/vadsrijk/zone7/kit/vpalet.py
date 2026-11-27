@@ -55,14 +55,22 @@ _S.update({
     "messing": M + "raw_gold_block", "messing2": M + "raw_gold_block",
 })
 
-# [zone 7 kaart] GUHS_Z7_DECO=1: the real Vadswatt deco blocks of branch 111-vw-deco (guhs_vw_tools/DECO_IDS.md) instead of the
-# vanilla stand-ins. Only after that branch is merged (the ids must exist). Their `aan` property is the lit/silent switch.
-DECO = _os.environ.get("GUHS_Z7_DECO") == "1"
+# [zone 7 kaart] the real Vadswatt deco blocks of branch 111-vw-deco (merged; guhs_vw_tools/DECO_IDS.md) instead of the vanilla
+# stand-ins (GUHS_Z7_DECO=0 = the old stand-ins). Their `aan` property is the lit/silent switch (STIL writes aan=false).
+DECO = _os.environ.get("GUHS_Z7_DECO", "1") != "0"
+_V["uikoepel"] = _S["uikoepel"] = M + "waxed_oxidized_cut_copper"
+_V["watertank"] = _S["watertank"] = M + "waxed_weathered_copper"
+_V["ventkap"] = _S["ventkap"] = M + "waxed_copper_grate"
+_V["schoorsteenpot"] = _S["schoorsteenpot"] = M + "decorated_pot[cracked=false,facing=north,waterlogged=false]"
 if DECO:
     for _d, _aan in ((_V, "true"), (_S, "false")):
         _d["messing"] = G + "vw_messing"
         _d["gloed"] = G + f"vw_vadsgloed[aan={_aan}]"
         _d["raamlicht"] = G + f"vw_raamlicht[aan={_aan}]"
+        _d["uikoepel"] = G + "vw_uikoepel"
+        _d["watertank"] = G + "vw_watertank"
+        _d["ventkap"] = G + "vw_ventkap"
+        _d["schoorsteenpot"] = G + f"vw_schoorsteenpot[aan={_aan}]"
 
 TRAP = {"kkoper": "waxed_cut_copper_stairs", "kkoper1": "waxed_exposed_cut_copper_stairs",
         "kkoper2": "waxed_weathered_cut_copper_stairs", "kkoper3": "waxed_oxidized_cut_copper_stairs",
