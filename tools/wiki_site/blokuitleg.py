@@ -2698,3 +2698,40 @@ UITLEG["droomzandhoopje"] = dict(
        "- A heap you may still scoop sparkles extra for you; after that it says 'You already scooped this heap empty'.\n"
        "- You can't break it, and outside a dream it does nothing.",
     meer=[])
+# 1.11 Vadswatt deco (tools/features/vadswatt_deco.py, Java feature/vadsrijk/zone7/deco/VwKlikBlok)
+UITLEG["vw_deurbelorgeltje"] = dict(
+    nl="Een deurbel met drie messing orgelpijpjes, naast de voordeuren van Vadswatt. Rechtsklik erop en het orgeltje speelt "
+       "een klein deuntje (ding-dong-guh!), met bij elke noot een roze stoompufje. Iedereen in de buurt hoort het. Tijdens het "
+       "deuntje doet nog een klik niks; daarna kan het weer.",
+    en="A door bell with three little brass organ pipes, next to the front doors of Vadswatt. Right-click it and the little organ "
+       "plays a short tune (ding-dong-guh!), with a pink puff of steam on every note. Everyone nearby hears it. Clicking again "
+       "during the tune does nothing; after that it works again.")
+UITLEG["vw_huisnummer"] = dict(
+    nl="Een gloeiend roze cijfer op een donker plaatje met een messing randje, voor naast de deur. Zet er een paar naast elkaar "
+       "voor een huisnummer zoals 17: de plaatjes sluiten precies op elkaar aan.\n"
+       "\n"
+       "In creative rechtsklik je erop om het cijfer te veranderen (0 tot 9). Buiten creative doet een klik niks, zodat niemand "
+       "de huisnummers van de stad verandert.",
+    en="A glowing pink digit on a dark little plate with a brass edge, for next to the door. Put a few side by side for a house "
+       "number like 17: the plates join up exactly.\n"
+       "\n"
+       "In creative, right-click it to change the digit (0 to 9). Outside creative a click does nothing, so nobody changes the "
+       "city's house numbers.")
+UITLEG["vw_muurvaandel"] = dict(
+    nl="Een lang hangend vaandel voor muren en torens. Stapel ze op elkaar: het bovenste krijgt vanzelf de messing roede met het "
+       "guh-embleem, het onderste de V-punt.\n"
+       "\n"
+       "In creative rechtsklik je erop om de kleur te wisselen tussen roze en magenta.",
+    en="A long hanging banner for walls and towers. Stack them: the top one gets the brass rod with the guh emblem by itself, the "
+       "bottom one the V point.\n"
+       "\n"
+       "In creative, right-click it to switch the colour between pink and magenta.")
+UITLEG["vw_seinpaalarm"] = dict(
+    nl="Een roze-witte seinpaalarm met een lampje, voor aan een paal langs het spoor of de weg. Horizontaal betekent stoppen, "
+       "schuin omhoog betekent veilig.\n"
+       "\n"
+       "In creative rechtsklik je erop om de arm omhoog of omlaag te zetten.",
+    en="A pink-and-white semaphore arm with a little lamp, for on a post along the track or the road. Horizontal means stop, "
+       "slanted up means safe.\n"
+       "\n"
+       "In creative, right-click it to put the arm up or down.")
