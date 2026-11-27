@@ -287,7 +287,13 @@ public final class Z6Puzzels {
         if (n >= Z6VerhaalPlekken.BAKEN.size()) {
             GuhAdvancements.grant(p, "vr_z6_bakens_alle");
         }
-        Z6Verhaal.visioen(p, n, b == null ? p.blockPosition() : b);
+        // 1.11 revamp: Palm and Zout are optional, so the count no longer says where you are in the story: the Oasebaken always shows
+        // the last vision (the mirage tears open); an optional beacon lit after the oasis shows none (Moeder Bron is awake by then)
+        if (baken.equals("oase")) {
+            Z6Verhaal.visioen(p, Z6VerhaalPlekken.BAKEN.size(), b == null ? p.blockPosition() : b);
+        } else if (!brandt(p, "oase")) {
+            Z6Verhaal.visioen(p, Math.min(n, Z6VerhaalPlekken.BAKEN.size() - 1), b == null ? p.blockPosition() : b);
+        }
     }
 
     /** (dev/tests) Light a beacon without the puzzle. */

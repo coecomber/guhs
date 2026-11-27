@@ -261,7 +261,7 @@ NA_PATCH = {
     "z2_hq07_onder_het_ijs": ["z2_hq06b_kandijsoep"],
     "z3_hq08_werf": ["z3_hq07b_lijmdrankje"],
     "z4_hq06_feest": ["z4_hq05b_lampion"],
-    "z5_hq09_slaaplied": ["z5_hq08b_dekentje"],
+    "z5_hq10_stormrand": ["z5_hq08b_dekentje"],   # (1.11 revamp: the lullaby is in hq10 now; hq09 is gone)
     "z6_hq08_sterrenwacht": ["z6_hq07b_kompaskoord"],
 }
 
@@ -577,9 +577,10 @@ Q("z5_hq08b_dekentje", "z5_hq08a_wolkenwol", "z5_koningin",
             "Go now. Sing the lullaby, the right way round. Then she wakes up under something soft."))],
   xp=2000, munten=10000, lv=59, na=["z5_hq08a_wolkenwol"])
 
-# ===== zone 6: a star-silk cord for the compass (between De Zoutvlakte and De Verzonken Sterrenwacht) =======================
+# ===== zone 6: a star-silk cord for the compass (between Naar Saffraanpoort and De Verzonken Sterrenwacht) ==================
+# (1.11 revamp: the Zoutvlakte is a side quest now, so the chain hangs on main step 2, z6_hq04_sultane: the zone gate asks for it)
 # (1.10.4: zone 6 has its own T6 materials: silk thread from the mulberry trees, star gold from the salt cave; made in Saffraanpoort)
-Q("z6_hq07a_zijde", "z6_hq07_zoutvlakte", "z6_twinkel",
+Q("z6_hq07a_zijde", "z6_hq04_sultane", "z6_twinkel",
   ("Draad voor sterrenzijde", "Thread for star silk"),
   ("Het Sterrenkompas van de oude Sterrenguhs draait alleen aan een koord van sterrenzijde. Sterrenkijker Twinkel weet dat je dat spint "
    "van zijdedraad uit de moerbeibomen van De Palmenkloven, met een draadje sterrengoud uit De Zingende Zoutgrot (Verzamelen niveau 48).",
@@ -605,7 +606,7 @@ Q("z6_hq07a_zijde", "z6_hq07_zoutvlakte", "z6_twinkel",
             "Saffraanpoort.",
             "Now it still needs forging into a cord. The teacher in the smithy of the Grand Bazaar does that. They have the finest "
             "needles of Saffron Gate."))],
-  xp=7000, munten=12000, lv=65, na=["z6_hq07_zoutvlakte"], actie_klaar="start:z6_hq07b_kompaskoord")
+  xp=7000, munten=12000, lv=62, na=["z6_hq04_sultane"], actie_klaar="start:z6_hq07b_kompaskoord")
 
 Q("z6_hq07b_kompaskoord", "z6_hq07a_zijde", "z6_twinkel",
   ("Het kompaskoord", "The compass cord"),
@@ -624,7 +625,7 @@ Q("z6_hq07b_kompaskoord", "z6_hq07a_zijde", "z6_twinkel",
   [("npc", ("Het glinstert als de nacht. Precies zoals op de tekening. Nu kan het kompas weer draaien.",
             "It glitters like the night. Just like in the drawing. Now the compass can turn again.")),
    ("npc", ("Op naar De Verzonken Sterrenwacht. Daar wacht het kompas op zijn koord.", "On to the Sunken Observatory. The compass is waiting there for its cord."))],
-  xp=9000, munten=15000, lv=65, na=["z6_hq07a_zijde"])
+  xp=9000, munten=15000, lv=62, na=["z6_hq07a_zijde"])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------

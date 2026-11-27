@@ -2,7 +2,7 @@
 1.10 "Het Vadsrijk", zone 6 "Het Zijdeland" (U_BRIEF round U, slice u-z6verhaal). Java: feature/vadsrijk/zone6/verhaal.
 
 Het Zijdeland is the first part of the Grote Vasteland (ZONE6_PLAN.md + the user decisions Z6-6 at its end): an old-Middle-East
-inspired land of pink sandstone, dunes, oases, caravans and floating carpets, lv 60-70. Two cities: Rozenkloof (the cliff city,
+inspired land of pink sandstone, dunes, oases, caravans and floating carpets, lv 60-66 (1.11 revamp; was 60-70). Two cities: Rozenkloof (the cliff city,
 arrival of airship line E) and Saffraanpoort (the river capital). Zone 6 uses the SAME quest system as zones 1-5
 (feature/vadsrijk/npc); this generator adds the zone-6 data:
   - the NPC guhs of both cities and the five areas: names, idle lines, WHERE they stand (vadsrijk.npc.plek.npc.<id>);
@@ -521,7 +521,7 @@ VISIOENEN = {
     4: ["Het vierde baken. Vier stralen, en de nacht zingt zachtjes mee.",
         "Moeder Bron, helder als een fontein: \"Nog één ster. Mijn eigen ster. Breng de karavaan. Breng iedereen.\"",
         "\"Ik ben zo moe, ridder. Maar ik word wakker. Ik voel het.\""],
-    5: ["Alle vijf de bakens branden! Vijf stralen ontmoeten elkaar recht boven het meer.",
+    5: ["Het Oasebaken vlamt op! Alle stralen ontmoeten elkaar recht boven het meer.",   # (1.11 revamp: always the Oasebaken, Palm/Zout optional)
         "De luchtspiegeling scheurt open als een gordijn. Daar ligt de Moederoase, zo blauw dat het pijn doet aan je ogen.",
         "En aan de oever, onder de palm, ligt een grote, grauwe guh van water te slapen."],
 }
@@ -548,9 +548,14 @@ def item(id):
     return "guhs:vr_z6_npc_" + id
 
 
-HQ = ["z6_hq01_land", "z6_hq02_karavaan", "z6_hq03_duinen", "z6_hq04_sultane", "z6_hq05_palmbaken", "z6_hq06_tapijt",
-      "z6_hq07_zoutvlakte", "z6_hq08_sterrenwacht", "z6_hq09_spiegelzaal", "z6_hq10_moederoase"]
-VORIGE = "z5_hq10_stormrand"   # (zone 5's last main quest; Z6Haken also starts hq01 on the flag z6_lijn_e_open)
+# 1.11 revamp (VASTELAND_REVAMP ronde 1-3): the main line is 5 steps now. A merged step keeps the id of the LAST old quest it
+# replaces (its objectives = the old quests' objectives in story order), so a finished old step stays finished. Palmbaken (hq05),
+# Tapijt (hq06, the mount quest) and Zoutvlakte (hq07, with the letter "Aan de Ringvinger") are optional now. Gone: hq01 (in hq02),
+# hq03 (in hq04); old progress of those is moved at login (npc.HoofdlijnMigratie, the table HQ_SAMEN below must match it).
+HQ = ["z6_hq02_karavaan", "z6_hq04_sultane", "z6_hq08_sterrenwacht", "z6_hq09_spiegelzaal", "z6_hq10_moederoase"]
+PALM, TAPIJT, ZOUT = "z6_hq05_palmbaken", "z6_hq06_tapijt", "z6_hq07_zoutvlakte"
+HQ_SAMEN = {"z6_hq02_karavaan": ["z6_hq01_land", "z6_hq02_karavaan"], "z6_hq04_sultane": ["z6_hq03_duinen", "z6_hq04_sultane"]}
+VORIGE = "z5_hq10_stormrand"   # (zone 5's last main quest; Z6Haken also starts step 1 on the flag z6_lijn_e_open)
 
 
 def baken(b):
@@ -559,52 +564,50 @@ def baken(b):
              plek="poi:" + poi)
 
 
-# ===== the main story of zone 6: "De Sterrenkaravaan" (10) ===================================================================
+# ===== the main story of zone 6: "De Sterrenkaravaan" (5) ====================================================================
+# step 1 = old hq01 (Land in zicht!) + hq02 (De karavaan van Oma Dadel). Kloofmoeder Roosje's old hand-in is her talk now.
 Q(HQ[0], "hoofd", "z5_havenmeester", "Land in zicht!",
   "Moeder Wolkwal zwemt met heel Hoogvads naar het oosten, tot de roze kliffen van het Grote Vasteland opdoemen. Daar ligt het "
-  "Zijdeland. Lijn E vliegt van de Staarthaven van Hoogvads naar de Luchthaven van Rozenkloof.",
+  "Zijdeland. Lijn E vliegt van de Staarthaven van Hoogvads naar de Luchthaven van Rozenkloof. Daar wacht Oma Dadel met haar karavaan.",
   [D("meld", "z6:wolkwaltocht", 1, "Kijk hoe Moeder Wolkwal naar het oosten zwemt (de film start vanzelf; anders bij de Staarthaven, "
      "helemaal achteraan op de staart van Hoogvads)", plek="poi:z6_staarthaven"),
    D("meld", "z6:aangekomen", 1, "Neem lijn E vanaf de Staarthaven van Hoogvads naar de Luchthaven van Rozenkloof", plek="poi:z6_staarthaven"),
    D("praat", "z6_zandloper", 1, "Meld je bij Havenmeester Zandloper aan de balie van de Luchthaven van Rozenkloof (noordrand van de kloof)",
      plek="npc:z6_zandloper"),
    D("praat", "z6_roosje", 1, "Daal de wandtrappen af naar de bodem van de kloof en loop naar de Schatkamer in de oostelijke eindwand: "
-     "Kloofmoeder Roosje", plek="npc:z6_roosje")],
-  [("npc", "Ridder! Kijk naar het oosten! De Wolkenzee is opengetrokken. Daar, die roze streep. Dat is land!"),
-   ("npc", "Moeder Wolkwal zwemt er al naartoe. Voor jou. Ze heeft het gevoeld, zegt de Koningin. Er gaan daar sterren uit."),
-   ("npc", "Zodra ze stilligt, vliegt lijn E vanaf de Staarthaven. Achteraan, op haar staart. Naar Rozenkloof.")],
-  "Naar de Staarthaven, met lijn E naar Rozenkloof, en dan naar Kloofmoeder Roosje in de Schatkamer.",
-  [("npc", "Een ridder! Uit de lucht! Kom binnen, kind. Pas op de drempel, die is drieduizend jaar oud en een beetje chagrijnig."),
-   ("npc", "Ik ben Roosje, de kloofmoeder. Ik zag de walvis vanochtend. Een wolkje met een staart, aan de horizon. Wat een gezicht."),
-   ("jij", "Waarom zijn de nachten hier zo donker?"),
-   ("npc", "Ah. Je hebt het gezien. De sterrenbakens zijn uit. Alle vijf. Eén voor één gedoofd, de afgelopen weken."),
-   ("npc", "Karavanen varen op die bakens naar de Moederoase, de bron van al ons water. Zonder bakens verdwalen ze. En de rivier zakt."),
-   ("npc", "Oma Dadel wil toch vertrekken. Zij is de dapperste karavaanguh die ik ken. Ze staat op het Rozenplein. Help haar.")],
-  munten=26000, lv=60, na=[VORIGE], inleveren="z6_roosje", auto=True)
-
-Q(HQ[1], "hoofd", "z6_dadel", "De karavaan van Oma Dadel",
-  "Oma Dadel vertrekt met haar kleine karavaan naar Saffraanpoort, ook al zijn de sterrenbakens uit. Ze kan wel een paar handen "
-  "gebruiken. En jij een bultguh.",
-  [D("gebied", "poi:z6_klus_dadels", 1, "Pak de manden met dadels in, naast de karavaan op het Rozenplein", plek="poi:z6_klus_dadels"),
+     "Kloofmoeder Roosje", plek="npc:z6_roosje"),
+   D("gebied", "poi:z6_klus_dadels", 1, "Help Oma Dadel: pak de manden met dadels in, naast de karavaan op het Rozenplein", plek="poi:z6_klus_dadels"),
    D("gebied", "poi:z6_klus_water", 1, "Vul de waterzakken bij de stervormige fontein op het Rozenplein", plek="poi:z6_klus_water"),
    D("gebied", "poi:z6_klus_tapijten", 1, "Haal de opgerolde tapijten bij de tapijtwinkel van Tapijtkoopman Franje (Rozenplein)",
      plek="poi:z6_klus_tapijten"),
    D("meld", "z6:bultguh", 1, "Kies je eigen bultguh bij Stalmeester Hobbel in de bultguh-stal op het Rozenplein", plek="npc:z6_hobbel")],
-  [("npc", "Daar ben je. Roosje zei al dat er een ridder kwam. Je ziet eruit alsof je kunt tillen. Mooi."),
+  [("npc", "Ridder! Kijk naar het oosten! De Wolkenzee is opengetrokken. Daar, die roze streep. Dat is land!"),
+   ("npc", "Moeder Wolkwal zwemt er al naartoe. Voor jou. Ze heeft het gevoeld, zegt de Koningin. Er gaan daar sterren uit."),
+   ("npc", "Zodra ze stilligt, vliegt lijn E vanaf de Staarthaven. Achteraan, op haar staart. Naar Rozenkloof.")],
+  "Met lijn E naar Rozenkloof, Kloofmoeder Roosje in de Schatkamer, en dan de karavaan van Oma Dadel helpen inpakken op het Rozenplein.",
+  [("npc", "Daar ben je. Roosje zei al dat er een ridder kwam. En je hebt alles al ingepakt! Je ziet eruit alsof je kunt tillen. Mooi."),
    ("npc", "Mijn karavaan gaat naar Saffraanpoort. Zonder bakens, ja. Ik heb een theepot en een goed gevoel. Dat is genoeg."),
-   ("npc", "Help me inpakken: dadels, water, tapijten. En haal bij Hobbel een bultguh. Je gaat toch niet lopen, hè?")],
-  "Dadels, waterzakken, tapijten, en een bultguh bij Stalmeester Hobbel.",
-  [("npc", "Alles ingepakt! En kijk jou eens op die bultguh. Jullie passen bij elkaar. Allebei een beetje bultig."),
+   ("npc", "En kijk jou eens op die bultguh. Jullie passen bij elkaar. Allebei een beetje bultig."),
    ("npc", "Dit is Bobbel, mijn bultguh. En dat kleine bolletje dat achter haar aan huppelt is Bobbeltje. Haar kindje."),
    ("npc", "Morgen vertrekken we. Door de Siq omhoog, en dan langs de duinen. La-la-LAA-la-lo.")],
-  munten=26000, lv=60, na=[HQ[0]], inleveren="z6_dadel",
-  praat={"z6_hobbel": [
+  munten=52000, lv=60, na=[VORIGE], inleveren="z6_dadel", auto=True,
+  praat={"z6_roosje": [
+      ("npc", "Een ridder! Uit de lucht! Kom binnen, kind. Pas op de drempel, die is drieduizend jaar oud en een beetje chagrijnig."),
+      ("npc", "Ik ben Roosje, de kloofmoeder. Ik zag de walvis vanochtend. Een wolkje met een staart, aan de horizon. Wat een gezicht."),
+      ("jij", "Waarom zijn de nachten hier zo donker?"),
+      ("npc", "Ah. Je hebt het gezien. De sterrenbakens zijn uit. Alle vijf. Eén voor één gedoofd, de afgelopen weken."),
+      ("npc", "Karavanen varen op die bakens naar de Moederoase, de bron van al ons water. Zonder bakens verdwalen ze. En de rivier zakt."),
+      ("npc", "Oma Dadel wil toch vertrekken. Zij is de dapperste karavaanguh die ik ken. Help haar inpakken op het Rozenplein: dadels, "
+              "water, tapijten. En haal bij Stalmeester Hobbel een bultguh. Je gaat toch niet lopen, hè?")],
+         "z6_hobbel": [
       ("npc", "Een ridder voor een bultguh! Kijk ze staan. Zandroze, saffraan, wolkwit, kaneel. Ze zijn allemaal even lief."),
       ("npc", "Een bultguh loopt over zand als over een kussen. En hij heeft twee zitjes. Neem eens iemand mee."),
       ("npc", "Deze kiest jou, zie ik. Hij likt aan je oor. Dat betekent: ja.")]})
 
-Q(HQ[2], "hoofd", "z6_dadel", "Door de Roze Duinen",
-  "De karavaan van Oma Dadel trekt door de Siq omhoog en langs de Roze Duinen naar Saffraanpoort. Zonder bakens. Blijf dichtbij.",
+# step 2 = old hq03 (Door de Roze Duinen) + hq04 (Audiëntie bij Sultane Rozijntje): the Sterrenlens
+Q(HQ[1], "hoofd", "z6_dadel", "Naar Saffraanpoort",
+  "De karavaan van Oma Dadel trekt door de Siq omhoog en langs de Roze Duinen naar Saffraanpoort, zonder bakens. Daar bewaart Sultane "
+  "Rozijntje de oude sterrenkaart van het Zijdeland, en Sterrenkijker Twinkel kan je leren hoe je sterren leest.",
   [D("gebied", "poi:z6_siq", 1, "Rij met de karavaan door de Siq omhoog naar het plateau (de smalle kloof in het noordoosten van de "
      "Rozenkloof)", plek="poi:z6_siq"),
    D("gebied", "poi:z6_rustplek", 1, "Volg de duinweg naar de rustplek van de karavaan aan de westrand van de Roze Duinen", plek="poi:z6_rustplek"),
@@ -612,106 +615,41 @@ Q(HQ[2], "hoofd", "z6_dadel", "Door de Roze Duinen",
    D("meld", "z6:wormelien", 1, "Kijk vanaf de duinkam ten oosten van de rustplek wat daar door het zand zwemt", plek="poi:z6_wormelien_zicht"),
    D("gebied", "poi:z6_westpoort", 1, "Breng de karavaan naar de Westpoort van Saffraanpoort, aan het eind van de karavaanweg",
      plek="poi:z6_westpoort"),
-   D("praat", "z6_dadel_serai", 1, "Zoek Oma Dadel op in de Karavanserai bij de Westpoort van Saffraanpoort", plek="npc:z6_dadel_serai")],
-  [("npc", "Klaar? Dan gaan we. Overdag is het zand te heet, dus we reizen in de schemer. Zonder sterren. Spannend."),
-   ("npc", "Door de Siq omhoog, en dan langs de duinen. Blijf in de buurt. En let op Bobbeltje, die rent overal achteraan.")],
-  "Door de Siq, langs de duinen, Bobbeltje zoeken, en naar de Westpoort van Saffraanpoort.",
-  [("npc", "We zijn er! Saffraanpoort! Ruik je dat? Kardemom, rozen en rivierwater."),
-   ("npc", "Dat ding in de duinen... Koningin Wormelien. Ze zong vroeger, voor de karavanen. Nu is ze grauw en hongerig."),
-   ("npc", "Alles gaat mis sinds de bakens uit zijn. Ga naar Sultane Rozijntje in het paleis. Zij moet weten dat er een ridder is.")],
-  munten=27000, lv=61, na=[HQ[1]], inleveren="z6_dadel_serai")
-
-Q(HQ[3], "hoofd", "z6_dadel_serai", "Audiëntie bij Sultane Rozijntje",
-  "Sultane Rozijntje bewaart de oude sterrenkaart van het Zijdeland. Grootvizier Kaneelstok regelt de audiëntie. En Sterrenkijker "
-  "Twinkel kan je leren hoe je sterren leest.",
-  [D("praat", "z6_kaneelstok", 1, "Vraag Grootvizier Kaneelstok om een audiëntie, bij de iwan voor de Spiegelzaal in het Rozijnenpaleis "
+   D("praat", "z6_dadel_serai", 1, "Zoek Oma Dadel op in de Karavanserai bij de Westpoort van Saffraanpoort", plek="npc:z6_dadel_serai"),
+   D("praat", "z6_kaneelstok", 1, "Vraag Grootvizier Kaneelstok om een audiëntie, bij de iwan voor de Spiegelzaal in het Rozijnenpaleis "
      "(noordoever)", plek="npc:z6_kaneelstok"),
    D("praat", "z6_rozijntje", 1, "Ga naar Sultane Rozijntje op de troon achterin de Spiegelzaal", plek="npc:z6_rozijntje"),
    D("meld", "z6_puzzel:oefen", 1, "Leer sterren lezen: verbind het sterrenbeeld Het Knuffeltje bij de grote koperen kijker, bovenin de "
      "Sterrenwacht van Twinkel (noordoosten van Saffraanpoort)", plek="poi:z6_kijker"),
    D("praat", "z6_twinkel", 1, "Praat met Sterrenkijker Twinkel naast de grote kijker in de Sterrenwacht", plek="npc:z6_twinkel")],
-  [("npc", "De Sultane moet het weten, ridder. Bij de Westpoort over de brug, dan het paleis met de gouden koepel. Je kunt hem niet missen."),
-   ("npc", "Vraag naar Grootvizier Kaneelstok. Hij regelt alles. Ook dingen die niet geregeld hoeven te worden.")],
-  "Grootvizier Kaneelstok, de Sultane in de Spiegelzaal, en de kijker van Twinkel.",
+  [("npc", "Klaar? Dan gaan we. Overdag is het zand te heet, dus we reizen in de schemer. Zonder sterren. Spannend."),
+   ("npc", "Door de Siq omhoog, en dan langs de duinen. Blijf in de buurt. En let op Bobbeltje, die rent overal achteraan.")],
+  "Door de Siq en langs de duinen naar Saffraanpoort, Oma Dadel in de Karavanserai, de Sultane in de Spiegelzaal, en de kijker van Twinkel.",
   [("npc", "Je hebt het! Het Knuffeltje, van oor tot snuitje. Zo lees je sterren."),
    ("npc", "Het visioen in het water... Moeder Bron. De oude geest van de Moederoase. Ik dacht dat ze een sprookje was."),
    ("npc", "Neem mijn Sterrenlens mee. Hij is leeg, maar bij elk baken dat je aansteekt, vangt hij een scherfje sterrenlicht. "
            "Dan zie je ook overdag de nachthemel."),
-   ("npc", "Begin bij het Palmbaken, boven de watervallen van de Palmenkloven. Palmguh Dadelpit woont daar. Hij weet de weg.")],
-  munten=28000, lv=62, na=[HQ[2]], inleveren="z6_twinkel", items=[(item("sterrenlens"), 1)],
-  praat={"z6_kaneelstok": [
+   ("npc", "Het Palmbaken en het Zoutbaken kun je zelf gaan aansteken, als je wilt: Palmguh Dadelpit en Oma Dadel weten de weg. Maar de weg "
+           "naar de oase begint bij het Ruïnebaken, en die staat alleen op het Sterrenkompas van de oude Sterrenguhs."),
+   ("npc", "Dat kompas ligt diep in De Verzonken Sterrenwacht. En het draait alleen aan een koord van sterrenzijde. Dat maken we eerst.")],
+  munten=55000, lv=61, na=[HQ[0]], inleveren="z6_twinkel", items=[(item("sterrenlens"), 1)],
+  praat={"z6_dadel_serai": [
+      ("npc", "We zijn er! Saffraanpoort! Ruik je dat? Kardemom, rozen en rivierwater."),
+      ("npc", "Dat ding in de duinen... Koningin Wormelien. Ze zong vroeger, voor de karavanen. Nu is ze grauw en hongerig."),
+      ("npc", "Alles gaat mis sinds de bakens uit zijn. De Sultane moet weten dat er een ridder is. Bij de Westpoort over de brug, dan het "
+              "paleis met de gouden koepel."),
+      ("npc", "Vraag naar Grootvizier Kaneelstok. Hij regelt alles. Ook dingen die niet geregeld hoeven te worden.")],
+         "z6_kaneelstok": [
       ("npc", "Audiëntie? Natuurlijk. Na de thee. Nou ja, een ridder mag voor. Ik zet de thee wel even weg."),
       ("npc", "Loop maar door de iwan, de Spiegelzaal in. Kijk niet te lang in de spiegels. Meester Glans poetst ze. Erg... grondig."),
       ("npc", "Vreemd, trouwens. Gisteren zag ik mezelf door de gang lopen. Terwijl ik hier stond. Ik moet minder thee drinken.")],
-       "z6_rozijntje": [
+         "z6_rozijntje": [
       ("npc", "Een ridder uit de lucht. Op de rug van een walvis. Wat een tijd om sultane te zijn."),
       ("npc", "Kijk. De sterrenkaart van het Zijdeland. Vijf bakens: Palm, Zout, Ruïne, Duin en Oase. Samen wijzen ze naar de Moederoase."),
       ("npc", "Ze zijn allemaal gedoofd. De rivier zakt elke week. Als de Moederoase opdroogt, droogt Saffraanpoort op."),
       ("npc", "Ga naar Sterrenkijker Twinkel in de Sterrenwacht. Wie de bakens wil aansteken, moet eerst sterren leren lezen.")]})
 
-Q(HQ[4], "hoofd", "z6_twinkel", "Het Palmbaken",
-  "Het eerste baken staat boven de watervallen van de Palmenkloven. 's Nachts moet je het sterrenbeeld De Dadelpalm volgen, "
-  "anders vlamt het niet op.",
-  [D("praat", "z6_dadelpit", 1, "Praat met Palmguh Dadelpit bij de onderste waterval van de Palmenkloven (zuidwesten van Saffraanpoort)",
-     plek="npc:z6_dadelpit"),
-   D("gebied", "poi:z6_palmbaken", 1, "Klim langs de watervallen omhoog naar het Palmbaken, boven op het plateau", plek="poi:z6_palmbaken"),
-   baken("palm"),
-   D("praat", "z6_twinkel", 1, "Vertel Sterrenkijker Twinkel in de Sterrenwacht van Saffraanpoort dat het Palmbaken brandt", plek="npc:z6_twinkel")],
-  [("npc", "De Palmenkloven liggen ten zuidwesten van de stad, langs de rivier. Volg het water naar de zee, tot je de watervallen hoort."),
-   ("npc", "Dadelpit weet de weg naar boven. En pas op voor de Mika's met de grote doverhoedjes. Lampendovers. Zij doven de bakens.")],
-  "Palmguh Dadelpit, de watervallen op, het Palmbaken aansteken, en terug naar Twinkel.",
-  [("npc", "Het Palmbaken brandt! Ik zag de straal vanaf mijn kijker. Kijk, de lens heeft een scherfje gevangen."),
-   ("npc", "En die stem in het licht... Moeder Bron. Dus ze bestaat echt. Wat zei ze? Een rietje van grauw? Brrr."),
-   ("npc", "Zeg, je hebt sterrenstof op je jas. Tapijtweefster Knoopje in de bazaar kan daar iets moois mee. Iets wat vliegt...")],
-  munten=29000, lv=62, na=[HQ[3]], inleveren="z6_twinkel",
-  praat={"z6_dadelpit": [
-      ("npc", "Een ridder met een Sterrenlens! Twinkel heeft je gestuurd, zie ik. Dan ben je hier voor het Palmbaken."),
-      ("npc", "Volg het water omhoog. Langs de drie watervallen. Boven op het plateau staat het baken, tussen de oude palmen."),
-      ("npc", "Er sluipen Mika's rond met doverhoedjes. Lampendovers. Als je ze ziet: wegjagen. Ze houden niet van licht.")]})
-
-Q(HQ[5], "hoofd", "z6_knoopje", "Een tapijt van sterrenzijde",
-  "Met zijdecocons van de moerbeibomen en het sterrenstof van het Palmbaken kan Tapijtweefster Knoopje een vliegend tapijt weven.",
-  [D("geheim", "teller:z6_cocons", 5, "Pluk 5 zijdecocons van de moerbeibomen langs de rivier in de Palmenkloven: zoek de witte glinsters",
-     plek="poi:z6_moerbeibomen"),
-   D("meld", "z6:geweven", 1, "Breng de cocons naar Tapijtweefster Knoopje in het naaiatelier van de Grote Bazaar (zuidoever van Saffraanpoort)",
-     plek="npc:z6_knoopje"),
-   D("gebied", "poi:z6_saffraanbrug", 1, "Proefvlucht! Zweef met je tapijt over de daken naar het paviljoen op de Saffraanbrug",
-     plek="poi:z6_saffraanbrug"),
-   D("praat", "z6_knoopje", 1, "Vlieg terug naar Knoopje in de Grote Bazaar", plek="npc:z6_knoopje")],
-  [("npc", "Sterrenstof! Op je jas! Wie heeft je verteld dat ik daar dol op ben? Twinkel. Die kletskous."),
-   ("npc", "Met sterrenstof en zijde weef ik een tapijt dat vliegt. Maar ik heb geen zijde meer. De cocons zijn op."),
-   ("npc", "Moerbeibomen groeien langs de rivier in de Palmenkloven. Ze zitten vol cocons. Pluk er vijf, dan weef ik.")],
-  "Vijf cocons, naar Knoopje in de bazaar, en een proefvlucht naar de Saffraanbrug.",
-  [("npc", "Je vliegt! Nou ja, zweeft. Hoog vliegen kan een tapijt niet, het wordt duizelig. Maar over water en zand: heerlijk."),
-   ("npc", "Laat hem lekker uitglijden als je stopt. Een tapijt remt niet graag. Het is net als ik op een gladde vloer."),
-   ("npc", "En nu: Oma Dadel zoekt je, in de Karavanserai. De karavaan wil naar de Zoutvlakte. Daar staat het tweede baken.")],
-  munten=30000, lv=63, na=[HQ[4]], inleveren="z6_knoopje",
-  praat={"z6_knoopje": [
-      ("npc", "Cocons! Vijf! Ga zitten. Wacht even. Ritsel, klik, zoef..."),
-      ("npc", "Klaar. Een tapijt van sterrenzijde. Met kwastjes. Kwastjes zijn belangrijk."),
-      ("npc", "Ga erop zitten. Benen gekruist. Nu leun je naar voren, heel zachtjes... Zie je? Hij zweeft! Vlieg eens naar de Saffraanbrug.")]})
-
-Q(HQ[6], "hoofd", "z6_dadel_serai", "De Zoutvlakte bij nacht",
-  "De karavaan van Oma Dadel kampeert op de Zoutvlakte. Daar ligt het Zoutbaken, en daar slaapt iets groots onder het zout.",
-  [D("gebied", "poi:z6_zoutkamp", 1, "Reis naar het karavaankamp bij het kampvuur op de Zoutvlakte (zuidoost van Saffraanpoort)",
-     plek="poi:z6_zoutkamp"),
-   baken("zout"),
-   D("meld", "z6:zoutkolos", 1, "Ontwijk De Zoutkolos, die wakker wordt bij het Zoutbaken (je hoeft hem niet te verslaan)", plek="poi:z6_zoutbaken"),
-   D("gebied", "poi:z6_mikakamp", 1, "Doorzoek het verlaten Mika-kamp aan de oostrand van de Zoutvlakte", plek="poi:z6_mikakamp"),
-   D("praat", "z6_twinkel", 1, "Breng wat je gevonden hebt naar Sterrenkijker Twinkel in de Sterrenwacht van Saffraanpoort",
-     plek="npc:z6_twinkel")],
-  [("npc", "Daar ben je! Met een tapijt, zie ik. Chic. Mijn karavaan gaat vannacht naar de Zoutvlakte. Het Zoutbaken staat daar."),
-   ("npc", "We kamperen bij het kampvuur. Ik neurie het karavaanlied, jij steekt het baken aan. Goede verdeling.")],
-  "Het karavaankamp, het Zoutbaken, ontsnappen aan de Zoutkolos, het Mika-kamp, en terug naar Twinkel.",
-  [("npc", "Een grauwe brief. 'Aan de Ringvinger.' Laat zien... oh nee. Oh nee nee nee."),
-   ("npc", "'Mevrouw de Hertogin. De Lege Lens op de toren werkt. Bij elk gedoofd baken drinkt hij meer sterrenlicht. Uw ringen "
-           "zijn bijna vol. De oase is bijna verborgen genoeg om leeg te pompen. Uw Knokkel, G.'"),
-   ("npc", "Een toren. Bij de Moederoase. Iemand dooft de sterren om de oase leeg te drinken. Voor de Keizer."),
-   ("npc", "Er is nog een baken: het Ruïnebaken. Maar de weg erheen staat op een kompas van de oude Sterrenguhs. "
-           "En dat ligt in De Verzonken Sterrenwacht.")],
-  munten=32000, lv=65, na=[HQ[5]], inleveren="z6_twinkel", items=[(item("grauwe_brief"), 1)])
-
-Q(HQ[7], "hoofd", "z6_twinkel", "De Verzonken Sterrenwacht",
+Q(HQ[2], "hoofd", "z6_twinkel", "De Verzonken Sterrenwacht",
   "In het Ruïnedal ligt De Verzonken Sterrenwacht van de oude Sterrenguhs. Daarin: het Sterrenkompas, dat de weg naar het "
   "Ruïnebaken en naar de oase kent.",
   [D("praat", "z6_stof", 1, "Praat met Professor Stof in het archeologenkamp in het Ruïnedal (noordoosten van Saffraanpoort)", plek="npc:z6_stof"),
@@ -727,13 +665,13 @@ Q(HQ[7], "hoofd", "z6_twinkel", "De Verzonken Sterrenwacht",
   [("npc", "Het Sterrenkompas! Na zeshonderd jaar. Professor Stof zal wel jaloers zijn. Mag ik het even vasthouden? Heel even?"),
    ("npc", "Kijk: het wijst niet naar het noorden. Het wijst naar waar de sterren samenkomen. Maar daar heb je spiegels voor nodig."),
    ("npc", "Veel spiegels. Duizend spiegels... De Spiegelzaal van de Sultane! Breng het kompas daarheen.")],
-  munten=34000, loot="episch", lv=67, na=[HQ[6]], inleveren="z6_twinkel",
+  munten=34000, loot="episch", lv=63, na=[HQ[1]], inleveren="z6_twinkel",
   praat={"z6_stof": [
       ("npc", "Een ridder! In mijn kamp! Pas op voor dat potje, daar zit een meteorietbrokje in. Of jam. Ik weet het niet meer."),
       ("npc", "De Verzonken Sterrenwacht ligt daar, half in het zand. De Sterrenguhs bewaarden er hun kompas. Maar er zit nu iets in."),
       ("npc", "Een Mika met een reuzendover. En een oude reuzen-guh van sterrensteen, heel grauw. Wees lief voor hem. Hij is niet boos. Alleen moe.")]})
 
-Q(HQ[8], "hoofd", "z6_twinkel", "De Spiegelzaal",
+Q(HQ[3], "hoofd", "z6_twinkel", "De Spiegelzaal",
   "In de Spiegelzaal kaatsen duizend spiegels het licht van de bakens. Met het Sterrenkompas laten ze het verborgen pad naar de "
   "Moederoase zien.",
   [D("gebied", "poi:z6_spiegelzaal", 1, "Breng het kompas naar de Spiegelzaal van het Rozijnenpaleis (noordoever) en zet het midden op de "
@@ -749,10 +687,10 @@ Q(HQ[8], "hoofd", "z6_twinkel", "De Spiegelzaal",
   [("npc", "Meester Glans. Twintig jaar heeft hij mijn spiegels gepoetst. Twintig jaar keek hij mee, in elke spiegel."),
    ("npc", "Meester Glans was de Spiegelvizier. Een Mika-illusionist, de Knokkel van de Ringvinger. Hij heeft het spiegelbeeld van het pad gestolen. Maar niet alles."),
    ("npc", "Kijk. In de hoek van de grootste spiegel is nog een stukje blijven hangen. Een pad over het duin, naar het oosten."),
-   ("npc", "Het Duinbaken en het Oasebaken zijn de laatste twee. Neem de hele karavaan mee. Oma Dadel wacht al.")],
-  munten=36000, loot="episch", lv=68, na=[HQ[7]], inleveren="z6_rozijntje")
+   ("npc", "Het pad loopt langs het Duinbaken en het Oasebaken. Steek ze aan, dan zie je het helemaal. Neem de hele karavaan mee. Oma Dadel wacht al.")],
+  munten=36000, loot="episch", lv=64, na=[HQ[2]], inleveren="z6_rozijntje")
 
-Q(HQ[9], "hoofd", "z6_rozijntje", "De Moederoase",
+Q(HQ[4], "hoofd", "z6_rozijntje", "De Moederoase",
   "De grote karavaan reist bij nacht over het sterrenpad naar de Moederoase. Steek het Duinbaken en het Oasebaken aan, vind Moeder "
   "Bron en kijk de toren van de Ringvinger in de ogen.",
   [D("praat", "z6_dadel_serai", 1, "Haal Oma Dadel en de grote karavaan op in de Karavanserai bij de Westpoort", plek="npc:z6_dadel_serai"),
@@ -764,7 +702,7 @@ Q(HQ[9], "hoofd", "z6_rozijntje", "De Moederoase",
      plek="npc:z6_bron"),
    D("meld", "z6:toren", 1, "Loop naar de voet van De Sterrendovende Toren, op het rotsje naast de Moederoase", plek="poi:z6_torenvoet"),
    D("praat", "z6_bron", 1, "Ga terug naar Moeder Bron aan de oever van de Moederoase", plek="npc:z6_bron")],
-  [("npc", "Twee bakens nog. Het Duinbaken op de hoogste duin, en het Oasebaken bij de oase zelf. Dan is het pad helemaal zichtbaar."),
+  [("npc", "Nog twee bakens op het pad: het Duinbaken op de hoogste duin, en het Oasebaken bij de oase zelf. Dan is het pad helemaal zichtbaar."),
    ("npc", "Oma Dadel wil de hele karavaan meenemen. Alle karavanen van de stad, zelfs. Dat wordt een optocht. Ga maar. Ik zwaai.")],
   "Oma Dadel, het Duinbaken, de luchtspiegeling, het Oasebaken, Moeder Bron, en de grauwe toren.",
   [("z6_bron", "Ze is naar boven gevlucht. Naar haar Lege Lens. Daar zit ze nu, met haar ringen vol van mijn sterren."),
@@ -772,11 +710,75 @@ Q(HQ[9], "hoofd", "z6_rozijntje", "De Moederoase",
    ("z6_bron", "Maar kijk om je heen. Het water stroomt weer. De karavanen zingen. De sterren zijn terug."),
    ("z6_bron", "Kniel even. Ik heb geen kroon, maar ik heb water. Dat is beter."),
    ("z6_bron", "Bij deze ben je Ridder van het Zijdeland. Met een spetter. Die is verplicht.")],
-  munten=40000, loot="episch", lv=69, na=[HQ[8]], inleveren="z6_bron", actie_klaar="z6_klaar",
+  munten=40000, loot="episch", lv=65, na=[HQ[3]], inleveren="z6_bron", actie_klaar="z6_klaar",
   praat={"z6_dadel_serai": [
       ("npc", "Daar ben je! Kijk eens om je heen. Alle karavanen van Saffraanpoort. Allemaal. Ze gaan mee."),
-      ("npc", "Met drie bakens aan durven ze weer. En met jou erbij durven ze alles. Bobbel heeft haar mooiste belletjes om."),
+      ("npc", "Met de bakens die al branden durven ze weer. En met jou erbij durven ze alles. Bobbel heeft haar mooiste belletjes om."),
       ("npc", "Eerst het Duinbaken, op de hoogste duin. Dan volgen we de sterren. La-la-LAA-la-lo. Vooruit!")]})
+
+# ===== the old main steps 5-7, optional now ===================================================================================
+# "De vijf sterrenbakens" starts with the Palmbaken (the Zoutbaken is in the Zoutvlakte quest; Ruïne, Duin and Oase stay on the main line)
+Q(PALM, "zij", "z6_twinkel", "De vijf sterrenbakens: het Palmbaken",
+  "Het Palmbaken staat boven de watervallen van de Palmenkloven. 's Nachts moet je het sterrenbeeld De Dadelpalm volgen, "
+  "anders vlamt het niet op. Elk baken dat brandt, maakt Moeder Bron een beetje wakkerder.",
+  [D("praat", "z6_dadelpit", 1, "Praat met Palmguh Dadelpit bij de onderste waterval van de Palmenkloven (zuidwesten van Saffraanpoort)",
+     plek="npc:z6_dadelpit"),
+   D("gebied", "poi:z6_palmbaken", 1, "Klim langs de watervallen omhoog naar het Palmbaken, boven op het plateau", plek="poi:z6_palmbaken"),
+   baken("palm"),
+   D("praat", "z6_twinkel", 1, "Vertel Sterrenkijker Twinkel in de Sterrenwacht van Saffraanpoort dat het Palmbaken brandt", plek="npc:z6_twinkel")],
+  [("npc", "Zin in een extra ster? Het Palmbaken staat in de Palmenkloven, ten zuidwesten van de stad. Volg het water naar de zee, tot je de watervallen hoort."),
+   ("npc", "Dadelpit weet de weg naar boven. En pas op voor de Mika's met de grote doverhoedjes. Lampendovers. Zij doven de bakens.")],
+  "Palmguh Dadelpit, de watervallen op, het Palmbaken aansteken, en terug naar Twinkel.",
+  [("npc", "Het Palmbaken brandt! Ik zag de straal vanaf mijn kijker. Kijk, de lens heeft een scherfje gevangen."),
+   ("npc", "En die stem in het licht... Moeder Bron. Hoe meer bakens er branden, hoe beter ze ons hoort."),
+   ("npc", "Zeg, je hebt sterrenstof op je jas. Tapijtweefster Knoopje in de bazaar kan daar iets moois mee. Iets wat vliegt...")],
+  munten=29000, lv=62, na=[HQ[1]], inleveren="z6_twinkel",
+  praat={"z6_dadelpit": [
+      ("npc", "Een ridder met een Sterrenlens! Twinkel heeft je gestuurd, zie ik. Dan ben je hier voor het Palmbaken."),
+      ("npc", "Volg het water omhoog. Langs de drie watervallen. Boven op het plateau staat het baken, tussen de oude palmen."),
+      ("npc", "Er sluipen Mika's rond met doverhoedjes. Lampendovers. Als je ze ziet: wegjagen. Ze houden niet van licht.")]})
+
+Q(TAPIJT, "rijdier", "z6_knoopje", "Een tapijt van sterrenzijde",
+  "Met zijdecocons van de moerbeibomen en het sterrenstof van het Palmbaken kan Tapijtweefster Knoopje een vliegend tapijt weven.",
+  [D("geheim", "teller:z6_cocons", 5, "Pluk 5 zijdecocons van de moerbeibomen langs de rivier in de Palmenkloven: zoek de witte glinsters",
+     plek="poi:z6_moerbeibomen"),
+   D("meld", "z6:geweven", 1, "Breng de cocons naar Tapijtweefster Knoopje in het naaiatelier van de Grote Bazaar (zuidoever van Saffraanpoort)",
+     plek="npc:z6_knoopje"),
+   D("gebied", "poi:z6_saffraanbrug", 1, "Proefvlucht! Zweef met je tapijt over de daken naar het paviljoen op de Saffraanbrug",
+     plek="poi:z6_saffraanbrug"),
+   D("praat", "z6_knoopje", 1, "Vlieg terug naar Knoopje in de Grote Bazaar", plek="npc:z6_knoopje")],
+  [("npc", "Sterrenstof! Op je jas! Wie heeft je verteld dat ik daar dol op ben? Twinkel. Die kletskous."),
+   ("npc", "Met sterrenstof en zijde weef ik een tapijt dat vliegt. Maar ik heb geen zijde meer. De cocons zijn op."),
+   ("npc", "Moerbeibomen groeien langs de rivier in de Palmenkloven. Ze zitten vol cocons. Pluk er vijf, dan weef ik.")],
+  "Vijf cocons, naar Knoopje in de bazaar, en een proefvlucht naar de Saffraanbrug.",
+  [("npc", "Je vliegt! Nou ja, zweeft. Hoog vliegen kan een tapijt niet, het wordt duizelig. Maar over water en zand: heerlijk."),
+   ("npc", "Laat hem lekker uitglijden als je stopt. Een tapijt remt niet graag. Het is net als ik op een gladde vloer."),
+   ("npc", "O, en Oma Dadel zocht je, in de Karavanserai. Haar karavaan wil naar de Zoutvlakte, waar het Zoutbaken staat. Met een tapijt ben je er zo.")],
+  munten=30000, lv=63, na=[PALM], inleveren="z6_knoopje",
+  praat={"z6_knoopje": [
+      ("npc", "Cocons! Vijf! Ga zitten. Wacht even. Ritsel, klik, zoef..."),
+      ("npc", "Klaar. Een tapijt van sterrenzijde. Met kwastjes. Kwastjes zijn belangrijk."),
+      ("npc", "Ga erop zitten. Benen gekruist. Nu leun je naar voren, heel zachtjes... Zie je? Hij zweeft! Vlieg eens naar de Saffraanbrug.")]})
+
+Q(ZOUT, "zij", "z6_dadel_serai", "De Zoutvlakte bij nacht",
+  "De karavaan van Oma Dadel kampeert op de Zoutvlakte. Daar ligt het Zoutbaken, daar slaapt iets groots onder het zout, en aan de "
+  "oostrand staat een verlaten Mika-kamp.",
+  [D("gebied", "poi:z6_zoutkamp", 1, "Reis naar het karavaankamp bij het kampvuur op de Zoutvlakte (zuidoost van Saffraanpoort)",
+     plek="poi:z6_zoutkamp"),
+   baken("zout"),
+   D("meld", "z6:zoutkolos", 1, "Ontwijk De Zoutkolos, die wakker wordt bij het Zoutbaken (je hoeft hem niet te verslaan)", plek="poi:z6_zoutbaken"),
+   D("gebied", "poi:z6_mikakamp", 1, "Doorzoek het verlaten Mika-kamp aan de oostrand van de Zoutvlakte", plek="poi:z6_mikakamp"),
+   D("praat", "z6_twinkel", 1, "Breng wat je gevonden hebt naar Sterrenkijker Twinkel in de Sterrenwacht van Saffraanpoort",
+     plek="npc:z6_twinkel")],
+  [("npc", "Daar ben je! Mijn karavaan gaat vannacht naar de Zoutvlakte. Het Zoutbaken staat daar. Kom je mee? Het is een omweg, maar wat een sterren."),
+   ("npc", "We kamperen bij het kampvuur. Ik neurie het karavaanlied, jij steekt het baken aan. Goede verdeling.")],
+  "Het karavaankamp, het Zoutbaken, ontsnappen aan de Zoutkolos, het Mika-kamp, en terug naar Twinkel.",
+  [("npc", "Een grauwe brief. 'Aan de Ringvinger.' Laat zien... oh nee. Oh nee nee nee."),
+   ("npc", "'Mevrouw de Hertogin. De Lege Lens op de toren werkt. Bij elk gedoofd baken drinkt hij meer sterrenlicht. Uw ringen "
+           "zijn bijna vol. De oase is bijna verborgen genoeg om leeg te pompen. Uw Knokkel, G.'"),
+   ("npc", "Een toren. Bij de Moederoase. Iemand dooft de sterren om de oase leeg te drinken. Voor de Keizer."),
+   ("npc", "Bewaar die brief goed. En hoe meer bakens er branden, hoe minder die Lege Lens kan drinken.")],
+  munten=32000, lv=64, na=[HQ[1]], inleveren="z6_twinkel", items=[(item("grauwe_brief"), 1)])
 
 # ===== side quests (15) =====================================================================================================
 Q("z6_s01_verjaardag", "zij", "z6_dadel", "Bobbeltjes verjaardag",
@@ -789,7 +791,7 @@ Q("z6_s01_verjaardag", "zij", "z6_dadel", "Bobbeltjes verjaardag",
   "Drie taartspulletjes op het Rozenplein, en dan naar de feesttafel.",
   [("npc", "Kijk haar smullen! Ze heeft taart op haar bult. Op allebei, eigenlijk. Ze heeft er maar één."),
    ("npc", "Dank je, ridder. Bobbeltje vindt je lief. Ze heeft je schoen opgegeten. Dat is een compliment.")],
-  munten=9000, lv=60, na=[HQ[1]], actie_klaar="z6_huisdier:springpiepje")
+  munten=9000, lv=60, na=[HQ[0]], actie_klaar="z6_huisdier:springpiepje")
 
 Q("z6_s02_tuinen", "zij", "z6_roosmarijn", "Water voor de hangende tuinen",
   "De hangende tuinen van de Rozenkloof hangen over drie richels. Ze hebben dorst, en de wandtrappen zijn steil.",
@@ -801,7 +803,7 @@ Q("z6_s02_tuinen", "zij", "z6_roosmarijn", "Water voor de hangende tuinen",
   "De drie hangende tuinen op de richels van de Rozenkloof.",
   [("npc", "Ze bloeien! Kijk, ze buigen naar je toe. Dat is een rozenknuffel."),
    ("npc", "Neem deze zaadjes mee. Woestijnrozen. Ze groeien overal. Behalve waar je ze plant.")],
-  munten=9000, lv=60, na=[HQ[1]])
+  munten=9000, lv=60, na=[HQ[0]])
 
 Q("z6_s03_post", "zij", "z6_stempel", "Post in de rots",
   "Postguh Stempel heeft zes brieven voor rotswoningen op verschillende richels. Haar pootjes zijn moe.",
@@ -812,7 +814,7 @@ Q("z6_s03_post", "zij", "z6_stempel", "Post in de rots",
   "Zes brieven bij de rotswoningen op de richels.",
   [("npc", "Alles bezorgd! Er kwam zelfs een brief terug. Voor jou. 'Dank je wel, van de buren.'"),
    ("npc", "Hier, een postzegel met een bultguh erop. Heel zeldzaam. Ik heb er maar zeshonderd.")],
-  munten=9500, lv=61, na=[HQ[1]])
+  munten=9500, lv=61, na=[HQ[0]])
 
 Q("z6_s04_kwastjes", "zij", "z6_knoopje", "De verloren tapijtkwastjes",
   "De kwastjes van Tapijtweefster Knoopje zijn weggewaaid over Saffraanpoort: op daken, in de bazaar en langs het kanaal.",
@@ -823,7 +825,7 @@ Q("z6_s04_kwastjes", "zij", "z6_knoopje", "De verloren tapijtkwastjes",
   "Vijf kwastjes in Saffraanpoort.",
   [("npc", "Alle vijf! Ze zijn een beetje stoffig, maar ze zijn thuis. Ik maak er iets moois van. Voor jouw tapijt."),
    ("npc", "Regenboogkwastjes. Kijk ze wapperen. Je tapijt is nu het mooiste van de stad. Na het mijne.")],
-  munten=10000, lv=63, na=[HQ[5]], actie_klaar="z6_kwastjes")
+  munten=10000, lv=63, na=[TAPIJT], actie_klaar="z6_kwastjes")
 
 Q("z6_s05_afdingen", "zij", "z6_kardemom", "Afdingen!",
   "In de Grote Bazaar hoort afdingen erbij. Maar wie lief afdingt, krijgt de meeste korting. Probeer het bij drie kooplieden.",
@@ -837,7 +839,7 @@ Q("z6_s05_afdingen", "zij", "z6_kardemom", "Afdingen!",
   "Lief afdingen bij Kardemom, Pistache en Lokum (praat met ze: de tracker wijst ze aan).",
   [("npc", "Drie kooplieden, drie vrienden, en geen boze snor. Jij bent een echte Sjacheraar."),
    ("npc", "Die titel mag je dragen. Iedereen in de bazaar weet nu: met jou valt te praten.")],
-  munten=10000, lv=62, na=[HQ[3]], actie_klaar="z6_sjacheraar")
+  munten=10000, lv=62, na=[HQ[1]], actie_klaar="z6_sjacheraar")
 
 Q("z6_s06_norias", "zij", "z6_knars", "De norias zingen niet meer",
   "De drie grote waterraderen van Saffraanpoort kraken niet meer. Ze staan stil. Molenguh Knars hoort het in zijn tanden.",
@@ -849,7 +851,7 @@ Q("z6_s06_norias", "zij", "z6_knars", "De norias zingen niet meer",
   "De drie norias langs de rivier.",
   [("npc", "Krrr-iiie! Krrr-iiie! Ze zingen weer! Hoor je het? Het is het mooiste lied van de stad."),
    ("npc", "Mijn tanden doen geen pijn meer. Dank je, ridder.")],
-  munten=10000, lv=62, na=[HQ[3]])
+  munten=10000, lv=62, na=[HQ[1]])
 
 Q("z6_s07_eendjes", "zij", "z6_pluk", "Badeendjes in de Kanaalwijk",
   "De tien badeendjes van Kindje Pluk zijn weggedreven door de kanaaltjes van de Kanaalwijk.",
@@ -860,7 +862,7 @@ Q("z6_s07_eendjes", "zij", "z6_pluk", "Badeendjes in de Kanaalwijk",
   "Tien badeendjes in de Kanaalwijk.",
   [("npc", "Alle tien! Kwak, Kwak, Kwak, Kwak, Kwak, Kwak, Kwak, Kwak, Kwak en... Kwak! Je bent de beste."),
    ("npc", "Je mag er eentje houden. Hij heet Kwak.")],
-  munten=10500, lv=63, na=[HQ[5]])
+  munten=10500, lv=63, na=[HQ[1]])
 
 Q("z6_s08_examen", "zij", "z6_twinkel", "Sterrenkijkersexamen",
   "Twinkel wil weten of je echt een sterrenkijker bent. Vier sterrenbeelden, vier hoge plekken.",
@@ -874,7 +876,7 @@ Q("z6_s08_examen", "zij", "z6_twinkel", "Sterrenkijkersexamen",
   [("npc", "Geslaagd! Met een tien. Nou ja, een negen. Bij de Grote Knuffel stond je even op mijn teen."),
    ("npc", "Wist je dat de Kleine Pluis, de Grote Knuffel en de Vliegende Bultguh de oudste sterrenbeelden zijn? In de toren zijn ze grauw "
            "geworden, zeggen ze. Dat is niet om aan te denken.")],
-  munten=11000, lv=64, na=[HQ[4]])
+  munten=11000, lv=64, na=[PALM])
 
 Q("z6_s09_dadelapen", "zij", "z6_dadelpit", "De Dadelapenbende",
   "Een bende dadelaapjes heeft de dadeloogst van Dadelpit gepikt en in de palmen verstopt.",
@@ -885,7 +887,7 @@ Q("z6_s09_dadelapen", "zij", "z6_dadelpit", "De Dadelapenbende",
   "Zes mandjes dadels in het palmenbos.",
   [("npc", "Mijn dadels! Allemaal! En je hebt zelfs geen dadel tegen je hoofd gekregen. Of wel? Je hebt een bult."),
    ("npc", "Een van de aapjes volgt je, zie ik. Hij vindt je leuk. Dat is een goed teken.")],
-  munten=11000, lv=63, na=[HQ[4]], actie_klaar="z6_huisdier:dadelaapje")
+  munten=11000, lv=63, na=[PALM], actie_klaar="z6_huisdier:dadelaapje")
 
 Q("z6_s10_koerier", "zij", "z6_spetter", "Watervalkoerier",
   "Koerier Spetter brengt de post langs de watervallen van de Palmenkloven. Kun jij het sneller?",
@@ -897,7 +899,7 @@ Q("z6_s10_koerier", "zij", "z6_spetter", "Watervalkoerier",
   "Langs de drie watervallen omhoog.",
   [("npc", "Je bent er al? En je bent bijna droog! Dat is een record. Een nieuw record. Mijn record."),
    ("npc", "Neem dit mee. Een spettervlaggetje. Voor de snelste koerier van de kloven.")],
-  munten=11500, lv=64, na=[HQ[4]])
+  munten=11500, lv=64, na=[HQ[1]])
 
 Q("z6_s11_zoutkreeft", "zij", "z6_korrel", "Zout op de staart",
   "Zoutkreeftjes hebben een feestje gevierd in het ziedershuisje van Zoutzieder Korrel. Het huisje is half ingestort.",
@@ -908,7 +910,7 @@ Q("z6_s11_zoutkreeft", "zij", "z6_korrel", "Zout op de staart",
   "Vijf zoutkreeftjes, en het ziedershuisje opknappen.",
   [("npc", "Mijn huisje staat weer! Scheef, maar dat was het altijd al. Het is een karaktervol huisje."),
    ("npc", "Hoor je dat? Onder de vloer zingt iets. De Zoutgrot. Kom morgen terug, dan vertel ik je erover.")],
-  munten=12000, lv=65, na=[HQ[6]])
+  munten=12000, lv=65, na=[ZOUT])
 
 Q("z6_s12_zoutgrot", "zij", "z6_korrel", "Het lied van de Zoutgrot",
   "Onder de Zoutvlakte ligt de Zingende Zoutgrot. Achter een wand van kristal ligt de kist van de Eerste Karavaan.",
@@ -921,7 +923,7 @@ Q("z6_s12_zoutgrot", "zij", "z6_korrel", "Het lied van de Zoutgrot",
   "De Zingende Zoutgrot, het karavaanlied op de kristallen, en de kist van de Eerste Karavaan.",
   [("npc", "De kist van de Eerste Karavaan! Wat zat erin? Een tapijtpatroon? Het patroon van de Eerste Karavaan. Wat een eer."),
    ("npc", "En een briefje: 'Wie dit vindt, deelt het. Zo begon het. Zo blijft het.' Mooi, hè?")],
-  munten=14000, loot="zeldzaam", lv=66, na=["z6_s11_zoutkreeft"], actie_klaar="z6_eerste_karavaan")
+  munten=14000, loot="zeldzaam", lv=65, na=["z6_s11_zoutkreeft"], actie_klaar="z6_eerste_karavaan")
 
 Q("z6_s13_wormelien", "zij", "z6_rimpel", "Koningin Wormelien",
   "Koningin Wormelien, de grote roze zandworm die vroeger voor de karavanen zong, zwemt grauw en hongerig door de Roze Duinen.",
@@ -932,7 +934,7 @@ Q("z6_s13_wormelien", "zij", "z6_rimpel", "Koningin Wormelien",
   "Koningin Wormelien opvrolijken in de duinen.",
   [("npc", "Ze zingt weer! Hoor je het? Ze ligt te slapen in het zand en ze zingt in haar slaap."),
    ("npc", "Kijk, ze heeft dit voor je achtergelaten. Een zadeldeken in roze. Voor je bultguh.")],
-  munten=16000, loot="episch", lv=63, na=[HQ[2]])
+  munten=16000, loot="episch", lv=63, na=[HQ[1]])
 
 Q("z6_s14_tabletten", "zij", "z6_stof", "De tabletten van de Sterrenguhs",
   "Professor Stof zoekt zes stenen tabletten van de oude Sterrenguhs. Ze liggen verspreid tussen de mesa's van het Ruïnedal.",
@@ -944,7 +946,7 @@ Q("z6_s14_tabletten", "zij", "z6_stof", "De tabletten van de Sterrenguhs",
   [("npc", "Alle zes! Ik lees: 'Wij telden de sterren. Eén voor één. En toen we klaar waren, deelden we ze uit.'"),
    ("npc", "En deze: 'Er kwam een kat met een kroontje. Hij telde ook. Maar hij deelde niet. Hij telde alleen wat hij had. Nooit genoeg.'"),
    ("npc", "Een kat met een kroontje... Dat klinkt als een sprookje dat Mika's elkaar vertellen. Vreemd.")],
-  munten=14000, lv=67, na=[HQ[7]])
+  munten=14000, lv=64, na=[HQ[2]])
 
 Q("z6_s15_oostroute", "zij", "z6_mientje", "Vluchtelingen langs de Oostroute",
   "Langs de Oostroute komen Uitgevadsten uit het oosten naar de Moederoase. Mager Mientje uit Hoogvads vangt ze op.",
@@ -955,7 +957,7 @@ Q("z6_s15_oostroute", "zij", "z6_mientje", "Vluchtelingen langs de Oostroute",
   "Een kom soep voor drie Uitgevadsten.",
   [("npc", "Kijk ze eten. Ze worden al een beetje roze. Net als ik toen."),
    ("npc", "Er komen er nog meer. Ik blijf hier. Iemand moet de soep roeren. En ik ben er goed in.")],
-  munten=16000, lv=69, na=[HQ[9]])
+  munten=16000, lv=65, na=[HQ[4]])
 
 # ===== quest xp (the same curve as zones 3-5; lv up to 70) =====================================================================
 # W-BALANS: a main step = 80 % of a level (was 45 %), a side quest = 22 % (was 18 %). Zone 6 spans 9 levels (60 -> 69) with 10
@@ -1014,15 +1016,16 @@ VONDST_TEKST = {   # the found-message per side-quest find kind (%s/%s)
 # ---------------------------------------------------------------------------------------------------------------------------
 GIDS = {
     "z6_zijdeland": ("Zone 6: Het Zijdeland", "Na Hoogvads en vanaf level 60 vliegt lijn E van de Staarthaven van Hoogvads naar de Luchthaven van "
-                     "Rozenkloof, op de westkust van het Grote Vasteland (lv 60-70). Het Zijdeland heeft twee steden: Rozenkloof (de kloofstad, "
+                     "Rozenkloof, op de westkust van het Grote Vasteland (lv 60-66, de raid lv 66). Het Zijdeland heeft twee steden: Rozenkloof (de kloofstad, "
                      "aankomst) en Saffraanpoort (de hoofdstad aan de rivier), en vijf gebieden: de Roze Duinen (60-62), de Palmenkloven (62-64), "
                      "de Zoutvlakte (64-66), het Ruïnedal (66-68) en de Moederoase (68-70)."),
     "z6_bakens": ("De sterrenbakens", "Vijf bakens wijzen de karavanen de weg naar de Moederoase. Bij een baken verbind je het sterrenbeeld: "
                   "volg de sterren in de volgorde van de hint. Een verkeerde ster? Geen probleem: je begint gewoon opnieuw. Overdag laat "
-                  "de Sterrenlens je de nachthemel zien. Rechtsklik de lens om te zien hoeveel bakens al branden."),
+                  "de Sterrenlens je de nachthemel zien. Rechtsklik de lens om te zien hoeveel bakens al branden. Het Ruïnebaken, het Duinbaken "
+                  "en het Oasebaken liggen op het verhaal; het Palmbaken en het Zoutbaken zijn extra (zijquests van Twinkel en Oma Dadel)."),
     "z6_rijdieren": ("Bultguh en vliegend tapijt", "In het Zijdeland krijg je twee nieuwe rijdieren. De bultguh (bij Stalmeester Hobbel, in "
-                     "'De karavaan van Oma Dadel') is snel op zand en heeft twee zitjes. Het vliegende tapijt (Tapijtweefster Knoopje, "
-                     "'Een tapijt van sterrenzijde') zweeft over zand en water en glijdt uit als je stopt."),
+                     "'Land in zicht!') is snel op zand en heeft twee zitjes. Het vliegende tapijt (Tapijtweefster Knoopje, "
+                     "'Een tapijt van sterrenzijde', na het Palmbaken; niet verplicht) zweeft over zand en water en glijdt uit als je stopt."),
     "z6_steden": ("Rozenkloof en Saffraanpoort", "In beide steden vind je een bankier, een Kwartiermeester (naar het Knuffelkwartier), een "
                   "Bondenbord (Knuffelbonden) en kampvuren. In de Grote Bazaar van Saffraanpoort staan de kooplieden en de leermeesters van "
                   "smeden en naaien; koken leer je in de Karavanserai, brouwen onder de Sterrenwacht en imkeren in de Paradijstuin."),
@@ -1301,13 +1304,21 @@ _PLEK_SOORTEN = ("npc:", "poi:", "gebied:")
 # X-ZONE1: quest xp for a smooth chain (main-only reaches every next zone's entry level with ~0-15 min grinding; side quests
 # are a small extra so main+side stays near the band; the level cap 70 falls in the last part of zone 6). Computed with
 # tools/vadsrijk/xpbalans.py (see XP_BALANS.md, round X); only the xp of these quests changes.
+Z6_REVAMP = (15000, 16000, 18000, 18000, 20000)   # (1.11 revamp: main steps 1-5, sum 87000; was 112290 over 10 steps for 60-69)
 X_ZONE1_XP = {
-    "z6_hq01_land": 8750, "z6_hq02_karavaan": 8750, "z6_hq03_duinen": 9000, "z6_hq04_sultane": 9250, "z6_hq05_palmbaken": 14500,
-    "z6_hq06_tapijt": 28450, "z6_hq07_zoutvlakte": 29900, "z6_hq08_sterrenwacht": 20200, "z6_hq09_spiegelzaal": 20650, "z6_hq10_moederoase": 10950,
     "z6_s01_verjaardag": 880, "z6_s02_tuinen": 880, "z6_s03_post": 900, "z6_s04_kwastjes": 950, "z6_s05_afdingen": 920,
     "z6_s06_norias": 920, "z6_s07_eendjes": 950, "z6_s08_examen": 970, "z6_s09_dadelapen": 950, "z6_s10_koerier": 970,
     "z6_s11_zoutkreeft": 1000, "z6_s12_zoutgrot": 1000, "z6_s13_wormelien": 950, "z6_s14_tabletten": 1050, "z6_s15_oostroute": 1100,
+    # 1.11 revamp: the old main steps 5-7 are optional now (a bit more than a normal side quest: they are longer)
+    "z6_hq05_palmbaken": 1500, "z6_hq06_tapijt": 1500, "z6_hq07_zoutvlakte": 1800,
 }
+
+# 1.11 revamp: the 5 main steps, FINAL xp (the 1101 factor below is not applied to these). The zone-6 band is 60-65 now with the
+# raid at 66 (was 60-69, raid 70; VASTELAND_REVAMP ronde 1-3 + "Correctie levelplafond": end near the band start of the next zones,
+# no racing to 100), so the main line brings a main-only player from 60 to ~66 instead of 69 (xpbalans.py, ZONES[6] doel 66).
+# Steps 1 and 2 still pay more than their two old steps together (12260 / 12780), for players migrated halfway (HoofdlijnMigratie).
+REVAMP_HOOFD_XP = {"z6_hq02_karavaan": Z6_REVAMP[0], "z6_hq04_sultane": Z6_REVAMP[1], "z6_hq08_sterrenwacht": Z6_REVAMP[2],
+                   "z6_hq09_spiegelzaal": Z6_REVAMP[3], "z6_hq10_moederoase": Z6_REVAMP[4]}
 
 # 1101-balans: every zone-6 main ("hoofd") quest gets x0.7 on top of X_ZONE1_XP, rounded to 10; side, mount and class
 # quests keep their xp.
@@ -1320,7 +1331,9 @@ def quests_json():
         if _q["id"] in X_ZONE1_XP:
             _q["beloning"]["xp"] = X_ZONE1_XP[_q["id"]]
     for _q in QUESTS:   # 1101-balans: the factor above
-        if _q["soort"] == "hoofd":
+        if _q["id"] in REVAMP_HOOFD_XP:   # (1.11 revamp: final numbers)
+            _q["beloning"]["xp"] = REVAMP_HOOFD_XP[_q["id"]]
+        elif _q["soort"] == "hoofd":
             basis = _BALANS_1101_BASIS.setdefault(_q["id"], _q["beloning"]["xp"])
             _q["beloning"]["xp"] = int(basis * BALANS_1101_HOOFD / 10 + 0.5) * 10
     npc_ids, poi_ids, gebied_ids = _java_ids()
@@ -1363,7 +1376,7 @@ def quests_json():
         uit.append(o)
     hoofd = [q for q in QUESTS if q["soort"] == "hoofd"]
     assert [q["id"] for q in hoofd] == HQ, "main quests in story order"
-    assert sum(q["soort"] == "zij" for q in QUESTS) == 15, "15 side quests"
+    assert sum(q["soort"] == "zij" for q in QUESTS) == 17, "15 side quests + Palmbaken and Zoutvlakte (1.11 revamp)"
     return {"_": "generated by tools/features/vadsrijk_u_z6verhaal.py; do not edit", "quests": uit}
 
 

@@ -64,7 +64,8 @@ public final class AmbachtVerhaal {
             new Keten("z2", 2, List.of("z2_hq06a_ijsforellen", "z2_hq06b_kandijsoep"), "z2_hq07_onder_het_ijs"),
             new Keten("z3", 3, List.of("z3_hq07a_hars", "z3_hq07b_lijmdrankje"), "z3_hq08_werf"),
             new Keten("z4", 4, List.of("z4_hq05a_koraal", "z4_hq05b_lampion"), "z4_hq06_feest"),
-            new Keten("z5", 5, List.of("z5_hq08a_wolkenwol", "z5_hq08b_dekentje"), "z5_hq09_slaaplied"),
+            new Keten("z5", 5, List.of("z5_hq08a_wolkenwol", "z5_hq08b_dekentje"), "z5_hq10_stormrand"),   // (1.11 revamp: the lullaby, was hq09)
+            // (1.11 revamp: hangs on main step 2 z6_hq04_sultane now, the Zoutvlakte is a side quest; still before the Sterrenwacht)
             new Keten("z6", 6, List.of("z6_hq07a_zijde", "z6_hq07b_kompaskoord"), "z6_hq08_sterrenwacht"));
 
     /** The story-item recipe -> the quest whose step asks for it (made only while that quest is active and still needs it). */

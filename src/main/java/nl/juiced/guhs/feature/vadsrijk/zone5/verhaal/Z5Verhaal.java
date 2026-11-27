@@ -57,7 +57,8 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  *       blowhole;</li>
  *   <li>{@link #droom}: the FALLBACK of the finale (no fight from t-z5wezens in the tree): the spy trips over his tail, the grey
  *       dream whale turns pink to the lullaby (see {@link Z5Finale});</li>
- *   <li>{@link #ontwaken}: z5_hq09, the lullaby at the eye: Moeder Wolkwal wakes, winks; then {@code zone5_klaar};</li>
+ *   <li>{@link #ontwaken}: main step 5 (z5_hq10, was hq09), the lullaby at the eye: Moeder Wolkwal wakes, winks; then
+ *       {@code zone5_klaar} and the Queen knights you on the balcony ({@link #ridder});</li>
  *   <li>{@link #brief}: the Grauwe brief "Aan de Ringvinger" in the traitor's desk; {@link #cliffhanger}: z5_hq10, from the east
  *       pier: the storm wall of the Stormrand, the Grauwe Vloot, De Gouden Greep and the ten rings of Hertogin Ringeling.</li>
  * </ul>
@@ -268,7 +269,7 @@ public final class Z5Verhaal {
         }
     }
 
-    // ---- waking the whale (z5_hq09) -------------------------------------------------------------------------------------------------
+    // ---- waking the whale (main step 5, z5_hq10) ---------------------------------------------------------------------------------------
 
     public static void ontwaken(ServerPlayer p) {
         if (bezig(p)) {
@@ -301,6 +302,24 @@ public final class Z5Verhaal {
             zeg(p, "scene.ontwaken.2", ChatFormatting.LIGHT_PURPLE);
             deeltjes(p, sl, ParticleTypes.HEART, oog, 20, 6, 3, 0);
         }
+    }
+
+    /**
+     * 1.11 revamp: the old hq09 hand-in, now right after the lullaby scene: the Queen comes up to the balcony and knights you, then
+     * sends you to Zilverstaart's desk and the east pier (her lines are the "praat" of z5_hq10 for z5_koningin). Once.
+     */
+    static void ridder(ServerPlayer p) {
+        Quest q = Quests.van(Z5Haken.HQ10);
+        List<String> sprekers = q == null ? null : q.praat().get("z5_koningin");
+        if (sprekers == null || !Questlog.actief(p, Z5Haken.HQ10) || !Z5Haken.eenmalig(p, "ridder_hoogvads")) {
+            return;
+        }
+        List<Praat.Regel> r = new java.util.ArrayList<>();
+        for (int i = 0; i < sprekers.size(); i++) {
+            r.add(sprekers.get(i).equals("jij") ? new Praat.Regel(p, "vadsrijk.npc.jij", q.sleutel() + ".praat.z5_koningin." + i)
+                    : new Praat.Regel(null, "vadsrijk.npc.naam.z5_koningin", q.sleutel() + ".praat.z5_koningin." + i));
+        }
+        Praat.scene(p, SLEUTEL, r);
     }
 
     /** The end of zone 5's main story: the flag (once), the title card, the listeners. */
@@ -429,7 +448,11 @@ public final class Z5Verhaal {
             }
             case "spion" -> Z5Finale.spionVerslagen(p);
             case "droom" -> Z5Finale.droomOpgevrolijkt(p);
-            case "ontwaken" -> NpcApi.meld(p, "z5", "wolkwal_wakker");
+            case "ontwaken" -> {
+                NpcApi.meld(p, "z5", "wolkwal_wakker");
+                zone5Klaar(p);   // (1.11 revamp: the whale is awake = zone 5 saved; step 5 goes on to the letter and the east pier)
+                ridder(p);
+            }
             case "cliff" -> NpcApi.meld(p, "z5", "cliffhanger");
             default -> {
             }

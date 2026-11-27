@@ -13,9 +13,13 @@
     "kaastest"
   ],
   "zeker": [
-    "staart",
-    "zegel",
+    "haren",
+    "bevelbrief",
     "kaastest"
+  ],
+  "extra": [
+    "staart",
+    "zegel"
   ],
   "verdachten": {
     "gouddraad": {

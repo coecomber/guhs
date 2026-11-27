@@ -627,11 +627,11 @@
       "soort": "hoofd",
       "gever": "z6_twinkel",
       "inleveren": "z6_twinkel",
-      "lv": 65,
+      "lv": 62,
       "na": [
-        "z6_hq07_zoutvlakte"
+        "z6_hq04_sultane"
       ],
-      "voeg_na": "z6_hq07_zoutvlakte",
+      "voeg_na": "z6_hq04_sultane",
       "doelen": [
         {
           "soort": "verzamel",
@@ -677,7 +677,7 @@
       "soort": "hoofd",
       "gever": "z6_twinkel",
       "inleveren": "z6_twinkel",
-      "lv": 65,
+      "lv": 62,
       "na": [
         "z6_hq07a_zijde"
       ],
@@ -729,7 +729,7 @@
     "z4_hq06_feest": [
       "z4_hq05b_lampion"
     ],
-    "z5_hq09_slaaplied": [
+    "z5_hq10_stormrand": [
       "z5_hq08b_dekentje"
     ],
     "z6_hq08_sterrenwacht": [

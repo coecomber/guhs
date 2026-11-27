@@ -45,8 +45,10 @@ import nl.juiced.guhs.feature.verhaal.Praat;
  *   <li><b>Interrogation</b> ({@link #verhoor}): the intro pages, then a choice of questions; every question has its own answer; ONE
  *       of them yields the clue and counts {@code meld("z5_verhoor", id)}; you may ask everything, then "Dat was het".</li>
  *   <li><b>Evidence board</b> ({@link #bord}): at Inspecteur Snuffelaar (role z5_bewijsbord) or with the Speurdersboekje (right
- *       click). It lists found clues (✔) and the suspects (cleared ones marked). During z5_hq07 it offers "Beschuldig X": the right
- *       one counts {@code meld("z5_beschuldigd", "juist")} and starts the unmasking; a wrong one explains which clue clears them.</li>
+ *       click). It lists found clues (✔) and the suspects (cleared ones marked). During z5_hq07 (main step 3, after both of its
+ *       interrogations) it offers "Beschuldig X": the right one counts {@code meld("z5_beschuldigd", "juist")} and starts the
+ *       unmasking; a wrong one explains which clue clears them (or, without that clue, points at the cheese). 1.11 revamp: the three
+ *       sure clues ({@link #ZEKER}) are all on the main line; the side-quest clues ({@link #EXTRA}) only add a line.</li>
  * </ul>
  */
 public final class Z5Speurwerk {
@@ -69,6 +71,8 @@ public final class Z5Speurwerk {
     private static volatile boolean geladen;
     static final List<String> BEWIJS = new ArrayList<>();
     static final List<String> ZEKER = new ArrayList<>();
+    /** 1.11 revamp: the clues of the side quests (Soepkeuken, Logboek): not needed, the board names them when found. */
+    static final List<String> EXTRA = new ArrayList<>();
     static final Map<String, Verdachte> VERDACHTEN = new LinkedHashMap<>();
     static final Map<String, Verhoor> VERHOREN = new LinkedHashMap<>();
 
@@ -96,6 +100,9 @@ public final class Z5Speurwerk {
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             root.getAsJsonArray("bewijs").forEach(e -> BEWIJS.add(e.getAsString()));
             root.getAsJsonArray("zeker").forEach(e -> ZEKER.add(e.getAsString()));
+            if (root.has("extra")) {
+                root.getAsJsonArray("extra").forEach(e -> EXTRA.add(e.getAsString()));
+            }
             for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("verdachten").entrySet()) {
                 JsonObject o = e.getValue().getAsJsonObject();
                 VERDACHTEN.put(e.getKey(), new Verdachte(e.getKey(), o.get("npc").getAsString(), o.get("vrij").getAsString()));
@@ -240,9 +247,9 @@ public final class Z5Speurwerk {
 
     // ---- the evidence board -------------------------------------------------------------------------------------------------------
 
-    /** May the player accuse someone now (z5_hq07, before the accusation)? */
+    /** May the player accuse someone now (z5_hq07, both interrogations done, before the accusation)? */
     static boolean magBeschuldigen(ServerPlayer p) {
-        return Z5Haken.wachtOp(p, "z5_beschuldigd:juist");
+        return Z5Haken.wachtOpStreng(p, "z5_beschuldigd:juist");
     }
 
     /** Opens the board: the clues, the suspects, and (during hq07) the accusation choices. */
@@ -268,6 +275,12 @@ public final class Z5Speurwerk {
         boolean zeker = ZEKER.stream().allMatch(b -> heeft(p, b));
         if (zeker) {
             r.add(new Praat.Regel(spreker, naam, Z + "bord.zeker"));
+            List<String> extra = EXTRA.stream().filter(b -> heeft(p, b)).toList();
+            if (!extra.isEmpty() && extra.size() == EXTRA.size()) {
+                r.add(new Praat.Regel(spreker, naam, Z + "bord.extra"));
+            } else if (!extra.isEmpty()) {
+                r.add(new Praat.Regel(spreker, naam, Z + "bord.extra.een", Component.translatable(Z + "bewijs." + extra.get(0) + ".titel")));
+            }
         }
         List<Praat.Optie> o = new ArrayList<>();
         if (magBeschuldigen(p)) {
@@ -310,8 +323,9 @@ public final class Z5Speurwerk {
         }
         String naam = spreker == null ? "vadsrijk.npc.naam.z5_inspecteur" : "";
         if (!v.verrader()) {
-            Praat.scene(p, SLEUTEL_BORD, List.of(new Praat.Regel(spreker, naam, Z + "bord.fout", Component.translatable(Z + "bewijs." + v.vrij()))),
-                    new Praat.Optie(VERDER, Z + "bord.optie.verder"));
+            Praat.Regel fout = heeft(p, v.vrij()) ? new Praat.Regel(spreker, naam, Z + "bord.fout", Component.translatable(Z + "bewijs." + v.vrij()))
+                    : new Praat.Regel(spreker, naam, Z + "bord.fout.algemeen");   // (1.11: the clearing clue may be in a side quest you skipped)
+            Praat.scene(p, SLEUTEL_BORD, List.of(fout), new Praat.Optie(VERDER, Z + "bord.optie.verder"));
             return false;
         }
         NpcApi.meld(p, "z5_beschuldigd", "juist");

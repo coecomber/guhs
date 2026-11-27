@@ -215,8 +215,8 @@ public final class Z5VerhaalRegistry {
                 return 1;
             })));
         }
-        // quest skip: finish every main quest before the given one (1..10) and start it
-        z.then(Commands.literal("quest").then(Commands.argument("stap", IntegerArgumentType.integer(1, 10)).executes(c -> {
+        // quest skip: finish every main quest before the given one (1..5, 1.11 revamp) and start it
+        z.then(Commands.literal("quest").then(Commands.argument("stap", IntegerArgumentType.integer(1, Z5Haken.HOOFD.size())).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             int n = IntegerArgumentType.getInteger(c, "stap");
             naarStap(p, n);
@@ -308,25 +308,14 @@ public final class Z5VerhaalRegistry {
                 Questlog.voltooi(p, q);
             }
         }
-        if (n >= 3) {   // (the clues of the skipped steps)
-            for (String b : List.of("haren", "theevlek")) {
+        if (n >= 3) {   // (the clues of the skipped steps; 1.11 revamp: 5 steps, the side quests' clues stay open)
+            for (String b : List.of("haren", "theevlek", "bevelbrief", "soepkom")) {
                 Z5Speurwerk.vindStil(p, b);
             }
         }
         if (n >= 4) {
-            Z5Speurwerk.vindStil(p, "bevelbrief");
-            Z5Speurwerk.vindStil(p, "soepkom");
-        }
-        if (n >= 5) {
-            Z5Speurwerk.vindStil(p, "kaasvoorraad");
-            Z5Speurwerk.vindStil(p, "staart");
-        }
-        if (n >= 6) {
-            Z5Speurwerk.vindStil(p, "logboek");
-            Z5Speurwerk.vindStil(p, "zegel");
-        }
-        if (n >= 7) {
-            Z5Speurwerk.allesGevonden(p);
+            Z5Speurwerk.vindStil(p, "liedje");
+            Z5Speurwerk.vindStil(p, "kaastest");
         }
         if (n >= 2) {
             Spelers.data(p).gezien.add("npc:z5_aankomst");

@@ -24,7 +24,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
  * </ul>
  */
 public final class Z5VerhaalApi {
-    /** Fires once per player when zone 5's main story is done (z5_hq09: Moeder Wolkwal awake). */
+    /** Fires once per player when zone 5's main story is done (step 5, z5_hq10: Moeder Wolkwal awake). */
     public static final List<Consumer<ServerPlayer>> ZONE5_KLAAR = new CopyOnWriteArrayList<>();
 
     private Z5VerhaalApi() {
@@ -41,6 +41,6 @@ public final class Z5VerhaalApi {
 
     /** Has the spy been unmasked for this player (z5_hq07 done or its unmasking counted)? */
     public static boolean ontmaskerd(ServerPlayer p) {
-        return Questlog.klaar(p, Z5Haken.HQ07) || Z5Haken.doelKlaar(p, Z5Haken.HQ07, 1);
+        return Questlog.klaar(p, Z5Haken.HQ07) || Z5Haken.doelKlaar(p, Z5Haken.HQ07, "z5:ontmaskerd");
     }
 }

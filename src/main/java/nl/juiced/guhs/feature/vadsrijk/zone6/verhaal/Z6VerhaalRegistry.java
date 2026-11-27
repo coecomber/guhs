@@ -240,7 +240,7 @@ public final class Z6VerhaalRegistry {
             })));
         }
         // quest skip: finish every main quest before the given one (1..10) and start it
-        z.then(Commands.literal("quest").then(Commands.argument("stap", IntegerArgumentType.integer(1, 10)).executes(c -> {
+        z.then(Commands.literal("quest").then(Commands.argument("stap", IntegerArgumentType.integer(1, Z6Haken.HOOFD.size())).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             int n = IntegerArgumentType.getInteger(c, "stap");
             naarStap(p, n);
@@ -355,15 +355,9 @@ public final class Z6VerhaalRegistry {
         if (n >= 2) {
             Spelers.data(p).gezien.add("npc:z6_aankomst");
         }
-        String[] bakens = {"palm", "zout", "ruine", "duin", "oase"};
-        int[] na = {6, 8, 9, 11, 11};   // (step after which each beacon burns: palm after hq05, zout after hq07, ruine after hq08)
-        for (int i = 0; i < bakens.length; i++) {
-            if (n >= na[i]) {
-                Z6Puzzels.zetBrandend(p, bakens[i]);
-            }
-        }
-        if (n >= 7) {
-            Z6Verhaal.tapijt(p);
+        // 1.11 revamp: 5 steps; the beacon of main step 3 (ruine) burns from step 4 on; palm + zout are in the optional quests (not lit here)
+        if (n >= 4) {
+            Z6Puzzels.zetBrandend(p, "ruine");
         }
         Quest q = Quests.van(Z6Haken.HOOFD.get(n - 1));
         if (q != null && Questlog.status(p, q.id()) == 0) {

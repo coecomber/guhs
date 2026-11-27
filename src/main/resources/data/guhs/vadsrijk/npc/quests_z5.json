@@ -45,7 +45,7 @@
         }
       ],
       "beloning": {
-        "xp": 2990,
+        "xp": 6000,
         "munten": 12000,
         "items": [
           [
@@ -74,7 +74,7 @@
       "auto": true
     },
     {
-      "id": "z5_hq02_verraad",
+      "id": "z5_hq03_mol",
       "soort": "hoofd",
       "gever": "z5_koningin",
       "inleveren": "z5_inspecteur",
@@ -106,54 +106,7 @@
           "bron": "",
           "kans": 0.0,
           "plek": "npc:z5_inktvlek"
-        }
-      ],
-      "beloning": {
-        "xp": 3060,
-        "munten": 12000,
-        "items": [],
-        "wapen": false,
-        "loot": ""
-      },
-      "aanbod": [
-        "npc",
-        "npc",
-        "jij",
-        "npc",
-        "npc"
-      ],
-      "klaar": [
-        "npc",
-        "npc",
-        "npc"
-      ],
-      "praat": {
-        "z5_inspecteur": [
-          "npc",
-          "npc",
-          "npc"
-        ]
-      },
-      "actie_aanname": "",
-      "actie_klaar": "",
-      "start_items": [
-        [
-          "guhs:vr_z5_npc_speurdersboekje",
-          1
-        ]
-      ],
-      "auto": false
-    },
-    {
-      "id": "z5_hq03_mol",
-      "soort": "hoofd",
-      "gever": "z5_inspecteur",
-      "inleveren": "z5_inspecteur",
-      "lv": 56,
-      "na": [
-        "z5_hq02_verraad"
-      ],
-      "doelen": [
+        },
         {
           "soort": "praat",
           "doel": "z5_veerkracht",
@@ -180,22 +133,31 @@
         }
       ],
       "beloning": {
-        "xp": 4030,
-        "munten": 13000,
+        "xp": 9500,
+        "munten": 25000,
         "items": [],
         "wapen": false,
         "loot": ""
       },
       "aanbod": [
         "npc",
+        "npc",
+        "jij",
+        "npc",
         "npc"
       ],
       "klaar": [
         "npc",
         "npc",
+        "npc",
         "npc"
       ],
       "praat": {
+        "z5_inspecteur": [
+          "npc",
+          "npc",
+          "npc"
+        ],
         "z5_veerkracht": [
           "npc",
           "npc",
@@ -204,144 +166,22 @@
       },
       "actie_aanname": "",
       "actie_klaar": "",
-      "start_items": [],
+      "start_items": [
+        [
+          "guhs:vr_z5_npc_speurdersboekje",
+          1
+        ]
+      ],
       "auto": false
     },
     {
-      "id": "z5_hq04_soep",
+      "id": "z5_hq07_bewijsbord",
       "soort": "hoofd",
       "gever": "z5_inspecteur",
       "inleveren": "z5_inspecteur",
       "lv": 57,
       "na": [
         "z5_hq03_mol"
-      ],
-      "doelen": [
-        {
-          "soort": "meld",
-          "doel": "z5_verhoor:kok",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "npc:z5_kok"
-        },
-        {
-          "soort": "meld",
-          "doel": "z5_soep:kom",
-          "n": 4,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "poi:z5_soepkeuken"
-        },
-        {
-          "soort": "meld",
-          "doel": "z5_verhoor:mientje",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "npc:z5_mientje"
-        },
-        {
-          "soort": "meld",
-          "doel": "z5:herinnering",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "npc:z5_mientje"
-        }
-      ],
-      "beloning": {
-        "xp": 3150,
-        "munten": 13000,
-        "items": [],
-        "wapen": false,
-        "loot": ""
-      },
-      "aanbod": [
-        "npc",
-        "npc"
-      ],
-      "klaar": [
-        "npc",
-        "npc",
-        "npc"
-      ],
-      "praat": {},
-      "actie_aanname": "",
-      "actie_klaar": "",
-      "start_items": [],
-      "auto": false
-    },
-    {
-      "id": "z5_hq05_logboek",
-      "soort": "hoofd",
-      "gever": "z5_inspecteur",
-      "inleveren": "z5_inspecteur",
-      "lv": 57,
-      "na": [
-        "z5_hq04_soep"
-      ],
-      "doelen": [
-        {
-          "soort": "praat",
-          "doel": "z5_havenmeester",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "npc:z5_havenmeester"
-        },
-        {
-          "soort": "gebied",
-          "doel": "poi:z5_logboek",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "poi:z5_logboek"
-        },
-        {
-          "soort": "meld",
-          "doel": "z5_verhoor:gouddraad",
-          "n": 1,
-          "bron": "",
-          "kans": 0.0,
-          "plek": "npc:z5_gouddraad"
-        }
-      ],
-      "beloning": {
-        "xp": 6600,
-        "munten": 14000,
-        "items": [],
-        "wapen": false,
-        "loot": ""
-      },
-      "aanbod": [
-        "npc",
-        "npc"
-      ],
-      "klaar": [
-        "npc",
-        "npc",
-        "npc"
-      ],
-      "praat": {
-        "z5_havenmeester": [
-          "npc",
-          "npc"
-        ]
-      },
-      "actie_aanname": "",
-      "actie_klaar": "",
-      "start_items": [],
-      "auto": false
-    },
-    {
-      "id": "z5_hq06_verhoren",
-      "soort": "hoofd",
-      "gever": "z5_inspecteur",
-      "inleveren": "z5_inspecteur",
-      "lv": 58,
-      "na": [
-        "z5_hq05_logboek"
       ],
       "doelen": [
         {
@@ -359,39 +199,7 @@
           "bron": "",
           "kans": 0.0,
           "plek": "npc:z5_zachtpels"
-        }
-      ],
-      "beloning": {
-        "xp": 3250,
-        "munten": 14000,
-        "items": [],
-        "wapen": false,
-        "loot": ""
-      },
-      "aanbod": [
-        "npc",
-        "npc"
-      ],
-      "klaar": [
-        "npc",
-        "npc"
-      ],
-      "praat": {},
-      "actie_aanname": "",
-      "actie_klaar": "",
-      "start_items": [],
-      "auto": false
-    },
-    {
-      "id": "z5_hq07_bewijsbord",
-      "soort": "hoofd",
-      "gever": "z5_inspecteur",
-      "inleveren": "z5_inspecteur",
-      "lv": 58,
-      "na": [
-        "z5_hq06_verhoren"
-      ],
-      "doelen": [
+        },
         {
           "soort": "meld",
           "doel": "z5_beschuldigd:juist",
@@ -410,13 +218,14 @@
         }
       ],
       "beloning": {
-        "xp": 6790,
-        "munten": 15000,
+        "xp": 12500,
+        "munten": 29000,
         "items": [],
         "wapen": false,
         "loot": ""
       },
       "aanbod": [
+        "npc",
         "npc",
         "npc"
       ],
@@ -467,7 +276,7 @@
         }
       ],
       "beloning": {
-        "xp": 3320,
+        "xp": 5000,
         "munten": 20000,
         "items": [
           [
@@ -497,11 +306,11 @@
       "auto": false
     },
     {
-      "id": "z5_hq09_slaaplied",
+      "id": "z5_hq10_stormrand",
       "soort": "hoofd",
       "gever": "z5_koningin",
-      "inleveren": "z5_koningin",
-      "lv": 59,
+      "inleveren": "z5_havenmeester",
+      "lv": 60,
       "na": [
         "z5_hq08_wolkwaldroom"
       ],
@@ -521,40 +330,7 @@
           "bron": "",
           "kans": 0.0,
           "plek": "poi:z5_ooggaarde_balkon"
-        }
-      ],
-      "beloning": {
-        "xp": 3320,
-        "munten": 24000,
-        "items": [],
-        "wapen": false,
-        "loot": "episch"
-      },
-      "aanbod": [
-        "npc",
-        "npc"
-      ],
-      "klaar": [
-        "npc",
-        "npc",
-        "npc"
-      ],
-      "praat": {},
-      "actie_aanname": "",
-      "actie_klaar": "z5_klaar",
-      "start_items": [],
-      "auto": false
-    },
-    {
-      "id": "z5_hq10_stormrand",
-      "soort": "hoofd",
-      "gever": "z5_koningin",
-      "inleveren": "z5_havenmeester",
-      "lv": 60,
-      "na": [
-        "z5_hq09_slaaplied"
-      ],
-      "doelen": [
+        },
         {
           "soort": "gebied",
           "doel": "poi:z5_kanselarij",
@@ -589,8 +365,81 @@
         }
       ],
       "beloning": {
-        "xp": 3410,
-        "munten": 16000,
+        "xp": 6920,
+        "munten": 40000,
+        "items": [],
+        "wapen": false,
+        "loot": "episch"
+      },
+      "aanbod": [
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc",
+        "npc"
+      ],
+      "praat": {
+        "z5_koningin": [
+          "npc",
+          "npc",
+          "npc",
+          "npc",
+          "npc"
+        ]
+      },
+      "actie_aanname": "",
+      "actie_klaar": "z5_klaar",
+      "start_items": [],
+      "auto": false
+    },
+    {
+      "id": "z5_hq04_soep",
+      "soort": "zij",
+      "gever": "z5_inspecteur",
+      "inleveren": "z5_inspecteur",
+      "lv": 57,
+      "na": [
+        "z5_hq03_mol"
+      ],
+      "doelen": [
+        {
+          "soort": "meld",
+          "doel": "z5_verhoor:kok",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z5_kok"
+        },
+        {
+          "soort": "meld",
+          "doel": "z5_soep:kom",
+          "n": 4,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z5_soepkeuken"
+        },
+        {
+          "soort": "meld",
+          "doel": "z5_verhoor:mientje",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z5_mientje"
+        },
+        {
+          "soort": "meld",
+          "doel": "z5:herinnering",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z5_mientje"
+        }
+      ],
+      "beloning": {
+        "xp": 1700,
+        "munten": 13000,
         "items": [],
         "wapen": false,
         "loot": ""
@@ -611,13 +460,75 @@
       "auto": false
     },
     {
+      "id": "z5_hq05_logboek",
+      "soort": "zij",
+      "gever": "z5_inspecteur",
+      "inleveren": "z5_inspecteur",
+      "lv": 57,
+      "na": [
+        "z5_hq03_mol"
+      ],
+      "doelen": [
+        {
+          "soort": "praat",
+          "doel": "z5_havenmeester",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z5_havenmeester"
+        },
+        {
+          "soort": "gebied",
+          "doel": "poi:z5_logboek",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z5_logboek"
+        },
+        {
+          "soort": "meld",
+          "doel": "z5_verhoor:gouddraad",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z5_gouddraad"
+        }
+      ],
+      "beloning": {
+        "xp": 1700,
+        "munten": 14000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc",
+        "npc"
+      ],
+      "praat": {
+        "z5_havenmeester": [
+          "npc",
+          "npc"
+        ]
+      },
+      "actie_aanname": "",
+      "actie_klaar": "",
+      "start_items": [],
+      "auto": false
+    },
+    {
       "id": "z5_adv58_knuffelridder",
       "soort": "klasse",
       "gever": "z5_veerkracht",
       "inleveren": "z5_veerkracht",
       "lv": 56,
       "na": [
-        "z5_hq09_slaaplied"
+        "z5_hq10_stormrand"
       ],
       "doelen": [
         {
@@ -658,7 +569,7 @@
       "inleveren": "z5_veerkracht",
       "lv": 56,
       "na": [
-        "z5_hq09_slaaplied"
+        "z5_hq10_stormrand"
       ],
       "doelen": [
         {
@@ -699,7 +610,7 @@
       "inleveren": "z5_veerkracht",
       "lv": 56,
       "na": [
-        "z5_hq09_slaaplied"
+        "z5_hq10_stormrand"
       ],
       "doelen": [
         {
@@ -779,7 +690,7 @@
       "inleveren": "z5_pluisje",
       "lv": 56,
       "na": [
-        "z5_hq02_verraad"
+        "z5_hq03_mol"
       ],
       "doelen": [
         {
@@ -897,7 +808,7 @@
       "inleveren": "z5_professor",
       "lv": 57,
       "na": [
-        "z5_hq02_verraad"
+        "z5_hq03_mol"
       ],
       "doelen": [
         {
@@ -945,7 +856,7 @@
       "inleveren": "z5_professor",
       "lv": 58,
       "na": [
-        "z5_hq09_slaaplied"
+        "z5_hq10_stormrand"
       ],
       "doelen": [
         {
@@ -1227,7 +1138,7 @@
       "inleveren": "z5_hofdame",
       "lv": 58,
       "na": [
-        "z5_hq02_verraad"
+        "z5_hq03_mol"
       ],
       "doelen": [
         {
@@ -1266,7 +1177,7 @@
       "inleveren": "z5_zuster",
       "lv": 59,
       "na": [
-        "z5_hq09_slaaplied"
+        "z5_hq10_stormrand"
       ],
       "doelen": [
         {

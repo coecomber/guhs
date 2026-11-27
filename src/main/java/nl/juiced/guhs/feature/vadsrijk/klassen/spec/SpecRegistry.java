@@ -43,7 +43,9 @@ public final class SpecRegistry {
         Advancement.CEREMONIE.add(SpecEffecten::ceremonie);
         // the story places of steps 2 and 3 (step 1 = the lv-17 quest of the Grootmeester, before the Zwamtempel)
         Advancement.POORT.put(2, p -> nl.juiced.guhs.feature.vadsrijk.npc.NpcApi.questKlaar(p, "z3_hq08_werf"));
-        Advancement.POORT.put(3, p -> nl.juiced.guhs.feature.vadsrijk.npc.NpcApi.questKlaar(p, "z5_hq09_slaaplied"));
+        // 1.11 revamp: the lullaby is in main step 5 (z5_hq10) now; its flag zone5_klaar comes as soon as the whale is awake (as hq09 did)
+        Advancement.POORT.put(3, p -> nl.juiced.guhs.feature.vadsrijk.npc.Questlog.vlag(p, "zone5_klaar")
+                || nl.juiced.guhs.feature.vadsrijk.npc.NpcApi.questKlaar(p, "z5_hq10_stormrand"));
         nl.juiced.guhs.world.TikWacht.post("SpecRegistry:47", e -> SpecEffecten.tick(e.getServer()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SpecEffecten.vergeet(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener(SpecRegistry::commando);

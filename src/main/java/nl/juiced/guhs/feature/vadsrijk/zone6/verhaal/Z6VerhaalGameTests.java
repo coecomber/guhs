@@ -51,9 +51,10 @@ public class Z6VerhaalGameTests {
         Language t = Language.getInstance();
         List<Quest> z6 = z6();
         long hoofd = z6.stream().filter(Quest::hoofd).count(), zij = z6.stream().filter(q -> q.soort() == Quest.Soort.ZIJ).count();
-        helper.assertTrue(hoofd == 12 && zij == 15, "zone 6: 12 main (1.10.4: + 2 craft steps) and 15 side quests: " + hoofd + "/" + zij);
+        helper.assertTrue(hoofd == 7 && zij == 17, "zone 6: 5 main (1.11 revamp) + 2 craft steps, 15 side quests + Palmbaken and Zoutvlakte: "
+                + hoofd + "/" + zij);
         List<Quest> alle = new ArrayList<>(Quests.alle().values());
-        helper.assertTrue(alle.indexOf(Quests.van(Z6Haken.HQ01)) > alle.indexOf(Quests.van(Z6Haken.Z5_LAATSTE)), "zone 6 comes after zone 5 in the questlog");
+        helper.assertTrue(alle.indexOf(Quests.van(Z6Haken.EERSTE)) > alle.indexOf(Quests.van(Z6Haken.Z5_LAATSTE)), "zone 6 comes after zone 5 in the questlog");
         for (String id : Z6VerhaalPlekken.NPC.keySet()) {
             NpcDef d = Npcs.van(id);
             helper.assertTrue(d != null && d.plek() != null, "NPC " + id + " is registered with a spot");
@@ -99,7 +100,7 @@ public class Z6VerhaalGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         schoon(p);
         Z6VerhaalRegistry.klaarzetten(p);
-        helper.assertTrue(Questlog.actief(p, Z6Haken.HQ01), "line E open: z6_hq01 starts by itself");
+        helper.assertTrue(Questlog.actief(p, Z6Haken.EERSTE), "line E open: z6_hq01 starts by itself");
         List<Quest> hoofd = z6().stream().filter(Quest::hoofd).toList();
         helper.assertTrue(hoofd.stream().map(Quest::id).filter(id -> !id.matches("z6_hq[0-9]+[ab]_.*")).toList().equals(Z6Haken.HOOFD), "the main quests in story order (1.10.4: craft steps hqNNa/b in between)");
         String vorige = Z6Haken.Z5_LAATSTE;
@@ -126,9 +127,9 @@ public class Z6VerhaalGameTests {
             inl.discard();
         }
         helper.assertTrue(Z6VerhaalApi.zone6Klaar(p) && Z6VerhaalApi.torenOpen(p), "z6_hq10 set zone6_klaar: the raid is open");
-        helper.assertTrue(Z6Puzzels.aantal(p) == 5, "all five beacons burn: " + Z6Puzzels.aantal(p));
+        helper.assertTrue(Z6Puzzels.brandt(p, "ruine") && Z6Puzzels.brandt(p, "duin") && Z6Puzzels.brandt(p, "oase"),
+                "the main line lights Ruïne, Duin and Oase (1.11 revamp: Palm and Zout are in the optional quests): " + Z6Puzzels.aantal(p));
         helper.assertTrue(Z6VerhaalApi.ontmaskerd(p) && Z6VerhaalApi.bronWakker(p), "the Spiegelvizier unmasked, Moeder Bron awake");
-        helper.assertTrue(Questlog.map(p, "z6_brieven").getBooleanOr("ringvinger", false), "the Grauwe brief to the Ringvinger");
         helper.assertTrue(!Z6VerhaalApi.ringelingVriend(p), "Ringeling is not cheered up by the story (only by the raid)");
         schoon(p);
         helper.succeed();
@@ -153,7 +154,7 @@ public class Z6VerhaalGameTests {
         Z6Haken.uitgesteld(p);
         helper.assertTrue(Z6Verhaal.speelt(p, "wolkwaltocht"), "zone 5 done: the great swim plays");
         Z6Verhaal.spoel(p);
-        helper.assertTrue(Z6VerhaalApi.lijnEOpen(p) && Questlog.actief(p, Z6Haken.HQ01) && Questlog.doelKlaar(p, Quests.van(Z6Haken.HQ01), 0),
+        helper.assertTrue(Z6VerhaalApi.lijnEOpen(p) && Questlog.actief(p, Z6Haken.EERSTE) && Questlog.doelKlaar(p, Quests.van(Z6Haken.EERSTE), 0),
                 "after the swim: line E open, z6_hq01 runs with the swim counted");
         helper.assertTrue(QuestMotor.reisSlot(p, "zijdeland") == null && QuestMotor.reisDoelen(p, "z5_havenmeester").contains("zijdeland")
                 && Luchtschepen.SLOT.get(Z6Lijn.ID).apply(p, true) == null, "lv 60: line E and the travel map are open");
@@ -165,7 +166,7 @@ public class Z6VerhaalGameTests {
         Luchtschepen.AANKOMST.accept(p, Z6Lijn.ROZENKLOOF);
         helper.assertTrue(Z6Verhaal.speelt(p, "aankomst"), "the first landing plays the arrival film");
         Z6Verhaal.spoel(p);
-        helper.assertTrue(Questlog.doelKlaar(p, Quests.van(Z6Haken.HQ01), 1), "the arrival counted");
+        helper.assertTrue(Questlog.doelKlaar(p, Quests.van(Z6Haken.EERSTE), 1), "the arrival counted");
         schoon(p);
         Questlog.wisAlles(p);
         helper.succeed();

@@ -46,7 +46,7 @@ import nl.juiced.guhs.quest.GuhAdvancements;
 /**
  * Zone 6 on top of zone 1's quest hooks (NpcHaken already counts talk objectives):
  * <ul>
- *   <li>the start: the great swim plays once z5_hq10 is handed in (when nothing else runs), then z6_hq01 starts by itself;</li>
+ *   <li>the start: the great swim plays once z5_hq10 is handed in (when nothing else runs), then main step 1 starts by itself;</li>
  *   <li>NPC clicks before the normal quest dialogue ({@code QuestMotor.KLIK_VOOR}): the bultguh at Hobbel, haggling, soup for the
  *       refugees, Moeder Bron (asleep / cheering her up), the mirror where Meester Glans stood, the veiled lady Ringeling, and the
  *       hub NPCs of u-huizen / u-gilden while those slices are not in the tree;</li>
@@ -61,10 +61,17 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  */
 public final class Z6Haken {
     public static final String KNUFFELS = "z6_knuffels", SCHATTEN = "z6_schatten", SOEP = "z6_soep", GEGEVEN = "z6_gegeven";
-    public static final String HQ01 = "z6_hq01_land", HQ02 = "z6_hq02_karavaan", HQ03 = "z6_hq03_duinen", HQ04 = "z6_hq04_sultane",
-            HQ05 = "z6_hq05_palmbaken", HQ06 = "z6_hq06_tapijt", HQ07 = "z6_hq07_zoutvlakte", HQ08 = "z6_hq08_sterrenwacht",
-            HQ09 = "z6_hq09_spiegelzaal", HQ10 = "z6_hq10_moederoase";
-    public static final List<String> HOOFD = List.of(HQ01, HQ02, HQ03, HQ04, HQ05, HQ06, HQ07, HQ08, HQ09, HQ10);
+    /**
+     * 1.11 revamp: the 5 main steps (a merged step keeps the id of the last old quest in it): 1 hq02 Land in zicht! (was hq01 + hq02),
+     * 2 hq04 Naar Saffraanpoort (was hq03 + hq04, the Sterrenlens), 3 hq08 De Verzonken Sterrenwacht, 4 hq09 De Spiegelzaal, 5 hq10 De
+     * Moederoase. HQ05 (Palmbaken), HQ06 (Tapijt, the mount quest) and HQ07 (Zoutvlakte, the letter) are optional now. Old progress:
+     * npc.HoofdlijnMigratie.
+     */
+    public static final String HQ02 = "z6_hq02_karavaan", HQ04 = "z6_hq04_sultane", HQ05 = "z6_hq05_palmbaken", HQ06 = "z6_hq06_tapijt",
+            HQ07 = "z6_hq07_zoutvlakte", HQ08 = "z6_hq08_sterrenwacht", HQ09 = "z6_hq09_spiegelzaal", HQ10 = "z6_hq10_moederoase";
+    public static final List<String> HOOFD = List.of(HQ02, HQ04, HQ08, HQ09, HQ10);
+    /** The first main step (auto-started after the swim). */
+    public static final String EERSTE = HQ02;
     /** Zone 5's last main quest: after it the great swim plays. */
     public static final String Z5_LAATSTE = "z5_hq10_stormrand";
 
@@ -370,9 +377,9 @@ public final class Z6Haken {
         }
     }
 
-    /** z6_hq01 starts by itself once line E is open (the swim seen). */
+    /** Main step 1 starts by itself once line E is open (the swim seen). */
     static void start(ServerPlayer p) {
-        Quest q = Quests.van(HQ01);
+        Quest q = Quests.van(EERSTE);
         if (q != null && Questlog.vlag(p, Z6Verhaal.VLAG_LIJN_E) && Questlog.beschikbaar(p, q)) {
             Questlog.neemAan(p, q);
         }

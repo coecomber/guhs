@@ -128,7 +128,7 @@ public final class Z6Verhaal {
 
     /** Does this player know about the Zijdeland (the swim was seen, or zone 6 already started)? */
     public static boolean magZien(ServerPlayer p) {
-        return Questlog.vlag(p, VLAG_LIJN_E) || Questlog.status(p, Z6Haken.HQ01) != 0;
+        return Questlog.vlag(p, VLAG_LIJN_E) || Questlog.status(p, Z6Haken.EERSTE) != 0;
     }
 
     public static boolean magNaarZijdeland(ServerPlayer p) {
@@ -530,7 +530,7 @@ public final class Z6Verhaal {
 
     /** (dev) start hq01 by hand when it is available. */
     static void startHq01(ServerPlayer p) {
-        Quest q = Quests.van(Z6Haken.HQ01);
+        Quest q = Quests.van(Z6Haken.EERSTE);
         if (q != null && Questlog.beschikbaar(p, q)) {
             Questlog.neemAan(p, q);
         }

@@ -368,7 +368,8 @@ VERDACHTEN = {   # id: (npc, line on the board, cleared by clue | None = the tra
     "donsveer": ("z5_donsveer", "Generaal Donsveer, de bevelhebber. De mol zit in zijn Wolkwacht, en hij is nergens 's nachts.", "liedje"),
     "zachtpels": ("z5_zachtpels", "Kanselier Zachtpels, de rechterhand van de Koningin. Altijd lief, altijd koekjes.", None),
 }
-ZEKER = ["staart", "zegel", "kaastest"]   # (the board says these three point at the traitor)
+ZEKER = ["haren", "bevelbrief", "kaastest"]   # (the board says these three point at the traitor; 1.11 revamp: all three on the main line)
+EXTRA = ["staart", "zegel"]   # (1.11 revamp: the side quests Soepkeuken / Logboek; the board names them when found)
 
 VERHOREN = {
     "inktvlek": dict(npc="z5_inktvlek", bewijs="theevlek", sleutel=1, intro=[
@@ -478,12 +479,19 @@ def item(id):
     return "guhs:vr_z5_npc_" + id
 
 
-HQ = ["z5_hq01_stad", "z5_hq02_verraad", "z5_hq03_mol", "z5_hq04_soep", "z5_hq05_logboek", "z5_hq06_verhoren", "z5_hq07_bewijsbord",
-      "z5_hq08_wolkwaldroom", "z5_hq09_slaaplied", "z5_hq10_stormrand"]
+# 1.11 revamp (VASTELAND_REVAMP ronde 1-3): the main line is 5 steps now. A merged step keeps the id of the LAST old quest it
+# replaces (its objectives = the old quests' objectives in story order), so a finished old step stays finished and the systems that
+# look at "hq07 done" (unmasked), "hq10 done" (the swim to zone 6) keep working. Soepkeuken (hq04) and Logboek (hq05) are side
+# quests now: they add extra clues to the board. Gone: hq02 (in hq03), hq06 (in hq07), hq09 (in hq10); old progress of those is moved
+# at login (npc.HoofdlijnMigratie, the table HQ_SAMEN below must match it).
+HQ = ["z5_hq01_stad", "z5_hq03_mol", "z5_hq07_bewijsbord", "z5_hq08_wolkwaldroom", "z5_hq10_stormrand"]
+SOEP, LOGBOEK = "z5_hq04_soep", "z5_hq05_logboek"
+HQ_SAMEN = {"z5_hq03_mol": ["z5_hq02_verraad", "z5_hq03_mol"], "z5_hq07_bewijsbord": ["z5_hq06_verhoren", "z5_hq07_bewijsbord"],
+            "z5_hq10_stormrand": ["z5_hq09_slaaplied", "z5_hq10_stormrand"]}
 # (the previous zone: zone 4's last main quest is not known in this tree; Z5Haken also starts hq01 on the flag zone4_klaar)
 VORIGE = "z4_hq07_opstijgpier"   # (T-INT: zone 4's last main quest, t-z4verhaal)
 
-# ===== the main story of zone 5: "Verraad in de stad" (10) ===================================================================
+# ===== the main story of zone 5: "Verraad in de stad" (5) ====================================================================
 Q(HQ[0], "hoofd", "z5_havenmeester", "De Zwevende Stad",
   "Moeder Wolkwal is laag over de zee gezakt. Vanaf de Opstijgpier van Lampionhaven vaart het eerste luchtschip omhoog: naar "
   "Hoogvads, de hoofdstad van alle guhs, op de rug van de walvis. Koningin Zachtmoed wacht op je.",
@@ -504,106 +512,62 @@ Q(HQ[0], "hoofd", "z5_havenmeester", "De Zwevende Stad",
    ("npc", "Maar ik heb je niet alleen geroepen voor een knuffel. Er is iets ergs gebeurd. Ga zitten. Op een kussen. Er liggen er genoeg.")],
   munten=12000, items=[(item("kaasje"), 1)], lv=55, na=[VORIGE], inleveren="z5_koningin", auto=True)
 
+# step 2 = old hq02 (Verraad) + hq03 (De mol). The Inspector's hand-in of hq02 is now Kapitein Veerkracht's opening lines.
 Q(HQ[1], "hoofd", "z5_koningin", "Verraad in de stad",
-  "Uit de Raadszaal is de gescheurde bladzijde gestolen: het oudste verhaal van de Orde. Er zit een verrader in de Hoge Raad. "
-  "Inspecteur Snuffelaar helpt je speuren.",
+  "Uit de Raadszaal is de gescheurde bladzijde gestolen: het oudste verhaal van de Orde. Er zit een verrader in de Hoge Raad, en "
+  "iemand van de Wolkwacht liet de achterdeur open. Inspecteur Snuffelaar helpt je speuren.",
   [D("meld", "z5:inspecteur", 1, "Meld je bij Inspecteur Snuffelaar in de zijkamer van de Raadszaal, naast het paleis op de paleisheuvel",
      plek="npc:z5_inspecteur"),
    D("gebied", "poi:z5_lessenaar", 1, "Onderzoek de lessenaar met de oude boeken, midden in de Raadszaal", plek="poi:z5_lessenaar"),
    D("meld", "z5_verhoor:inktvlek", 1, "Verhoor Raadsvrouwe Inktvlek, de archivaris, in het archief van de universiteit (noordkant van Hoogvads)",
-     plek="npc:z5_inktvlek")],
+     plek="npc:z5_inktvlek"),
+   D("praat", "z5_veerkracht", 1, "Praat met Kapitein Veerkracht op het oefenplein van de Academie van de Wolkwacht (zuidkant van Hoogvads)",
+     plek="npc:z5_veerkracht"),
+   D("gebied", "poi:z5_kastje", 1, "Doorzoek de kastjes van de kadetten in de kazerne van de Academie", plek="poi:z5_kastje"),
+   D("meld", "z5_verhoor:plukje", 1, "Verhoor Kadet Plukje bij de kazerne van de Academie", plek="npc:z5_plukje")],
   [("npc", "Vannacht is de gescheurde bladzijde gestolen. Uit de Raadszaal. Achter slot en grendel."),
    ("npc", "Op die bladzijde staat het oudste verhaal van de Orde. En op de achterkant... iets wat niemand mag zingen."),
    ("jij", "Wie kan erbij?"),
    ("npc", "Alleen de Hoge Raad. Vier guhs die ik al jaren vertrouw. Eén van hen is een verrader."),
    ("npc", "Inspecteur Snuffelaar zit in de zijkamer van de Raadszaal. Speur met hem. Stil. Niemand mag het merken.")],
-  "Inspecteur Snuffelaar, de lessenaar in de Raadszaal, en dan Raadsvrouwe Inktvlek in het archief.",
-  [("npc", "Grijze haartjes op de lessenaar. Een theevlek. En een reservesleutel bij de Kanselarij. Hmmm."),
-   ("npc", "Je Speurdersboekje heb je al? Mooi. Alles wat je vindt, schrijf je erin. Rechtsklik en je ziet het bewijsbord."),
-   ("npc", "Nog iets: Kapitein Veerkracht van de Academie zegt dat er een mol in de Wolkwacht zit. Daar moeten we heen.")],
-  munten=12000, lv=56, na=[HQ[0]], inleveren="z5_inspecteur", start_items=[(item("speurdersboekje"), 1)],
+  "Inspecteur Snuffelaar, de lessenaar en Raadsvrouwe Inktvlek; dan Kapitein Veerkracht, de kastjes in de kazerne en Kadet Plukje.",
+  [("npc", "Grijze haartjes. Een pootjesstempel met KUSSENTJES. En de briefjes lagen onder een soepkom in de Grote Soepkeuken. Hmmm."),
+   ("npc", "Arme Plukje. Hij wilde alleen zijn familie terug. Iemand in de Hoge Raad heeft hem gebruikt."),
+   ("npc", "Twee raadsleden hebben we nog niet gesproken: Generaal Donsveer en Kanselier Zachtpels. Kom maar terug als je klaar bent voor de laatste verhoren."),
+   ("npc", "Wie meer sporen wil: de Grote Soepkeuken en het nachtlogboek van de Luchthaven verbergen er vast nog een paar. Hoeft niet. Mag wel. "
+           "Een goede speurder snuffelt overal.")],
+  munten=25000, lv=56, na=[HQ[0]], inleveren="z5_inspecteur", start_items=[(item("speurdersboekje"), 1)],
   praat={"z5_inspecteur": [
       ("npc", "Aha! De ridder van de Orde. De Koningin zei al dat je kwam. Inspecteur Snuffelaar, aangenaam. Mijn snor is echt."),
-      ("npc", "Hier, een Speurdersboekje. Alles wat je vindt, komt erin. Begin bij de lessenaar, daar lag de bladzijde."),
-      ("npc", "En verhoor daarna Raadsvrouwe Inktvlek. Zij heeft de sleutel van de oude boeken. Ze zit in het archief van de universiteit.")]})
-
-Q(HQ[2], "hoofd", "z5_inspecteur", "De mol in de Wolkwacht",
-  "Iemand heeft de achterdeur van de Raadszaal opengelaten. Kapitein Veerkracht denkt dat er een mol in de Wolkwacht zit.",
-  [D("praat", "z5_veerkracht", 1, "Praat met Kapitein Veerkracht op het oefenplein van de Academie van de Wolkwacht (zuidkant van Hoogvads)",
-     plek="npc:z5_veerkracht"),
-   D("gebied", "poi:z5_kastje", 1, "Doorzoek de kastjes van de kadetten in de kazerne van de Academie", plek="poi:z5_kastje"),
-   D("meld", "z5_verhoor:plukje", 1, "Verhoor Kadet Plukje bij de kazerne van de Academie", plek="npc:z5_plukje")],
-  [("npc", "De achterdeur van de Raadszaal stond open. Zonder braaksporen. Iemand met een sleutel... of iemand van de Wolkwacht."),
-   ("npc", "Kapitein Veerkracht wacht op je op het oefenplein van de Academie. Kijk in de kastjes van de kadetten.")],
-  "Kapitein Veerkracht, de kastjes in de kazerne, en dan Kadet Plukje.",
-  [("npc", "Een bevelbriefje met een pootjesstempel. Pootjes met KUSSENTJES. En briefjes onder een soepkom in de Grote Soepkeuken."),
-   ("npc", "Arme Plukje. Hij wilde alleen zijn familie terug. Iemand heeft hem gebruikt."),
-   ("npc", "Op naar de Grote Soepkeuken. Kok Pollepel weet alles wat daar gebeurt. Neem honger mee.")],
-  munten=13000, lv=56, na=[HQ[1]],
-  praat={"z5_veerkracht": [
-      ("npc", "Een ridder van de Orde! Welkom in mijn Academie. Zeg maar Veer."),
-      ("npc", "Iemand in de Wolkwacht heeft de achterdeur van de Raadszaal opengelaten. Ik weet het zeker: de wacht stond er, en hij liet hem open."),
+      ("npc", "Hier, een Speurdersboekje. Alles wat je vindt, komt erin. Rechtsklik en je ziet het bewijsbord. Begin bij de lessenaar, daar lag de bladzijde."),
+      ("npc", "En verhoor daarna Raadsvrouwe Inktvlek. Zij heeft de sleutel van de oude boeken. Ze zit in het archief van de universiteit.")],
+         "z5_veerkracht": [
+      ("npc", "Een ridder van de Orde! Welkom in mijn Academie. Zeg maar Veer. Inspecteur Snuffelaar stuurde al een duif: grijze haartjes, "
+              "een theevlek, een reservesleutel bij de Kanselarij."),
+      ("npc", "En nog iets: de achterdeur van de Raadszaal stond open. Zonder braaksporen. De wacht stond er, en hij liet hem open. Er zit een "
+              "mol in mijn Wolkwacht."),
       ("npc", "Kijk in de kastjes van de kadetten, in de kazerne. Ik hoop dat ik ongelijk heb.")]})
 
-Q(HQ[3], "hoofd", "z5_inspecteur", "Soep en geruchten",
-  "De bevelbriefjes kwamen onder een soepkom in de Grote Soepkeuken. Daar eten de Uitgevadsten, de magere vluchtelingen uit het "
-  "oosten. Wie daar 's nachts rondsluipt, wordt gezien.",
-  [D("meld", "z5_verhoor:kok", 1, "Verhoor Kok Pollepel bij de reuzenketel in de Grote Soepkeuken (zuidkant van de markt)", plek="npc:z5_kok"),
-   D("meld", "z5_soep:kom", 4, "Deel een kom soep uit aan de vier Uitgevadsten in de rij voor de ketel (klik op ze)", plek="poi:z5_soepkeuken"),
-   D("meld", "z5_verhoor:mientje", 1, "Verhoor Mager Mientje aan de lange tafel in de Grote Soepkeuken", plek="npc:z5_mientje"),
-   D("meld", "z5:herinnering", 1, "Luister naar het verhaal van Mager Mientje: hoe ze uit het oosten ontsnapte", plek="npc:z5_mientje")],
-  [("npc", "De Grote Soepkeuken. Daar komt iedereen. Kadetten, raadsleden, en de Uitgevadsten uit het oosten."),
-   ("npc", "Praat met Kok Pollepel. En help een handje: wie soep uitdeelt, hoort de geruchten.")],
-  "Kok Pollepel, vier kommen soep, en Mager Mientje in de Grote Soepkeuken.",
-  [("npc", "Een guh met een STAART. Die kaas steelt. Hmm. Hmmmm. Ik ken maar één soort wezen dat zo dol is op rijpe kaas."),
-   ("npc", "Maar wie in de Raad zou er een staart onder zijn cape verstoppen?"),
-   ("npc", "Volgende spoor: de Luchthaven. Havenmeester Windvaan houdt een logboek bij. Wie vertrekt er 's nachts stiekem?")],
-  munten=13000, lv=57, na=[HQ[2]])
-
-Q(HQ[4], "hoofd", "z5_inspecteur", "Wie vertrekt er stiekem?",
-  "Een verrader moet zijn geheimen ergens heen brengen. De Luchthaven is de enige weg van de walvis af.",
-  [D("praat", "z5_havenmeester", 1, "Praat met Havenmeester Windvaan aan de balie van de Luchthaven (noordflank van Hoogvads)",
-     plek="npc:z5_havenmeester"),
-   D("gebied", "poi:z5_logboek", 1, "Lees het nachtlogboek op de balie van de Luchthaven", plek="poi:z5_logboek"),
-   D("meld", "z5_verhoor:gouddraad", 1, "Verhoor Raadsheer Gouddraad, de penningmeester, aan de balie van de bank op de markt",
-     plek="npc:z5_gouddraad")],
-  [("npc", "De Luchthaven. Havenmeester Windvaan schrijft elke vlucht op. Ook die van 's nachts."),
-   ("npc", "En Raadsheer Gouddraad vliegt vaak weg. Heel vaak. Verhoor hem daarna, bij de bank op de markt.")],
-  "Havenmeester Windvaan, het nachtlogboek, en Raadsheer Gouddraad bij de bank.",
-  [("npc", "Gouddraad bezoekt zijn moeder. Wat een lieve penningmeester. Die kunnen we van de lijst halen."),
-   ("npc", "Maar het zegel van de Kanselarij... op een stiekeme boeking naar het oosten. Over de Wolkenzee. Waar niemand heen vliegt."),
-   ("npc", "Nog twee raadsleden over: Generaal Donsveer en Kanselier Zachtpels. We verhoren ze allebei.")],
-  munten=14000, lv=57, na=[HQ[3]],
-  praat={"z5_havenmeester": [
-      ("npc", "Het nachtlogboek? Natuurlijk. Alles staat erin. Wie, wanneer, waarheen. Het ligt op de balie."),
-      ("npc", "Al is er één boeking die ik nooit snapte. Elke donderdagnacht. Naar het oosten, over de Wolkenzee. Daar wil niemand heen. Kijk zelf maar.")]})
-
-Q(HQ[5], "hoofd", "z5_inspecteur", "De laatste twee verhoren",
-  "Twee raadsleden over. Generaal Donsveer was 's nachts nergens te vinden. Kanselier Zachtpels heeft het zegel van de Kanselarij.",
+# step 3 = old hq06 (De laatste twee verhoren) + hq07 (Het bewijsbord)
+Q(HQ[2], "hoofd", "z5_inspecteur", "Het bewijsbord",
+  "Twee raadsleden heeft nog niemand verhoord: Generaal Donsveer, die 's nachts nergens te vinden was, en Kanselier Zachtpels, die altijd "
+  "zo lief is. Verhoor ze, leg alle sporen op het bewijsbord en wijs de verrader aan. Voor de hele Hoge Raad.",
   [D("meld", "z5_verhoor:donsveer", 1, "Verhoor Generaal Donsveer, boven in de toren van de Academie van de Wolkwacht", plek="npc:z5_donsveer"),
    D("meld", "z5_verhoor:zachtpels", 1, "Verhoor Kanselier Zachtpels in de Kanselarij, naast de troonzaal in het paleis (neem het stukje kaas mee)",
-     plek="npc:z5_zachtpels")],
-  [("npc", "Twee verhoren nog. Generaal Donsveer in zijn toren. En Kanselier Zachtpels in de Kanselarij."),
-   ("npc", "Tip van een oude speurder: neem dat stukje rijpe kaas mee dat de Koningin je gaf. Een kaastest. Je weet maar nooit.")],
-  "Generaal Donsveer in de toren van de Academie, en Kanselier Zachtpels in de Kanselarij.",
-  [("npc", "Een generaal die stiekem zingt. Een kanselier die soep weigert maar kaas grist. Mijn snor trilt. Dat is een goed teken."),
-   ("npc", "Alle sporen liggen er. Tijd voor het bewijsbord.")],
-  munten=14000, lv=58, na=[HQ[4]])
-
-Q(HQ[6], "hoofd", "z5_inspecteur", "Het bewijsbord",
-  "Alle sporen zijn gevonden. Leg ze naast elkaar op het bewijsbord, en wijs de verrader aan. Voor de hele Hoge Raad.",
-  [D("meld", "z5_beschuldigd:juist", 1, "Wijs de verrader aan op het bewijsbord: bij Inspecteur Snuffelaar in de zijkamer van de Raadszaal "
+     plek="npc:z5_zachtpels"),
+   D("meld", "z5_beschuldigd:juist", 1, "Wijs de verrader aan op het bewijsbord: bij Inspecteur Snuffelaar in de zijkamer van de Raadszaal "
      "(of rechtsklik je Speurdersboekje)", plek="npc:z5_inspecteur"),
    D("meld", "z5:ontmaskerd", 1, "Ontmasker de verrader in de Raadszaal", plek="poi:z5_raadszaal")],
-  [("npc", "Kijk naar het bord. Tien sporen. Vier verdachten. Drie sporen wijzen allemaal dezelfde kant op."),
-   ("npc", "Wie heeft een staart, het zegel van de Kanselarij, en een zwak voor rijpe kaas? Wijs hem aan. Ik heb de Raad al bij elkaar geroepen.")],
-  "Wijs de verrader aan op het bewijsbord.",
+  [("npc", "Twee verhoren nog. Generaal Donsveer in zijn toren. En Kanselier Zachtpels in de Kanselarij."),
+   ("npc", "Tip van een oude speurder: neem dat stukje rijpe kaas mee dat de Koningin je gaf. Een kaastest. Je weet maar nooit."),
+   ("npc", "Daarna leggen we alles op het bewijsbord. Wie heeft grijze haartjes, pootjes met kussentjes en een zwak voor kaas? Ik roep de Raad vast bij elkaar.")],
+  "Generaal Donsveer in de toren van de Academie, Kanselier Zachtpels in de Kanselarij, en dan het bewijsbord.",
   [("npc", "Een Mika. In de Hoge Raad. Al drie jaar. En niemand die het zag, omdat hij zulke lekkere koekjes uitdeelde."),
    ("npc", "Kootje Zilverstaart, van de Ringvinger. Hij is weg met de bladzijde. Naar het spuitgat! Als hij het slaaplied achterstevoren zingt..."),
    ("npc", "...krijgt Moeder Wolkwal een grauwe droom. En een walvis die nare dingen droomt, zakt. Met de hele stad erop. Achter hem aan!")],
-  munten=15000, lv=58, na=[HQ[5]], actie_klaar="start:" + HQ[7])
+  munten=29000, lv=57, na=[HQ[1]], actie_klaar="start:" + HQ[3])
 
-Q(HQ[7], "hoofd", "z5_inspecteur", "De Wolkwaldroom",
+Q(HQ[3], "hoofd", "z5_inspecteur", "De Wolkwaldroom",
   "Kootje Zilverstaart sprong met de gescheurde bladzijde in het middelste spuitgat, diep de walvis in. Daar zingt hij het slaaplied "
   "achterstevoren. Moeder Wolkwal droomt grauw, en ze zakt.",
   [D("gebied", "poi:z5_spuitgat", 1, "Ren Zilverstaart achterna naar het middelste spuitgat, tussen de kathedraal en de Ooggaarde (westkant)",
@@ -620,36 +584,68 @@ Q(HQ[7], "hoofd", "z5_inspecteur", "De Wolkwaldroom",
            "kroontje op en noemde zich Keizer. Hij bouwde een burcht rond een schaal zo groot als een meer: de Lege Schaal. Nooit vol.'"),
    ("npc", "De Grauwe Keizer-Mika. Burcht Nooitgenoeg. Daar komt alle grauwheid vandaan. Dat stond al die tijd op deze bladzijde."),
    ("npc", "Maar eerst: Moeder Wolkwal moet wakker worden. Helemaal. Zing het slaaplied, de GOEDE kant op, bij haar oog.")],
-  munten=20000, loot="episch", lv=59, na=[HQ[6]], inleveren="z5_koningin", items=[(item("bladzijde"), 1)])
+  munten=20000, loot="episch", lv=59, na=[HQ[2]], inleveren="z5_koningin", items=[(item("bladzijde"), 1)])
 
-Q(HQ[8], "hoofd", "z5_koningin", "Het slaaplied van Moeder Wolkwal",
+# step 5 = old hq09 (Het slaaplied) + hq10 (Sterren in het oosten). The Queen's knighting (hq09's hand-in) plays right after the
+# lullaby scene (Z5Verhaal.einde "ontwaken": her lines are this quest's "praat" for z5_koningin, she comes up to the balcony).
+Q(HQ[4], "hoofd", "z5_koningin", "Het slaaplied van Moeder Wolkwal",   # U-Z6VERHAAL: hq10 was "De Stormrand" (zone 6 is Het Zijdeland)
   "Het slaaplied staat op de achterkant van de bladzijde. Zing het de goede kant op, bij het oog van Moeder Wolkwal, en ze wordt "
-  "helemaal wakker.",
+  "helemaal wakker. Daarna: de post van Zilverstaart, en de sterren die in het oosten uitgaan.",
   [D("gebied", "poi:z5_ooggaarde_balkon", 1, "Ga naar het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal (westpunt, zuidkant)",
      plek="poi:z5_ooggaarde_balkon"),
-   D("meld", "z5:wolkwal_wakker", 1, "Zing het slaaplied voor Moeder Wolkwal, op het balkon van de Ooggaarde", plek="poi:z5_ooggaarde_balkon")],
-  [("npc", "Het oog van Moeder Wolkwal ligt onder de Ooggaarde, helemaal aan de westpunt. Er is een balkon."),
-   ("npc", "Zing het slaaplied de goede kant op. Je mag vals zingen. Generaal Donsveer doet het ook.")],
-  "Naar het balkon van de Ooggaarde, en zing.",
-  [("npc", "Ze knipoogde naar je. Dat doet ze maar één keer per eeuw. Of per dag, volgens Feestguh Confetti."),
-   ("npc", "Hoogvads is veilig. Dankzij jou. Kniel even. Nee, niet zo diep, je kussen valt eruit."),
-   ("npc", "Bij deze ben je Ridder van Hoogvads. Met een knuffel. Die is verplicht.")],
-  munten=24000, loot="episch", lv=59, na=[HQ[7]], actie_klaar="z5_klaar")
-
-Q(HQ[9], "hoofd", "z5_koningin", "Sterren in het oosten",   # U-Z6VERHAAL: was "De Stormrand" (zone 6 is now Het Zijdeland)
-  "Zilverstaart werkte voor de Ringvinger, een generaal van de Keizer. In zijn Kanselarij ligt nog post. En in het oosten, achter "
-  "de Wolkenzee, gaan sterren uit.",
-  [D("gebied", "poi:z5_kanselarij", 1, "Doorzoek het bureau in de Kanselarij, naast de troonzaal", plek="poi:z5_kanselarij"),
+   D("meld", "z5:wolkwal_wakker", 1, "Zing het slaaplied voor Moeder Wolkwal, op het balkon van de Ooggaarde", plek="poi:z5_ooggaarde_balkon"),
+   D("gebied", "poi:z5_kanselarij", 1, "Doorzoek het bureau van Zilverstaart in de Kanselarij, naast de troonzaal", plek="poi:z5_kanselarij"),
    D("gebied", "poi:z5_pier_oost", 1, "Kijk naar het oosten vanaf het eind van de oostelijke pier van de Luchthaven", plek="poi:z5_pier_oost"),
    D("meld", "z5:cliffhanger", 1, "Kijk goed naar de sterren in het oosten", plek="poi:z5_pier_oost"),
    D("praat", "z5_havenmeester", 1, "Vraag Havenmeester Windvaan naar een luchtschip naar het oosten", plek="npc:z5_havenmeester")],
-  [("npc", "Zilverstaart had een bureau in de Kanselarij. Daar ligt vast nog post van zijn baas. Kijk er even in."),
-   ("npc", "En kijk daarna eens naar het oosten, vanaf de pieren van de Luchthaven. Daar gaan al dagen sterren uit. Eén voor één.")],
-  "Het bureau in de Kanselarij, de oostelijke pier, en Havenmeester Windvaan.",
+  [("npc", "Het oog van Moeder Wolkwal ligt onder de Ooggaarde, helemaal aan de westpunt. Er is een balkon."),
+   ("npc", "Zing het slaaplied de goede kant op. Je mag vals zingen. Generaal Donsveer doet het ook.")],
+  "Het balkon van de Ooggaarde, het bureau in de Kanselarij, de oostelijke pier, en Havenmeester Windvaan.",
   [("npc", "Naar het oosten? Daar vliegt niemand heen. Te ver voor een luchtschip. Daar ligt het Grote Vasteland."),
    ("npc", "...Tenzij Moeder Wolkwal er zelf naartoe zwemt. Ze heeft het gevoeld, zegt de Koningin. Die sterren. Ze wil helpen."),
    ("npc", "Voel je dat? De straten trillen. Ze gaat zwemmen. Hou je vast!")],   # U-Z6VERHAAL: the great swim follows (Z6Verhaal.wolkwaltocht)
-  munten=16000, lv=60, na=[HQ[8]], inleveren="z5_havenmeester")
+  munten=40000, loot="episch", lv=60, na=[HQ[3]], inleveren="z5_havenmeester", actie_klaar="z5_klaar",
+  praat={"z5_koningin": [
+      ("npc", "(Koningin Zachtmoed komt buiten adem het balkon op. Haar gebreide kroon staat scheef.) Ze knipoogde naar je! Dat doet ze maar "
+              "één keer per eeuw. Of per dag, volgens Feestguh Confetti."),
+      ("npc", "Hoogvads is veilig. Dankzij jou. Kniel even. Nee, niet zo diep, je kussen valt eruit."),
+      ("npc", "Bij deze ben je Ridder van Hoogvads. Met een knuffel. Die is verplicht."),
+      ("npc", "Nog één ding, Ridder. Zilverstaart werkte voor de Ringvinger, een generaal van de Keizer. In zijn bureau in de Kanselarij ligt vast nog post."),
+      ("npc", "En kijk daarna eens naar het oosten, vanaf de oostelijke pier van de Luchthaven. Daar gaan al dagen sterren uit. Eén voor één.")]})
+
+# ===== the old main steps 4 and 5 as side quests: extra clues for the board (Z5Speurwerk: ZEKER needs none of them) ==========
+Q(SOEP, "zij", "z5_inspecteur", "Soep en geruchten",
+  "Extra spoor: de bevelbriefjes kwamen onder een soepkom in de Grote Soepkeuken. Daar eten de Uitgevadsten, de magere vluchtelingen uit "
+  "het oosten. Wie daar 's nachts rondsluipt, wordt gezien.",
+  [D("meld", "z5_verhoor:kok", 1, "Verhoor Kok Pollepel bij de reuzenketel in de Grote Soepkeuken (zuidkant van de markt)", plek="npc:z5_kok"),
+   D("meld", "z5_soep:kom", 4, "Deel een kom soep uit aan de vier Uitgevadsten in de rij voor de ketel (klik op ze)", plek="poi:z5_soepkeuken"),
+   D("meld", "z5_verhoor:mientje", 1, "Verhoor Mager Mientje aan de lange tafel in de Grote Soepkeuken", plek="npc:z5_mientje"),
+   D("meld", "z5:herinnering", 1, "Luister naar het verhaal van Mager Mientje: hoe ze uit het oosten ontsnapte", plek="npc:z5_mientje")],
+  [("npc", "Wil je een extra spoor? De Grote Soepkeuken. Daar komt iedereen. Kadetten, raadsleden, en de Uitgevadsten uit het oosten."),
+   ("npc", "Praat met Kok Pollepel. En help een handje: wie soep uitdeelt, hoort de geruchten.")],
+  "Kok Pollepel, vier kommen soep, en Mager Mientje in de Grote Soepkeuken.",
+  [("npc", "Een guh met een STAART. Die kaas steelt. Hmm. Hmmmm. Ik ken maar één soort wezen dat zo dol is op rijpe kaas."),
+   ("npc", "Het staat op het bewijsbord. Hoe meer sporen dezelfde kant op wijzen, hoe zekerder we zijn."),
+   ("npc", "En Mager Mientje mag zo lang in de soepkeuken blijven als ze wil. Dat regel ik met de Koningin. Inspecteurs regelen dingen.")],
+  munten=13000, lv=57, na=[HQ[1]])
+
+Q(LOGBOEK, "zij", "z5_inspecteur", "Wie vertrekt er stiekem?",
+  "Extra spoor: een verrader moet zijn geheimen ergens heen brengen. De Luchthaven is de enige weg van de walvis af.",
+  [D("praat", "z5_havenmeester", 1, "Praat met Havenmeester Windvaan aan de balie van de Luchthaven (noordflank van Hoogvads)",
+     plek="npc:z5_havenmeester"),
+   D("gebied", "poi:z5_logboek", 1, "Lees het nachtlogboek op de balie van de Luchthaven", plek="poi:z5_logboek"),
+   D("meld", "z5_verhoor:gouddraad", 1, "Verhoor Raadsheer Gouddraad, de penningmeester, aan de balie van de bank op de markt",
+     plek="npc:z5_gouddraad")],
+  [("npc", "Nog een spoor, als je zin hebt. De Luchthaven. Havenmeester Windvaan schrijft elke vlucht op. Ook die van 's nachts."),
+   ("npc", "En Raadsheer Gouddraad vliegt vaak weg. Heel vaak. Verhoor hem daarna, bij de bank op de markt.")],
+  "Havenmeester Windvaan, het nachtlogboek, en Raadsheer Gouddraad bij de bank.",
+  [("npc", "Gouddraad bezoekt zijn moeder. Wat een lieve penningmeester. Die kunnen we van de lijst halen."),
+   ("npc", "Maar het zegel van de Kanselarij... op een stiekeme boeking naar het oosten. Over de Wolkenzee. Waar niemand heen vliegt."),
+   ("npc", "Het staat op het bewijsbord. Mijn snor trilt. Dat is een goed teken.")],
+  munten=14000, lv=57, na=[HQ[1]],
+  praat={"z5_havenmeester": [
+      ("npc", "Het nachtlogboek? Natuurlijk. Alles staat erin. Wie, wanneer, waarheen. Het ligt op de balie."),
+      ("npc", "Al is er één boeking die ik nooit snapte. Elke donderdagnacht. Naar het oosten, over de Wolkenzee. Daar wil niemand heen. Kijk zelf maar.")]})
 
 # ===== job advancement 3 at class level 58 (U-SPECS, ronde 4): at the end of Hoogvads, after the finale ======================
 # Kapitein Veerkracht of the Wolkwacht Academie holds the ceremony (klassen.Advancement step 3; the crystal touch of
@@ -664,7 +660,7 @@ for _k, _naam in (("knuffelridder", "Knuffelridder"), ("pluisjager", "Pluisjager
       f"Level 58 als {_naam}, en dan naar Kapitein Veerkracht op het oefenplein van de Academie.",
       [("npc", "Wolkwacht, gééf acht! Voor de held van Hoogvads: de hoogste titel van De Knuffelorde!"),
        ("npc", "Je specialisatie is nu op zijn sterkst. Zeg maar Veer. Nee, zeg maar 'Kapitein'. Nee, toch Veer.")],
-      munten=25000, loot="episch", lv=56, klasse=_k, na=[HQ[8]], actie_klaar=f"advancement:{_k}:3")
+      munten=25000, loot="episch", lv=56, klasse=_k, na=[HQ[4]], actie_klaar=f"advancement:{_k}:3")
 
 # ===== side quests (11): city life, refugees, university research, academy trials ===========================================
 Q("z5_s01_bessen", "zij", "z5_kok", "Een kom voor iedereen",
@@ -675,7 +671,7 @@ Q("z5_s01_bessen", "zij", "z5_kok", "Een kom voor iedereen",
    ("npc", "Ze groeien in het Staartpark en in de Ooggaarde. Pluk er acht, dan krijgt iedereen een roze kom.")],
   "Acht wolkbessen uit het Staartpark en de Ooggaarde.",
   [("npc", "Kijk eens hoe roze! Grijsje lacht. Grijsje lachte nog nooit. Dank je wel, ridder.")],
-  munten=6000, lv=56, na=[HQ[3]])
+  munten=6000, lv=56, na=[SOEP])
 Q("z5_s02_flap", "zij", "z5_pluisje", "Pluisje's knuffel",
   "Pluisje is haar knuffelkonijn Flap kwijt. Ze was in de kathedraal om naar het licht te kijken.",
   [D("gebied", "poi:z5_flap", 1, "Zoek knuffelkonijn Flap achter het beeld van de Eerste Knuffel, achterin de Ordekathedraal", plek="poi:z5_flap"),
@@ -696,7 +692,7 @@ Q("z5_s03_brieven", "zij", "z5_grauwsnor", "Brieven naar huis",
    ("npc", "Ze zit hier vlakbij, maar ze leest liever post dan dat ze naar haar opa luistert. Kinderen.")],
   "Havenmeester Windvaan, Zuster Zachtzang en Pluisje.",
   [("npc", "Alle drie bezorgd? Dan ben jij de snelste postguh van de walvis. Mijn snor wordt er roze van. Kijk. Een beetje.")],
-  munten=6000, lv=57, na=[HQ[3]], start_items=[(item("brieven"), 3)],
+  munten=6000, lv=57, na=[SOEP], start_items=[(item("brieven"), 3)],
   praat={"z5_havenmeester": [("npc", "Een brief naar het oosten? Die gaat mee met het volgende schip. Dat beloof ik.")],
          "z5_zuster": [("npc", "Een brief voor het avondlied? We zingen hem vanavond. Iedereen in de kathedraal denkt dan even aan het oosten.")],
          "z5_pluisje": [("npc", "Een briefje van opa! 'Lief Pluisje, eet je soep op en knuffel Flap.' Dat doe ik al. Allebei.")]})
@@ -720,7 +716,7 @@ Q("z5_s05_adem", "zij", "z5_professor", "De adem van Moeder Wolkwal",
    ("npc", "Ga bij elk spuitgat staan en luister. Een gezonde wolkwal zucht als een kussen dat je opschudt.")],
   "Drie spuitgaten, tussen de kathedraal en de Ooggaarde.",
   [("npc", "Ze zucht als een kussen? Allemaal? Goed zo. Gezond en tevreden. Net als ik na een dutje.")],
-  munten=7000, lv=58, na=[HQ[8]])
+  munten=7000, lv=58, na=[HQ[4]])
 Q("z5_s06_parcours", "zij", "z5_veerkracht", "Proef van de Wolkwacht: het Wolkenparcours",
   "Elke kadet van de Wolkwacht rent het Wolkenparcours: vier palen op het oefenplein. Kapitein Veerkracht wil zien of jij het kunt.",
   [D("gebied", "poi:z5_parcours_1", 1, "Ren naar de eerste paal, noordwest op het oefenplein van de Academie", plek="poi:z5_parcours_1"),
@@ -730,7 +726,7 @@ Q("z5_s06_parcours", "zij", "z5_veerkracht", "Proef van de Wolkwacht: het Wolken
   [("npc", "De eerste proef van de Wolkwacht: het Wolkenparcours. Vier palen, in volgorde. Klaar? Af!")],
   "Vier palen op het oefenplein, in volgorde.",
   [("npc", "Prachtig! Sneller dan Donsveer, en die rent alsof er een koekje aan de finish ligt.")],
-  munten=6000, lv=57, na=[HQ[2]])
+  munten=6000, lv=57, na=[HQ[1]])
 Q("z5_s07_kadet", "zij", "z5_veerkracht", "Proef van de Wolkwacht: de verdwaalde kadet",
   "Kadet Dons is weer verdwaald. Hij staat op een pier van de Luchthaven. Breng hem terug naar de Academie.",
   [D("escorte", "z5_kadet_dons", 1, "Haal Kadet Dons op van de westelijke pier van de Luchthaven en breng hem naar het oefenplein van de Academie",
@@ -783,7 +779,7 @@ Q("z5_s11_knuffellied", "zij", "z5_zuster", "Het lied van de Eerste Knuffel",
   "Het noordelijke en zuidelijke roosvenster, en de Eerste Knuffel.",
   [("npc", "Je hebt het gezien, hè? Het licht valt precies op het beeld. Alsof de zon zelf iemand knuffelt."),
    ("npc", "Zo begon de Orde. Met één knuffel. En toen nog een. Zo groeit vads.")],
-  munten=7000, lv=59, na=[HQ[8]])
+  munten=7000, lv=59, na=[HQ[4]])
 
 # ===== quest xp (the same curve as z3 Z3Xp: a main step = 45 % of a level, a side quest = 18 %; lv up to 60) ===============
 def z5xp(lv, hoofd):
@@ -822,7 +818,8 @@ GIDS = {
                     "noorden, de Academie van de Wolkwacht in het zuiden, het Staartpark helemaal oostelijk en de Ooggaarde westelijk."),
     "z5_speuren": ("Speuren", "In 'Verraad in de stad' ben je speurder. Verhoor verdachten (kies je vragen goed: één vraag levert een spoor op), "
                    "zoek sporen op de plekken die de tracker aanwijst, en kijk op het bewijsbord: bij Inspecteur Snuffelaar in de Raadszaal of "
-                   "met je Speurdersboekje (rechtsklik). Een verkeerde beschuldiging kost niks: het bord legt uit waarom het niet klopt."),
+                   "met je Speurdersboekje (rechtsklik). Een verkeerde beschuldiging kost niks: het bord legt uit waarom het niet klopt. "
+                   "Extra sporen? Inspecteur Snuffelaar heeft twee zijquests: de Grote Soepkeuken en het nachtlogboek van de Luchthaven."),
     "z5_soepkeuken": ("De Grote Soepkeuken", "In de Grote Soepkeuken eten de Uitgevadsten weer vads: magere guhs die uit het oosten zijn gevlucht. "
                       "Hoe verder het verhaal komt, hoe voller en vrolijker ze worden. Help Kok Pollepel, en luister naar hun verhalen."),
     "z5_ambachten": ("Het Ambachtsgilde", "Hoogvads is de hoofdstad van alle ambachten. In het Ambachtsgilde naast de universiteit staan de "
@@ -838,6 +835,9 @@ TIPS = {
 OVERIG = {
     # roles + travel
     P + "optie.rol.luchtschip_z5": "Waar vliegen we heen?",
+    # 1.11 revamp: the login message of npc.HoofdlijnMigratie (only for players whose zone-5/6 progress moved)
+    P + "migratie_111": "Het verhaal van Hoogvads en het Zijdeland is korter en vlotter geworden: vijf hoofdstappen per zone. Je voortgang "
+                        "is meegenomen. Niets is kwijt, en wat je al verdiend hebt, krijg je niet dubbel.",
     P + "optie.rol.z5_bewijsbord": "Laat het bewijsbord zien",
     P + "optie.rol.z5_vitrine": "Wat staat er in de vitrine?",
     P + "optie.rol.ambacht_gilde": "Wat is het Ambachtsgilde?",
@@ -868,10 +868,13 @@ OVERIG = {
     Z + "bord.verdachten": "De verdachten:%s",
     Z + "bord.vrij": "vrijgepleit",
     Z + "bord.onbekend": "???",
-    Z + "bord.zeker": "Drie sporen wijzen dezelfde kant op: een staart, het zegel van de Kanselarij, en een zwak voor rijpe kaas.",
+    Z + "bord.zeker": "Drie sporen wijzen dezelfde kant op: lange grijze haartjes, een pootjesstempel met kussentjes, en een zwak voor rijpe kaas.",
+    Z + "bord.extra": "En de extra sporen bevestigen het: een staart onder een lange cape, en het zegel van de Kanselarij.",
+    Z + "bord.extra.een": "Een extra spoor wijst ook die kant op: %s.",
     Z + "bord.nog_niet": "Nog te weinig bewijs om iemand aan te wijzen. Speur verder!",
     Z + "bord.optie.verder": "Verder speuren",
     Z + "bord.fout": "Inspecteur Snuffelaar schudt zijn hoofd. \"Nee nee. Kijk naar het bewijs: %s\"",
+    Z + "bord.fout.algemeen": "Inspecteur Snuffelaar schudt zijn hoofd. \"Nee nee. Dat is een guh met gewoon guh-pluis. Geen grijze haartjes, geen kussentjes. Wie griste die rijpe kaas uit je poot?\"",
     Z + "bord.juist.0": "Je wijst naar Kanselier Zachtpels. Het wordt stil in de Raadszaal. Heel stil.",
     Z + "bord.juist.1": "\"Ik? Ik? Maar ik deel altijd koekjes uit!\" Zijn staart zwiept onder zijn cape. Iedereen ziet het.",
     Z + "bewijs.gevonden": "Nieuw spoor in je Speurdersboekje: %s (%s/%s)",
@@ -1056,12 +1059,20 @@ _PLEK_SOORTEN = ("npc:", "poi:", "gebied:", "baas:")
 # are a small extra so main+side stays near the band; the level cap 70 falls in the last part of zone 6). Computed with
 # tools/vadsrijk/xpbalans.py (see XP_BALANS.md, round X); only the xp of these quests changes.
 X_ZONE1_XP = {
-    "z5_hq01_stad": 4600, "z5_hq02_verraad": 4700, "z5_hq03_mol": 6200, "z5_hq04_soep": 4850, "z5_hq05_logboek": 10150,
-    "z5_hq06_verhoren": 5000, "z5_hq07_bewijsbord": 10450, "z5_hq08_wolkwaldroom": 5100, "z5_hq09_slaaplied": 5100, "z5_hq10_stormrand": 5250,
     "z5_s01_bessen": 790, "z5_s02_flap": 790, "z5_s03_brieven": 810, "z5_s04_oog": 810, "z5_s05_adem": 830,
     "z5_s06_parcours": 810, "z5_s07_kadet": 830, "z5_s08_markt": 790, "z5_s09_bloesem": 810, "z5_s10_wol": 830,
     "z5_s11_knuffellied": 850,
+    # 1.11 revamp: the old main steps 4 + 5 are side quests now (a bit more than a normal side quest: they are longer; side xp has no
+    # x0.5 main-story factor in Beloningen)
+    "z5_hq04_soep": 1700, "z5_hq05_logboek": 1700,
 }
+
+# 1.11 revamp: the 5 main steps, FINAL xp (the 1101 factor below is not applied to these). Sum 39920 = the sum of the 10 old steps
+# (2990+3060+4030+3150+6600+3250+6790+3320+3320+3410), so the main line still brings you from 55 to 60 (xpbalans.py).
+# Each merged step pays at least what its two old steps paid together (hq02+03 7090, hq06+07 10040, hq09+10 6730), so a player whose
+# progress was migrated halfway (HoofdlijnMigratie: minus the part already paid) never ends up with less than before.
+REVAMP_HOOFD_XP = {"z5_hq01_stad": 6000, "z5_hq03_mol": 9500, "z5_hq07_bewijsbord": 12500, "z5_hq08_wolkwaldroom": 5000,
+                   "z5_hq10_stormrand": 6920}
 
 # 1101-balans: every zone-5 main ("hoofd") quest gets x0.65 on top of X_ZONE1_XP, rounded to 10; side, mount and class
 # quests keep their xp.
@@ -1074,7 +1085,9 @@ def quests_json():
         if _q["id"] in X_ZONE1_XP:
             _q["beloning"]["xp"] = X_ZONE1_XP[_q["id"]]
     for _q in QUESTS:   # 1101-balans: the factor above
-        if _q["soort"] == "hoofd":
+        if _q["id"] in REVAMP_HOOFD_XP:   # (1.11 revamp: final numbers)
+            _q["beloning"]["xp"] = REVAMP_HOOFD_XP[_q["id"]]
+        elif _q["soort"] == "hoofd":
             basis = _BALANS_1101_BASIS.setdefault(_q["id"], _q["beloning"]["xp"])
             _q["beloning"]["xp"] = int(basis * BALANS_1101_HOOFD / 10 + 0.5) * 10
     npc_ids, poi_ids, gebied_ids, baas_ids = _java_ids()
@@ -1126,9 +1139,11 @@ def speurwerk_json():
     for id, (npc, _r, vrij) in VERDACHTEN.items():
         assert npc in NPCS and (vrij is None or vrij in alle)
     assert sum(1 for x in VERDACHTEN.values() if x[2] is None) == 1, "exactly one traitor"
+    assert set(ZEKER) <= alle and set(EXTRA) <= alle and not set(ZEKER) & set(EXTRA)
     return {"_": "generated by tools/features/vadsrijk_t_z5verhaal.py; do not edit",
             "bewijs": list(BEWIJS),
             "zeker": ZEKER,
+            "extra": EXTRA,
             "verdachten": {id: {"npc": npc, "vrij": vrij or ""} for id, (npc, _r, vrij) in VERDACHTEN.items()},
             "verhoren": {id: {"npc": v["npc"], "bewijs": v["bewijs"], "sleutel": v["sleutel"], "intro": [w for w, _x in v["intro"]],
                               "vragen": [[w for w, _x in antw] for _vr, antw in v["vragen"]]} for id, v in VERHOREN.items()}}

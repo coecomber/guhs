@@ -48,7 +48,8 @@ public class Z5VerhaalGameTests {
         Language t = Language.getInstance();
         List<Quest> z5 = z5();
         long hoofd = z5.stream().filter(Quest::hoofd).count(), zij = z5.stream().filter(q -> q.soort() == Quest.Soort.ZIJ).count();
-        helper.assertTrue(hoofd == 12 && zij >= 10, "zone 5: 12 main (1.10.4: + 2 craft steps) and ~10 side quests: " + hoofd + "/" + zij);
+        helper.assertTrue(hoofd == 7 && zij >= 12, "zone 5: 5 main (1.11 revamp) + 2 craft steps, and the side quests (with Soepkeuken + Logboek): "
+                + hoofd + "/" + zij);
         helper.assertTrue(Quests.van("hq01_welkom") != null && Quests.van("z3_hq01_boom") != null, "zones 1-3 still load");
         List<Quest> alle = new ArrayList<>(Quests.alle().values());
         helper.assertTrue(alle.indexOf(Quests.van(Z5Haken.HQ01)) > alle.indexOf(Quests.van("z4_hq07_opstijgpier")), "zone 5 comes after zone 4 in the questlog");   // (T-INT)
@@ -127,7 +128,8 @@ public class Z5VerhaalGameTests {
             inl.discard();
         }
         helper.assertTrue(Z5VerhaalApi.zone5Klaar(p), "the lullaby set zone5_klaar");
-        helper.assertTrue(Z5Speurwerk.aantal(p) == 10, "all 10 clues in the Speurdersboekje: " + Z5Speurwerk.aantal(p));
+        helper.assertTrue(Z5Speurwerk.ZEKER.stream().allMatch(b -> Z5Speurwerk.heeft(p, b)) && Z5Speurwerk.aantal(p) >= 6,
+                "the main line finds the 3 sure clues (6 in all; the other 4 are in the side quests): " + Z5Speurwerk.aantal(p));
         helper.assertTrue(Questlog.map(p, "z5_brieven").getBooleanOr("ringvinger", false), "the Grauwe brief to the Ringvinger");
         helper.assertTrue(Z5VerhaalApi.ontmaskerd(p), "the spy was unmasked");
         schoon(p);
@@ -138,7 +140,7 @@ public class Z5VerhaalGameTests {
     public static void finaleHaak(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
         schoon(p);
-        Z5VerhaalRegistry.naarStap(p, 8);
+        Z5VerhaalRegistry.naarStap(p, 4);   // (1.11 revamp: De Wolkwaldroom is main step 4)
         NpcApi.meld(p, "z5_spion", "x");   // (noise: nothing)
         Quest q = Quests.van(Z5Haken.HQ08);
         Questlog.tel(p, Quest.Doel.Type.GEBIED, d -> d == q.doelen().get(0), 1);
@@ -236,7 +238,8 @@ public class Z5VerhaalGameTests {
                 Praat.vergeet(p);
             }
             case "z5_beschuldigd" -> {
-                helper.assertTrue(!Z5Speurwerk.beschuldig(p, null, "gouddraad") && !Questlog.doelKlaar(p, q, 0), "a wrong accusation counts nothing");
+                helper.assertTrue(!Z5Speurwerk.beschuldig(p, null, "gouddraad") && !Questlog.doelKlaar(p, q, q.doelen().indexOf(d)),
+                        "a wrong accusation counts nothing");
                 helper.assertTrue(Z5Speurwerk.beschuldig(p, null, "zachtpels"), "the Chancellor is the traitor");
                 Praat.vergeet(p);
             }

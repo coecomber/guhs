@@ -59,9 +59,14 @@ import nl.juiced.guhs.quest.GuhAdvancements;
 public final class Z5Haken {
     public static final String KNUFFELS = "z5_knuffels", SCHATTEN = "z5_schatten", BESSEN = "z5_bessen", BOLLEN = "z5_bollen", SOEP = "z5_soep",
             GEGEVEN = "z5_gegeven";
-    public static final String HQ01 = "z5_hq01_stad", HQ02 = "z5_hq02_verraad", HQ03 = "z5_hq03_mol", HQ04 = "z5_hq04_soep", HQ05 = "z5_hq05_logboek",
-            HQ06 = "z5_hq06_verhoren", HQ07 = "z5_hq07_bewijsbord", HQ08 = "z5_hq08_wolkwaldroom", HQ09 = "z5_hq09_slaaplied", HQ10 = "z5_hq10_stormrand";
-    public static final List<String> HOOFD = List.of(HQ01, HQ02, HQ03, HQ04, HQ05, HQ06, HQ07, HQ08, HQ09, HQ10);
+    /**
+     * 1.11 revamp: the 5 main steps (a merged step keeps the id of the last old quest in it): 1 hq01 Aankomst, 2 hq03 Verraad + de mol
+     * (was hq02 + hq03), 3 hq07 Verhoren + bewijsbord (was hq06 + hq07), 4 hq08 De Wolkwaldroom, 5 hq10 Slaaplied + sterren in het
+     * oosten (was hq09 + hq10). HQ04 (Soepkeuken) and HQ05 (Logboek) are side quests now (extra clues). Old progress: npc.HoofdlijnMigratie.
+     */
+    public static final String HQ01 = "z5_hq01_stad", HQ03 = "z5_hq03_mol", HQ04 = "z5_hq04_soep", HQ05 = "z5_hq05_logboek",
+            HQ07 = "z5_hq07_bewijsbord", HQ08 = "z5_hq08_wolkwaldroom", HQ10 = "z5_hq10_stormrand";
+    public static final List<String> HOOFD = List.of(HQ01, HQ03, HQ07, HQ08, HQ10);
 
     private Z5Haken() {
     }
@@ -90,6 +95,39 @@ public final class Z5Haken {
     static boolean doelKlaar(ServerPlayer p, String quest, int i) {
         Quest q = Quests.van(quest);
         return q != null && i < q.doelen().size() && Questlog.doelKlaar(p, q, i);
+    }
+
+    /** 1.11 revamp: the objective with this doel ("soort:waarde") of the quest done? (merged steps moved the indices) */
+    static boolean doelKlaar(ServerPlayer p, String quest, String doel) {
+        Quest q = Quests.van(quest);
+        if (q == null) {
+            return false;
+        }
+        for (int i = 0; i < q.doelen().size(); i++) {
+            if (q.doelen().get(i).doel().equals(doel)) {
+                return Questlog.doelKlaar(p, q, i);
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 1.11 revamp: like {@link #wachtOp} but EVERY earlier objective must be done, interrogations too (the accusation of step 3 comes
+     * after both interrogations of the same quest).
+     */
+    static boolean wachtOpStreng(ServerPlayer p, String doel) {
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                boolean klaar = Questlog.doelKlaar(p, q, i);
+                if (!klaar && q.doelen().get(i).doel().equals(doel)) {
+                    return true;
+                }
+                if (!klaar) {
+                    break;
+                }
+            }
+        }
+        return false;
     }
 
     /**
@@ -140,9 +178,9 @@ public final class Z5Haken {
             return false;
         }
         if (id.equals("z5_inspecteur") && wachtOp(p, "z5:inspecteur")) {
-            // hq02: the first meeting (he is also the hand-in NPC, so the shared "talk to" lines would be skipped)
+            // step 2 (hq03): the first meeting (he is also the hand-in NPC, so the shared "talk to" lines would be skipped)
             NpcApi.meld(p, "z5", "inspecteur");
-            Quest q = Quests.van(HQ02);
+            Quest q = Quests.van(HQ03);
             List<String> sprekers = q == null ? null : q.praat().get(id);
             if (sprekers != null) {
                 Praat.scene(p, Z5Verhaal.SLEUTEL, QuestMotor.regels(p, g, sprekers, q.sleutel() + ".praat." + id + "."));
@@ -169,7 +207,7 @@ public final class Z5Haken {
         return false;
     }
 
-    /** z5_hq04: a bowl of soup for one of the four refugees in the queue (once each). */
+    /** z5_hq04 (side quest since 1.11): a bowl of soup for one of the four refugees in the queue (once each). */
     static void soep(ServerPlayer p, RijkGuh g) {
         CompoundTag m = Questlog.map(p, SOEP);
         if (m.getBooleanOr(g.npcId(), false)) {
@@ -330,13 +368,13 @@ public final class Z5Haken {
                 sl.sendParticles(p, ParticleTypes.CLOUD, true, true, c.x, c.y + 2, c.z, 30, 0.8, 3, 0.8, 0.05);
             }
             case "z5_ooggaarde_balkon" -> {
-                if (actief(p, HQ09)) {
+                if (wachtOp(p, "z5:wolkwal_wakker")) {   // (step 5, hq10)
                     Z5Verhaal.ontwaken(p);
                 }
             }
             case "z5_kanselarij" -> Z5Verhaal.brief(p);
             case "z5_pier_oost" -> {
-                if (actief(p, HQ10)) {
+                if (wachtOp(p, "z5:cliffhanger")) {
                     Z5Verhaal.cliffhanger(p);
                 }
             }
@@ -372,12 +410,12 @@ public final class Z5Haken {
         if (actief(p, HQ01) && !doelKlaar(p, HQ01, 0) && Z5VerhaalPlekken.zone5(p.getX(), p.getY(), p.getZ())) {
             NpcApi.meld(p, "z5", "aangekomen");
         }
-        // hq04: the memory follows Mientje's interrogation
+        // hq04 (side quest): the memory follows Mientje's interrogation
         if (wachtOp(p, "z5:herinnering") && doelKlaar(p, HQ04, 2) && !Spelers.data(p).gezien.contains("npc:z5_herinnering") && !Praat.bezig(p)) {
             Z5Verhaal.herinnering(p);
             return;
         }
-        // hq07: the accusation counted but the board was closed another way: the unmasking still comes
+        // step 3 (hq07): the accusation counted but the board was closed another way: the unmasking still comes
         if (wachtOp(p, "z5:ontmaskerd") && !Praat.bezig(p)) {
             Z5Verhaal.ontmasker(p);
             return;
@@ -386,7 +424,7 @@ public final class Z5Haken {
         if (actief(p, HQ08) && doelKlaar(p, HQ08, 0) && !Z5Finale.bezig(p) && NpcHaken.bij(p, Z5VerhaalPlekken.SPUITGAT, 8, 8)) {
             Z5Finale.start(p);
         }
-        // hq09 / hq10: back at the spot after a cut-short scene
+        // step 5 (hq10): back at the spot after a cut-short scene
         if (wachtOp(p, "z5:wolkwal_wakker") && NpcHaken.bij(p, Z5VerhaalPlekken.BALKON_OOG, 6, 6)) {
             Z5Verhaal.ontwaken(p);
         }

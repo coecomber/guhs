@@ -77,7 +77,7 @@
   "vadsrijk.z5verhaal.bord.sporen": "Clues found: %s of %s.%s",
   "vadsrijk.z5verhaal.bord.verdachten": "The suspects:%s",
   "vadsrijk.z5verhaal.bord.vrij": "cleared",
-  "vadsrijk.z5verhaal.bord.zeker": "Three clues point the same way: a tail, the Chancellery seal, and a soft spot for ripe cheese.",
+  "vadsrijk.z5verhaal.bord.zeker": "Three clues point the same way: long grey hairs, a paw stamp with pads, and a soft spot for ripe cheese.",
   "vadsrijk.z5verhaal.brief.0": "In the drawer of Silvertail's desk lies a gray envelope with a seal: a ring.",
   "vadsrijk.z5verhaal.brief.1": "\"To the Ring Finger, Duchess Ringaling, The Star-Snuffing Tower, the Silklands. Madam. The whale is nearly ripe. The little lantern is yours. Your servant, S.\"",
   "vadsrijk.z5verhaal.brief.2": "On the back, in different handwriting, very small: \"Excellent. I want ALL the lanterns. - R.\"",
@@ -337,5 +337,8 @@
   "vadsrijk.z5wezens.zs.ventielen_eerst": "He's holding on tight: turn the gray gas valves shut first!",
   "vadsrijk.z5wezens.zs.vermom": "Find me if you can, knight. I am everyone and no one.",
   "vadsrijk.z5wezens.zs.weg": "The Ring Finger... will... not be pleased...",
-  "vadsrijk.z5wezens.zs.welke": "Five Cloud Watchers... which one is him? (silver glint by the tail)"
+  "vadsrijk.z5wezens.zs.welke": "Five Cloud Watchers... which one is him? (silver glint by the tail)",
+  "vadsrijk.z5verhaal.bord.extra": "And the extra clues confirm it: a tail under a long cape, and the seal of the Chancellery.",
+  "vadsrijk.z5verhaal.bord.extra.een": "An extra clue points the same way: %s.",
+  "vadsrijk.z5verhaal.bord.fout.algemeen": "Inspector Snoop shakes his head. \"No, no. That's a guh with ordinary guh fluff. No grey hairs, no pads. Who snatched that ripe cheese out of your paw?\""
 }
