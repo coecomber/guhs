@@ -40,6 +40,28 @@ public final class Bouwwerken {
     static final BlockState LAMP_UIT = Blocks.WAXED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, false);
     static final BlockState LAMP_AAN = Blocks.WAXED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true);
 
+    // ---- deco blocks of the Vadswatt deco slice (guhs_vw_tools/DECO_IDS.md), looked up by id with a vanilla stand-in -----------
+
+    /** A block of the deco slice by id (its default state), or the stand-in when this build does not have it. */
+    static BlockState deco(String id, BlockState reserve) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(nl.juiced.guhs.Guhs.id(id))
+                .map(Block::defaultBlockState).orElse(reserve);
+    }
+
+    /** Sets a property by name when the state has it (for deco blocks we do not compile against). */
+    static BlockState met(BlockState s, String naam, String waarde) {
+        for (var p : s.getProperties()) {
+            if (p.getName().equals(naam)) {
+                return metWaarde(s, p, waarde);
+            }
+        }
+        return s;
+    }
+
+    private static <T extends Comparable<T>> BlockState metWaarde(BlockState s, net.minecraft.world.level.block.state.properties.Property<T> p, String w) {
+        return p.getValue(w).map(v -> s.setValue(p, v)).orElse(s);
+    }
+
     // ---- shared measurements (render space: origin = bottom centre of the anchor block) ----------------------------------------
     /** Zonnekroon: the mirror spots (block offsets), the head height, the crown height. */
     public static final List<int[]> SPIEGELS = spiegels();
@@ -111,8 +133,10 @@ public final class Bouwwerken {
     }
 
     private static void raderkade(Voxels v) {
-        // the axle from the hub back (-z) into the generator house behind the quay wall, with a gold bearing on the wall
-        v.blok(0, 5, -2, 0, 5, -6, CUB);
+        // the axle from the hub back (-z) into the generator house behind the quay wall: a glowing pipe (deco Gloeibuis) with a
+        // gold bearing on the wall
+        BlockState buis = met(met(deco("vw_gloeibuis", CUB), "north", "true"), "south", "true");
+        v.blok(0, 5, -2, 0, 5, -6, buis);
         v.blok(-1, 4, -5, 1, 6, -5, GOUD);
     }
 
@@ -153,7 +177,7 @@ public final class Bouwwerken {
             }
         }
         v.blok(-1, top, -1, 1, top + 1, 1, GOUD);
-        v.zet(0, top + 2, 0, STAAF);
+        v.zet(0, top + 2, 0, deco("vw_teslabol", STAAF));   // (the deco Teslabol under the crown)
         // the glass storage globe at the foot, on a copper ring, with a pipe to the tower
         v.ringY(0, 0, 6.5, 0.5, 1.4, 2.9, CUB);
         v.bol(6.5, 3.4, 0.5, 2.8, 1.9, GLAS);
