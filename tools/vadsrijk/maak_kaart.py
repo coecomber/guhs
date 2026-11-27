@@ -66,7 +66,7 @@ def main():
     sys.path.insert(0, HIER)
     import overgang                             # U-OVERGANG: zone edges onto the shared open sea (floor, floor block, clouds)
     overgang.main()
-    if a.zone in ("6", "vasteland", "alle") and not a.alleen:   # 1.11 continent: zone 6's north/east/south ring into the mainland
+    if a.zone in ("6", "7", "vasteland", "alle") and not a.alleen:   # 1.11 continent: zone 6 + 7 outer rings into the mainland
         subprocess.run([sys.executable, os.path.join(HIER, "vasteland", "meng_vl.py")], cwd=ROOT, check=True)
     sys.path.insert(0, os.path.join(HIER, "stadsleven"))   # U-LEVEN-STAD: a pink playground in every hub town (before the
     import speeltuin                                         # connection pass: its fences come out connected)

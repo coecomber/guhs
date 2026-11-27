@@ -2,13 +2,13 @@
 
 ## 1. Holes
 
-- mainland tiles: 2343; columns without any block (and no water): **0**
+- mainland tiles: 2382; columns without any block (and no water): **0**
 
 ## 2. Seams (land columns, |top step| across an edge)
 
-- zone 6: noord: 986 land, max 3, >2: 2, mean 0.05; zuid: 994 land, max 1, >2: 0, mean 0.13; west: no land; oost: 768 land, max 1, >2: 0, mean 0.14
-- zone 7: noord: no land; zuid: 941 land, max 3, >2: 1, mean 0.02; west: 864 land, max 0, >2: 0, mean 0.00; oost: 867 land, max 3, >2: 5, mean 0.05
-- every tile edge (land): steps > 2: 3443 of 302515 (inside tiles: 1.82 % of the x-steps are > 2)
+- zone 6: noord: 1004 land, max 4, >2: 7, mean 0.11; zuid: 987 land, max 1, >2: 0, mean 0.13; west: 199 land, max 3, >2: 1, mean 0.24; oost: 768 land, max 1, >2: 0, mean 0.14
+- zone 7: noord: 425 land, max 2, >2: 0, mean 0.18; zuid: 941 land, max 3, >2: 1, mean 0.03; west: 832 land, max 3, >2: 3, mean 0.26; oost: 896 land, max 3, >2: 4, mean 0.05
+- every tile edge (land): steps > 2: 3526 of 306083 (inside tiles: 1.80 % of the x-steps are > 2)
 
 ## 3. Routes (roads, bridges, tunnels, pass)
 
@@ -22,27 +22,36 @@
 | vadswatt_b (weg) | 1111 | 1111 | 0 | 0 | 0.00 at None |
 | pas_no (pas) | 829 | 829 | 0 | 1 | 1.00 at (5181, -1756) |
 | vadswatt_c (weg) | 1038 | 1038 | 0 | 0 | 0.00 at None |
-| b_keizer (weg) | 764 | 764 | 0 | 2 | 1.00 at (5978, -2473) |
-| c_keizer (weg) | 638 | 638 | 0 | 2 | 1.00 at (5571, -3204) |
+| b_keizer (weg) | 764 | 764 | 0 | 1 | 1.00 at (5978, -2473) |
+| c_keizer (weg) | 638 | 638 | 0 | 0 | 0.00 at None |
 | s_b (weg) | 1163 | 1163 | 0 | 0 | 0.00 at None |
 
 ## 4. Rivers (water at y 62, connected to the open sea)
 
 | river | samples (outside zone boxes) | water | connected |
 |---|---|---|---|
-| De Vadsstroom | 1946 | 1902 | 1946 |
+| De Vadsstroom | 1984 | 1940 | 1983 |
 | Vadswattbeek | 64 | 64 | 64 |
-| Paradijsbeek | 362 | 362 | 362 |
-| Oostbeek | 670 | 670 | 670 |
-| De Zijdebeek | 1140 | 1094 | 1137 |
+| Paradijsbeek | 369 | 369 | 369 |
+| Oostbeek | 654 | 653 | 653 |
+| De Zijdebeek | 1160 | 1103 | 1149 |
+| Saffraanmonding | 37 | 0 | 37 |
 
-- closed water bodies >= 300 columns (lakes/ponds, not rivers): 12305 at ~(3999, -805), 2380 at ~(3779, -1671)
+- closed water bodies >= 300 columns (lakes/ponds, not rivers): 17986 at ~(3612, -1860), 12305 at ~(3999, -805), 2380 at ~(3779, -1671), 1218 at ~(3326, -1124), 1099 at ~(4721, -3527), 646 at ~(3452, -1703), 543 at ~(6028, -3919)
+- straight water edges > 40 blocks (coast/river/canal, land side + water side): **7**
+  - 134 blocks, water noord, (3894, -1658) .. (4028, -1658)
+  - 88 blocks, water noord, (3850, -2466) .. (3938, -2466)
+  - 85 blocks, water noord, (4102, -1654) .. (4187, -1654)
+  - 51 blocks, water oost, (3580, -2024) .. (3580, -1973)
+  - 49 blocks, water west, (5472, -3052) .. (5472, -3003)
+  - 41 blocks, water oost, (3663, -1716) .. (3663, -1675)
+  - 41 blocks, water noord, (5194, -2685) .. (5235, -2685)
 
 ## 5. The paradise ring + the Keizer wall
 
 - ring columns between the cliffs (every 2nd block): 126237, in a tunnel/pass corridor: 2346, LOW (< 112) outside the corridors: **0**
 - ring lowest top outside corridors: 141
-- Keizer wall: 1716 outline points on land, wall lower than the ground 12 blocks outside + 20: **0**
+- Keizer wall: 1704 outline points on land, wall lower than the ground 12 blocks outside + 20: **0**
 
 ## 6. Barrier shapes (Python mirror of VastelandVorm)
 

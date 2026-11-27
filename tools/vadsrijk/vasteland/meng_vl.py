@@ -35,7 +35,7 @@ import zeenaad as ZN  # noqa: E402
 
 T, HOOG, ZEE = 64, 320, 62
 BAND = 88
-ORIG = os.path.join(PL.CACHE, "vasteland_z6_orig")
+ORIG = os.path.join(PL.CACHE, "vasteland_zone_orig")
 UIT = OG.UIT
 NATUUR = {"minecraft:white_terracotta", "minecraft:pink_terracotta", "minecraft:magenta_terracotta", "minecraft:orange_terracotta",
           "minecraft:light_blue_terracotta", "guhs:roze_zand", "guhs:rozenzandsteen", "minecraft:mud", "minecraft:grass_block",
@@ -44,29 +44,51 @@ NATUUR = {"minecraft:white_terracotta", "minecraft:pink_terracotta", "minecraft:
           "minecraft:coarse_dirt", "minecraft:clay"}
 PLANT = {"minecraft:short_grass", "minecraft:short_dry_grass", "minecraft:tall_dry_grass", "minecraft:dead_bush", "minecraft:allium",
          "minecraft:pink_tulip", "minecraft:orange_tulip", "minecraft:pink_petals", "minecraft:lily_pad", "minecraft:oxeye_daisy",
-         "guhs:roze_guhbloem", "minecraft:seagrass", "minecraft:poppy", "minecraft:dandelion"}
+         "guhs:roze_guhbloem", "minecraft:seagrass", "minecraft:poppy", "minecraft:dandelion", "minecraft:sugar_cane",
+         "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern", "minecraft:cornflower", "minecraft:azure_bluet"}
+HOOG_PLANT = {"minecraft:sugar_cane", "minecraft:tall_grass", "minecraft:large_fern", "minecraft:seagrass", "minecraft:lily_pad"}
 LEEG = {"minecraft:air", "minecraft:cave_air"}
-# zone 6's deep strata (the side walls of its tiles): natural below y 58 (above it these are buildings)
-LAGEN = {"guhs:pleister_perzik", "guhs:pleister_roze", "guhs:roze_marmer"}
+# the zones' deep strata (the side walls of their tiles): natural below y 58 (above it these are buildings)
+LAGEN = {"guhs:pleister_perzik", "guhs:pleister_roze", "guhs:roze_marmer", "minecraft:stone_bricks"}
+LAGEN_TOT = 62
+# per zone: the box, which edges blend into the mainland, the old island moat to fill (zone 6), protected boxes (zone 7's
+# Noordhaven keeps facing open sea) and the straight canal stretch to fill (zone 7's west canal north of the city; the
+# Vadsschroef inlet at z -1770 and the city moat stay)
+ZONEN = {
+    # zone 6: the Roze Kliffen rock (pleister/marmer) is terrain at every height; Rozenkloof (the town in the west cliffs) stays
+    "z6": {"doos": PL.Z6, "randen": ("n", "o", "z", "w"), "gracht": ("n", "o", "z"), "vrij": [(3236, -815, 3510, -640)],
+           "kanaal": None, "rots": {"guhs:pleister_perzik", "guhs:pleister_roze", "guhs:roze_marmer"}},
+    "z7": {"doos": PL.Z7, "randen": ("w", "n"), "gracht": (), "vrij": [(3806, -2600, 3994, -2380), (3556, -2230, 3640, -1601)], "rots": set(),
+           "kanaal": (3558, -2600, 3614, -2230)},
+}
 
 
-def gewicht(X, Z):
-    """1 = zone 6 as it is, 0 = the plan (at the north/east/south box edge)."""
-    x0, z0, x1, z1 = PL.Z6
-    d = np.minimum(np.minimum(Z - z0, z1 - Z), x1 - X)
+def rand_afstand(X, Z, doos, randen):
+    x0, z0, x1, z1 = doos
+    d = np.full(np.shape(X), 1e9)
+    for r in randen:
+        d = np.minimum(d, {"n": Z - z0, "z": z1 - Z, "w": X - x0, "o": x1 - X}[r])
+    return d
+
+
+def gewicht(X, Z, zone):
+    """1 = the zone as it is, 0 = the plan (at the blended box edges)."""
+    cfg = ZONEN[zone]
+    d = rand_afstand(X, Z, cfg["doos"], cfg["randen"])
     d = d * (0.8 + 0.4 * ZN.ruis2(X, Z, 37, 91))                   # an organic band, not a parallel line
     return PL.sstep(d / BAND)
 
 
 def tegels():
-    x0, z0, x1, z1 = PL.Z6
     uit = []
-    for tx in range(x0 // T, x1 // T + 1):
-        for tz in range(z0 // T, z1 // T + 1):
-            bx0, bz0 = tx * T, tz * T
-            d = min(bz0 - z0, z1 - (bz0 + T - 1), x1 - (bx0 + T - 1))
-            if d < BAND * 1.25:
-                uit.append((tx, tz))
+    for zone, cfg in ZONEN.items():
+        x0, z0, x1, z1 = cfg["doos"]
+        for tx in range(x0 // T, x1 // T + 1):
+            for tz in range(z0 // T, z1 // T + 1):
+                bx0, bz0 = tx * T, tz * T
+                d = min({"n": bz0 - z0, "z": z1 - (bz0 + T - 1), "w": bx0 - x0, "o": x1 - (bx0 + T - 1)}[r] for r in cfg["randen"])
+                if d < BAND * 1.25:
+                    uit.append((tx, tz, zone))
     return uit
 
 
@@ -90,7 +112,8 @@ def origineel(tx, tz, staat):
     return org
 
 
-def verwerk(tx, tz, staat, droog=False):
+def verwerk(tx, tz, zone, staat, droog=False):
+    cfg = ZONEN[zone]
     org = origineel(tx, tz, staat)
     if org is None:
         return 0
@@ -104,19 +127,28 @@ def verwerk(tx, tz, staat, droog=False):
     is_leeg = np.array([n in LEEG for n in namen])[gi]
     is_water = np.array([n == "minecraft:water" for n in namen])[gi]
     # natural column: only terrain / water / plants / air, no block entity
-    is_laag = np.array([n in LAGEN for n in namen])[gi] & (np.arange(HOOG)[None, :, None] < 58)
-    vreemd = ~(is_nat | is_plant | is_leeg | is_water | is_laag)
+    is_laag = np.array([n in LAGEN for n in namen])[gi] & (np.arange(HOOG)[None, :, None] < LAGEN_TOT)
+    is_laag |= np.array([n in cfg["rots"] for n in namen])[gi]
+    is_nat = is_nat | np.array([n in cfg["rots"] for n in namen])[gi]
+    X = (tx * T + np.arange(T))[:, None].astype(np.float64) + np.zeros((1, T))
+    Z = (tz * T + np.arange(T))[None, :].astype(np.float64) + np.zeros((T, 1))
+    kanaal = np.zeros((T, T), bool)
+    if cfg["kanaal"]:
+        k0, l0, k1, l1 = cfg["kanaal"]
+        kanaal = (X >= k0) & (X <= k1) & (Z >= l0) & (Z <= l1)
+    is_kade = np.array([n in ("minecraft:cobblestone", "minecraft:mossy_cobblestone") for n in namen])[gi] & kanaal[:, None, :]
+    vreemd = ~(is_nat | is_plant | is_leeg | is_water | is_laag | is_kade)
     natuur = ~vreemd.any(axis=1) & ~Tg.slot
+    for b0, c0, b1, c1 in cfg["vrij"]:
+        natuur &= ~((X >= b0) & (X <= b1) & (Z >= c0) & (Z <= c1))
     yy = np.arange(HOOG)[None, :, None]
-    grond = np.where(is_nat, yy, -1).max(axis=1)                 # top terrain block y (absent below the shell is fine)
+    grond = np.where(is_nat | is_kade, yy, -1).max(axis=1)       # top terrain block y (absent below the shell is fine)
     water = (np.where(is_water, yy, -1).max(axis=1) >= ZEE - 1) & (grond < ZEE)
     top_id = np.take_along_axis(vol, np.clip(grond, 0, HOOG - 1)[:, None, :], axis=1)[:, 0, :]
     onder_id = np.take_along_axis(vol, np.clip(grond - 1, 0, HOOG - 1)[:, None, :], axis=1)[:, 0, :]
     plant_y = np.clip(grond + 1, 0, HOOG - 1)
     plant_id = np.take_along_axis(vol, plant_y[:, None, :], axis=1)[:, 0, :]
-    X = (tx * T + np.arange(T))[:, None].astype(np.float64) + np.zeros((1, T))
-    Z = (tz * T + np.arange(T))[None, :].astype(np.float64) + np.zeros((T, 1))
-    a = gewicht(X, Z)
+    a = gewicht(X, Z, zone)
     if a.min() >= 0.999:
         return 0
     c = PL.kolom(X, Z)
@@ -127,11 +159,12 @@ def verwerk(tx, tz, staat, droog=False):
     Hr = grond.astype(np.float64)
     # zone 6's outer sea strip (its old island moat) counts as low land: the blend makes a coast-less join, no water line.
     # Not at the west (x < 3330: the real west coast stays sea; 3330..3420 fades in)
-    x0, z0, x1, z1 = PL.Z6
-    rand = np.minimum(np.minimum(Z - z0, z1 - Z), x1 - X)
-    gracht = water & (rand < 64)
-    vul = np.clip((X - 3330) / 90.0, 0, 1)
-    Hr = np.where(gracht, Hr + (63 - Hr) * vul, Hr)
+    if cfg["gracht"]:
+        rand = rand_afstand(X, Z, cfg["doos"], cfg["gracht"])
+        gracht = water & (rand < 64)
+        vul = np.clip((X - 3330) / 90.0, 0, 1)
+        Hr = np.where(gracht, Hr + (63 - Hr) * vul, Hr)
+    Hr = np.where(kanaal & water, 64, Hr)          # (zone 7's straight canal north of the city: land)
     Hp = c["h"].astype(np.float64)
     weg = c["weg"] & np.isin(c["soort"], (6, 9)) & (a < 0.97)
     Hn = np.floor(Hp * (1 - a) + Hr * a + 0.5).astype(np.int32)
@@ -150,9 +183,9 @@ def verwerk(tx, tz, staat, droog=False):
             if not natuur[i, k] or a[i, k] >= 0.999:
                 continue
             hn = int(Hn[i, k])
-            if hn == grond[i, k] and a[i, k] > 0.97:
+            if hn == grond[i, k] and a[i, k] > 0.97 and not kanaal[i, k]:
                 continue
-            echt = hs[i, k] < a[i, k] and top_id[i, k] >= 0
+            echt = hs[i, k] < a[i, k] and top_id[i, k] >= 0 and not kanaal[i, k]
             # bottom of the new shell: 4 under the lowest neighbour (8 at the tile edge)
             buren = [Hn[a_, b_] for a_, b_ in ((i - 1, k), (i + 1, k), (i, k - 1), (i, k + 1)) if 0 <= a_ < T and 0 <= b_ < T]
             laag = min(buren + [hn]) - (4 if len(buren) == 4 else 10)
@@ -175,7 +208,7 @@ def verwerk(tx, tz, staat, droog=False):
                 vol[i, hn + 1:ZEE + 1, k] = WATER
             elif not weg[i, k]:
                 p = plant_id[i, k]
-                if echt and p >= 0 and Tg.pal[p][0] in PLANT and Tg.pal[p][0] not in ("minecraft:seagrass", "minecraft:lily_pad"):
+                if echt and p >= 0 and Tg.pal[p][0] in PLANT and Tg.pal[p][0] not in HOOG_PLANT:
                     vol[i, hn + 1, k] = p
                 elif not echt and Tg.pal[top][0] == "minecraft:grass_block":
                     r = ZN.hash01(np.array([X[i, k]]), np.array([Z[i, k]]), 93)[0]
@@ -196,13 +229,18 @@ def main(droog=False):
     st_pad = STAAT
     staat = json.load(open(st_pad, encoding="utf-8")) if os.path.exists(st_pad) else {}
     gewijzigd = []
-    for tx, tz in tegels():
-        n = verwerk(tx, tz, staat, droog)
+    for tx, tz, zone in tegels():
+        n = verwerk(tx, tz, zone, staat, droog)
         if n:
             gewijzigd.append((tx, tz, n))
+        elif f"{tx},{tz}" in staat and not droog:      # nothing to blend any more: put the original back
+            org = os.path.join(ORIG, f"t_{tx}_{tz}.nbt")
+            if os.path.exists(org):
+                shutil.copyfile(org, os.path.join(UIT, f"t_{tx}_{tz}.nbt"))
+            staat.pop(f"{tx},{tz}")
     if not droog:
         json.dump(staat, open(st_pad, "w", encoding="utf-8"), indent=0, sort_keys=True)
-    print(f"meng_vl: {len(gewijzigd)} zone-6 tegels gemengd ({time.time() - t0:.0f} s): "
+    print(f"meng_vl: {len(gewijzigd)} zone-6/7 tegels gemengd ({time.time() - t0:.0f} s): "
           + " ".join(f"{tx},{tz}" for tx, tz, _ in gewijzigd))
     return gewijzigd
 

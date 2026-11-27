@@ -39,7 +39,7 @@ ZEE = 62
 XMIN, XMAX, ZMIN, ZMAX = -1408, 7360, -4480, 1856
 K = 4
 NOISE_SEED = 2611
-VERSIE = 9          # bump when the plan changes (cache key)
+VERSIE = 15         # bump when the plan changes (cache key)
 
 
 def doos(naam):
@@ -82,13 +82,16 @@ SADDLE = 128                       # the NE pass: floor height at the crest
 # (name, full width at the mouth, points, jitter?)
 RIVIEREN = [
     ("De Vadsstroom", 60, [(5650, -3550), (5450, -3000), (5150, -2700), (4750, -2560), (4565, -2200), (4528, -1820),
-                           (4520, -1650), (4492, -1558), (4380, -1515), (4250, -1480), (3900, -1390), (3560, -1390),
-                           (3330, -1380), (3180, -1380)]),
+                           (4520, -1650), (4492, -1558), (4380, -1515), (4250, -1480), (4080, -1420), (3900, -1392),
+                           (3770, -1345), (3650, -1408), (3530, -1350), (3420, -1412), (3310, -1366), (3180, -1394)]),
     ("Vadswattbeek", 19, [(4213, -1601), (4213, -1572), (4232, -1530), (4250, -1480)]),   # = zone 7's moat outflow (x 4204..4222)
-    ("Paradijsbeek", 12, [(4950, -1380), (4800, -1406), (4600, -1406), (4380, -1406), (4300, -1440), (4250, -1480)]),
+    ("Paradijsbeek", 12, [(4950, -1380), (4880, -1414), (4810, -1392), (4745, -1412), (4700, -1406), (4600, -1406), (4380, -1406),
+                          (4300, -1440), (4250, -1480)]),
     ("Oostbeek", 30, [(6380, -2480), (6100, -2500), (5800, -2600), (5450, -2750), (5150, -2700)]),
     ("De Zijdebeek", 40, [(6250, -1900), (6080, -1550), (5900, -1250), (5700, -900), (5520, -550), (5420, -200),
                           (5380, 150)]),
+    # zone 6's Saffraanrivier reaches the west coast at z ~-995: its mouth stays open through the blended west ring
+    ("Saffraanmonding", 32, [(3420, -993), (3340, -996), (3270, -999), (3190, -1004)]),
 ]
 RIVIER_DIEP = 0.12
 
@@ -195,16 +198,18 @@ def grof():
     sd = (ndimage.distance_transform_edt(poly) - ndimage.distance_transform_edt(~poly)).astype(np.float32) * K
     n1 = ruis(H2, W2, [(60, 1.0), (24, 0.55), (9, 0.3), (4, 0.15)], NOISE_SEED)
     amp = np.full((H2, W2), 120, np.float32)
-    amp[(WX < 3500) & (WZ > -1250) & (WZ < -300)] = 15
-    amp[(WX > 3520) & (WX < 4300) & (WZ < -2400) & (WZ > -2700)] = 20
-    amp[WX < 3450] = np.minimum(amp[WX < 3450], 30)        # (no straight cut at x 3240: keep the west coast near KUST)
-    C = sd + amp * n1
-    C = np.minimum(C, WX - 3240)                                             # (the sketch: land only from x 3240)
+    amp[WX < 3450] = 70                                     # (the west coast north of zone 6 + west of zone 7: organic, near KUST)
+    C = sd + amp * n1 + (ZN.ruis2(WX, WZ, 45, 107) - 0.5) * 50 + (ZN.ruis2(WX, WZ, 17, 108) - 0.5) * 16   # (bays + headlands)
+    C = np.minimum(C, WX - (3205 + golf(WZ, 70, 103, 30)))                  # (the sketch: land only from x ~3240; a wobbly cut)
     # zone 6's west coast stays the real coast (its tiles), zone 7's north side stays open sea (the Noordhaven)
-    z6w = (WX < Z6[0]) & (WZ > Z6[1] - 96) & (WZ < Z6[3] + 96)
-    C = np.where(z6w, np.minimum(C, -100), C)          # (deep at once: the seam pass pulled zone 6's west edge to the open sea)
-    z7n = (WZ < Z7[1]) & (WX > Z7[0] - 96) & (WX < Z7[2] + 48)
-    C = np.where(z7n, np.minimum(C, -100), C)          # (deep at once: the Vadsschip leaves to the north)
+    # zone 6's west coast: an organic line (bays into zone 6's tiles, headlands into the sea); meng_vl blends zone 6's west ring to it
+    C6 = kust6_c(WX, WZ)
+    w6 = np.clip(1 - np.maximum(np.maximum(Z6[1] - 60 - WZ, WZ - Z6[3] - 40), 0) / 80, 0, 1) * np.clip((3520 - WX) / 60, 0, 1)
+    C = C * (1 - w6) + C6 * w6
+    # zone 7's north coast (+ the continent's coast turning north east of it): organic; the Noordhaven keeps open sea
+    C7 = kust7_c(WX, WZ)
+    w7 = np.clip(1 - np.maximum(np.maximum(Z7[0] - 180 - WX, WX - 4800), 0) / 80, 0, 1)         * np.clip((Z7[1] + 120 - WZ) / 60, 0, 1) * np.clip((WZ + 3300) / 120, 0, 1)
+    C = C * (1 - w7) + C7 * w7
     binnen = np.clip(sd / 700.0, 0, 1)
     n2 = ruis(H2, W2, [(40, 1.0), (14, 0.5), (5, 0.25)], NOISE_SEED + 1)
     e = 0.15 + 0.3 * binnen + 0.22 * n2
@@ -250,6 +255,9 @@ def z7_rand():
             if tx not in (tx0, tx1) and tz != tz1:
                 continue
             pad = os.path.join(map_, f"t_{tx}_{tz}.nbt")
+            org = os.path.join(CACHE, "vasteland_zone_orig", f"t_{tx}_{tz}.nbt")   # (meng_vl's copy of the original, if any)
+            if os.path.exists(org):
+                pad = org
             if not os.path.exists(pad):
                 continue
             pal, (xs, ys, zs, st) = L.lees(pad)
@@ -286,7 +294,7 @@ def z7_meng(X, Z, H):
     dx = np.maximum(np.maximum(x0 - X, X - x1), 0)
     dz = np.maximum(z0 - Z, Z - z1)
     afst = np.hypot(dx, np.maximum(dz, 0))
-    m = (afst > 0) & (afst < Z7_RAND) & (Z >= z0)
+    m = (afst > 0) & (afst < Z7_RAND) & (Z > z1 + 0.5) | (afst > 0) & (afst < Z7_RAND) & (X > x1 + 0.5) & (Z >= z0)
     if not m.any():
         return H
     r = z7_rand()
@@ -295,8 +303,51 @@ def z7_meng(X, Z, H):
     he = np.where(X < x0, r["w"][cz], np.where(X > x1, r["o"][cz], r["s"][cx]))
     he = np.where((X < x0) & (Z > z1), (r["w"][-1] + r["s"][0]) / 2, he)
     he = np.where((X > x1) & (Z > z1), (r["o"][-1] + r["s"][-1]) / 2, he)
+    # near the west/north corners meng_vl turns zone 7's own edge into the plan: ease onto what it makes there
+    mw = sstep((cx + 0.5) / 88.0)
+    mn = sstep((cz + 0.5) / 88.0)
+    he = he * mw * mn + H * (1 - mw * mn)
     a = sstep(1 - afst / Z7_RAND)
     return np.where(m, H * (1 - a) + he * a, H)
+
+
+def golf(t, cel, seed, amp):
+    """Smooth 1D noise along t (world blocks), in [-amp, amp] (two octaves)."""
+    t = np.asarray(t, np.float64)
+    c = np.full(t.shape, 7.0 * seed)
+    return np.clip((ZN.ruis2(t, c, cel, seed) - 0.5) * 2.6 + (ZN.ruis2(t, c, cel / 3.1, seed + 50) - 0.5) * 1.0, -1, 1) * amp
+
+
+def kust6_x(Z):
+    """Zone 6's organic west coast: x of the coast line at z (headlands west to ~-70, bays east to ~+38 of x 3290)."""
+    w = np.clip(golf(Z, 70, 101, 85), -95, 40)
+    rozen = (np.asarray(Z) > -845) & (np.asarray(Z) < -610)     # (in front of Rozenkloof's cliffs: no headland, its own coast)
+    return 3290 + np.where(rozen, np.maximum(w, 0), w)
+
+
+def kust6_c(X, Z):
+    return (X - kust6_x(Z)) * 1.5
+
+
+def kust7_z(X):
+    """Zone 7's organic north coast: z of the coast line at x; the Noordhaven (x ~3800..4000) keeps a straight quay front."""
+    X = np.asarray(X, np.float64)
+    w = np.clip(golf(X, 70, 104, 110), -130, 30)
+    haven = sstep((np.abs(X - 3900) - 85) / 40)
+    return -2485 + w * haven
+
+
+def kust7_c(X, Z):
+    """Land south of zone 7's north coast or east of the continent coast that turns north (smooth union); steep sea floor."""
+    X = np.asarray(X, np.float64)
+    Z = np.asarray(Z, np.float64)
+    a = Z - kust7_z(X)
+    b = X - (np.interp(Z, [-3380, -2950, -2620], [4520, 4430, 4370]) + golf(Z, 70, 106, 70))
+    w = X - (np.interp(Z, [-2525, -2350, -2000], [3620, 3440, 3400]) + golf(Z, 70, 109, 55))
+    k = 30.0
+    c = np.logaddexp(a / k, b / k) * k                  # north coast OR the continent turning north (east)
+    c = -np.logaddexp(-c / k, -w / k) * k               # AND east of the west coast
+    return np.where(c < 0, c * 3, c * 1.5)
 
 
 def monster(F, X, Z, orde=1):
@@ -406,6 +457,9 @@ def rivieren():
         hw = (0.35 + 0.65 * f) * breed / 2
         if naam == "Vadswattbeek":   # as wide as zone 7's outflow stream at its south edge
             hw = np.full(len(p), 9.5)
+        if naam == "Saffraanmonding":
+            hw = np.full(len(p), 16.0)
+        p = meander(p, s, hw, naam)
         if naam == "Paradijsbeek":   # narrow through the ring (the west tunnel's culvert) and a brook in the basin
             rr, ri, ro = ring_maat(p[:, 0], p[:, 1])
             band = (rr > ri - 14) & (rr < ro + 14)
@@ -418,6 +472,28 @@ def rivieren():
     P = np.concatenate(xs)
     _RIV = (P, np.concatenate(hws), np.concatenate(ids), cKDTree(P))
     return _RIV
+
+
+def meander(p, s, hw, naam):
+    """Gentle bends along a river (no straight run longer than ~40 blocks): a sideways sine with a wandering period. None in
+    the ring (the tunnel culvert), near the zone boxes (fixed mouths/outflows) and on the Saffraan mouth."""
+    if naam == "Saffraanmonding" or len(p) < 8:
+        return p
+    t = np.gradient(p, axis=0)
+    t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-6)[:, None]
+    nrm = np.c_[-t[:, 1], t[:, 0]]
+    fase = s / (150 + 100 * (ZN.ruis2(s, s * 0 + 3.0, 400, 111) - 0.5)) * 2 * math.pi
+    amp = np.clip(hw * 0.5, 4, 10) * (0.6 + 0.8 * ZN.ruis2(s, s * 0 + 5.0, 220, 112))
+    rr, ri, ro = ring_maat(p[:, 0], p[:, 1])
+    fade = np.clip(np.minimum(np.abs(rr - ri), np.abs(rr - ro)) / 40, 0, 1)
+    fade = np.where((rr > ri) & (rr < ro), 0, fade)
+    for b in (Z6, Z7):
+        dx = np.maximum(np.maximum(b[0] - p[:, 0], p[:, 0] - b[2]), 0)
+        dz = np.maximum(np.maximum(b[1] - p[:, 1], p[:, 1] - b[3]), 0)
+        fade = np.minimum(fade, np.clip((np.hypot(dx, dz) - 50) / 90, 0, 1))
+    fade = np.minimum(fade, np.clip(np.minimum(s, s[-1] - s) / 40, 0, 1))
+    q = p + nrm * (np.sin(fase) * amp * fade)[:, None]
+    return q
 
 
 _KEI = None
