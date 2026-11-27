@@ -342,6 +342,8 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_x_zone1',
             # 1.10 round Y, Y-VITRINE: the Vadsrijk-vitrine trophy block (model, emblem, texts; Java: feature/vadsrijk/vitrine)
             'vadsrijk_y_vitrine',
+            # Vadswatt (zone 7) VW-CONTRA: the moving vadskracht machines' anchor block + texts (Java: feature/vadsrijk/contra)
+            'vadsrijk_vw_contra',
             # 1.10 round Y, Y-FTB: the compact FTB chapter Het Vadsrijk + its survival deco rewards (Java: feature/vadsrijk/ftb)
             'vadsrijk_y_ftb',
             # 1.10 T-VFX: VFX kit v1 + boss bouwdoos (Java: feature/vadsrijk/vfx); merges vfx_* anims into the boss animation files,
