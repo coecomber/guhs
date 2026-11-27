@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gloed_uit": "guhs:block/vadswatt/gloed_uit",
+    "particle": "guhs:block/vadswatt/gloed_uit"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        16.5,
+        6.0
+      ],
+      "to": [
+        10.5,
+        21.5,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            10.5,
+            10.5,
+            15.5
+          ],
+          "texture": "#gloed_uit"
+        },
+        "east": {
+          "uv": [
+            9.0,
+            10.5,
+            10.0,
+            15.5
+          ],
+          "texture": "#gloed_uit"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            10.5,
+            10.5,
+            15.5
+          ],
+          "texture": "#gloed_uit"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            10.5,
+            7.0,
+            15.5
+          ],
+          "texture": "#gloed_uit"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            6.0,
+            10.5,
+            7.0
+          ],
+          "texture": "#gloed_uit"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            9.0,
+            10.5,
+            10.0
+          ],
+          "texture": "#gloed_uit"
+        }
+      }
+    }
+  ]
+}

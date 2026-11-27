@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,noot=0": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=north,noot=1": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=north,noot=2": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=north,noot=3": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=north,noot=4": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=north,noot=5": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje"
+    },
+    "facing=east,noot=0": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=east,noot=1": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=east,noot=2": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=east,noot=3": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=east,noot=4": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=east,noot=5": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 90
+    },
+    "facing=south,noot=0": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=south,noot=1": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=south,noot=2": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=south,noot=3": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=south,noot=4": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=south,noot=5": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 180
+    },
+    "facing=west,noot=0": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    },
+    "facing=west,noot=1": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    },
+    "facing=west,noot=2": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    },
+    "facing=west,noot=3": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    },
+    "facing=west,noot=4": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    },
+    "facing=west,noot=5": {
+      "model": "guhs:block/vadswatt/vw_deurbelorgeltje",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_kern"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_kern_uit"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vadswatt/vw_gloeibuis_arm_uit",
+        "x": 90
+      }
+    }
+  ]
+}

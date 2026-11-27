@@ -1,0 +1,113 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glas_blauw": {
+      "sprite": "guhs:block/vadswatt/glas_blauw",
+      "force_translucent": true
+    },
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "particle": "guhs:block/vadswatt/glas_blauw"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        0
+      ],
+      "to": [
+        14,
+        14,
+        2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#glas_blauw"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#glas_blauw"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "texture": "#glas_blauw"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ],
+          "texture": "#glas_blauw"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        0.25
+      ],
+      "to": [
+        15,
+        15,
+        1.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            14.75,
+            1,
+            15.75,
+            15
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            1,
+            1.25,
+            15
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            1,
+            0.25,
+            15,
+            1.25
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            1,
+            14.75,
+            15,
+            15.75
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    }
+  ]
+}

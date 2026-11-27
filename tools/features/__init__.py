@@ -364,6 +364,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'economie1110',
             'slijmhuisje',   # 1.10.10: Het Slijmhuisje, a house for one guh slime + its chore (feature/slijmhuisje)
             'erfenis_muziek',   # 1.10.10: the Erfenis Muziekdoosje's dance tune (feature/erfenis/ErfenisMuziek)
+            'vadswatt_deco',   # 1.11 Vadswatt: the zone-7 deco blocks guhs:vw_* (feature/vadsrijk/zone7/deco)
             ]
 
 

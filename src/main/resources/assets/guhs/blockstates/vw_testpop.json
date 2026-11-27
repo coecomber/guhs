@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vadswatt/vw_testpop"
+    },
+    "facing=east": {
+      "model": "guhs:block/vadswatt/vw_testpop",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vadswatt/vw_testpop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vadswatt/vw_testpop",
+      "y": 270
+    }
+  }
+}

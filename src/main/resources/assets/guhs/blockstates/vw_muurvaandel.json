@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "deel=boven,facing=north,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_roze"
+    },
+    "deel=boven,facing=north,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_magenta"
+    },
+    "deel=midden,facing=north,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_roze"
+    },
+    "deel=midden,facing=north,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_magenta"
+    },
+    "deel=punt,facing=north,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_roze"
+    },
+    "deel=punt,facing=north,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_magenta"
+    },
+    "deel=boven,facing=east,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_roze",
+      "y": 90
+    },
+    "deel=boven,facing=east,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_magenta",
+      "y": 90
+    },
+    "deel=midden,facing=east,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_roze",
+      "y": 90
+    },
+    "deel=midden,facing=east,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_magenta",
+      "y": 90
+    },
+    "deel=punt,facing=east,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_roze",
+      "y": 90
+    },
+    "deel=punt,facing=east,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_magenta",
+      "y": 90
+    },
+    "deel=boven,facing=south,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_roze",
+      "y": 180
+    },
+    "deel=boven,facing=south,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_magenta",
+      "y": 180
+    },
+    "deel=midden,facing=south,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_roze",
+      "y": 180
+    },
+    "deel=midden,facing=south,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_magenta",
+      "y": 180
+    },
+    "deel=punt,facing=south,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_roze",
+      "y": 180
+    },
+    "deel=punt,facing=south,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_magenta",
+      "y": 180
+    },
+    "deel=boven,facing=west,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_roze",
+      "y": 270
+    },
+    "deel=boven,facing=west,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_boven_magenta",
+      "y": 270
+    },
+    "deel=midden,facing=west,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_roze",
+      "y": 270
+    },
+    "deel=midden,facing=west,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_midden_magenta",
+      "y": 270
+    },
+    "deel=punt,facing=west,kleur=roze": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_roze",
+      "y": 270
+    },
+    "deel=punt,facing=west,kleur=magenta": {
+      "model": "guhs:block/vadswatt/vw_muurvaandel_punt_magenta",
+      "y": 270
+    }
+  }
+}

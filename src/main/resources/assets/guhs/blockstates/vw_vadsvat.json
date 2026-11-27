@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "aan=true,deel=voet": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_voet"
+    },
+    "aan=true,deel=midden": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_midden"
+    },
+    "aan=true,deel=kap": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_kap"
+    },
+    "aan=false,deel=voet": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_voet_uit"
+    },
+    "aan=false,deel=midden": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_midden_uit"
+    },
+    "aan=false,deel=kap": {
+      "model": "guhs:block/vadswatt/vw_vadsvat_kap_uit"
+    }
+  }
+}
