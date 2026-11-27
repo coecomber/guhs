@@ -33,6 +33,16 @@ def _facing(dx, dz):
 def vaandel(W, x, y, z, ux, uz, L=10, w=3, kleur="roze_wol", embleem="magenta"):
     """Hangend vaandel (plat tegen een gevel): messing roede bovenaan, onderaan een V-punt, embleem in het midden.
     (x, y, z) = midden van de roede; (ux, uz) = richting langs de gevel."""
+    if VP.DECO:   # [zone 7 kaart] guhs:vw_muurvaandel (boven / midden / punt), looking away from the city centre
+        nx, nz = -uz, ux
+        if nx * x + nz * z < 0:
+            nx, nz = -nx, -nz
+        f = VP.richting(nx, nz)
+        kl = "magenta" if "magenta" in str(kleur) else "roze"
+        for i in range(max(3, L)):
+            deel = "boven" if i == 0 else ("punt" if i == max(3, L) - 1 else "midden")
+            zet(W, math.floor(x), y - i, math.floor(z), f"guhs:vw_muurvaandel[deel={deel},facing={f},kleur={kl}]")
+        return
     h = (w - 1) / 2.0
     for j in range(-1, w + 1):
         jj = j - h
@@ -54,6 +64,12 @@ def vaandel(W, x, y, z, ux, uz, L=10, w=3, kleur="roze_wol", embleem="magenta"):
 
 def sierlantaarn(W, x, y, z, h=5, as_="x"):
     """Dubbele sierlantaarn: stenen voet, koperen paal, twee armen met hanglantaarns en een lampje erop."""
+    if VP.DECO:   # [zone 7 kaart] guhs:vw_sierlantaarn on a post
+        zet(W, x, y, z, "steen")
+        for i in range(1, h):
+            zet(W, x, y + i, z, "minecraft:dark_oak_fence")
+        zet(W, x, y + h, z, f"guhs:vw_sierlantaarn[aan={VP.aan()},axis={as_}]")
+        return
     zet(W, x, y, z, "steen")
     for i in range(1, h):
         zet(W, x, y + i, z, "minecraft:waxed_copper_bars" if i < h - 1 else "messing")
@@ -69,6 +85,10 @@ def guhbeeld(W, x, z, y0, kant=(0, 1), k="koper3", sokkel="steen", lamp=True, s=
     if not W.raakt(x - 4, y0, z - 4, x + 4, y0 + 14, z + 4):
         return
     dx, dz = kant
+    if VP.DECO:   # [zone 7 kaart] guhs:vw_guhbeeld (verdigris guh with lantern) on a plinth
+        doos(W, x - 1, y0, z - 1, x + 1, y0 + 1, z + 1, sokkel)
+        zet(W, x, y0 + 2, z, f"guhs:vw_guhbeeld[aan={VP.aan()},facing={VP.richting(dx, dz)}]")
+        return
     doos(W, x - 2, y0, z - 2, x + 2, y0 + 2, z + 2, sokkel)
     doos(W, x - 2, y0 + 3, z - 2, x + 2, y0 + 3, z + 2, plaat("steen", "bottom") if sokkel == "steen" else "messing")
     doos(W, x - 1, y0 + 1, z + 2 * dz + dx * 0, x + 1, y0 + 1, z + 2 * dz, "messing") if dz else \
@@ -205,7 +225,8 @@ def muur_lijn(W, p0, p1, h=16, boog=3.0, nat=None, seed=0, dak=True):
     if dak:
         paal = (np.mod(u, 6.0) < 1) & ((np.abs(v + 2.0) < 0.5) | (np.abs(v - 2.0) < 0.5))
         K(yt + 1, yt + 3, "minecraft:dark_oak_fence", paal)
-        K(yt + 4, yt + 4, plaat("kkoper2", "bottom"), (np.abs(v) <= 3.0) & (np.abs(v) > 1.0))
+        K(yt + 4, yt + 4, "guhs:vw_weergangdak_plaat[type=bottom,waterlogged=false]" if VP.DECO else plaat("kkoper2", "bottom"),
+          (np.abs(v) <= 3.0) & (np.abs(v) > 1.0))
         K(yt + 4, yt + 4, b("kkoper3"), np.abs(v) <= 1.0)
         K(yt + 5, yt + 5, plaat("kkoper3", "bottom"), np.abs(v) <= 0.5)
     # losse details langs de lijn
@@ -218,7 +239,8 @@ def muur_lijn(W, p0, p1, h=16, boog=3.0, nat=None, seed=0, dak=True):
         r9 = ui % 9
         if r9 in (2, 3, 4, 5, 6, 7, 8):
             # consoles onder de weergang
-            zet(W, math.floor(x), yt - 2, math.floor(z), trap("baksteen", fac_in, "top"))
+            zet(W, math.floor(x), yt - 2, math.floor(z), f"guhs:vw_machicoulis[facing={_facing(nx, nz)}]" if VP.DECO
+                else trap("baksteen", fac_in, "top"))
         if dak and ui % 6 == 3:
             xm, zm = P(ui + 0.5, 0.0)
             zet(W, math.floor(xm), yt + 3, math.floor(zm), "lantaarn_h")
@@ -359,24 +381,31 @@ def zuidpoort(W, cx=0, z=225):
     # messing valhek, half opgehaald
     for i in range(-4, 5):
         for yy in range(Y0 + 6, top_(i) + 1):
-            zet(W, cx + i, yy, zf - 3, "minecraft:waxed_copper_bars" if i % 2 else "messing")
+            zet(W, cx + i, yy, zf - 3, "guhs:vw_valhek[axis=x]" if VP.DECO else ("minecraft:waxed_copper_bars" if i % 2 else "messing"))
     for yy in range(Y0 + 2, Y0 + 12, 3):
         zet(W, cx, yy + 2, z - 2, "lantaarn_h")
     doos(W, cx - 3, Y0 + 1, z - 6, cx + 3, Y0 + 1, z - 6, "minecraft:air")
     # vadsklok met tandwiel erachter
     yc = Y0 + 22
-    tandwiel(W, (cx + 0.5, yc, zf + 1), 7.0, "z", 1, "kkoper", "messing", spaken=8, fase=0.15)
-    schijf(W, (cx + 0.5, yc, zf + 2), 5.0, "z", 1, "papier")
-    ring(W, (cx + 0.5, yc, zf + 3), 5.6, "z", 1, "messing", 1.3)
-    for a in range(12):
+    if VP.DECO:   # [zone 7 kaart] the real vadsklok (5x5, stopped while the city is silent: aan=false until main step 4)
+        tandwiel(W, (cx + 0.5, yc, zf + 0.5), 7.0, "z", 1, "kkoper", "messing", spaken=8, fase=0.15)
+        doos(W, cx - 2, yc - 2, zf + 1, cx + 2, yc + 2, zf + 1, "minecraft:air")
+        zet(W, cx, yc, zf + 1, "guhs:vw_vadsklok[aan=false,facing=south,maat=3]")
+    else:
+        tandwiel(W, (cx + 0.5, yc, zf + 1), 7.0, "z", 1, "kkoper", "messing", spaken=8, fase=0.15)
+    if not VP.DECO:
+        schijf(W, (cx + 0.5, yc, zf + 2), 5.0, "z", 1, "papier")
+        ring(W, (cx + 0.5, yc, zf + 3), 5.6, "z", 1, "messing", 1.3)
+    for a in (range(12) if not VP.DECO else ()):
         t = a * math.pi / 6
         zet(W, math.floor(cx + 0.5 + math.cos(t) * 4.1), math.floor(yc + math.sin(t) * 4.1), zf + 2,
             "magenta" if a % 3 == 0 else "zwart")
-    for i in range(4):
+    for i in (range(4) if not VP.DECO else ()):
         zet(W, cx, yc + i, zf + 3, "zwart")
-    for i in range(3):
+    for i in (range(3) if not VP.DECO else ()):
         zet(W, cx + i, yc - i, zf + 3, "zwart")
-    zet(W, cx, yc, zf + 3, "messing")
+    if not VP.DECO:
+        zet(W, cx, yc, zf + 3, "messing")
     # trapgevel met guh-kop en pinakels
     for k_ in range(6):
         w = 8 - k_ * 1.4
@@ -435,8 +464,8 @@ def ophaalbrug(W, cx, z1, z2, yw):
         # boogspanten
         for s in (-1, 1):
             hb = int(round(9 * (1 - ((z - zm) / (half + 1)) ** 2)))
-            zet(W, cx + s * 6, Y0 + 2 + hb, z, "messing")
-            zet(W, cx + s * 6, Y0 + 1 + hb, z, "kkoper")
+            zet(W, cx + s * 6, Y0 + 2 + hb, z, "guhs:vw_brugspant[axis=z]" if VP.DECO else "messing")
+            zet(W, cx + s * 6, Y0 + 1 + hb, z, "guhs:vw_brugspant[axis=z]" if VP.DECO else "kkoper")
             if z % 3 == 0 and hb > 2:
                 for yy in range(y + 2, Y0 + 1 + hb):
                     zet(W, cx + s * 6, yy, z, ketting("y", "copper_chain"))

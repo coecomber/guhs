@@ -27,6 +27,11 @@ def vadsvat(W, x, z, y0, r=3.0, h=16, label=None):
     """Hoge glazen opslagcilinder met kolkende roze vads, messing banden, koperen voet en kap."""
     if not _in(W, x - r - 2, y0, z - r - 2, x + r + 2, y0 + h + 6, z + r + 2):
         return
+    if VP.DECO and r < 2.5:   # [zone 7 kaart] small tanks: a guhs:vw_vadsvat stack
+        for i in range(h):
+            deel = "voet" if i == 0 else ("kap" if i == h - 1 else "midden")
+            zet(W, x, y0 + i, z, f"guhs:vw_vadsvat[aan={VP.aan()},deel={deel}]")
+        return
     W.cilinder(x + 0.5, z + 0.5, r + 0.8, y0, y0 + 1, b("kkoper2"))
     W.cilinder(x + 0.5, z + 0.5, r, y0 + 2, y0 + h, b("glas"), hollow=1.0)
     for y in range(y0 + 2, y0 + h + 1):
@@ -46,6 +51,11 @@ def vadsvat(W, x, z, y0, r=3.0, h=16, label=None):
 # ============================================================================================ vadsnet
 def gloeibuis(W, pts, r=1.3, flens=6):
     """Dikke glazen buis met roze kern (het vads stroomt zichtbaar), koperen flenzen om de zoveel blokken."""
+    if VP.DECO:   # [zone 7 kaart] guhs:vw_gloeibuis, a 4-connected run (the verbind pass sets its arms)
+        for (a, c) in zip(pts[:-1], pts[1:]):
+            for (x, y, z) in VP.lijn4(a, c):
+                zet(W, x, y, z, f"guhs:vw_gloeibuis[aan={VP.aan()},down=false,east=false,north=false,south=false,up=false,west=false]")
+        return
     pts = [np.array(p, float) for p in pts]
     W.buis(pts, [r] * len(pts), b("glas"))
     W.buis(pts, [r * 0.55] * len(pts), b(GLOEI_BUIS))
@@ -71,6 +81,11 @@ def aquaduct(W, p0, p1, y, elke=18):
         px, pz = x0 + (x1 - x0) * t / L, z0 + (z1 - z0) * t / L
         if not W.binnen(px, y, pz, 4):
             continue
+        if VP.DECO:   # [zone 7 kaart] guhs:vw_aquaductpijler + kop under the tube
+            doos(W, px - 1, Y0, pz - 1, px + 1, Y0 + 1, pz + 1, "baksteen")
+            doos(W, px, Y0 + 2, pz, px, y - 2, pz, "guhs:vw_aquaductpijler")
+            zet(W, px, y - 1, pz, f"guhs:vw_aquaductpijler_kop[aan={VP.aan()}]")
+            continue
         doos(W, px - 1, Y0, pz - 1, px, y - 3, pz, "kkoper2")
         doos(W, px - 1, Y0, pz - 1, px, Y0 + 1, pz, "baksteen")
         doos(W, px - 2, y - 2, pz - 2, px + 1, y - 2, pz + 1, "messing")
@@ -86,9 +101,9 @@ def klephuisje(W, x, z, y, label=None):
         return
     doos(W, x - 2, y - 2, z - 2, x + 2, y + 2, z + 2, "kkoper1")
     doos(W, x - 2, y + 3, z - 2, x + 2, y + 3, z + 2, plaat("kkoper3"))
-    zet(W, x, y, z + 3, "guhs:stationsklokje")
+    zet(W, x, y, z + 3, f"guhs:vw_klephuisje[aan={VP.aan()},facing=south]" if VP.DECO else "guhs:stationsklokje")
     tandwiel(W, (x + 3.5, y + 0.5, z + 0.5), 1.6, "x", 1, "messing", "koper", tanden=6, spaken=3)
-    zet(W, x, y + 1, z - 3, "glas")
+    zet(W, x, y + 1, z - 3, "guhs:vw_drukmeter[facing=north]" if VP.DECO else "glas")
     if label:
         W.label(x, y + 6, z, label)
 
@@ -468,7 +483,7 @@ def pyloon(W, x, z, y0, h=30, as_="x"):
         w = 3 - int(2.0 * (y - y0) / h)
         for dx in (-w, w):
             for dz in (-w, w):
-                zet(W, x + dx, y, z + dz, "rooster3" if (y - y0) % 3 else "kkoper3")
+                zet(W, x + dx, y, z + dz, "guhs:vw_vakwerkmast" if VP.DECO else ("rooster3" if (y - y0) % 3 else "kkoper3"))
         if (y - y0) % 6 == 3:
             for i in range(-w, w + 1):
                 zet(W, x + i, y, z - w, "minecraft:iron_bars")
@@ -478,6 +493,9 @@ def pyloon(W, x, z, y0, h=30, as_="x"):
         for i in range(-L, L + 1):
             zet(W, x + ux * i, yy, z + uz * i, "kkoper2")
         for s in (-L, L):
+            if VP.DECO:
+                zet(W, x + ux * s, yy - 1, z + uz * s, f"guhs:vw_isolator[aan={VP.aan()},facing=down]")
+                continue
             zet(W, x + ux * s, yy - 1, z + uz * s, "glas")
             zet(W, x + ux * s, yy - 2, z + uz * s, "gloed")
     zet(W, x, y0 + h, z, staaf("y"))
@@ -696,7 +714,8 @@ def mijnspoor(W, pts):
                 continue
             y = _grond(W, x, z)
             zet(W, x, y - 1, z, "minecraft:gravel")
-            zet(W, x, y, z, "minecraft:rail[shape=%s,waterlogged=false]" % ("east_west" if langs_x else "north_south"))
+            zet(W, x, y, z, ("guhs:vw_smalspoor[vorm=%s]" % ("x" if langs_x else "z")) if VP.DECO else
+                "minecraft:rail[shape=%s,waterlogged=false]" % ("east_west" if langs_x else "north_south"))
 
 
 def locomotief(W, x, z, as_="x", n_karren=3):
@@ -710,6 +729,11 @@ def locomotief(W, x, z, as_="x", n_karren=3):
     for i in range(3):
         zet(W, x + ux * 5, y + 3 + i, z + uz * 5, "baksteen_donker")
     stoom(W, x + ux * 5, y + 6, z + uz * 5, n=6, h=10, dik=1.0, wind=(-0.6, 0.0))
+    if VP.DECO:   # [zone 7 kaart] the boiler front with the guh face + ore carts on the track
+        zet(W, x + ux * 7, y + 1, z + uz * 7, f"guhs:vw_locketel[facing={VP.richting(ux, uz)}]")
+        for k in range(n_karren):
+            zet(W, x - ux * (5 + k * 2), y, z - uz * (5 + k * 2), f"guhs:vw_ertskar[facing={VP.richting(ux, uz)}]")
+        return
     guhgezicht(W, x + ux * 7, y + 2, z + uz * 7, (ux, uz), s=0.5, oor=False)
     for k in range(n_karren):
         kx, kz = x - ux * (6 + k * 4), z - uz * (6 + k * 4)

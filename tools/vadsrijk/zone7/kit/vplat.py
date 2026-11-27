@@ -80,7 +80,7 @@ def heuvels(X, Z):
 
 # ============================================================================================ hoeve
 def silo(W, x, z, y, r=3.2, h=14):
-    W.cilinder(x + 0.5, z + 0.5, r, y, y + h, b("kkoper1"))
+    W.cilinder(x + 0.5, z + 0.5, r, y, y + h, "guhs:vw_silowand" if VP.DECO else b("kkoper1"))
     for yy in range(y + 3, y + h, 4):
         W.cilinder(x + 0.5, z + 0.5, r + 0.4, yy, yy, b("messing"))
     VM.koepel(W, x + 0.5, z + 0.5, y + h + 1, r + 0.4, "ui")
@@ -120,7 +120,7 @@ def hoeve(W, cx, cz, naam=None):
     # wei met hekje en guhs
     for x in range(cx - 4, cx + 22):
         for z in (cz - 22, cz - 14):
-            zet(W, x, Y0, z, "minecraft:spruce_fence" if not (z == cz - 14 and x in (cx + 8, cx + 9))
+            zet(W, x, Y0, z, "minecraft:spruce_fence" if not (z == cz - 14 and x in (cx - 1, cx))
                 else "minecraft:spruce_fence_gate[facing=south,in_wall=false,open=false,powered=false]")   # [zone 7 kaart] a gate
     for z in range(cz - 22, cz - 13):
         for x in (cx - 4, cx + 22):
@@ -186,7 +186,13 @@ def kastoren_rond(W, cx, cz, n=9, r=6.5, seed=0):
         rr = r - f * 0.28
         y = Y0 + 1 + f * hv
         W.cilinder(cx + 0.5, cz + 0.5, rr + 1.3, y, y, b("kkoper" if f % 2 else "kkoper1"))
-        W.cilinder(cx + 0.5, cz + 0.5, rr + 1.3, y + 1, y + 1, "minecraft:waxed_copper_bars", hollow=0.8)
+        if VP.DECO:   # [zone 7 kaart] guhs:vw_kastorenbalkon on the balcony rim (railing on the outer edge)
+            for a in range(int(2 * math.pi * (rr + 1)) + 1):
+                t = a / (rr + 1)
+                zet(W, math.floor(cx + 0.5 + math.cos(t) * (rr + 0.9)), y, math.floor(cz + 0.5 + math.sin(t) * (rr + 0.9)),
+                    f"guhs:vw_kastorenbalkon[facing={VP.richting(math.cos(t), math.sin(t))}]")
+        else:
+            W.cilinder(cx + 0.5, cz + 0.5, rr + 1.3, y + 1, y + 1, "minecraft:waxed_copper_bars", hollow=0.8)
         W.cilinder(cx + 0.5, cz + 0.5, rr - 1, y, y, b("akker"))
         g = gew[(f + seed) % len(gew)]
         W.cilinder(cx + 0.5, cz + 0.5, rr - 1.2, y + 1, y + 1, g)
@@ -266,7 +272,7 @@ def teslatoren(W, x, z, h=46):
             zet(W, math.floor(p1[0]), math.floor(p1[1]), math.floor(p1[2]), "gloed")
     for i in range(4):
         zet(W, x, yk + 11 + i, z, staaf("y"))
-    zet(W, x, yk + 15, z, "gloed")
+    zet(W, x, yk + 15, z, f"guhs:vw_teslabol[aan={VP.aan()}]" if VP.DECO else "gloed")
     vonk(W, x, yk + 6, z, n=40, seed=5)
     vonk(W, x, yk + 12, z, n=20, seed=6)
     # satellietspoelen met boogontladingen (zigzag van gloeiblokken)
@@ -276,9 +282,16 @@ def teslatoren(W, x, z, h=46):
         W.cilinder(sx + 0.5, sz + 0.5, 2.2, g - 1, g, b("steen"))
         W.cilinder(sx + 0.5, sz + 0.5, 1.2, g + 1, g + 12, b("kkoper"))
         for yy in range(g + 2, g + 12, 2):
-            W.cilinder(sx + 0.5, sz + 0.5, 1.8, yy, yy, b("messing"))
-        W.bol((sx + 0.5, g + 14, sz + 0.5), 2.2, b("kkoper1"))
-        zet(W, sx, g + 14, sz, "gloed")
+            if VP.DECO:
+                zet(W, sx, yy, sz, f"guhs:vw_spoelring[aan={VP.aan()}]")
+            else:
+                W.cilinder(sx + 0.5, sz + 0.5, 1.8, yy, yy, b("messing"))
+        if VP.DECO:
+            zet(W, sx, g + 13, sz, "kkoper")
+            zet(W, sx, g + 14, sz, f"guhs:vw_teslabol[aan={VP.aan()}]")
+        else:
+            W.bol((sx + 0.5, g + 14, sz + 0.5), 2.2, b("kkoper1"))
+            zet(W, sx, g + 14, sz, "gloed")
         p0 = np.array([sx + 0.5, g + 15.0, sz + 0.5])
         p1 = np.array([x + 0.5, yk + 4.0, z + 0.5])
         rng = VB.rng_van(sx, sz, 9)
@@ -286,7 +299,11 @@ def teslatoren(W, x, z, h=46):
         for i in range(1, 9):
             t = i / 8
             q = p0 + (p1 - p0) * t + (np.array([rng.uniform(-2, 2), rng.uniform(-1.5, 1.5), rng.uniform(-2, 2)]) if i < 8 else 0)
-            W.buis([prev, q], [0.45, 0.45], "minecraft:pearlescent_froglight")
+            if VP.DECO:   # [zone 7 kaart] guhs:vw_ontladingsboog, the zigzag discharge
+                for (cx_, cy_, cz_) in VP.lijn4(prev, q):
+                    zet(W, cx_, cy_, cz_, f"guhs:vw_ontladingsboog[aan={VP.aan()},axis={'x' if abs(q[0] - prev[0]) >= abs(q[2] - prev[2]) else 'z'}]")
+            else:
+                W.buis([prev, q], [0.45, 0.45], "minecraft:pearlescent_froglight")
             prev = q
         vonk(W, sx, g + 14, sz, n=10, seed=k)
     W.label(x, yk + 18, z, "De Grote Teslatoren")
@@ -335,6 +352,8 @@ def zeppelinwrak(W, x, z):
                 continue
             px, py, pz = c[0] - math.sin(a) * R * sa * 0.2, c[1] + math.sin(a) * R, c[2] + math.cos(a) * R
             k_ = "kkoper" if rib else ("roze_wol" if (k // 2) % 5 else "minecraft:pink_terracotta")
+            if VP.DECO:   # [zone 7 kaart] balloon cloth (torn every few strips) and copper ribs
+                k_ = "guhs:vw_koperrib[axis=x]" if rib else ("guhs:vw_zeppelinstof[axis=x]" if (k // 2) % 4 else "guhs:vw_zeppelinstof_gescheurd[axis=x]")
             zet(W, math.floor(px), math.floor(py), math.floor(pz), k_)
     # neus: het guh-gezicht, half begraven, en een opgeworpen aardwal
     c = pos(-0.95)
