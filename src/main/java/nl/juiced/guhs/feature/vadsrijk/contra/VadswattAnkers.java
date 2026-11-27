@@ -1,46 +1,78 @@
 package nl.juiced.guhs.feature.vadsrijk.contra;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
+
+import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
+import nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken;
 import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
+import nl.juiced.guhs.storage.GuhSavedData;
 
 /**
- * VW-CONTRA: where the machines stand in Vadswatt (zone 7), from the world slice's guhs_vw_tools/ZONE7_PLEKKEN.md (the
- * {@code anker_*} spots of the built tiles; their facings, "up" = south). The zone's tiles only reserve the space and build the
- * surroundings (niches, plinths, plazas, winch houses); the anchors are set here, when a chunk with a spot loads in Het
- * Vadsrijk, and only while zone 7 is open ({@link ZonePoort#open()} &gt;= 7: never on live while the zone is closed).
- * {@code /guhs vadsrijk contraptie vadswatt} sets them all at once (any gate).
+ * VW-CONTRA: where the machines stand in Vadswatt (zone 7). The spots are the world slice's {@code anker_*} points
+ * ({@link Z7WereldPlekken#ALLE}, read live, no copy); the kind and facing per spot are here (guhs_vw_tools/ZONE7_PLEKKEN.md). The
+ * zone's tiles build the surroundings (niches, basins, aqueduct, tank, plazas); the anchors are set here when a chunk with a spot
+ * loads in Het Vadsrijk, only while zone 7 is open ({@link ZonePoort#open()} &gt;= 7: never on live while the zone is closed).
+ * An anchor removed with {@code /guhs vadsrijk contraptie weg} is remembered ({@link Weg}, saved) and not set again;
+ * {@code /guhs vadsrijk contraptie vadswatt} sets them all at once (any gate) and forgets those removals.
  */
 public final class VadswattAnkers {
     public record Anker(String id, ContraSoort soort, BlockPos pos, Direction facing) {
     }
 
-    public static final List<Anker> ALLE = List.of(
-            new Anker("raderkade_1", ContraSoort.RADERKADE, new BlockPos(3912, 63, -1229), Direction.SOUTH),
-            new Anker("raderkade_2", ContraSoort.RADERKADE, new BlockPos(3939, 63, -1229), Direction.SOUTH),
-            new Anker("raderkade_3", ContraSoort.RADERKADE, new BlockPos(3966, 63, -1229), Direction.SOUTH),
-            new Anker("raderkade_4", ContraSoort.RADERKADE, new BlockPos(3993, 63, -1229), Direction.SOUTH),
-            new Anker("poortwachter", ContraSoort.POORTWACHTER, new BlockPos(3814, 60, -1222), Direction.SOUTH),
-            new Anker("stoomgeisers", ContraSoort.STOOMGEISERS, new BlockPos(3810, 64, -1398), Direction.SOUTH),
-            new Anker("hemelorrery", ContraSoort.HEMELORRERY, new BlockPos(3960, 87, -1619), Direction.SOUTH),
-            new Anker("raderlift", ContraSoort.RADERLIFT, new BlockPos(3743, 62, -1222), Direction.EAST),
-            new Anker("bubbelbatterijen", ContraSoort.BUBBELBATTERIJEN, new BlockPos(3886, 65, -1512), Direction.SOUTH),
-            new Anker("vadsschroef", ContraSoort.VADSSCHROEF, new BlockPos(3596, 62, -1322), Direction.EAST),
-            new Anker("stoomcarrousel", ContraSoort.STOOMCARROUSEL, new BlockPos(3878, 65, -1380), Direction.SOUTH),
-            new Anker("zonnekroon", ContraSoort.ZONNEKROON, new BlockPos(4385, 77, -1942), Direction.SOUTH),
-            new Anker("stormvanger", ContraSoort.STORMVANGER, new BlockPos(4015, 98, -1892), Direction.SOUTH),
-            new Anker("windvlieger_1", ContraSoort.WINDVLIEGER, new BlockPos(4225, 78, -1711), Direction.NORTH),
-            new Anker("windvlieger_2", ContraSoort.WINDVLIEGER, new BlockPos(4277, 81, -1683), Direction.NORTH),
-            new Anker("windvlieger_3", ContraSoort.WINDVLIEGER, new BlockPos(4329, 92, -1655), Direction.NORTH),
-            new Anker("guhrad", ContraSoort.GUHRAD, new BlockPos(3840, 96, -1442), Direction.SOUTH));
+    private record Soort(String id, ContraSoort soort, Direction facing) {
+    }
+
+    private static final List<Soort> SOORTEN = List.of(
+            new Soort("raderkade_1", ContraSoort.RADERKADE, Direction.SOUTH),
+            new Soort("raderkade_2", ContraSoort.RADERKADE, Direction.SOUTH),
+            new Soort("raderkade_3", ContraSoort.RADERKADE, Direction.SOUTH),
+            new Soort("raderkade_4", ContraSoort.RADERKADE, Direction.SOUTH),
+            new Soort("poortwachter", ContraSoort.POORTWACHTER, Direction.SOUTH),
+            new Soort("stoomgeisers", ContraSoort.STOOMGEISERS, Direction.SOUTH),
+            new Soort("hemelorrery", ContraSoort.HEMELORRERY, Direction.SOUTH),
+            new Soort("raderlift", ContraSoort.RADERLIFT, Direction.SOUTH),
+            new Soort("bubbelbatterijen", ContraSoort.BUBBELBATTERIJEN, Direction.NORTH),
+            new Soort("vadsschroef", ContraSoort.VADSSCHROEF, Direction.WEST),
+            new Soort("stoomcarrousel", ContraSoort.STOOMCARROUSEL, Direction.SOUTH),
+            new Soort("zonnekroon", ContraSoort.ZONNEKROON, Direction.SOUTH),
+            new Soort("stormvanger", ContraSoort.STORMVANGER, Direction.SOUTH),
+            new Soort("windvlieger_1", ContraSoort.WINDVLIEGER, Direction.SOUTH),
+            new Soort("windvlieger_2", ContraSoort.WINDVLIEGER, Direction.SOUTH),
+            new Soort("windvlieger_3", ContraSoort.WINDVLIEGER, Direction.SOUTH),
+            new Soort("guhrad", ContraSoort.GUHRAD, Direction.SOUTH));
+
+    /** Every machine with its spot (spots the world slice does not have are left out). */
+    public static final List<Anker> ALLE = alle();
+
+    private static List<Anker> alle() {
+        List<Anker> l = new ArrayList<>();
+        for (Soort s : SOORTEN) {
+            BlockPos p = Z7WereldPlekken.plek("anker_" + s.id());
+            if (p != null) {
+                l.add(new Anker(s.id(), s.soort(), p, s.facing()));
+            }
+        }
+        return List.copyOf(l);
+    }
 
     private static final ConcurrentLinkedQueue<Anker> WACHT = new ConcurrentLinkedQueue<>();
 
@@ -63,7 +95,7 @@ public final class VadswattAnkers {
             Anker a = WACHT.poll();
             if (a != null) {
                 ServerLevel sl = Vadsrijk.level(e.getServer());
-                if (sl != null && sl.isLoaded(a.pos())) {
+                if (sl != null && sl.isLoaded(a.pos()) && !Weg.get(e.getServer()).ids.contains(a.id())) {
                     zet(sl, a);
                 }
             }
@@ -78,8 +110,11 @@ public final class VadswattAnkers {
         return Contrapties.plaats(sl, a.pos(), a.soort(), a.facing()) != null;
     }
 
-    /** All machines now (loads their chunks). Returns how many were newly placed. */
+    /** All machines now (loads their chunks) and forgets earlier removals. Returns how many were newly placed. */
     public static int zetAlle(ServerLevel sl) {
+        Weg w = Weg.get(sl.getServer());
+        w.ids.clear();
+        w.setDirty();
         int n = 0;
         for (Anker a : ALLE) {
             if (zet(sl, a)) {
@@ -87,5 +122,55 @@ public final class VadswattAnkers {
             }
         }
         return n;
+    }
+
+    /** The Vadswatt spot at this position in this level, or null. */
+    @Nullable
+    static Anker op(ServerLevel sl, BlockPos pos) {
+        if (!Vadsrijk.in(sl)) {
+            return null;
+        }
+        for (Anker a : ALLE) {
+            if (a.pos().equals(pos)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    /** An admin removed this Vadswatt machine: don't set it again by itself. */
+    static void weggehaald(ServerLevel sl, BlockPos pos) {
+        Anker a = op(sl, pos);
+        if (a != null) {
+            Weg w = Weg.get(sl.getServer());
+            w.ids.add(a.id());
+            w.setDirty();
+        }
+    }
+
+    /** The Vadswatt machines an admin removed ({@code data/guhs_vw_contra_weg.dat}). */
+    static final class Weg extends SavedData {
+        static final SavedDataType<Weg> TYPE = GuhSavedData.tagType("vw_contra_weg", Weg::new, Weg::load, Weg::save);
+        final Set<String> ids = new HashSet<>();
+
+        static Weg get(MinecraftServer server) {
+            return GuhSavedData.get(server.overworld(), TYPE, "guhs_vw_contra_weg");
+        }
+
+        private static Weg load(CompoundTag t) {
+            Weg w = new Weg();
+            for (Tag x : t.getListOrEmpty("weg")) {
+                x.asString().ifPresent(w.ids::add);
+            }
+            return w;
+        }
+
+        private CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            ListTag l = new ListTag();
+            ids.stream().sorted().forEach(s -> l.add(StringTag.valueOf(s)));
+            t.put("weg", l);
+            return t;
+        }
     }
 }

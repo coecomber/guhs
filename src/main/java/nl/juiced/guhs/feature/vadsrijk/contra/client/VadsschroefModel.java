@@ -7,14 +7,14 @@ import nl.juiced.guhs.feature.vadsrijk.contra.Bouwwerken;
 import nl.juiced.guhs.feature.vadsrijk.contra.Voxels;
 
 /**
- * 16 De Vadsschroef: a giant closed Archimedes screw from the west canal (bottom, at the anchor) forward (+z) and up to the drive
- * house with its onion dome (frame) by the reservoir inside the wall. The copper tube turns with a gold double helix on its skin
- * (so it reads as a screw that turns), riveted bands and grated ends; canal water pours from the house's spout into the reservoir.
+ * 16 De Vadsschroef: a giant closed Archimedes screw from the west canal (bottom, at the anchor) back (-z) and up to the drive
+ * house with its onion dome (frame) on the terrace tank. The copper tube turns with a gold double helix on its skin (so it reads
+ * as a screw that turns), riveted bands and grated ends; canal water runs out of the house along the chute into the tank.
  */
 final class VadsschroefModel extends Model {
     private static final float AX = 0, AY = -0.5f, AZ = 0, BX = 0, BY = Bouwwerken.SCHROEF_Y, BZ = Bouwwerken.SCHROEF_Z;
-    /** The spout's lip and where the water lands in the reservoir (surface +6, ring of bars at +6). */
-    private static final float TUIT_Y = 7.7f, TUIT_Z = 32.6f, LAND_Y = 6.05f, LAND_Z = 35.2f;
+    /** The end of the chute (+x out of the drive house) and where the water lands in the terrace tank (surface y+12). */
+    private static final float TUIT_X = 4.6f, TUIT_Y = 13.1f, TUIT_Z = -20f, LAND_X = 5.9f, LAND_Y = 12.05f, LAND_Z = -20f;
     private Mesh schroef;
     private float lengte;
 
@@ -46,23 +46,24 @@ final class VadsschroefModel extends Model {
         // the water pouring from the spout into the reservoir (a falling arc), and a soft glow at the intake
         int water = 0xA070B8FF, licht = 0x6090D0FF;
         float golf = (float) Math.sin(tt * 6) * 0.06f;
-        float mz = (TUIT_Z + LAND_Z) / 2, my = TUIT_Y + 0.1f + golf;
-        t.balk(0, TUIT_Y, TUIT_Z, 0, my, mz, 0.8f, water, licht);
-        t.balk(0, my, mz, 0, LAND_Y, LAND_Z, 0.9f, licht, alfa(licht, 0.4f));
+        float mx = (TUIT_X + LAND_X) / 2, my = TUIT_Y + 0.05f + golf;
+        t.balk(0.6f, TUIT_Y + golf, TUIT_Z, TUIT_X, TUIT_Y + golf, TUIT_Z, 0.8f, water, water);
+        t.balk(TUIT_X, TUIT_Y + golf, TUIT_Z, mx, my, LAND_Z, 0.8f, water, licht);
+        t.balk(mx, my, LAND_Z, LAND_X, LAND_Y, LAND_Z, 0.9f, licht, alfa(licht, 0.4f));
         if (t.dichtbij(64)) {
             for (int i = 0; i < 5; i++) {
                 float f = (tt * 0.9f + i / 5f) % 1f;
-                t.blokje((hash(i) - 0.5f) * 0.5f, TUIT_Y + (LAND_Y - TUIT_Y) * f * f, TUIT_Z + (LAND_Z - TUIT_Z) * f, 0.1f, VADS_WIT);
+                t.blokje(0.6f + (LAND_X - 0.6f) * f, TUIT_Y + (LAND_Y - TUIT_Y) * f * f * f, TUIT_Z + (hash(i) - 0.5f) * 0.5f, 0.1f, VADS_WIT);
             }
             t.halo(AX, 0.6f, AZ, 1.5f, alfa(licht, 0.6f));
-            t.halo(0, LAND_Y + 0.1f, LAND_Z, 1.4f, alfa(licht, 0.5f));
+            t.halo(LAND_X, LAND_Y + 0.1f, LAND_Z, 1.4f, alfa(licht, 0.5f));
         }
     }
 
     @Override
     void tik(Staat s, ClientLevel level) {
         if (level.getRandom().nextFloat() < 0.5f) {
-            Vec3 w = s.wereld((level.getRandom().nextFloat() - 0.5f), LAND_Y + 0.2f, LAND_Z + (level.getRandom().nextFloat() - 0.5f));
+            Vec3 w = s.wereld(LAND_X + (level.getRandom().nextFloat() - 0.5f), LAND_Y + 0.2f, LAND_Z + (level.getRandom().nextFloat() - 0.5f));
             level.addParticle(ParticleTypes.SPLASH, w.x, w.y, w.z, 0, 0.1, 0);
         }
         if (level.getRandom().nextFloat() < 0.3f) {
