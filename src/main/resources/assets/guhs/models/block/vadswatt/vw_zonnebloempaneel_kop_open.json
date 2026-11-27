@@ -1,0 +1,728 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "messing": "guhs:block/vadswatt/messing",
+    "mc_cut_copper": "minecraft:block/cut_copper",
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "particle": "guhs:block/vadswatt/messing"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        22,
+        7.2
+      ],
+      "to": [
+        9.5,
+        29,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            10
+          ],
+          "texture": "#messing"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            3,
+            8.8,
+            10
+          ],
+          "texture": "#messing"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            10
+          ],
+          "texture": "#messing"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            3,
+            8.4,
+            10
+          ],
+          "texture": "#messing"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7.2,
+            9.5,
+            8.4
+          ],
+          "texture": "#messing"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7.6,
+            9.5,
+            8.8
+          ],
+          "texture": "#messing"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9,
+        7.2
+      ],
+      "to": [
+        9.5,
+        16,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            7
+          ],
+          "texture": "#messing"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            0,
+            8.8,
+            7
+          ],
+          "texture": "#messing"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            7
+          ],
+          "texture": "#messing"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            0,
+            8.4,
+            7
+          ],
+          "texture": "#messing"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7.2,
+            9.5,
+            8.4
+          ],
+          "texture": "#messing",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7.6,
+            9.5,
+            8.8
+          ],
+          "texture": "#messing"
+        }
+      }
+    },
+    {
+      "from": [
+        -3,
+        17.5,
+        7.2
+      ],
+      "to": [
+        5,
+        20.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            -5,
+            11.5,
+            3,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            11.5,
+            8.8,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "south": {
+          "uv": [
+            -3,
+            11.5,
+            5,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            11.5,
+            8.4,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "up": {
+          "uv": [
+            -3,
+            7.2,
+            5,
+            8.4
+          ],
+          "texture": "#messing"
+        },
+        "down": {
+          "uv": [
+            -3,
+            7.6,
+            5,
+            8.8
+          ],
+          "texture": "#messing"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        17.5,
+        7.2
+      ],
+      "to": [
+        19,
+        20.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            -3,
+            11.5,
+            5,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            11.5,
+            8.8,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "south": {
+          "uv": [
+            -5,
+            11.5,
+            3,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            11.5,
+            8.4,
+            14.5
+          ],
+          "texture": "#messing"
+        },
+        "up": {
+          "uv": [
+            -5,
+            7.2,
+            3,
+            8.4
+          ],
+          "texture": "#messing"
+        },
+        "down": {
+          "uv": [
+            -5,
+            7.6,
+            3,
+            8.8
+          ],
+          "texture": "#messing"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        22,
+        7.2
+      ],
+      "to": [
+        9.5,
+        29,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            10
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            3,
+            8.8,
+            10
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            10
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            3,
+            8.4,
+            10
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7.2,
+            9.5,
+            8.4
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7.6,
+            9.5,
+            8.8
+          ],
+          "texture": "#mc_cut_copper"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          19,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9,
+        7.2
+      ],
+      "to": [
+        9.5,
+        16,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            7
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            0,
+            8.8,
+            7
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            7
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            0,
+            8.4,
+            7
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7.2,
+            9.5,
+            8.4
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7.6,
+            9.5,
+            8.8
+          ],
+          "texture": "#mc_cut_copper"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          19,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        -3,
+        17.5,
+        7.2
+      ],
+      "to": [
+        5,
+        20.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            -5,
+            11.5,
+            3,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            11.5,
+            8.8,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            -3,
+            11.5,
+            5,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            11.5,
+            8.4,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            -3,
+            7.2,
+            5,
+            8.4
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "down": {
+          "uv": [
+            -3,
+            7.6,
+            5,
+            8.8
+          ],
+          "texture": "#mc_cut_copper"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          19,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        11,
+        17.5,
+        7.2
+      ],
+      "to": [
+        19,
+        20.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            -3,
+            11.5,
+            5,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            11.5,
+            8.8,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            -5,
+            11.5,
+            3,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            11.5,
+            8.4,
+            14.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            -5,
+            7.2,
+            3,
+            8.4
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "down": {
+          "uv": [
+            -5,
+            7.6,
+            3,
+            8.8
+          ],
+          "texture": "#mc_cut_copper"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          19,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        4.5,
+        15.5,
+        8.2
+      ],
+      "to": [
+        11.5,
+        22.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            -6.5,
+            11.5,
+            0.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            6,
+            -6.5,
+            7.8,
+            0.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            -6.5,
+            11.5,
+            0.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            8.2,
+            -6.5,
+            10,
+            0.5
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            8.2,
+            11.5,
+            10
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            6,
+            11.5,
+            7.8
+          ],
+          "texture": "#mc_cut_copper"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        15,
+        6.6
+      ],
+      "to": [
+        12,
+        23,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            -7,
+            12,
+            1
+          ],
+          "texture": "#messing_glad"
+        },
+        "east": {
+          "uv": [
+            8.6,
+            -7,
+            9.4,
+            1
+          ],
+          "texture": "#messing_glad"
+        },
+        "south": {
+          "uv": [
+            4,
+            -7,
+            12,
+            1
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            -7,
+            7.4,
+            1
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            4,
+            6.6,
+            12,
+            7.4
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            4,
+            8.6,
+            12,
+            9.4
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    }
+  ]
+}

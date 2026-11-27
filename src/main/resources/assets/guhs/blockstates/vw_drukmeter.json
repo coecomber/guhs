@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vadswatt/vw_drukmeter"
+    },
+    "facing=east": {
+      "model": "guhs:block/vadswatt/vw_drukmeter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vadswatt/vw_drukmeter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vadswatt/vw_drukmeter",
+      "y": 270
+    }
+  }
+}

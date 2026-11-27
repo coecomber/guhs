@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "guhs:block/vadswatt/vw_zeppelinstof"
+    },
+    "axis=x": {
+      "model": "guhs:block/vadswatt/vw_zeppelinstof",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "guhs:block/vadswatt/vw_zeppelinstof",
+      "x": 90
+    }
+  }
+}

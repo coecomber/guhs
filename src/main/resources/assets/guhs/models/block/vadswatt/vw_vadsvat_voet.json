@@ -1,0 +1,209 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glas_roze": {
+      "sprite": "guhs:block/vadswatt/glas_roze",
+      "force_translucent": true
+    },
+    "vadsvat_kolk": {
+      "sprite": "guhs:block/vadswatt/vadsvat_kolk",
+      "force_translucent": true
+    },
+    "messing": "guhs:block/vadswatt/messing",
+    "particle": "guhs:block/vadswatt/glas_roze"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            13
+          ],
+          "texture": "#glas_roze"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            15,
+            13
+          ],
+          "texture": "#glas_roze"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            13
+          ],
+          "texture": "#glas_roze"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            15,
+            13
+          ],
+          "texture": "#glas_roze"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#glas_roze"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        3,
+        2.5
+      ],
+      "to": [
+        13.5,
+        16,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0,
+            13.5,
+            13
+          ],
+          "texture": "#vadsvat_kolk"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            0,
+            13.5,
+            13
+          ],
+          "texture": "#vadsvat_kolk"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            0,
+            13.5,
+            13
+          ],
+          "texture": "#vadsvat_kolk"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            0,
+            13.5,
+            13
+          ],
+          "texture": "#vadsvat_kolk"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#vadsvat_kolk"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#messing",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#messing",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#messing",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#messing",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#messing"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#messing",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

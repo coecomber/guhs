@@ -22,11 +22,11 @@ public final class ZonePoortConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        OPEN = b.comment("Het Vadsrijk: hoeveel zones er open zijn (1 = alleen Knuffelkamp + zone 1 Het Klodderdal, 6 = alles).",
+        OPEN = b.comment("Het Vadsrijk: hoeveel zones er open zijn (1 = alleen Knuffelkamp + zone 1 Het Klodderdal, 6 = t/m Het Zijdeland, 7 = ook Vadswatt).",
                         "Alles voorbij deze zone is dicht voor spelers: geen schip, geen reis, geen quests, geen dungeon daar;",
                         "wie er toch komt, wordt vriendelijk teruggezet. Ops en creative mogen er altijd in (testen).",
                         "Tijdens het spelen aanpassen kan ook: /guhs vadsrijk zones open <n> (meteen actief, wordt bewaard).")
-                .defineInRange("openZones", 1, 1, 6);   // RELEASE 1.10.0: a fresh server opens zone 1 only (dev: run/config sets 6)
+                .defineInRange("openZones", 1, 1, ZonePoort.MAX_ZONE);   // RELEASE 1.10.0: a fresh server opens zone 1 only (dev: run/config sets 6)
         BOEK = b.comment("1.10.2: naar zone N+1 mag een speler pas als hij het hoofdverhaal van zone N heeft uitgespeeld EN minstens dit",
                         "percentage van zone N in zijn Verkenningsboek (toets B) heeft. 0 = geen boek-eis. Ops en creative mogen altijd.")
                 .defineInRange("verkenningsboekProcent", 75, 0, 100);
@@ -61,7 +61,7 @@ public final class ZonePoortConfig {
 
     /** Sets and saves (live: every check reads {@link #open()}). Without a loaded config only the in-memory value changes. */
     public static void zet(int n) {
-        n = Math.max(1, Math.min(6, n));
+        n = Math.max(1, Math.min(ZonePoort.MAX_ZONE, n));
         try {
             if (SPEC.isLoaded()) {
                 OPEN.set(n);

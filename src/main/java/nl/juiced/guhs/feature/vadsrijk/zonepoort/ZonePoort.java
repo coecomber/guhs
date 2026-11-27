@@ -62,15 +62,17 @@ public final class ZonePoort {
     /** The bank holds at most this many levels' worth of xp above the soft cap. */
     public static final int BANK_LEVELS = 3;
     /** The level each zone hands you over at (the next zone's entry level). */
-    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0};
+    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0, 0};
     /**
      * 1.10.2: the top level of each zone (index = zone; 0 = the camp counts as zone 1). The per-player level cap is the top of the
      * highest zone you ENTERED + {@link #CAP_EXTRA}: zone 1 -> 22, 2 -> 32, 3 -> 52, 4 -> 58, 5 -> 62, 6 -> 70 (= Levels.MAX: no cap).
      * 1.10.18: +5 -> +2. Zones 4 (50-56) and 5 (56-60) are narrow: with +5 a zone-3 completionist entered zone 4 at its top (55)
      * and walked through zone 5 above its whole range.
      */
-    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70};
+    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70, 70};   // zone 7 Vadswatt (62-70): no cap after zone 6
     public static final int CAP_EXTRA = 2;
+    /** The highest zone that exists (zone 7 Vadswatt; the server gate keeps it closed until {@code openZones} = 7). */
+    public static final int MAX_ZONE = 7;
 
     /** 1.10.4 (xp brake for quests and exploration): the top level of a zone (1..6; anything else counts as zone 1). */
     public static int zoneTop(int zone) {
@@ -221,7 +223,7 @@ public final class ZonePoort {
     }
 
     /**
-     * The highest zone this player has ENTERED (1..6; the camp counts as 1): stored when he stands in an open zone, plus credit for
+     * The highest zone this player has ENTERED (1..7; the camp counts as 1): stored when he stands in an open zone, plus credit for
      * every zone of which he finished a quest (players from before 1.10.2).
      */
     public static int hoogste(ServerPlayer p) {
@@ -237,7 +239,7 @@ public final class ZonePoort {
             b.putInt("hoogste", h);
             b.putBoolean("hoogste_quests", true);   // (the quest credit once; later only real visits raise it)
         }
-        return Math.min(6, h);
+        return Math.min(MAX_ZONE, h);
     }
 
     /** A finished quest of zone z counts as having been there (only raises; Questlog.voltooi). */
@@ -250,14 +252,14 @@ public final class ZonePoort {
     static void betreden(ServerPlayer p, int z) {
         CompoundTag b = bank(Spelers.data(p));
         if (z > b.getIntOr("hoogste", 0)) {
-            b.putInt("hoogste", Math.min(6, z));
+            b.putInt("hoogste", Math.min(MAX_ZONE, z));
         }
     }
 
     /** (tests / dev) sets the highest entered zone (and forgets the access record above it when lower). */
     public static void zetHoogste(ServerPlayer p, int z) {
         CompoundTag b = bank(Spelers.data(p));
-        b.putInt("hoogste", Math.max(0, Math.min(6, z)));
+        b.putInt("hoogste", Math.max(0, Math.min(MAX_ZONE, z)));
         b.putBoolean("hoogste_quests", true);
         if (b.getIntOr("toegang", 0) > z) {
             b.putInt("toegang", Math.max(1, z));
@@ -322,7 +324,7 @@ public final class ZonePoort {
     }
 
     public static Component zoneNaam(int zone) {
-        return Component.translatable(K + "zone." + Math.max(1, Math.min(6, zone)));
+        return Component.translatable(K + "zone." + Math.max(1, Math.min(MAX_ZONE, zone)));
     }
 
     /** The zone a travel destination lies in (QuestMotor.REIZEN / Reiskaart.PLEKKEN ids); 0 = unknown / the camp. */
@@ -334,6 +336,7 @@ public final class ZonePoort {
             case "lampionkust" -> 4;
             case "hoogvads" -> 5;
             case "zijdeland" -> 6;
+            case "vadswatt" -> 7;   // zone 7 (not on the travel map yet)
             default -> 0;
         };
     }
@@ -535,7 +538,7 @@ public final class ZonePoort {
             b.putLong(sleutel, Math.min(max, pot + over));
             if (klasse == null && b.getIntOr("gemeld", 0) != cap) {
                 b.putInt("gemeld", cap);
-                p.sendSystemMessage(Component.translatable(K + "plafond", cap, zoneNaam(Math.min(6, hoogste(p) + 1)), BANK_LEVELS).withStyle(ChatFormatting.GOLD));
+                p.sendSystemMessage(Component.translatable(K + "plafond", cap, zoneNaam(Math.min(MAX_ZONE, hoogste(p) + 1)), BANK_LEVELS).withStyle(ChatFormatting.GOLD));
             }
         }
         return erbij;
@@ -580,7 +583,7 @@ public final class ZonePoort {
         }
         CompoundTag b = bank(Spelers.data(p));
         int gemeld = b.getIntOr("toegang_gemeld", 1);
-        for (int z = gemeld + 1; z <= Math.min(6, open()); z++) {
+        for (int z = gemeld + 1; z <= Math.min(MAX_ZONE, open()); z++) {
             if (hoogste(p) >= z) {
                 b.putInt("toegang_gemeld", z);
                 continue;

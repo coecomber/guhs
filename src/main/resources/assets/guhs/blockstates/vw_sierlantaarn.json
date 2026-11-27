@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "aan=true,axis=x": {
+      "model": "guhs:block/vadswatt/vw_sierlantaarn"
+    },
+    "aan=false,axis=x": {
+      "model": "guhs:block/vadswatt/vw_sierlantaarn_uit"
+    },
+    "aan=true,axis=z": {
+      "model": "guhs:block/vadswatt/vw_sierlantaarn",
+      "y": 90
+    },
+    "aan=false,axis=z": {
+      "model": "guhs:block/vadswatt/vw_sierlantaarn_uit",
+      "y": 90
+    }
+  }
+}

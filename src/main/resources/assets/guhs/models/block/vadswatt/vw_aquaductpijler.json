@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mc_cut_copper": "minecraft:block/cut_copper",
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "particle": "minecraft:block/cut_copper"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ],
+          "texture": "#mc_cut_copper"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#mc_cut_copper",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#mc_cut_copper",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        7,
+        1.5
+      ],
+      "to": [
+        14.5,
+        8,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            8,
+            14.5,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            8,
+            14.5,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            8,
+            14.5,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            8,
+            14.5,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vadswatt/vw_vadsgloed"
+    },
+    "aan=false": {
+      "model": "guhs:block/vadswatt/vw_vadsgloed_uit"
+    }
+  }
+}

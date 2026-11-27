@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vadswatt/vw_aquaductpijler_kop"
+    },
+    "aan=false": {
+      "model": "guhs:block/vadswatt/vw_aquaductpijler_kop_uit"
+    }
+  }
+}

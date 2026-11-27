@@ -287,6 +287,9 @@ public class VadsrijkNpcGameTests {
     @GuhTest(template = "empty", batch = B)
     public static void reiskaartInhoud(GameTestHelper helper) {
         for (var zo : nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.values()) {
+            if (zo == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z7) {
+                continue;   // zone 7 Vadswatt is not on the travel map yet (the map art + layout grow with its story slice)
+            }
             int zone = zo == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.KAMP ? 0 : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zoneId(zo.id);
             for (int[] c : new int[][] {{zo.minX, zo.minZ}, {zo.maxX, zo.maxZ}, {zo.minX, zo.maxZ}, {zo.maxX, zo.minZ}}) {
                 helper.assertTrue(ReiskaartIndeling.inBeeld(ReiskaartIndeling.px(c[0]), ReiskaartIndeling.py(c[1], zone)),

@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gloeiranken": "guhs:block/vadswatt/gloeiranken",
+    "particle": "guhs:block/vadswatt/gloeiranken"
+  },
+  "elements": [
+    {
+      "from": [
+        0.8,
+        0,
+        8
+      ],
+      "to": [
+        15.2,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            0,
+            15.2,
+            16
+          ],
+          "texture": "#gloeiranken"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            0,
+            15.2,
+            16
+          ],
+          "texture": "#gloeiranken"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        0.8
+      ],
+      "to": [
+        8,
+        16,
+        15.2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.8,
+            0,
+            15.2,
+            16
+          ],
+          "texture": "#gloeiranken"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            0,
+            15.2,
+            16
+          ],
+          "texture": "#gloeiranken"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

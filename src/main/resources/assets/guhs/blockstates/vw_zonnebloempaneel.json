@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vadswatt/vw_zonnebloempaneel"
+    },
+    "aan=false": {
+      "model": "guhs:block/vadswatt/vw_zonnebloempaneel"
+    }
+  }
+}

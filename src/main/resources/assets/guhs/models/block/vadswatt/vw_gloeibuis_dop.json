@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glas_roze": {
+      "sprite": "guhs:block/vadswatt/glas_roze",
+      "force_translucent": true
+    },
+    "particle": "guhs:block/vadswatt/glas_roze"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#glas_roze"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "aan=true,facing=north,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm"
+    },
+    "aan=true,facing=north,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig"
+    },
+    "aan=false,facing=north,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_uit"
+    },
+    "aan=false,facing=north,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig_uit"
+    },
+    "aan=true,facing=east,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm",
+      "y": 90
+    },
+    "aan=true,facing=east,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig",
+      "y": 90
+    },
+    "aan=false,facing=east,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_uit",
+      "y": 90
+    },
+    "aan=false,facing=east,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig_uit",
+      "y": 90
+    },
+    "aan=true,facing=south,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm",
+      "y": 180
+    },
+    "aan=true,facing=south,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig",
+      "y": 180
+    },
+    "aan=false,facing=south,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_uit",
+      "y": 180
+    },
+    "aan=false,facing=south,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig_uit",
+      "y": 180
+    },
+    "aan=true,facing=west,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm",
+      "y": 270
+    },
+    "aan=true,facing=west,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig",
+      "y": 270
+    },
+    "aan=false,facing=west,veilig=false": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_uit",
+      "y": 270
+    },
+    "aan=false,facing=west,veilig=true": {
+      "model": "guhs:block/vadswatt/vw_seinpaalarm_veilig_uit",
+      "y": 270
+    }
+  }
+}

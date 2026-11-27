@@ -1,0 +1,240 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "messing_donker": "guhs:block/vadswatt/messing_donker",
+    "koper_glad": "guhs:block/vadswatt/koper_glad",
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "ijzer": "guhs:block/vadswatt/ijzer",
+    "particle": "guhs:block/vadswatt/messing_donker"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        7,
+        14
+      ],
+      "to": [
+        10,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            4,
+            10,
+            9
+          ],
+          "texture": "#messing_donker"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            2,
+            9
+          ],
+          "texture": "#messing_donker"
+        },
+        "south": {
+          "uv": [
+            6,
+            4,
+            10,
+            9
+          ],
+          "texture": "#messing_donker",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            14,
+            4,
+            16,
+            9
+          ],
+          "texture": "#messing_donker"
+        },
+        "up": {
+          "uv": [
+            6,
+            14,
+            10,
+            16
+          ],
+          "texture": "#messing_donker"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#messing_donker"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        9,
+        3
+      ],
+      "to": [
+        9,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#koper_glad"
+        },
+        "east": {
+          "uv": [
+            2,
+            5,
+            13,
+            7
+          ],
+          "texture": "#koper_glad"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#koper_glad"
+        },
+        "west": {
+          "uv": [
+            3,
+            5,
+            14,
+            7
+          ],
+          "texture": "#koper_glad"
+        },
+        "up": {
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ],
+          "texture": "#koper_glad"
+        },
+        "down": {
+          "uv": [
+            7,
+            2,
+            9,
+            13
+          ],
+          "texture": "#koper_glad"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        7,
+        1
+      ],
+      "to": [
+        10,
+        11,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            5,
+            10,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "east": {
+          "uv": [
+            13,
+            5,
+            15,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "south": {
+          "uv": [
+            6,
+            5,
+            10,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            3,
+            9
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            6,
+            1,
+            10,
+            3
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            6,
+            13,
+            10,
+            15
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7.5,
+        0.5
+      ],
+      "to": [
+        9,
+        8.5,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            7.5,
+            9,
+            8.5
+          ],
+          "texture": "#ijzer"
+        }
+      }
+    }
+  ]
+}

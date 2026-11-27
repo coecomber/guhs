@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "guhs:block/vadswatt/dakschubben",
+    "top": "guhs:block/vadswatt/dakschubben",
+    "side": "guhs:block/vadswatt/dakschubben"
+  }
+}

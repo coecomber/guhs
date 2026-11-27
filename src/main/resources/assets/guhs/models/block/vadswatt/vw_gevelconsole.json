@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mc_stone_bricks": "minecraft:block/stone_bricks",
+    "particle": "minecraft:block/stone_bricks"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        12,
+        4
+      ],
+      "to": [
+        13,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            12,
+            4
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            4
+          ],
+          "texture": "#mc_stone_bricks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            16,
+            4
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#mc_stone_bricks",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            12
+          ],
+          "texture": "#mc_stone_bricks"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7,
+        9
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            9
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            9
+          ],
+          "texture": "#mc_stone_bricks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            9,
+            4,
+            16,
+            9
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "up": {
+          "uv": [
+            4,
+            9,
+            12,
+            16
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            12,
+            7
+          ],
+          "texture": "#mc_stone_bricks"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        13
+      ],
+      "to": [
+        11,
+        7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            3,
+            14
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "south": {
+          "uv": [
+            5,
+            9,
+            11,
+            14
+          ],
+          "texture": "#mc_stone_bricks",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            13,
+            9,
+            16,
+            14
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "up": {
+          "uv": [
+            5,
+            13,
+            11,
+            16
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#mc_stone_bricks"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        11,
+        4
+      ],
+      "to": [
+        13,
+        12,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            12,
+            5
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            5
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            6
+          ],
+          "texture": "#mc_stone_bricks"
+        },
+        "down": {
+          "uv": [
+            3,
+            10,
+            13,
+            12
+          ],
+          "texture": "#mc_stone_bricks"
+        }
+      }
+    }
+  ]
+}

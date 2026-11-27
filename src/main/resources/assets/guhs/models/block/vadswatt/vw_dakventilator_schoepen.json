@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "schoep": "guhs:block/vadswatt/schoep",
+    "messing_glad": "guhs:block/vadswatt/messing_glad",
+    "particle": "guhs:block/vadswatt/schoep"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        11,
+        2
+      ],
+      "to": [
+        9,
+        11.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "east": {
+          "uv": [
+            2,
+            4.5,
+            14,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "south": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "west": {
+          "uv": [
+            2,
+            4.5,
+            14,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "up": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#schoep"
+        },
+        "down": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#schoep"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        11,
+        7
+      ],
+      "to": [
+        14,
+        11.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4.5,
+            14,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "east": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "south": {
+          "uv": [
+            2,
+            4.5,
+            14,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "west": {
+          "uv": [
+            7,
+            4.5,
+            9,
+            5
+          ],
+          "texture": "#schoep"
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#schoep"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#schoep"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        11,
+        6.5
+      ],
+      "to": [
+        9.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            5
+          ],
+          "texture": "#messing_glad"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            5
+          ],
+          "texture": "#messing_glad"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            5
+          ],
+          "texture": "#messing_glad"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            4,
+            9.5,
+            5
+          ],
+          "texture": "#messing_glad"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#messing_glad"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#messing_glad"
+        }
+      }
+    }
+  ]
+}
