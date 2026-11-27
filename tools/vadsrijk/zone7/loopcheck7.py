@@ -1,5 +1,5 @@
 """Zone 7 walkability proof: the shared loopcheck (tools/vadsrijk/loopcheck.py) over ALL zone-7 tiles (+ zone 6's seam row
-tz -18 under it), y 20..262, seeds = the Zijdeland end of the Zuidweg (zuidweg_zijdeland), the Poortplein and the Centrale square.
+tz -18 under it), y 20..262, seeds = the south end of the Zuidweg (zuidweg_zuidrand), the Poortplein and the Centrale square.
 Reports VAL (reachable, no way back), TRAP (stairs to nowhere) and POI (a published spot not reachable from the seeds).
 Run from the project root after maak7:  python tools/vadsrijk/zone7/loopcheck7.py [--box x0,z0,x1,z1]
 """
@@ -26,7 +26,7 @@ def main():
     alle = z7plekken.lees()
     print(f"loopcheck7: {len(alle)} plekken uit {z7plekken.bron_naam()}")
     pois = {k: v for k, v in alle.items() if not k.startswith(SLA)}
-    zaden = {"seeds": [alle[k] for k in ("zuidweg_zijdeland", "poortplein", "centrale_plein") if k in alle], "links": [], "pois": pois}
+    zaden = {"seeds": [alle[k] for k in ("zuidweg_zuidrand", "poortplein", "centrale_plein") if k in alle], "links": [], "pois": pois}
     os.makedirs(os.path.join(HIER, "..", "_cache"), exist_ok=True)
     tmp = tempfile.mkdtemp()
     zp = os.path.join(tmp, "zaden.json")

@@ -93,7 +93,7 @@ def land(W):
     water, zijde, d_kan, eiland = VW.water_masker(X, Z)
     haven = haven_masker(X, Z)
     water = water | haven
-    zijde = zijde & ~water
+    zijde = np.zeros_like(zijde)        # continent layout: no Zijdeland bank any more, the land round the moat is meadow
     stad = (binnen | (dmuur <= 6)) & ~water
     n1 = SK.vnoise(X, Z, cell=70, seed=7, oct=3)
     n2 = SK.vnoise(X, Z, cell=24, seed=9, oct=2)
@@ -106,8 +106,13 @@ def land(W):
     H = np.where(landm, H + VT.relief(X, Z), H)
     H = np.where(eiland, Y0, H)
     # the outer coast (north, east, west; the south only east of zone 6's tiles): the land sinks into the open sea
-    e = np.minimum(np.minimum(X - PL.LX0, PL.LX1 - X), Z - PL.LZ0)
-    e = np.minimum(e, (PL.LZ1 - Z) + np.clip(430 - X, 0, None) * 20)
+    # west / south / east: the terrain eases to the continent's blend height at the tile edge (ZONE7_PLEKKEN.md)
+    eL = np.minimum(np.minimum(X - PL.LX0, PL.LX1 - X), PL.LZ1 - Z)
+    wL = np.clip(eL / PL.RAND_LAND, 0, 1)
+    wL = wL * wL * (3 - 2 * wL)
+    tgt = PL.RAND_Y + (ZN.ruis2(X + PL.DX, Z + PL.DZ, 30, 5) - 0.5) * 4.0
+    H = np.where(landm, tgt + (H - tgt) * wL, H)
+    e = Z - PL.LZ0                      # only the north coast sinks into the sea
     kust = np.clip(e / PL.RAND, 0, 1)
     kust = kust * kust * (3 - 2 * kust)
     WX, WZ = X + PL.DX, Z + PL.DZ
@@ -754,7 +759,7 @@ def kanaal(W):
         VB.doos(W, -3, y - 1, z, 3, y - 1, z, "minecraft:dirt_path")
         VB.doos(W, -3, y, z, 3, y + 3, z, "minecraft:air")
     weg_profiel(W, "zuidweg", [(0, z) for z in range(VW.KANAAL_Z[1] + 2, PL.LZ1 + 1, 4)])
-    plek(W, "zuidweg_zijdeland", 0, None, 312)
+    plek(W, "zuidweg_zuidrand", 0, None, 314)
 
 
 def haven(W):
@@ -963,6 +968,7 @@ def kerker(W):
 
 # ===================================================================================================== countryside
 def platteland(W):
+    VT.stuwdam = lambda *a, **k: None   # (continent layout: no river to the south-west, so no dam)
     VT.platteland(W)
     for (x, z) in VW.MOLENS:
         g = VL.grond(W, x, z)
@@ -1021,6 +1027,23 @@ def platteland(W):
                 if gg is not None and gg > WATER_Y + 1:
                     zet(W, xx, gg, zz, rng.choice(["minecraft:pink_tulip", "minecraft:allium", "minecraft:oxeye_daisy",
                                                    "minecraft:cornflower", "minecraft:short_grass"]))
+    for i in range(160):                # the meadows south of the moat (was the Zijdeland bank)
+        x = int(rng.uniform(-310, 630))
+        z = int(rng.uniform(272, 314))
+        if abs(x) < 14 or abs(x - 372) < 14:
+            continue
+        v = rng.rand()
+        if v < 0.35:
+            VL.boom(W, x, z, rng.choice(["eik", "kers", "berk"]), seed=900 + i)
+        elif v < 0.55:
+            VL.struik(W, x, z, rng.choice(["eik", "azalea"]))
+        else:
+            for j in range(6):
+                xx, zz = x + int(rng.randint(-4, 5)), z + int(rng.randint(-4, 5))
+                gg = VL.grond(W, xx, zz)
+                if gg is not None and gg > WATER_Y + 1 and "grass_block" in W.wget(xx, gg - 1, zz):
+                    zet(W, xx, gg, zz, rng.choice(["minecraft:pink_tulip", "minecraft:oxeye_daisy", "minecraft:cornflower",
+                                                   "minecraft:short_grass"]))
     VL.boomgaard(W, 300, 120, 340, 150, "appel", stap=6, seed=300)
     VL.boomgaard(W, 440, -120, 480, -96, "kers", stap=6, seed=440)
     # Kopermijn entrance: an arch in a little hill + a tunnel down to a first chamber (spaces only; the mine comes later)
@@ -1272,6 +1295,10 @@ def noordhaven(W):
         W.cilinder(lx + 0.5, lz + 0.5, 3.6, y, y, b("baksteen_roze") if (y // 4) % 2 else "minecraft:white_terracotta")
     for y in range(Y0 + 6, Y0 + 30, 6):
         zet(W, lx, y, lz + 3, "glas")
+    zet(W, lx, Y0 + 1, lz + 5, trap("steen", "north"))      # run-over rule: two steps up the plinth to the door
+    zet(W, lx, Y0 + 2, lz + 5, "minecraft:air")
+    zet(W, lx, Y0, lz + 6, trap("steen", "north"))
+    zet(W, lx, Y0 + 1, lz + 6, "minecraft:air")
     zet(W, lx, Y0 + 2, lz + 4, "minecraft:iron_door[facing=north,half=lower,hinge=left,open=false,powered=false]")
     zet(W, lx, Y0 + 3, lz + 4, "minecraft:iron_door[facing=north,half=upper,hinge=left,open=false,powered=false]")
     yg = Y0 + 32
@@ -1501,7 +1528,6 @@ def bouw(W, log=print):
     kanaal(W)
     log(f"muur + kanaal ({time.time() - t0:.0f} s)")
     VW.oevergroen(W)
-    VL.zijdeland_rand(W)
     platteland(W)
     noordhaven(W)
     log(f"platteland + Noordhaven ({time.time() - t0:.0f} s)")

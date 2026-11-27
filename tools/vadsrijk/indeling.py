@@ -21,7 +21,7 @@ TEGELS = {
     "z4": (27, -12, 39, -5),
     "z5": (38, -12, 49, -5),
     "z6": (51, -18, 66, -7),        # U-Z6WERELD: Het Zijdeland (the zone box x 3280..4180, z -1060..-460 + a coast margin)
-    "z7": (55, -32, 69, -19),       # zone 7 Vadswatt (zone7/plan7.py: local = relative to the Centrale (3840, -1472))
+    "z7": (55, -39, 69, -26),       # zone 7 Vadswatt (zone7/plan7.py: local = relative to the Centrale (3840, -1920))
 }
 # land (content) boxes, WORLD: minx, minz, maxx, maxz
 LAND = {
@@ -32,7 +32,7 @@ LAND = {
     "z4": (1740, -716, 2540, -266),
     "z5": (2440, -660, 3150, -380),
     "z6": (3280, -1060, 4180, -460),   # U-Z6WERELD
-    "z7": (3565, -2030, 4440, -1160),  # zone 7 Vadswatt (the land + the dune strip south of the canal)
+    "z7": (3520, -2478, 4479, -1601),  # zone 7 Vadswatt (relocated 448 north, continent layout)
 }
 
 # airship harbours of the transitions (W-3 §4): id -> (name, x, y-stand, z, zone). POI ids: haven_<van>_<naar>_vertrek
