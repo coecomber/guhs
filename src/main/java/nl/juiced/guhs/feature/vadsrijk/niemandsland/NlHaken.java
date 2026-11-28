@@ -1,0 +1,168 @@
+package nl.juiced.guhs.feature.vadsrijk.niemandsland;
+
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
+import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
+import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes;
+import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
+import nl.juiced.guhs.feature.vadsrijk.npc.NpcHaken;
+import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
+import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
+import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.wereld.Uitkijken;
+import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
+import nl.juiced.guhs.feature.verhaal.Praat;
+import nl.juiced.guhs.quest.GuhAdvancements;
+
+/**
+ * The hooks of no-man's-land (round 3, slice leven): the bridge keeper's joke toll (meld {@code z7_nl:tol}), the spots of the
+ * little quests (in story order, with their moment: the chest under the bridge, the lookout tower), the finds (the red float, the
+ * picnic flowers), the knuffel at the overturned cart and the lookout. Memory in {@code extra("npc")}: nl_knuffels, the find kinds.
+ */
+public final class NlHaken {
+    public static final String KNUFFELS = "nl_knuffels";
+    static final String SLEUTEL = "vr_nl_leven", Z = "vadsrijk.nlleven.";
+
+    private NlHaken() {
+    }
+
+    static void registreer() {
+        QuestMotor.KLIK_VOOR.add(NlHaken::klikVoor);
+        NpcHaken.EIGEN_POI.add(id -> id.startsWith("z7_nl_"));
+        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add(NlHaken::stap);
+    }
+
+    static boolean wachtOp(ServerPlayer p, String doel) {
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                boolean klaar = Questlog.doelKlaar(p, q, i);
+                if (!klaar && q.doelen().get(i).doel().equals(doel)) {
+                    return true;
+                }
+                if (!klaar) {
+                    break;
+                }
+            }
+        }
+        return false;
+    }
+
+    static boolean klikVoor(ServerPlayer p, RijkGuh g) {
+        if (!g.npcId().equals("nl_brugwachter") || !wachtOp(p, "z7_nl:tol")) {
+            return false;
+        }
+        Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(g, "", Z + "tol.betaal")));
+        p.level().playSound(null, g.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8f, 1.4f);
+        NpcApi.meld(p, "z7_nl", "tol");
+        return true;
+    }
+
+    static void tick(MinecraftServer server) {
+        if (server.getTickCount() % 10 != 5) {
+            return;
+        }
+        ServerLevel sl = Vadsrijk.level(server);
+        if (sl == null) {
+            return;
+        }
+        for (ServerPlayer p : sl.players()) {
+            if (!p.isSpectator() && NlPlekken.tussen67(p.getX(), p.getY(), p.getZ()) && !RijkScenes.bezig(p)) {
+                stap(p, sl);
+            }
+        }
+    }
+
+    /** One check of everything here for this player (also the quest robot and the tests). */
+    static void stap(ServerPlayer p, ServerLevel sl) {
+        // spot objectives, in story order
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                Quest.Doel d = q.doelen().get(i);
+                if (Questlog.doelKlaar(p, q, i)) {
+                    continue;
+                }
+                if (d.type() == Quest.Doel.Type.GEBIED && d.doel().startsWith("poi:z7_nl_")) {
+                    String poi = d.doel().substring(4);
+                    BlockPos b = NlPlekken.poi(poi);
+                    if (b != null && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE)) {
+                        Questlog.tel(p, d.type(), x -> x == d, 1);
+                        if (poi.equals("z7_nl_kist")) {
+                            p.sendSystemMessage(Component.translatable(Z + "kist").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        // the lookout tower
+        for (String id : NlPlekken.UITKIJK_IDS) {
+            BlockPos b = NlPlekken.poi(id);
+            if (b != null && NpcHaken.bij(p, b, 4, 6) && Spelers.data(p).gezien.add("vr_w_uitkijk_" + id)) {
+                Uitkijken.panorama(p, new WereldPlekken.Uitkijk(id, b));
+                p.sendSystemMessage(Component.translatable(Z + "uitkijk").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+            }
+        }
+        // the knuffel at the overturned cart, the finds of the running quests
+        zoek(p, sl, NlPlekken.KNUFFEL, KNUFFELS, ParticleTypes.HEART);
+        for (Map.Entry<String, Map<String, BlockPos>> e : NlPlekken.VONDST.entrySet()) {
+            if (Questlog.actief(p, NlPlekken.VONDST_QUEST.get(e.getKey()))) {
+                zoek(p, sl, e.getValue(), e.getKey(), e.getKey().endsWith("dobber") ? new DustParticleOptions(0xE03030, 1.2f)
+                        : new DustParticleOptions(0xFF9AC8, 1.2f));
+            }
+        }
+    }
+
+    private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster) {
+        CompoundTag gevonden = Questlog.map(p, soort);
+        for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
+            if (gevonden.getBooleanOr(e.getKey(), false)) {
+                continue;
+            }
+            BlockPos b = e.getValue();
+            double dx = p.getX() - (b.getX() + 0.5), dz = p.getZ() - (b.getZ() + 0.5);
+            if (dx * dx + dz * dz < 14 * 14 && Math.abs(p.getY() - b.getY()) < 12) {
+                sl.sendParticles(p, glinster, false, false, b.getX() + 0.5, b.getY() + 0.8, b.getZ() + 0.5, 2, 0.25, 0.3, 0.25, 0.01);
+            }
+            if (NpcHaken.bij(p, b, NlPlekken.VIND_STRAAL, NlPlekken.VIND_HOOGTE)) {
+                gevonden.putBoolean(e.getKey(), true);
+                p.level().playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.5f);
+                if (soort.equals(KNUFFELS)) {
+                    p.sendSystemMessage(Component.translatable(Z + "knuffel.gevonden", Component.translatable(Z + "knuffel." + e.getKey()))
+                            .withStyle(ChatFormatting.LIGHT_PURPLE));
+                    GuhAdvancements.grant(p, "vr_nl_knuffel");
+                } else {
+                    int n = gevonden.size();
+                    p.sendSystemMessage(Component.translatable(Z + "vondst." + soort, n, plekken.size()).withStyle(ChatFormatting.LIGHT_PURPLE));
+                    Questlog.tel(p, Quest.Doel.Type.GEHEIM, d -> d.doel().equals("teller:" + soort), 1);
+                    Questlog.kijkLive(p);
+                }
+            }
+        }
+    }
+
+    /** (dev/tests) */
+    static void vergeet(ServerPlayer p) {
+        Questlog.data(p).remove(KNUFFELS);
+        for (String m : NlPlekken.VONDST.keySet()) {
+            Questlog.data(p).remove(m);
+        }
+        for (String id : NlPlekken.UITKIJK_IDS) {
+            Spelers.data(p).gezien.remove("vr_w_uitkijk_" + id);
+        }
+    }
+}
