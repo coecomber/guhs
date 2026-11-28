@@ -107,6 +107,8 @@ public class VadsrijkAmbachtTachtigGameTests {
         }
         for (Recepten.Recept r : Recepten.ALLE.values()) {
             helper.assertTrue(!Recepten.toon(r).isEmpty(), r.id() + " gives something");
+            // (user decisions: the Post only takes deco/clothing on the list home, the vw_ deco stays in Vadswatt)
+            helper.assertTrue(!r.soort().equals("post") || nl.juiced.guhs.feature.vadsrijk.scheiding.ThuisWaren.mag(Recepten.toon(r)), r.id() + " may go home");
         }
         Brouwsels.DRANKEN.values().stream().filter(d -> d.tier() == 7).forEach(d -> helper.assertTrue(d.vads() <= 3400 && d.energie() <= 400, d.id() + ": never stronger than T7"));
         // the story steps ask less
@@ -220,7 +222,7 @@ public class VadsrijkAmbachtTachtigGameTests {
             // making: different things count once, a feast and a Meesterwerk only with 100 % Vadsigheid
             AmbachtData.zetLevel(p, Ambacht.KOKEN, 80);
             AmbachtData.zetLevel(p, Ambacht.SMEDEN, 80);
-            Recepten.Recept feest = Recepten.van("raderfeestmaal"), mw = Recepten.van("meester_ring_t7"), klok = Recepten.van("post_vadsklok");
+            Recepten.Recept feest = Recepten.van("raderfeestmaal"), mw = Recepten.van("meester_ring_t7"), klok = Recepten.van("post_racebril");
             Meesterproeven.gemaakt(p, feest, 99, 1);
             Meesterproeven.gemaakt(p, feest, 100, 2);
             helper.assertTrue(Meesterproeven.stand(p, Meesterproeven.van(Ambacht.KOKEN, "feest")) == 1 && Meesterproeven.stand(p, Meesterproeven.van(Ambacht.KOKEN, "menu")) == 1

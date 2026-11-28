@@ -71,11 +71,10 @@ for _id, (_k, _nl, _rnl) in DRANKEN.items():
     t(f"item.guhs.vr_amb_drank_{_id}", _nl)
     t(S + "recept." + _id, _rnl)
 
-# ---- the post items (level 61-80, decoration for home) -------------------------------------------------------------------------------
+# ---- the post items (level 61-80, clothes for home) -------------------------------------------------------------------------------
 POST = {
-    "sierlantaarn": "Vadswatt-sierlantaarn", "windwijzer": "Guh-windwijzer", "mijnoverall": "Mijnoverall", "propellerbloem": "Propellerbloem",
-    "gereedschapsriem": "Gereedschapsriem", "teslabol": "Teslabol", "automaatvogeltje": "Automaatvogeltje", "vadsklok": "Vadsklok",
-    "knabbelautomaat": "Knabbelautomaat", "guhbeeld": "Guh-beeld",
+    "plukmandje": "Plukmandje", "visvest": "Guhvisvest", "mijnoverall": "Kaasmijnoverall", "mijnzakdoek": "Stoffige zakdoek", "koksmuts": "Grillguh-koksmuts",
+    "racebril": "Vahoege racebril", "ballonbril": "Ballonbril", "ballonpet": "Ballonpet", "duikbril": "Duikbril", "sterrencape": "Sterrencape",
 }
 for _id, _nl in POST.items():
     t(S + "recept.post_" + _id, _nl + " (naar huis)")
