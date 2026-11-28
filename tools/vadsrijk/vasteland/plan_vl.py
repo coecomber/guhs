@@ -39,7 +39,8 @@ ZEE = 62
 XMIN, XMAX, ZMIN, ZMAX = -1408, 7360, -4480, 1856
 K = 4
 NOISE_SEED = 2611
-VERSIE = 15         # bump when the plan changes (cache key)
+VERSIE = 17         # bump when the plan changes (cache key)
+GROF_VERSIE = 15    # [113-land] the coarse grid's own key (the road/spot changes of VERSIE 16 do not touch it)
 
 
 def doos(naam):
@@ -101,6 +102,16 @@ WEGEN = [
     ("saffraan_a", "weg", 2, [(4296, -742), (4650, -600), (5200, -480)], False),
     ("a_s", "weg", 2, [(5200, -480), (5500, -760), (5750, -1000), (5980, -1250)], False),
     ("zijde_vadswatt", "weg", 3, [(3840, -1148), (3858, -1270), (3880, -1390), (3862, -1500), (3842, -1572), (3840, -1601)], True),
+    # [113-land] the main road continues INSIDE zone 6 to its own road network (it used to stop in the open desert at the box
+    # edge): from the Ruinebaken path at the Ruinedal (Oostpoort -> oaseweg -> ruineweg -> ruinebaken) north through the
+    # valley's open north-east end and west along the mesas' north foot; graded on zone 6's real ground (zone_top), laid into
+    # the zone-6 tiles by meng_vl in zone 6's own road style (smooth sandstone, rose-sandstone edges, palm lamp posts)
+    ("zijde_noord", "weg", 2, [(4012, -962), (4010, -990), (4006, -1030), (3998, -1070), (3988, -1100), (3960, -1118),
+                               (3910, -1124), (3870, -1130), (3840, -1148)], False),
+    # [113-land] a sandy side trail from the main road to the caravan rest (niemandsland_vl: nl_karavaanrust)
+    ("karavaanpad", "weg", 1, [(3853, -1241), (3820, -1236), (3780, -1243), (3740, -1238), (3712, -1237)], False),
+    # [113-land] the Pluimguh stable (niemandsland_vl.pluimguhstal): a trail from the caravan trail to its east door
+    ("stalpad", "weg", 1, [(3760, -1242), (3735, -1258), (3705, -1278), (3680, -1294), (3667, -1300)], False),
     ("tunnel_w", "tunnel", 3, [(3862, -1300), (4050, -1335), (4250, -1383), (4330, -1396), (4380, -1399), (4700, -1399),
                                (4780, -1397), (4820, -1385)], False),
     ("tunnel_z", "tunnel", 3, [(5200, -480), (5000, -760), (4950, -860), (4950, -1130), (4952, -1170)], False),
@@ -185,7 +196,7 @@ def grof():
     pad = os.path.join(CACHE, "vasteland_grof.npz")
     if os.path.exists(pad):
         d = np.load(pad)
-        if int(d["versie"]) == VERSIE and tuple(d["z7"]) == Z7:
+        if int(d["versie"]) == GROF_VERSIE and tuple(d["z7"]) == Z7:
             _GROF = {k: d[k] for k in d.files}
             return _GROF
     W2, H2 = (XMAX - XMIN) // K, (ZMAX - ZMIN) // K
@@ -228,7 +239,7 @@ def grof():
     grauw = ndimage.gaussian_filter((ZONE == ZONE_CODE["K"]).astype(np.float32), 6)
     HS = ndimage.gaussian_filter(hoogte_van_e(E).astype(np.float32), 6)
     _GROF = {"C": C.astype(np.float32), "E": E, "ZONE": ZONE, "WOEST": woest, "GRAUW": grauw.astype(np.float32),
-             "HS": HS, "versie": np.int32(VERSIE), "z7": np.array(Z7)}
+             "HS": HS, "versie": np.int32(GROF_VERSIE), "z7": np.array(Z7)}
     os.makedirs(CACHE, exist_ok=True)
     np.savez_compressed(pad, **_GROF)
     return _GROF
@@ -276,6 +287,61 @@ def z7_rand():
             if tz == tz1:
                 uit["s"][tx * T - Z7[0]:tx * T - Z7[0] + T] = np.where(top[:, T - 1] >= 0, top[:, T - 1], 65)
     _Z7R = uit
+    return uit
+
+
+_ZTOP = {}
+
+
+def zone_tegel_top(tx, tz, origineel=True):
+    """A zone tile's real top terrain per column: (top y (64, 64) with -1 = nothing, water (64, 64) bool: water at y 62 above
+    the top). origineel: meng_vl's cached original (before the blend) when there is one. Cached."""
+    k = (tx, tz, origineel)
+    if k in _ZTOP:
+        return _ZTOP[k]
+    sys.path.insert(0, os.path.join(VR, "audit"))
+    import tegellezer as L
+    map_ = os.path.join(VR, "..", "..", "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
+    pad = os.path.join(map_, f"t_{tx}_{tz}.nbt")
+    org = os.path.join(CACHE, "vasteland_zone_orig", f"t_{tx}_{tz}.nbt")
+    if origineel and os.path.exists(org):
+        pad = org
+    top = np.full((T, T), -1, np.int32)
+    nat = np.zeros((T, T), bool)
+    if os.path.exists(pad):
+        pal, (xs, ys, zs, st) = L.lees(pad)
+        naam = [q.split("[")[0] for q in pal]
+        grond = np.array([_is_grond(q) for q in naam] + [False])
+        water = np.array(["water" in q for q in naam] + [False])
+        m = grond[st]
+        np.maximum.at(top, (xs[m], zs[m]), ys[m].astype(np.int32))
+        wm = water[st] & (ys == ZEE)
+        nat[xs[wm], zs[wm]] = True
+        nat &= top < ZEE
+    _ZTOP[k] = (top, nat)
+    return _ZTOP[k]
+
+
+def zone_top(X, Z, origineel=True):
+    """zone_tegel_top at world columns (arrays): (top y, water)."""
+    X = np.asarray(X, np.int64).ravel()
+    Z = np.asarray(Z, np.int64).ravel()
+    h = np.zeros(len(X), np.int32)
+    w = np.zeros(len(X), bool)
+    for j, (x, z) in enumerate(zip(X, Z)):
+        t, nat = zone_tegel_top(int(x) // T, int(z) // T, origineel)
+        h[j] = t[int(x) % T, int(z) % T]
+        w[j] = nat[int(x) % T, int(z) % T]
+    return h, w
+
+
+def in_zonedoos(X, Z):
+    """True for columns inside the zone-6 or zone-7 box (their own tiles)."""
+    X = np.asarray(X)
+    Z = np.asarray(Z)
+    uit = np.zeros(np.shape(X), bool)
+    for b in (Z6, Z7):
+        uit |= (X >= b[0]) & (X <= b[2]) & (Z >= b[1]) & (Z <= b[3])
     return uit
 
 
@@ -734,6 +800,12 @@ def wegen():
         h = c["h"][:, 0].astype(np.float64)
         st = c["soort"][:, 0]
         water = np.isin(st, (1, 2, 3))
+        # [113-land] inside a zone box the road follows that zone's REAL ground (the zijde_noord link into zone 6)
+        inz = in_zonedoos(np.floor(p[:, 0]), np.floor(p[:, 1]))
+        if inz.any():
+            zh, zw = zone_top(np.floor(p[inz, 0]), np.floor(p[inz, 1]), origineel=False)   # (the blended ring as it is now)
+            h[inz] = np.where(zh >= 0, zh, h[inz])
+            water[inz] = zw
         ring = st == 4
         rr, ri, ro = c["rr"][:, 0], c["ri"][:, 0], c["ro"][:, 0]
         bandje = (rr > ri - 2) & (rr < ro + 2)
@@ -758,9 +830,12 @@ def wegen():
             for j in range(len(hz) - 2, -1, -1):
                 hz[j] = min(max(hz[j], hz[j + 1] - g), hz[j + 1] + g)
         # junctions: an end within 6 blocks of an earlier road takes that road's height there (no step where roads meet)
-        if vast_xz:
-            VX, VH = np.concatenate(vast_xz), np.concatenate(vast_h)
-            pins = {}
+        pins = {}
+        if inz[0] and in_zonedoos(np.floor(p[0:1, 0]), np.floor(p[0:1, 1]))[0] and Z6[0] <= p[0, 0] <= Z6[2] \
+                and Z6[1] <= p[0, 1] <= Z6[3]:
+            pins[0] = float(h[0])            # [113-land] a start inside zone 6 meets its real road there
+        if vast_xz or pins:
+            VX, VH = (np.concatenate(vast_xz), np.concatenate(vast_h)) if vast_xz else (np.zeros((1, 2)) + 1e9, np.zeros(1))
             for j in (0, len(p) - 1):
                 dd = np.hypot(VX[:, 0] - p[j, 0], VX[:, 1] - p[j, 1])
                 q = int(np.argmin(dd))
@@ -781,7 +856,13 @@ def wegen():
         vast_h.append(hp.astype(np.float64))
         alle["xz"].append(p)
         alle["hp"].append(hp.astype(np.int32))
-        alle["hw"].append(np.full(len(p), hw, np.float32))
+        hw_s = np.full(len(p), hw, np.float32)
+        if soort in ("tunnel", "pas"):
+            # [113-land] the paradise approaches are hidden: a faint 3-wide trail (tunnels) / a goat path (the pass) outside
+            # the ring band; full width only through the rock and on the mouth aprons
+            smal = (rr < ri - 8) | (rr > ro + 8)
+            hw_s = np.where(smal, 1.0, hw_s).astype(np.float32)
+        alle["hw"].append(hw_s)
         alle["kind"].append(np.full(len(p), {"weg": 0, "tunnel": 1, "pas": 2}[soort], np.int8))
         alle["tunnel"].append((soort == "tunnel") & bandje)
         alle["brug"].append(water)
@@ -812,7 +893,9 @@ def wegen_toepassen(X, Z, c):
     hp = W["hp"][i]
     hw = W["hw"][i]
     kind = W["kind"][i]
-    tun = W["tunnel"][i] & (d < hw + 1.5)
+    # [113-land] the tunnel only where the ring rock is: the mouth apron just outside the cliff (still in the ring band) is
+    # the road (before: plain terrain, loose dirt blocks at the west mouth)
+    tun = W["tunnel"][i] & (d < hw + 1.5) & (c["soort"] == 4)
     brug = W["brug"][i] & (d < hw + 0.6)
     hoofd = W["hoofdbrug"][i]
     weg = (d < hw + 0.6)
@@ -836,7 +919,9 @@ def wegen_toepassen(X, Z, c):
     ring_oud = soort == 4
     # the west tunnel's culvert: the Paradijsbeek under the ring next to the walkway (water 62, open to the tunnel)
     cul = (c["rid"] == 2) & (c["rd"] < c["rhw"] + 0.6) & ring_oud & (kind == 1) & (d < 12) & ~tun
-    h[:] = np.where(cul, np.minimum(c["rbed"], 60), h)
+    # [113-land] the culvert keeps the ring rock ABOVE it (h = the mountain): its bed is cul_bed, water up to ZEE, air above
+    # (before: h = the river bed, so the whole mountain over the culvert was an open slot to the sky)
+    c["cul_bed"] = np.where(cul, np.minimum(c["rbed"], 60), -1).astype(np.int32)
     c["w"][:] = np.where(cul, ZEE, c["w"])
     c["carve0"][:] = np.where(cul, ZEE + 1, c["carve0"])
     c["carve1"][:] = np.where(cul, hp + TUNNEL_HOOG, c["carve1"])
@@ -851,6 +936,48 @@ def wegen_toepassen(X, Z, c):
     c["weg_kind"] = kind
     c["hoofdbrug"] = hoofd & brug
     c["tunnelvloer"] = tun
+    vlakken_toepassen(X, Z, c)
+
+
+NAAD = 12     # [113-land] mainland land columns this close to a zone box ease onto the zone tile's real edge height
+
+
+def naad_toepassen(X, Z, c):
+    """[113-land] The seam with the zone tiles (test client 3: "at 3776,-1152 you look into the abyss"): where the zone-6/7
+    tile's real edge ground differs from my plan (meng_vl keeps zone 6 as it is next to its buildings/secrets), the mainland
+    land within NAAD blocks of the box eases onto the real edge height of the nearest edge column. Not roads + shoulders
+    (they meet the zone's own road at its graded height), not water. Only for maak_vl (meng_vl blends the zone side to the
+    plan without this, so no feedback loop)."""
+    h = c["h"]
+    vrij = (c["soort"] == 0) & (c["w"] < 0) & ~(c["weg_d"] < c["weg_hw"] + 0.6 + BERM)
+    for b in (Z6, Z7):
+        dx = np.maximum(np.maximum(b[0] - X, X - b[2]), 0)
+        dz = np.maximum(np.maximum(b[1] - Z, Z - b[3]), 0)
+        dist = np.hypot(dx, dz)
+        m = vrij & (dist > 0) & (dist < NAAD)
+        if not m.any():
+            continue
+        cx = np.clip(X[m], b[0], b[2])
+        cz = np.clip(Z[m], b[1], b[3])
+        he, hwat = zone_top(cx, cz, origineel=False)
+        a = sstep(1 - dist[m] / NAAD)
+        nieuw = np.floor(h[m] * (1 - a) + he * a + 0.5)
+        ok = (he >= ZEE) & ~hwat
+        h[m] = np.where(ok, nieuw, h[m]).astype(h.dtype)
+
+
+def vlakken_toepassen(X, Z, c):
+    """[113-land] The level pads of the no-man's-land spots (niemandsland_vl.VLAKKEN: (x, z, radius, shoulder, ground y)):
+    land columns inside the radius get the pad height, the shoulder eases back to the terrain. Never water, roads, rock."""
+    import niemandsland_vl as NL
+    h, soort = c["h"], c["soort"]
+    for vx, vz, r, berm, hg in NL.VLAKKEN:
+        if X.min() > vx + r + berm or X.max() < vx - r - berm or Z.min() > vz + r + berm or Z.max() < vz - r - berm:
+            continue
+        dd = np.hypot(X - vx, Z - vz)
+        m = (dd < r + berm) & (soort == 0) & (c["w"] < 0) & ~c["weg"]
+        f = sstep((dd - r) / max(berm, 1))
+        h[:] = np.where(m, np.floor(hg + (h - hg) * f + 0.5), h).astype(h.dtype)
 
 
 def paradijs_beek_tunnel(c):
@@ -902,7 +1029,9 @@ def borden():
         l = math.hypot(dx, dz)
         uit.append(("K", x + dx / l * 9 + dz / l * 6, z + dz / l * 9 - dx / l * 6, dx, dz))
     # paradise entrances (outside each mouth) + the pass
-    for naam, key in (("tunnel_w", "P"), ("tunnel_z", "P"), ("pas_no", "pas")):
+    # [113-land] no glowing "Het Verborgen Paradijs" boards at the entrances any more (hidden but findable: niemandsland_vl puts an
+    # overturned, overgrown signpost "P..p P..rad..s" on each trail instead); the loop stays for a possible future marker
+    for naam, key in ():
         wi = [w[0] for w in WEGEN].index(naam)
         m = W["wid"] == wi
         p = W["xz"][m]
