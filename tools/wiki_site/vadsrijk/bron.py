@@ -462,7 +462,7 @@ class Bron:
         G = vindplekken.gids(self)
         out = []
         base = os.path.join(self.root, "src", "main", "resources", "data", "guhs", "vadsrijk", "npc")
-        for z in ZONES:
+        for z in ZONES + [dict(id="zone7", quests="quests_nl.json")]:   # 113-wiki: + no-man's-land (z7_nl_*, counts for zone 7)
             q = _lees_json(os.path.join(base, z["quests"]), {}).get("quests", [])
             for i, qd in enumerate(q):
                 qid = qd["id"]

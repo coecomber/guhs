@@ -90,6 +90,55 @@ def zbadge(zone, naam):
     return f'<span class="badge z{n}">{ESC(naam)}</span>'
 
 
+def is_nl(xid):
+    """113-wiki: a thing of no-man's-land (NPC nl_*, quest z7_nl_*, spot/group nl_* / z7_nl_*): counts for zone 7 (its gate)."""
+    x = str(xid or "")
+    return x.startswith(("nl_", "z7_nl_")) or "_nl_" in x[:8]
+
+
+def ztok(nr, nl=False):
+    """113-wiki: the data-z tokens of a list row for the zone chips: "z3", "z7 continent", "z7 continent nl"."""
+    return f"z{nr}" + (" continent" if nr >= stijl.CONTINENT else "") + (" nl" if nl else "")
+
+
+def nlbadge():
+    return '<span class="badge nl">' + t("No-man's-land", "Niemandsland") + "</span>"
+
+
+def zone_chips(zones, sel, met_nl=False):
+    """113-wiki: the zone filter chips of a list (filters data-z): every island zone, "Het continent" as a group with its zones, and
+    Niemandsland. Chips of a zone carry data-zone, so the spoiler switch hides them like everything else of that zone."""
+    eil = [z for z in zones if z["nr"] < stijl.CONTINENT]
+    con = [z for z in zones if z["nr"] >= stijl.CONTINENT]
+
+    def chip(v, label, nr=None, kleur=None):
+        return (f'<button type="button" data-v="{v}" aria-pressed="false"' + (f' data-zone="{nr}"' if nr and nr > 1 else "")
+                + (f' style="--zk:{kleur}"' if kleur else "") + f">{label}</button>")
+    h = f'<div class="chips" data-filter="{sel}" data-filter-attr="z" role="group" aria-label="Zone">'
+    h += '<button type="button" data-v="" aria-pressed="true">' + t("All", "Alles") + "</button>"
+    h += f'<span class="groep">{t("Islands", "Eilanden")}</span>' + "".join(chip(f"z{z['nr']}", ESC(z["naam"]), z["nr"], z["kleur"]) for z in eil)
+    if con:
+        h += f'<span class="groep" data-zone="{stijl.CONTINENT}">{t("The continent", "Het continent")}</span>'
+        h += chip("continent", t("Whole continent", "Heel het continent"), stijl.CONTINENT)
+        h += "".join(chip(f"z{z['nr']}", ESC(z["naam"]), z["nr"], z["kleur"]) for z in con)
+        if met_nl and any(z["nr"] >= 7 for z in con):
+            h += chip("nl", t("No-man's-land", "Niemandsland"), 7, "#8a7a5a")
+    return h + "</div>"
+
+
+def filterbalk(sel, zones=None, zoek=True, extra="", met_nl=False, teller=""):
+    """113-wiki: the filter bar above a list table (pages.py tables, ambachtgids, vindplekken): search, extra controls, zone chips."""
+    h = f'<div class="filters">'
+    if zoek:
+        h += f'<input type="search" data-filter="{sel}" placeholder="Zoek / search..." aria-label="Zoek">'
+    h += extra
+    if teller:
+        h += f'<span class="teller"><span id="{sel[1:]}-n"></span> {teller}</span>'
+    if zones:
+        h += zone_chips(zones, sel, met_nl)
+    return h + "</div>"
+
+
 def spoiler(inner, en="Spoiler: click to show", nl="Spoiler: klik om te kijken"):
     return f'<details class="spoiler"><summary>{t(en, nl)}</summary>{inner}</details>'
 
@@ -717,26 +766,37 @@ class Bouwer:
         pos = x["pos"]
         return (f'<a href="{self.r(P)}kaart.html?x={pos[0]}&amp;z={pos[2]}">{t(a, b)}: <span class="tagref">x {pos[0]}, y {pos[1]}, z {pos[2]}</span></a>')
 
+    def quest_tabel(self, qs, tid, P, met_zone=True, per=25):
+        """113-wiki: one sortable, filterable, paged quest table (the list page and the zone hubs). Secret quests: name behind a click."""
+        rijen = []
+        volg = {"hoofd": 0, "zij": 1, "klasse": 2, "rijdier": 3, "geheim": 4}
+        for q in sorted(qs, key=lambda q: (ZONE_NR[q["zone"]], volg.get(q["soort"], 5), q.get("volgorde", 0))):
+            n, nl = ZONE_NR[q["zone"]], is_nl(q["id"])
+            dz = f' data-zone="{n}"' if n > 1 else ""
+            naam = self.l_quest(q["id"], P)
+            if q["soort"] == "geheim":
+                naam = spoiler(naam, "Secret quest: click to show", "Geheime quest: klik om te kijken")
+            zc = (f'<td data-s="{n}">{zbadge(q["zone"], self.zone_naam(q["zone"]))}{" " + nlbadge() if nl else ""}</td>' if met_zone else "")
+            rijen.append(f'<tr{dz} data-z="{ztok(n, nl)}" data-soort="{q["soort"]}" data-lv="{q["lv"]}"><td class="num">{q["lv"]}</td><td>{naam}</td>'
+                         f'<td data-s="{volg.get(q["soort"], 5)}">{t(*SOORT_Q[q["soort"]])}</td>{zc}<td>{self.l_npc(q["gever"], P)}</td>'
+                         f'<td class="num">{q["beloning"]["xp"]}</td></tr>')
+        return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th class="num">Lv</th><th>Quest</th><th>'
+                + t("Kind", "Soort") + "</th>" + ("<th>Zone</th>" if met_zone else "") + "<th>" + t("Given by", "Gever")
+                + '</th><th class="num">XP</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
+
+    def quest_filters(self, tid, zones, met_nl, qs):
+        soorten = "".join(f'<option value="{k}">{t(*v)}</option>' for k, v in SOORT_Q.items() if any(q["soort"] == k for q in qs))
+        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">{t("Every kind", "Elke soort")}</option>{soorten}</select>'
+                 f'<label>Lv <input type="number" min="1" max="100" data-filter="#{tid}" data-filter-min="lv" aria-label="Level vanaf" placeholder="1"></label>'
+                 f'<label>{t("to", "tot")} <input type="number" min="1" max="100" data-filter="#{tid}" data-filter-max="lv" aria-label="Level tot" placeholder="100"></label>')
+        return filterbalk(f"#{tid}", zones, extra=extra, met_nl=met_nl, teller="quests")
+
     def quests(self):
         P = "quests/index.html"
-        delen = []
-        for z in self.d["zones"]:
-            n = z["nr"]
-            rijen = []
-            for soort in ("hoofd", "zij", "klasse", "rijdier", "geheim"):
-                qs = [q for q in self.d["quests"] if q["zone"] == z["id"] and q["soort"] == soort]
-                if not qs:
-                    continue
-                lijst = "".join(f'<tr><td class="num">{q["lv"]}</td><td>{self.l_quest(q["id"], P)}</td><td>{self.l_npc(q["gever"], P)}</td>'
-                                f'<td class="num">{q["beloning"]["xp"]}</td></tr>' for q in qs)
-                tab = ('<div class="tscroll"><table class="data"><thead><tr><th class="num">Lv</th><th>Quest</th><th>' + t("Given by", "Gever")
-                       + '</th><th class="num">XP</th></tr></thead><tbody>' + lijst + "</tbody></table></div>")
-                kop = f"<h3>{t(*SOORT_Q[soort])} ({len(qs)})</h3>"
-                rijen.append(kop + (spoiler(tab, "Secret quests: click to show", "Geheime quests: klik om te kijken") if soort == "geheim" else tab))
-            nq = len([q for q in self.d["quests"] if q["zone"] == z["id"] and q["soort"] != "geheim"])
-            delen.append(self.zonevak(z, "".join(rijen), f"{nq} quests"))
-        main = (f'<h1>Quests</h1><p class="lead">{t("Every quest of the Vadsrijk. Each quest page has the steps with places on the map (walkthrough) and the dialogue, both behind a spoiler button.", "Elke quest van het Vadsrijk. Elke questpagina heeft de stappen met plekken op de kaart (walkthrough) en de dialoog, allebei achter een spoilerknop.")} {t("Click a zone to open it.", "Klik op een zone om hem open te klappen.")}</p>'
-                + "".join(delen))
+        met_nl = any(is_nl(q["id"]) for q in self.d["quests"])
+        main = (f'<h1>Quests</h1><p class="lead">{t("Every quest of the Vadsrijk in one list. Each quest page has the steps with places on the map (walkthrough) and the dialogue, both behind a spoiler button.", "Elke quest van het Vadsrijk in één lijst. Elke questpagina heeft de stappen met plekken op de kaart (walkthrough) en de dialoog, allebei achter een spoilerknop.")} '
+                f'{t("Search, filter by zone, kind or level, sort by clicking a column.", "Zoek, filter op zone, soort of level, sorteer door op een kolom te klikken.")}</p>'
+                + self.quest_filters("qs", self.d["zones"], met_nl, self.d["quests"]) + self.quest_tabel(self.d["quests"], "qs", P))
         self.schrijf(P, "Quests", "Quests", main, P)
         per_zone = {}
         for q in self.d["quests"]:
@@ -786,15 +846,47 @@ class Bouwer:
             self.schrijf(P, titel, titel, main, "quests/index.html", beschrijving=f"Quest {titel} ({self.zone_naam(q['zone'])}).")
 
     # npcs
+    # 113-wiki: the kind filter of the characters list
+    NPC_SOORT = {"quest": ("Quest givers", "Questgevers"), "dienst": ("Shops and services", "Winkels en diensten"),
+                 "kampwacht": ("Camp guards", "Kampwachten"), "reiziger": ("Travellers", "Reizigers"), "overig": ("Others", "Overig")}
+
+    def npc_soort(self, x):
+        if x["quests"]:
+            return "quest"
+        if is_nl(x["id"]):
+            return "reiziger"
+        if x.get("rol") == "kampwacht":
+            return "kampwacht"
+        return "dienst" if x.get("rol") else "overig"
+
+    def npc_tabel(self, npcs, tid, P, met_zone=True, per=25):
+        """113-wiki: one sortable, filterable, paged table of characters (the list page and the zone hubs)."""
+        rijen = []
+        for x in sorted(npcs, key=lambda x: (not x["quests"], x["naam"])):
+            n, nl = ZONE_NR[x["zone"]], is_nl(x["id"])
+            zc = (f'<td data-s="{n}">{zbadge(x["zone"], self.zone_naam(x["zone"]))}{" " + nlbadge() if nl else ""}</td>' if met_zone else "")
+            dz = f' data-zone="{n}"' if n > 1 else ""
+            rijen.append(f'<tr{dz} data-z="{ztok(n, nl)}" data-soort="{self.npc_soort(x)}" data-quest="{1 if x["quests"] else 0}">'
+                         f'<td><a href="{self.r(P)}npcs/{slug(x["id"])}.html">{ESC(x["naam"])}</a></td>{zc}'
+                         f'<td>{ESC(x["waar"])}</td><td class="num">{len(x["quests"]) or ""}</td></tr>')
+        return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th>' + t("Name", "Naam") + "</th>"
+                + ("<th>Zone</th>" if met_zone else "") + "<th>" + t("Where", "Waar") + '</th><th class="num">Quests</th></tr></thead><tbody>'
+                + "".join(rijen) + "</tbody></table></div>")
+
+    def npc_filters(self, tid, zones, met_nl):
+        soorten = "".join(f'<option value="{k}">{t(*v)}</option>' for k, v in self.NPC_SOORT.items())
+        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">{t("Every kind", "Elke soort")}</option>{soorten}</select>'
+                 f'<label><input type="checkbox" data-filter="#{tid}" data-filter-attr="quest"> {t("only with quests", "alleen met quests")}</label>')
+        return filterbalk(f"#{tid}", zones, extra=extra, met_nl=met_nl, teller=t("characters", "personages"))
+
     def npcs(self):
         P = "npcs/index.html"
-        delen = []
-        for z in self.d["zones"]:
-            ns = sorted([x for x in self.d["npcs"] if x["zone"] == z["id"]], key=lambda x: (not x["quests"], x["naam"]))
-            rij = "".join(f'<tr><td><a href="{slug(x["id"])}.html">{ESC(x["naam"])}</a></td><td>{ESC(x["waar"])}</td><td class="num">{len(x["quests"]) or ""}</td></tr>' for x in ns)
-            delen.append(f'<section data-zone="{z["nr"]}"><h2>{ESC(z["naam"])}</h2><div class="tscroll"><table class="data sort" id="npc-{z["id"]}"><thead><tr><th>'
-                         + t("Name", "Naam") + "</th><th>" + t("Where", "Waar") + '</th><th class="num">Quests</th></tr></thead><tbody>' + rij + "</tbody></table></div></section>")
-        self.schrijf(P, "Personages", "Characters", f'<h1>{t("Characters", "Personages")}</h1>' + "".join(delen), "zones/index.html")
+        met_nl = any(is_nl(x["id"]) for x in self.d["npcs"])
+        main = (f'<h1>{t("Characters", "Personages")}</h1>'
+                + p(ESC("Every character of the Vadsrijk in one list. Search, filter by zone or kind, sort by clicking a column; 25 per page."),
+                    ESC("Elk personage van het Vadsrijk in één lijst. Zoek, filter op zone of soort, sorteer door op een kolom te klikken; 25 per bladzijde."))
+                + self.npc_filters("npc", self.d["zones"], met_nl) + self.npc_tabel(self.d["npcs"], "npc", P))
+        self.schrijf(P, "Personages", "Characters", main, "zones/index.html", beschrijving="Alle personages van Het Vadsrijk: zoeken en filteren op zone en soort.")
         for x in self.d["npcs"]:
             P = f"npcs/{slug(x['id'])}.html"
             n = ZONE_NR[x["zone"]]
