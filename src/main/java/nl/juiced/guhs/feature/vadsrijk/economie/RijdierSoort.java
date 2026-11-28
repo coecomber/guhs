@@ -56,7 +56,17 @@ public enum RijdierSoort {
      * a second player can ride along behind ({@link Eigenschap#TANDEM}). Quest (the stal of Rozenkloof, u-z6verhaal:
      * {@code zone6.bultguh.Bultguh.geef}); looks/coats in zone6.bultguh.Bultguh.
      */
-    BULTGUH(0.33, 0.60, 0, 1.95, "quest", 1.6f, 2.5f, Eigenschap.TANDEM, Eigenschap.ZANDLOPER);
+    BULTGUH(0.33, 0.60, 0, 1.95, "quest", 1.6f, 2.5f, Eigenschap.TANDEM, Eigenschap.ZANDLOPER),
+    // Z7-rijdieren (1.11 Vadswatt, zone 7): four copper mounts, each with its own niche (zone7.rijdieren.Z7Rijdieren: looks, sources,
+    // the quest action "z7_rijdier:<id>"; the models: tools/features/vadsrijk_z7rijdieren.py). None is better across the board.
+    /** The Vadsfiets: a copper tricycle. 300 %, a low hop (~1.7 blocks), but +35 % on roads, paths and steps ({@link Eigenschap#WEGRIJDER}). */
+    VADSFIETS(0.30, 0.50, 0, 1.22, "quest", 1.1f, 1.5f, Eigenschap.WEGRIJDER),
+    /** The Stoomstapper: two legs and a guh-head cockpit. Slow (270 %), steps up 3 blocks ({@link Eigenschap#HOOGSTAP}) and sturdy. */
+    STOOMSTAPPER(0.27, 0.55, 0, 2.30, "quest", 1.4f, 2.6f, Eigenschap.HOOGSTAP, Eigenschap.STEVIG),
+    /** The Stoompony: a wind-up pony. Starts at 279 % and winds up to ~378 % while you keep riding ({@link Eigenschap#OPWIND}); ~4-block jump. */
+    STOOMPONY(0.31, 0.80, 0, 1.52, "quest", 1.2f, 1.9f, Eigenschap.OPWIND),
+    /** The Tandwielspin: eight legs, 330 %, climbs walls up to {@link #KLIM_MAX} blocks ({@link Eigenschap#KLIMT}). Rare raid drop. */
+    TANDWIELSPIN(0.33, 0.60, 0, 1.18, "baas", 1.6f, 1.3f, Eigenschap.KLIMT);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
@@ -76,8 +86,60 @@ public enum RijdierSoort {
         /** U-Z6WEZENS: two seats, a second player can ride along behind the owner (the Bultguh). */
         TANDEM,
         /** U-Z6WEZENS: +30 % speed on sand (the Bultguh). */
-        ZANDLOPER
+        ZANDLOPER,
+        /** Z7-rijdieren: +{@link #WEG_BONUS} speed on roads, paths, slabs and steps (the Vadsfiets; {@link #isWeg}). */
+        WEGRIJDER,
+        /** Z7-rijdieren: steps up {@link #HOOG_STAP} blocks instead of {@link #STAP} (the Stoomstapper). */
+        HOOGSTAP,
+        /** Z7-rijdieren: winds up while ridden: speed {@link #OPWIND_MIN} -> {@link #OPWIND_MAX} over {@link #OPWIND_TICKS} ticks (the Stoompony). */
+        OPWIND,
+        /** Z7-rijdieren: climbs a wall it walks into, at most {@link #KLIM_MAX} blocks above where it last stood (the Tandwielspin). */
+        KLIMT
     }
+
+    /** Z7-rijdieren: the Vadsfiets' road bonus. */
+    public static final double WEG_BONUS = 1.35;
+    /** Z7-rijdieren: the Stoomstapper's step height (blocks). */
+    public static final double HOOG_STAP = 3.0;
+    /** Z7-rijdieren: the Stoompony's wind-up (speed factor at the start / fully wound, ticks of riding to get there). */
+    public static final double OPWIND_MIN = 0.9, OPWIND_MAX = 1.22;
+    public static final int OPWIND_TICKS = 60;
+    /** Z7-rijdieren: how high the Tandwielspin climbs above the last ground it stood on (blocks). */
+    public static final double KLIM_MAX = 6.0;
+
+    /** Z7-rijdieren: how many blocks this mount steps up without jumping. */
+    public double stap() {
+        return heeft(Eigenschap.HOOGSTAP) ? HOOG_STAP : STAP;
+    }
+
+    /** Z7-rijdieren: the Stoompony's speed factor after {@code ticks} of riding on (0 = just started). */
+    public static double opwind(int ticks) {
+        double f = Math.max(0, Math.min(1, ticks / (double) OPWIND_TICKS));
+        return OPWIND_MIN + (OPWIND_MAX - OPWIND_MIN) * f;
+    }
+
+    /**
+     * Z7-rijdieren: is this block a road for the Vadsfiets? Paths and streets (dirt path, bricks, cobble, polished/smooth stone,
+     * tiles, andesite, gravel) and every slab or stair (the half-step routes), plus modded blocks named like a street.
+     */
+    public static boolean isWeg(net.minecraft.world.level.block.state.BlockState b) {
+        if (b.isAir()) {
+            return false;
+        }
+        if (b.is(net.minecraft.tags.BlockTags.SLABS) || b.is(net.minecraft.tags.BlockTags.STAIRS)) {
+            return true;
+        }
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getBlock()).getPath();
+        for (String w : WEG_WOORDEN) {
+            if (id.contains(w)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static final String[] WEG_WOORDEN = {"path", "brick", "cobble", "polished", "smooth_stone", "tile", "andesite", "gravel",
+            "straat", "pad", "kassei", "klinker", "tegel", "stoep", "plaveis"};
 
     public static final int MAX_LEVEL = 10;
     /** Every mount steps up this many blocks while walking (no jump needed): a 2-block ledge, stairs, slabs. */
