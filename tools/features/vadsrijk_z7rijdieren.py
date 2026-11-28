@@ -676,13 +676,13 @@ EIGEN = {
 }
 NOG_NIET = {
     "vadsfiets": "Help Vadswatt in hoofdstap 3 (het Raderstation): dan krijg je je eigen Vadsfiets.",
-    "stoomstapper": "Doe de rijdierklus bij de monteurs in Vadswatt: dan stapt er een Stoomstapper met je mee.",
+    "stoomstapper": "Doe de rijdierklus van Monteur Moer bij het Ertsstation in Vadswatt: dan stapt er een Stoomstapper met je mee.",
     "stoompony": "Help Boer Bougie op het platteland van Vadswatt: hij windt een Stoompony voor je op.",
     "tandwielspin": "Zeldzaam uit de raid De Wijstoren (zone 7). Elke keer 10% kans, en zeker na 15 keer pech.",
 }
 BRON = {
     "vadsfiets": "Quest: hoofdstap 3 van Vadswatt (het Raderstation).",
-    "stoomstapper": "Quest: de rijdierklus bij de monteurs (Vadswatt).",
+    "stoomstapper": "Quest: de rijdierklus van Monteur Moer (Ertsstation, Vadswatt).",
     "stoompony": "Quest: Boer Bougie (platteland van Vadswatt).",
     "tandwielspin": "Zeldzaam uit de raid De Wijstoren (zone 7).",
 }
