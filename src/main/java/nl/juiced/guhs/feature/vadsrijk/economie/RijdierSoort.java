@@ -66,7 +66,13 @@ public enum RijdierSoort {
     /** The Stoompony: a wind-up pony. Starts at 279 % and winds up to ~378 % while you keep riding ({@link Eigenschap#OPWIND}); ~4-block jump. */
     STOOMPONY(0.31, 0.80, 0, 1.52, "quest", 1.2f, 1.9f, Eigenschap.OPWIND),
     /** The Tandwielspin: eight legs, 330 %, climbs walls up to {@link #KLIM_MAX} blocks ({@link Eigenschap#KLIMT}). Rare raid drop. */
-    TANDWIELSPIN(0.33, 0.60, 0, 1.18, "baas", 1.6f, 1.3f, Eigenschap.KLIMT);
+    TANDWIELSPIN(0.33, 0.60, 0, 1.18, "baas", 1.6f, 1.3f, Eigenschap.KLIMT),
+    /**
+     * Vahoegje groeit (2026-11-28): the grown-up Vahoegje, after the Mika Keizer ({@code rijdier.VahoegjeGroei.keizer}): rideable
+     * and it FLIES ({@link Eigenschap#VLIEGT}) in every Vadsrijk zone (zones 1 to the Keizerrijk); the barriers and the zone gate
+     * still push it back like any rider. 360 % on the ground and in the air.
+     */
+    VAHOEGJE(0.36, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
@@ -94,7 +100,9 @@ public enum RijdierSoort {
         /** Z7-rijdieren: winds up while ridden: speed {@link #OPWIND_MIN} -> {@link #OPWIND_MAX} over {@link #OPWIND_TICKS} ticks (the Stoompony). */
         OPWIND,
         /** Z7-rijdieren: climbs a wall it walks into, at most {@link #KLIM_MAX} blocks above where it last stood (the Tandwielspin). */
-        KLIMT
+        KLIMT,
+        /** Vahoegje groeit: flies (jump = up, look down and ride on = dive, nothing = hover; RijdierEntity.vlieg). */
+        VLIEGT
     }
 
     /** Z7-rijdieren: the Vadsfiets' road bonus. */
@@ -202,6 +210,14 @@ public enum RijdierSoort {
     public boolean zweeft() {
         return heeft(Eigenschap.ZWEEFT);
     }
+
+    /** Vahoegje groeit: flies (the grown Vahoegje). */
+    public boolean vliegt() {
+        return heeft(Eigenschap.VLIEGT);
+    }
+
+    /** Vahoegje groeit: the flying mount's ceiling (blocks; the Vadsrijk is 320 high). */
+    public static final double VLIEG_PLAFOND = 290;
 
     /** U-TAPIJT: hovers and glides (the flying carpet). */
     public boolean glijdt() {

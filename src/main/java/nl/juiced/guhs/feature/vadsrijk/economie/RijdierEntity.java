@@ -302,8 +302,55 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         return id.contains("sand") || id.contains("zand");
     }
 
+    /** Vahoegje groeit: in the air the flying mount is as fast as on the ground (vanilla: half). */
+    @Override
+    protected float getFlyingSpeed() {
+        return soort().vliegt() && getControllingPassenger() instanceof Player ? getSpeed() * 0.21f : super.getFlyingSpeed();
+    }
+
+    /**
+     * Vahoegje groeit: flying (runs on the riding client, the server checks the same). Jump = climb, ride on while looking down =
+     * dive, no input = hover and sink very slowly; never above {@link RijdierSoort#VLIEG_PLAFOND}. It never flies INTO a barrier:
+     * when the next spot is outside the free area ({@code indeling.Barrieres.vrij}: the island sea, the paradise ring, the
+     * Keizerzone) while this one is inside, it stops and bounces back a little; the server's barrier and zone gate push-back do
+     * the rest (closed zones are per player, server side).
+     */
+    public void vlieg(Player rider, Vec3 input) {
+        Vec3 dm = getDeltaMovement();
+        boolean omhoog = rider.isJumping();
+        double vy;
+        if (omhoog) {
+            vy = Math.min(0.42, Math.max(dm.y, 0) + 0.1);
+        } else if (onGround()) {
+            vy = dm.y;
+        } else if (input.z > 0 && rider.getXRot() > 25) {
+            vy = -Math.sin(Math.toRadians(rider.getXRot())) * 0.55;
+        } else {
+            vy = Math.max(dm.y - 0.02, -0.04);
+        }
+        if (getY() > RijdierSoort.VLIEG_PLAFOND) {
+            vy = Math.min(vy, -0.05);
+        }
+        double nx = getX() + dm.x * 4, nz = getZ() + dm.z * 4, ny = getY() + vy * 4;
+        if (!nl.juiced.guhs.feature.vadsrijk.indeling.Barrieres.vrij(nx, ny, nz) && nl.juiced.guhs.feature.vadsrijk.indeling.Barrieres.vrij(getX(), getY(), getZ())) {
+            setDeltaMovement(-dm.x * 0.3, Math.min(vy, 0), -dm.z * 0.3);
+        } else {
+            setDeltaMovement(dm.x, vy, dm.z);
+        }
+        setNoGravity(!onGround() || omhoog);
+        resetFallDistance();
+    }
+
     @Override
     public void travel(Vec3 input) {
+        if (soort().vliegt() && getControllingPassenger() instanceof Player rider) {   // Vahoegje groeit
+            vlieg(rider, input);
+            super.travel(input);
+            return;
+        }
+        if (soort().vliegt() && isNoGravity()) {
+            setNoGravity(false);   // (nobody steering: it lands)
+        }
         if (getControllingPassenger() instanceof Player rider) {
             if (springWacht > 0) {
                 springWacht--;
@@ -346,6 +393,15 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             return new Vec3(0, soort().zit - 0.12, 0.85).yRot(-getYRot() * Mth.DEG_TO_RAD);   // U-Z6WEZENS: the seat behind (tandem)
         }
         return new Vec3(0, soort().zit, soort() == RijdierSoort.SLAKKIE ? -0.28 : soort().zitplaatsen() > 1 ? -0.25 : 0).yRot(-getYRot() * Mth.DEG_TO_RAD);
+    }
+
+    /** Vahoegje groeit: getting off a flying mount high up = a soft landing (slow falling), never a deadly fall. */
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (soort().vliegt() && !onGround() && passenger instanceof ServerPlayer sp) {
+            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 20 * 20, 0, false, false, true));
+        }
     }
 
     @Override
@@ -476,7 +532,7 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             if (voorbeeld) {
                 return state.setAndContinue(STIL);
             }
-            boolean lucht = !onGround() && !isInWater() && Math.abs(getY() - yo) > 0.02;
+            boolean lucht = !onGround() && !isInWater() && (soort().vliegt() || Math.abs(getY() - yo) > 0.02);   // (Vahoegje: flaps while it hovers)
             double v = tempo();
             return state.setAndContinue(lucht ? LUCHT : v > 0.2 ? REN : v > 0.015 || state.isMoving() ? HUP : STIL);
         }));
