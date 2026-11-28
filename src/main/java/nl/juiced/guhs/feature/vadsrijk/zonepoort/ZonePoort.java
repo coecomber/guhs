@@ -245,6 +245,64 @@ public final class ZonePoort {
         return Math.min(MAX_ZONE, h);
     }
 
+    // ---- 1.11 wiki: the same rules, read-only (the live export must never change a player) ---------------------------------------
+
+    /** The zonepoort bank without creating it. */
+    private static CompoundTag bankLees(ServerPlayer p) {
+        CompoundTag b = Spelers.data(p).extra.get("zonepoort");
+        return b == null ? new CompoundTag() : b;
+    }
+
+    /** {@link #hoogste} without storing the one-time quest credit. */
+    public static int hoogsteLees(ServerPlayer p) {
+        CompoundTag b = bankLees(p);
+        int h = Math.max(1, b.getIntOr("hoogste", 0));
+        if (h < 6 && !b.getBooleanOr("hoogste_quests", false)) {
+            for (Quest q : Quests.alle().values()) {
+                int z = ZoneBoeken.zoneVan(q.id());
+                if (z > h && Questlog.klaarLees(p, q.id())) {
+                    h = z;
+                }
+            }
+        }
+        return Math.min(MAX_ZONE, h);
+    }
+
+    /**
+     * The highest zone (1..{@link #open()}) this player may enter now, with every zone below it open too: the rules of {@link #dicht}
+     * and {@link #toegang}, but nothing is granted, cached or saved. {@code boek} gives zone n's Verkenningsboek % (the export passes
+     * the numbers it already counted).
+     */
+    public static int toegangLees(ServerPlayer p, java.util.function.IntUnaryOperator boek) {
+        int open = Math.min(MAX_ZONE, open());
+        if (vrij(p)) {
+            return Math.max(1, open);
+        }
+        CompoundTag b = bankLees(p);
+        int h = hoogsteLees(p), uit = 1;
+        for (int zone = 2; zone <= open; zone++) {
+            int n = zone - 1;
+            boolean amb = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, n)[0]
+                    >= nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, n)[1];
+            boolean ok = (b.getIntOr("toegang", 0) >= zone && (h >= zone || amb)) || h >= zone || begonnenLees(p, zone)
+                    || (verhaalKlaar(p, n) && (BOEK_VRIJ.contains(p.getUUID()) || boek.applyAsInt(n) >= ZonePoortConfig.boek()) && amb);
+            if (!ok) {
+                break;
+            }
+            uit = zone;
+        }
+        return uit;
+    }
+
+    private static boolean begonnenLees(ServerPlayer p, int zone) {
+        for (Quest q : Quests.alle().values()) {
+            if (ZoneBoeken.zoneVan(q.id()) == zone && Questlog.statusLees(p, q.id()) != 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** A finished quest of zone z counts as having been there (only raises; Questlog.voltooi). */
     public static void questKlaar(ServerPlayer p, String quest) {
         hoogste(p);   // (the one-time credit for older saves first)

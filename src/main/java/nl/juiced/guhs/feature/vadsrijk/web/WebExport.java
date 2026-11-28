@@ -74,7 +74,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Contracten;
  *   <li>{@code spelers/<naam>.json} + {@code spelers/index.json} (with the hiscores): every player's public profile.</li>
  * </ul>
  * <b>Privacy (user decision W1):</b> everything is public, but the export is an ALLOWLIST ({@link #snapshot}): never an IP, never a
- * position of a player, never chat, coins or trades; "last seen" is a date only.
+ * position of a player, never chat, coins or trades; "last seen" is a date only. 1.11 wiki: + the craft levels/xp, zone access
+ * (highest entered, may enter now) and the craft steps for the next zone gate ({@link #ambacht}).
  * <p><b>Threads:</b> the data is copied on the server thread into plain JSON objects; serialising and writing happen on one
  * background thread, each file atomically (write {@code .tmp}, then move/rename).
  * <p><b>Config:</b> {@code config/guhs-vadsrijk-web.properties}, written with the defaults on the first start: {@code aan=false}
@@ -239,9 +240,57 @@ public final class WebExport {
 
     // ---- the allowlist -----------------------------------------------------------------------------------------------------
 
-    /** The ONLY player fields that ever leave the server. */
+    /**
+     * The ONLY player fields that ever leave the server. 1.11 wiki: READ-ONLY. The new fields use side-effect-free reads
+     * ({@link #ambacht}); some older counters (Verkenningsboek, mounts, caves) create EMPTY containers in the player's data when they
+     * read it, so those are taken out again afterwards: an export never adds, grants or saves anything (VadsrijkWebGameTests checks
+     * the player's data is identical before and after). Only online players are snapshotted; offline players are never loaded.
+     */
     public static CompoundTag snapshot(ServerPlayer p) {
         SpelerData d = Spelers.data(p);
+        java.util.Map<String, CompoundTag> voor = new java.util.HashMap<>();
+        d.extra.forEach((k, v) -> voor.put(k, v.copy()));
+        try {
+            return snapshotLees(p, d);
+        } finally {
+            d.extra.keySet().removeIf(k -> !voor.containsKey(k) && leeg(d.extra.get(k)));
+            voor.forEach((k, v) -> {
+                CompoundTag na = d.extra.get(k);
+                if (na != null) {
+                    ruimLeeg(v, na);
+                }
+            });
+        }
+    }
+
+    /** A compound that holds nothing (only empty compounds, at any depth). */
+    private static boolean leeg(@Nullable net.minecraft.nbt.Tag t) {
+        if (!(t instanceof CompoundTag c)) {
+            return false;
+        }
+        for (String k : c.keySet()) {
+            if (!leeg(c.get(k))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Removes from {@code na} (in place) every key that was not in {@code voor} and only holds empty containers. */
+    private static void ruimLeeg(CompoundTag voor, CompoundTag na) {
+        for (String k : new java.util.ArrayList<>(na.keySet())) {
+            net.minecraft.nbt.Tag x = na.get(k), oud = voor.get(k);
+            if (oud == null) {
+                if (leeg(x)) {
+                    na.remove(k);
+                }
+            } else if (oud instanceof CompoundTag o && x instanceof CompoundTag c) {
+                ruimLeeg(o, c);
+            }
+        }
+    }
+
+    private static CompoundTag snapshotLees(ServerPlayer p, SpelerData d) {
         CompoundTag t = new CompoundTag();
         t.putString("naam", p.getName().getString());
         t.putString("uuid", p.getUUID().toString());   // (public anyway: for the skin head on the site)
@@ -286,11 +335,45 @@ public final class WebExport {
             gear(gear, s.name().toLowerCase(Locale.ROOT), st == null || st.isEmpty() ? null : Rollen.van(st));
         }
         t.put("gear", gear);
+        ambacht(p, t);   // 1.11 wiki: the Ambachten page's "Aanbevolen voor jou"
         t.putString("gezien", LocalDate.now(ZoneId.of("Europe/Amsterdam")).toString());   // a DAY, never a time or a place
         if (d.level() >= 50) {
             t.putLong("eerste_50", System.currentTimeMillis());   // (WebStats keeps the first one)
         }
         return t;
+    }
+
+    /**
+     * 1.11 wiki: the craft levels/xp, the zones (highest entered + where the player may go now: server gate and per-player gate)
+     * and the craft steps that the NEXT zone gate asks for. Game stats only. READ-ONLY: only the {@code *Lees} variants, which never
+     * create, migrate, grant, cache or save anything in the player's data (an export must never change a player; VadsrijkWebGameTests
+     * checks it). The Verkenningsboek % comes from the numbers {@link #snapshot} already counted ({@code boek}).
+     */
+    static void ambacht(ServerPlayer p, CompoundTag t) {
+        CompoundTag a = new CompoundTag();
+        for (nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht am : nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht.values()) {
+            long xp = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.xpLees(p, am);
+            CompoundTag e = new CompoundTag();
+            e.putInt("lv", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtXp.levelVan(xp));
+            e.putLong("xp", xp);
+            a.put(am.id, e);
+        }
+        t.put("ambacht", a);
+        t.putInt("ambacht_cap", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtXp.CAP);
+        t.putInt("zone_hoogste", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogsteLees(p));
+        CompoundTag boek = t.getCompoundOrEmpty("boek");
+        int toegang = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.toegangLees(p, n -> boek.getIntOr("zone" + n, 0));
+        t.putInt("zone_toegang", toegang);
+        int[] tel = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, toegang);
+        CompoundTag st = new CompoundTag();
+        st.putInt("zone", toegang);
+        st.putInt("klaar", tel[0]);
+        st.putInt("alle", tel[1]);
+        String open = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.eersteOpenLees(p, toegang);
+        if (open != null) {
+            st.putString("open", open);
+        }
+        t.put("ambacht_stappen", st);
     }
 
     private static void gear(CompoundTag gear, String slot, @Nullable Uitrusting u) {
@@ -471,7 +554,7 @@ public final class WebExport {
         schrijf("hiscores/" + id + ".json", o);
     }
 
-    private static JsonObject profiel(CompoundTag t) {
+    static JsonObject profiel(CompoundTag t) {
         JsonObject o = new JsonObject();
         for (String k : List.of("naam", "uuid", "klasse", "titel", "gezien")) {
             o.addProperty(k, t.getStringOr(k, ""));
@@ -500,6 +583,31 @@ public final class WebExport {
             gear.add(slot, j);
         }
         o.add("gear", gear);
+        if (t.contains("ambacht")) {   // 1.11 wiki (older snapshots: left out)
+            JsonObject am = new JsonObject();
+            CompoundTag a = t.getCompoundOrEmpty("ambacht");
+            for (String k : a.keySet()) {
+                CompoundTag e = a.getCompoundOrEmpty(k);
+                JsonObject j = new JsonObject();
+                j.addProperty("lv", e.getIntOr("lv", 1));
+                j.addProperty("xp", e.getLongOr("xp", 0L));
+                am.add(k, j);
+            }
+            o.add("ambacht", am);
+            o.addProperty("ambacht_cap", t.getIntOr("ambacht_cap", 0));
+            o.addProperty("zone_hoogste", t.getIntOr("zone_hoogste", 1));
+            o.addProperty("zone_toegang", t.getIntOr("zone_toegang", 1));
+            CompoundTag st = t.getCompoundOrEmpty("ambacht_stappen");
+            JsonObject sj = new JsonObject();
+            sj.addProperty("zone", st.getIntOr("zone", 1));
+            sj.addProperty("klaar", st.getIntOr("klaar", 0));
+            sj.addProperty("alle", st.getIntOr("alle", 0));
+            String open = st.getStringOr("open", "");
+            if (!open.isEmpty()) {
+                sj.addProperty("open", open);
+            }
+            o.add("ambacht_stappen", sj);
+        }
         long e50 = t.getLongOr("eerste_50", 0L);
         if (e50 > 0) {
             o.addProperty("eerste_50", LocalDateTime.ofInstant(Instant.ofEpochMilli(e50), ZoneId.of("Europe/Amsterdam")).toLocalDate().toString());

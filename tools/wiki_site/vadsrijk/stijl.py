@@ -21,7 +21,7 @@ def _zone_regels():
 
 CSS = r"""
 /* ---- Het Vadsrijk (S-SITE): on top of the wiki stylesheet ---- */
-:root{--vr:#c2577f;--vr-goud:#c8955a;--vr-soft:#f8e4ea;--zone1:#e0559a;--zone2:#5aa9e6;--zone3:#e8a33a;--zone4:#2bb3a3;--zone5:#9b7be0;--zone6:#e07a5f;--ok:#2f9e5b;--uit:#c0392b}
+:root{--vr:#c2577f;--vr-goud:#c8955a;--vr-soft:#f8e4ea;--zone1:#e0559a;--zone2:#5aa9e6;--zone3:#e8a33a;--zone4:#2bb3a3;--zone5:#9b7be0;--zone6:#e07a5f;--zone7:#d9825b;--ok:#2f9e5b;--uit:#c0392b}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--vr:#f08cb0;--vr-goud:#e6b67a;--vr-soft:#3a2230}}
 :root[data-theme="dark"]{--vr:#f08cb0;--vr-goud:#e6b67a;--vr-soft:#3a2230}
 .brand .word small{font:600 13px var(--body);color:var(--vr-goud);margin-left:6px;letter-spacing:.04em}
@@ -55,6 +55,7 @@ a.kaartje:hover{border-color:var(--vr)}
 .badge.z4{background:color-mix(in srgb,var(--zone4) 22%,transparent);color:#1b7f74}
 .badge.z5{background:color-mix(in srgb,var(--zone5) 22%,transparent);color:#6a4fc0}
 .badge.z6{background:color-mix(in srgb,var(--zone6) 22%,transparent);color:#b0472c}
+.badge.z7{background:color-mix(in srgb,var(--zone7) 22%,transparent);color:#9a4f2a}
 .voorbeeldbalk{background:#fff3c4;color:#5a4300;border-bottom:2px dashed #e0b400;font:600 14px/1.4 var(--body);padding:8px 16px;text-align:center}
 :root[data-theme="dark"] .voorbeeldbalk{background:#3a3214;color:#ffe9a6}
 .el{display:inline-block;font:700 12px/1.6 var(--body);padding:0 8px;border-radius:999px;color:#fff}
@@ -111,6 +112,46 @@ td.tipcel{min-width:220px;font-size:14px}
 .filters input,.filters select{font:15px var(--body);border:1.5px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);padding:7px 12px}
 .filters input{flex:1;min-width:180px}
 .leeg{color:var(--muted);font-style:italic}
+/* 113-wiki: tabs, filter chips, the side menu of the zone hub, the Ambachten player bar */
+.vr-tabs>.tabbalk{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:16px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.vr-tabs>.tabbalk [role="tab"]{flex:none;font:700 15px var(--body);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 13px;color:var(--muted);cursor:pointer;white-space:nowrap;min-height:44px}
+.vr-tabs>.tabbalk [role="tab"][aria-selected="true"]{color:var(--vr);border-bottom-color:var(--vr)}
+.vr-tabs>.tabbalk [role="tab"]:focus-visible{outline:2px solid var(--vr);outline-offset:-2px;border-radius:8px}
+.vr-tabs>.tabbalk .n{font:600 12px var(--body);background:var(--vr-soft);color:var(--vr);border-radius:999px;padding:1px 7px;margin-left:5px}
+.tabpaneel[hidden]{display:none}
+.filters{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
+.filters label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.filters input[type=checkbox]{flex:none;min-width:0;width:18px;height:18px;padding:0;accent-color:var(--vr)}
+.filters input[type=number]{flex:none;min-width:0;width:84px}
+.filters select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.filters .teller{margin-left:auto;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%}
+.chips .groep{font:700 11.5px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 2px 0 6px}
+.chips .groep:first-child{margin-left:0}
+.chips button{font:600 13.5px var(--body);border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.chips button[aria-pressed="true"]{background:var(--zk,var(--vr));border-color:var(--zk,var(--vr));color:#fff}
+.badge.nl{background:color-mix(in srgb,#8a7a5a 22%,transparent);color:var(--ink)}
+tr.flits td{animation:vrflits 2.4s ease-out}@keyframes vrflits{0%{background:color-mix(in srgb,var(--vr) 30%,transparent)}100%{background:transparent}}
+tr.kan-bijna td{background:color-mix(in srgb,var(--ok) 11%,transparent)}
+tr.kan-niet td{color:var(--muted)}
+.aanbevolen{border:2px solid var(--vr);border-radius:16px;padding:12px 14px;margin:10px 0 14px;background:color-mix(in srgb,var(--vr-soft) 55%,var(--card))}
+.aanbevolen h3{margin:0 0 6px;font-size:18px}
+.aanbevolen .ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px}
+.aanbevolen h4{margin:6px 0 4px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.aanbevolen ul{margin:0;padding-left:18px}.aanbevolen li{margin:2px 0}
+.spelerbalk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin:12px 0}
+.spelerbalk label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.spelerbalk select,.spelerbalk input{font:600 14.5px var(--body);border:1.5px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 10px;min-height:36px}
+.spelerbalk input[type=number]{width:72px}
+.spelerbalk .status{font-size:13.5px;color:var(--muted);flex-basis:100%}
+.hub{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.hubmenu{position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.hubmenu .kop{font:700 11.5px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 10px 4px}
+.hubmenu .kop:first-child{margin-top:4px}
+.hubmenu a,.hubmenu span.later{display:block;padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px}
+.hubmenu a[aria-current]{background:var(--vr-soft);color:var(--vr)}
+.hubmenu span.later{color:var(--muted);font-weight:400}.hubmenu small{font-weight:400;color:var(--muted)}
+@media (max-width:900px){.hub{grid-template-columns:minmax(0,1fr)}.hubmenu{position:static}}
 .tw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
 .zij{position:sticky;top:72px;display:flex;flex-direction:column;gap:12px}
 .feiten{margin:0;padding:0}
@@ -232,19 +273,74 @@ JS = r"""
   window.VR={lang:function(){return html.getAttribute('data-lang')||'nl';},zone:function(){var z=html.getAttribute('data-zonetot')||'1';return z==='c'?99:+z;},
     t:function(en,nl){return (html.getAttribute('data-lang')==='en')?en:nl;},root:body.getAttribute('data-root')||'',
     live:body.getAttribute('data-live')||''};
-  // filter tables: <input data-filter="#id">, <select data-filter-col="n" data-filter="#id">
-  document.querySelectorAll('[data-filter]').forEach(function(el){
-    var tab=document.querySelector(el.getAttribute('data-filter'));if(!tab)return;
-    var controls=document.querySelectorAll('[data-filter="'+el.getAttribute('data-filter')+'"]');
-    function run(){var rows=tab.tBodies[0].rows,n=0;
-      for(var i=0;i<rows.length;i++){var r=rows[i],ok=true;
-        controls.forEach(function(c){var v=(c.value||'').toLowerCase().trim();if(!v)return;
-          var col=c.getAttribute('data-filter-col');var txt=(col?(r.cells[+col].getAttribute('data-v')||r.cells[+col].textContent):r.textContent).toLowerCase();
-          if(col?txt.split('|').indexOf(v)<0&&txt!==v:txt.indexOf(v)<0)ok=false;});
-        r._uit=!ok;r.hidden=!ok;if(ok)n++;}
-      tab._p=0;var m=pageer(tab);
-      var cnt=document.querySelector(el.getAttribute('data-filter')+'-n');if(cnt)cnt.textContent=(m==null?n:m);}
-    el.addEventListener('input',run);el.addEventListener('change',run);});
+  VR.read=read;VR.store=store;
+  // filter tables (113-wiki: one component for every list page): each control carries data-filter="#table".
+  //   search/text: anywhere in the row; data-filter-col="n": a token of cell n (data-v, '|'-separated);
+  //   data-filter-attr="k" on a select: a token of the row's data-k (space-separated); .chips[data-filter-attr="k"]: any pressed chip;
+  //   checkbox + data-filter-attr="k": the row's data-k is "1"; checkbox + data-filter-kan="k" + data-niveau-van="#input": data-k <= that level;
+  //   number + data-filter-min / data-filter-max="k": the row's data-k >= / <= the value.
+  function tok(r,k){return ' '+(r.getAttribute('data-'+k)||'')+' ';}
+  function rijOk(r,c){
+    if(c.classList.contains('chips')){var aan=[].filter.call(c.querySelectorAll('button[data-v]'),function(b){return b.getAttribute('data-v')&&b.getAttribute('aria-pressed')==='true';});
+      if(!aan.length)return true;var k=c.getAttribute('data-filter-attr');return aan.some(function(b){return tok(r,k).indexOf(' '+b.getAttribute('data-v')+' ')>=0;});}
+    if(c.type==='checkbox'){if(!c.checked)return true;var kan=c.getAttribute('data-filter-kan');
+      if(kan){var lv=document.querySelector(c.getAttribute('data-niveau-van'));return +(r.getAttribute('data-'+kan)||0)<=(lv?(+lv.value||0):0);}
+      return r.getAttribute('data-'+c.getAttribute('data-filter-attr'))==='1';}
+    var v=(c.value||'').toLowerCase().trim();if(!v)return true;
+    var mi=c.getAttribute('data-filter-min'),ma=c.getAttribute('data-filter-max'),at=c.getAttribute('data-filter-attr'),col=c.getAttribute('data-filter-col');
+    if(mi)return +(r.getAttribute('data-'+mi)||0)>=+v;
+    if(ma)return +(r.getAttribute('data-'+ma)||0)<=+v;
+    if(at)return tok(r,at).toLowerCase().indexOf(' '+v+' ')>=0;
+    var txt=(col?(r.cells[+col].getAttribute('data-v')||r.cells[+col].textContent):r.textContent).toLowerCase();
+    return col?(txt.split('|').indexOf(v)>=0||txt===v):txt.indexOf(v)>=0;}
+  function filter(sel){var tab=document.querySelector(sel);if(!tab||!tab.tBodies[0])return;
+    var controls=[].slice.call(document.querySelectorAll('[data-filter="'+sel+'"]')),rows=tab.tBodies[0].rows,n=0,z=VR.zone();
+    for(var i=0;i<rows.length;i++){var r=rows[i],ok=true;for(var j=0;j<controls.length&&ok;j++)ok=rijOk(r,controls[j]);r._uit=!ok;r.hidden=!ok;if(ok&&+(r.getAttribute('data-zone')||1)<=z)n++;}
+    tab._p=0;var m=pageer(tab);var cnt=document.querySelector(sel+'-n');if(cnt)cnt.textContent=(m==null?n:m);
+    document.dispatchEvent(new CustomEvent('vr-filter',{detail:sel}));}
+  VR.filter=filter;
+  var tabellen={};
+  document.querySelectorAll('[data-filter]').forEach(function(el){var sel=el.getAttribute('data-filter');tabellen[sel]=1;
+    if(el.classList.contains('chips')){el.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');
+        el.querySelectorAll('button[data-v]').forEach(function(x){var xv=x.getAttribute('data-v');
+          if(!v)x.setAttribute('aria-pressed',String(!xv));else if(x===b)x.setAttribute('aria-pressed',String(x.getAttribute('aria-pressed')!=='true'));else if(!xv)x.setAttribute('aria-pressed','false');});
+        if(!el.querySelector('button[data-v]:not([data-v=""])[aria-pressed="true"]')){var a=el.querySelector('button[data-v=""]');if(a)a.setAttribute('aria-pressed','true');}
+        filter(sel);});return;}
+    el.addEventListener('input',function(){filter(sel);});el.addEventListener('change',function(){filter(sel);});
+    var nv=el.getAttribute('data-niveau-van'),lv=nv&&document.querySelector(nv);if(lv)lv.addEventListener('input',function(){filter(sel);});});
+  Object.keys(tabellen).forEach(function(sel){filter(sel);});   // (controls preset by a page script or the browser)
+  // (a lower spoiler step: chips it hides are let go)
+  document.addEventListener('vr-zone',function(){Object.keys(tabellen).forEach(function(sel){var los=false;
+    document.querySelectorAll('.chips[data-filter="'+sel+'"] button[aria-pressed="true"]').forEach(function(b){if(b.getAttribute('data-v')&&getComputedStyle(b).display==='none'){b.setAttribute('aria-pressed','false');los=true;}});
+    if(los){var c=document.querySelector('.chips[data-filter="'+sel+'"]');if(c&&!c.querySelector('button[data-v]:not([data-v=""])[aria-pressed="true"]')){var a=c.querySelector('button[data-v=""]');if(a)a.setAttribute('aria-pressed','true');}filter(sel);}});});
+  // shows one row of a paged/filtered table (a link to #row-id): its filters let go when they hide it, then its page
+  VR.toonRij=function(r){var tab=r.closest('table');if(!tab)return;var sel='#'+tab.id;
+    if(r._uit){document.querySelectorAll('[data-filter="'+sel+'"]').forEach(function(c){if(c.classList.contains('chips'))c.querySelectorAll('button[data-v]').forEach(function(b){b.setAttribute('aria-pressed',String(!b.getAttribute('data-v')));});
+      else if(c.type==='checkbox')c.checked=false;else c.value='';});filter(sel);}
+    var per=+(tab.getAttribute('data-pagina')||0);if(per){var z=VR.zone(),zicht=[].filter.call(tab.tBodies[0].rows,function(x){return !x._uit&&+(x.getAttribute('data-zone')||1)<=z;});
+      var i=zicht.indexOf(r);if(i>=0){tab._p=Math.floor(i/per);pageer(tab);}}
+    r.classList.remove('flits');void r.offsetWidth;r.classList.add('flits');setTimeout(function(){r.scrollIntoView({block:'center'});},0);};
+  // 113-wiki: tabs. <div class="vr-tabs"><div class="tabbalk" role="tablist"><button role="tab" aria-controls="id">..</div><section class="tabpaneel" id="id">
+  // (without the script every panel shows). The address keeps the tab (#id); a link to anything inside a panel opens that panel.
+  document.querySelectorAll('.vr-tabs').forEach(function(w){var knoppen=[].slice.call(w.querySelectorAll('.tabbalk [role="tab"]')).filter(function(b){return b.closest('.vr-tabs')===w;});
+    if(!knoppen.length)return;
+    function zichtbaar(b){return getComputedStyle(b).display!=='none';}
+    function kies(b,hash){knoppen.forEach(function(x){var on=x===b,p=document.getElementById(x.getAttribute('aria-controls'));x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;if(p)p.hidden=!on;});
+      if(hash)try{history.replaceState(null,'','#'+b.getAttribute('aria-controls'));}catch(e){}
+      document.dispatchEvent(new CustomEvent('vr-tab',{detail:b.getAttribute('aria-controls')}));}
+    knoppen.forEach(function(b){b.addEventListener('click',function(){kies(b,true);});
+      b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var zs=knoppen.filter(zichtbaar),j=(zs.indexOf(b)+d+zs.length)%zs.length;zs[j].focus();kies(zs[j],true);});});
+    function paneelVan(e){var p=e.classList.contains('tabpaneel')?e:e.closest('.tabpaneel');while(p&&p.parentElement!==w)p=p.parentElement?p.parentElement.closest('.tabpaneel'):null;return p;}
+    function uitHash(){var h=decodeURIComponent(location.hash.slice(1)),e=h&&document.getElementById(h);if(!e)return false;var p=paneelVan(e);if(!p)return false;
+      var b=knoppen.filter(function(x){return x.getAttribute('aria-controls')===p.id;})[0];if(!b)return false;kies(b,false);
+      if(e!==p){if(e.tagName==='TR')VR.toonRij(e);else setTimeout(function(){e.scrollIntoView();},0);}return true;}
+    if(!uitHash()){var s=knoppen.filter(function(x){return x.getAttribute('aria-selected')==='true'&&zichtbaar(x);})[0]||knoppen.filter(zichtbaar)[0]||knoppen[0];kies(s,false);}
+    window.addEventListener('hashchange',uitHash);
+    document.addEventListener('vr-zone',function(){var s=knoppen.filter(function(x){return x.getAttribute('aria-selected')==='true';})[0];if(s&&!zichtbaar(s))kies(knoppen.filter(zichtbaar)[0]||knoppen[0],false);});});
+  // a link to a table row outside tabs
+  function rijUitHash(){var h=decodeURIComponent(location.hash.slice(1)),e=h&&document.getElementById(h);if(e&&e.tagName==='TR'&&!e.closest('.tabpaneel'))VR.toonRij(e);}
+  window.addEventListener('hashchange',rijUitHash);
+  setTimeout(rijUitHash,0);
   // sortable tables
   document.querySelectorAll('table.sort th').forEach(function(th,ci){th.style.cursor='pointer';th.addEventListener('click',function(){
     var tab=th.closest('table'),idx=Array.prototype.indexOf.call(th.parentNode.children,th),rows=Array.prototype.slice.call(tab.tBodies[0].rows);

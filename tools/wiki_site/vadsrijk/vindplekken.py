@@ -18,7 +18,7 @@ import collections
 import re
 
 from . import javaplek
-from .pages import ESC, t, p, slug, zl
+from .pages import ESC, t, p, slug, zl, ztok, is_nl, nlbadge, filterbalk, zbadge, ZONE_NR
 
 KLASSE = {"zone1": "NpcPlekken", "zone2": "Z2NpcPlekken", "zone3": "Z3NpcPlekken", "zone4": "Z4VerhaalPlekken", "zone5": "Z5VerhaalPlekken",
           "zone6": "Z6VerhaalPlekken"}
@@ -389,54 +389,76 @@ def _quest_link(b, qid, van):
     return b.l_quest(qid, van)
 
 
+def tabel(b, sets, tid, P, met_zone=True, per=25):
+    """113-wiki: every findable of `sets` in one sortable, filterable, paged table (the page and the zone hubs)."""
+    rijen = []
+    for s in sets:
+        n = ZONE_NR.get(s["zone"], 1)
+        dz = f' data-zone="{n}"' if n > 1 else ""
+        doel = t(s["en"], s["nl"])
+        if s["quests"]:
+            doel += '<br><small class="muted">' + ", ".join(_quest_link(b, q, P) for q in s["quests"]) + "</small>"
+        for d in s["dingen"]:
+            nl = is_nl(d.get("gebied")) or is_nl(d.get("quest"))
+            naam = t(d["naam_en"], d["naam"]) if d["naam"] else ""
+            if d.get("quest"):
+                naam += f' <small class="muted">({_quest_link(b, d["quest"], P)})</small>'
+            tekst = "" if s["geheimen"] else (f'<div class="game-text vp-tekst">{t(d["tekst_en"], d["tekst"])}</div>' if d["tekst"] else "")
+            gebied = b.l_gebied(d["gebied"], P) if d.get("gebied") else ESC(d.get("gebied_naam") or "")
+            zc = (f'<td data-s="{n}">{zbadge(s["zone"], b.zone_naam(s["zone"]))}{" " + nlbadge() if nl else ""}</td>' if met_zone else "")
+            rijen.append(f'<tr{dz} data-z="{ztok(n, nl)}" data-doel="{s["id"]}" data-soort="{s["soort"]}"><td class="num">{d["nr"]}</td><td>{naam}{tekst}</td>'
+                         f'<td data-s="{ESC(s["nl"])}">{doel}</td>{zc}<td>{gebied}</td><td class="vp-xyz">{_kaart(b, d["pos"], P)}</td></tr>')
+    return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th class="num">#</th><th>' + t("What", "Wat")
+            + "</th><th>" + t("Goal", "Doel") + "</th>" + ("<th>Zone</th>" if met_zone else "") + "<th>" + t("Area", "Gebied")
+            + "</th><th>x, y, z</th></tr></thead><tbody>" + "".join(rijen) + "</tbody></table></div>")
+
+
+def doel_select(sets, tid):
+    """The goal filter (one option per findable set, grouped per zone)."""
+    opties = ""
+    for z in sorted({s["zone"] for s in sets}, key=lambda z: ZONE_NR.get(z, 1)):
+        n = ZONE_NR.get(z, 1)
+        dz = f' data-zone="{n}"' if n > 1 else ""
+        opties += f'<optgroup label="Zone {n}"{dz}>' + "".join(f'<option value="{s["id"]}"{dz}>{ESC(s["nl"])} ({len(s["dingen"])})</option>'
+                                                             for s in sets if s["zone"] == z) + "</optgroup>"
+    return (f'<select data-filter="#{tid}" data-filter-attr="doel" aria-label="Doel" id="{tid}-doel"><option value="">Elk doel</option>'
+            + opties + "</select>")
+
+
 def pagina(b):
     P = "vindplekken/index.html"
     V = b.d.get("vindplekken") or []
-    delen = []
-    for z in b.d["zones"]:
-        mine = [s for s in V if s["zone"] == z["id"]]
-        if not mine:
-            continue
-        inner = '<p class="muted">' + " &middot; ".join(f'<a href="#{s["id"]}">{t(s["en"], s["nl"])} ({len(s["dingen"])})</a>' for s in mine) + "</p>"
-        for s in mine:
-            kop = f'<h3 id="{s["id"]}">{t(s["en"], s["nl"])} <small class="muted">({len(s["dingen"])})</small></h3>'
-            info = ""
-            if s["quests"]:
-                info += f'<p><b>{t("Quest", "Quest")}:</b> ' + ", ".join(_quest_link(b, q, P) for q in s["quests"]) + "</p>"
-            if s["hint"]:
-                info += f'<p class="game-text">{t(s["hint_en"], s["hint"])}</p>'
-            if s["geheimen"]:
-                info += (f'<p class="muted">{t("These are in the Verkenningsboek too: the story text and the reward are on the", "Deze staan ook in het Verkenningsboek: het verhaaltje en de beloning staan op de")} '
-                         f'<a href="../geheimen/index.html#{z["id"]}">{t("Secrets page", "Geheimen-pagina")}</a>.</p>')
-            rijen = ""
-            for d in s["dingen"]:
-                naam = t(d["naam_en"], d["naam"]) if d["naam"] else ""
-                if d.get("quest"):
-                    naam += f' <small class="muted">({_quest_link(b, d["quest"], P)})</small>'
-                tekst = "" if s["geheimen"] else (f'<div class="game-text vp-tekst">{t(d["tekst_en"], d["tekst"])}</div>' if d["tekst"] else "")
-                gebied = b.l_gebied(d["gebied"], P) if d.get("gebied") else ESC(d.get("gebied_naam") or "")
-                rijen += (f'<tr><td class="num">{d["nr"]}</td><td>{naam}{tekst}</td><td>{gebied}</td>'
-                          f'<td class="vp-xyz">{_kaart(b, d["pos"], P)}</td></tr>')
-            tab = ('<div class="tscroll"><table class="data"><thead><tr><th class="num">#</th><th>' + t("What", "Wat") + "</th><th>" + t("Area", "Gebied")
-                   + "</th><th>x, y, z</th></tr></thead><tbody>" + rijen + "</tbody></table></div>")
-            inner += kop + info + tab
-        n = sum(len(s["dingen"]) for s in mine)
-        delen.append(b.zonevak(z, inner, f'{n} {t("spots", "plekken")}'))
+    info = ""
+    for s in V:   # the goal's quest + hint, shown when that goal is picked
+        n = ZONE_NR.get(s["zone"], 1)
+        dz = f' data-zone="{n}"' if n > 1 else ""
+        x = ""
+        if s["quests"]:
+            x += f'<p><b>Quest:</b> ' + ", ".join(_quest_link(b, q, P) for q in s["quests"]) + "</p>"
+        if s["hint"]:
+            x += f'<p class="game-text">{t(s["hint_en"], s["hint"])}</p>'
+        if s["geheimen"]:
+            x += (f'<p class="muted">{t("These are in the Verkenningsboek too: the story text and the reward are on the", "Deze staan ook in het Verkenningsboek: het verhaaltje en de beloning staan op de")} '
+                  f'<a href="../geheimen/index.html#{s["zone"]}">{t("Secrets page", "Geheimen-pagina")}</a>.</p>')
+        if x:
+            info += f'<div class="kaartje vp-info" id="{s["id"]}" data-doel="{s["id"]}"{dz} hidden><h3>{t(s["en"], s["nl"])}</h3>{x}</div>'
+    met_nl = any(is_nl(d.get("gebied")) or is_nl(d.get("quest")) for s in V for d in s["dingen"])
     uitleg_en = ("Everything the quests send you looking for, with coordinates: knuffels, chests, clues, chicks, lights, pearls, shells, "
-                 "letters and all the other little things. Per zone and per kind; click the coordinates to see the spot on the map. "
+                 "letters and all the other little things. Pick a goal, a zone or search; click the coordinates to see the spot on the map. "
                  "Watch out: this page spoils everything.")
     uitleg_nl = ("Alles waar de quests je naar laten zoeken, met coördinaten: knuffels, kisten, aanwijzingen, kuikens, lichtjes, parels, "
-                 "schelpjes, briefjes en al die andere kleine dingetjes. Per zone en per soort; klik op de coördinaten en je ziet de plek op de kaart. "
+                 "schelpjes, briefjes en al die andere kleine dingetjes. Kies een doel, een zone of zoek; klik op de coördinaten en je ziet de plek op de kaart. "
                  "Let op: deze pagina verklapt alles.")
-    sub_en = ("Click a zone to open it. Coordinates are x, y, z (y = height). The quest pages list the places of every step too "
-              "(Walkthrough). Some things only show up while their quest runs.")
-    sub_nl = ("Klik op een zone om hem open te klappen. Coördinaten zijn x, y, z (y = de hoogte). Op de questpagina's staan de plekken "
-              "van elke stap ook (Walkthrough). Sommige dingen zie je pas als hun quest loopt.")
-    main = (f'<h1>{t("Findables", "Vindplekken")}</h1>' + p(uitleg_en, uitleg_nl) + f'<p class="muted">{t(sub_en, sub_nl)}</p>' + "".join(delen))
-    # a link to #zoneN-kind opens its (closed) zone first
-    script = ("<script>(function(){function open_(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);"
-              "if(!e)return;for(var d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;e.scrollIntoView();}"
-              "window.addEventListener('hashchange',open_);open_();})();</script>")
-    head = ("<style>.vp-xyz{white-space:nowrap}.vp-tekst{font-size:13px;margin-top:3px}</style>")
+    sub_en = "Coordinates are x, y, z (y = height). The quest pages list the places of every step too (Walkthrough). Some things only show up while their quest runs."
+    sub_nl = "Coördinaten zijn x, y, z (y = de hoogte). Op de questpagina's staan de plekken van elke stap ook (Walkthrough). Sommige dingen zie je pas als hun quest loopt."
+    main = (f'<h1>{t("Findables", "Vindplekken")}</h1>' + p(uitleg_en, uitleg_nl) + f'<p class="muted">{t(sub_en, sub_nl)}</p>'
+            + filterbalk("#vp", b.d["zones"], extra=doel_select(V, "vp"), met_nl=met_nl, teller=t("spots", "plekken")) + info + tabel(b, V, "vp", P))
+    # 113-wiki: a link to #<zone>-<kind> (the quest pages) picks that goal; the picked goal shows its quest + hint
+    script = ("<script>(function(){var s=document.getElementById('vp-doel');if(!s)return;"
+              "function info(){document.querySelectorAll('.vp-info').forEach(function(d){d.hidden=d.getAttribute('data-doel')!==s.value;});}"
+              "function kies(){var h=decodeURIComponent(location.hash.slice(1));if(h&&[].some.call(s.options,function(o){return o.value===h;})){s.value=h;VR.filter('#vp');info();"
+              "var tb=document.getElementById('vp');if(tb)setTimeout(function(){(document.getElementById(h)||tb).scrollIntoView();},0);}}"
+              "s.addEventListener('change',info);window.addEventListener('hashchange',kies);kies();info();})();</script>")
+    head = "<style>.vp-xyz{white-space:nowrap}.vp-tekst{font-size:13px;margin-top:3px}.vp-info{margin:0 0 12px}</style>"
     b.schrijf(P, "Vindplekken", "Findables", main, P, head=head, script=script,
               beschrijving="Alle vindplekken van Het Vadsrijk met coördinaten: knuffels, kisten, aanwijzingen en alles waar quests je naar laten zoeken.")

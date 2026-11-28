@@ -44,6 +44,16 @@ public class VadsrijkWebGameTests {
         }
         helper.assertTrue(t.getStringOr("gezien", "").matches("\\d{4}-\\d{2}-\\d{2}"), "last seen is a date only");
         helper.assertTrue(t.getIntOr("lv", 0) >= 1, "the snapshot has a level");
+        // 1.11 wiki: craft levels, zone access and the craft steps of the next zone gate (the Ambachten page's "Aanbevolen voor jou")
+        JsonObject prof = WebExport.profiel(t);
+        helper.assertTrue(prof.has("ambacht"), "the profile has the craft levels");
+        for (String a : new String[] {"verzamelen", "vissen", "smeden", "koken"}) {
+            helper.assertTrue(prof.getAsJsonObject("ambacht").has(a) && prof.getAsJsonObject("ambacht").getAsJsonObject(a).get("lv").getAsInt() >= 1,
+                    "the profile has craft " + a);
+        }
+        helper.assertTrue(prof.get("zone_toegang").getAsInt() >= 1 && prof.get("zone_hoogste").getAsInt() >= 1, "the profile has the zone access");
+        helper.assertTrue(prof.has("ambacht_stappen") && prof.getAsJsonObject("ambacht_stappen").get("alle").getAsInt() >= 0, "the profile has the craft steps");
+        helper.assertTrue(prof.get("ambacht_cap").getAsInt() >= 60, "the profile has the craft cap");
         // status + world build without a crash (also without the Vadsrijk dimension)
         JsonObject s = WebExport.status(helper.getLevel().getServer());
         helper.assertTrue(s.has("online") && s.has("aantal"), "status.json has online + count");
@@ -58,6 +68,39 @@ public class VadsrijkWebGameTests {
         } catch (java.io.IOException e) {
             helper.fail("atomic write: " + e);
         }
+        helper.succeed();
+    }
+
+    /**
+     * 1.11 wiki: the live export is READ-ONLY. A player who has been in zone 3 (so the real gate would grant zones 2-3 for good and
+     * store its one-time quest credit) is exported: afterwards his data is exactly what it was (no grant, no credit, no new or
+     * migrated slices), and the profile still reports where he may go.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void exportVerandertNiets(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        nl.juiced.guhs.feature.vadsrijk.kern.SpelerData d = nl.juiced.guhs.feature.vadsrijk.kern.Spelers.data(p);
+        d.extra("zonepoort").putInt("hoogste", 3);   // (been in zone 3; no "toegang" grant and no "hoogste_quests" credit stored yet)
+        java.util.Map<String, CompoundTag> voor = new java.util.TreeMap<>();
+        d.extra.forEach((k, v) -> voor.put(k, v.copy()));
+        CompoundTag t = WebExport.snapshot(p);
+        JsonObject prof = WebExport.profiel(t);
+        java.util.Map<String, CompoundTag> na = new java.util.TreeMap<>();
+        d.extra.forEach((k, v) -> na.put(k, v.copy()));
+        java.util.Set<String> anders = new java.util.TreeSet<>();
+        java.util.Set<String> alle = new java.util.TreeSet<>(voor.keySet());
+        alle.addAll(na.keySet());
+        for (String k : alle) {
+            if (!java.util.Objects.equals(voor.get(k), na.get(k))) {
+                anders.add(k + ": " + voor.get(k) + " -> " + na.get(k));
+            }
+        }
+        helper.assertTrue(anders.isEmpty(), "exporting changed the player's data: " + anders);
+        CompoundTag bank = d.extra("zonepoort");
+        helper.assertTrue(!bank.contains("toegang") && !bank.contains("hoogste_quests"), "no zone access was granted or stored: " + bank);
+        helper.assertTrue(prof.get("zone_hoogste").getAsInt() == 3, "the profile reports the highest zone entered: " + prof.get("zone_hoogste"));
+        int open = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE, nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open()));
+        helper.assertTrue(prof.get("zone_toegang").getAsInt() >= Math.min(3, open), "zones 2-3 count as reachable (been there): " + prof.get("zone_toegang"));
         helper.succeed();
     }
 
