@@ -298,6 +298,7 @@ def teksten():
         "entity.guhs.vr_z7kerker_klep": "Stoomklep",
         "entity.guhs.vr_z7kerker_dekenhaak": "Dekenhaak",
         "effect.guhs.vr_z7_gedempt": "Gedempt",
+        "effect.guhs.vr_z7_gedempt.uitleg": "Je staat in een grijze dempcirkel: geen geluid, geen baasbalk, en je Vads lekt weg. Loop eruit, dan gaat het vanzelf over.",
         K + "baas.ketelsmoor": "Ketelsmoor",
         K + "baas.ketelsmoor.onder": "De ketel die op de ketels ging zitten",
         K + "baas.opperdemper": "Opperdemper Sus",

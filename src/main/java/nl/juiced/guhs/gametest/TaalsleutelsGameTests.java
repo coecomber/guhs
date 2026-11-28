@@ -151,6 +151,7 @@ public class TaalsleutelsGameTests {
             }
             count[0]++;
             CompoundTag tag = template.save(new CompoundTag());
+            manager.remove(id);   // (1.11: ~6500 map tiles; keeping every template cached ran the test server out of heap)
             walk(tag, id.getPath(), missing);
         });
         helper.assertTrue(count[0] > 50, "found our structure templates: " + count[0]);

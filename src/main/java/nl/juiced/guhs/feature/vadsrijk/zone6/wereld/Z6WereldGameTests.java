@@ -88,8 +88,15 @@ public class Z6WereldGameTests {
     public static void barriereEnIndeling(GameTestHelper helper) {
         helper.assertTrue(VadsrijkZones.zoneVan(3762, -846) == VadsrijkZones.Zone.Z6, "Saffraanpoort is zone 6");
         helper.assertTrue(Barrieres.vrij(3762, 71, -846) && Barrieres.vrij(3400, 70, -714), "the cities are free land");
-        helper.assertTrue(!Barrieres.vrij(3240, 63, -700) && Barrieres.soort(3240, 63, -700, true).equals("zijdewind"), "the strait is the Zijdewind");
-        helper.assertTrue(!Barrieres.vrij(4260, 63, -740) && Barrieres.soort(4260, 63, -740, false).equals("oostgrens"), "the closed east");
+        // 1.11: the mainland (+ swimming margin) is free; the strait in front of it stays closed (the Grauwe nevel / the Zijdewind)
+        boolean dicht = false;
+        for (int x = 3130; x <= 3230; x += 2) {
+            dicht |= !Barrieres.vrij(x, 63, -700);
+        }
+        helper.assertTrue(dicht, "nobody swims from Hoogvads to the Zijdeland: no closed column in x 3130..3230");
+        // 1.11: the no-man's-land road runs on to its first campfire (weg_saffraan_a, x ~4650); past it the Grauwe nevel closes the land
+        helper.assertTrue(!Barrieres.vrij(4900, 63, -740) && Barrieres.soort(4900, 63, -740, false).equals("nevel"),
+                "the closed east: " + Barrieres.soort(4900, 63, -740, false));
         helper.assertTrue(Language.getInstance().has("vadsrijk.indeling.barriere.zijdewind"), "barrier text");
         helper.succeed();
     }

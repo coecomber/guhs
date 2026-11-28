@@ -862,6 +862,9 @@ public final class QuestLoper {
                 }
                 vorige = cur.nr();
                 zetLevelVoor(p, s, cur);
+                if (p.getInventory().getFreeSlot() < 0) {
+                    p.getInventory().clearContent();   // (a full pack after ~370 steps of quest rewards is not a stall)
+                }
                 String tier = "VAST";
                 try {
                     if (!cur.baas()) {

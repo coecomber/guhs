@@ -57,7 +57,7 @@ public class VadsrijkQuestLopenGameTests {
                 helper.assertTrue(van.get(0).minLv() == Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX, q.lv()), q.id() + ": min level");
             }
         }
-        helper.assertTrue(zones.equals(List.of(1, 2, 3, 4, 5, 6)), "zones 1-6 all present in order: " + zones);
+        helper.assertTrue(zones.equals(List.of(1, 2, 3, 4, 5, 6, 7)), "zones 1-7 all present in order: " + zones);
         // the toggles add the advancement quests of the class and the mount/pet quests, each after its anchor
         List<QlStap> extra = QlStappen.lijst("knuffelridder", true, true);
         helper.assertTrue(extra.size() > l.size(), "toggles add steps");

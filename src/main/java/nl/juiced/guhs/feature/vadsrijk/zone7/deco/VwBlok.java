@@ -351,6 +351,16 @@ public class VwBlok extends Block {
         if (s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
             return s.rotate(m.getRotation(s.getValue(BlockStateProperties.HORIZONTAL_FACING)));
         }
+        if (s.hasProperty(BlockStateProperties.FACING)) {
+            return s.setValue(BlockStateProperties.FACING, m.mirror(s.getValue(BlockStateProperties.FACING)));
+        }
+        if (def.rot().equals("buis")) {
+            BlockState t = s;
+            for (int i = 0; i < 4; i++) {
+                t = t.setValue(KANT[index(m.mirror(RICHTING[i]))], s.getValue(KANT[i]));
+            }
+            return t;
+        }
         return s;
     }
 

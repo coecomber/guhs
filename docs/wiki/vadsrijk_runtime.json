@@ -210,6 +210,218 @@
       }
     },
     {
+      "id": "z7_stil_kraanplein",
+      "doos": [
+        3673,
+        -1805,
+        3705,
+        -1773
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3689,
+        "cz": -1789,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_spiraalplein",
+      "doos": [
+        3984,
+        -1967,
+        4016,
+        -1935
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 4000,
+        "cz": -1951,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_ertsplein",
+      "doos": [
+        3803,
+        -2153,
+        3835,
+        -2121
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3819,
+        "cz": -2137,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_spoelplein",
+      "doos": [
+        3914,
+        -2062,
+        3946,
+        -2030
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3930,
+        "cz": -2046,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_tweelinghof",
+      "doos": [
+        3659,
+        -1914,
+        3691,
+        -1882
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3675,
+        "cz": -1898,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_glazen_passage",
+      "doos": [
+        3824,
+        -2002,
+        3856,
+        -1970
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3840,
+        "cz": -1986,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_stil_pijpensteeg",
+      "doos": [
+        3856,
+        -1756,
+        3888,
+        -1724
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": false,
+      "laag": {
+        "min_y": -64,
+        "max_y": 400,
+        "cx": 3872,
+        "cz": -1740,
+        "r_min": 0,
+        "r_max": 16
+      }
+    },
+    {
+      "id": "z7_proefveld",
+      "doos": [
+        4136,
+        -2394,
+        4314,
+        -2216
+      ],
+      "min_lv": 68,
+      "max_lv": 70,
+      "stad": false
+    },
+    {
+      "id": "z7_kopermijn",
+      "doos": [
+        3640,
+        -2440,
+        3780,
+        -2320
+      ],
+      "min_lv": 66,
+      "max_lv": 68,
+      "stad": false
+    },
+    {
+      "id": "z7_vadswatt",
+      "doos": [
+        3604,
+        -2182,
+        4096,
+        -1680
+      ],
+      "min_lv": 62,
+      "max_lv": 64,
+      "stad": true
+    },
+    {
+      "id": "z7_hoeves",
+      "doos": [
+        3940,
+        -2250,
+        4380,
+        -2060
+      ],
+      "min_lv": 64,
+      "max_lv": 66,
+      "stad": false
+    },
+    {
+      "id": "z7_zijdeoever",
+      "doos": [
+        3520,
+        -1669,
+        4479,
+        -1601
+      ],
+      "min_lv": 62,
+      "max_lv": 62,
+      "stad": false
+    },
+    {
+      "id": "z7_land",
+      "doos": [
+        3520,
+        -2496,
+        4479,
+        -1601
+      ],
+      "min_lv": 62,
+      "max_lv": 70,
+      "stad": false
+    },
+    {
       "id": "z6_rozenkloof",
       "doos": [
         3236,
@@ -12250,6 +12462,1196 @@
       "element": "geen",
       "elite_kans": 1.0,
       "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_1#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3872,
+        64,
+        -1740
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_1#demper_toeteraar",
+      "type": "guhs:vr_z7_mob_demper_toeteraar",
+      "centrum": [
+        3872,
+        64,
+        -1740
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_2#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        3840,
+        64,
+        -1986
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_2#demper_rookguh",
+      "type": "guhs:vr_z7_mob_demper_rookguh",
+      "centrum": [
+        3840,
+        64,
+        -1986
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_3#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3675,
+        64,
+        -1898
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_3#demper_posterplakker",
+      "type": "guhs:vr_z7_mob_demper_posterplakker",
+      "centrum": [
+        3675,
+        64,
+        -1898
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_4#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3930,
+        64,
+        -2046
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_4#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3930,
+        64,
+        -2046
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_5#demper_toeteraar",
+      "type": "guhs:vr_z7_mob_demper_toeteraar",
+      "centrum": [
+        3819,
+        64,
+        -2137
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_5#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        3819,
+        64,
+        -2137
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_6#demper_rookguh",
+      "type": "guhs:vr_z7_mob_demper_rookguh",
+      "centrum": [
+        4000,
+        64,
+        -1951
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_6#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        4000,
+        64,
+        -1951
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_7#demper_posterplakker",
+      "type": "guhs:vr_z7_mob_demper_posterplakker",
+      "centrum": [
+        3689,
+        64,
+        -1789
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_straten_7#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3689,
+        64,
+        -1789
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_1#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        3660,
+        64,
+        -1636
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_1#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3660,
+        64,
+        -1636
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_2#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        3965,
+        64,
+        -1640
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 35,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_2#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        3965,
+        64,
+        -1640
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_3#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        4185,
+        64,
+        -1636
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_3#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        4185,
+        64,
+        -1636
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 35,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_4#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4380,
+        64,
+        -1640
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_zuidoever_4#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        4380,
+        64,
+        -1640
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_1#automaat_oogster",
+      "type": "guhs:vr_z7_mob_automaat_oogster",
+      "centrum": [
+        4040,
+        64,
+        -2190
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 55,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_1#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4040,
+        64,
+        -2190
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_2#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        4205,
+        64,
+        -2212
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_2#automaat_wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        4205,
+        64,
+        -2212
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 70,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_3#automaat_oogster",
+      "type": "guhs:vr_z7_mob_automaat_oogster",
+      "centrum": [
+        4340,
+        64,
+        -2100
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 55,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_3#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4340,
+        64,
+        -2100
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_4#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        4085,
+        64,
+        -2160
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_4#automaat_wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        4085,
+        64,
+        -2160
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 70,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_1#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4250,
+        66,
+        -1960
+      ],
+      "straal": 12,
+      "max": 3,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_1#automaat_oogster",
+      "type": "guhs:vr_z7_mob_automaat_oogster",
+      "centrum": [
+        4250,
+        66,
+        -1960
+      ],
+      "straal": 12,
+      "max": 1,
+      "respawn_s": 55,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_2#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        4300,
+        66,
+        -1800
+      ],
+      "straal": 12,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_2#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4300,
+        66,
+        -1800
+      ],
+      "straal": 12,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_3#automaat_oogster",
+      "type": "guhs:vr_z7_mob_automaat_oogster",
+      "centrum": [
+        4180,
+        64,
+        -1830
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 55,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weiden_3#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        4180,
+        64,
+        -1830
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_1#kopervonk",
+      "type": "guhs:vr_z7_mob_kopervonk",
+      "centrum": [
+        3660,
+        66,
+        -2340
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 45,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_1#automaat_boor",
+      "type": "guhs:vr_z7_mob_automaat_boor",
+      "centrum": [
+        3660,
+        66,
+        -2340
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_2#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        3750,
+        66,
+        -2420
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_2#kopervonk",
+      "type": "guhs:vr_z7_mob_kopervonk",
+      "centrum": [
+        3750,
+        66,
+        -2420
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_3#automaat_boor",
+      "type": "guhs:vr_z7_mob_automaat_boor",
+      "centrum": [
+        3742,
+        66,
+        -2336
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_kopermijn_3#stoomkever",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        3742,
+        66,
+        -2336
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_1#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        3990,
+        81,
+        -2300
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_1#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        3990,
+        81,
+        -2300
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 35,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_2#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        4060,
+        81,
+        -2360
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_2#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4060,
+        81,
+        -2360
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_3#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        3960,
+        70,
+        -2390
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 35,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_weerheuvel_3#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        3960,
+        70,
+        -2390
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 66,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_1#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4200,
+        64,
+        -2280
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_1#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        4200,
+        64,
+        -2280
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_2#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        4250,
+        64,
+        -2372
+      ],
+      "straal": 11,
+      "max": 3,
+      "respawn_s": 35,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_2#automaat_wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        4250,
+        64,
+        -2372
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 70,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_3#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4300,
+        64,
+        -2258
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_3#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        4300,
+        64,
+        -2258
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_4#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        4160,
+        64,
+        -2240
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 35,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_proefveld_4#automaat_wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        4160,
+        64,
+        -2240
+      ],
+      "straal": 10,
+      "max": 1,
+      "respawn_s": 70,
+      "min_lv": 68,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_proef_nacht#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4232,
+        64,
+        -2300
+      ],
+      "straal": 12,
+      "max": 3,
+      "respawn_s": 40,
+      "min_lv": 69,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:leider_snor",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3846,
+        64,
+        -1990
+      ],
+      "straal": 3,
+      "max": 1,
+      "respawn_s": 300,
+      "min_lv": 64,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 1.0,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:leider_kever_ketel",
+      "type": "guhs:vr_z7_mob_stoomkever",
+      "centrum": [
+        4100,
+        64,
+        -1640
+      ],
+      "straal": 3,
+      "max": 1,
+      "respawn_s": 300,
+      "min_lv": 63,
+      "max_lv": 63,
+      "element": "geen",
+      "elite_kans": 1.0,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:leider_ouwe_ploeg",
+      "type": "guhs:vr_z7_mob_automaat_oogster",
+      "centrum": [
+        4180,
+        64,
+        -2240
+      ],
+      "straal": 3,
+      "max": 1,
+      "respawn_s": 300,
+      "min_lv": 66,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 1.0,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:leider_boorbaas_bram",
+      "type": "guhs:vr_z7_mob_automaat_boor",
+      "centrum": [
+        3712,
+        66,
+        -2352
+      ],
+      "straal": 3,
+      "max": 1,
+      "respawn_s": 300,
+      "min_lv": 68,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 1.0,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:leider_flits",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        4292,
+        64,
+        -2300
+      ],
+      "straal": 3,
+      "max": 1,
+      "respawn_s": 300,
+      "min_lv": 70,
+      "max_lv": 70,
+      "element": "geen",
+      "elite_kans": 1.0,
+      "grot": false
+    },
+    {
+      "id": "z7kerker:gang_a#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3832,
+        55,
+        -1924
+      ],
+      "straal": 2,
+      "max": 2,
+      "respawn_s": 60,
+      "min_lv": 66,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:druk#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        3864,
+        55,
+        -1926
+      ],
+      "straal": 4,
+      "max": 2,
+      "respawn_s": 60,
+      "min_lv": 66,
+      "max_lv": 67,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:tandwielgang#toeteraar",
+      "type": "guhs:vr_z7_mob_demper_toeteraar",
+      "centrum": [
+        3838,
+        45,
+        -1878
+      ],
+      "straal": 2,
+      "max": 2,
+      "respawn_s": 60,
+      "min_lv": 66,
+      "max_lv": 67,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:tandwielgang#wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        3801,
+        45,
+        -1902
+      ],
+      "straal": 2,
+      "max": 1,
+      "respawn_s": 60,
+      "min_lv": 67,
+      "max_lv": 67,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:reuzenrad#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3832,
+        45,
+        -1940
+      ],
+      "straal": 3,
+      "max": 2,
+      "respawn_s": 60,
+      "min_lv": 67,
+      "max_lv": 67,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:reuzenrad#wachter",
+      "type": "guhs:vr_z7_mob_automaat_wachter",
+      "centrum": [
+        3819,
+        45,
+        -1942
+      ],
+      "straal": 2,
+      "max": 1,
+      "respawn_s": 60,
+      "min_lv": 67,
+      "max_lv": 67,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:voorkamer#toeteraar",
+      "type": "guhs:vr_z7_mob_demper_toeteraar",
+      "centrum": [
+        3812,
+        36,
+        -1950
+      ],
+      "straal": 4,
+      "max": 2,
+      "respawn_s": 60,
+      "min_lv": 67,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7kerker:voorkamer#spoelvonk",
+      "type": "guhs:vr_z7_mob_spoelvonk",
+      "centrum": [
+        3815,
+        36,
+        -1947
+      ],
+      "straal": 2,
+      "max": 1,
+      "respawn_s": 60,
+      "min_lv": 67,
+      "max_lv": 68,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
     }
   ],
   "arenas": [
@@ -12638,6 +14040,38 @@
       "titel_key": "vadsrijk.z6wezens.baas.sterrenguh"
     },
     {
+      "id": "z7wezens:stoomwals",
+      "centrum": [
+        4120,
+        67,
+        -2040
+      ],
+      "straal": 30,
+      "deur": [
+        4120,
+        67,
+        -2018
+      ],
+      "respawn_s": 1200,
+      "titel_key": "vadsrijk.z7wezens.baas.stoomwals"
+    },
+    {
+      "id": "z7wezens:vonkenkoningin",
+      "centrum": [
+        4170,
+        64,
+        -2345
+      ],
+      "straal": 24,
+      "deur": [
+        4170,
+        64,
+        -2323
+      ],
+      "respawn_s": 1200,
+      "titel_key": "vadsrijk.z7wezens.baas.vonkenkoningin"
+    },
+    {
       "id": "z6raid:zandwachter",
       "centrum": [
         4140,
@@ -12700,6 +14134,102 @@
       ],
       "respawn_s": 5,
       "titel_key": "vadsrijk.z6raid.ringeling"
+    },
+    {
+      "id": "z7raid:posterwand",
+      "centrum": [
+        3748,
+        15,
+        -1990
+      ],
+      "straal": 21,
+      "deur": [
+        3773,
+        15,
+        -1989
+      ],
+      "respawn_s": 5,
+      "titel_key": "vadsrijk.z7raid.posterwand"
+    },
+    {
+      "id": "z7raid:omroep",
+      "centrum": [
+        3748,
+        27,
+        -1990
+      ],
+      "straal": 21,
+      "deur": [
+        3773,
+        27,
+        -1989
+      ],
+      "respawn_s": 5,
+      "titel_key": "vadsrijk.z7raid.omroep"
+    },
+    {
+      "id": "z7raid:wijsneus",
+      "centrum": [
+        3748,
+        39,
+        -1990
+      ],
+      "straal": 21,
+      "deur": [
+        3773,
+        39,
+        -1989
+      ],
+      "respawn_s": 5,
+      "titel_key": "vadsrijk.z7raid.wijsneus"
+    },
+    {
+      "id": "z7kerker:ketelsmoor",
+      "centrum": [
+        3810,
+        55,
+        -1924
+      ],
+      "straal": 14,
+      "deur": [
+        3826,
+        55,
+        -1924
+      ],
+      "respawn_s": 300,
+      "titel_key": "vadsrijk.z7kerker.baas.ketelsmoor"
+    },
+    {
+      "id": "z7kerker:opperdemper",
+      "centrum": [
+        3798,
+        45,
+        -1918
+      ],
+      "straal": 9,
+      "deur": [
+        3798,
+        45,
+        -1910
+      ],
+      "respawn_s": 300,
+      "titel_key": "vadsrijk.z7kerker.baas.opperdemper"
+    },
+    {
+      "id": "z7kerker:grote_demper",
+      "centrum": [
+        3840,
+        28,
+        -1924
+      ],
+      "straal": 18,
+      "deur": [
+        3826,
+        28,
+        -1918
+      ],
+      "respawn_s": 300,
+      "titel_key": "vadsrijk.z7kerker.baas.grote_demper"
     },
     {
       "id": "npc:kampvijver",
@@ -20789,6 +22319,1629 @@
       }
     },
     {
+      "id": "monteurspet",
+      "item": "guhs:vr_z7_mob_monteurspet",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 85.2,
+          "kracht": 8.8,
+          "behendigheid": 8.8,
+          "verdediging": 28.61
+        },
+        "10": {
+          "vads": 213.0,
+          "kracht": 16.0,
+          "behendigheid": 16.0,
+          "verdediging": 76.85
+        },
+        "20": {
+          "vads": 355.0,
+          "kracht": 24.0,
+          "behendigheid": 24.0,
+          "verdediging": 130.45
+        },
+        "30": {
+          "vads": 497.0,
+          "kracht": 32.0,
+          "behendigheid": 32.0,
+          "verdediging": 184.05
+        },
+        "40": {
+          "vads": 639.0,
+          "kracht": 40.0,
+          "behendigheid": 40.0,
+          "verdediging": 237.65
+        },
+        "50": {
+          "vads": 781.0,
+          "kracht": 48.0,
+          "behendigheid": 48.0,
+          "verdediging": 291.25
+        }
+      }
+    },
+    {
+      "id": "monteursoverall",
+      "item": "guhs:vr_z7_mob_monteursoverall",
+      "slot": "borst",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 140.4,
+          "kracht": 13.2,
+          "verdediging": 46.99
+        },
+        "10": {
+          "vads": 351.0,
+          "kracht": 24.0,
+          "verdediging": 125.65
+        },
+        "20": {
+          "vads": 585.0,
+          "kracht": 36.0,
+          "verdediging": 213.05
+        },
+        "30": {
+          "vads": 819.0,
+          "kracht": 48.0,
+          "verdediging": 300.45
+        },
+        "40": {
+          "vads": 1053.0,
+          "kracht": 60.0,
+          "verdediging": 387.85
+        },
+        "50": {
+          "vads": 1287.0,
+          "kracht": 72.0,
+          "verdediging": 475.25
+        }
+      }
+    },
+    {
+      "id": "monteursbroek",
+      "item": "guhs:vr_z7_mob_monteursbroek",
+      "slot": "benen",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 118.8,
+          "behendigheid": 13.2,
+          "verdediging": 31.88,
+          "kritiek": 3.18
+        },
+        "10": {
+          "vads": 297.0,
+          "behendigheid": 24.0,
+          "verdediging": 89.3,
+          "kritiek": 4.8
+        },
+        "20": {
+          "vads": 495.0,
+          "behendigheid": 36.0,
+          "verdediging": 153.1,
+          "kritiek": 6.6
+        },
+        "30": {
+          "vads": 693.0,
+          "behendigheid": 48.0,
+          "verdediging": 216.9,
+          "kritiek": 8.4
+        },
+        "40": {
+          "vads": 891.0,
+          "behendigheid": 60.0,
+          "verdediging": 280.7,
+          "kritiek": 10.2
+        },
+        "50": {
+          "vads": 1089.0,
+          "behendigheid": 72.0,
+          "verdediging": 344.5,
+          "kritiek": 12.0
+        }
+      }
+    },
+    {
+      "id": "monteursklompen",
+      "item": "guhs:vr_z7_mob_monteursklompen",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 78.0,
+          "kracht": 7.7,
+          "verdediging": 19.69,
+          "loopsnelheid": 6.36
+        },
+        "10": {
+          "vads": 195.0,
+          "kracht": 14.0,
+          "verdediging": 55.15,
+          "loopsnelheid": 9.6
+        },
+        "20": {
+          "vads": 325.0,
+          "kracht": 21.0,
+          "verdediging": 94.55,
+          "loopsnelheid": 13.2
+        },
+        "30": {
+          "vads": 455.0,
+          "kracht": 28.0,
+          "verdediging": 133.95,
+          "loopsnelheid": 16.8
+        },
+        "40": {
+          "vads": 585.0,
+          "kracht": 35.0,
+          "verdediging": 173.35,
+          "loopsnelheid": 20.4
+        },
+        "50": {
+          "vads": 715.0,
+          "kracht": 42.0,
+          "verdediging": 212.75,
+          "loopsnelheid": 24.0
+        }
+      }
+    },
+    {
+      "id": "monteurswanten",
+      "item": "guhs:vr_z7_mob_monteurswanten",
+      "slot": "handschoenen",
+      "soort": "handschoenen",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kracht": 8.8,
+          "behendigheid": 8.8,
+          "verdediging": 16.1
+        },
+        "10": {
+          "kracht": 16.0,
+          "behendigheid": 16.0,
+          "verdediging": 35.0
+        },
+        "20": {
+          "kracht": 24.0,
+          "behendigheid": 24.0,
+          "verdediging": 56.0
+        },
+        "30": {
+          "kracht": 32.0,
+          "behendigheid": 32.0,
+          "verdediging": 77.0
+        },
+        "40": {
+          "kracht": 40.0,
+          "behendigheid": 40.0,
+          "verdediging": 98.0
+        },
+        "50": {
+          "kracht": 48.0,
+          "behendigheid": 48.0,
+          "verdediging": 119.0
+        }
+      }
+    },
+    {
+      "id": "monteurscape",
+      "item": "guhs:vr_z7_mob_monteurscape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 77.05,
+          "aanvalssnelheid": 3.18,
+          "elementweerstand": 6.36
+        },
+        "10": {
+          "vads": 167.5,
+          "aanvalssnelheid": 4.8,
+          "elementweerstand": 9.6
+        },
+        "20": {
+          "vads": 268.0,
+          "aanvalssnelheid": 6.6,
+          "elementweerstand": 13.2
+        },
+        "30": {
+          "vads": 368.5,
+          "aanvalssnelheid": 8.4,
+          "elementweerstand": 16.8
+        },
+        "40": {
+          "vads": 469.0,
+          "aanvalssnelheid": 10.2,
+          "elementweerstand": 20.4
+        },
+        "50": {
+          "vads": 569.5,
+          "aanvalssnelheid": 12.0,
+          "elementweerstand": 24.0
+        }
+      }
+    },
+    {
+      "id": "uitvindersbril",
+      "item": "guhs:vr_z7_mob_uitvindersbril",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 82.8,
+          "wijsheid": 14.3,
+          "verdediging": 21.56,
+          "elementschade": 5.3
+        },
+        "10": {
+          "vads": 207.0,
+          "wijsheid": 26.0,
+          "verdediging": 60.35,
+          "elementschade": 8.0
+        },
+        "20": {
+          "vads": 345.0,
+          "wijsheid": 39.0,
+          "verdediging": 103.45,
+          "elementschade": 11.0
+        },
+        "30": {
+          "vads": 483.0,
+          "wijsheid": 52.0,
+          "verdediging": 146.55,
+          "elementschade": 14.0
+        },
+        "40": {
+          "vads": 621.0,
+          "wijsheid": 65.0,
+          "verdediging": 189.65,
+          "elementschade": 17.0
+        },
+        "50": {
+          "vads": 759.0,
+          "wijsheid": 78.0,
+          "verdediging": 232.75,
+          "elementschade": 20.0
+        }
+      }
+    },
+    {
+      "id": "uitvindersjas",
+      "item": "guhs:vr_z7_mob_uitvindersjas",
+      "slot": "borst",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 134.4,
+          "wijsheid": 17.6,
+          "verdediging": 34.69,
+          "healkracht": 8.48
+        },
+        "10": {
+          "vads": 336.0,
+          "wijsheid": 32.0,
+          "verdediging": 97.15,
+          "healkracht": 12.8
+        },
+        "20": {
+          "vads": 560.0,
+          "wijsheid": 48.0,
+          "verdediging": 166.55,
+          "healkracht": 17.6
+        },
+        "30": {
+          "vads": 784.0,
+          "wijsheid": 64.0,
+          "verdediging": 235.95,
+          "healkracht": 22.4
+        },
+        "40": {
+          "vads": 1008.0,
+          "wijsheid": 80.0,
+          "verdediging": 305.35,
+          "healkracht": 27.2
+        },
+        "50": {
+          "vads": 1232.0,
+          "wijsheid": 96.0,
+          "verdediging": 374.75,
+          "healkracht": 32.0
+        }
+      }
+    },
+    {
+      "id": "uitvindersbroek",
+      "item": "guhs:vr_z7_mob_uitvindersbroek",
+      "slot": "benen",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 116.4,
+          "wijsheid": 14.3,
+          "verdediging": 29.06,
+          "elementweerstand": 6.36
+        },
+        "10": {
+          "vads": 291.0,
+          "wijsheid": 26.0,
+          "verdediging": 81.35,
+          "elementweerstand": 9.6
+        },
+        "20": {
+          "vads": 485.0,
+          "wijsheid": 39.0,
+          "verdediging": 139.45,
+          "elementweerstand": 13.2
+        },
+        "30": {
+          "vads": 679.0,
+          "wijsheid": 52.0,
+          "verdediging": 197.55,
+          "elementweerstand": 16.8
+        },
+        "40": {
+          "vads": 873.0,
+          "wijsheid": 65.0,
+          "verdediging": 255.65,
+          "elementweerstand": 20.4
+        },
+        "50": {
+          "vads": 1067.0,
+          "wijsheid": 78.0,
+          "verdediging": 313.75,
+          "elementweerstand": 24.0
+        }
+      }
+    },
+    {
+      "id": "uitvinderslaarsjes",
+      "item": "guhs:vr_z7_mob_uitvinderslaarsjes",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 75.6,
+          "wijsheid": 11.0,
+          "verdediging": 19.69,
+          "cooldownreductie": 3.18
+        },
+        "10": {
+          "vads": 189.0,
+          "wijsheid": 20.0,
+          "verdediging": 55.15,
+          "cooldownreductie": 4.8
+        },
+        "20": {
+          "vads": 315.0,
+          "wijsheid": 30.0,
+          "verdediging": 94.55,
+          "cooldownreductie": 6.6
+        },
+        "30": {
+          "vads": 441.0,
+          "wijsheid": 40.0,
+          "verdediging": 133.95,
+          "cooldownreductie": 8.4
+        },
+        "40": {
+          "vads": 567.0,
+          "wijsheid": 50.0,
+          "verdediging": 173.35,
+          "cooldownreductie": 10.2
+        },
+        "50": {
+          "vads": 693.0,
+          "wijsheid": 60.0,
+          "verdediging": 212.75,
+          "cooldownreductie": 12.0
+        }
+      }
+    },
+    {
+      "id": "uitvindershandschoenen",
+      "item": "guhs:vr_z7_mob_uitvindershandschoenen",
+      "slot": "handschoenen",
+      "soort": "handschoenen",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "wijsheid": 11.0,
+          "verdediging": 10.35,
+          "elementschade": 6.36
+        },
+        "10": {
+          "wijsheid": 20.0,
+          "verdediging": 22.5,
+          "elementschade": 9.6
+        },
+        "20": {
+          "wijsheid": 30.0,
+          "verdediging": 36.0,
+          "elementschade": 13.2
+        },
+        "30": {
+          "wijsheid": 40.0,
+          "verdediging": 49.5,
+          "elementschade": 16.8
+        },
+        "40": {
+          "wijsheid": 50.0,
+          "verdediging": 63.0,
+          "elementschade": 20.4
+        },
+        "50": {
+          "wijsheid": 60.0,
+          "verdediging": 76.5,
+          "elementschade": 24.0
+        }
+      }
+    },
+    {
+      "id": "uitvinderscape",
+      "item": "guhs:vr_z7_mob_uitvinderscape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 72.45,
+          "wijsheid": 6.6,
+          "healkracht": 9.54
+        },
+        "10": {
+          "vads": 157.5,
+          "wijsheid": 12.0,
+          "healkracht": 14.4
+        },
+        "20": {
+          "vads": 252.0,
+          "wijsheid": 18.0,
+          "healkracht": 19.8
+        },
+        "30": {
+          "vads": 346.5,
+          "wijsheid": 24.0,
+          "healkracht": 25.2
+        },
+        "40": {
+          "vads": 441.0,
+          "wijsheid": 30.0,
+          "healkracht": 30.6
+        },
+        "50": {
+          "vads": 535.5,
+          "wijsheid": 36.0,
+          "healkracht": 36.0
+        }
+      }
+    },
+    {
+      "id": "koperring",
+      "item": "guhs:vr_z7_mob_koperring",
+      "slot": "ring",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kritiek": 4.24,
+          "kritiekschade": 10.6
+        },
+        "10": {
+          "kritiek": 6.4,
+          "kritiekschade": 16.0
+        },
+        "20": {
+          "kritiek": 8.8,
+          "kritiekschade": 22.0
+        },
+        "30": {
+          "kritiek": 11.2,
+          "kritiekschade": 28.0
+        },
+        "40": {
+          "kritiek": 13.6,
+          "kritiekschade": 34.0
+        },
+        "50": {
+          "kritiek": 16.0,
+          "kritiekschade": 40.0
+        }
+      }
+    },
+    {
+      "id": "messingring",
+      "item": "guhs:vr_z7_mob_messingring",
+      "slot": "ring",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 89.7,
+          "healkracht": 6.36
+        },
+        "10": {
+          "vads": 195.0,
+          "healkracht": 9.6
+        },
+        "20": {
+          "vads": 312.0,
+          "healkracht": 13.2
+        },
+        "30": {
+          "vads": 429.0,
+          "healkracht": 16.8
+        },
+        "40": {
+          "vads": 546.0,
+          "healkracht": 20.4
+        },
+        "50": {
+          "vads": 663.0,
+          "healkracht": 24.0
+        }
+      }
+    },
+    {
+      "id": "tandwielketting",
+      "item": "guhs:vr_z7_mob_tandwielketting",
+      "slot": "ketting",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "verdediging": 18.4,
+          "elementweerstand": 5.3
+        },
+        "10": {
+          "verdediging": 40.0,
+          "elementweerstand": 8.0
+        },
+        "20": {
+          "verdediging": 64.0,
+          "elementweerstand": 11.0
+        },
+        "30": {
+          "verdediging": 88.0,
+          "elementweerstand": 14.0
+        },
+        "40": {
+          "verdediging": 112.0,
+          "elementweerstand": 17.0
+        },
+        "50": {
+          "verdediging": 136.0,
+          "elementweerstand": 20.0
+        }
+      }
+    },
+    {
+      "id": "vonkoorbel",
+      "item": "guhs:vr_z7_mob_vonkoorbel",
+      "slot": "oorbel",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "cooldownreductie": 3.18,
+          "elementschade": 12.72
+        },
+        "10": {
+          "cooldownreductie": 4.8,
+          "elementschade": 19.2
+        },
+        "20": {
+          "cooldownreductie": 6.6,
+          "elementschade": 26.4
+        },
+        "30": {
+          "cooldownreductie": 8.4,
+          "elementschade": 33.6
+        },
+        "40": {
+          "cooldownreductie": 10.2,
+          "elementschade": 40.8
+        },
+        "50": {
+          "cooldownreductie": 12.0,
+          "elementschade": 48.0
+        }
+      }
+    },
+    {
+      "id": "opwindarmband",
+      "item": "guhs:vr_z7_mob_opwindarmband",
+      "slot": "armband",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kritiek": 3.18,
+          "aanvalssnelheid": 5.3
+        },
+        "10": {
+          "kritiek": 4.8,
+          "aanvalssnelheid": 8.0
+        },
+        "20": {
+          "kritiek": 6.6,
+          "aanvalssnelheid": 11.0
+        },
+        "30": {
+          "kritiek": 8.4,
+          "aanvalssnelheid": 14.0
+        },
+        "40": {
+          "kritiek": 10.2,
+          "aanvalssnelheid": 17.0
+        },
+        "50": {
+          "kritiek": 12.0,
+          "aanvalssnelheid": 20.0
+        }
+      }
+    },
+    {
+      "id": "messingsabel",
+      "item": "guhs:vr_z7_messingsabel",
+      "slot": "wapen",
+      "soort": "zwaard",
+      "klasse": "knuffelridder",
+      "element": "vuur",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 130.0,
+          "kracht": 0.43,
+          "verdediging": 13.22,
+          "schade": 9.24
+        },
+        "10": {
+          "vads": 130.0,
+          "kracht": 4.3,
+          "verdediging": 15.2,
+          "schade": 23.1
+        },
+        "20": {
+          "vads": 130.0,
+          "kracht": 8.6,
+          "verdediging": 17.4,
+          "schade": 38.5
+        },
+        "30": {
+          "vads": 130.0,
+          "kracht": 12.9,
+          "verdediging": 19.6,
+          "schade": 53.9
+        },
+        "40": {
+          "vads": 130.0,
+          "kracht": 17.2,
+          "verdediging": 21.8,
+          "schade": 69.3
+        },
+        "50": {
+          "vads": 130.0,
+          "kracht": 21.5,
+          "verdediging": 24.0,
+          "schade": 84.7
+        }
+      }
+    },
+    {
+      "id": "stoomhamer",
+      "item": "guhs:vr_z7_stoomhamer",
+      "slot": "wapen",
+      "soort": "knots",
+      "klasse": "knuffelridder",
+      "element": "vuur",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kracht": 10.54,
+          "kritiekschade": 15.0,
+          "schade": 9.6
+        },
+        "10": {
+          "kracht": 15.4,
+          "kritiekschade": 15.0,
+          "schade": 24.0
+        },
+        "20": {
+          "kracht": 20.8,
+          "kritiekschade": 15.0,
+          "schade": 40.0
+        },
+        "30": {
+          "kracht": 26.2,
+          "kritiekschade": 15.0,
+          "schade": 56.0
+        },
+        "40": {
+          "kracht": 31.6,
+          "kritiekschade": 15.0,
+          "schade": 72.0
+        },
+        "50": {
+          "kracht": 37.0,
+          "kritiekschade": 15.0,
+          "schade": 88.0
+        }
+      }
+    },
+    {
+      "id": "veerboog",
+      "item": "guhs:vr_z7_veerboog",
+      "slot": "wapen",
+      "soort": "boog",
+      "klasse": "pluisjager",
+      "element": "natuur",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "behendigheid": 0.48,
+          "kritiek": 5.05,
+          "kritiekschade": 11.0,
+          "schade": 9.36
+        },
+        "10": {
+          "behendigheid": 4.8,
+          "kritiek": 5.5,
+          "kritiekschade": 11.0,
+          "schade": 23.4
+        },
+        "20": {
+          "behendigheid": 9.6,
+          "kritiek": 6.0,
+          "kritiekschade": 11.0,
+          "schade": 39.0
+        },
+        "30": {
+          "behendigheid": 14.4,
+          "kritiek": 6.5,
+          "kritiekschade": 11.0,
+          "schade": 54.6
+        },
+        "40": {
+          "behendigheid": 19.2,
+          "kritiek": 7.0,
+          "kritiekschade": 11.0,
+          "schade": 70.2
+        },
+        "50": {
+          "behendigheid": 24.0,
+          "kritiek": 7.5,
+          "kritiekschade": 11.0,
+          "schade": 85.8
+        }
+      }
+    },
+    {
+      "id": "klinknagelkruisboog",
+      "item": "guhs:vr_z7_klinknagelkruisboog",
+      "slot": "wapen",
+      "soort": "kruisboog",
+      "klasse": "pluisjager",
+      "element": "vuur",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "behendigheid": 6.46,
+          "aanvalssnelheid": 6.0,
+          "schade": 9.24
+        },
+        "10": {
+          "behendigheid": 10.6,
+          "aanvalssnelheid": 6.0,
+          "schade": 23.1
+        },
+        "20": {
+          "behendigheid": 15.2,
+          "aanvalssnelheid": 6.0,
+          "schade": 38.5
+        },
+        "30": {
+          "behendigheid": 19.8,
+          "aanvalssnelheid": 6.0,
+          "schade": 53.9
+        },
+        "40": {
+          "behendigheid": 24.4,
+          "aanvalssnelheid": 6.0,
+          "schade": 69.3
+        },
+        "50": {
+          "behendigheid": 29.0,
+          "aanvalssnelheid": 6.0,
+          "schade": 84.7
+        }
+      }
+    },
+    {
+      "id": "teslastaf",
+      "item": "guhs:vr_z7_teslastaf",
+      "slot": "wapen",
+      "soort": "staf",
+      "klasse": "vadsmagier",
+      "element": "roze",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "wijsheid": 4.48,
+          "elementschade": 13.0,
+          "schade": 9.36
+        },
+        "10": {
+          "wijsheid": 8.8,
+          "elementschade": 13.0,
+          "schade": 23.4
+        },
+        "20": {
+          "wijsheid": 13.6,
+          "elementschade": 13.0,
+          "schade": 39.0
+        },
+        "30": {
+          "wijsheid": 18.4,
+          "elementschade": 13.0,
+          "schade": 54.6
+        },
+        "40": {
+          "wijsheid": 23.2,
+          "elementschade": 13.0,
+          "schade": 70.2
+        },
+        "50": {
+          "wijsheid": 28.0,
+          "elementschade": 13.0,
+          "schade": 85.8
+        }
+      }
+    },
+    {
+      "id": "stoomfluit",
+      "item": "guhs:vr_z7_stoomfluit",
+      "slot": "wapen",
+      "soort": "staf",
+      "klasse": "vadsmagier",
+      "element": "water",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "wijsheid": 5.45,
+          "healkracht": 17.17,
+          "schade": 9.0
+        },
+        "10": {
+          "wijsheid": 9.5,
+          "healkracht": 18.7,
+          "schade": 22.5
+        },
+        "20": {
+          "wijsheid": 14.0,
+          "healkracht": 20.4,
+          "schade": 37.5
+        },
+        "30": {
+          "wijsheid": 18.5,
+          "healkracht": 22.1,
+          "schade": 52.5
+        },
+        "40": {
+          "wijsheid": 23.0,
+          "healkracht": 23.8,
+          "schade": 67.5
+        },
+        "50": {
+          "wijsheid": 27.5,
+          "healkracht": 25.5,
+          "schade": 82.5
+        }
+      }
+    },
+    {
+      "id": "raderwachtwanten",
+      "item": "guhs:vr_z7_mob_raderwachtwanten",
+      "slot": "handschoenen",
+      "soort": "handschoenen",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kracht": 9.9,
+          "behendigheid": 9.9,
+          "verdediging": 19.55
+        },
+        "10": {
+          "kracht": 18.0,
+          "behendigheid": 18.0,
+          "verdediging": 42.5
+        },
+        "20": {
+          "kracht": 27.0,
+          "behendigheid": 27.0,
+          "verdediging": 68.0
+        },
+        "30": {
+          "kracht": 36.0,
+          "behendigheid": 36.0,
+          "verdediging": 93.5
+        },
+        "40": {
+          "kracht": 45.0,
+          "behendigheid": 45.0,
+          "verdediging": 119.0
+        },
+        "50": {
+          "kracht": 54.0,
+          "behendigheid": 54.0,
+          "verdediging": 144.5
+        }
+      }
+    },
+    {
+      "id": "raderwachtcape",
+      "item": "guhs:vr_z7_mob_raderwachtcape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 98.9,
+          "wijsheid": 6.6,
+          "elementweerstand": 8.48
+        },
+        "10": {
+          "vads": 215.0,
+          "wijsheid": 12.0,
+          "elementweerstand": 12.8
+        },
+        "20": {
+          "vads": 344.0,
+          "wijsheid": 18.0,
+          "elementweerstand": 17.6
+        },
+        "30": {
+          "vads": 473.0,
+          "wijsheid": 24.0,
+          "elementweerstand": 22.4
+        },
+        "40": {
+          "vads": 602.0,
+          "wijsheid": 30.0,
+          "elementweerstand": 27.2
+        },
+        "50": {
+          "vads": 731.0,
+          "wijsheid": 36.0,
+          "elementweerstand": 32.0
+        }
+      }
+    },
+    {
+      "id": "raderwachtarmband",
+      "item": "guhs:vr_z7_mob_raderwachtarmband",
+      "slot": "armband",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "kritiek": 3.18,
+          "aanvalssnelheid": 6.36,
+          "bazenschade": 2.12
+        },
+        "10": {
+          "kritiek": 4.8,
+          "aanvalssnelheid": 9.6,
+          "bazenschade": 3.2
+        },
+        "20": {
+          "kritiek": 6.6,
+          "aanvalssnelheid": 13.2,
+          "bazenschade": 4.4
+        },
+        "30": {
+          "kritiek": 8.4,
+          "aanvalssnelheid": 16.8,
+          "bazenschade": 5.6
+        },
+        "40": {
+          "kritiek": 10.2,
+          "aanvalssnelheid": 20.4,
+          "bazenschade": 6.8
+        },
+        "50": {
+          "kritiek": 12.0,
+          "aanvalssnelheid": 24.0,
+          "bazenschade": 8.0
+        }
+      }
+    },
+    {
+      "id": "raderwachtlaarzen",
+      "item": "guhs:vr_z7_mob_raderwachtlaarzen",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 87.6,
+          "kracht": 7.7,
+          "wijsheid": 7.7,
+          "verdediging": 22.5,
+          "loopsnelheid": 7.42
+        },
+        "10": {
+          "vads": 219.0,
+          "kracht": 14.0,
+          "wijsheid": 14.0,
+          "verdediging": 63.0,
+          "loopsnelheid": 11.2
+        },
+        "20": {
+          "vads": 365.0,
+          "kracht": 21.0,
+          "wijsheid": 21.0,
+          "verdediging": 108.0,
+          "loopsnelheid": 15.4
+        },
+        "30": {
+          "vads": 511.0,
+          "kracht": 28.0,
+          "wijsheid": 28.0,
+          "verdediging": 153.0,
+          "loopsnelheid": 19.6
+        },
+        "40": {
+          "vads": 657.0,
+          "kracht": 35.0,
+          "wijsheid": 35.0,
+          "verdediging": 198.0,
+          "loopsnelheid": 23.8
+        },
+        "50": {
+          "vads": 803.0,
+          "kracht": 42.0,
+          "wijsheid": 42.0,
+          "verdediging": 243.0,
+          "loopsnelheid": 28.0
+        }
+      }
+    },
+    {
+      "id": "centralehelm",
+      "item": "guhs:vr_z7_mob_centralehelm",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 96.0,
+          "kracht": 9.9,
+          "wijsheid": 9.9,
+          "verdediging": 26.25,
+          "kritiek": 3.18
+        },
+        "10": {
+          "vads": 240.0,
+          "kracht": 18.0,
+          "wijsheid": 18.0,
+          "verdediging": 73.5,
+          "kritiek": 4.8
+        },
+        "20": {
+          "vads": 400.0,
+          "kracht": 27.0,
+          "wijsheid": 27.0,
+          "verdediging": 126.0,
+          "kritiek": 6.6
+        },
+        "30": {
+          "vads": 560.0,
+          "kracht": 36.0,
+          "wijsheid": 36.0,
+          "verdediging": 178.5,
+          "kritiek": 8.4
+        },
+        "40": {
+          "vads": 720.0,
+          "kracht": 45.0,
+          "wijsheid": 45.0,
+          "verdediging": 231.0,
+          "kritiek": 10.2
+        },
+        "50": {
+          "vads": 880.0,
+          "kracht": 54.0,
+          "wijsheid": 54.0,
+          "verdediging": 283.5,
+          "kritiek": 12.0
+        }
+      }
+    },
+    {
+      "id": "centraleharnas",
+      "item": "guhs:vr_z7_mob_centraleharnas",
+      "slot": "borst",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 156.0,
+          "verdediging": 50.74,
+          "elementschade": 6.36
+        },
+        "10": {
+          "vads": 390.0,
+          "verdediging": 136.15,
+          "elementschade": 9.6
+        },
+        "20": {
+          "vads": 650.0,
+          "verdediging": 231.05,
+          "elementschade": 13.2
+        },
+        "30": {
+          "vads": 910.0,
+          "verdediging": 325.95,
+          "elementschade": 16.8
+        },
+        "40": {
+          "vads": 1170.0,
+          "verdediging": 420.85,
+          "elementschade": 20.4
+        },
+        "50": {
+          "vads": 1430.0,
+          "verdediging": 515.75,
+          "elementschade": 24.0
+        }
+      }
+    },
+    {
+      "id": "centralebroek",
+      "item": "guhs:vr_z7_mob_centralebroek",
+      "slot": "benen",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 132.0,
+          "behendigheid": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 35.63
+        },
+        "10": {
+          "vads": 330.0,
+          "behendigheid": 20.0,
+          "wijsheid": 20.0,
+          "verdediging": 99.8
+        },
+        "20": {
+          "vads": 550.0,
+          "behendigheid": 30.0,
+          "wijsheid": 30.0,
+          "verdediging": 171.1
+        },
+        "30": {
+          "vads": 770.0,
+          "behendigheid": 40.0,
+          "wijsheid": 40.0,
+          "verdediging": 242.4
+        },
+        "40": {
+          "vads": 990.0,
+          "behendigheid": 50.0,
+          "wijsheid": 50.0,
+          "verdediging": 313.7
+        },
+        "50": {
+          "vads": 1210.0,
+          "behendigheid": 60.0,
+          "wijsheid": 60.0,
+          "verdediging": 385.0
+        }
+      }
+    },
+    {
+      "id": "centralelaarzen",
+      "item": "guhs:vr_z7_mob_centralelaarzen",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 85.2,
+          "verdediging": 21.56,
+          "loopsnelheid": 6.36,
+          "cooldownreductie": 3.18
+        },
+        "10": {
+          "vads": 213.0,
+          "verdediging": 60.35,
+          "loopsnelheid": 9.6,
+          "cooldownreductie": 4.8
+        },
+        "20": {
+          "vads": 355.0,
+          "verdediging": 103.45,
+          "loopsnelheid": 13.2,
+          "cooldownreductie": 6.6
+        },
+        "30": {
+          "vads": 497.0,
+          "verdediging": 146.55,
+          "loopsnelheid": 16.8,
+          "cooldownreductie": 8.4
+        },
+        "40": {
+          "vads": 639.0,
+          "verdediging": 189.65,
+          "loopsnelheid": 20.4,
+          "cooldownreductie": 10.2
+        },
+        "50": {
+          "vads": 781.0,
+          "verdediging": 232.75,
+          "loopsnelheid": 24.0,
+          "cooldownreductie": 12.0
+        }
+      }
+    },
+    {
+      "id": "centralehandschoenen",
+      "item": "guhs:vr_z7_mob_centralehandschoenen",
+      "slot": "handschoenen",
+      "soort": "handschoenen",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "verdediging": 12.65,
+          "kritiekschade": 13.78
+        },
+        "10": {
+          "verdediging": 27.5,
+          "kritiekschade": 20.8
+        },
+        "20": {
+          "verdediging": 44.0,
+          "kritiekschade": 28.6
+        },
+        "30": {
+          "verdediging": 60.5,
+          "kritiekschade": 36.4
+        },
+        "40": {
+          "verdediging": 77.0,
+          "kritiekschade": 44.2
+        },
+        "50": {
+          "verdediging": 93.5,
+          "kritiekschade": 52.0
+        }
+      }
+    },
+    {
+      "id": "centralecape",
+      "item": "guhs:vr_z7_mob_centralecape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 3,
+      "per_level": {
+        "1": {
+          "vads": 94.3,
+          "cooldownreductie": 3.18,
+          "healkracht": 7.42
+        },
+        "10": {
+          "vads": 205.0,
+          "cooldownreductie": 4.8,
+          "healkracht": 11.2
+        },
+        "20": {
+          "vads": 328.0,
+          "cooldownreductie": 6.6,
+          "healkracht": 15.4
+        },
+        "30": {
+          "vads": 451.0,
+          "cooldownreductie": 8.4,
+          "healkracht": 19.6
+        },
+        "40": {
+          "vads": 574.0,
+          "cooldownreductie": 10.2,
+          "healkracht": 23.8
+        },
+        "50": {
+          "vads": 697.0,
+          "cooldownreductie": 12.0,
+          "healkracht": 28.0
+        }
+      }
+    },
+    {
+      "id": "z7baas_walsknots",
+      "item": "guhs:vr_z7_baas_walsknots",
+      "slot": "wapen",
+      "soort": "knots",
+      "klasse": "knuffelridder",
+      "element": "vuur",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "kracht": 16.08,
+          "kritiekschade": 13.0,
+          "schade": 12.35
+        },
+        "10": {
+          "kracht": 25.8,
+          "kritiekschade": 13.0,
+          "schade": 30.8
+        },
+        "20": {
+          "kracht": 36.6,
+          "kritiekschade": 13.0,
+          "schade": 51.3
+        },
+        "30": {
+          "kracht": 47.4,
+          "kritiekschade": 13.0,
+          "schade": 71.8
+        },
+        "40": {
+          "kracht": 58.2,
+          "kritiekschade": 13.0,
+          "schade": 92.3
+        },
+        "50": {
+          "kracht": 69.0,
+          "kritiekschade": 13.0,
+          "schade": 112.8
+        }
+      }
+    },
+    {
+      "id": "z7baas_stoomwalslaarzen",
+      "item": "guhs:vr_z7_baas_stoomwalslaarzen",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "vuur",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 106.7,
+          "verdediging": 20.1,
+          "loopsnelheid": 8.0
+        },
+        "10": {
+          "vads": 194.0,
+          "verdediging": 39.0,
+          "loopsnelheid": 8.0
+        },
+        "20": {
+          "vads": 291.0,
+          "verdediging": 60.0,
+          "loopsnelheid": 8.0
+        },
+        "30": {
+          "vads": 388.0,
+          "verdediging": 81.0,
+          "loopsnelheid": 8.0
+        },
+        "40": {
+          "vads": 485.0,
+          "verdediging": 102.0,
+          "loopsnelheid": 8.0
+        },
+        "50": {
+          "vads": 582.0,
+          "verdediging": 123.0,
+          "loopsnelheid": 8.0
+        }
+      }
+    },
+    {
+      "id": "z7baas_fluitketeltje",
+      "item": "guhs:vr_z7_baas_fluitketeltje",
+      "slot": "oorbel",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 136.5,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        },
+        "10": {
+          "vads": 195.0,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        },
+        "20": {
+          "vads": 260.0,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        },
+        "30": {
+          "vads": 325.0,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        },
+        "40": {
+          "vads": 390.0,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        },
+        "50": {
+          "vads": 455.0,
+          "elementweerstand": 11.0,
+          "healkracht": 11.0
+        }
+      }
+    },
+    {
+      "id": "z7baas_vonkenkroon",
+      "item": "guhs:vr_z7_baas_vonkenkroon",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "kracht": 11.0,
+          "wijsheid": 11.55,
+          "verdediging": 18.45
+        },
+        "10": {
+          "kracht": 11.0,
+          "wijsheid": 16.5,
+          "verdediging": 36.0
+        },
+        "20": {
+          "kracht": 11.0,
+          "wijsheid": 22.0,
+          "verdediging": 55.5
+        },
+        "30": {
+          "kracht": 11.0,
+          "wijsheid": 27.5,
+          "verdediging": 75.0
+        },
+        "40": {
+          "kracht": 11.0,
+          "wijsheid": 33.0,
+          "verdediging": 94.5
+        },
+        "50": {
+          "kracht": 11.0,
+          "wijsheid": 38.5,
+          "verdediging": 114.0
+        }
+      }
+    },
+    {
+      "id": "z7baas_bliksemboog",
+      "item": "guhs:vr_z7_baas_bliksemboog",
+      "slot": "wapen",
+      "soort": "boog",
+      "klasse": "pluisjager",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "behendigheid": 15.08,
+          "kritiek": 5.0,
+          "schade": 12.13
+        },
+        "10": {
+          "behendigheid": 24.8,
+          "kritiek": 5.0,
+          "schade": 30.4
+        },
+        "20": {
+          "behendigheid": 35.6,
+          "kritiek": 5.0,
+          "schade": 50.7
+        },
+        "30": {
+          "behendigheid": 46.4,
+          "kritiek": 5.0,
+          "schade": 71.0
+        },
+        "40": {
+          "behendigheid": 57.2,
+          "kritiek": 5.0,
+          "schade": 91.3
+        },
+        "50": {
+          "behendigheid": 68.0,
+          "kritiek": 5.0,
+          "schade": 111.6
+        }
+      }
+    },
+    {
+      "id": "z7baas_spoelscepter",
+      "item": "guhs:vr_z7_baas_spoelscepter",
+      "slot": "wapen",
+      "soort": "staf",
+      "klasse": "vadsmagier",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "wijsheid": 16.08,
+          "elementschade": 11.0,
+          "schade": 12.13
+        },
+        "10": {
+          "wijsheid": 25.8,
+          "elementschade": 11.0,
+          "schade": 30.4
+        },
+        "20": {
+          "wijsheid": 36.6,
+          "elementschade": 11.0,
+          "schade": 50.7
+        },
+        "30": {
+          "wijsheid": 47.4,
+          "elementschade": 11.0,
+          "schade": 71.0
+        },
+        "40": {
+          "wijsheid": 58.2,
+          "elementschade": 11.0,
+          "schade": 91.3
+        },
+        "50": {
+          "wijsheid": 69.0,
+          "elementschade": 11.0,
+          "schade": 111.6
+        }
+      }
+    },
+    {
       "id": "mw_t1_zwaard",
       "item": "guhs:vr_amb_mw_zwaard",
       "slot": "wapen",
@@ -23051,6 +26204,383 @@
       }
     },
     {
+      "id": "mw_t7_zwaard",
+      "item": "guhs:vr_amb_mw_zwaard",
+      "slot": "wapen",
+      "soort": "zwaard",
+      "klasse": "knuffelridder",
+      "element": "roze",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "kracht": 12.92,
+          "schade": 7.45
+        },
+        "10": {
+          "kracht": 15.75,
+          "schade": 18.63
+        },
+        "20": {
+          "kracht": 18.9,
+          "schade": 31.05
+        },
+        "30": {
+          "kracht": 22.05,
+          "schade": 43.47
+        },
+        "40": {
+          "kracht": 25.2,
+          "schade": 55.89
+        },
+        "50": {
+          "kracht": 28.35,
+          "schade": 68.31
+        }
+      }
+    },
+    {
+      "id": "mw_t7_boog",
+      "item": "guhs:vr_amb_mw_boog",
+      "slot": "wapen",
+      "soort": "boog",
+      "klasse": "pluisjager",
+      "element": "natuur",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "behendigheid": 12.92,
+          "schade": 7.45
+        },
+        "10": {
+          "behendigheid": 15.75,
+          "schade": 18.63
+        },
+        "20": {
+          "behendigheid": 18.9,
+          "schade": 31.05
+        },
+        "30": {
+          "behendigheid": 22.05,
+          "schade": 43.47
+        },
+        "40": {
+          "behendigheid": 25.2,
+          "schade": 55.89
+        },
+        "50": {
+          "behendigheid": 28.35,
+          "schade": 68.31
+        }
+      }
+    },
+    {
+      "id": "mw_t7_staf",
+      "item": "guhs:vr_amb_mw_staf",
+      "slot": "wapen",
+      "soort": "staf",
+      "klasse": "vadsmagier",
+      "element": "vuur",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "wijsheid": 12.92,
+          "schade": 7.45
+        },
+        "10": {
+          "wijsheid": 15.75,
+          "schade": 18.63
+        },
+        "20": {
+          "wijsheid": 18.9,
+          "schade": 31.05
+        },
+        "30": {
+          "wijsheid": 22.05,
+          "schade": 43.47
+        },
+        "40": {
+          "wijsheid": 25.2,
+          "schade": 55.89
+        },
+        "50": {
+          "wijsheid": 28.35,
+          "schade": 68.31
+        }
+      }
+    },
+    {
+      "id": "mw_t7_helm",
+      "item": "guhs:vr_amb_mw_helm",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "vads": 62.64,
+          "verdediging": 21.94
+        },
+        "10": {
+          "vads": 156.6,
+          "verdediging": 61.45
+        },
+        "20": {
+          "vads": 261.0,
+          "verdediging": 105.35
+        },
+        "30": {
+          "vads": 365.4,
+          "verdediging": 149.25
+        },
+        "40": {
+          "vads": 469.8,
+          "verdediging": 193.15
+        },
+        "50": {
+          "vads": 574.2,
+          "verdediging": 237.05
+        }
+      }
+    },
+    {
+      "id": "mw_t7_borstplaat",
+      "item": "guhs:vr_amb_mw_borstplaat",
+      "slot": "borst",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "vads": 103.68,
+          "verdediging": 36.29
+        },
+        "10": {
+          "vads": 259.2,
+          "verdediging": 101.63
+        },
+        "20": {
+          "vads": 432.0,
+          "verdediging": 174.23
+        },
+        "30": {
+          "vads": 604.8,
+          "verdediging": 246.83
+        },
+        "40": {
+          "vads": 777.6,
+          "verdediging": 319.43
+        },
+        "50": {
+          "vads": 950.4,
+          "verdediging": 392.03
+        }
+      }
+    },
+    {
+      "id": "mw_t7_broek",
+      "item": "guhs:vr_amb_mw_broek",
+      "slot": "benen",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "vads": 88.56,
+          "verdediging": 23.62
+        },
+        "10": {
+          "vads": 221.4,
+          "verdediging": 66.1
+        },
+        "20": {
+          "vads": 369.0,
+          "verdediging": 113.3
+        },
+        "30": {
+          "vads": 516.6,
+          "verdediging": 160.5
+        },
+        "40": {
+          "vads": 664.2,
+          "verdediging": 207.7
+        },
+        "50": {
+          "vads": 811.8,
+          "verdediging": 254.9
+        }
+      }
+    },
+    {
+      "id": "mw_t7_schoentjes",
+      "item": "guhs:vr_amb_mw_schoentjes",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "vads": 56.16,
+          "verdediging": 18.56
+        },
+        "10": {
+          "vads": 140.4,
+          "verdediging": 51.95
+        },
+        "20": {
+          "vads": 234.0,
+          "verdediging": 89.05
+        },
+        "30": {
+          "vads": 327.6,
+          "verdediging": 126.15
+        },
+        "40": {
+          "vads": 421.2,
+          "verdediging": 163.25
+        },
+        "50": {
+          "vads": 514.8,
+          "verdediging": 200.35
+        }
+      }
+    },
+    {
+      "id": "mw_t7_ring",
+      "item": "guhs:vr_amb_mw_ring",
+      "slot": "ring",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "kritiek": 7.0,
+          "kritiekschade": 17.49
+        },
+        "10": {
+          "kritiek": 10.56,
+          "kritiekschade": 26.4
+        },
+        "20": {
+          "kritiek": 14.52,
+          "kritiekschade": 36.3
+        },
+        "30": {
+          "kritiek": 18.48,
+          "kritiekschade": 46.2
+        },
+        "40": {
+          "kritiek": 22.44,
+          "kritiekschade": 56.1
+        },
+        "50": {
+          "kritiek": 26.4,
+          "kritiekschade": 66.0
+        }
+      }
+    },
+    {
+      "id": "mw_t7_ketting",
+      "item": "guhs:vr_amb_mw_ketting",
+      "slot": "ketting",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "vads": 87.45,
+          "verdediging": 20.99
+        },
+        "10": {
+          "vads": 132.0,
+          "verdediging": 31.68
+        },
+        "20": {
+          "vads": 181.5,
+          "verdediging": 43.56
+        },
+        "30": {
+          "vads": 231.0,
+          "verdediging": 55.44
+        },
+        "40": {
+          "vads": 280.5,
+          "verdediging": 67.32
+        },
+        "50": {
+          "vads": 330.0,
+          "verdediging": 79.2
+        }
+      }
+    },
+    {
+      "id": "mw_t7_oorbel",
+      "item": "guhs:vr_amb_mw_oorbel",
+      "slot": "oorbel",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "cooldownreductie": 4.37,
+          "elementschade": 19.24
+        },
+        "10": {
+          "cooldownreductie": 6.6,
+          "elementschade": 29.04
+        },
+        "20": {
+          "cooldownreductie": 9.07,
+          "elementschade": 39.93
+        },
+        "30": {
+          "cooldownreductie": 11.55,
+          "elementschade": 50.82
+        },
+        "40": {
+          "cooldownreductie": 14.03,
+          "elementschade": 61.71
+        },
+        "50": {
+          "cooldownreductie": 16.5,
+          "elementschade": 72.6
+        }
+      }
+    },
+    {
+      "id": "mw_t7_armband",
+      "item": "guhs:vr_amb_mw_armband",
+      "slot": "armband",
+      "soort": "sieraad",
+      "element": "geen",
+      "flavours": 0,
+      "per_level": {
+        "1": {
+          "aanvalssnelheid": 5.25,
+          "cooldownreductie": 3.5
+        },
+        "10": {
+          "aanvalssnelheid": 7.92,
+          "cooldownreductie": 5.28
+        },
+        "20": {
+          "aanvalssnelheid": 10.89,
+          "cooldownreductie": 7.26
+        },
+        "30": {
+          "aanvalssnelheid": 13.86,
+          "cooldownreductie": 9.24
+        },
+        "40": {
+          "aanvalssnelheid": 16.83,
+          "cooldownreductie": 11.22
+        },
+        "50": {
+          "aanvalssnelheid": 19.8,
+          "cooldownreductie": 13.2
+        }
+      }
+    },
+    {
       "id": "pluiswantjes",
       "item": "guhs:vr_t_pluiswantjes",
       "slot": "handschoenen",
@@ -23641,6 +27171,22 @@
       }
     },
     {
+      "id": "z3baas_piepcape",
+      "item": "guhs:vr_z3_baas_piepcape",
+      "slot": "cape",
+      "soort": "cape",
+      "element": "geen",
+      "flavours": 1,
+      "per_level": {
+        "1": {},
+        "10": {},
+        "20": {},
+        "30": {},
+        "40": {},
+        "50": {}
+      }
+    },
+    {
       "id": "z6raid_sterrenzijde_tulband",
       "item": "guhs:vr_z6raid_sterrenzijde_tulband",
       "slot": "hoofd",
@@ -23982,19 +27528,344 @@
       }
     },
     {
-      "id": "z3baas_piepcape",
-      "item": "guhs:vr_z3_baas_piepcape",
-      "slot": "cape",
-      "soort": "cape",
+      "id": "z7raid_galmkoper_hoed",
+      "item": "guhs:vr_z7raid_galmkoper_hoed",
+      "slot": "hoofd",
+      "soort": "harnas",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 174.96,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 21.45
+        },
+        "10": {
+          "vads": 291.6,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 39.0
+        },
+        "20": {
+          "vads": 421.2,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 58.5
+        },
+        "30": {
+          "vads": 550.8,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 78.0
+        },
+        "40": {
+          "vads": 680.4,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 97.5
+        },
+        "50": {
+          "vads": 810.0,
+          "kracht": 11.0,
+          "wijsheid": 11.0,
+          "verdediging": 117.0
+        }
+      }
+    },
+    {
+      "id": "z7raid_galmkoper_vest",
+      "item": "guhs:vr_z7raid_galmkoper_vest",
+      "slot": "borst",
+      "soort": "harnas",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 267.84,
+          "verdediging": 32.18,
+          "elementweerstand": 11.0
+        },
+        "10": {
+          "vads": 446.4,
+          "verdediging": 58.55,
+          "elementweerstand": 11.0
+        },
+        "20": {
+          "vads": 644.8,
+          "verdediging": 87.85,
+          "elementweerstand": 11.0
+        },
+        "30": {
+          "vads": 843.2,
+          "verdediging": 117.15,
+          "elementweerstand": 11.0
+        },
+        "40": {
+          "vads": 1041.6,
+          "verdediging": 146.45,
+          "elementweerstand": 11.0
+        },
+        "50": {
+          "vads": 1240.0,
+          "verdediging": 175.75,
+          "elementweerstand": 11.0
+        }
+      }
+    },
+    {
+      "id": "z7raid_galmkoper_broek",
+      "item": "guhs:vr_z7raid_galmkoper_broek",
+      "slot": "benen",
+      "soort": "harnas",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 221.4,
+          "behendigheid": 11.0,
+          "verdediging": 26.4
+        },
+        "10": {
+          "vads": 369.0,
+          "behendigheid": 11.0,
+          "verdediging": 48.0
+        },
+        "20": {
+          "vads": 533.0,
+          "behendigheid": 11.0,
+          "verdediging": 72.0
+        },
+        "30": {
+          "vads": 697.0,
+          "behendigheid": 11.0,
+          "verdediging": 96.0
+        },
+        "40": {
+          "vads": 861.0,
+          "behendigheid": 11.0,
+          "verdediging": 120.0
+        },
+        "50": {
+          "vads": 1025.0,
+          "behendigheid": 11.0,
+          "verdediging": 144.0
+        }
+      }
+    },
+    {
+      "id": "z7raid_galmkoper_laarzen",
+      "item": "guhs:vr_z7raid_galmkoper_laarzen",
+      "slot": "voeten",
+      "soort": "harnas",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "vads": 151.2,
+          "verdediging": 18.15,
+          "loopsnelheid": 6.0
+        },
+        "10": {
+          "vads": 252.0,
+          "verdediging": 33.0,
+          "loopsnelheid": 6.0
+        },
+        "20": {
+          "vads": 364.0,
+          "verdediging": 49.5,
+          "loopsnelheid": 6.0
+        },
+        "30": {
+          "vads": 476.0,
+          "verdediging": 66.0,
+          "loopsnelheid": 6.0
+        },
+        "40": {
+          "vads": 588.0,
+          "verdediging": 82.5,
+          "loopsnelheid": 6.0
+        },
+        "50": {
+          "vads": 700.0,
+          "verdediging": 99.0,
+          "loopsnelheid": 6.0
+        }
+      }
+    },
+    {
+      "id": "z7raid_galmzwaard",
+      "item": "guhs:vr_z7raid_galmzwaard",
+      "slot": "wapen",
+      "soort": "zwaard",
+      "klasse": "knuffelridder",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "kracht": 17.1,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 13.4
+        },
+        "10": {
+          "kracht": 27.0,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 31.4
+        },
+        "20": {
+          "kracht": 38.0,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 51.4
+        },
+        "30": {
+          "kracht": 49.0,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 71.4
+        },
+        "40": {
+          "kracht": 60.0,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 91.4
+        },
+        "50": {
+          "kracht": 71.0,
+          "verdediging": 13.0,
+          "kritiek": 4.0,
+          "schade": 111.4
+        }
+      }
+    },
+    {
+      "id": "z7raid_omroepboog",
+      "item": "guhs:vr_z7raid_omroepboog",
+      "slot": "wapen",
+      "soort": "boog",
+      "klasse": "pluisjager",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "behendigheid": 17.1,
+          "kritiek": 8.0,
+          "schade": 13.2
+        },
+        "10": {
+          "behendigheid": 27.0,
+          "kritiek": 8.0,
+          "schade": 31.2
+        },
+        "20": {
+          "behendigheid": 38.0,
+          "kritiek": 8.0,
+          "schade": 51.2
+        },
+        "30": {
+          "behendigheid": 49.0,
+          "kritiek": 8.0,
+          "schade": 71.2
+        },
+        "40": {
+          "behendigheid": 60.0,
+          "kritiek": 8.0,
+          "schade": 91.2
+        },
+        "50": {
+          "behendigheid": 71.0,
+          "kritiek": 8.0,
+          "schade": 111.2
+        }
+      }
+    },
+    {
+      "id": "z7raid_stemvorkstaf",
+      "item": "guhs:vr_z7raid_stemvorkstaf",
+      "slot": "wapen",
+      "soort": "staf",
+      "klasse": "vadsmagier",
+      "element": "roze",
+      "flavours": 1,
+      "per_level": {
+        "1": {
+          "wijsheid": 18.1,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 13.2
+        },
+        "10": {
+          "wijsheid": 28.0,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 31.2
+        },
+        "20": {
+          "wijsheid": 39.0,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 51.2
+        },
+        "30": {
+          "wijsheid": 50.0,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 71.2
+        },
+        "40": {
+          "wijsheid": 61.0,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 91.2
+        },
+        "50": {
+          "wijsheid": 72.0,
+          "elementschade": 6.0,
+          "healkracht": 13.0,
+          "schade": 111.2
+        }
+      }
+    },
+    {
+      "id": "z7raid_monocle",
+      "item": "guhs:vr_z7raid_monocle",
+      "slot": "ketting",
+      "soort": "sieraad",
       "element": "geen",
       "flavours": 1,
       "per_level": {
-        "1": {},
-        "10": {},
-        "20": {},
-        "30": {},
-        "40": {},
-        "50": {}
+        "1": {
+          "wijsheid": 12.0,
+          "kritiek": 9.13,
+          "elementweerstand": 8.0
+        },
+        "10": {
+          "wijsheid": 12.0,
+          "kritiek": 10.3,
+          "elementweerstand": 8.0
+        },
+        "20": {
+          "wijsheid": 12.0,
+          "kritiek": 11.6,
+          "elementweerstand": 8.0
+        },
+        "30": {
+          "wijsheid": 12.0,
+          "kritiek": 12.9,
+          "elementweerstand": 8.0
+        },
+        "40": {
+          "wijsheid": 12.0,
+          "kritiek": 14.2,
+          "elementweerstand": 8.0
+        },
+        "50": {
+          "wijsheid": 12.0,
+          "kritiek": 15.5,
+          "elementweerstand": 8.0
+        }
       }
     }
   ],
@@ -29036,6 +32907,876 @@
         "rozenketting": 2,
         "sterrenoorbel": 2
       }
+    },
+    "z7wezens:wapens": {
+      "rollen": 1,
+      "kans": 1.0,
+      "geluk": 1.0,
+      "munten_min": 0,
+      "munten_max": 0,
+      "regels": {
+        "messingsabel": 3,
+        "stoomhamer": 3,
+        "veerboog": 3,
+        "klinknagelkruisboog": 3,
+        "teslastaf": 3,
+        "stoomfluit": 3
+      }
+    },
+    "z7wezens:centralewacht": {
+      "rollen": 1,
+      "kans": 1.0,
+      "geluk": 4.0,
+      "munten_min": 0,
+      "munten_max": 0,
+      "regels": {
+        "centralehelm": 3,
+        "centraleharnas": 3,
+        "centralebroek": 3,
+        "centralelaarzen": 3,
+        "centralehandschoenen": 3,
+        "centralecape": 3
+      }
+    },
+    "z7wezens:demper": {
+      "rollen": 1,
+      "kans": 0.06,
+      "geluk": 1.4,
+      "munten_min": 100,
+      "munten_max": 170,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:demper_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 300,
+      "munten_max": 510,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:demper_toeteraar": {
+      "rollen": 1,
+      "kans": 0.06,
+      "geluk": 1.4,
+      "munten_min": 100,
+      "munten_max": 170,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:demper_toeteraar_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 300,
+      "munten_max": 510,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:demper_rookguh": {
+      "rollen": 1,
+      "kans": 0.064,
+      "geluk": 1.4,
+      "munten_min": 105,
+      "munten_max": 180,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:demper_rookguh_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 315,
+      "munten_max": 540,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:demper_posterplakker": {
+      "rollen": 1,
+      "kans": 0.064,
+      "geluk": 1.4,
+      "munten_min": 105,
+      "munten_max": 180,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "messingring": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:demper_posterplakker_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 315,
+      "munten_max": 540,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "messingring": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:vonkje": {
+      "rollen": 1,
+      "kans": 0.024,
+      "geluk": 1.4,
+      "munten_min": 22,
+      "munten_max": 55,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:vonkje_elite": {
+      "rollen": 2,
+      "kans": 0.189,
+      "geluk": 2.18,
+      "munten_min": 66,
+      "munten_max": 165,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:vonkwezen": {
+      "rollen": 1,
+      "kans": 0.068,
+      "geluk": 1.4,
+      "munten_min": 115,
+      "munten_max": 200,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:vonkwezen_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 345,
+      "munten_max": 600,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "vonkoorbel": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:spoelvonk": {
+      "rollen": 1,
+      "kans": 0.072,
+      "geluk": 1.4,
+      "munten_min": 120,
+      "munten_max": 210,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:spoelvonk_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 360,
+      "munten_max": 630,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2
+      }
+    },
+    "z7wezens:kopervonk": {
+      "rollen": 1,
+      "kans": 0.072,
+      "geluk": 1.4,
+      "munten_min": 125,
+      "munten_max": 215,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:kopervonk_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 375,
+      "munten_max": 645,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:automaat_poetser": {
+      "rollen": 1,
+      "kans": 0.06,
+      "geluk": 1.4,
+      "munten_min": 100,
+      "munten_max": 175,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "messingring": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:automaat_poetser_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 300,
+      "munten_max": 525,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "messingring": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:automaat_bezorger": {
+      "rollen": 1,
+      "kans": 0.06,
+      "geluk": 1.4,
+      "munten_min": 100,
+      "munten_max": 175,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:automaat_bezorger_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 300,
+      "munten_max": 525,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "koperring": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:automaat_oogster": {
+      "rollen": 1,
+      "kans": 0.07600000000000001,
+      "geluk": 1.4,
+      "munten_min": 125,
+      "munten_max": 220,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:automaat_oogster_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 375,
+      "munten_max": 660,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:automaat_boor": {
+      "rollen": 1,
+      "kans": 0.07600000000000001,
+      "geluk": 1.4,
+      "munten_min": 130,
+      "munten_max": 225,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:automaat_boor_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 390,
+      "munten_max": 675,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2
+      }
+    },
+    "z7wezens:automaat_wachter": {
+      "rollen": 1,
+      "kans": 0.084,
+      "geluk": 1.4,
+      "munten_min": 140,
+      "munten_max": 250,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 2,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:automaat_wachter_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 420,
+      "munten_max": 750,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "tandwielketting": 4,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "vonkoorbel": 2,
+        "opwindarmband": 2
+      }
+    },
+    "z7wezens:stoomkever": {
+      "rollen": 1,
+      "kans": 0.064,
+      "geluk": 1.4,
+      "munten_min": 105,
+      "munten_max": 180,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 1,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1
+      }
+    },
+    "z7wezens:stoomkever_elite": {
+      "rollen": 2,
+      "kans": 0.45,
+      "geluk": 2.18,
+      "munten_min": 315,
+      "munten_max": 540,
+      "regels": {
+        "monteurspet": 3,
+        "monteursoverall": 3,
+        "monteursbroek": 3,
+        "monteursklompen": 3,
+        "monteurswanten": 3,
+        "monteurscape": 3,
+        "uitvindersbril": 3,
+        "uitvindersjas": 3,
+        "uitvindersbroek": 3,
+        "uitvinderslaarsjes": 3,
+        "uitvindershandschoenen": 3,
+        "uitvinderscape": 3,
+        "opwindarmband": 3,
+        "messingsabel": 1,
+        "stoomhamer": 1,
+        "veerboog": 1,
+        "klinknagelkruisboog": 1,
+        "teslastaf": 1,
+        "stoomfluit": 1,
+        "koperring": 2,
+        "messingring": 2,
+        "tandwielketting": 2,
+        "vonkoorbel": 2
+      }
     }
   },
   "zeldzaamheden": [
@@ -29152,9 +33893,9 @@
       "id": "pluisjager",
       "naam_key": "vadsrijk.klassen.klasse.pluisjager",
       "wapens": [
+        "kruisboog",
         "boog",
-        "katapult",
-        "kruisboog"
+        "katapult"
       ],
       "per_level": {
         "1": {
@@ -29223,9 +33964,9 @@
       "id": "vadsmagier",
       "naam_key": "vadsrijk.klassen.klasse.vadsmagier",
       "wapens": [
+        "toverstok",
         "staf",
-        "boek",
-        "toverstok"
+        "boek"
       ],
       "per_level": {
         "1": {
@@ -29398,6 +34139,46 @@
       "naam_key": "vadsrijk.huisdier.sterrenguhtje.naam"
     },
     {
+      "id": "tandwielslakje",
+      "baas": "guhs:vr_z7_baas_stoomwals",
+      "naam_key": "vadsrijk.huisdier.tandwielslakje.naam"
+    },
+    {
+      "id": "koperen_uiltje",
+      "baas": "guhs:vr_z7_baas_vonkenkoningin",
+      "naam_key": "vadsrijk.huisdier.koperen_uiltje.naam"
+    },
+    {
+      "id": "opwindmuisje",
+      "baas": "guhs:vr_z7_huisdier_opwindmuisje",
+      "naam_key": "vadsrijk.huisdier.opwindmuisje.naam"
+    },
+    {
+      "id": "stoomkikker",
+      "baas": "guhs:vr_z7_huisdier_stoomkikker",
+      "naam_key": "vadsrijk.huisdier.stoomkikker.naam"
+    },
+    {
+      "id": "dakduif",
+      "baas": "guhs:vr_z7_huisdier_dakduif",
+      "naam_key": "vadsrijk.huisdier.dakduif.naam"
+    },
+    {
+      "id": "roetkatje",
+      "baas": "guhs:vr_z7_huisdier_roetkatje",
+      "naam_key": "vadsrijk.huisdier.roetkatje.naam"
+    },
+    {
+      "id": "kanaaleend",
+      "baas": "guhs:vr_z7_huisdier_kanaaleend",
+      "naam_key": "vadsrijk.huisdier.kanaaleend.naam"
+    },
+    {
+      "id": "schoorsteenrat",
+      "baas": "guhs:vr_z7_huisdier_schoorsteenrat",
+      "naam_key": "vadsrijk.huisdier.schoorsteenrat.naam"
+    },
+    {
       "id": "glimhoedje",
       "baas": "guhs:grotpet_zwamgrot",
       "naam_key": "vadsrijk.huisdier.glimhoedje.naam"
@@ -29543,6 +34324,56 @@
       "kleuren": false,
       "snelheid_1": 0.33,
       "snelheid_max": 0.375
+    },
+    {
+      "id": "vadsfiets",
+      "naam_key": "vadsrijk.economie.rijdier.vadsfiets",
+      "bron": "quest",
+      "prijs": 0,
+      "zweeft": false,
+      "kleuren": false,
+      "snelheid_1": 0.4,
+      "snelheid_max": 0.454
+    },
+    {
+      "id": "stoomstapper",
+      "naam_key": "vadsrijk.economie.rijdier.stoomstapper",
+      "bron": "quest",
+      "prijs": 0,
+      "zweeft": false,
+      "kleuren": false,
+      "snelheid_1": 0.27,
+      "snelheid_max": 0.306
+    },
+    {
+      "id": "stoompony",
+      "naam_key": "vadsrijk.economie.rijdier.stoompony",
+      "bron": "quest",
+      "prijs": 0,
+      "zweeft": false,
+      "kleuren": false,
+      "snelheid_1": 0.31,
+      "snelheid_max": 0.352
+    },
+    {
+      "id": "tandwielspin",
+      "naam_key": "vadsrijk.economie.rijdier.tandwielspin",
+      "bron": "baas",
+      "prijs": 0,
+      "zweeft": false,
+      "kleuren": false,
+      "snelheid_1": 0.33,
+      "snelheid_max": 0.375
+    },
+    {
+      "id": "vahoegje",
+      "naam_key": "vadsrijk.economie.rijdier.vahoegje",
+      "bron": "baas",
+      "prijs": 0,
+      "zweeft": false,
+      "kleuren": false,
+      "snelheid_1": 0.36,
+      "snelheid_max": 0.409
     }
   ],
   "npcs": {
@@ -30927,6 +35758,351 @@
         66,
         -767
       ],
+      "z7_klinkhamer": [
+        3843,
+        64,
+        -1645
+      ],
+      "z7_tandje": [
+        3835,
+        64,
+        -1865
+      ],
+      "z7_hoogehoed": [
+        3893,
+        64,
+        -2000
+      ],
+      "z7_rap": [
+        3836,
+        67,
+        -1874
+      ],
+      "z7_ren": [
+        3844,
+        67,
+        -1874
+      ],
+      "z7_fluisterpoot": [
+        3883,
+        64,
+        -1996
+      ],
+      "z7_mo": [
+        3774,
+        64,
+        -1818
+      ],
+      "z7_gietmeester": [
+        3701,
+        64,
+        -2081
+      ],
+      "z7_peddel": [
+        3690,
+        64,
+        -1776
+      ],
+      "z7_piepklep": [
+        3979,
+        64,
+        -2065
+      ],
+      "z7_buisje": [
+        3917,
+        64,
+        -1740
+      ],
+      "z7_bougie": [
+        3993,
+        64,
+        -2132
+      ],
+      "z7_sluiswachter": [
+        3743,
+        64,
+        -1706
+      ],
+      "z7_kraanmeester": [
+        3692,
+        64,
+        -1789
+      ],
+      "z7_spoeltje": [
+        3993,
+        64,
+        -2081
+      ],
+      "z7_veertje": [
+        4143,
+        64,
+        -2115
+      ],
+      "z7_wiekje": [
+        4264,
+        74,
+        -2120
+      ],
+      "z7_moer": [
+        3819,
+        64,
+        -2133
+      ],
+      "z7_bout": [
+        3816,
+        64,
+        -2135
+      ],
+      "z7_bankier": [
+        3888,
+        64,
+        -2000
+      ],
+      "z7_schroefje": [
+        3882,
+        64,
+        -1814
+      ],
+      "z7_veerkracht": [
+        3874,
+        64,
+        -1814
+      ],
+      "z7_tandsteen": [
+        3878,
+        64,
+        -1810
+      ],
+      "z7_klinknagel": [
+        3754,
+        64,
+        -2034
+      ],
+      "z7_zuiger": [
+        3847,
+        64,
+        -1710
+      ],
+      "z7_kruimelwiel": [
+        3770,
+        64,
+        -1757
+      ],
+      "z7_hoge_pet": [
+        3876,
+        64,
+        -1994
+      ],
+      "z7_roetje": [
+        3872,
+        64,
+        -1738
+      ],
+      "z7_kopergraaf": [
+        3693,
+        65,
+        -2384
+      ],
+      "z7_bliksem": [
+        4018,
+        81,
+        -2324
+      ],
+      "z7_propeller": [
+        4026,
+        64,
+        -1813
+      ],
+      "z7_boegbeeld": [
+        3950,
+        68,
+        -2443
+      ],
+      "z7_mastwachter": [
+        4154,
+        67,
+        -2106
+      ],
+      "z7_leermeester_smeden": [
+        3746,
+        64,
+        -2034
+      ],
+      "z7_leermeester_naaien": [
+        3880,
+        64,
+        -2000
+      ],
+      "z7_leermeester_koken": [
+        3765,
+        64,
+        -1757
+      ],
+      "z7_leermeester_brouwen": [
+        3976,
+        64,
+        -2067
+      ],
+      "z7_leermeester_imkeren": [
+        3887,
+        64,
+        -2087
+      ],
+      "kk_poort_vadswatt": [
+        3847,
+        64,
+        -1863
+      ],
+      "bond_bord_vadswatt": [
+        3835,
+        64,
+        -1712
+      ],
+      "z7_burger_1": [
+        3813,
+        64,
+        -1839
+      ],
+      "z7_burger_2": [
+        4000,
+        64,
+        -1948
+      ],
+      "z7_burger_3": [
+        3678,
+        64,
+        -1898
+      ],
+      "z7_burger_4": [
+        4022,
+        64,
+        -1830
+      ],
+      "z7_burger_5": [
+        3927,
+        64,
+        -2044
+      ],
+      "z7_burger_6": [
+        3921,
+        64,
+        -1766
+      ],
+      "z7_burger_7": [
+        3840,
+        64,
+        -1982
+      ],
+      "z7_burger_8": [
+        3881,
+        64,
+        -2087
+      ],
+      "z7_burger_9": [
+        3686,
+        64,
+        -1786
+      ],
+      "z7_burger_10": [
+        3779,
+        64,
+        -2078
+      ],
+      "z7_wacht_1": [
+        3827,
+        64,
+        -1719
+      ],
+      "z7_wacht_2": [
+        3781,
+        64,
+        -1619
+      ],
+      "z7_wacht_3": [
+        4103,
+        65,
+        -2105
+      ],
+      "z7_wacht_4": [
+        4321,
+        64,
+        -1859
+      ],
+      "z7_wacht_5": [
+        3911,
+        79,
+        -2419
+      ],
+      "nl_karavaanguh": [
+        3693,
+        65,
+        -1231
+      ],
+      "nl_karavaanwacht": [
+        3700,
+        65,
+        -1236
+      ],
+      "nl_brugwachter": [
+        3890,
+        66,
+        -1361
+      ],
+      "nl_visser": [
+        4008,
+        65,
+        -1434
+      ],
+      "nl_slaper": [
+        3759,
+        66,
+        -1504
+      ],
+      "nl_kampvuurguh": [
+        4146,
+        67,
+        -1304
+      ],
+      "nl_reiziger_1": [
+        3852,
+        65,
+        -1245
+      ],
+      "nl_reiziger_2": [
+        3885,
+        66,
+        -1470
+      ],
+      "nl_reiziger_3": [
+        3860,
+        66,
+        -1580
+      ],
+      "nl_reiziger_4": [
+        4292,
+        69,
+        -1424
+      ],
+      "nl_reiziger_5": [
+        4155,
+        67,
+        -1295
+      ],
+      "nl_pluimmeester": [
+        3649,
+        66,
+        -1305
+      ],
+      "nl_reiziger_6": [
+        4731,
+        78,
+        -2020
+      ],
+      "nl_reiziger_7": [
+        4568,
+        69,
+        -622
+      ],
       "z4_havenmeester": [
         1868,
         66,
@@ -31201,6 +36377,16 @@
         4141,
         4,
         -684
+      ],
+      "z7raid_heraut": [
+        3753,
+        66,
+        -1973
+      ],
+      "z7raid_zaalwachter": [
+        3749,
+        3,
+        -1986
       ]
     },
     "poi": {
@@ -31770,9 +36956,9 @@
         -557
       ],
       "z5_sterrenwacht": [
-        2706,
-        215,
-        -444
+        2702,
+        260,
+        -446
       ],
       "z5_spuitgat_noord": [
         2563,
@@ -32149,6 +37335,17 @@
       "z6_wacht_4": "kampwacht",
       "z6_wacht_5": "kampwacht",
       "z6_wacht_6": "kampwacht",
+      "z7_schroefje": "winkel",
+      "z7_veerkracht": "markt",
+      "z7_tandsteen": "juwelier",
+      "z7_klinknagel": "smid",
+      "z7_zuiger": "stal",
+      "z7_wacht_1": "kampwacht",
+      "z7_wacht_2": "kampwacht",
+      "z7_wacht_3": "kampwacht",
+      "z7_wacht_4": "kampwacht",
+      "z7_wacht_5": "kampwacht",
+      "nl_karavaanwacht": "kampwacht",
       "z4_zeilverhuur": "z4_zeilboot",
       "z4_luchthaven": "luchtschip_z4",
       "z4_bankier": "bank",
@@ -32171,7 +37368,9 @@
       "z4_wacht_vuurtoren": "kampwacht",
       "z4_wacht_pier": "kampwacht",
       "z6raid_heraut": "z6raid_heraut",
-      "z6raid_zaalwachter": "z6raid_heraut"
+      "z6raid_zaalwachter": "z6raid_heraut",
+      "z7raid_heraut": "z7raid_heraut",
+      "z7raid_zaalwachter": "z7raid_heraut"
     }
   },
   "sets": {
@@ -32428,6 +37627,28 @@
         7.8
       ],
       "kleur": "#E8E4F4"
+    },
+    {
+      "id": "kopergroen",
+      "item": "guhs:vr_z7_kristal_kopergroen",
+      "stat": "verdediging_negeren",
+      "waarde": [
+        3.0,
+        5.1,
+        7.8
+      ],
+      "kleur": "#6AC8A8"
+    },
+    {
+      "id": "vonkkwarts",
+      "item": "guhs:vr_z7_kristal_vonkkwarts",
+      "stat": "aanvalssnelheid",
+      "waarde": [
+        3.0,
+        5.1,
+        7.8
+      ],
+      "kleur": "#FF8AD8"
     }
   ],
   "sterren": {
@@ -33503,6 +38724,14 @@
               "n": "vadsrijk.economie.rijdier.knuffelhert",
               "na": "",
               "h": "vadsrijk.voltooiing.hint.rijdier.knuffelhert",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_zwamzwijntje",
+              "n": "vadsrijk.economie.rijdier.zwamzwijntje",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.zwamzwijntje",
               "ha": "",
               "geheim": false
             }
@@ -35839,6 +41068,15 @@
               "h": "vadsrijk.voltooiing.hint.rijdier.pluimguh",
               "ha": "",
               "geheim": false
+            },
+            {
+              "id": "rijdier_wolkwalkalfje",
+              "n": "vadsrijk.economie.rijdier.wolkwalkalfje",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.wolkwalkalfje",
+              "ha": "",
+              "geheim": false,
+              "los": true
             }
           ]
         },
@@ -36800,6 +42038,62 @@
           ]
         },
         {
+          "id": "huisdier",
+          "naam": "vadsrijk.voltooiing.cat.huisdier",
+          "icoon": "minecraft:lead",
+          "later": true,
+          "dingen": [
+            {
+              "id": "huisdier_zeeslurfje",
+              "n": "vadsrijk.huisdier.zeeslurfje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.zeeslurfje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_vliegertje",
+              "n": "vadsrijk.huisdier.vliegertje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.vliegertje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_zeurtje",
+              "n": "vadsrijk.huisdier.zeurtje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.zeurtje.bron",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
+          "id": "rijdier",
+          "naam": "vadsrijk.voltooiing.cat.rijdier",
+          "icoon": "minecraft:saddle",
+          "later": true,
+          "dingen": [
+            {
+              "id": "rijdier_zeilbootje",
+              "n": "vadsrijk.economie.rijdier.zeilbootje",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.zeilbootje",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_duinhupper",
+              "n": "vadsrijk.economie.rijdier.duinhupper",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.duinhupper",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
           "id": "gebieden",
           "naam": "vadsrijk.voltooiing.cat.gebieden",
           "icoon": "minecraft:map",
@@ -37031,40 +42325,8 @@
               "geheim": true
             },
             {
-              "id": "z5_hq02_verraad",
-              "n": "vadsrijk.npc.q.z5_hq02_verraad.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
               "id": "z5_hq03_mol",
               "n": "vadsrijk.npc.q.z5_hq03_mol.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z5_hq04_soep",
-              "n": "vadsrijk.npc.q.z5_hq04_soep.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z5_hq05_logboek",
-              "n": "vadsrijk.npc.q.z5_hq05_logboek.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z5_hq06_verhoren",
-              "n": "vadsrijk.npc.q.z5_hq06_verhoren.titel",
               "na": "",
               "h": "vadsrijk.voltooiing.hint.verhaal",
               "ha": "",
@@ -37087,14 +42349,6 @@
               "geheim": true
             },
             {
-              "id": "z5_hq09_slaaplied",
-              "n": "vadsrijk.npc.q.z5_hq09_slaaplied.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
               "id": "z5_hq10_stormrand",
               "n": "vadsrijk.npc.q.z5_hq10_stormrand.titel",
               "na": "",
@@ -37110,6 +42364,22 @@
           "icoon": "minecraft:paper",
           "later": false,
           "dingen": [
+            {
+              "id": "z5_hq04_soep",
+              "n": "vadsrijk.npc.q.z5_hq04_soep.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z5_inspecteur",
+              "geheim": true
+            },
+            {
+              "id": "z5_hq05_logboek",
+              "n": "vadsrijk.npc.q.z5_hq05_logboek.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z5_inspecteur",
+              "geheim": true
+            },
             {
               "id": "z5_s01_bessen",
               "n": "vadsrijk.npc.q.z5_s01_bessen.titel",
@@ -37517,6 +42787,54 @@
           ]
         },
         {
+          "id": "huisdier",
+          "naam": "vadsrijk.voltooiing.cat.huisdier",
+          "icoon": "minecraft:lead",
+          "later": true,
+          "dingen": [
+            {
+              "id": "huisdier_donderbuikje",
+              "n": "vadsrijk.huisdier.donderbuikje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.donderbuikje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_warmpje",
+              "n": "vadsrijk.huisdier.warmpje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.warmpje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_lokpopje",
+              "n": "vadsrijk.huisdier.lokpopje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.lokpopje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_droomwalvisje",
+              "n": "vadsrijk.huisdier.droomwalvisje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.droomwalvisje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_pluisje",
+              "n": "vadsrijk.huisdier.pluisje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.pluisje.bron",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
           "id": "gebieden",
           "naam": "vadsrijk.voltooiing.cat.gebieden",
           "icoon": "minecraft:map",
@@ -37675,14 +42993,6 @@
           "later": false,
           "dingen": [
             {
-              "id": "z6_hq01_land",
-              "n": "vadsrijk.npc.q.z6_hq01_land.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
               "id": "z6_hq02_karavaan",
               "n": "vadsrijk.npc.q.z6_hq02_karavaan.titel",
               "na": "",
@@ -37691,40 +43001,8 @@
               "geheim": true
             },
             {
-              "id": "z6_hq03_duinen",
-              "n": "vadsrijk.npc.q.z6_hq03_duinen.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
               "id": "z6_hq04_sultane",
               "n": "vadsrijk.npc.q.z6_hq04_sultane.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z6_hq05_palmbaken",
-              "n": "vadsrijk.npc.q.z6_hq05_palmbaken.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z6_hq06_tapijt",
-              "n": "vadsrijk.npc.q.z6_hq06_tapijt.titel",
-              "na": "",
-              "h": "vadsrijk.voltooiing.hint.verhaal",
-              "ha": "",
-              "geheim": true
-            },
-            {
-              "id": "z6_hq07_zoutvlakte",
-              "n": "vadsrijk.npc.q.z6_hq07_zoutvlakte.titel",
               "na": "",
               "h": "vadsrijk.voltooiing.hint.verhaal",
               "ha": "",
@@ -37762,6 +43040,22 @@
           "icoon": "minecraft:paper",
           "later": false,
           "dingen": [
+            {
+              "id": "z6_hq05_palmbaken",
+              "n": "vadsrijk.npc.q.z6_hq05_palmbaken.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z6_twinkel",
+              "geheim": true
+            },
+            {
+              "id": "z6_hq07_zoutvlakte",
+              "n": "vadsrijk.npc.q.z6_hq07_zoutvlakte.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z6_dadel_serai",
+              "geheim": true
+            },
             {
               "id": "z6_s01_verjaardag",
               "n": "vadsrijk.npc.q.z6_s01_verjaardag.titel",
@@ -38321,6 +43615,118 @@
           ]
         },
         {
+          "id": "huisdier",
+          "naam": "vadsrijk.voltooiing.cat.huisdier",
+          "icoon": "minecraft:lead",
+          "later": true,
+          "dingen": [
+            {
+              "id": "huisdier_fennekje",
+              "n": "vadsrijk.huisdier.fennekje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.fennekje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_springpiepje",
+              "n": "vadsrijk.huisdier.springpiepje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.springpiepje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_sterretje",
+              "n": "vadsrijk.huisdier.sterretje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.sterretje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_dadelaapje",
+              "n": "vadsrijk.huisdier.dadelaapje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.dadelaapje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_bobbeltje",
+              "n": "vadsrijk.huisdier.bobbeltje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.bobbeltje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_wormelientje",
+              "n": "vadsrijk.huisdier.wormelientje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.wormelientje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_zoutklontje",
+              "n": "vadsrijk.huisdier.zoutklontje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.zoutklontje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_sterrenguhtje",
+              "n": "vadsrijk.huisdier.sterrenguhtje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.sterrenguhtje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_galmpje",
+              "n": "vadsrijk.huisdier.galmpje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.galmpje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_sterrenpluisje",
+              "n": "vadsrijk.huisdier.sterrenpluisje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.sterrenpluisje.bron",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
+          "id": "rijdier",
+          "naam": "vadsrijk.voltooiing.cat.rijdier",
+          "icoon": "minecraft:saddle",
+          "later": true,
+          "dingen": [
+            {
+              "id": "rijdier_tapijt",
+              "n": "vadsrijk.economie.rijdier.tapijt",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.tapijt",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_bultguh",
+              "n": "vadsrijk.economie.rijdier.bultguh",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.bultguh",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
           "id": "gebieden",
           "naam": "vadsrijk.voltooiing.cat.gebieden",
           "icoon": "minecraft:map",
@@ -38436,6 +43842,1238 @@
                 3917,
                 50,
                 -542
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone6_niemandsland",
+      "naam": "vadsrijk.voltooiing.zone.zone6_niemandsland",
+      "categorieen": [
+        {
+          "id": "zij",
+          "naam": "vadsrijk.voltooiing.cat.zij",
+          "icoon": "minecraft:paper",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_nl_kist",
+              "n": "vadsrijk.npc.q.z7_nl_kist.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_karavaanguh",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_tol",
+              "n": "vadsrijk.npc.q.z7_nl_tol.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_brugwachter",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_geruchten",
+              "n": "vadsrijk.npc.q.z7_nl_geruchten.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_reiziger_1",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_uitkijk",
+              "n": "vadsrijk.npc.q.z7_nl_uitkijk.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_kampvuurguh",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_pluim1",
+              "n": "vadsrijk.npc.q.z7_nl_pluim1.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_pluimmeester",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_pluim2",
+              "n": "vadsrijk.npc.q.z7_nl_pluim2.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_pluimmeester",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_pluim3",
+              "n": "vadsrijk.npc.q.z7_nl_pluim3.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_pluimmeester",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "uitkijk",
+          "naam": "vadsrijk.voltooiing.cat.uitkijk",
+          "icoon": "minecraft:spyglass",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_nl_uitkijktoren",
+              "n": "vadsrijk.wereld.uitkijk.z7_nl_uitkijktoren",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.uitkijk",
+              "ha": "vadsrijk.voltooiing.niemandsland.het",
+              "geheim": true,
+              "pos": [
+                4150,
+                81,
+                -1300
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kampvuur",
+          "naam": "vadsrijk.voltooiing.cat.kampvuur",
+          "icoon": "minecraft:campfire",
+          "later": false,
+          "dingen": [
+            {
+              "id": "vuur_3698,65,-1236",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_karavaanrust",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3698,
+                65,
+                -1236
+              ]
+            },
+            {
+              "id": "vuur_4566,69,-622",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_saffraanweg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4566,
+                69,
+                -622
+              ]
+            }
+          ]
+        },
+        {
+          "id": "grenspaal",
+          "naam": "vadsrijk.voltooiing.cat.grenspaal",
+          "icoon": "minecraft:chiseled_polished_blackstone",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_grenspaal_saffraanweg",
+              "n": "vadsrijk.voltooiing.nl.nl_grenspaal_saffraanweg",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4415,
+                73,
+                -683
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plekje",
+          "naam": "vadsrijk.voltooiing.cat.plekje",
+          "icoon": "minecraft:oak_sign",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_karavaanrust",
+              "n": "vadsrijk.voltooiing.nl.nl_karavaanrust",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3693,
+                65,
+                -1231
+              ]
+            },
+            {
+              "id": "nl_pluimguhstal",
+              "n": "vadsrijk.voltooiing.nl.nl_pluimguhstal",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3651,
+                66,
+                -1300
+              ]
+            },
+            {
+              "id": "nl_brugwachter",
+              "n": "vadsrijk.voltooiing.nl.nl_brugwachter",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3890,
+                66,
+                -1361
+              ]
+            },
+            {
+              "id": "nl_wegwijzer_kruispunt",
+              "n": "vadsrijk.voltooiing.nl.nl_wegwijzer_kruispunt",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3862,
+                65,
+                -1314
+              ]
+            },
+            {
+              "id": "nl_wegwijzer_saffraan",
+              "n": "vadsrijk.voltooiing.nl.nl_wegwijzer_saffraan",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4322,
+                73,
+                -725
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone7",
+      "naam": "vadsrijk.voltooiing.zone.zone7",
+      "categorieen": [
+        {
+          "id": "hoofd",
+          "naam": "vadsrijk.voltooiing.cat.hoofd",
+          "icoon": "minecraft:writable_book",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_hq01_ophaalbrug",
+              "n": "vadsrijk.npc.q.z7_hq01_ophaalbrug.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.verhaal",
+              "ha": "",
+              "geheim": true
+            },
+            {
+              "id": "z7_hq02_stille_bevel",
+              "n": "vadsrijk.npc.q.z7_hq02_stille_bevel.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.verhaal",
+              "ha": "",
+              "geheim": true
+            },
+            {
+              "id": "z7_hq03_raderstation",
+              "n": "vadsrijk.npc.q.z7_hq03_raderstation.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.verhaal",
+              "ha": "",
+              "geheim": true
+            },
+            {
+              "id": "z7_hq04_hart",
+              "n": "vadsrijk.npc.q.z7_hq04_hart.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.verhaal",
+              "ha": "",
+              "geheim": true
+            },
+            {
+              "id": "z7_hq05_wijstoren",
+              "n": "vadsrijk.npc.q.z7_hq05_wijstoren.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.verhaal",
+              "ha": "",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "zij",
+          "naam": "vadsrijk.voltooiing.cat.zij",
+          "icoon": "minecraft:paper",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_amb1_koude_oven",
+              "n": "vadsrijk.npc.q.z7_amb1_koude_oven.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_gietmeester",
+              "geheim": true
+            },
+            {
+              "id": "z7_amb2_messing",
+              "n": "vadsrijk.npc.q.z7_amb2_messing.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_gietmeester",
+              "geheim": true
+            },
+            {
+              "id": "z7_amb3_laatste_klok",
+              "n": "vadsrijk.npc.q.z7_amb3_laatste_klok.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_gietmeester",
+              "geheim": true
+            },
+            {
+              "id": "z7_hav1_sluis",
+              "n": "vadsrijk.npc.q.z7_hav1_sluis.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_peddel",
+              "geheim": true
+            },
+            {
+              "id": "z7_hav2_kranen",
+              "n": "vadsrijk.npc.q.z7_hav2_kranen.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_peddel",
+              "geheim": true
+            },
+            {
+              "id": "z7_hav3_ronkie",
+              "n": "vadsrijk.npc.q.z7_hav3_ronkie.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_peddel",
+              "geheim": true
+            },
+            {
+              "id": "z7_uit1_vonken",
+              "n": "vadsrijk.npc.q.z7_uit1_vonken.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_piepklep",
+              "geheim": true
+            },
+            {
+              "id": "z7_uit2_zeppelinwrak",
+              "n": "vadsrijk.npc.q.z7_uit2_zeppelinwrak.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_piepklep",
+              "geheim": true
+            },
+            {
+              "id": "z7_uit3_prototype",
+              "n": "vadsrijk.npc.q.z7_uit3_prototype.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_piepklep",
+              "geheim": true
+            },
+            {
+              "id": "z7_uit4_spoelen",
+              "n": "vadsrijk.npc.q.z7_uit4_spoelen.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_piepklep",
+              "geheim": true
+            },
+            {
+              "id": "z7_sta1_brieven",
+              "n": "vadsrijk.npc.q.z7_sta1_brieven.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_buisje",
+              "geheim": true
+            },
+            {
+              "id": "z7_sta2_grauwe_brief",
+              "n": "vadsrijk.npc.q.z7_sta2_grauwe_brief.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_buisje",
+              "geheim": true
+            },
+            {
+              "id": "z7_sta3_wissels",
+              "n": "vadsrijk.npc.q.z7_sta3_wissels.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_buisje",
+              "geheim": true
+            },
+            {
+              "id": "z7_pla1_molens",
+              "n": "vadsrijk.npc.q.z7_pla1_molens.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_bougie",
+              "geheim": true
+            },
+            {
+              "id": "z7_pla2_oogsters",
+              "n": "vadsrijk.npc.q.z7_pla2_oogsters.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_bougie",
+              "geheim": true
+            },
+            {
+              "id": "z7_pla3_schuur",
+              "n": "vadsrijk.npc.q.z7_pla3_schuur.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_bougie",
+              "geheim": true
+            },
+            {
+              "id": "z7_pla4_draden",
+              "n": "vadsrijk.npc.q.z7_pla4_draden.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_bougie",
+              "geheim": true
+            },
+            {
+              "id": "z7_s01_koekjes",
+              "n": "vadsrijk.npc.q.z7_s01_koekjes.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_kruimelwiel",
+              "geheim": true
+            },
+            {
+              "id": "z7_s02_hoeden",
+              "n": "vadsrijk.npc.q.z7_s02_hoeden.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_hoge_pet",
+              "geheim": true
+            },
+            {
+              "id": "z7_s03_posters",
+              "n": "vadsrijk.npc.q.z7_s03_posters.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_roetje",
+              "geheim": true
+            },
+            {
+              "id": "z7_s04_dakterras",
+              "n": "vadsrijk.npc.q.z7_s04_dakterras.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_roetje",
+              "geheim": true
+            },
+            {
+              "id": "z7_s05_mo",
+              "n": "vadsrijk.npc.q.z7_s05_mo.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_mo",
+              "geheim": true
+            },
+            {
+              "id": "z7_s06_kopermijn",
+              "n": "vadsrijk.npc.q.z7_s06_kopermijn.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_kopergraaf",
+              "geheim": true
+            },
+            {
+              "id": "z7_s07_eerste_guhrad",
+              "n": "vadsrijk.npc.q.z7_s07_eerste_guhrad.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_kopergraaf",
+              "geheim": true
+            },
+            {
+              "id": "z7_s08_stoomwals",
+              "n": "vadsrijk.npc.q.z7_s08_stoomwals.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_veertje",
+              "geheim": true
+            },
+            {
+              "id": "z7_s09_vonkenkoningin",
+              "n": "vadsrijk.npc.q.z7_s09_vonkenkoningin.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_bliksem",
+              "geheim": true
+            },
+            {
+              "id": "z7_s10_vadsschip",
+              "n": "vadsrijk.npc.q.z7_s10_vadsschip.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z7_boegbeeld",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "geheim",
+          "naam": "vadsrijk.voltooiing.cat.geheim",
+          "icoon": "minecraft:chest",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_schatten_taarttoren",
+              "n": "vadsrijk.z7verhaal.schat.naam.taarttoren",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3938,
+                64,
+                -1972
+              ]
+            },
+            {
+              "id": "z7_schatten_tweelingtorens",
+              "n": "vadsrijk.z7verhaal.schat.naam.tweelingtorens",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3690,
+                64,
+                -1899
+              ]
+            },
+            {
+              "id": "z7_schatten_vuurtoren",
+              "n": "vadsrijk.z7verhaal.schat.naam.vuurtoren",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_land",
+              "geheim": true,
+              "pos": [
+                3841,
+                64,
+                -2478
+              ]
+            },
+            {
+              "id": "z7_brieven_piepklep",
+              "n": "vadsrijk.z7verhaal.brief.naam.piepklep",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_proefveld",
+              "geheim": true,
+              "pos": [
+                4275,
+                65,
+                -2326
+              ]
+            },
+            {
+              "id": "z7_brieven_buispost",
+              "n": "vadsrijk.z7verhaal.brief.naam.buispost",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3882,
+                85,
+                -1738
+              ]
+            },
+            {
+              "id": "z7_eerste_guhrad",
+              "n": "vadsrijk.z7verhaal.geheim.eerste_guhrad",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_kopermijn",
+              "geheim": true,
+              "pos": [
+                3690,
+                52,
+                -2422
+              ]
+            }
+          ]
+        },
+        {
+          "id": "knuffel",
+          "naam": "vadsrijk.voltooiing.cat.knuffel",
+          "icoon": "minecraft:pink_wool",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_knuffels_knuffel_1",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_1",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3869,
+                64,
+                -1746
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_2",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_2",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3739,
+                64,
+                -1698
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_3",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_3",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3984,
+                64,
+                -2078
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_4",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_4",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_hoeves",
+              "geheim": true,
+              "pos": [
+                4134,
+                66,
+                -2109
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_5",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_5",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_proefveld",
+              "geheim": true,
+              "pos": [
+                4280,
+                64,
+                -2322
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_6",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_6",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_kopermijn",
+              "geheim": true,
+              "pos": [
+                3685,
+                64,
+                -2382
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_7",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_7",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_land",
+              "geheim": true,
+              "pos": [
+                3865,
+                64,
+                -2453
+              ]
+            },
+            {
+              "id": "z7_knuffels_knuffel_8",
+              "n": "vadsrijk.z7verhaal.knuffel.knuffel_8",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3681,
+                64,
+                -1903
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baas",
+          "naam": "vadsrijk.voltooiing.cat.baas",
+          "icoon": "guhs:vr_kussenzwaard",
+          "later": false,
+          "dingen": [
+            {
+              "id": "baas_stoomwals",
+              "n": "vadsrijk.z7verhaal.baas.stoomwals",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.baas",
+              "ha": "vadsrijk.kern.gebied.z7_hoeves",
+              "geheim": false
+            },
+            {
+              "id": "baas_vonkenkoningin",
+              "n": "vadsrijk.z7verhaal.baas.vonkenkoningin",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.baas",
+              "ha": "vadsrijk.kern.gebied.z7_proefveld",
+              "geheim": false
+            },
+            {
+              "id": "baas_boorkop",
+              "n": "vadsrijk.z7verhaal.baas.boorkop",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.baas",
+              "ha": "vadsrijk.kern.gebied.z7_kopermijn",
+              "geheim": false
+            },
+            {
+              "id": "baas_grote_demper",
+              "n": "vadsrijk.z7verhaal.baas.grote_demper",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.baas",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": false
+            },
+            {
+              "id": "baas_wijsneus",
+              "n": "vadsrijk.z7verhaal.baas.wijsneus",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.baas",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "uitkijk",
+          "naam": "vadsrijk.voltooiing.cat.uitkijk",
+          "icoon": "minecraft:spyglass",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_uitkijk_centrale",
+              "n": "vadsrijk.wereld.uitkijk.z7_uitkijk_centrale",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.uitkijk",
+              "ha": "vadsrijk.kern.gebied.z7_vadswatt",
+              "geheim": true,
+              "pos": [
+                3842,
+                149,
+                -1956
+              ]
+            },
+            {
+              "id": "z7_uitkijk_zuidoever",
+              "n": "vadsrijk.wereld.uitkijk.z7_uitkijk_zuidoever",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.uitkijk",
+              "ha": "vadsrijk.kern.gebied.z7_zijdeoever",
+              "geheim": true,
+              "pos": [
+                3770,
+                64,
+                -1620
+              ]
+            },
+            {
+              "id": "z7_uitkijk_weerheuvel",
+              "n": "vadsrijk.wereld.uitkijk.z7_uitkijk_weerheuvel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.uitkijk",
+              "ha": "vadsrijk.kern.gebied.z7_land",
+              "geheim": true,
+              "pos": [
+                4043,
+                108,
+                -2307
+              ]
+            },
+            {
+              "id": "z7_uitkijk_vuurtoren",
+              "n": "vadsrijk.wereld.uitkijk.z7_uitkijk_vuurtoren",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.uitkijk",
+              "ha": "vadsrijk.kern.gebied.z7_land",
+              "geheim": true,
+              "pos": [
+                3845,
+                108,
+                -2487
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kampvuur",
+          "naam": "vadsrijk.voltooiing.cat.kampvuur",
+          "icoon": "minecraft:campfire",
+          "later": false,
+          "dingen": [
+            {
+              "id": "vuur_3825,64,-1720",
+              "n": "vadsrijk.voltooiing.kampvuur.naam",
+              "na": "vadsrijk.kern.gebied.z7_vadswatt#1",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3825,
+                64,
+                -1720
+              ]
+            },
+            {
+              "id": "vuur_3779,64,-1620",
+              "n": "vadsrijk.voltooiing.kampvuur.naam",
+              "na": "vadsrijk.kern.gebied.z7_zijdeoever#1",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3779,
+                64,
+                -1620
+              ]
+            },
+            {
+              "id": "vuur_4101,65,-2106",
+              "n": "vadsrijk.voltooiing.kampvuur.naam",
+              "na": "vadsrijk.kern.gebied.z7_hoeves#1",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4101,
+                65,
+                -2106
+              ]
+            },
+            {
+              "id": "vuur_3909,79,-2420",
+              "n": "vadsrijk.voltooiing.kampvuur.naam",
+              "na": "vadsrijk.kern.gebied.z7_land#1",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3909,
+                79,
+                -2420
+              ]
+            },
+            {
+              "id": "vuur_4319,64,-1860",
+              "n": "vadsrijk.voltooiing.kampvuur.naam",
+              "na": "vadsrijk.kern.gebied.z7_land#2",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4319,
+                64,
+                -1860
+              ]
+            }
+          ]
+        },
+        {
+          "id": "huisdier",
+          "naam": "vadsrijk.voltooiing.cat.huisdier",
+          "icoon": "minecraft:lead",
+          "later": true,
+          "dingen": [
+            {
+              "id": "huisdier_tandwielslakje",
+              "n": "vadsrijk.huisdier.tandwielslakje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.tandwielslakje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_koperen_uiltje",
+              "n": "vadsrijk.huisdier.koperen_uiltje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.koperen_uiltje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_opwindmuisje",
+              "n": "vadsrijk.huisdier.opwindmuisje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.opwindmuisje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_stoomkikker",
+              "n": "vadsrijk.huisdier.stoomkikker.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.stoomkikker.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_dakduif",
+              "n": "vadsrijk.huisdier.dakduif.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.dakduif.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_roetkatje",
+              "n": "vadsrijk.huisdier.roetkatje.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.roetkatje.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_kanaaleend",
+              "n": "vadsrijk.huisdier.kanaaleend.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.kanaaleend.bron",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "huisdier_schoorsteenrat",
+              "n": "vadsrijk.huisdier.schoorsteenrat.naam",
+              "na": "",
+              "h": "vadsrijk.huisdier.schoorsteenrat.bron",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
+          "id": "rijdier",
+          "naam": "vadsrijk.voltooiing.cat.rijdier",
+          "icoon": "minecraft:saddle",
+          "later": true,
+          "dingen": [
+            {
+              "id": "rijdier_vadsfiets",
+              "n": "vadsrijk.economie.rijdier.vadsfiets",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.vadsfiets",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_stoomstapper",
+              "n": "vadsrijk.economie.rijdier.stoomstapper",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.stoomstapper",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_stoompony",
+              "n": "vadsrijk.economie.rijdier.stoompony",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.stoompony",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "rijdier_tandwielspin",
+              "n": "vadsrijk.economie.rijdier.tandwielspin",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.rijdier.tandwielspin",
+              "ha": "",
+              "geheim": false
+            }
+          ]
+        },
+        {
+          "id": "gebieden",
+          "naam": "vadsrijk.voltooiing.cat.gebieden",
+          "icoon": "minecraft:map",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_vadswatt",
+              "n": "vadsrijk.kern.gebied.z7_vadswatt",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3850,
+                64,
+                -1931
+              ]
+            },
+            {
+              "id": "z7_zijdeoever",
+              "n": "vadsrijk.kern.gebied.z7_zijdeoever",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3999,
+                64,
+                -1635
+              ]
+            },
+            {
+              "id": "z7_hoeves",
+              "n": "vadsrijk.kern.gebied.z7_hoeves",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4160,
+                64,
+                -2155
+              ]
+            },
+            {
+              "id": "z7_kopermijn",
+              "n": "vadsrijk.kern.gebied.z7_kopermijn",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3710,
+                64,
+                -2380
+              ]
+            },
+            {
+              "id": "z7_proefveld",
+              "n": "vadsrijk.kern.gebied.z7_proefveld",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4225,
+                64,
+                -2305
+              ]
+            },
+            {
+              "id": "z7_land",
+              "n": "vadsrijk.kern.gebied.z7_land",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3999,
+                64,
+                -2048
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone7_niemandsland",
+      "naam": "vadsrijk.voltooiing.zone.zone7_niemandsland",
+      "categorieen": [
+        {
+          "id": "zij",
+          "naam": "vadsrijk.voltooiing.cat.zij",
+          "icoon": "minecraft:paper",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_nl_dobber",
+              "n": "vadsrijk.npc.q.z7_nl_dobber.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_visser",
+              "geheim": true
+            },
+            {
+              "id": "z7_nl_picknick",
+              "n": "vadsrijk.npc.q.z7_nl_picknick.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.nl_slaper",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "kampvuur",
+          "naam": "vadsrijk.voltooiing.cat.kampvuur",
+          "icoon": "minecraft:campfire",
+          "later": false,
+          "dingen": [
+            {
+              "id": "vuur_4729,78,-2020",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_oostweg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4729,
+                78,
+                -2020
+              ]
+            },
+            {
+              "id": "vuur_4572,70,-2706",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_noordweg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4572,
+                70,
+                -2706
+              ]
+            }
+          ]
+        },
+        {
+          "id": "knuffel",
+          "naam": "vadsrijk.voltooiing.cat.knuffel",
+          "icoon": "minecraft:pink_wool",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_knuffels_knuffel_kar",
+              "n": "vadsrijk.nlleven.knuffel.knuffel_kar",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.ergens",
+              "ha": "vadsrijk.voltooiing.niemandsland.het",
+              "geheim": true,
+              "pos": [
+                4297,
+                69,
+                -1426
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plekje",
+          "naam": "vadsrijk.voltooiing.cat.plekje",
+          "icoon": "minecraft:oak_sign",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_uitzichtbank",
+              "n": "vadsrijk.voltooiing.nl.nl_uitzichtbank",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3819,
+                65,
+                -1400
+              ]
+            },
+            {
+              "id": "nl_vissersplek",
+              "n": "vadsrijk.voltooiing.nl.nl_vissersplek",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4008,
+                65,
+                -1434
+              ]
+            },
+            {
+              "id": "nl_bloemenweide",
+              "n": "vadsrijk.voltooiing.nl.nl_bloemenweide",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                3760,
+                66,
+                -1505
+              ]
+            },
+            {
+              "id": "nl_omgevallen_kar",
+              "n": "vadsrijk.voltooiing.nl.nl_omgevallen_kar",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4294,
+                69,
+                -1428
+              ]
+            },
+            {
+              "id": "nl_picknickplek",
+              "n": "vadsrijk.voltooiing.nl.nl_picknickplek",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4597,
+                71,
+                -1920
               ]
             }
           ]
@@ -39331,6 +45969,238 @@
               "h": "vadsrijk.ambacht.boek.hint.plek",
               "ha": "vadsrijk.ambacht.soort.korf",
               "geheim": false
+            },
+            {
+              "id": "nl_vis_brug",
+              "n": "vadsrijk.ambacht.groep.nl_vis_brug",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "nl_pluk_uitkijk",
+              "n": "vadsrijk.ambacht.groep.nl_pluk_uitkijk",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "nl_mijn_steenheuvel",
+              "n": "vadsrijk.ambacht.groep.nl_mijn_steenheuvel",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.erts",
+              "geheim": false
+            },
+            {
+              "id": "nl_korf_uitkijk",
+              "n": "vadsrijk.ambacht.groep.nl_korf_uitkijk",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.korf",
+              "geheim": false
+            }
+          ]
+        },
+        {
+          "id": "plekken_7",
+          "naam": "vadsrijk.ambacht.boek.cat.plekken.7",
+          "icoon": "minecraft:string",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z7_mijn_kopermijn",
+              "n": "vadsrijk.ambacht.groep.z7_mijn_kopermijn",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.erts",
+              "geheim": false
+            },
+            {
+              "id": "z7_mijn_mijnkamer",
+              "n": "vadsrijk.ambacht.groep.z7_mijn_mijnkamer",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.erts",
+              "geheim": false
+            },
+            {
+              "id": "z7_mijn_weerheuvel",
+              "n": "vadsrijk.ambacht.groep.z7_mijn_weerheuvel",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.erts",
+              "geheim": false
+            },
+            {
+              "id": "z7_mijn_proefveld",
+              "n": "vadsrijk.ambacht.groep.z7_mijn_proefveld",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.erts",
+              "geheim": false
+            },
+            {
+              "id": "z7_hout_wortelhoeve",
+              "n": "vadsrijk.ambacht.groep.z7_hout_wortelhoeve",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.hout",
+              "geheim": false
+            },
+            {
+              "id": "z7_hout_windpark",
+              "n": "vadsrijk.ambacht.groep.z7_hout_windpark",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.hout",
+              "geheim": false
+            },
+            {
+              "id": "z7_hout_noordweg",
+              "n": "vadsrijk.ambacht.groep.z7_hout_noordweg",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.hout",
+              "geheim": false
+            },
+            {
+              "id": "z7_pluk_hoogkas",
+              "n": "vadsrijk.ambacht.groep.z7_pluk_hoogkas",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "z7_pluk_bloemenhof",
+              "n": "vadsrijk.ambacht.groep.z7_pluk_bloemenhof",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "z7_pluk_pluishoeve",
+              "n": "vadsrijk.ambacht.groep.z7_pluk_pluishoeve",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "z7_pluk_proeftuin",
+              "n": "vadsrijk.ambacht.groep.z7_pluk_proeftuin",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "z7_vis_binnenhaven",
+              "n": "vadsrijk.ambacht.groep.z7_vis_binnenhaven",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "z7_vis_sluis",
+              "n": "vadsrijk.ambacht.groep.z7_vis_sluis",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "z7_vis_noordhaven",
+              "n": "vadsrijk.ambacht.groep.z7_vis_noordhaven",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "z7_vis_gracht",
+              "n": "vadsrijk.ambacht.groep.z7_vis_gracht",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "z7_vis_reservoir",
+              "n": "vadsrijk.ambacht.groep.z7_vis_reservoir",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "z7_korf_daktuinen",
+              "n": "vadsrijk.ambacht.groep.z7_korf_daktuinen",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.korf",
+              "geheim": false
+            },
+            {
+              "id": "z7_korf_molens",
+              "n": "vadsrijk.ambacht.groep.z7_korf_molens",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.korf",
+              "geheim": false
+            },
+            {
+              "id": "nl_vis_vissersplek",
+              "n": "vadsrijk.ambacht.groep.nl_vis_vissersplek",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "nl_vis_rivierbocht",
+              "n": "vadsrijk.ambacht.groep.nl_vis_rivierbocht",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "nl_vis_kar",
+              "n": "vadsrijk.ambacht.groep.nl_vis_kar",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.vis",
+              "geheim": false
+            },
+            {
+              "id": "nl_pluk_bloemenweide",
+              "n": "vadsrijk.ambacht.groep.nl_pluk_bloemenweide",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.kruid",
+              "geheim": false
+            },
+            {
+              "id": "nl_hout_bosrand",
+              "n": "vadsrijk.ambacht.groep.nl_hout_bosrand",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.hout",
+              "geheim": false
+            },
+            {
+              "id": "nl_korf_bloemenweide",
+              "n": "vadsrijk.ambacht.groep.nl_korf_bloemenweide",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.plek",
+              "ha": "vadsrijk.ambacht.soort.korf",
+              "geheim": false
             }
           ]
         },
@@ -39483,6 +46353,38 @@
               "h": "vadsrijk.ambacht.boek.hint.vis.regen",
               "ha": "vadsrijk.ambacht.tier.6",
               "geheim": false
+            },
+            {
+              "id": "koperbaars",
+              "n": "item.guhs.vr_amb_koperbaars",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.vis.altijd",
+              "ha": "vadsrijk.ambacht.tier.7",
+              "geheim": false
+            },
+            {
+              "id": "gloeipaling",
+              "n": "item.guhs.vr_amb_gloeipaling",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.vis.nacht",
+              "ha": "vadsrijk.ambacht.tier.7",
+              "geheim": false
+            },
+            {
+              "id": "stoommeerval",
+              "n": "item.guhs.vr_amb_stoommeerval",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.vis.regen",
+              "ha": "vadsrijk.ambacht.tier.7",
+              "geheim": false
+            },
+            {
+              "id": "tandwielkarper",
+              "n": "item.guhs.vr_amb_tandwielkarper",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.vis.top",
+              "ha": "vadsrijk.ambacht.tier.7",
+              "geheim": false
             }
           ]
         },
@@ -39559,6 +46461,22 @@
             {
               "id": "saffraanhoning",
               "n": "item.guhs.vr_amb_saffraanhoning",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.honing",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "dakhoning",
+              "n": "item.guhs.vr_amb_dakhoning",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.honing",
+              "ha": "",
+              "geheim": false
+            },
+            {
+              "id": "molenhoning",
+              "n": "item.guhs.vr_amb_molenhoning",
               "na": "",
               "h": "vadsrijk.ambacht.boek.hint.honing",
               "ha": "",
@@ -40165,6 +47083,78 @@
               "geheim": false
             },
             {
+              "id": "ring_t7",
+              "n": "vadsrijk.ambacht.recept.ring_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "ketting_t7",
+              "n": "vadsrijk.ambacht.recept.ketting_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "oorbel_t7",
+              "n": "vadsrijk.ambacht.recept.oorbel_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "armband_t7",
+              "n": "vadsrijk.ambacht.recept.armband_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "meester_ring_t7",
+              "n": "vadsrijk.ambacht.recept.meester_ring_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "meester_ketting_t7",
+              "n": "vadsrijk.ambacht.recept.meester_ketting_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "meester_oorbel_t7",
+              "n": "vadsrijk.ambacht.recept.meester_oorbel_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "meester_armband_t7",
+              "n": "vadsrijk.ambacht.recept.meester_armband_t7",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "kern_rader",
+              "n": "vadsrijk.ambacht.recept.kern_rader",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
               "id": "post_kokschort",
               "n": "vadsrijk.ambacht.recept.post_kokschort",
               "na": "",
@@ -40239,6 +47229,86 @@
             {
               "id": "post_vlieger",
               "n": "vadsrijk.ambacht.recept.post_vlieger",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_plukmandje",
+              "n": "vadsrijk.ambacht.recept.post_plukmandje",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_visvest",
+              "n": "vadsrijk.ambacht.recept.post_visvest",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_mijnoverall",
+              "n": "vadsrijk.ambacht.recept.post_mijnoverall",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_mijnzakdoek",
+              "n": "vadsrijk.ambacht.recept.post_mijnzakdoek",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_koksmuts",
+              "n": "vadsrijk.ambacht.recept.post_koksmuts",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_racebril",
+              "n": "vadsrijk.ambacht.recept.post_racebril",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_ballonbril",
+              "n": "vadsrijk.ambacht.recept.post_ballonbril",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_ballonpet",
+              "n": "vadsrijk.ambacht.recept.post_ballonpet",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_duikbril",
+              "n": "vadsrijk.ambacht.recept.post_duikbril",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "post_sterrencape",
+              "n": "vadsrijk.ambacht.recept.post_sterrencape",
               "na": "",
               "h": "vadsrijk.ambacht.boek.hint.recept",
               "ha": "vadsrijk.ambacht.naam.smeden",
@@ -40389,6 +47459,134 @@
               "geheim": false
             },
             {
+              "id": "dakmuntsoep",
+              "n": "vadsrijk.ambacht.recept.dakmuntsoep",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "stoom_vadsdrank",
+              "n": "vadsrijk.ambacht.recept.stoom_vadsdrank",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "ketelstoofpot",
+              "n": "vadsrijk.ambacht.recept.ketelstoofpot",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "stoom_energiedrank",
+              "n": "vadsrijk.ambacht.recept.stoom_energiedrank",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "raderfeestmaal",
+              "n": "vadsrijk.ambacht.recept.raderfeestmaal",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "vonkelixer",
+              "n": "vadsrijk.ambacht.recept.vonkelixer",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "koperbaarssoep",
+              "n": "vadsrijk.ambacht.recept.koperbaarssoep",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "muntsiroop",
+              "n": "vadsrijk.ambacht.recept.muntsiroop",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "gloeipalingspies",
+              "n": "vadsrijk.ambacht.recept.gloeipalingspies",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "machinistenhapje",
+              "n": "vadsrijk.ambacht.recept.machinistenhapje",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "vonkenthee",
+              "n": "vadsrijk.ambacht.recept.vonkenthee",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "vonkbloemsalade",
+              "n": "vadsrijk.ambacht.recept.vonkbloemsalade",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "koperlimonade",
+              "n": "vadsrijk.ambacht.recept.koperlimonade",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "ketelkarper",
+              "n": "vadsrijk.ambacht.recept.ketelkarper",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "vonkenfeestmaal",
+              "n": "vadsrijk.ambacht.recept.vonkenfeestmaal",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
+              "id": "topelixer",
+              "n": "vadsrijk.ambacht.recept.topelixer",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.koken",
+              "geheim": false
+            },
+            {
               "id": "tempelsleutel",
               "n": "vadsrijk.ambacht.recept.tempelsleutel",
               "na": "",
@@ -40431,6 +47629,14 @@
             {
               "id": "kompaskoord",
               "n": "vadsrijk.ambacht.recept.kompaskoord",
+              "na": "",
+              "h": "vadsrijk.ambacht.boek.hint.recept",
+              "ha": "vadsrijk.ambacht.naam.smeden",
+              "geheim": false
+            },
+            {
+              "id": "raderkoppeling",
+              "n": "vadsrijk.ambacht.recept.raderkoppeling",
               "na": "",
               "h": "vadsrijk.ambacht.boek.hint.recept",
               "ha": "vadsrijk.ambacht.naam.smeden",
