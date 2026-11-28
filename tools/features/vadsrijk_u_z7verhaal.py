@@ -1005,14 +1005,15 @@ Q("z7_s10_vadsschip", "zij", "z7_boegbeeld", "Het Vadsschip",
 
 # ===== quest xp ==================================================================================================================
 # Zone 7 "Vadswatt" (lv 62-70; VASTELAND_REVAMP Ronde 18 + "Correctie levelplafond"): a player comes from the Zijdeland at ~66
-# (main only) to ~69.5 (with side quests). Target: the main line alone ends at ~69-70 before the raid (lv 70), everything
-# (main + ward chains + side + field bosses + the cave run) at ~72-73, never a rush to 100 (5-6 choice zones follow). Computed
-# with tools/vadsrijk/xpbalans.py (ZONES[7]); the xp curve above 66 is Levels.xpVoor (x (1 + 0.05 (l - 66))).
-HOOFD_XP = {HQ[0]: 30000, HQ[1]: 32000, HQ[2]: 34000, HQ[3]: 38000, HQ[4]: 36000}
-ZIJ_XP = 2600        # a ward/side quest step (~3 % of a level around 68)
-ZIJ_FINALE_XP = 3800  # the last step of a ward chain (the puzzle)
-RIJDIER_XP = 3500
-BAAS_ZIJ_XP = 5200   # field bosses, the cave run, the first Guhrad
+# (main only). Target: from there the main line alone ends at ~69.5 before the raid (lv 70), everything (main + ward chains +
+# side + field bosses + the cave run) at ~72.5, never a rush to 100 (5-6 choice zones follow). Computed with
+# tools/vadsrijk/xpbalans.py (ZONES[7], row "keten", 2 kills on the way: A 66.0 -> ~69.6); the xp curve above 66 is
+# Levels.xpVoor (x (1 + 0.05 (l - 66))).
+HOOFD_XP = {HQ[0]: 11000, HQ[1]: 12000, HQ[2]: 13000, HQ[3]: 15000, HQ[4]: 17000}   # (+ the quests' own kills and De Grote Demper)
+ZIJ_XP = 1000        # a ward/side quest step (their kills and the walk add about as much again)
+ZIJ_FINALE_XP = 1500  # the last step of a ward chain (the puzzle)
+RIJDIER_XP = 1400
+BAAS_ZIJ_XP = 2000   # field bosses, the cave run, the first Guhrad (the boss itself gives its own xp too)
 _FINALES = {"z7_amb3_laatste_klok", "z7_hav3_ronkie", "z7_uit4_spoelen", "z7_sta3_wissels", "z7_pla4_draden"}
 _BAAS_ZIJ = {"z7_s06_kopermijn", "z7_s07_eerste_guhrad", "z7_s08_stoomwals", "z7_s09_vonkenkoningin"}
 for _q in QUESTS:

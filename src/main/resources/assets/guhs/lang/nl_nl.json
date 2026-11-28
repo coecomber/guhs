@@ -50314,5 +50314,11 @@
   "vadsrijk.npc.gids.z7_steden.titel": "Diensten in Vadswatt",
   "vadsrijk.npc.gids.z7_steden.tekst": "Op het Centraleplein staan een Kwartiermeester (naar het Knuffelkwartier) en Hoofdingenieur Tandje. In de Overdekte Markt vind je een winkel, het veilinghuis en een juwelier; de smid staat op het Gietersplein, de bank naast het stadhuis en de stal op het Poortplein. Leermeesters staan bij de gieterij, het Hoedenplein, de bakkerij, de Academie en het Bloemenhof.",
   "vadsrijk.npc.gids.z7_wijstoren.titel": "De Wijstoren",
-  "vadsrijk.npc.gids.z7_wijstoren.tekst": "Aan het eind van 'De Stille Stad' sluit Kanselier Wijsneus zich op in De Wijstoren. Het verhaal van Vadswatt is dan af. De toren zelf is een raid voor 1 tot 10 spelers: de raid van de stilte."
+  "vadsrijk.npc.gids.z7_wijstoren.tekst": "Aan het eind van 'De Stille Stad' sluit Kanselier Wijsneus zich op in De Wijstoren. Het verhaal van Vadswatt is dan af. De toren zelf is een raid voor 1 tot 10 spelers: de raid van de stilte.",
+  "block.guhs.vadsrijk_trofee_zone7": "Koperen Guhradje",
+  "block.guhs.vadsrijk_trofee_zone7.lore": "Beloning: Zone 7 van Het Vadsrijk uitgespeeld",
+  "block.guhs.vadsrijk_trofee_raid7": "Omroeptoetertje",
+  "block.guhs.vadsrijk_trofee_raid7.lore": "Beloning: De Wijstoren van Het Vadsrijk verslagen",
+  "block.guhs.vadsrijk_trofee_geheim7": "Geheimpjesdoosje van zone 7",
+  "block.guhs.vadsrijk_trofee_geheim7.lore": "Beloning: alle geheimpjes van zone 7 van Het Vadsrijk gevonden"
 }

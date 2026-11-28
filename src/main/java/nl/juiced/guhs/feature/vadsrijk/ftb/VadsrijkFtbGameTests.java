@@ -60,7 +60,7 @@ import nl.juiced.guhs.world.ModDimensions;
 public class VadsrijkFtbGameTests {
     private static final String BATCH = "vadsrijk_ftb";
     static final Map<Integer, String> EIND = Map.of(1, "hq12_schaduw", 2, "z2_hq12_hartsplinter", 3, "z3_hq15_hoogvads",
-            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase");
+            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase", 7, "z7_hq05_wijstoren");
 
     private static ServerPlayer speler(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -75,7 +75,7 @@ public class VadsrijkFtbGameTests {
     /** The last main quest of each zone is what tools/features/vadsrijk_y_ftb.py (EIND) and the wiki say. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void eindQuestPerZone(GameTestHelper helper) {
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= VrFtb.ZONES; z++) {
             String e = VrFtb.eindQuest(z);
             helper.assertTrue(EIND.get(z).equals(e), "zone " + z + ": last main quest " + EIND.get(z) + ", found " + e);
             helper.assertTrue(Quests.van(e) != null && Quests.van(e).hoofd(), "it is a main quest: " + e);
@@ -276,7 +276,7 @@ public class VadsrijkFtbGameTests {
     public static void decoBlokken(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
         JsonObject nl = lang("nl_nl");
-        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 14 && VrFtbRegistry.ITEMS_PER_ID.size() == 14, "14 trophies");
+        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 17 && VrFtbRegistry.ITEMS_PER_ID.size() == 17, "17 trophies (Z7-verhaal: + zone 7, raid 7, secrets 7)");
         ServerLevel vr = Vadsrijk.level(helper.getLevel().getServer());
         int x = 0;
         for (Map.Entry<String, DeferredBlock<TrofeeBlock>> e : VrFtbRegistry.TROFEEEN.entrySet()) {
@@ -335,9 +335,9 @@ public class VadsrijkFtbGameTests {
             helper.assertTrue(h.contains("guhs:" + id), "the reward " + id + " is in the chapter");
         }
         int invisible = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?invisible\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(invisible == 5, "five gate quests stay invisible until their zone opens: " + invisible);
+        helper.assertTrue(invisible == 6, "six gate quests stay invisible until their zone opens: " + invisible);
         int verborgen = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?hide_until_deps_complete\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(verborgen == 11, "11 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
+        helper.assertTrue(verborgen == 14, "14 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
         helper.succeed();
     }
 

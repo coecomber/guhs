@@ -59,8 +59,10 @@ public final class VrFtbRegistry {
         trofee("zone4", MapColor.COLOR_ORANGE, SoundType.WOOL, 13, 5, 15);
         trofee("zone5", MapColor.QUARTZ, SoundType.GLASS, 6, 2, 15.5);
         trofee("zone6", MapColor.SAND, SoundType.STONE, 10, 4, 16);
+        trofee("zone7", MapColor.COLOR_ORANGE, SoundType.COPPER, 7, 2, 15);   // Z7-verhaal
         trofee("raid", MapColor.GOLD, SoundType.METAL, 4, 2.5, 13.5);
-        for (int z = 1; z <= 6; z++) {
+        trofee("raid7", MapColor.GOLD, SoundType.COPPER, 5, 4, 14);   // Z7-verhaal: De Wijstoren
+        for (int z = 1; z <= VrFtb.ZONES; z++) {
             trofee("geheim" + z, MapColor.WOOD, SoundType.WOOD, 0, 3.5, 8);
         }
     }
@@ -145,7 +147,7 @@ public final class VrFtbRegistry {
                     }
                     return 1;
                 }))
-                .then(Commands.literal("zone").then(Commands.argument("n", IntegerArgumentType.integer(1, 6)).executes(c -> {
+                .then(Commands.literal("zone").then(Commands.argument("n", IntegerArgumentType.integer(1, VrFtb.ZONES)).executes(c -> {
                     int z = IntegerArgumentType.getInteger(c, "n");
                     String eind = VrFtb.eindQuest(z);
                     c.getSource().sendSuccess(() -> Component.literal("Zone " + z + ": laatste hoofdquest = " + eind
@@ -159,13 +161,14 @@ public final class VrFtbRegistry {
         List<String> regels = new ArrayList<>();
         regels.add("FTB Vadsrijk (" + p.getName().getString() + "), claimen hier: " + (FtbClaimRegel.magClaimen(p) ? "ja" : "NEE (Vadsrijk)"));
         regels.add(" rekruut (" + VrFtb.REKRUUT_QUEST + "): " + (VrFtb.heeft(p, "vr_ftb_rekruut") ? "af" : VrFtb.rekruut(p) ? "klaar, nog niet afgevinkt" : "nog niet"));
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= VrFtb.ZONES; z++) {
             int[] g = VrFtb.geheimen(p, z);
             regels.add(" zone " + z + " (" + VrFtb.eindQuest(z) + "): " + (VrFtb.heeft(p, "vr_ftb_zone" + z) ? "af" : "nog niet")
                     + " · geheimpjes " + g[0] + "/" + g[1] + (VrFtb.heeft(p, "vr_ftb_geheimen" + z) ? " af" : "")
                     + (z >= 2 ? " · poort " + (VrFtb.heeft(p, "vr_ftb_poort" + z) ? "open" : "dicht") : ""));
         }
         regels.add(" raid: " + (VrFtb.heeft(p, "vr_ftb_raid") ? "af" : VrFtb.raidKlaar(p) ? "klaar, nog niet afgevinkt" : "nog niet"));
+        regels.add(" raid zone 7: " + (VrFtb.heeft(p, "vr_ftb_raid7") ? "af" : VrFtb.raid7Klaar(p) ? "klaar, nog niet afgevinkt" : "nog niet"));
         for (String r : regels) {
             c.getSource().sendSuccess(() -> Component.literal(r), false);
         }

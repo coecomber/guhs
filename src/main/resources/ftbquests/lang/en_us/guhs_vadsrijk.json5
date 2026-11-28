@@ -45,6 +45,11 @@
   "quest.4755486CD97DA562.quest_desc": [
     "The Snuggle Order now also flies to &dThe Silklands&r. The quests of zone 6 are in this chapter now.",
   ],
+  "task.475548615917A428.title": "Zone 7 is open",
+  "quest.475548C63982C5F9.title": "Zone 7 is open!",
+  "quest.475548C63982C5F9.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dVadswatt&r. De quests van zone 7 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 completed",
   "quest.475548E2FE540C4D.title": "Zone 1 Completed",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -87,12 +92,26 @@
     "",
     "&7Reward: a showpiece for your own world. You claim it at home, in the Guhmension or the normal world; inside The Chonkdom itself you can't.",
   ],
+  "task.4755489DC9138370.title": "Zone 7 uitgespeeld",
+  "quest.475548A37A4A5742.title": "Zone 7 uitgespeeld",
+  "quest.475548A37A4A5742.quest_desc": [
+    "Speel het verhaal van &dVadswatt&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
   "task.4755487987156EB0.title": "The Tower defeated",
   "quest.475548C298F61A92.title": "The Stardousing Tower Defeated",
   "quest.475548C298F61A92.quest_desc": [
     "Climb to the top of &dthe Stardousing Tower&r with your group, the raid of zone 6, and cheer up &dDuchess Ringaling&r. The first time counts. Any character and any mode counts: once is enough.",
     "",
     "&7Reward: a showpiece for your own world. You claim it at home, in the Guhmension or the normal world; inside The Chonkdom itself you can't.",
+  ],
+  "task.475548EBBCD34E8A.title": "De Wijstoren verslagen",
+  "quest.475548F8490D5504.title": "De Wijstoren verslagen",
+  "quest.475548F8490D5504.quest_desc": [
+    "Klim met je groep (of heel dapper alleen) De Wijstoren in, de raid van zone 7, en vrolijk &dKanselier Wijsneus&r op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
   "task.4755489DA6B6D04B.title": "Little secrets of zone 1",
   "quest.475548B8A404DCB1.title": "Every Little Secret of Zone 1",
@@ -135,5 +154,12 @@
     "Find every secret, lost snuggly and puzzle in &dThe Silklands&r. Your &dExploration Book&r (B) keeps track of what you're still missing. Any character and any mode counts: once is enough.",
     "",
     "&7Reward: a showpiece for your own world. You claim it at home, in the Guhmension or the normal world; inside The Chonkdom itself you can't.",
+  ],
+  "task.47554867F370D225.title": "Geheimpjes van zone 7",
+  "quest.475548D5EB951FEC.title": "Alle geheimpjes van zone 7",
+  "quest.475548D5EB951FEC.quest_desc": [
+    "Vind in &dVadswatt&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
 }
