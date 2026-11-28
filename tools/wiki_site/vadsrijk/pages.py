@@ -151,7 +151,9 @@ class Bouwer:
         r = "../" * path.count("/")
         nav = "".join(f'<a href="{r}{u}"{" aria-current=page" if u == actief else ""}>{t(en, nl)}</a>' for u, en, nl in self.NAV)
         zonesel = ('<label class="zoneslot" title="Spoilers"><span>' + t("Show up to", "Toon tot") + '</span><select id="zonetot" aria-label="Spoilers">'
-                   + "".join(f'<option value="{z["nr"]}">{t("tutorial + zone 1", "tutorial + zone 1") if z["nr"] == 1 else t("zone", "zone") + " " + str(z["nr"])}</option>' for z in self.d["zones"]) + "</select></label>")   # X-SITE: option 1 names the tutorial
+                   + "".join(f'<option value="{z["nr"]}">{t("tutorial + zone 1", "tutorial + zone 1") if z["nr"] == 1 else t("zone", "zone") + " " + str(z["nr"])}</option>' for z in self.d["zones"] if z["nr"] < stijl.CONTINENT)   # X-SITE: option 1 names the tutorial
+                   + (f'<option value="{stijl.CONTINENT_WAARDE}">Het continent</option>' if any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]) else "")   # 113-wiki: one step for the mainland
+                   + "</select></label>")
         tools = ('<div class="tools">' + zonesel + '<span class="seg" role="group" aria-label="Taal / Language"><button type="button" data-setlang="nl" '
                  'aria-pressed="true">NL</button><button type="button" data-setlang="en" aria-pressed="false">EN</button></span>'
                  '<button class="icon-btn" id="theme" type="button" aria-label="Thema">&#9790;</button></div>')
@@ -173,7 +175,7 @@ class Bouwer:
 {'<meta name="robots" content="noindex, nofollow">' if self.noindex else ''}
 <meta name="theme-color" content="#c2577f">
 <script>{EARLY_JS}</script>
-<script>try{{var z=sessionStorage.getItem('guhs-vr-zonetot');if(z&&/^[1-6]$/.test(z))document.documentElement.setAttribute('data-zonetot',z);}}catch(e){{}}</script>
+<script>try{{var z=sessionStorage.getItem('guhs-vr-zonetot');if(z&&/^[0-9]+$/.test(z)&&+z>={stijl.CONTINENT})z='{stijl.CONTINENT_WAARDE}';if(z&&/^([1-{stijl.CONTINENT - 1}]|{stijl.CONTINENT_WAARDE})$/.test(z))document.documentElement.setAttribute('data-zonetot',z);}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="{r}img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">

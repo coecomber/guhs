@@ -20,6 +20,7 @@ import os
 import re
 
 from .pages import ESC, t, p, spoiler, zbadge
+from . import stijl
 
 P = "ambachten/index.html"
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
@@ -364,7 +365,8 @@ class Gids:
         kop = f'<h3 id="{aid}-t{tier}">{self.band_kop(tier)}</h3>'
         if tier <= 1:
             return kop + inner
-        note = t(f"Tier {tier} is hidden by your spoiler setting (zone {tier}).", f"Tier {tier} is verborgen door je spoilerinstelling (zone {tier}).")
+        stap_en, stap_nl = (f"zone {tier}", f"zone {tier}") if tier < stijl.CONTINENT else ("Het continent", "Het continent")   # 113-wiki
+        note = t(f"Tier {tier} is hidden by your spoiler setting ({stap_en}).", f"Tier {tier} is verborgen door je spoilerinstelling ({stap_nl}).")
         return f'<div data-zone="{tier}">{kop}{inner}</div><div class="verstopt-zone" data-zone="{tier}">{note}</div>'
 
     # -- xp
