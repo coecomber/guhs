@@ -278,7 +278,7 @@ public class VadsrijkAmbachtVerhaalGameTests {
     @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 400)
     public static void zoneStappen(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
-        ZonePoortConfig.TEST = 6;
+        ZonePoortConfig.TEST = ZonePoort.MAX_ZONE;   // (Z7-verhaal: was 6; with quests_z7.json in the tree zone 7's steps need its gate open)
         try {
             for (AmbachtVerhaal.Keten k : AmbachtVerhaal.KETENS) {
                 if (k.id().equals("les") || !AmbachtVerhaal.zoneGeladen(k.zone())) {
