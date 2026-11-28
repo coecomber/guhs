@@ -134,7 +134,7 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             continentT = tickCount;
             continent = nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(this);
         }
-        return continent ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS : 0.0;
+        return continent ? soort().continentBonus() : 0.0;   // Slakkie: none (slow on purpose)
     }
 
     /** The jump velocity: the synced number, or the default for its level. */

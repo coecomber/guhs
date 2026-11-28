@@ -120,7 +120,12 @@ public enum RijdierSoort {
 
     /** Round 3: the same + the continent's flat +100 points ({@code indeling.Continent.RIJDIER_BONUS}) when {@code continent}. */
     public double snelheidOp(int level, boolean opWeg, boolean continent) {
-        return snelheidOp(level, opWeg) + (continent ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS : 0);
+        return snelheidOp(level, opWeg) + (continent ? continentBonus() : 0);
+    }
+
+    /** Round 3: the continent's flat +100 points for this mount; Slakkie is slow on purpose and gets none (user, 2026-11-28). */
+    public double continentBonus() {
+        return this == SLAKKIE ? 0.0 : nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS;
     }
     /** Z7-rijdieren: the Stoomstapper's step height (blocks). */
     public static final double HOOG_STAP = 3.0;

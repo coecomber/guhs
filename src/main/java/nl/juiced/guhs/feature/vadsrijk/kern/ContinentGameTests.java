@@ -38,6 +38,7 @@ public class ContinentGameTests {
             }
         }
         helper.assertTrue(gras > RijdierSoort.SLAKKIE.snelheid(1) && RijdierSoort.GUHWOLF.snelheidOp(1, false) == wolf, "Slakkie still the slowest; others the same everywhere");
+        helper.assertTrue(RijdierSoort.SLAKKIE.snelheidOp(1, false, true) == RijdierSoort.SLAKKIE.snelheidOp(1, false, false), "Slakkie gets no continent bonus (slow on purpose)");
         BlockPos c = helper.absolutePos(new BlockPos(1, 2, 1));
         RijdierEntity e = EcoSpul.type(RijdierSoort.GUHWOLF).create(helper.getLevel(), EntitySpawnReason.COMMAND);
         e.snapTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
