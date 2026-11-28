@@ -178,12 +178,38 @@ public final class Bazenboek {
                 "guhs:vr_z6raid_baas_ster_pluis").gebied("z6_toren").soort("raid").arena("z6raid:sterrenbeelden");
         b("z6raid_ringeling", 6, "entity.guhs.vr_z6raid_baas_ringeling", "guhs:vr_z6raid_baas_ringeling", "guhs:vr_z6_baas_ringeling").gebied("z6_toren")
                 .soort("raid").arena("z6raid:ringeling").mount(nl.juiced.guhs.feature.vadsrijk.vint.VInt.Z6RAID_BRON);
+        // zone 7: Vadswatt (Z7-wezens owns these rows; ids from guhs_vw_tools/Z7_IDS.md). The other slices' bosses are listed only when
+        // their entity exists in this build (null-safe while the slices are apart)
+        e("stoomwals", 7, "guhs:vr_z7_baas_stoomwals").gebied("z7_land").arena("z7wezens:stoomwals");
+        e("vonkenkoningin", 7, "guhs:vr_z7_baas_vonkenkoningin").gebied("z7_proefveld").arena("z7wezens:vonkenkoningin");
+        z7("z7_ketelsmoor", "ketelsmoor", "z7_hart", "dungeon", "z7kerker:ketelsmoor", null);
+        z7("z7_opperdemper", "opperdemper", "z7_hart", "dungeon", "z7kerker:opperdemper", null);
+        z7("z7_grote_demper", "grote_demper", "z7_hart", "dungeon", "z7kerker:grote_demper", null);
+        z7("z7_boorkop", "boorkop", "z7_kopermijn", "dungeon", null, null);
+        z7("z7raid_posterwand", "posterwand", "z7_wijstoren", "raid", "z7raid:posterwand", null);
+        z7("z7raid_omroep", "omroep", "z7_wijstoren", "raid", "z7raid:omroep", null);
+        z7("z7raid_wijsneus", "wijsneus", "z7_wijstoren", "raid", "z7raid:wijsneus", "z7raid_tandwielspin");
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")
                     .mount(d.mountBron());
             g.dungeon = d.grot();
             g.grotPet = d.pet();
+        }
+    }
+
+    /** Z7-wezens: a zone-7 boss of another slice, only when its entity type {@code guhs:vr_z7_baas_<naam>} is registered. */
+    private static void z7(String id, String naam, String gebied, String soort, @Nullable String arena, @Nullable String mount) {
+        String type = "guhs:vr_z7_baas_" + naam;
+        if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.Identifier.parse(type))) {
+            return;
+        }
+        Baas b = e(id, 7, type).gebied(gebied).soort(soort);
+        if (arena != null) {
+            b.arena(arena);
+        }
+        if (mount != null) {
+            b.mount(mount);
         }
     }
 
