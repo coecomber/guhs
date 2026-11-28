@@ -51484,5 +51484,11 @@
   "vadsrijk.vahoegje.groei.keizer.titel": "Vahoegje is volgroeid!",
   "vadsrijk.vahoegje.groei.keizer.onder": "Stadium %s van %s: groot genoeg om te berijden",
   "vadsrijk.vahoegje.groei.keizer.chat": "Alle gestolen vahoegheid is terug! Vahoegje is zo groot dat je op hem kunt rijden, en hij VLIEGT. Fluit hem met je rijfluitje. VAHOEEEG!",
-  "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s"
+  "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s",
+  "vadsrijk.kern.sprongles.titel": "Het vasteland is groot!",
+  "vadsrijk.kern.sprongles.onder": "Je C-sprong kan hier 2 keer opladen",
+  "vadsrijk.kern.sprongles.1": "Vahoeg, wat een land! Hier kan je Knuffelsprong (%s) 2 keer opladen: spring twee keer kort na elkaar, en elke lading komt in ~5 tellen terug.",
+  "vadsrijk.kern.sprongles.2": "De twee bolletjes onder je sprongknop laten zien hoeveel sprongen klaarstaan. Op de eilanden is het weer 1, njeg.",
+  "vadsrijk.kern.sprongles.probeer": "Probeer het: druk 2x kort na elkaar op %s!",
+  "vadsrijk.kern.sprongles.top": "Top! Twee sprongen achter elkaar. VAHOEG!"
 }

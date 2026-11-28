@@ -97,6 +97,14 @@ public final class VadsrijkCommando {
             c.getSource().sendSuccess(() -> Component.literal("Knuffelsprong: " + ok + " vanaf " + p.blockPosition().toShortString()), false);
             return ok ? 1 : 0;
         }));
+        v.then(dev("sprongles").executes(c -> {   // round 3: the continent's 2-charges lesson again (dev)
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            Spelers.data(p).gezien.remove(SprongLes.UITLEG);
+            Spelers.data(p).gezien.remove(SprongLes.GEDAAN);
+            SprongLes.start(p, p.level().getGameTime());
+            c.getSource().sendSuccess(() -> Component.literal("Sprongles gestart (C-ladingen hier: " + Knuffelsprong.maxLadingen(p) + ")."), false);
+            return 1;
+        }));
         v.then(dev("tips").then(Commands.literal("reset").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             Tips.vergeet(p);

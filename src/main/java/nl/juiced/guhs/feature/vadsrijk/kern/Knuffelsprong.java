@@ -41,7 +41,9 @@ public final class Knuffelsprong {
         }
         SpelerData d = Spelers.data(p);
         long nu = p.level().getGameTime();
-        if (d.klaarOp.getOrDefault(ID, 0L) > nu) {
+        int max = maxLadingen(p);
+        long rest = rest(d.klaarOp.getOrDefault(ID, 0L) - nu, max);
+        if (ladingen(rest, max) <= 0) {
             p.sendOverlayMessage(Component.translatable("vadsrijk.kern.skill.cooldown").withStyle(ChatFormatting.GRAY));
             return false;
         }
@@ -72,10 +74,43 @@ public final class Knuffelsprong {
         sl.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1, p.getZ(), 4, 0.4, 0.4, 0.4, 0);
         sl.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.5f, 1.7f);
         sl.playSound(null, p.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1f, 0.8f);
-        d.klaarOp.put(ID, nu + COOLDOWN);
+        d.klaarOp.put(ID, nu + Math.max(0, rest) + COOLDOWN);   // round 3: charges refill one after the other, COOLDOWN each
         Tips.toon(p, "vadsrijk.kern.tip.knuffelsprong");
+        if (max > 1) {
+            SprongLes.gesprongen(p, nu);
+        }
         Spelers.sync(p);
         return true;
+    }
+
+    // ---- round 3: charges (Ronde 19: "vanaf de eerste stap op het nieuwe continent kan de C-sprong 2 charges opsparen") --------
+
+    /** How many leaps can be stored here: 2 on the continent (zone 6 and on, the no-man's-land), 1 on the islands. */
+    public static int maxLadingen(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(p) ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.SPRONG_LADINGEN : 1;
+    }
+
+    /**
+     * The recharge time still to go ({@code klaarOp - nu}, all charges full at {@code klaarOp}), kept within what {@code max} charges
+     * can owe: back on the islands with two charges spent you never wait more than one cooldown.
+     */
+    public static long rest(long rest, int max) {
+        return Math.max(0, Math.min(rest, (long) Math.max(1, max) * COOLDOWN));
+    }
+
+    /** The charges ready now (pure, tested): max - the charges still recharging. */
+    public static int ladingen(long rest, int max) {
+        long r = rest(rest, max);
+        return Math.max(0, max - (int) ((r + COOLDOWN - 1) / COOLDOWN));
+    }
+
+    /** Ticks until the next charge is back (0 = all full). */
+    public static int volgende(long rest, int max) {
+        long r = rest(rest, max);
+        if (r <= 0) {
+            return 0;
+        }
+        return (int) (r - ((r - 1) / COOLDOWN) * COOLDOWN);
     }
 
     private record Uitgesteld(long op, Runnable wat) {
@@ -110,6 +145,9 @@ public final class Knuffelsprong {
     static void tick(ServerPlayer p) {
         UUID id = p.getUUID();
         long nu = p.level().getGameTime();
+        if (nu % 10 == 0) {
+            SprongLes.tick(p, nu);   // round 3: the 2-charges lesson on the continent
+        }
         Uitgesteld u = LATER.get(id);
         if (u != null && nu >= u.op()) {
             LATER.remove(id);
@@ -133,6 +171,7 @@ public final class Knuffelsprong {
     }
 
     static void vergeet(UUID id) {
+        SprongLes.vergeet(id);
         BESCHERMD.remove(id);
         GESTART.remove(id);
         LATER.remove(id);
