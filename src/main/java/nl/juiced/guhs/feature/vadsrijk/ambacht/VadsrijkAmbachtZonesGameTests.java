@@ -42,7 +42,7 @@ public class VadsrijkAmbachtZonesGameTests {
                         a.id + " has T" + zone + " spots in zone " + zone);
             }
         }
-        helper.assertTrue(AmbachtPlekken.maxZone() == 6, "book pages go to zone 6 (1.10.4: T6)");
+        helper.assertTrue(AmbachtPlekken.maxZone() >= 6, "book pages go to zone 6 (1.10.4: T6; Z7-ambacht: 7)");
         helper.assertTrue(AmbachtPlekken.GROEPEN.stream().anyMatch(g -> g.zoek() == Zoek.KORAAL && g.soort() == NodeSoort.DUIK), "coral diving spots");
         helper.assertTrue(AmbachtPlekken.honingSoorten().size() == 9, "3 + 2 + 2 + zone 6 + the islet's klaverhoning: " + AmbachtPlekken.honingSoorten());
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -315,7 +315,7 @@ public class VadsrijkAmbachtZonesGameTests {
             helper.assertTrue(AmbachtPlekken.groep(s.id()) != null, "zone-6 group active: " + s.id());
         }
         helper.assertTrue(Zone6Haken.CAP == 60 && AmbachtXp.CAP == Zone6Haken.CAP && AmbachtXp.TIER_MIN[6] == 48 && AmbachtXp.VERZAMEL.length > 6
-                && AmbachtXp.MAX_TIER == 6, "T6 band on (from 48, cap stays 60)");
+                && AmbachtXp.MAX_TIER >= 6 && AmbachtXp.OPEN_TIER == 6, "T6 band on (from 48, cap stays 60 while zone 7 is closed)");
         helper.assertTrue(HoogvadsGilde.LEVELS.length == 4 && HoogvadsGilde.LEVELS[3] == 60 && HoogvadsGilde.stappen() == 2,
                 "Gilde steps 54/60 still wait for their texts");
         helper.succeed();

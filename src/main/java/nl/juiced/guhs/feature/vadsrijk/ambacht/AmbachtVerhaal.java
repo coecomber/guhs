@@ -44,7 +44,7 @@ import nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken;
  *   ({@link #gemist}) so the story the player is in stays in front, and the per-player zone gate asks for every chain of the zones
  *   up to the one he wants to leave ({@link #ok}, {@code ZonePoort.toegang}). Who already stands in a later zone keeps it.</li>
  *   <li><b>Story items</b> ({@link #ITEMS}, {@code guhs:vr_amb_verhaal_<id>}) are {@code Recepten.verhaalRecept}s at the zone's tier
- *   level (z1 5, z2 12, z3 22, z4 32, z5 40, z6 48), only makeable while their step asks for them ({@link #magMaken}).</li>
+ *   level (z1 5, z2 12, z3 22, z4 32, z5 40, z6 48, z7 56), only makeable while their step asks for them ({@link #magMaken}).</li>
  *   <li><b>Listening</b>: gathering ({@code MateriaalTas.GEGEVEN}: {@code meld "ambacht_oogst:<kind>"}) and making
  *   ({@link #gemaakt}: {@code meld "ambacht_maak:<recipe>"} and {@code "ambacht_maak:<soort>_<doel>"}).</li>
  * </ul>
@@ -66,12 +66,14 @@ public final class AmbachtVerhaal {
             new Keten("z4", 4, List.of("z4_hq05a_koraal", "z4_hq05b_lampion"), "z4_hq06_feest"),
             new Keten("z5", 5, List.of("z5_hq08a_wolkenwol", "z5_hq08b_dekentje"), "z5_hq10_stormrand"),   // (1.11 revamp: the lullaby, was hq09)
             // (1.11 revamp: hangs on main step 2 z6_hq04_sultane now, the Zoutvlakte is a side quest; still before the Sterrenwacht)
-            new Keten("z6", 6, List.of("z6_hq07a_zijde", "z6_hq07b_kompaskoord"), "z6_hq08_sterrenwacht"));
+            new Keten("z6", 6, List.of("z6_hq07a_zijde", "z6_hq07b_kompaskoord"), "z6_hq08_sterrenwacht"),
+            // Z7-ambacht: Vadswatt, after main step 2 (Het Stille Bevel): the tram of the Raderstation needs a new brass gear coupling
+            new Keten("z7", 7, List.of("z7_hq02a_vadskoper", "z7_hq02b_raderkoppeling"), "z7_hq03_raderstation"));
 
     /** The story-item recipe -> the quest whose step asks for it (made only while that quest is active and still needs it). */
     public static final Map<String, String> RECEPT_STAP = Map.of("tempelsleutel", "hq10b_tempelsleutel", "warme_kandijsoep", "z2_hq06b_kandijsoep",
             "lijmdrankje", "z3_hq07b_lijmdrankje", "koraallampion", "z4_hq05b_lampion", "wolkendekentje", "z5_hq08b_dekentje",
-            "kompaskoord", "z6_hq07b_kompaskoord");
+            "kompaskoord", "z6_hq07b_kompaskoord", "raderkoppeling", "z7_hq02b_raderkoppeling");
 
     // ---- the story items + recipes ------------------------------------------------------------------------------------------------
 
@@ -80,7 +82,7 @@ public final class AmbachtVerhaal {
     public static final Map<String, DeferredItem<Item>> ITEMS = new LinkedHashMap<>();
 
     static {
-        for (String id : List.of("tempelsleutel", "warme_kandijsoep", "lijmdrankje", "koraallampion", "wolkendekentje", "kompaskoord")) {
+        for (String id : List.of("tempelsleutel", "warme_kandijsoep", "lijmdrankje", "koraallampion", "wolkendekentje", "kompaskoord", "raderkoppeling")) {
             ITEMS.put(id, ITEMS_REG.registerSimpleItem("vr_amb_verhaal_" + id, () -> nl.juiced.guhs.feature.vadsrijk.npc.NpcRegistry.metLore(
                     new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), id, "vr_amb_verhaal_", id)));
         }
@@ -102,6 +104,9 @@ public final class AmbachtVerhaal {
         // Saffraanpoort's bazaar (T6 recipes: only at the zone-6 teachers)
         Recepten.verhaalRecept("kompaskoord", Ambacht.SMEDEN, 48, 6, () -> new ItemStack(ITEMS.get("kompaskoord").get()),
                 Recepten.ingredient(3, "zijdedraad"), Recepten.ingredient(2, "sterrengoud"));
+        // Z7-ambacht: zone 7's T7 materials (Zone7Haken): Kopermijn copper + steam-oak grease resin, at the Vadswatt smith teacher
+        Recepten.verhaalRecept("raderkoppeling", Ambacht.SMEDEN, 56, 7, () -> new ItemStack(ITEMS.get("raderkoppeling").get()),
+                Recepten.ingredient(3, "vadskoper"), Recepten.ingredient(2, "smeerhars"));
         // Meester Knutsel's lesson: the Klein Vadsdrankje (the only potion the shops still sell) is a Koken T1 recipe too
         Recepten.WAREN.put("klein_vadsdrankje", () -> new ItemStack(EcoSpul.KLEIN_VADSDRANKJE.get()));
         Recepten.ALLE.put("klein_vadsdrankje", new Recepten.Recept("klein_vadsdrankje", Ambacht.KOKEN, 1, 1,
@@ -114,6 +119,7 @@ public final class AmbachtVerhaal {
         recepten();
         EilandRegistratie.registreer();
         Zone6Haken.registreer();   // 1.10.4: the T6 gathering groups of zone 6
+        Zone7Haken.registreer();   // Z7-ambacht: the T7 gathering groups of zone 7 + the Vadswatt teachers' workshops
         plekken();
         MateriaalTas.GEGEVEN.add(AmbachtVerhaal::verzameld);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
@@ -147,6 +153,8 @@ public final class AmbachtVerhaal {
         poi("amb_z5_erts", 5, "z5w_noordvin");
         poi("amb_z6_zijde", 6, "palmenkloven_moerbei");
         poi("amb_z6_erts", 6, "zoutgrot_mijn");
+        poi("amb_z7_erts", 7, "kopermijn_ingang");   // Z7-ambacht
+        poi("amb_z7_hout", 7, "wortelhoeve");
     }
 
     private static void poi(String id, int zone, String wereldPoi) {
@@ -410,11 +418,24 @@ public final class AmbachtVerhaal {
 
     // ---- (tests) ---------------------------------------------------------------------------------------------------------------------
 
+    /** Z7-ambacht: does the loaded quest data have any main quest of this zone (besides the craft steps)? */
+    static boolean zoneGeladen(int zone) {
+        for (Quest q : Quests.alle().values()) {
+            if (q.hoofd() && !isStap(q.id()) && ZoneBoeken.zoneVan(q.id()) == zone) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** (tests) What is wrong with the chains in the loaded quest data (empty = all right): missing quests, wrong zone, broken na links. */
     public static List<String> fouten() {
         List<String> l = new ArrayList<>();
         for (Keten k : KETENS) {
             Quest volgende = Quests.van(k.volgende());
+            if (volgende == null && !zoneGeladen(k.zone())) {
+                continue;   // Z7-ambacht: that zone's story file is not in this build yet (a slice branch); its chain waits for it
+            }
             if (volgende == null) {
                 l.add(k.id() + ": volgende " + k.volgende() + " bestaat niet");
             } else if (!volgende.na().equals(List.of(k.quests().get(k.quests().size() - 1)))) {

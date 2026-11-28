@@ -35,6 +35,12 @@
     },
     "tier=6,vol=false": {
       "model": "guhs:block/vr_grondstof_hout_t6_leeg"
+    },
+    "tier=7,vol=true": {
+      "model": "guhs:block/vr_grondstof_hout_t7_vol"
+    },
+    "tier=7,vol=false": {
+      "model": "guhs:block/vr_grondstof_hout_t7_leeg"
     }
   }
 }

@@ -46,8 +46,11 @@ public final class Werkplaats {
         if (r.tier() <= 3 || npc == null) {
             return true;
         }
+        if (Zone7Haken.werkplaats(npc)) {
+            return true;   // Z7-ambacht: the Vadswatt teachers make everything up to T7
+        }
         if (Zone6Haken.werkplaats(npc)) {
-            return true;
+            return r.tier() <= 6;
         }
         if (r.tier() >= 6) {
             return false;
@@ -60,7 +63,7 @@ public final class Werkplaats {
 
     /** The "not here" line of a recipe tier (T4: Gilde or Lampionhaven, T5: Gilde, T6: Saffraanpoort). */
     public static String nietHier(int tier) {
-        return tier >= 6 ? "vadsrijk.ambacht.werk.zijdeland" : tier >= 5 ? "vadsrijk.ambacht.werk.gilde" : "vadsrijk.ambacht.werk.gilde4";
+        return tier >= 7 ? "vadsrijk.ambacht.werk.vadswatt" : tier >= 6 ? "vadsrijk.ambacht.werk.zijdeland" : tier >= 5 ? "vadsrijk.ambacht.werk.gilde" : "vadsrijk.ambacht.werk.gilde4";
     }
 
     public static boolean kent(ServerPlayer p, Recept r) {

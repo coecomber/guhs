@@ -711,6 +711,97 @@
       "actie_klaar": "",
       "start_items": [],
       "auto": false
+    },
+    {
+      "id": "z7_hq02a_vadskoper",
+      "soort": "hoofd",
+      "gever": "z7_tandje",
+      "inleveren": "z7_tandje",
+      "lv": 64,
+      "na": [
+        "z7_hq02_stille_bevel"
+      ],
+      "voeg_na": "z7_hq02_stille_bevel",
+      "doelen": [
+        {
+          "soort": "verzamel",
+          "doel": "guhs:vr_amb_vadskoper",
+          "n": 3,
+          "bron": "houd",
+          "kans": 0.0,
+          "plek": "poi:amb_z7_erts"
+        },
+        {
+          "soort": "verzamel",
+          "doel": "guhs:vr_amb_smeerhars",
+          "n": 2,
+          "bron": "houd",
+          "kans": 0.0,
+          "plek": "poi:amb_z7_hout"
+        }
+      ],
+      "beloning": {
+        "xp": 7500,
+        "munten": 13000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc",
+        "jij",
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc"
+      ],
+      "praat": {},
+      "actie_aanname": "",
+      "actie_klaar": "start:z7_hq02b_raderkoppeling",
+      "start_items": [],
+      "auto": false
+    },
+    {
+      "id": "z7_hq02b_raderkoppeling",
+      "soort": "hoofd",
+      "gever": "z7_tandje",
+      "inleveren": "z7_tandje",
+      "lv": 64,
+      "na": [
+        "z7_hq02a_vadskoper"
+      ],
+      "voeg_na": "z7_hq02a_vadskoper",
+      "doelen": [
+        {
+          "soort": "verzamel",
+          "doel": "guhs:vr_amb_verhaal_raderkoppeling",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:z7_leermeester_smeden"
+        }
+      ],
+      "beloning": {
+        "xp": 9500,
+        "munten": 16000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc"
+      ],
+      "praat": {},
+      "actie_aanname": "",
+      "actie_klaar": "",
+      "start_items": [],
+      "auto": false
     }
   ],
   "na_patch": {
@@ -734,6 +825,9 @@
     ],
     "z6_hq08_sterrenwacht": [
       "z6_hq07b_kompaskoord"
+    ],
+    "z7_hq03_raderstation": [
+      "z7_hq02b_raderkoppeling"
     ]
   }
 }

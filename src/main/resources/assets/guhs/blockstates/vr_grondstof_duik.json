@@ -35,6 +35,12 @@
     },
     "tier=6,vol=false": {
       "model": "minecraft:block/dead_brain_coral"
+    },
+    "tier=7,vol=true": {
+      "model": "minecraft:block/brain_coral"
+    },
+    "tier=7,vol=false": {
+      "model": "minecraft:block/dead_brain_coral"
     }
   }
 }

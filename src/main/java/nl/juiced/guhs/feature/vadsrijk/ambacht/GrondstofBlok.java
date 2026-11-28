@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class GrondstofBlok extends Block implements LiquidBlockContainer {
     public static final MapCodec<GrondstofBlok> CODEC = simpleCodec(p -> new GrondstofBlok(p, NodeSoort.ERTS));
-    public static final IntegerProperty TIER = IntegerProperty.create("tier", 1, 6);
+    public static final IntegerProperty TIER = IntegerProperty.create("tier", 1, 7);   // Z7-ambacht: T7 (Vadswatt)
     public static final BooleanProperty VOL = BooleanProperty.create("vol");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape STRONK = Block.box(1, 0, 1, 15, 16, 15), STRONK_LEEG = Block.box(1, 0, 1, 15, 5, 15);

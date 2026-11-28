@@ -80,6 +80,10 @@ public final class Eten {
         g("saffraanrijst", 6, Stats.van(Stat.HEALKRACHT, 9, Stat.WIJSHEID, 18, Stat.VADS, 400), 1, 0, 1, false);
         g("dadelstoofpot", 6, Stats.van(Stat.VERDEDIGING, 26, Stat.VADS, 440), 1, 0, 1, false);
         g("sterrenfeestmaal", 6, Stats.van(Stat.VADS, 360, Stat.KRACHT, 12, Stat.BEHENDIGHEID, 12, Stat.WIJSHEID, 12), 1, 0, 1, true);
+        // Z7-ambacht: zone 7 (T7, Vadswatt)
+        g("dakmuntsoep", 7, Stats.van(Stat.HEALKRACHT, 11, Stat.WIJSHEID, 22, Stat.VADS, 480), 1, 0, 1, false);
+        g("ketelstoofpot", 7, Stats.van(Stat.VERDEDIGING, 30, Stat.VADS, 520), 1, 0, 1, false);
+        g("raderfeestmaal", 7, Stats.van(Stat.VADS, 420, Stat.KRACHT, 15, Stat.BEHENDIGHEID, 15, Stat.WIJSHEID, 15), 1, 0, 1, true);
     }
 
     private Eten() {

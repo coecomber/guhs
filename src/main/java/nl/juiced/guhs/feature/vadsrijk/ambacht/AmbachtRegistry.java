@@ -120,6 +120,9 @@ public final class AmbachtRegistry {
             return;
         }
         String kern = kernVoor(v.mob().mobLevel(), v.mob().getX(), v.mob().getY(), v.mob().getZ());
+        if (Zone7Haken.zone7Baas(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(v.mob().getType()).getPath())) {
+            kern = Zone7Haken.KERN;   // Z7-ambacht: every zone-7 boss (also the raid's, in its pocket outside the tiles)
+        }
         for (ServerPlayer p : v.helpers()) {
             ItemStack s = baas ? (p.getRandom().nextDouble() < 0.15 ? new ItemStack(Materialen.KERN.get(kern).get()) : ItemStack.EMPTY)
                     : (p.getRandom().nextDouble() < 0.03 ? new ItemStack(Materialen.KERNSPLINTER.get()) : ItemStack.EMPTY);
@@ -131,6 +134,9 @@ public final class AmbachtRegistry {
 
     /** The boss core of a boss at this level and place (zone 5 above zone 4: same x/z, from y 118 up). */
     static String kernVoor(int lv, double x, double y, double z) {
+        if (Zone7Haken.inZone7(x, z)) {
+            return Zone7Haken.KERN;   // Z7-ambacht: zone 7
+        }
         if (nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.inZone6(x, z)) {
             return "sterrenkern";   // 1.10.4: zone 6
         }

@@ -151,13 +151,26 @@ public final class Materialen {
         v("zandaal", 6, 0xD8B888, "regen");
         m("saffraanhoning", NodeSoort.KORF, 6, 0xFF9A2A);
         m("klaverhoning", NodeSoort.KORF, 1, 0xFFE89A);
+        // ---- Z7-ambacht: zone 7 (T7, Vadswatt; spots: Zone7Haken): copper from the Kopermijn, steam-oak + its grease resin, the roof
+        // gardens' mint + polishing cotton of the hoeves, the canal fish, the roof-garden and windmill honey ----------------------------
+        m("vadskoper", NodeSoort.ERTS, 7, 0xE8885A);
+        m("stoomeikhout", NodeSoort.HOUT, 7, 0x8A6A4A);
+        m("smeerhars", NodeSoort.HOUT, 7, 0xC8963A);
+        m("dakmunt", NodeSoort.KRUID, 7, 0x6AD8A8);
+        m("poetskatoen", NodeSoort.KRUID, 7, 0xF4ECE0);
+        v("koperbaars", 7, 0xD8844A, "");
+        v("gloeipaling", 7, 0xFF6FC8, "nacht");
+        v("stoommeerval", 7, 0x8A9AA8, "regen");
+        m("dakhoning", NodeSoort.KORF, 7, 0xF0B060);
+        m("molenhoning", NodeSoort.KORF, 7, 0xE8C878);
     }
 
     /**
      * The boss cores (Meesterwerk, index = tier - 1) and their splinter (5 = 1 core at the smidse). U-AMBACHT2: Lampionkern (zone-4
-     * bosses), Wolkkern (zone-5 bosses); 1.10.4: Sterrenkern (zone-6 bosses).
+     * bosses), Wolkkern (zone-5 bosses); 1.10.4: Sterrenkern (zone-6 bosses); Z7-ambacht: Raderkern (zone-7 bosses).
      */
-    public static final List<String> KERNEN = List.of("zwamkern", "splinterkern", "wortelkern", "lampionkern", "wolkkern", "sterrenkern");
+    public static final List<String> KERNEN = List.of("zwamkern", "splinterkern", "wortelkern", "lampionkern", "wolkkern", "sterrenkern",
+            "raderkern");
     public static final Map<String, DeferredItem<Item>> KERN = new LinkedHashMap<>();
     public static final DeferredItem<Item> KERNSPLINTER;
     public static final DeferredItem<Ambachtskist> AMBACHTSKIST;

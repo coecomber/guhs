@@ -16,23 +16,30 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
  * </ul>
  */
 public final class AmbachtXp {
-    /** The level cap (1.10.4: stays 60, also with zone 6's tier: T6 starts at 48). */
+    /** The level cap (1.10.4: stays 60, also with zone 6's tier: T6 starts at 48; Z7: 70 while zone 7 is open, {@link #zones}). */
     public static volatile int CAP = 60;
     /** The cap per zone that is in the game (index = zone): the cap is the one of the highest zone that exists. */
-    public static final int[] CAP_PER_ZONE = {0, 30, 40, 50, 55, 60, 60};
+    public static final int[] CAP_PER_ZONE = {0, 30, 40, 50, 55, 60, 60, 70};
     /** Zone 6 volgt: the cap once zone 6's tier is switched on (1.10.4: the cap stays 60). */
     public static final int CAP_ZONE6 = 60;
-    /** The highest tier that exists now (1.10.4: T6 = zone 6, Het Zijdeland: {@link Zone6Haken}). */
-    public static final int MAX_TIER = 6;
+    /** Z7-ambacht: the cap while zone 7 (Vadswatt, T7) is open ({@code openZones >= 7}). */
+    public static final int CAP_ZONE7 = 70;
+    /** The highest tier that exists (Z7-ambacht: T7 = zone 7, Vadswatt: {@link Zone7Haken}; it only counts while zone 7 is open). */
+    public static final int MAX_TIER = 7;
+    /**
+     * Z7-ambacht: the highest tier that is OPEN now: 6 while zone 7 is closed (then every level, xp and tier rule is exactly the
+     * one of 1.10.4: T6 runs to the cap 60), 7 once {@code openZones >= 7} ({@link #zones}, kept up to date by {@link Zone7Haken}).
+     */
+    public static volatile int OPEN_TIER = 6;
     /** 1.10.4: 0.33 (3x faster; was 1). */
     public static volatile double SCHAAL = 0.33;
-    /** Xp of one gathering action per tier (index = tier 1..6). */
-    public static final int[] VERZAMEL = {0, 30, 52, 62, 75, 90, 105};
+    /** Xp of one gathering action per tier (index = tier 1..7). */
+    public static final int[] VERZAMEL = {0, 30, 52, 62, 75, 90, 105, 120};
     /**
      * The first level of each tier (index = tier): T1 1 (zone 1/2), T2 12, T3 22, T4 32 (zone 4, Lampionkust), T5 40 (zone 5,
-     * Hoogvads), T6 48 (zone 6, Het Zijdeland; 1.10.4). Was 1 / 20 / 35 / 50 / 55 (1.10.3).
+     * Hoogvads), T6 48 (zone 6, Het Zijdeland; 1.10.4), T7 56 (zone 7, Vadswatt). Was 1 / 20 / 35 / 50 / 55 (1.10.3).
      */
-    public static final int[] TIER_MIN = {0, 1, 12, 22, 32, 40, 48};
+    public static final int[] TIER_MIN = {0, 1, 12, 22, 32, 40, 48, 56};
     /** 1.10.4: half xp this many levels above a tier's top (tiers are ~10 levels wide now; was 8 on 15-level tiers). */
     public static final int TE_HOOG = 5;
     /** Generic xp per action: this part of a generic level (fighting: ~1/22 of a level a minute; 20 % of that over ~8 actions). */
@@ -41,6 +48,21 @@ public final class AmbachtXp {
     public static final int OFFLINE_FACTOR = 6;
 
     private AmbachtXp() {
+    }
+
+    /**
+     * Z7-ambacht: follow the zone gate: zone 7 open ({@code openZones >= 7}) = T7 open + cap 70, else T6 + cap 60 (live today).
+     * Returns true when something changed.
+     */
+    public static boolean zones(int openZones) {
+        boolean z7 = openZones >= 7;
+        int tier = z7 ? 7 : 6, cap = z7 ? CAP_ZONE7 : CAP_ZONE6;
+        if (OPEN_TIER == tier && CAP == cap) {
+            return false;
+        }
+        OPEN_TIER = tier;
+        CAP = cap;
+        return true;
     }
 
     public static int xpVoor(int level) {
@@ -71,9 +93,9 @@ public final class AmbachtXp {
         return xp - totaalVoor(l);
     }
 
-    /** Which tier a level works on (1..{@link #MAX_TIER}). */
+    /** Which tier a level works on (1..{@link #OPEN_TIER}). */
     public static int tierVoor(int level) {
-        for (int t = MAX_TIER; t >= 1; t--) {
+        for (int t = Math.min(MAX_TIER, OPEN_TIER); t >= 1; t--) {
             if (level >= TIER_MIN[t]) {
                 return t;
             }
@@ -86,10 +108,10 @@ public final class AmbachtXp {
         return TIER_MIN[Math.max(1, Math.min(TIER_MIN.length - 1, tier))];
     }
 
-    /** The last level of a tier's band: the next tier's start - 1; the highest tier that exists runs to the cap. */
+    /** The last level of a tier's band: the next tier's start - 1; the highest OPEN tier runs to the cap. */
     public static int tierTop(int tier) {
         int t = Math.max(1, Math.min(TIER_MIN.length - 1, tier));
-        return t >= MAX_TIER || t + 1 >= TIER_MIN.length ? CAP : TIER_MIN[t + 1] - 1;
+        return t >= Math.min(MAX_TIER, OPEN_TIER) || t + 1 >= TIER_MIN.length ? CAP : TIER_MIN[t + 1] - 1;
     }
 
     /** Is this level "far above" the tier (half xp)? */
