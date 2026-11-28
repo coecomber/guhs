@@ -61,11 +61,28 @@ public final class Wachtrijen {
     /** The leader queues the party for the raid. Returns null when queued, else the reason. */
     @Nullable
     public static Component raid(ServerPlayer p) {
+        return raid(p, "");
+    }
+
+    /**
+     * Z7-RAID: which raid ("z6", "z7"; "" = by where the leader stands: in zone 7 or the Wijstoren's pocket = De Wijstoren, else
+     * De Sterrendovende Toren).
+     */
+    @Nullable
+    public static Component raid(ServerPlayer p, String welke) {
         List<ServerPlayer> wie = groep(p);
         if (wie.isEmpty()) {
             return Component.translatable("vadsrijk.kern.party.niet_leider");
         }
-        String r = Z6Raid.partyInRij(wie);
+        String r = zeven(p, welke) ? nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.partyInRij(wie) : Z6Raid.partyInRij(wie);
         return r == null ? null : Component.translatable(r);
+    }
+
+    static boolean zeven(ServerPlayer p, String welke) {
+        if ("z7".equals(welke) || "z6".equals(welke)) {
+            return "z7".equals(welke);
+        }
+        return nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.inTegels(p.getX(), p.getZ())
+                || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.inToren(p.getX(), p.getY(), p.getZ());
     }
 }

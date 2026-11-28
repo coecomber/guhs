@@ -23,6 +23,9 @@ public final class VInt {
     /** The raid pocket's soundscape: no area themes, the tower drone. */
     public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek RAID_STREEK =
             new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z6raid_toren", java.util.List.of(), "toren");
+    /** Z7-RAID: De Wijstoren's pocket (the same drone: the raid of silence has no area music). */
+    public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek Z7RAID_STREEK =
+            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z7raid_toren", java.util.List.of(), "toren");
 
     private VInt() {
     }
@@ -56,6 +59,11 @@ public final class VInt {
         // Ringeling's victory fanfare (= vr.z6raid.muziek.opgevrolijkt, fanfare/ringeling) comes from u-audio2's Haken.VERSLAGEN hook.
         nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
                 nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6RaidPlekken.verdieping(x, y, z) >= 0 ? RAID_STREEK : null);
+        // Z7-RAID: De Wijstoren's pocket = the low tower drone, no area themes (the raid of silence); bond xp per clear like zone 6.
+        // The Tandwielspin mount roll is the rijdieren slice's RijdierBuit source (z7raid_tandwielspin), asked by Z7RaidHaken.
+        nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
+                nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.verdieping(x, y, z) >= 0 ? Z7RAID_STREEK : null);
+        nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         // u-questrobot's find (z6_s15_oostroute): the tracker pointed every soup bowl at refugee 1; now at the next one without soup
         nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> {
             if (!"npc:z6_vluchteling_1".equals(plek)) {
