@@ -63,7 +63,7 @@ public final class Beloningen {
 
     /**
      * 1.10.3 (user decision): main-story xp per zone, so the story alone keeps you a little below the zone and you grind / do caves
-     * to keep up: zone 1 x1, zone 2 x0.75, zones 3, 5 and 6 x0.5; zone 4 stays x1 (its story is the short sea crossing, as in 1.10.1).
+     * to keep up: zone 1 x1, zone 2 x0.75, zones 3 and 5 x0.5; zone 6 x0.5 until 1.11, now x1 (user 2026-11-28: the free continent); zone 4 stays x1 (its story is the short sea crossing, as in 1.10.1).
      * Side quests are unchanged.
      */
     public static final double HOOFD_XP_ZONE2 = 0.75, HOOFD_XP_LAAT = 0.5;
@@ -73,7 +73,7 @@ public final class Beloningen {
             return 1.0;
         }
         int z = nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(q.id());
-        return z == 2 ? HOOFD_XP_ZONE2 : z == 3 || z == 5 || z == 6 ? HOOFD_XP_LAAT : 1.0;
+        return z == 2 ? HOOFD_XP_ZONE2 : z == 3 || z == 5 ? HOOFD_XP_LAAT : 1.0;
     }
 
     /**

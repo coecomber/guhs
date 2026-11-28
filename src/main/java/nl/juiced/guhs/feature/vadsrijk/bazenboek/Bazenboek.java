@@ -366,7 +366,7 @@ public final class Bazenboek {
         ListTag zl = new ListTag();
         Map<Integer, ListTag> per = new LinkedHashMap<>();
         boolean dichtGezien = false;
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= ZonePoort.MAX_ZONE; z++) {
             boolean open = !ZonePoort.dicht(p, z);
             if (!open && (dichtGezien || ZonePoort.serverDicht(p, z))) {
                 break;

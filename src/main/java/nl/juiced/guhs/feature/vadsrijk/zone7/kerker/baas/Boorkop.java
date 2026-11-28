@@ -71,6 +71,18 @@ public class Boorkop extends Z7Baas {
         return true;
     }
 
+    /** 1.11 (user 2026-11-28): the Kopermijn pays like the other cave runs of zones 5-7: half a level, later a quarter. */
+    @Override
+    public int xp() {
+        int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
+        return (int) Math.max(1, Math.round(nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l) * EERSTE_DEEL));
+    }
+
+    @Override
+    protected double herhaalDeel() {
+        return HERHAAL_ZWAAR;
+    }
+
     @Override
     protected String[] actieAnimaties() {
         return new String[] {"aanval", "stoot", "duik", "boven", "vast", "toet"};

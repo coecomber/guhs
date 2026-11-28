@@ -247,7 +247,7 @@ public class VadsrijkBalans1101GameTests {
             helper.assertTrue(x > 0.9 && x < 1.8, "TTK lv " + lv + " x" + x);
         }
         // 1.10.3: the dungeons from zone 2 on are twice as big: the boss share grows so a run gives ~1.3 level (the Zwamgrot stays)
-        helper.assertTrue(GrotBaas.xpFactor(1) == 0.5 && GrotBaas.xpFactor(2) == 0.75 && GrotBaas.xpFactor(3) == 0.86 && GrotBaas.xpFactor(6) == 0.86,
+        helper.assertTrue(GrotBaas.xpFactor(1) == 0.5 && GrotBaas.xpFactor(2) == 0.75 && GrotBaas.xpFactor(4) == 0.86 && GrotBaas.xpFactor(5) == 0.5 && GrotBaas.xpFactor(7) == 0.5,
                 "dungeon boss share of a level");
         long zwamgrot = Math.round(Levels.xpVoor(14) * 0.5);
         helper.assertTrue(zwamgrot > 850 && zwamgrot < 900, "Zwamgrot boss lv 14: ~870 xp (was 262): " + zwamgrot);
@@ -275,5 +275,40 @@ public class VadsrijkBalans1101GameTests {
         java.util.List<ServerPlayer> helpers = java.util.List.of(a, c, a);
         helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.kern.Spelers.geefXpGroep(helpers, 10, "test").size() == 2, "each player once");
         helper.succeed();
+    }
+
+    /**
+     * 1.11 (user 2026-11-28): cave bosses of zones 5-7 and the raid END bosses of zones 6-7 pay half a level first and a quarter later;
+     * the other raid bosses a quarter and a tenth. Zone 4's cave keeps its 0.86 on every run.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void baasXpGrottenEnRaids(GameTestHelper helper) {
+        Object[][] rijen = {
+                {"vr_z7_baas_boorkop", 68, 0.5, 0.25}, {"vr_z7_baas_wijsneus", 70, 0.5, 0.25}, {"vr_z7_baas_omroep", 70, 0.25, 0.10},
+                {"vr_z7_baas_posterwand", 70, 0.25, 0.10}, {"vr_z7_baas_grote_demper", 68, 0.35, 0.10}};
+        for (Object[] r : rijen) {
+            bossXp(helper, (String) r[0], (int) r[1], (double) r[2], (double) r[3]);
+        }
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.WOLKENGROT.get(), 60, 0.5, 0.25);
+        helper.succeed();
+    }
+
+    private static void bossXp(GameTestHelper helper, String id, int lv, double eerste, double later) {
+        net.minecraft.resources.Identifier rl = net.minecraft.resources.Identifier.parse("guhs:" + id);
+        helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(rl), "no entity " + rl);
+        bossXp(helper, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(rl), lv, eerste, later);
+    }
+
+    private static void bossXp(GameTestHelper helper, net.minecraft.world.entity.EntityType<?> type, int lv, double eerste, double later) {
+        var b = (nl.juiced.guhs.feature.vadsrijk.kern.baas.VadsrijkBaas) type.create(helper.getLevel(), EntitySpawnReason.COMMAND);
+        BlockPos p = helper.absolutePos(new BlockPos(1, 1, 1));
+        b.snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0, 0);
+        b.stelIn(lv, Element.ROZE, false, Set.of());
+        long stap = Levels.beloningXp(lv);
+        String n = type + " lv " + b.mobLevel() + ": ";
+        helper.assertTrue(b.mobLevel() == lv, n + "expected lv " + lv);
+        helper.assertTrue(Math.abs(b.baasXp(true) - stap * eerste) <= 1, n + "first " + b.baasXp(true) + " vs " + stap * eerste);
+        helper.assertTrue(Math.abs(b.baasXp(false) - stap * later) <= 1, n + "later " + b.baasXp(false) + " vs " + stap * later);
+        b.discard();
     }
 }

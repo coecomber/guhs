@@ -95,7 +95,22 @@ public abstract class Z7RaidBaas extends Z3Baas {
 
     @Override
     public int xp() {
-        return echteBaas() ? nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Z3Xp.baas(mobLevel()) : 0;
+        if (!echteBaas()) {
+            return 0;
+        }
+        // 1.11 (user 2026-11-28): the end boss weighs most (half a level, later a quarter), the others a quarter (later a tenth)
+        int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
+        return (int) Math.max(1, Math.round(nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l) * (raidEindbaas() ? EERSTE_DEEL : 0.25)));
+    }
+
+    /** The raid's last boss. */
+    protected boolean raidEindbaas() {
+        return baasId().equals("wijsneus");
+    }
+
+    @Override
+    protected double herhaalDeel() {
+        return raidEindbaas() ? HERHAAL_ZWAAR : HERHAAL_DEEL;
     }
 
     @Override

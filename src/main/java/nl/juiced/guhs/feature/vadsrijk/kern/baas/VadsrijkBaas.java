@@ -617,6 +617,13 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
 
     /** 1.10.3 (baas-xp): at most this share of a level (of the boss level) for a first kill, and this share for every later kill. */
     public static final double EERSTE_DEEL = 0.5, HERHAAL_DEEL = 0.10;
+    /** 1.11 (user 2026-11-28): the later-kill share of the cave bosses of zones 5-7 and the raid END bosses of zones 6-7. */
+    public static final double HERHAAL_ZWAAR = 0.25;
+
+    /** The share of a level a later kill gives. */
+    protected double herhaalDeel() {
+        return HERHAAL_DEEL;
+    }
 
     /**
      * 1.10.3 (baas-xp): the xp for one player. A first kill = the boss's own {@link #xp()}, but never more than half a level of
@@ -627,7 +634,7 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
         int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
         long stap = nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l);
         long eersteXp = Math.max(1, Math.min(xp(), Math.round(stap * EERSTE_DEEL)));
-        return eerste ? eersteXp : Math.min(eersteXp, Math.max(1, Math.round(stap * HERHAAL_DEEL)));
+        return eerste ? eersteXp : Math.min(eersteXp, Math.max(1, Math.round(stap * herhaalDeel())));
     }
 
     /** T-VFX: the boss's base hit (the bouwdoos multiplies it per attack step). */

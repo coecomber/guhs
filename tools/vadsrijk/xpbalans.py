@@ -121,6 +121,10 @@ def baas_std(lv):
     return max(1, round(basis(min(lv, MAX - 1)) * 0.35))
 
 
+def baas_deel(lv, deel):
+    return max(1, round(basis(min(lv, MAX - 1)) * deel))
+
+
 # boss xp per quest event / objective (estimated boss levels from the registries; z3 bosses cap at lv 50 in Z3Xp)
 BAAS_EVENT = {
     "guhs:vr_klodderreus": lambda: 180 + 20 * 4,
@@ -139,7 +143,7 @@ BAAS_EVENT = {
     "z5_zilverstaart:verslagen": lambda: baas_std(60), "z5_droom:opgevrolijkt": lambda: baas_std(60),
     "z6:zoutkolos": lambda: baas_std(66), "z6_baas:wormelien": lambda: baas_std(63),
     # Z7-verhaal (bosses of the wezens / kerker slices, Z7_IDS): field bosses, the cave run's Boorkop, the dungeon's Grote Demper
-    "z7:stoomwals": lambda: baas_std(66), "z7:vonkenkoningin": lambda: baas_std(69), "z7:grot_klaar": lambda: baas_std(68),
+    "z7:stoomwals": lambda: baas_std(66), "z7:vonkenkoningin": lambda: baas_std(69), "z7:grot_klaar": lambda: baas_deel(68, 0.5),
     "z7:kerker_klaar": lambda: baas_std(68),
 }
 # optional bosses with no quest (first kill only), per zone
@@ -147,11 +151,13 @@ EXTRA_BAZEN = {
     1: [], 2: [], 3: [],
     4: [],
     5: [("Gorgonzola", lambda: baas_std(59)), ("Donderbuik", lambda: baas_std(60))],
-    6: [("Astrolabiumwachter", lambda: baas_std(66)), ("Glimmertje", lambda: baas_std(67)), ("Sterrenguh", lambda: baas_std(68))],
+    6: [("Astrolabiumwachter", lambda: baas_std(66)), ("Glimmertje", lambda: baas_std(67)), ("Sterrenguh", lambda: baas_std(68)),
+        ("Zandwachter", lambda: baas_deel(66, 0.25)), ("Spiegelvizier", lambda: baas_deel(66, 0.25)),
+        ("Sterrenbeelden", lambda: baas_deel(66, 0.25)), ("Ringeling", lambda: baas_deel(66, 0.5))],
     # Z7-verhaal: the dungeon's minibosses (De Grote Demper itself is the quest meld z7:kerker_klaar) and the raid De Wijstoren (lv 70,
     # after the story: first clear; kerker + raid requests in Z7_IDS)
-    7: [("Ketelsmoor", lambda: baas_std(66)), ("Opperdemper", lambda: baas_std(67)), ("Posterwand", lambda: baas_std(70)),
-        ("De Omroep", lambda: baas_std(70)), ("Kanselier Wijsneus", lambda: baas_std(70))],
+    7: [("Ketelsmoor", lambda: baas_std(66)), ("Opperdemper", lambda: baas_std(67)), ("Posterwand", lambda: baas_deel(70, 0.25)),
+        ("De Omroep", lambda: baas_deel(70, 0.25)), ("Kanselier Wijsneus", lambda: baas_deel(70, 0.5))],
 }
 
 ZIJ = ("zij", "rijdier")
@@ -160,9 +166,23 @@ ZIJ = ("zij", "rijdier")
 SCHAAL = {}   # what-if: {zone: (main factor, side factor)} (--schaal 4:1.4:1.2)
 
 
+HOOFD_FACTOR = {2: 0.75, 3: 0.5, 5: 0.5}   # Beloningen.xpFactor (1.11: zone 6 x1)
+
+
+def zone_van(qid):
+    return int(qid[1]) if len(qid) > 2 and qid[0] == "z" and qid[1] in "23456789" and qid[2] == "_" else 1
+
+
 def laad(zone):
     with open(os.path.join(QDIR, ZONES[zone]["file"]), encoding="utf-8") as f:
         qs = json.load(f)["quests"]
+    # the craft steps (quests_ambacht) and the no-man's-land quests (quests_nl, zone 7) belong to their zone too
+    for extra in ("quests_ambacht.json", "quests_nl.json"):
+        with open(os.path.join(QDIR, extra), encoding="utf-8") as f:
+            qs += [q for q in json.load(f)["quests"] if zone_van(q["id"]) == zone]
+    for q in qs:   # npc/Beloningen.xpFactor: what is really paid
+        if q["soort"] == "hoofd":
+            q["beloning"]["xp"] = round(q["beloning"]["xp"] * HOOFD_FACTOR.get(zone, 1.0))
     if zone in SCHAAL:
         fh, fz = SCHAAL[zone]
         for q in qs:
@@ -198,13 +218,13 @@ def kill_xp(zone, q):
 
 
 # 1101-balans: GrotBaas xp factor per zone, chosen so that pack + elite + boss ~= 0.8 * stap(baasLv) (was 0.15 everywhere)
-KERKER_BAAS_F = {1: 0.50, 2: 0.50, 3: 0.63, 4: 0.63, 5: 0.63, 6: 0.63, 7: 0.63}
+KERKER_BAAS_F = {1: 0.50, 2: 0.75, 3: 0.86, 4: 0.86, 5: 0.50, 6: 0.50, 7: 0.50}   # (5-7: first run; later runs 0.25)
 
 
 def kerker_xp(zone):
     _n, lo, hi, elv, blv = ZONES[zone]["kerker"]
     mid = (lo + hi) / 2
-    pack = 7 * mob_xp(zone, round(mid))
+    pack = (7 if zone == 1 else 15) * mob_xp(zone, round(mid))
     elite = 3 * mob_xp(zone, elv)
     baas = max(150, round(basis(blv) * KERKER_BAAS_F[zone]))
     return pack + elite + baas
@@ -221,6 +241,15 @@ def grind_rate(zone, level, kpm):
     if best is None:
         best = min(a for a, _b in ZONES[zone]["gebieden"].values())
     return kpm * mob_xp(zone, best), best
+
+
+ZONE_TOP = {1: 20, 2: 30, 3: 50, 4: 56, 5: 60, 6: 70, 7: 70}   # ZonePoort.TOP
+
+
+def rem(level, doel):
+    """Spelers.xpRem: full up to 3 levels above the target, then -15 % per level, at least 10 % (class level = this level here)."""
+    over = level - doel - 3
+    return 1.0 if over <= 0 else max(0.1, 1 - 0.15 * over)
 
 
 def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
@@ -257,8 +286,9 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
             _r, alv = grind_rate(zone, level_van(xp), 1)
             k += onderweg * mob_xp(zone, alv)
         bron["bazen" if any(d["soort"] == "baas" or d["doel"] in BAAS_EVENT for d in q["doelen"]) else "kills"] += k
-        xp += k
-        xp += q["beloning"]["xp"]
+        top = ZONE_TOP[zone]
+        xp += k * rem(level_van(xp), top)
+        xp += q["beloning"]["xp"] * (1.0 if q["soort"] == "klasse" else rem(level_van(xp), top))
         bron[soort] += q["beloning"]["xp"]
         klaar.add(q["id"])
         if cap_bij is None and level_van(xp) >= MAX:
@@ -278,7 +308,7 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
                     bezig = True
         while gedaan_clears < clears and level_van(xp) >= kerker_lo - 1:
             k = kerker_xp(zone)
-            xp += k
+            xp += k * rem(level_van(xp), ZONES[zone]["kerker"][4])
             bron["kerker"] += k
             gedaan_clears += 1
 
@@ -290,7 +320,7 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
     if extra_bazen:
         for _n, f in EXTRA_BAZEN.get(zone, []):
             k = f()
-            xp += k
+            xp += k * rem(level_van(xp), ZONE_TOP[zone])
             bron["bazen"] += k
     # side quests whose level was never met: grind for them only if close (<= 1 level), else skip
     rest = [q for q in zij if q["id"] not in klaar]

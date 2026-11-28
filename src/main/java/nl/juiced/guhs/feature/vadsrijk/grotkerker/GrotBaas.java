@@ -114,9 +114,11 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
      * and gives ~1.3 level in total (xp per minute a bit lower than before): zone 2 0.75 (15 x ~0.028 + the elite 0.13 + the boss
      * 0.75 x stap(25) = ~1.32 x stap(24)), zones 3-6 0.86 (15 / 55 + the elite 0.08 + 0.86 x ~1.1 = ~1.30). The Zwamgrot (zone 1,
      * not enlarged) stays at 0.50.
+     * <p>1.11 (user 2026-11-28, "nerf"): zones 5-7 0.50 for the first kill and {@link #HERHAAL_ZWAAR} for every later run (0.86 on
+     * every run was by far the most xp of any boss); zones 1-4 unchanged.
      */
     public static double xpFactor(int zone) {
-        return zone <= 1 ? 0.50 : zone == 2 ? 0.75 : 0.86;
+        return zone <= 1 || zone >= 5 ? 0.50 : zone == 2 ? 0.75 : 0.86;
     }
 
     @Nullable
@@ -344,10 +346,18 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
         return "grotbaas:" + grot();
     }
 
-    /** 1.10.3 (baas-xp): a dungeon boss keeps its run-designed xp (part of the ~0.8 level per run), first kill or not. */
+    /**
+     * 1.10.3 (baas-xp): a dungeon boss keeps its run-designed xp (part of the ~0.8 level per run), first kill or not; 1.11: from zone 5
+     * on a later run gives less.
+     */
     @Override
     public long baasXp(boolean eerste) {
-        return xp();
+        Kerker k = kerker();
+        if (eerste || k == null || k.zone() < 5) {
+            return xp();
+        }
+        int l = Math.max(1, Math.min(Levels.MAX - 1, mobLevel()));
+        return Math.max(1, Math.round(Levels.beloningXp(l) * HERHAAL_ZWAAR));
     }
 
     // ---- GeckoLib ------------------------------------------------------------------------------------------------------------
