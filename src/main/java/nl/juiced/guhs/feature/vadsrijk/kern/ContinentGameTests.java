@@ -30,7 +30,7 @@ public class ContinentGameTests {
         helper.assertTrue(!Continent.op(0, 64, 0) && !Continent.op(2000, 64, -500) && !Continent.op(2800, 200, -500) && !Continent.op(-370, 64, 990),
                 "zone 1, zone 4, the zone-5 sky island and the camp are not");
         double wolf = RijdierSoort.GUHWOLF.snelheid(1);
-        helper.assertTrue(RijdierSoort.VADSFIETS.snelheidOp(1, true) > wolf * 1.5, "the Vadsfiets on a road: very fast");
+        helper.assertTrue(RijdierSoort.VADSFIETS.snelheidOp(1, true) > wolf * 1.4, "the Vadsfiets on a road: very fast (540 %)");
         double gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
         for (RijdierSoort s : RijdierSoort.values()) {
             if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
@@ -41,7 +41,19 @@ public class ContinentGameTests {
         BlockPos c = helper.absolutePos(new BlockPos(1, 2, 1));
         RijdierEntity e = EcoSpul.type(RijdierSoort.GUHWOLF).create(helper.getLevel(), EntitySpawnReason.COMMAND);
         e.snapTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
-        helper.assertTrue(e.continentFactor() == 1.0 && Continent.RIJDIER_FACTOR == 2.0, "the test world is no continent: x1 (x2 there)");
+        helper.assertTrue(e.continentBonus() == 0.0 && Math.abs(Continent.RIJDIER_BONUS - 0.10) < 1e-9, "the test world is no continent: +0 (+100 points there)");
+        // the continent: a FLAT +100 points of the speed %, never x2 (the user: 300 % becomes 400 %, Guhwolf 370 % becomes 470 %)
+        helper.assertTrue(Math.round(RijdierSoort.GUHWOLF.snelheidOp(1, false, true) * 1000) == 470 && Math.round(RijdierSoort.PLUIMGUH.snelheidOp(1, false, true) * 1000) == 450,
+                "Guhwolf 470 %, Pluimguh 450 % on the continent");
+        double fietsWegC = RijdierSoort.VADSFIETS.snelheidOp(1, true, true), fietsGrasC = RijdierSoort.VADSFIETS.snelheidOp(1, false, true);
+        for (RijdierSoort s : RijdierSoort.values()) {
+            if (s != RijdierSoort.VADSFIETS && !s.water()) {
+                helper.assertTrue(fietsWegC > s.snelheidOp(1, false, true), "continent, on a road: the Vadsfiets beats " + s.id());
+                if (s != RijdierSoort.SLAKKIE) {
+                    helper.assertTrue(fietsGrasC < s.snelheidOp(1, false, true), "continent, off the road: slower than " + s.id());
+                }
+            }
+        }
         helper.succeed();
     }
 

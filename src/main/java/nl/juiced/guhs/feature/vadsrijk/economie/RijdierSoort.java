@@ -60,10 +60,11 @@ public enum RijdierSoort {
     // Z7-rijdieren (1.11 Vadswatt, zone 7): four copper mounts, each with its own niche (zone7.rijdieren.Z7Rijdieren: looks, sources,
     // the quest action "z7_rijdier:<id>"; the models: tools/features/vadsrijk_z7rijdieren.py). None is better across the board.
     /**
-     * The Vadsfiets: a copper tricycle with a low hop (~1.7 blocks). Round 3: 600 % on roads, paths and steps (by far the fastest
-     * there), but x{@link #OFFROAD} off them (~230 %: the slowest mount after Slakkie) ({@link Eigenschap#WEGRIJDER}).
+     * The Vadsfiets: a copper tricycle with a low hop (~1.7 blocks). Round 3: base 400 %, x{@link #WEG_BONUS} on roads, paths and steps
+     * (540 %: by far the fastest there) but x{@link #OFFROAD} off them (240 %: the slowest mount after Slakkie)
+     * ({@link Eigenschap#WEGRIJDER}). On the continent +100 points on top, like every mount.
      */
-    VADSFIETS(0.60, 0.50, 0, 1.22, "quest", 1.1f, 1.5f, Eigenschap.WEGRIJDER),
+    VADSFIETS(0.40, 0.50, 0, 1.22, "quest", 1.1f, 1.5f, Eigenschap.WEGRIJDER),
     /** The Stoomstapper: two legs and a guh-head cockpit. Slow (270 %), steps up 3 blocks ({@link Eigenschap#HOOGSTAP}) and sturdy. */
     STOOMSTAPPER(0.27, 0.55, 0, 2.30, "quest", 1.4f, 2.6f, Eigenschap.HOOGSTAP, Eigenschap.STEVIG),
     /** The Stoompony: a wind-up pony. Starts at 279 % and winds up to ~378 % while you keep riding ({@link Eigenschap#OPWIND}); ~4-block jump. */
@@ -109,12 +110,17 @@ public enum RijdierSoort {
     }
 
     /** The Vadsfiets on a road (round 3: its base speed is the road speed) and off the roads (the big penalty). */
-    public static final double WEG_BONUS = 1.0, OFFROAD = 0.38;
+    public static final double WEG_BONUS = 1.35, OFFROAD = 0.6;
 
     /** Round 3: the speed on this terrain (the Vadsfiets: road / off-road; every other mount the same everywhere). */
     public double snelheidOp(int level, boolean opWeg) {
         double v = snelheid(level);
         return heeft(Eigenschap.WEGRIJDER) ? v * (opWeg ? WEG_BONUS : OFFROAD) : v;
+    }
+
+    /** Round 3: the same + the continent's flat +100 points ({@code indeling.Continent.RIJDIER_BONUS}) when {@code continent}. */
+    public double snelheidOp(int level, boolean opWeg, boolean continent) {
+        return snelheidOp(level, opWeg) + (continent ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS : 0);
     }
     /** Z7-rijdieren: the Stoomstapper's step height (blocks). */
     public static final double HOOG_STAP = 3.0;
