@@ -13,7 +13,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
@@ -89,7 +91,17 @@ public final class Barrieres {
     private static final Map<UUID, Long> MELDING = new ConcurrentHashMap<>();
 
     public static boolean vrij(double x, double y, double z) {
+        return vrij(x, y, z, true);
+    }
+
+    /**
+     * @param nevel false: ignore the Grauwe nevel and the closed paradise ({@link GrauweNevel}; ops may pass those, not the rest)
+     */
+    public static boolean vrij(double x, double y, double z, boolean nevel) {
         if (VastelandVorm.verboden(x, y, z)) {         // 1.11: the Keizerzone + the paradise ring (tunnels/pass excepted)
+            return false;
+        }
+        if (nevel && GrauweNevel.paradijsDicht(x, y, z)) {   // Ronde 19: Het Verborgen Paradijs is closed for now
             return false;
         }
         if (!inZeegebied(x, z)) {
@@ -100,7 +112,8 @@ public final class Barrieres {
                 return true;
             }
         }
-        return VastelandVorm.vrij(x, z);              // 1.11: the whole mainland (+ a swimming margin) is ONE free area
+        // 1.11: the whole mainland (+ a swimming margin) is ONE free area; Ronde 19: trimmed by the Grauwe nevel
+        return VastelandVorm.vrij(x, z) && !(nevel && GrauweNevel.inNevel(x, z));
     }
 
     /** The nearest free area to x/y/z (by how far outside it you are, relative to its size). */
@@ -125,6 +138,12 @@ public final class Barrieres {
             }
             if (VastelandVorm.inRing(x, y, z)) {
                 return "bergring";
+            }
+            if (GrauweNevel.paradijsDicht(x, y, z)) {       // Ronde 19
+                return "paradijs";
+            }
+            if (VastelandVorm.vrij(x, z) && GrauweNevel.inNevel(x, z)) {
+                return "nevel";
             }
             if (x > 3330 && !VastelandVorm.vrij(x, z)) {
                 return "vasteland";
@@ -170,6 +189,11 @@ public final class Barrieres {
         return false;
     }
 
+    /** Ronde 19: ops pass the Grauwe nevel and the closed paradise (like the zone gate), not the older barriers. */
+    static boolean opVrij(ServerPlayer p) {
+        return GrauweNevel.opsVrij && p.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+    }
+
     /** Every 4 ticks from the server tick. */
     static void tik(MinecraftServer server, long t) {
         if (!aan || t % 4 != 0) {
@@ -180,23 +204,38 @@ public final class Barrieres {
             return;
         }
         for (ServerPlayer p : sl.players()) {
-            if (vrijgesteld(p)) {
-                continue;
+            controleer(sl, p, t);
+        }
+    }
+
+    /** One player (public for the gametests): true when he was pushed back or put back. */
+    public static boolean controleer(ServerLevel sl, ServerPlayer p, long t) {
+        if (vrijgesteld(p)) {
+            return false;
+        }
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        if (vrij(x, y, z) || opVrij(p) && vrij(x, y, z, false)) {
+            if (t % 20 == 0) {
+                LAATST_VRIJ.put(p.getUUID(), p.position());
             }
-            double x = p.getX(), y = p.getY(), z = p.getZ();
-            if (vrij(x, y, z)) {
-                if (t % 20 == 0) {
-                    LAATST_VRIJ.put(p.getUUID(), p.position());
-                }
-                continue;
-            }
-            duw(sl, p, t);
+            return false;
+        }
+        duw(sl, p, t);
+        return true;
+    }
+
+    /** Tests: set (or with null forget) the last free spot. */
+    public static void zetLaatstVrij(ServerPlayer p, @javax.annotation.Nullable Vec3 v) {
+        if (v == null) {
+            LAATST_VRIJ.remove(p.getUUID());
+        } else {
+            LAATST_VRIJ.put(p.getUUID(), v);
         }
     }
 
     private static void duw(ServerLevel sl, ServerPlayer p, long t) {
         double x = p.getX(), y = p.getY(), z = p.getZ();
-        if (VastelandVorm.verboden(x, y, z) || (x > 3330 && VastelandVorm.inGebied(x, z))) {
+        if (VastelandVorm.verboden(x, y, z) || GrauweNevel.paradijsDicht(x, y, z) || (x > 3330 && VastelandVorm.inGebied(x, z))) {
             duwVasteland(sl, p, t);
             return;
         }
@@ -265,6 +304,25 @@ public final class Barrieres {
                 meld(p, s, t, true);
                 return;
             }
+        } else if (s.equals("nevel") || s.equals("paradijs")) {
+            // Ronde 19, no free spot known (a login or a teleport into it): deep in the nevel or anywhere in the closed paradise ->
+            // put on the nearest playable ground (the paradise: just outside the west tunnel); near the nevel's edge -> pushed back
+            boolean nevel = s.equals("nevel");
+            if (!nevel || GrauweNevel.diepte(x, z) < -24) {
+                double[] q = nevel ? GrauweNevel.terugPunt(x, z, 10) : GrauweNevel.paradijsUitgang();
+                int bx = (int) Math.floor(q[0]), bz = (int) Math.floor(q[1]);
+                Vec3 v = new Vec3(bx + 0.5, sl.getChunk(bx >> 4, bz >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx & 15, bz & 15) + 1,
+                        bz + 0.5);
+                if (rijdt != p) {
+                    p.stopRiding();
+                }
+                p.teleport(new TeleportTransition(sl, v, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
+                LAATST_VRIJ.put(p.getUUID(), v);
+                meld(p, s, t, true);
+                return;
+            }
+            double[] r = GrauweNevel.terugRichting(x, z);
+            naar = new Vec3(r[0], 0, r[1]);
         } else if (s.equals("keizer")) {
             naar = new Vec3(x - VastelandVorm.KEIZER_X, 0, z - VastelandVorm.KEIZER_Z);   // (no free spot known: out of the zone)
         } else if (s.equals("bergring")) {
@@ -288,6 +346,12 @@ public final class Barrieres {
                 sl.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, x, y + 0.3, z, 14, 0.8, 0.4, 0.8, 0.05);
             } else if (s.equals("keizer")) {
                 sl.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 1, z, 8, 1.0, 0.6, 1.0, 0.01);
+            } else if (s.equals("nevel")) {                   // Ronde 19: thick grey wisps
+                sl.sendParticles(ParticleTypes.WHITE_SMOKE, x, y + 1, z, 10, 1.4, 0.8, 1.4, 0.01);
+                sl.sendParticles(ParticleTypes.CLOUD, x, y + 1, z, 4, 1.2, 0.6, 1.2, 0.02);
+            } else if (s.equals("paradijs")) {               // a little sparkle: it IS a paradise
+                sl.sendParticles(ParticleTypes.END_ROD, x, y + 1.2, z, 3, 0.8, 0.5, 0.8, 0.01);
+                sl.sendParticles(ParticleTypes.CLOUD, x, y + 1, z, 4, 1.0, 0.5, 1.0, 0.03);
             } else {
                 sl.sendParticles(ParticleTypes.CLOUD, x, y + 1, z, 8, 1.0, 0.5, 1.0, 0.05);
             }
@@ -301,7 +365,19 @@ public final class Barrieres {
             return;
         }
         MELDING.put(p.getUUID(), t);
-        p.sendOverlayMessage(Component.translatable("vadsrijk.indeling.barriere." + soort).withStyle(ChatFormatting.AQUA));
+        p.sendOverlayMessage(Component.translatable(sleutel(soort, t)).withStyle(switch (soort) {
+            case "nevel" -> ChatFormatting.GRAY;
+            case "paradijs" -> ChatFormatting.LIGHT_PURPLE;
+            default -> ChatFormatting.AQUA;
+        }));
+    }
+
+    /** Ronde 19: the nevel has {@value #NEVEL_REGELS} lines that take turns. */
+    public static final int NEVEL_REGELS = 3;
+
+    /** The lang key of a barrier's message. */
+    public static String sleutel(String soort, long t) {
+        return "vadsrijk.indeling.barriere." + soort + (soort.equals("nevel") ? "." + (1 + Math.floorMod(t / 60, NEVEL_REGELS)) : "");
     }
 
     static void vergeet(UUID id) {

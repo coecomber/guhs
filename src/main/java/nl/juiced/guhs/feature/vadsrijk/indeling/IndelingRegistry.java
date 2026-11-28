@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
@@ -45,6 +46,15 @@ public final class IndelingRegistry {
         RANDEN.put("z2_zuidkliffen", new Vec3(700, 64, -780));      // under zone 2's south ice cliffs
         RANDEN.put("mistbank", new Vec3(2470, 64, -300));           // zone 4 south-east (zone 4's own map)
         RANDEN.put("hoog_wind", new Vec3(560, 150, -720));          // high over the Splinterwand (the wind wall)
+        // Ronde 19: the Grauwe nevel (y NaN = on the ground) and the closed paradise
+        RANDEN.put("nevel_saffraan", new Vec3(4330, Double.NaN, -730));     // the road to kieszone A fades into the nevel
+        RANDEN.put("nevel_oostweg", new Vec3(4560, Double.NaN, -1890));     // the Oostweg towards kieszone B
+        RANDEN.put("nevel_noordoost", new Vec3(4500, Double.NaN, -2460));   // north-east of Vadswatt, towards kieszone C
+        RANDEN.put("nevel_zijdeland_oost", new Vec3(4260, Double.NaN, -420)); // east of the Zijdeland, towards the coast
+        RANDEN.put("nevel_niemandsland", new Vec3(4300, Double.NaN, -1150));  // the no-man's-land, south of the ring
+        RANDEN.put("paradijs_tunnel_w", new Vec3(4405, Double.NaN, -1399)); // the west tunnel's mouth (closed inside)
+        RANDEN.put("paradijs_tunnel_z", new Vec3(4951, Double.NaN, -850));  // the south tunnel's mouth (behind the nevel)
+        RANDEN.put("paradijs_pas", new Vec3(5230, Double.NaN, -1835));      // the foot of the north-east pass (behind the nevel)
     }
 
     /** The shared harbour ids and their planned spots (the generated POIs win when the map has them). */
@@ -107,9 +117,14 @@ public final class IndelingRegistry {
         if (!Vadsrijk.in(p)) {
             VadsrijkCommando.naarBinnen(p, false);
         }
+        if (Double.isNaN(v.y)) {   // Ronde 19: on the ground
+            int bx = (int) Math.floor(v.x), bz = (int) Math.floor(v.z);
+            v = new Vec3(v.x, sl.getChunk(bx >> 4, bz >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx & 15, bz & 15) + 1, v.z);
+        }
+        Vec3 doel = v;
         p.teleport(new TeleportTransition(sl, v, Vec3.ZERO, p.getYRot(), 0f, TeleportTransition.DO_NOTHING));
         src.sendSuccess(() -> Component.translatable("vadsrijk.indeling.dev.tp", naam,
-                (int) v.x + " " + (int) v.y + " " + (int) v.z), false);
+                (int) doel.x + " " + (int) doel.y + " " + (int) doel.z), false);
         return 1;
     }
 
@@ -152,14 +167,29 @@ public final class IndelingRegistry {
             boolean vrij = Barrieres.vrij(p.getX(), p.getY(), p.getZ());
             String txt = "zone " + (z == null ? "-" : z.id) + ", vrij gebied: " + (vrij ? "ja" : "nee (" + Barrieres.soort(p.getX(), p.getY(),
                     p.getZ(), p.isInWater()) + ", duwt naar " + Barrieres.dichtste(p.getX(), p.getY(), p.getZ()).zone() + ")")
-                    + ", barrieres " + (Barrieres.aan ? "aan" : "uit");
+                    + ", barrieres " + (Barrieres.aan ? "aan" : "uit")
+                    + ", nevel " + (GrauweNevel.aan ? "aan" : "uit") + " (diepte " + (int) GrauweNevel.diepte(p.getX(), p.getZ()) + ")"
+                    + ", paradijs " + (GrauweNevel.paradijsOpen ? "open" : "dicht");
             c.getSource().sendSuccess(() -> Component.literal(txt), false);
             return 1;
         }));
         // /guhs vadsrijk indeling barriere aan|uit
         w.then(dev("barriere").then(Commands.literal("aan").executes(c -> zet(c.getSource(), true)))
                 .then(Commands.literal("uit").executes(c -> zet(c.getSource(), false))));
+        // Ronde 19: /guhs vadsrijk indeling nevel aan|uit|streng|los   and   /guhs vadsrijk indeling paradijs open|dicht
+        w.then(dev("nevel").then(Commands.literal("aan").executes(c -> nevel(c.getSource(), "aan", () -> GrauweNevel.aan = true)))
+                .then(Commands.literal("uit").executes(c -> nevel(c.getSource(), "uit", () -> GrauweNevel.aan = false)))
+                .then(Commands.literal("streng").executes(c -> nevel(c.getSource(), "streng", () -> GrauweNevel.opsVrij = false)))
+                .then(Commands.literal("los").executes(c -> nevel(c.getSource(), "los", () -> GrauweNevel.opsVrij = true))));
+        w.then(dev("paradijs").then(Commands.literal("open").executes(c -> nevel(c.getSource(), "paradijs open", () -> GrauweNevel.paradijsOpen = true)))
+                .then(Commands.literal("dicht").executes(c -> nevel(c.getSource(), "paradijs dicht", () -> GrauweNevel.paradijsOpen = false))));
         event.getDispatcher().register(VadsrijkCommando.wortel(w));
+    }
+
+    private static int nevel(CommandSourceStack src, String wat, Runnable r) {
+        r.run();
+        src.sendSuccess(() -> Component.translatable("vadsrijk.indeling.dev.nevel", wat), true);
+        return 1;
     }
 
     private static int zet(CommandSourceStack src, boolean aan) {
