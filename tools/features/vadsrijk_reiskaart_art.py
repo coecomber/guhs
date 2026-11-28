@@ -42,7 +42,7 @@ def lees_indeling():
                     for m in re.finditer(r'new Plek\("(\w+)", (\d), (-?\d+), (-?\d+), VadsrijkZones\.(LAND_\w+)\)', ri)]
     c["namen"] = [dict(id=m[1], zone=int(m[2]), x=int(m[3]), z=int(m[4]))
                   for m in re.finditer(r'new Naam\("(\w+)", (\d), (-?\d+), (-?\d+)\)', ri)]
-    assert len(c["plekken"]) == 7 and c["namen"], "ReiskaartIndeling.java not read"
+    assert len(c["plekken"]) == 8 and c["namen"], "ReiskaartIndeling.java not read"   # (Z7-verhaal: + vadswatt)
     return c
 
 
@@ -438,6 +438,82 @@ def zone6(img, rnd):
         d.line([(bx, by), (bx + 6, by - 3), (bx + 12, by), (bx + 18, by - 3)], fill=(255, 190, 220), width=2)
 
 
+def zone7(img, rnd):
+    """Z7-verhaal: Vadswatt (Het Vadswattse Land), north of the Zijdeland: green land, the round copper town with its canal and the
+    Centrale's pink dome + Guhrad in the middle, the hoeves with fields and wind kites (north-east), the copper mine (north-west),
+    the Tesla tower on the proefveld and the Noordhaven on the north coast."""
+    x0, y0, x1, y1 = doos("LAND_Z7")
+    r7 = random.Random(77)
+    # the land: from the Zijdeland's north coast up to the north coast of zone 7 (a soft blob over its box)
+    pts = []
+    n = 48
+    for i in range(n):
+        t = i / n * 2 * math.pi
+        cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2 + 30, (x1 - x0) / 2 + 6, (y1 - y0) / 2 + 40
+        pts.append((cx + math.cos(t) * rx * (1 + r7.uniform(-0.03, 0.03)), cy + math.sin(t) * ry * (1 + r7.uniform(-0.03, 0.03))))
+    zachte_laag(img, lambda dd: dd.polygon(pts, fill=255), 7, ONDIEP + (200,))
+    # the land between the Zijdeland and Vadswatt (the continent: grass, the river De Vadsstroom and its bridge)
+    tus = [(px(3560), py(-1640)), (px(4420), py(-1640)), (px(4440), py(-1040)), (px(3540), py(-1040))]
+    tus = [(x + r7.uniform(-6, 6), y) for x, y in tus]
+    laag = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(laag).polygon(pts, fill=(196, 222, 170, 255))
+    ImageDraw.Draw(laag).polygon(tus, fill=(204, 226, 176, 255))
+    img.alpha_composite(laag.filter(ImageFilter.GaussianBlur(0.9)))
+    d = ImageDraw.Draw(img)
+    rivier = [(px(3540), py(-1330)), (px(3700), py(-1360)), (px(3880), py(-1390)), (px(4060), py(-1370)), (px(4200), py(-1400)),
+              (px(4440), py(-1380))]
+    d.line(rivier, fill=(130, 196, 220), width=5, joint="curve")
+    d.rectangle([px(3880) - 3, py(-1400) - 4, px(3880) + 3, py(-1380) + 4], fill=(200, 160, 120))
+    d.line([(px(3880), py(-1060)), (px(3870), py(-1300)), (px(3850), py(-1640))], fill=(230, 214, 180), width=2)
+    # the hoeves (north-east): field strips and wind kites
+    for _ in range(22):
+        bx, by = rnd.uniform(px(4120), px(4400)), rnd.uniform(py(-2250), py(-2060))
+        d.rectangle([bx - 6, by - 3, bx + 6, by + 3], fill=rnd.choice([(226, 214, 140), (180, 206, 120), (214, 190, 150)]))
+    for k in range(3):
+        bx, by = px(4225 + 52 * k), py(-2160 + 28 * k)
+        d.line([(bx, by), (bx + 5, by - 14)], fill=(120, 100, 90), width=1)
+        d.polygon([(bx + 5, by - 20), (bx + 10, by - 14), (bx + 5, by - 8), (bx, by - 14)], fill=(255, 160, 200))
+    # the copper mine (north-west): a tunnel mouth in a hill
+    mx, my = px(3690), py(-2386)
+    d.pieslice([mx - 16, my - 12, mx + 16, my + 12], 180, 360, fill=(150, 136, 112))
+    d.pieslice([mx - 6, my - 7, mx + 6, my + 5], 180, 360, fill=(60, 50, 50))
+    d.line([(mx - 14, my + 2), (mx + 14, my + 2)], fill=(120, 170, 140), width=2)
+    # the Tesla tower on the proefveld (with a spark)
+    tx, ty = px(4170), py(-2345)
+    d.rectangle([tx - 2, ty - 20, tx + 2, ty], fill=(176, 120, 80))
+    d.ellipse([tx - 5, ty - 26, tx + 5, ty - 18], fill=(210, 150, 90))
+    d.line([(tx + 5, ty - 24), (tx + 11, ty - 30), (tx + 8, ty - 30), (tx + 14, ty - 36)], fill=(255, 140, 210), width=2)
+    # the Noordhaven: a pier and the steam ship
+    hx, hy = px(3900), py(-2470)
+    d.rectangle([hx - 2, hy - 12, hx + 2, hy + 4], fill=(150, 120, 100))
+    d.rounded_rectangle([hx + 5, hy - 8, hx + 17, hy - 2], 2, fill=(184, 110, 80))
+    d.rectangle([hx + 9, hy - 13, hx + 11, hy - 8], fill=(90, 80, 90))
+    # the canal round the south of the town and the town itself: rings of copper roofs, the Centrale in the middle
+    cx, cy = px(3850), py(-1925)
+    d.arc([cx - 72, cy - 70, cx + 72, cy + 70], 20, 170, fill=(130, 196, 220), width=5)
+    zachte_laag(img, lambda dd: dd.ellipse([cx - 64, cy - 62, cx + 64, cy + 62], fill=255), 2, (214, 168, 120, 255))
+    d = ImageDraw.Draw(img)
+    for ring, (r, kleur) in enumerate(((56, (176, 110, 80)), (42, (120, 170, 150)), (28, (190, 120, 86)))):
+        stap = 14 - ring * 2
+        for a in range(0, 360, stap):
+            t = math.radians(a + ring * 5)
+            bx, by = cx + math.cos(t) * r, cy + math.sin(t) * r * 0.97
+            d.rectangle([bx - 3, by - 3, bx + 3, by + 3], fill=kleur, outline=(110, 74, 64))
+    d.ellipse([cx - 64, cy - 62, cx + 64, cy + 62], outline=(110, 74, 64), width=3)
+    d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=(255, 196, 224), outline=(176, 110, 80), width=2)
+    for a in range(0, 360, 45):
+        t = math.radians(a)
+        d.line([(cx, cy), (cx + math.cos(t) * 11, cy + math.sin(t) * 11)], fill=(176, 110, 80), width=1)
+    d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=(230, 170, 60))
+    # the Wijstoren (grey, west of the Centrale)
+    wx, wy = px(3748), py(-1971)
+    d.rectangle([wx - 3, wy - 20, wx + 3, wy], fill=(150, 146, 160))
+    d.polygon([(wx - 5, wy - 20), (wx, wy - 27), (wx + 5, wy - 20)], fill=(110, 106, 122))
+    # the drawbridge in the south wall
+    bx, by = px(3840), py(-1670)
+    d.rectangle([bx - 3, by - 4, bx + 3, by + 8], fill=(200, 140, 90))
+
+
 def decor(img, rnd):
     """The empty south-east sea: a compass rose, a whale, little boats."""
     d = ImageDraw.Draw(img)
@@ -488,6 +564,7 @@ def maak():
     zone3(img, random.Random(4))
     zone4(img, random.Random(5))
     zone6(img, random.Random(7))
+    zone7(img, random.Random(8))   # Z7-verhaal
     zone5(img, random.Random(6))   # last: it floats above the east of zone 4
     lijst(img)
     return img

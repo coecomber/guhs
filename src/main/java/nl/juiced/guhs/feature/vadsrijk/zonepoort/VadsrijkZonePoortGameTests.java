@@ -485,10 +485,10 @@ public class VadsrijkZonePoortGameTests {
                 }
             }
             helper.assertTrue(open >= 1 && dicht >= 5, "zone 1 has its dungeon, zones 2-6 are closed: " + open + "/" + dicht);
-            ZonePoortConfig.TEST = 6;
-            ZonePoort.zetHoogste(p, 6);   // (1.10.2: the per-player gate: he has been everywhere)
+            ZonePoortConfig.TEST = ZonePoort.MAX_ZONE;   // (Z7-verhaal: zone 7's dungeons too)
+            ZonePoort.zetHoogste(p, ZonePoort.MAX_ZONE);   // (1.10.2: the per-player gate: he has been everywhere)
             for (Dungeon d : Dungeons.alle()) {
-                helper.assertTrue(ZonePoort.dungeonDicht(p, d.id()) == null, d.id() + ": gate 6 open");
+                helper.assertTrue(ZonePoort.dungeonDicht(p, d.id()) == null, d.id() + ": gate " + ZonePoort.MAX_ZONE + " open");
             }
         } finally {
             herstel();

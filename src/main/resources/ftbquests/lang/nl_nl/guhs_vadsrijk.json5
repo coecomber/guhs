@@ -45,6 +45,11 @@
   "quest.4755486CD97DA562.quest_desc": [
     "De Knuffelorde vliegt nu ook naar &dHet Zijdeland&r. De quests van zone 6 staan nu in dit hoofdstuk.",
   ],
+  "task.475548615917A428.title": "Zone 7 is open",
+  "quest.475548C63982C5F9.title": "Zone 7 is open!",
+  "quest.475548C63982C5F9.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dVadswatt&r. De quests van zone 7 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -87,10 +92,24 @@
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
+  "task.4755489DC9138370.title": "Zone 7 uitgespeeld",
+  "quest.475548A37A4A5742.title": "Zone 7 uitgespeeld",
+  "quest.475548A37A4A5742.quest_desc": [
+    "Speel het verhaal van &dVadswatt&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
   "task.4755487987156EB0.title": "De Toren verslagen",
   "quest.475548C298F61A92.title": "De Sterrendovende Toren verslagen",
   "quest.475548C298F61A92.quest_desc": [
     "Klim met je groep naar de top van &dDe Sterrendovende Toren&r, de raid van zone 6, en vrolijk &dHertogin Ringeling&r op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548EBBCD34E8A.title": "De Wijstoren verslagen",
+  "quest.475548F8490D5504.title": "De Wijstoren verslagen",
+  "quest.475548F8490D5504.quest_desc": [
+    "Klim met je groep (of heel dapper alleen) De Wijstoren in, de raid van zone 7, en vrolijk &dKanselier Wijsneus&r op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
@@ -133,6 +152,13 @@
   "quest.475548E52E258D94.title": "Alle geheimpjes van zone 6",
   "quest.475548E52E258D94.quest_desc": [
     "Vind in &dHet Zijdeland&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.47554867F370D225.title": "Geheimpjes van zone 7",
+  "quest.475548D5EB951FEC.title": "Alle geheimpjes van zone 7",
+  "quest.475548D5EB951FEC.quest_desc": [
+    "Vind in &dVadswatt&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],

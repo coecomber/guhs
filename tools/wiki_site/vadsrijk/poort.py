@@ -55,7 +55,7 @@ def znr(z):
 
 
 def gids_zone(g):
-    m = re.match(r"z([2-6])_", g["id"])
+    m = re.match(r"z([2-7])_", g["id"])
     return int(m[1]) if m else GIDS_ZONE.get(g["id"], 1)
 
 
@@ -80,7 +80,7 @@ def _namen(full):
     for x in (full.get("puzzels") or {}).get("lijst", []):
         zet(x.get("naam"), znr(x.get("zone")))
     for g in full.get("gids", []):
-        if re.match(r"z[2-6]_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
+        if re.match(r"z[2-7]_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
             zet(g.get("titel"), gids_zone(g))
     for s in full.get("sets", []):
         zs = [znr(i.get("zone")) for i in full.get("items", []) if i["id"] in s.get("stukken", [])]
@@ -230,7 +230,7 @@ def filter_data(full, n):
             continue
         if k.startswith("zone:") and znr(k[5:]) > n:
             continue
-        if re.search(r"(^|[._:])z[2-6][a-z]*([._]|$)", k) or tz(str(v)) > n or (spat and spat.search(str(v))):
+        if re.search(r"(^|[._:])z[2-7][a-z]*([._]|$)", k) or tz(str(v)) > n or (spat and spat.search(str(v))):
             continue
         vt[k] = v
     d["vertaal"] = vt
@@ -455,7 +455,7 @@ def filter_wiki(site, root, n):
             if zx > n:
                 for i in (x.get("id"), x.get("kort")):
                     if i and len(i) >= 6:
-                        slugs.setdefault(_sl(re.sub(r"^z[2-6]_", "", i)), zx)
+                        slugs.setdefault(_sl(re.sub(r"^z[2-7]_", "", i)), zx)
     plek = {}
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (g.get("naam") or "").lower())): znr(g["zone"]) for g in full["gebieden"] if znr(g["zone"]) > n})
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (z.get(k) or "").lower())): z["nr"] for z in full["zones"] if z["nr"] > n for k in ("naam", "naam_en")})

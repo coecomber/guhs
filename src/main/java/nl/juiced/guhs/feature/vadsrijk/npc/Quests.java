@@ -36,6 +36,8 @@ public final class Quests {
     public static final String BESTAND_Z5 = "/data/guhs/vadsrijk/npc/quests_z5.json";
     /** U-Z6VERHAAL: zone 6 Het Zijdeland (tools/features/vadsrijk_u_z6verhaal.py): read after zone 5. */
     public static final String BESTAND_Z6 = "/data/guhs/vadsrijk/npc/quests_z6.json";
+    /** Z7-verhaal: zone 7 Vadswatt (tools/features/vadsrijk_u_z7verhaal.py): read after zone 6. */
+    public static final String BESTAND_Z7 = "/data/guhs/vadsrijk/npc/quests_z7.json";
     /**
      * 1.10.4 (tools/features/vadsrijk_ambacht_verhaal.py): the craft steps (Meester Knutsel's islet lesson + two per zone), read last
      * and spliced into the chains: each quest goes into the questlog right after its "voeg_na", and "na_patch" gives the quest that
@@ -84,6 +86,7 @@ public final class Quests {
         }
         leesNa(m, BESTAND_Z5);   // T-Z5VERHAAL
         leesNa(m, BESTAND_Z6);   // U-Z6VERHAAL
+        leesNa(m, BESTAND_Z7);   // Z7-verhaal
         return Collections.unmodifiableMap(voegIn(m, BESTAND_AMBACHT));   // 1.10.4
     }
 

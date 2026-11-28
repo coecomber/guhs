@@ -32,8 +32,11 @@ ZONES = [
     # U-SITE round 3: zone 6 (Het Zijdeland, the rose desert; the first raid De Sterrendovende Toren)
     dict(id="zone6", nr=6, boek="zone6", ring="z6_zijdeland", hub="z6_rozenkloof", quests="quests_z6.json", lv=(60, 70), kleur="#e07a5f",
          extra_gebieden=()),
+    # Z7-verhaal: zone 7 (Vadswatt, the vadskracht town; the raid De Wijstoren). Published only with --open-zones 7 (poort.filter_data).
+    dict(id="zone7", nr=7, boek="zone7", ring="z7_land", hub="z7_vadswatt", quests="quests_z7.json", lv=(62, 70), kleur="#d9825b",
+         extra_gebieden=()),
 ]
-ZONE_PREFIX = (("z6raid_", "zone6"), ("z6w_", "zone6"), ("z6_", "zone6"), ("z5d_", "zone5"), ("z5_", "zone5"), ("z4_", "zone4"), ("z3_", "zone3"), ("z2_", "zone2"))
+ZONE_PREFIX = (("z7raid_", "zone7"), ("z7_", "zone7"), ("z6raid_", "zone6"), ("z6w_", "zone6"), ("z6_", "zone6"), ("z5d_", "zone5"), ("z5_", "zone5"), ("z4_", "zone4"), ("z3_", "zone3"), ("z2_", "zone2"))
 # U-SITE: zone-5 places without a vadsrijk.kern.gebied.* key (the districts also come from POI_Z5.md's table)
 GEBIED_NAAM = {"z5_moeder_wolkwal": "Moeder Wolkwal", "z5_proefarena": "De Proefarena", "z5_buikgangen": "De Buikgangen",
                "z5_schuilnest": "Het Schuilnest", "z5_wolkrand_zuid": "De Wolkrand (zuid)", "z5_wolkrand_noord": "De Wolkrand (noord)",
@@ -195,7 +198,7 @@ class Bron:
         """Every `id` | x, y, z row of POI_VADSRIJK.md / POI_Z2.md / POI_Z3.md -> {id: (zone, section, (x, y, z))}."""
         out = {}
         for zone, f in (("zone1", "POI_VADSRIJK.md"), ("zone2", "POI_Z2.md"), ("zone3", "POI_Z3.md"), ("zone4", "POI_Z4.md"), ("zone5", "POI_Z5.md"),
-                        ("zone6", "POI_Z6.md")):
+                        ("zone6", "POI_Z6.md"), ("zone7", "POI_Z7.md")):
             if zone == "zone6" and not os.path.exists(os.path.join(self.root, f)):
                 out.update(self._z6_plekken())   # U-SITE: the same list, from the committed generated Java
                 continue
@@ -509,13 +512,14 @@ class Bron:
             eid = k[len("entity.guhs."):]
             if eid in NIET_WEZENS or "_baas" in eid or eid.startswith(("vr_eco_", "vr_baas", "vr_klodderreus")):
                 continue
-            m = re.match(r"vr_(?:(z2|z3|z4|z5|z6)_)?mob_(.+)$", eid)
+            m = re.match(r"vr_(?:(z2|z3|z4|z5|z6|z7)_)?mob_(.+)$", eid)
             if not m:
                 continue
-            zone = {"z2": "zone2", "z3": "zone3", "z4": "zone4", "z5": "zone5", "z6": "zone6"}.get(m[1], "zone1")
+            zone = {"z2": "zone2", "z3": "zone3", "z4": "zone4", "z5": "zone5", "z6": "zone6", "z7": "zone7"}.get(m[1], "zone1")
             kort = m[2]
             tip_pre = {"zone1": "vadsrijk.wezens.tip.", "zone2": "vadsrijk.z2wezens.tip.", "zone3": "vadsrijk.z3wezens.tip.",
-                       "zone4": "vadsrijk.z4wezens.tip.", "zone5": "vadsrijk.z5wezens.tip.", "zone6": "vadsrijk.z6wezens.tip."}[zone]
+                       "zone4": "vadsrijk.z4wezens.tip.", "zone5": "vadsrijk.z5wezens.tip.", "zone6": "vadsrijk.z6wezens.tip.",
+                       "zone7": "vadsrijk.z7wezens.tip."}[zone]
             sps = sp_per.get(eid, [])
             lvs = [s["min_lv"] for s in sps] + [s["max_lv"] for s in sps]
             gebied_ids = []
@@ -525,7 +529,7 @@ class Bron:
                 if g and g["id"] not in gebied_ids:
                     gebied_ids.append(g["id"])
             tabel = None
-            for key in (f"wezens:{kort}", f"z2wezens:{kort}", f"z3wezens:{kort}", f"z4wezens:{kort}", f"z5wezens:{kort}", f"z6wezens:{kort}"):
+            for key in (f"wezens:{kort}", f"z2wezens:{kort}", f"z3wezens:{kort}", f"z4wezens:{kort}", f"z5wezens:{kort}", f"z6wezens:{kort}", f"z7wezens:{kort}"):
                 if key in lt:
                     tabel = dict(lt[key], id=key)
             elems = sorted({s["element"] for s in sps if s["element"] != "geen"})
@@ -702,7 +706,7 @@ class Bron:
                 self.notes.append(f"lore: {os.path.basename(f)}: {e}")
                 continue
             w = ns.get("WIKI", {})
-            zone = "zone6" if "z6" in f else "zone5" if "z5" in f else "zone4" if "z4" in f else "zone3" if "z3" in f else "zone2" if "z2" in f else "zone1"
+            zone = "zone7" if "z7" in f else "zone6" if "z6" in f else "zone5" if "z5" in f else "zone4" if "z4" in f else "zone3" if "z3" in f else "zone2" if "z2" in f else "zone1"
             for sid, v in (w.get("systemen") or {}).items():
                 out.append(dict(id=sid, zone=zone, titel=v[0], tekst=v[2], stukken=[]))
             per = {o["id"]: o for o in out}
@@ -753,7 +757,7 @@ class Bron:
             if b.get("huisdier"):
                 ex.append(["huisdier", self.t(f"vadsrijk.huisdier.{b['huisdier']}.naam", b["huisdier"]),
                            self.t(f"vadsrijk.huisdier.{b['huisdier']}.bron", "") or "eerste overwinning", None])
-            zp = {"zone1": "", "zone2": "z2_", "zone3": "z3_", "zone4": "z4_", "zone5": "z5_", "zone6": "z6_"}[b["zone"]]
+            zp = {"zone1": "", "zone2": "z2_", "zone3": "z3_", "zone4": "z4_", "zone5": "z5_", "zone6": "z6_", "zone7": "z7_"}[b["zone"]]
             trofee = self.t(f"item.guhs.vr_{zp}baas_trofee_{b['id']}")
             if trofee:
                 ex.append(["trofee", trofee, "zeker, bij je eerste overwinning (deco voor thuis)", "sure, on your first win (decoration for home)"])

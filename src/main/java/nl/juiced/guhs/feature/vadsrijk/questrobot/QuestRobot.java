@@ -929,10 +929,11 @@ public final class QuestRobot {
             3, new String[] {"zone3_klaar", "lampionkust"},
             4, new String[] {"zone4_klaar", "hoogvads"},
             5, new String[] {"zone5_klaar", "zijdeland"},
-            6, new String[] {"zone6_klaar", ""});
+            6, new String[] {"zone6_klaar", ""},   // (zone 7 Vadswatt is reached on foot over the bridge: no airship line)
+            7, new String[] {"zone7_klaar", ""});   // Z7-verhaal
 
     private void zoneVlaggen(List<Quest> lijst, Set<Integer> gemeld) {
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= 7; z++) {   // Z7-verhaal: was 6
             if (gemeld.contains(z)) {
                 continue;
             }

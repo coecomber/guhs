@@ -29,10 +29,10 @@ K = "guh:normal"
 
 ZONES = {1: ("De Knuffelzwammen", "The Snuggle Shrooms"), 2: ("De Splinterpieken", "The Splinter Peaks"),
          3: ("De Schemerwortel", "The Duskroot"), 4: ("De Lampionkust", "The Lantern Coast"), 5: ("Hoogvads", "Highchonk"),
-         6: ("Het Zijdeland", "The Silklands")}
+         6: ("Het Zijdeland", "The Silklands"), 7: ("Vadswatt", "Vadswatt")}   # Z7-verhaal: + zone 7
 # the last main quest of each zone (the Java finds it from the quest data too, VrFtb.eindQuest; a gametest compares both)
 EIND = {1: "hq12_schaduw", 2: "z2_hq12_hartsplinter", 3: "z3_hq15_hoogvads", 4: "z4_hq07_opstijgpier", 5: "z5_hq10_stormrand",
-        6: "z6_hq10_moederoase"}
+        6: "z6_hq10_moederoase", 7: "z7_hq05_wijstoren"}
 REKRUUT_QUEST = "hq05_klodderreus"
 
 FACES = ("north", "south", "east", "west", "up", "down")
@@ -147,6 +147,35 @@ def _zone6():
                 light=10, sound="STONE")
 
 
+def _zone7():
+    """Z7-verhaal: a little copper Guhrad on a brass foot, with a pink glowing hub."""
+    return dict(nl="Koperen Guhradje", en="Little Copper Chonkwheel",
+                tex={"voet": "cut_copper", "rad": "copper_block", "spaak": "exposed_copper", "kern": "pink_stained_glass", "as": "gold_block"},
+                el=[doos((4, 0, 5), (12, 2, 11), "voet"),
+                    doos((7, 2, 7.5), (9, 4, 8.5), "as"),
+                    doos((3, 4, 7.25), (13, 5, 8.75), "rad"),
+                    doos((3, 14, 7.25), (13, 15, 8.75), "rad"),
+                    doos((2, 5, 7.25), (3, 14, 8.75), "rad"),
+                    doos((13, 5, 7.25), (14, 14, 8.75), "rad"),
+                    doos((7.5, 5, 7.5), (8.5, 14, 8.5), "spaak"),
+                    doos((3, 9, 7.5), (13, 10, 8.5), "spaak"),
+                    doos((6.5, 8, 7), (9.5, 11, 9), "kern")],
+                light=7, sound="COPPER")
+
+
+def _raid7():
+    """Z7-verhaal: the trophy of De Wijstoren (the raid of silence): a brass horn that plays Mo's song."""
+    return dict(nl="Omroeptoetertje", en="Little Broadcast Horn",
+                tex={"voet": "polished_deepslate", "messing": "gold_block", "koper": "copper_block", "roze": "pink_wool"},
+                el=[doos((4, 0, 4), (12, 2, 12), "voet"),
+                    doos((7, 2, 7), (9, 8, 9), "koper"),
+                    doos((6.5, 8, 6.5), (9.5, 10, 9.5), "messing"),
+                    doos((5.5, 10, 5.5), (10.5, 12, 10.5), "messing"),
+                    doos((4, 12, 4), (12, 14, 12), "messing"),
+                    doos((5, 13.5, 5), (11, 14, 11), "roze")],
+                light=5, sound="COPPER")
+
+
 def _raid():
     return dict(nl="Sterrendovende trofee", en="Stardousing Trophy",
                 tex={"voet": "polished_blackstone", "goud": "gold_block", "edel": "amethyst_block", "ring": "diamond_block"},
@@ -164,7 +193,8 @@ def _raid():
 
 # the "Geheimpjesdoosje" of each zone: one model, its lid and gem in the zone's colours
 GEHEIM_KLEUR = {1: ("pink_wool", "amethyst_block"), 2: ("light_blue_wool", "diamond_block"), 3: ("purple_wool", "emerald_block"),
-                4: ("orange_wool", "copper_block"), 5: ("white_wool", "lapis_block"), 6: ("yellow_wool", "raw_gold_block")}
+                4: ("orange_wool", "copper_block"), 5: ("white_wool", "lapis_block"), 6: ("yellow_wool", "raw_gold_block"),
+                7: ("magenta_wool", "oxidized_copper")}
 
 
 def _geheim(n):
@@ -181,19 +211,21 @@ def _geheim(n):
 def blokken():
     """id (without the guhs: prefix) -> spec, in creative-tab order."""
     b = {P + "rekruut": _rekruut()}
-    for n, f in enumerate((_zone1, _zone2, _zone3, _zone4, _zone5, _zone6), 1):
+    for n, f in enumerate((_zone1, _zone2, _zone3, _zone4, _zone5, _zone6, _zone7), 1):
         b[P + f"zone{n}"] = f()
     b[P + "raid"] = _raid()
-    for n in range(1, 7):
+    b[P + "raid7"] = _raid7()   # Z7-verhaal
+    for n in range(1, 8):
         b[P + f"geheim{n}"] = _geheim(n)
     # the tooltip line
     b[P + "rekruut"].update(lore_nl="Beloning: rekruut van De Knuffelorde in Het Vadsrijk",
                             lore_en="Reward: recruit of the Snuggle Order in The Chonkdom")
-    for n in range(1, 7):
+    for n in range(1, 8):
         b[P + f"zone{n}"].update(lore_nl=f"Beloning: Zone {n} van Het Vadsrijk uitgespeeld",
                                  lore_en=f"Reward: Zone {n} of The Chonkdom completed")
         b[P + f"geheim{n}"].update(lore_nl=f"Beloning: alle geheimpjes van zone {n} van Het Vadsrijk gevonden",
                                    lore_en=f"Reward: every secret of zone {n} of The Chonkdom found")
+    b[P + "raid7"].update(lore_nl="Beloning: De Wijstoren van Het Vadsrijk verslagen", lore_en="Reward: The Pointing Tower of The Chonkdom defeated")
     b[P + "raid"].update(lore_nl="Beloning: De Sterrendovende Toren van Het Vadsrijk verslagen",
                          lore_en="Reward: The Stardousing Tower of The Chonkdom defeated")
     return b
@@ -227,23 +259,24 @@ def teksten():
 FTB_CHAPTER = "guhs_vadsrijk"
 FTB_PORTRAIT = "guh:golden"
 FTB_SECTIES = [
-    ("vr_orde", "De Knuffelorde", "guh:normal", ["vr_ftb_rekruut"] + [f"vr_ftb_poort{n}" for n in range(2, 7)]),
-    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 7)] + ["vr_ftb_raid"]),
-    ("vr_geheimpjes", "Geheimpjes", "guh:choco", [f"vr_ftb_geheimen{n}" for n in range(1, 7)]),
+    ("vr_orde", "De Knuffelorde", "guh:normal", ["vr_ftb_rekruut"] + [f"vr_ftb_poort{n}" for n in range(2, 8)]),
+    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 8)] + ["vr_ftb_raid", "vr_ftb_raid7"]),
+    ("vr_geheimpjes", "Geheimpjes", "guh:choco", [f"vr_ftb_geheimen{n}" for n in range(1, 8)]),
 ]
 # the only real dependencies of the chapter: what lies in a zone hangs behind that zone's "is open!" quest (the zone gate)
 FTB_DEPS = {}
-for _n in range(2, 7):
+for _n in range(2, 8):
     FTB_DEPS[f"vr_ftb_zone{_n}"] = [f"vr_ftb_poort{_n}"]
     FTB_DEPS[f"vr_ftb_geheimen{_n}"] = [f"vr_ftb_poort{_n}"]
 FTB_DEPS["vr_ftb_raid"] = ["vr_ftb_poort6"]
+FTB_DEPS["vr_ftb_raid7"] = ["vr_ftb_poort7"]
 # extra FTB Quests fields per quest
-FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid"]
-                                                           + [f"vr_ftb_{s}{n}" for s in ("zone", "geheimen") for n in range(1, 7)]
-                                                           + [f"vr_ftb_poort{n}" for n in range(2, 7)])}
+FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7"]
+                                                           + [f"vr_ftb_{s}{n}" for s in ("zone", "geheimen") for n in range(1, 8)]
+                                                           + [f"vr_ftb_poort{n}" for n in range(2, 8)])}
 for _k in FTB_DEPS:
     FTB_VELDEN[_k]["hide_until_deps_complete"] = True
-for _n in range(2, 7):
+for _n in range(2, 8):
     FTB_VELDEN[f"vr_ftb_poort{_n}"].update(invisible=True, size=0.75)
 
 # the Vadsrijk-vitrine of slice y-vitrine (110-y-vitrine): the trophy cabinet for your base, given with the recruit quest
@@ -260,11 +293,11 @@ def ftb(fq):
       "Vind de ingestorte ordetempel in de Guhmensie en stap door het portaal. Op &dKnuffelkamp&r leert Sergeant Pluizebol je het vak: "
       "rond je opleiding af door de Klodderreus op te vrolijken. " + ELK + "\n\n" + CLAIM_REGEL,
       f"guhs:{P}rekruut", [met(adv("vr_ftb_rekruut"), "Opleiding op Knuffelkamp af")], rewards=((f"guhs:{P}rekruut", 1), (VITRINE, 1)), shape="gear")
-    for n in range(2, 7):
+    for n in range(2, 8):
         q(f"vr_ftb_poort{n}", f"Zone {n} is open!",
           f"De Knuffelorde vliegt nu ook naar &d{ZONES[n][0]}&r. De quests van zone {n} staan nu in dit hoofdstuk.",
           "minecraft:filled_map", [met(adv(f"vr_ftb_poort{n}"), f"Zone {n} is open")], rewards=(), shape="diamond")
-    for n in range(1, 7):
+    for n in range(1, 8):
         q(f"vr_ftb_zone{n}", f"Zone {n} uitgespeeld",
           f"Speel het verhaal van &d{ZONES[n][0]}&r helemaal uit, tot en met de laatste hoofdquest. " + ELK + "\n\n" + CLAIM_REGEL,
           f"guhs:{P}zone{n}", [met(adv(f"vr_ftb_zone{n}"), f"Zone {n} uitgespeeld")], rewards=((f"guhs:{P}zone{n}", 1),),
@@ -273,7 +306,11 @@ def ftb(fq):
       "Klim met je groep naar de top van &dDe Sterrendovende Toren&r, de raid van zone 6, en vrolijk &dHertogin Ringeling&r op. "
       "De eerste keer telt. " + ELK + "\n\n" + CLAIM_REGEL,
       f"guhs:{P}raid", [met(adv("vr_ftb_raid"), "De Toren verslagen")], rewards=((f"guhs:{P}raid", 1),), shape="gear")
-    for n in range(1, 7):
+    q("vr_ftb_raid7", "De Wijstoren verslagen",
+      "Klim met je groep (of heel dapper alleen) De Wijstoren in, de raid van zone 7, en vrolijk &dKanselier Wijsneus&r op. "
+      "De eerste keer telt. " + ELK + "\n\n" + CLAIM_REGEL,
+      f"guhs:{P}raid7", [met(adv("vr_ftb_raid7"), "De Wijstoren verslagen")], rewards=((f"guhs:{P}raid7", 1),), shape="gear")
+    for n in range(1, 8):
         q(f"vr_ftb_geheimen{n}", f"Alle geheimpjes van zone {n}",
           f"Vind in &d{ZONES[n][0]}&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog "
           f"mist. " + ELK + "\n\n" + CLAIM_REGEL,
@@ -282,15 +319,15 @@ def ftb(fq):
 
 def wiki_verborgen(open_zones=1):
     """The quest keys a player does not see yet while zones 1..open_zones are open (tools/wiki_site/gamedata.py leaves them out)."""
-    weg = [] if open_zones >= 6 else ["vr_ftb_raid"]
-    for n in range(max(2, open_zones + 1), 7):
+    weg = ([] if open_zones >= 6 else ["vr_ftb_raid"]) + ([] if open_zones >= 7 else ["vr_ftb_raid7"])
+    for n in range(max(2, open_zones + 1), 8):
         weg += [f"vr_ftb_zone{n}", f"vr_ftb_geheimen{n}", f"vr_ftb_poort{n}"]
     return weg
 
 
 def advancement_namen():
-    return (["vr_ftb_rekruut", "vr_ftb_raid"] + [f"vr_ftb_zone{n}" for n in range(1, 7)] + [f"vr_ftb_geheimen{n}" for n in range(1, 7)]
-            + [f"vr_ftb_poort{n}" for n in range(2, 7)])
+    return (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7"] + [f"vr_ftb_zone{n}" for n in range(1, 8)]
+            + [f"vr_ftb_geheimen{n}" for n in range(1, 8)] + [f"vr_ftb_poort{n}" for n in range(2, 8)])
 
 
 # ---- the resources ----------------------------------------------------------------------------------------------------------

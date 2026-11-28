@@ -28,7 +28,8 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  *   <li>{@code vr_ftb_zone<N>}: the last main quest of zone N is handed in ({@link #eindQuest}).</li>
  *   <li>{@code vr_ftb_raid}: the first clear of De Sterrendovende Toren (raid hook, or the raid's own "clear" flag).</li>
  *   <li>{@code vr_ftb_geheimen<N>}: every secret, lost knuffel and puzzle on the zone's Verkenningsboek page ({@link #GEHEIM_CATS}).</li>
- *   <li>{@code vr_ftb_poort<N>} (N = 2..6): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
+ *   <li>{@code vr_ftb_raid7} (Z7-verhaal): the first clear of De Wijstoren (zone 7's raid, its "clear" flag).</li>
+ *   <li>{@code vr_ftb_poort<N>} (N = 2..7): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
  *       Quests (hide_until_deps_complete), so they only appear once the zone is open.</li>
  * </ul>
  * Checked on every hand-in (NpcApi.QUEST_KLAAR), on the raid clear, at login and every {@link #INTERVAL} ticks (secrets, the gate,
@@ -85,6 +86,14 @@ public final class VrFtb {
         return Spelers.data(p).extra("z6raid").getBooleanOr("clear", false);
     }
 
+    /** Z7-verhaal: the first clear of De Wijstoren (zone 7's raid; its own "clear" flag, read by string: no compile dependency). */
+    public static boolean raid7Klaar(ServerPlayer p) {
+        return Spelers.data(p).extra("z7raid").getBooleanOr("clear", false);
+    }
+
+    /** The highest zone of the chapter (Z7-verhaal: 7 = Vadswatt). */
+    public static final int ZONES = 7;
+
     /** {found, total} of the secret categories of zone N's Verkenningsboek page ({0, 0} when that page is not there). */
     public static int[] geheimen(ServerPlayer p, int zone) {
         Voltooiing.ZoneBoek z = Voltooiing.zone("zone" + zone);
@@ -114,7 +123,7 @@ public final class VrFtb {
         if (rekruut(p)) {
             n += geef(p, "vr_ftb_rekruut");
         }
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= ZONES; z++) {
             if (zoneKlaar(p, z)) {
                 n += geef(p, "vr_ftb_zone" + z);
             }
@@ -125,6 +134,9 @@ public final class VrFtb {
         if (raidKlaar(p)) {
             n += geef(p, "vr_ftb_raid");
         }
+        if (raid7Klaar(p)) {
+            n += geef(p, "vr_ftb_raid7");
+        }
         n += poorten(p);
         return n;
     }
@@ -132,7 +144,7 @@ public final class VrFtb {
     /** The zone gate: "Zone N is open!" for every open zone N >= 2. Never taken back (a lowered gate hides nothing that was shown). */
     public static int poorten(ServerPlayer p) {
         int n = 0;
-        for (int z = 2; z <= Math.min(6, ZonePoort.open()); z++) {
+        for (int z = 2; z <= Math.min(ZONES, ZonePoort.open()); z++) {
             n += geef(p, "vr_ftb_poort" + z);
         }
         return n;
@@ -187,14 +199,15 @@ public final class VrFtb {
     public static List<String> alle() {
         List<String> l = new ArrayList<>();
         l.add("vr_ftb_rekruut");
-        for (int z = 1; z <= 6; z++) {
+        for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_zone" + z);
         }
         l.add("vr_ftb_raid");
-        for (int z = 1; z <= 6; z++) {
+        l.add("vr_ftb_raid7");
+        for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_geheimen" + z);
         }
-        for (int z = 2; z <= 6; z++) {
+        for (int z = 2; z <= ZONES; z++) {
             l.add("vr_ftb_poort" + z);
         }
         return l;

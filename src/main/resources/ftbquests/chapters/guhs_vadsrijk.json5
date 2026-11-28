@@ -61,7 +61,7 @@
       rotation: 0.0,
       width: 10.0,
       x: 4.5,
-      y: 8.74375,
+      y: 10.24375,
       hover: [
         "Komt na: Welkom in de Guhmensie! (De Guhmensie)",
       ],
@@ -234,6 +234,27 @@
       ],
       rewards: [],
       x: 7.5,
+      y: 6.5625,
+      shape: "diamond",
+      hide_dependency_lines: true,
+      invisible: true,
+      size: 0.75,
+    },
+    {
+      id: "475548C63982C5F9",
+      icon: {
+        id: "minecraft:filled_map",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_poort7",
+          id: "475548615917A428",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 9.0,
       y: 6.5625,
       shape: "diamond",
       hide_dependency_lines: true,
@@ -429,6 +450,38 @@
       hide_until_deps_complete: true,
     },
     {
+      id: "475548A37A4A5742",
+      icon: {
+        id: "guhs:vadsrijk_trofee_zone7",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_zone7",
+          id: "4755489DC9138370",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "47554834C0F1B166",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_zone7",
+          },
+        },
+      ],
+      x: 20.5,
+      y: 6.5625,
+      dependencies: [
+        "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
       id: "475548C298F61A92",
       icon: {
         id: "guhs:vadsrijk_trofee_raid",
@@ -452,9 +505,41 @@
         },
       ],
       x: 20.5,
-      y: 6.5625,
+      y: 8.0625,
       dependencies: [
         "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      shape: "gear",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548F8490D5504",
+      icon: {
+        id: "guhs:vadsrijk_trofee_raid7",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_raid7",
+          id: "475548EBBCD34E8A",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548EAC5340E9E",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_raid7",
+          },
+        },
+      ],
+      x: 19.0,
+      y: 8.0625,
+      dependencies: [
+        "475548C63982C5F9",
       ],
       hide_dependency_lines: true,
       shape: "gear",
@@ -484,7 +569,7 @@
         },
       ],
       x: 0.0,
-      y: 10.525,
+      y: 12.025,
       hide_dependency_lines: true,
     },
     {
@@ -511,7 +596,7 @@
         },
       ],
       x: 1.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548A9F028ECEC",
       ],
@@ -542,7 +627,7 @@
         },
       ],
       x: 3.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755483950646010",
       ],
@@ -573,7 +658,7 @@
         },
       ],
       x: 4.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755482AD2AC8398",
       ],
@@ -604,7 +689,7 @@
         },
       ],
       x: 6.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548DD852342DF",
       ],
@@ -635,9 +720,40 @@
         },
       ],
       x: 7.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548D5EB951FEC",
+      icon: {
+        id: "guhs:vadsrijk_trofee_geheim7",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_geheimen7",
+          id: "47554867F370D225",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548B9B4BE5354",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_geheim7",
+          },
+        },
+      ],
+      x: 9.0,
+      y: 12.025,
+      dependencies: [
+        "475548C63982C5F9",
       ],
       hide_dependency_lines: true,
       hide_until_deps_complete: true,
