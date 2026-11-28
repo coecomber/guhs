@@ -95,6 +95,11 @@ public final class Steden {
         };
     }
 
+    /** Z7-ambacht: zone 7's spots (Z7WereldPlekken). */
+    private static Supplier<BlockPos> z7(String poi, BlockPos fb) {
+        return () -> uit(nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.ALLE, poi, fb);
+    }
+
     private static BlockPos uit(Map<String, BlockPos> m, String poi, BlockPos fb) {
         BlockPos b = m.get(poi);
         return b == null ? fb : b;
@@ -122,7 +127,10 @@ public final class Steden {
                     z6("rozenkloof_plein", new BlockPos(3392, 69, -714)), null, List.of("z6_rozenkloof")),
             new Stad("saffraanpoort", 6, 3634, -950, 3890, -742, ALLE_Y_MIN, ALLE_Y_MAX, Vorm.DOOS,
                     z6("saffraanpoort_plein", new BlockPos(3756, 71, -863)), z6("saffraanpoort_bazaar", new BlockPos(3759, 71, -810)),
-                    List.of("z6_saffraanpoort")));
+                    List.of("z6_saffraanpoort")),
+            // Z7-ambacht: zone 7, Vadswatt (Z7WereldPlekken area z7_vadswatt; board on the Hoedenplein, night market at the covered market)
+            new Stad("vadswatt", 7, 3604, -2182, 4096, -1680, ALLE_Y_MIN, ALLE_Y_MAX, Vorm.DOOS,
+                    z7("plein_hoedenplein", new BlockPos(3880, 64, -1996)), z7("markt", new BlockPos(3878, 64, -1814)), List.of("z7_vadswatt")));
 
     private Steden() {
     }
@@ -187,6 +195,7 @@ public final class Steden {
             case Z3 -> 3;
             case Z4 -> 4;
             case Z5 -> 5;
+            case Z7 -> 7;   // Z7-ambacht: Vadswatt (no showers: WeerKlok is dry outside zones 1-6)
             default -> 6;   // (U-Z6WERELD adds Z6 to the enum)
         };
     }

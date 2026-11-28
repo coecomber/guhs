@@ -27,7 +27,9 @@ public final class Geroezemoes {
      *  Rozenkloof, Knuffelkamp (+ De Haven of zone 1, quieter). */
     public static final Map<String, Float> PLEKKEN = Map.of(
             "hoogvads", 1.0f, "saffraanpoort", 0.9f, "kandijkom", 0.8f, "zwamzoet", 0.72f, "lampionhaven", 0.66f,
-            "honingtak", 0.6f, "rozenkloof", 0.54f, "knuffelkamp", 0.48f, "haven", 0.42f);
+            "honingtak", 0.6f, "rozenkloof", 0.54f, "knuffelkamp", 0.48f, "haven", 0.42f, "vadswatt", 0.7f);   // Z7-ambacht: Vadswatt (lit)
+    /** Z7-ambacht: Vadswatt in silence whispers (the Stiltebevel): its murmur at this share until a ward is lit, a bit more half lit. */
+    public static final float VADSWATT_STIL = 0.3f, VADSWATT_HALF = 0.65f;
     /** A place that is not on the list but has a group of guhs (3+ within 6 blocks): a little murmur. */
     public static final float ELDERS = 0.35f;
     /** This many guhs within {@link #STRAAL} blocks = the place at its fullest. */
@@ -65,8 +67,14 @@ public final class Geroezemoes {
             case "z4_lampionhaven" -> "lampionhaven";
             case "z3_honingtak" -> "honingtak";
             case "z6_rozenkloof" -> "rozenkloof";
+            case "z7_vadswatt" -> "vadswatt";   // Z7-ambacht
             default -> null;
         };
+    }
+
+    /** Z7-ambacht: Vadswatt's murmur for its mood (0 silent: whispers, 1 half, 2 lit = the full murmur). */
+    public static float vadswattMoes(float i, int licht) {
+        return clamp(i * (licht >= 2 ? 1f : licht == 1 ? VADSWATT_HALF : VADSWATT_STIL));
     }
 
     /** A market spot inside a place (the busiest bed may play there): Hoogvads' Marktlaan, the bazaar, the Kandijkom market. */

@@ -87,6 +87,9 @@ public final class GeluidRegistry {
         for (String s : Geroezemoes.LOS) {
             geluid(Geroezemoes.losId(s));
         }
+        // Z7-ambacht: the Wijstoren raid's non-boss ids (its boss ids are read as our themes: GeluidPlan.alias)
+        geluid("vr.z7raid.muziek.mo");
+        geluid("vr.z7raid.muziek.wachtzaal");
     }
 
     private GeluidRegistry() {
@@ -99,6 +102,7 @@ public final class GeluidRegistry {
     public static void register(IEventBus modBus) {
         SOUNDS.register(modBus);
         NpcApiHaak.koppel();
+        Z7Klank.register();   // Z7-ambacht: Vadswatt's mood per player (silent / half / lit) for the town music
         Haken.LEVEL_OP.add((p, wat) -> {
             long nu = p.level().getGameTime();
             Long oud = LAATSTE_LEVEL.put(p.getUUID(), nu);

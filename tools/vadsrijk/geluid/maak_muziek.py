@@ -54,6 +54,10 @@ def render_een(item):
     from render import bewaar_ogg, master, render_midi
     t = time.time()
     x = render_midi(mid, _sf(), SR, lus=opties.get("lus", False), galm_s=opties.get("galm", 2.4), helder=opties.get("helder", 5200))
+    if opties.get("dof"):   # Z7-ambacht: a muffled piece (Vadswatt's silent town: a music box behind a wall)
+        from scipy.signal import butter, lfilter
+        b, a = butter(2, opties["dof"] / (SR / 2), btype="low")
+        x = lfilter(b, a, x)
     x = master(x, SR, rms_db=opties.get("rms", -24.0), uitval=opties.get("uitval", 1.5), lus=opties.get("lus", False))
     pad = os.path.join(OUT, groep, naam + ".ogg")
     kb = bewaar_ogg(pad, x, SR, opties.get("kwaliteit", 0.68)) // 1024

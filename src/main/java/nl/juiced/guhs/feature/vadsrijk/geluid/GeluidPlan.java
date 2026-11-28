@@ -33,7 +33,9 @@ public final class GeluidPlan {
             "wortelvelden", "wortelduister", "hart", "schorsstad", "stamspiraal", "takkenbanen", "kruinzee", "zeppelinwerf",
             "lampionkust_dag", "lampionkust_avond", "hoogvads", "hoogvads_markt",
             // U-Z6MUZIEK: zone 6, het Zijdeland (De Zoutvlakte has a night version)
-            "roze_duinen", "palmenkloven", "zoutvlakte", "zoutvlakte_nacht", "ruinedal", "moederoase");
+            "roze_duinen", "palmenkloven", "zoutvlakte", "zoutvlakte_nacht", "ruinedal", "moederoase",
+            // Z7-ambacht: zone 7, Vadswatt (the town itself plays its town tunes: silent / half / lit, StadsMuziek)
+            "vadswatt_oever", "vadswatt_hoeves", "vadswatt_kopermijn", "vadswatt_proefveld", "vadswatt_proefveld_nacht");
 
     /** Every boss theme (after {@code vr.geluid.baas.}). */
     public static final List<String> BAAS_THEMAS = List.of(
@@ -46,16 +48,20 @@ public final class GeluidPlan {
             // U-Z6MUZIEK: zone 6 - field bosses, the dungeon (De Verzonken Sterrenwacht), the raid (De Sterrendovende Toren)
             "wormelien", "zoutkolos", "sterrenwacht", "glimmertje", "verzonken_sterrenguh",
             "zandwachter", "spiegelvizier", "sterrenbeelden", "ringeling",
+            // Z7-ambacht: zone 7 - field bosses, the dungeon (Het Hart van de Centrale), the Kopermijn run, the raid (De Wijstoren)
+            "stoomwals", "vonkenkoningin", "ketelsmoor", "opperdemper", "grote_demper", "boorkop", "posterwand", "omroep", "wijsneus",
             "algemeen");
 
     /** The stingers (after {@code vr.geluid.stinger.}). */
     public static final List<String> STINGERS = List.of("ontdekking", "quest_klaar", "level_op", "baas_verslagen", "geheim",
-            "baken", "moederoase");   // U-Z6MUZIEK: a star beacon lit, De Moederoase found
+            "baken", "moederoase",   // U-Z6MUZIEK: a star beacon lit, De Moederoase found
+            "wijk_licht", "centrale");   // Z7-ambacht: a Vadswatt ward lights up, the Centrale awakens
 
     /** The ambience beds (after {@code vr.geluid.bed.}); their now-and-then sounds are {@code vr.geluid.sfeer.<same name>}. */
     public static final List<String> BEDDEN = List.of("weide", "bos", "sporen", "grot", "tempel", "meer", "berg", "kloof", "wortel", "kruin",
             "honing", "kust", "krekels",
-            "duinen", "oase", "bazaar", "sterren", "toren");   // U-Z6MUZIEK (soft: the dunes have only a sand hiss, no wind)
+            "duinen", "oase", "bazaar", "sterren", "toren",   // U-Z6MUZIEK (soft: the dunes have only a sand hiss, no wind)
+            "stoomstil", "stoomstad", "kopermijn", "proefveld");   // Z7-ambacht: Vadswatt silent / lit, the copper mine, the test field
 
     /** An area "streek": which theme(s) play there and which ambience bed it has. */
     public record Streek(String id, List<String> themas, String bed) {
@@ -82,7 +88,11 @@ public final class GeluidPlan {
             // Saffraanpoort play their town tunes via stadsmuziek; the grey tower has no music, only its drone)
             s("z6_roze_duinen", "duinen", "roze_duinen"), s("z6_palmenkloven", "oase", "palmenkloven"),
             s("z6_zoutvlakte", "duinen", "zoutvlakte", "zoutvlakte_nacht"), s("z6_ruinedal", "duinen", "ruinedal"),
-            s("z6_moederoase", "oase", "moederoase"), s("z6_toren", "toren"), s("z6_zijdeland", "duinen", "roze_duinen"));
+            s("z6_moederoase", "oase", "moederoase"), s("z6_toren", "toren"), s("z6_zijdeland", "duinen", "roze_duinen"),
+            // Z7-ambacht: zone 7, Vadswatt (Z7WereldPlekken.GEBIEDEN; the town z7_vadswatt plays its town tunes via stadsmuziek)
+            s("z7_zijdeoever", "weide", "vadswatt_oever"), s("z7_hoeves", "weide", "vadswatt_hoeves"),
+            s("z7_kopermijn", "kopermijn", "vadswatt_kopermijn"), s("z7_proefveld", "proefveld", "vadswatt_proefveld", "vadswatt_proefveld_nacht"),
+            s("z7_land", "weide", "vadswatt_oever"));
 
     /** U-GROTTEN: streken other slices add (area id -> streek), looked up before the fixed table (the caves: drip/echo bed). */
     public static final Map<String, Streek> EXTRA = new java.util.concurrent.ConcurrentHashMap<>();
@@ -106,6 +116,8 @@ public final class GeluidPlan {
     private static final Streek ZONE5 = new Streek("z5", List.of("hoogvads", "hoogvads_markt"), "weide");
     /** U-Z6MUZIEK: any other zone-6 id (a dungeon, a cave, a map regen) and the zone-6 box. */
     private static final Streek ZONE6 = new Streek("z6", List.of("roze_duinen"), "duinen");
+    /** Z7-ambacht: any other zone-7 id (the kerker rooms, the Kopermijn run, a map regen) and the zone-7 box. */
+    private static final Streek ZONE7 = new Streek("z7", List.of("vadswatt_oever"), "weide");
 
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
@@ -138,6 +150,9 @@ public final class GeluidPlan {
             if (gebied.startsWith("z6") && StadsMuziek.stadVan(gebied) == null) {   // U-Z6MUZIEK (z6_, z6raid_, ...)
                 return ZONE6;
             }
+            if (gebied.startsWith("z7") && StadsMuziek.stadVan(gebied) == null) {   // Z7-ambacht (z7_, z7kerker_, ...)
+                return ZONE7;
+            }
             if (StadsMuziek.stadVan(gebied) != null) {
                 return null;
             }
@@ -155,6 +170,9 @@ public final class GeluidPlan {
         }
         if (inZone6(x, z)) {
             return ZONE6;
+        }
+        if (inZone7(x, z) && StadsMuziek.stadOp(x, y, z) == null) {
+            return ZONE7;
         }
         return null;
     }
@@ -184,6 +202,11 @@ public final class GeluidPlan {
         return x >= 3236 && x < 4288 && z >= -1152 && z < -384;
     }
 
+    /** Z7-ambacht: the Vadswatt tile box (zone 7, Z7WereldPlekken). */
+    public static boolean inZone7(double x, double z) {
+        return nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.inTegels(x, z);
+    }
+
     /** The boss theme for a boss entity type path ("vr_z3_baas_bleu" -> "baron_bleu"); "algemeen" for unknown bosses. */
     public static String baasThema(@Nullable String typePad) {
         if (typePad == null || typePad.isEmpty()) {
@@ -202,7 +225,7 @@ public final class GeluidPlan {
         if (p.startsWith("vr_z6raid_baas_ster_")) {   // U-Z6MUZIEK: the three constellations share one theme
             return "sterrenbeelden";
         }
-        for (String pre : new String[] {"vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
+        for (String pre : new String[] {"vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
             if (p.startsWith(pre)) {
                 p = p.substring(pre.length());
                 break;
@@ -273,11 +296,16 @@ public final class GeluidPlan {
         if (id == null) {
             return null;
         }
-        int i = id.indexOf("vr.z6raid.muziek.");
+        String pre = "vr.z6raid.muziek.";
+        int i = id.indexOf(pre);
+        if (i < 0) {
+            pre = "vr.z7raid.muziek.";   // Z7-ambacht: the Wijstoren raid's ids, the same scheme (Wijsneus has 3 phases)
+            i = id.indexOf(pre);
+        }
         if (i < 0) {
             return null;
         }
-        String r = id.substring(i + "vr.z6raid.muziek.".length());
+        String r = id.substring(i + pre.length());
         int fase = 1;
         int u = r.lastIndexOf('_');
         if (u > 0 && r.substring(u + 1).chars().allMatch(Character::isDigit) && u + 1 < r.length()) {
@@ -287,7 +315,7 @@ public final class GeluidPlan {
         if (!BAAS_THEMAS.contains(r) || r.equals("algemeen")) {
             return null;
         }
-        int laatste = r.equals("ringeling") ? 3 : 2;
+        int laatste = r.equals("ringeling") || r.equals("wijsneus") ? 3 : 2;
         return new Alias(r, fase >= laatste);
     }
 

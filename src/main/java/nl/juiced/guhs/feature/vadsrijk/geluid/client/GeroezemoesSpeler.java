@@ -129,6 +129,9 @@ public final class GeroezemoesSpeler {
         long t = GuhTime.timeOfDay(l);
         nacht = t > 13000 && t < 23000;
         doel = forceer >= 0 ? forceer : Geroezemoes.intensiteit(plek, GUHS.size(), groep, markt, nacht);
+        if (forceer < 0 && "vadswatt".equals(plek)) {   // Z7-ambacht: the silent town whispers
+            doel = Geroezemoes.vadswattMoes(doel, nl.juiced.guhs.feature.vadsrijk.stadsmuziek.client.StadsMuziekSpeler.vadswattLicht);
+        }
     }
 
     private static void bed(Minecraft mc, int k) {
