@@ -53,7 +53,7 @@ NPCS = {
     "nl_kampvuurguh": ("Grapjesguh Giechel", [
         "Waarom nam de guh een ladder mee naar de uitkijktoren? Omdat de trap weg is! Haha. Nee echt, de trap is weg. Pas op.",
         "Wat zegt een kampvuur tegen een guh? Ik vind je heel warm! Hihi.",
-        "Welke guh is altijd moe? Een slaapguh! Dutje ligt daar op de bloemenweide. Al drie dagen."], _TOREN + ", bij het kampvuurtje"),
+        "Welke guh is altijd moe? Een slaapguh! Dutje ligt daar op de bloemenweide. Al drie dagen."], _TOREN + ", bij de deur van de toren"),
     "nl_reiziger_1": ("Reiziger Verrekijkertje", [
         "Ik ben op weg naar het Piep Paradijs! Met mijn verrekijker. Ik zie het al bijna. Dat is een berg. Hmm.",
         "Ze zeggen dat het Paradijs verstopt ligt in een kring van bergen. Met maar een paar ingangen. Geheime.",
@@ -79,6 +79,16 @@ NPCS = {
         "Vroeger stonden hier grenspalen van de Keizer. Grauw en lelijk. Nu groeit er mos op. Veel mooier.",
         "Het Piep Paradijs? Ik ben er geweest. Denk ik. Het was roze en er piepte iets. Of dat was mijn knie."],
         "langs de weg bij de vervallen uitkijktoren"),
+    "nl_reiziger_6": ("Reizigster Kompasje", [
+        "Ik warm mijn pootjes bij dit kampvuurtje. Daarna op naar het Piep Paradijs. Of naar Kieszone B. Wat het eerst komt.",
+        "Een geitenpaadje over de bergen, zeggen ze. Vanaf het noordoosten. Ik ben bang voor geiten.",
+        "Mijn kompas wijst altijd naar de koekjes in mijn tas. Handig, maar niet voor de weg."],
+        "bij het kampvuurtje aan De Oostweg, van Vadswatt naar Kieszone B"),
+    "nl_reiziger_7": ("Reiziger Sjokje", [
+        "Ik kom uit het Zijdeland en ik ga naar het Piep Paradijs. Ik heb zand in mijn sokken. Al weken.",
+        "Ze zeggen dat er een tunnel is achter een waterval. Ik heb nog geen waterval gezien. Wel heel veel zand.",
+        "Dat bordje daar zegt 'Keizerzone: NEE'. Ik ga daar dus niet heen. Ik ben gehoorzaam."],
+        "bij het kampvuurtje aan de weg van het Zijdeland naar Kieszone A"),
 }
 
 PLEK_POI = {

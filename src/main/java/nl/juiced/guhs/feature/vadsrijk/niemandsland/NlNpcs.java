@@ -43,7 +43,7 @@ public final class NlNpcs {
         QuestPlek.POI.putAll(NlPlekken.POI);
         npc("nl_karavaanguh", 90, GuhVariant.BOERINNEGUH, Gedrag.STAAN, null, 1.05f, HANDDOEK_TULBAND, CAMPINGMARKT_HALSDOEK, CAMPINGMARKT_RUGZAK);
         npc("nl_karavaanwacht", 270, GuhVariant.CHOCO, Gedrag.STAAN, "kampwacht", 1.05f, HANDDOEK_TULBAND, KNIGHT_ARMOUR);
-        npc("nl_brugwachter", 180, GuhVariant.OPA_GUH, Gedrag.STAAN, null, 1.1f, POLICE_CAP, SAFETY_VEST);
+        npc("nl_brugwachter", 90, GuhVariant.OPA_GUH, Gedrag.STAAN, null, 1.1f, POLICE_CAP, SAFETY_VEST);
         npc("nl_visser", 0, GuhVariant.VISGUH, Gedrag.ZITTEN, null, 1f, VISSERSHOEDJE, VISVEST, VIS_AAN_DE_HAAK);
         npc("nl_slaper", 90, GuhVariant.NORMAL, Gedrag.ZITTEN, null, 0.95f, SLAAPMUTSJE, PYJAMA_PAKJE);
         npc("nl_kampvuurguh", 90, GuhVariant.MINT, Gedrag.ZITTEN, null, 1f, FEESTHOEDJE, SLINGER_SJAALTJE);
@@ -52,5 +52,7 @@ public final class NlNpcs {
         npc("nl_reiziger_3", 180, GuhVariant.NORMAL, Gedrag.SLENTER, null, 0.95f, CAMPINGMARKT_HOEDJE, DOOLHOF_RUGZAKJE, DOOLHOF_KOMPAS);
         npc("nl_reiziger_4", 270, GuhVariant.BLOESEMGUH, Gedrag.SLENTER, null, 1f, ZONNEHOEDJE, KNUS_SJAALTJE, CAMPINGMARKT_RUGZAK);
         npc("nl_reiziger_5", 0, GuhVariant.OPA_GUH, Gedrag.SLENTER, null, 1f, BOSWACHTERSHOED, WINTER_SCARF, GUH_BACKPACK);
+        npc("nl_reiziger_6", 270, GuhVariant.MINT, Gedrag.ZITTEN, null, 1f, DOOLHOF_HOEDJE, DOOLHOF_KOMPAS, CAMPINGMARKT_RUGZAK);
+        npc("nl_reiziger_7", 270, GuhVariant.GOLDEN, Gedrag.ZITTEN, null, 1f, HANDDOEK_TULBAND, CAMPINGMARKT_HALSDOEK, GUH_BACKPACK);
     }
 }

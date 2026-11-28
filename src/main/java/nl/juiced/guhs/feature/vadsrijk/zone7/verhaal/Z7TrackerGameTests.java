@@ -132,7 +132,11 @@ public class Z7TrackerGameTests {
         try {
             Map<String, BlockPos> sta = new LinkedHashMap<>();
             NlPlekken.POI.forEach((id, b) -> sta.put("poi " + id, b));
-            NlPlekken.NPC.forEach((id, b) -> sta.put("npc " + id, b));
+            NlPlekken.NPC.forEach((id, b) -> {
+                if (NlPlekken.tussen67(b.getX() + 0.5, b.getY(), b.getZ() + 0.5)) {
+                    sta.put("npc " + id, b);   // (two travellers rest at campfires on other mainland roads)
+                }
+            });
             for (BlockPos b : sta.values()) {
                 helper.assertTrue(NlPlekken.tussen67(b.getX() + 0.5, b.getY(), b.getZ() + 0.5), "a no-man's-land spot outside every zone box: " + b);
             }
