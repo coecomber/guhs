@@ -42,6 +42,11 @@ POI = {
     "nl_grenspaal_noordweg": (4696, 71, -2892),
     "nl_picknickplek": (4597, 71, -1920), "nl_wegwijzer_kruispunt": (3862, 65, -1314),
     "nl_wegwijzer_saffraan": (4322, 73, -725), "nl_uitzichtbank": (3819, 65, -1400),
+    # the Pluimguh stable (coordinator request): the west door of the barn, the stable master, the training track (start at its
+    # east end, then counter-clockwise: north, west, south)
+    "nl_pluimguhstal": (3651, 66, -1300), "nl_pluimguhstal_meester": (3649, 66, -1305),
+    "nl_pluimguhstal_baan": (3646, 66, -1300), "nl_pluimguhstal_baan_1": (3622, 66, -1313),
+    "nl_pluimguhstal_baan_2": (3598, 66, -1300), "nl_pluimguhstal_baan_3": (3622, 66, -1287),
 }
 KAMPVUREN = [k for k in POI if k.startswith("nl_kampvuur_")]
 GRENSPALEN = [k for k in POI if k.startswith("nl_grenspaal_")]
@@ -59,6 +64,8 @@ VLAKKEN = [
     (4294, -1428, 4, 4, 68),                         # omgevallen kar
     (4597, -1920, 4, 3, 70),                         # picknickplek
     (3819, -1400, 2, 2, 64),                         # uitzichtbank
+    (3622, -1300, 28, 8, 65),                        # Pluimguh stable: the training track + paddock
+    (3658, -1300, 9, 5, 65),                         # Pluimguh stable: the barn
     (3862, -1314, 1, 2, 64),                         # wegwijzer kruispunt
     (4322, -725, 1, 2, 72),                          # wegwijzer saffraan
 ] + [(POI[k][0], POI[k][2], 3, 3, POI[k][1] - 1) for k in KAMPVUREN] \
@@ -79,6 +86,8 @@ TEKST = {
     "picknick": ["Niet de eendjes", "voeren", "(behalve met", "knabbels)"],
     "uitzicht": ["Bankje met", "uitzicht", "op De Vadsstroom", "zit lekker, njeg"],
     "karavaan": ["Karavaanrust", "water, schaduw", "en een kampvuurtje", "welkom, reiziger!"],
+    "pluimstal": ["Pluimguh-stal", "veren, hooi en", "een flinke draf", "vahoeg!"],
+    "pluimbaan": ["Trainingsbaan", "linksom rijden", "om de pluimpaaltjes", "niet knabbelen"],
 }
 
 
@@ -817,6 +826,166 @@ def uitzichtbank(B):
 
 
 # =============================================================================================================================
+# 6 <-> 7: the Pluimguh stable (coordinator request): a barn with stalls, a fenced paddock and an oval training track with a
+# slalom of plume posts, on the green side west of the caravan rest
+# =============================================================================================================================
+STAL_BAAN = (3622, -1300, 24.0, 13.0)        # oval track: centre x, z, half axes (x, z)
+
+
+def _ovaal(x, z):
+    cx, cz, a, b = STAL_BAAN
+    return math.hypot((x - cx) / a, (z - cz) / b)
+
+
+def pluimguhstal(B):
+    cx, cz, a, b = STAL_BAAN
+    G = Grond(cx - 32, cz - 22, cx + 50, cz + 22)
+    y = POI["nl_pluimguhstal_baan"][1]
+    g = y - 1
+    breed = 0.15                                                   # the track: |oval radius - 1| < breed
+    # 1. the training track (coarse dirt + path, flat on the pad: no rises) with posts along its outer edge
+    rand_n = 0
+    for x in range(int(cx - a - 6), int(cx + a + 7)):
+        for z in range(int(cz - b - 6), int(cz + b + 7)):
+            if not G.land(x, z) or G.weg(x, z):
+                continue
+            r = _ovaal(x, z)
+            gg = G.h(x, z)
+            if abs(r - 1) < breed:
+                B.zet(x, gg, z, ["minecraft:coarse_dirt", "minecraft:dirt_path", "minecraft:rooted_dirt",
+                                 "minecraft:coarse_dirt"][int(h01(x, z, 501) * 4)])
+                B.leeg(x, gg + 1, z)
+                B.leeg(x, gg + 2, z)
+            elif 1 + breed <= r < 1 + breed + 0.05 and abs(x - (cx + a)) > 4:
+                rand_n += 1
+                if rand_n % 5 == 0:                                # a low rail post every few blocks
+                    B.zet(x, gg + 1, z, "minecraft:spruce_fence")
+            elif r < 1.45 or (x > cx + a - 2 and abs(z - cz) < 12):
+                B.zet(x, gg, z, "minecraft:grass_block[snowy=false]")      # (a green meadow round the stable)
+                hs = h01(x, z, 502)
+                if hs < 0.10 and not (1 + breed <= r < 1 + breed + 0.05):
+                    B.zet(x, gg + 1, z, "minecraft:short_grass" if hs < 0.07 else bloemen_mix(h01(x, z, 505)))
+    # 2. the slalom: plume posts on the north straight (a fence with a pink-and-white plume), ride round them
+    for k, x in enumerate(range(int(cx - 14), int(cx + 15), 6)):
+        z = int(round(cz - b))
+        gg = G.h(x, z)
+        B.zet(x, gg + 1, z, "minecraft:spruce_fence")
+        B.zet(x, gg + 2, z, "minecraft:pink_wool" if k % 2 else "minecraft:white_wool")
+    # 3. the paddock in the infield: an oval fence ring (4-connected), a gate to the east, hay and a trough inside
+    ring = set()
+    for x in range(int(cx - a), int(cx + a + 1)):
+        for z in range(int(cz - b), int(cz + b + 1)):
+            r = math.hypot((x - cx) / (a - 7), (z - cz) / (b - 5))
+            if 0.93 <= r < 1.12:
+                ring.add((x, z))
+    # thin to a 4-connected line: keep cells with an outside neighbour
+    lijn = {(x, z) for x, z in ring if any(math.hypot((x + dx - cx) / (a - 7), (z + dz - cz) / (b - 5)) >= 1.12
+                                          for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    poort = (int(cx + a - 7), int(cz))
+    for x, z in lijn:
+        if (x, z) == poort:
+            B.zet(x, G.h(x, z) + 1, z, "minecraft:spruce_fence_gate[facing=east,in_wall=false,open=false,powered=false]")
+        elif G.land(x, z):
+            B.zet(x, G.h(x, z) + 1, z, "minecraft:spruce_fence")
+    for dx, dz, st in ((-6, -2, "minecraft:hay_block[axis=x]"), (-5, -2, "minecraft:hay_block[axis=x]"),
+                       (-6, -2, None), (4, 2, "minecraft:water_cauldron[level=3]"), (5, 2, "minecraft:water_cauldron[level=3]"),
+                       (-1, 1, "minecraft:hay_block[axis=y]")):
+        if st:
+            x, z = int(cx + dx), int(cz + dz)
+            B.zet(x, G.h(x, z) + 1, z, st)
+    B.zet(int(cx - 6), G.h(int(cx - 6), int(cz - 2)) + 2, int(cz - 2), "minecraft:hay_block[axis=z]")
+    # 4. the barn: x 3652..3664, z -1305..-1295, an aisle along x with open doors at both ends, 3 stalls a side, a hay loft
+    #    under a gambrel roof, a plume crest on the west gable
+    x0, x1, z0, z1 = 3652, 3664, -1305, -1295
+    zm = (z0 + z1) // 2
+    top = g + 4
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            rand = x in (x0, x1) or z in (z0, z1)
+            B.zet(x, g, z, "minecraft:cobblestone" if rand else
+                  ("minecraft:spruce_planks" if abs(z - zm) <= 1 else "minecraft:coarse_dirt"))
+            for yy in range(g - 3, g):
+                B.zet(x, yy, z, "minecraft:cobblestone")
+            for yy in range(g + 1, top + 1):
+                if not rand:
+                    B.leeg(x, yy, z)
+                    continue
+                deur = x in (x0, x1) and abs(z - zm) <= 1 and yy <= g + 3
+                if deur:
+                    B.leeg(x, yy, z)
+                    continue
+                hoek = x in (x0, x1) and z in (z0, z1)
+                if hoek or (z in (z0, z1) and (x - x0) % 4 == 0):
+                    st = "minecraft:stripped_spruce_log[axis=y]"
+                elif yy == g + 1:
+                    st = "minecraft:spruce_planks"
+                elif yy == g + 2 and z in (z0, z1):
+                    st = "minecraft:spruce_trapdoor[facing=" + ("north" if z == z0 else "south") + \
+                         ",half=top,open=true,powered=false,waterlogged=false]"      # (stall window shutters)
+                else:
+                    st = "minecraft:red_terracotta" if yy < top else "minecraft:stripped_spruce_log[axis=x]"
+                B.zet(x, yy, z, st)
+        # the door lintels
+    for x in (x0, x1):
+        for z in range(zm - 1, zm + 2):
+            B.zet(x, g + 4, z, "minecraft:stripped_spruce_log[axis=z]")
+    # stalls: dividers every 4 along x on both sides of the aisle, hay in each, a trough
+    for side, zr in ((-1, range(z0 + 1, zm - 1)), (1, range(zm + 2, z1))):
+        for x in range(x0 + 4, x1, 4):
+            for z in zr:
+                B.zet(x, g + 1, z, "minecraft:spruce_fence")
+        for x in range(x0 + 1, x1):
+            if (x - x0) % 4 == 2:
+                zz = z0 + 1 if side < 0 else z1 - 1
+                B.zet(x, g + 1, zz, "minecraft:hay_block[axis=x]")
+            if (x - x0) % 4 == 3:
+                zz = z0 + 1 if side < 0 else z1 - 1
+                B.zet(x, g + 1, zz, "minecraft:water_cauldron[level=3]")
+    # the loft floor + gambrel roof (dark oak), ridge along x
+    for x in range(x0, x1 + 1):
+        for z in range(z0 + 1, z1):
+            if abs(z - zm) > 1:
+                B.zet(x, top, z, "minecraft:spruce_slab[type=top,waterlogged=false]")
+    profiel = [(-6, 0), (-5, 1), (-4, 2), (-3, 3), (-2, 3), (-1, 4), (0, 4), (1, 4), (2, 3), (3, 3), (4, 2), (5, 1), (6, 0)]
+    for x in range(x0 - 1, x1 + 2):
+        for dz, dy in profiel:
+            z = zm + dz
+            yy = top + 1 + dy
+            if dz == 0:
+                st = "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+            else:
+                f = "south" if dz < 0 else "north"
+                st = f"minecraft:dark_oak_stairs[facing={f},half=bottom,shape=straight,waterlogged=false]"
+            B.zet(x, yy, z, st)
+            if x in (x0, x1):                                   # gable walls
+                for yv in range(top + 1, yy):
+                    B.zet(x, yv, z, "minecraft:red_terracotta")
+    B.zet(x0, top + 3, zm, "minecraft:white_wool")               # (loft hatch area)
+    # the plume crest over the west gable: a fan of pink and white wool "feathers"
+    for i, (dz, dy) in enumerate(((0, 6), (-1, 6), (1, 6), (-2, 7), (2, 7), (0, 7), (-1, 8), (1, 8), (0, 9))):
+        B.zet(x0 - 1, top + dy, zm + dz, "minecraft:pink_wool" if i % 3 else "minecraft:white_wool")
+    # outside: hay stack, a feather bin, lamps, signs, a flower strip
+    for dx, dy in ((0, 0), (1, 0), (0, 1)):
+        B.zet(x1 + 2, g + 1 + dy, z1 + 1 + dx, "minecraft:hay_block[axis=y]")
+    B.zet(x1 + 2, g + 1, z0 - 1, "minecraft:composter[level=4]")
+    lantaarnpaal(B, x0 - 2, g + 1, zm - 3)
+    lantaarnpaal(B, x1 + 2, g + 1, zm + 3)
+    B.bord(x0 - 2, g + 1, zm + 3, f"minecraft:spruce_sign[rotation={ROT['west']},waterlogged=false]", "pluimstal")
+    sx, sy, sz = POI["nl_pluimguhstal_baan"]
+    B.bord(sx + 1, sy, sz + 4, f"minecraft:spruce_sign[rotation={ROT['west']},waterlogged=false]", "pluimbaan")
+    for x in range(x0, x1 + 1):
+        for z in (z0 - 1, z1 + 1):
+            if G.land(x, z) and not G.weg(x, z) and h01(x, z, 503) < 0.5 and x != x1 + 2:
+                B.zet(x, G.h(x, z) + 1, z, bloemen_mix(h01(x, z, 504)))
+    # keep the spots free
+    for pid in ("nl_pluimguhstal", "nl_pluimguhstal_meester", "nl_pluimguhstal_baan", "nl_pluimguhstal_baan_1",
+                "nl_pluimguhstal_baan_2", "nl_pluimguhstal_baan_3"):
+        x, yy, z = POI[pid]
+        B.leeg(x, yy, z)
+        B.leeg(x, yy + 1, z)
+
+
+# =============================================================================================================================
 # lamp posts along the mainland roads between zones (Ronde 19: every 24 blocks, alternating sides, zone style)
 # =============================================================================================================================
 GEEN_LAMP = {"tunnel_w", "tunnel_z", "pas_no"}           # the hidden paradise trails stay dark
@@ -826,7 +995,8 @@ EINDEN = {"saffraan_a": ("Het Zijdeland", "Kieszone A"), "a_s": ("Kieszone A", "
           "zijde_vadswatt": ("Het Zijdeland", "Vadswatt"), "vadswatt_b": ("Vadswatt", "Kieszone B"),
           "vadswatt_c": ("Vadswatt", "Kieszone C"), "b_keizer": ("Kieszone B", "Keizerzone"),
           "c_keizer": ("Kieszone C", "Keizerzone"), "s_b": ("Kleine zone", "Kieszone B"),
-          "karavaanpad": ("de grote weg", "Karavaanrust"), "zijde_noord": ("Het Zijdeland", "de grote weg")}
+          "karavaanpad": ("de grote weg", "Karavaanrust"), "zijde_noord": ("Het Zijdeland", "de grote weg"),
+          "stalpad": ("de karavaanweg", "Pluimguh-stal")}
 
 
 def doos_afstand(x, z, b):
@@ -1082,6 +1252,7 @@ def bouwsels():
     wegwijzer(B, "nl_wegwijzer_kruispunt", [("north", 2, "kruis_noord"), ("south", 1, "kruis_zuid"), ("east", 2, "kruis_oost")])
     wegwijzer(B, "nl_wegwijzer_saffraan", [("east", 2, "saffraan_oost"), ("north", 1, "saffraan_noord"), ("west", 2, "saffraan_west")])
     uitzichtbank(B)
+    pluimguhstal(B)
     uit = {}
     for (x, y, z), st in B.b.items():
         if PL.in_zonedoos(x, z):

@@ -39,7 +39,7 @@ ZEE = 62
 XMIN, XMAX, ZMIN, ZMAX = -1408, 7360, -4480, 1856
 K = 4
 NOISE_SEED = 2611
-VERSIE = 16         # bump when the plan changes (cache key)
+VERSIE = 17         # bump when the plan changes (cache key)
 GROF_VERSIE = 15    # [113-land] the coarse grid's own key (the road/spot changes of VERSIE 16 do not touch it)
 
 
@@ -110,6 +110,8 @@ WEGEN = [
                                (3910, -1124), (3870, -1130), (3840, -1148)], False),
     # [113-land] a sandy side trail from the main road to the caravan rest (niemandsland_vl: nl_karavaanrust)
     ("karavaanpad", "weg", 1, [(3853, -1241), (3820, -1236), (3780, -1243), (3740, -1238), (3712, -1237)], False),
+    # [113-land] the Pluimguh stable (niemandsland_vl.pluimguhstal): a trail from the caravan trail to its east door
+    ("stalpad", "weg", 1, [(3760, -1242), (3735, -1258), (3705, -1278), (3680, -1294), (3667, -1300)], False),
     ("tunnel_w", "tunnel", 3, [(3862, -1300), (4050, -1335), (4250, -1383), (4330, -1396), (4380, -1399), (4700, -1399),
                                (4780, -1397), (4820, -1385)], False),
     ("tunnel_z", "tunnel", 3, [(5200, -480), (5000, -760), (4950, -860), (4950, -1130), (4952, -1170)], False),

@@ -260,18 +260,29 @@ def bouw(tx, tz, borden):
             s = P(f"{TRAP[mat]}[facing={o[2]},half=bottom,shape=straight]") if trap else SLAB[mat]
             if v[i - 1, r + 1, k - 1] == AIR:
                 v[i - 1, r + 1, k - 1] = s
-                if not trap:
-                    platen[(i, k)] = (r + 1, mat)
+                platen[(i, k)] = (r + 1, mat, trap)
                 if v[i - 1, r, k - 1] == PAD:
                     v[i - 1, r, k - 1] = GROF
     # [113-land] a slab one block below a neighbouring slab (in a bend two rises meet diagonally: B->Keizer 5978,-2473) becomes
     # a stair facing that neighbour, so it is half + half again (the old hand fix, now in the generator)
-    for (i, k), (lv, mat) in platen.items():
+    def kant(di, dk):
+        return "east" if abs(di) >= abs(dk) and di > 0 else "west" if abs(di) >= abs(dk) else "south" if dk > 0 else "north"
+    for (i, k), (lv, mat, is_trap) in list(platen.items()):
+        if is_trap:
+            continue
         for di, dk in BUUR8:
             q = platen.get((i + di, k + dk))
-            if q is not None and q[0] == lv + 1:
-                f = "east" if abs(di) >= abs(dk) and di > 0 else "west" if abs(di) >= abs(dk) else "south" if dk > 0 else "north"
-                v[i - 1, lv, k - 1] = P(f"{TRAP[mat]}[facing={f},half=bottom,shape=straight]")
+            if q is not None and q[0] == lv + 1:              # a slab one below the next one: a stair up towards it
+                v[i - 1, lv, k - 1] = P(f"{TRAP[mat]}[facing={kant(di, dk)},half=bottom,shape=straight]")
+                platen[(i, k)] = (lv, mat, True)
+                break
+    for (i, k), (lv, mat, is_trap) in list(platen.items()):
+        if is_trap:
+            continue
+        for di, dk in BUUR8:
+            q = platen.get((i + di, k + dk))
+            if q is not None and q[0] == lv - 1 and q[2] and di and dk:   # a slab diagonally above a stair: a stair too
+                v[i - 1, lv, k - 1] = P(f"{TRAP[mat]}[facing={kant(-di, -dk)},half=bottom,shape=straight]")
                 break
     # bridge railings, tunnel rails along the culvert, lights
     for i in range(1, n - 1):
