@@ -104,8 +104,8 @@ final class Z7RijdierCommando {
                 return zeg(c, "je zit niet op een rijdier");
             }
             RijdierSoort s = r.soort();
-            return zeg(c, s.id() + ": basis " + Math.round(r.rijSnelheid() * 1000) + " %, stap " + r.maxUpStep() + (s.heeft(RijdierSoort.Eigenschap.WEGRIJDER)
-                    ? ", op de weg: " + (r.opWeg() ? "ja (+35 %)" : "nee") : "") + (s.heeft(RijdierSoort.Eigenschap.OPWIND)
+            return zeg(c, s.id() + ": basis " + Math.round(r.rijSnelheidBasis() * 1000) + " %" + (r.continentBonus() > 0 ? " (+100 continent)" : "") + ", stap " + r.maxUpStep() + (s.heeft(RijdierSoort.Eigenschap.WEGRIJDER)
+                    ? ", op de weg: " + (r.opWeg() ? "ja (x" + RijdierSoort.WEG_BONUS + ")" : "nee (x" + RijdierSoort.OFFROAD + ")") : "") + (s.heeft(RijdierSoort.Eigenschap.OPWIND)
                     ? ", opgewonden: " + r.opwindTicks() + "/" + RijdierSoort.OPWIND_TICKS + " (x" + String.format(java.util.Locale.ROOT, "%.2f", RijdierSoort.opwind(r.opwindTicks())) + ")" : "")
                     + (s.heeft(RijdierSoort.Eigenschap.KLIMT) ? ", klimmen mag hier: " + (r.magKlimmen() ? "ja" : "nee") : ""));
         }));

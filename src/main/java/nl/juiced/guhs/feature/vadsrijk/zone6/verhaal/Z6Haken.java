@@ -332,10 +332,18 @@ public final class Z6Haken {
             if (p.getZ() > 800) {
                 return s;   // (the camp island: zone 1's own hop goes first)
             }
+            if (p.getX() >= 3200 && p.getY() < 150 && p.getZ() < -1000
+                    && nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(p.getX(), p.getY(), p.getZ()) != nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z5) {
+                return s;   // Z7-leven: from no-man's-land or Vadswatt the Zijdeland lies south on foot
+            }
             String piloot = nl.juiced.guhs.feature.vadsrijk.zone3.npc.Z3NpcPlekken.zone3(p.getX(), p.getZ()) ? "z3_kapitein"
                     : p.getZ() < -1700 ? "z2_kapitein" : p.getX() > 1700 ? "z3_kapitein" : "luchtschipper";
             Component waar = Component.translatable(QuestStap.P + "luchtschip", s.waar(), QuestStap.naam(piloot), QuestStap.npcPlek(piloot));
             return new QuestStap(s.quest(), s.hoofd(), s.titel(), s.wat(), waar, QuestStap.npcPos(p, piloot), s.extra());
+        }
+        if (ik && d.getY() < 150 && d.getX() >= 3200 && d.getZ() < -1000
+                && nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(d.getX(), d.getY(), d.getZ()) != nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z5) {
+            return s;   // Z7-leven: no-man's-land and Vadswatt lie north on foot (over the bridge), not by airship
         }
         if (d.getX() > 2400 && d.getY() >= 150) {
             // back up to Hoogvads: line E from Rozenkloof

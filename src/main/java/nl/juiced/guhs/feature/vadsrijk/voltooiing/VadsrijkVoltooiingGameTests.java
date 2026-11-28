@@ -189,4 +189,50 @@ public class VadsrijkVoltooiingGameTests {
         }
         helper.succeed();
     }
+
+    /**
+     * Round 3 (Ronde 19): the zone list of the book: the islands (1-5) and the mainland (6-12) as groups, a placeholder for every zone
+     * without a book yet (up to 12), a no-man's-land book after zone 6, other books under "Overig"; the book data carries each
+     * zone's number and whether it is still closed for this player.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void zoneLijstGegroepeerd(GameTestHelper helper) {
+        List<BoekIndeling.Rij> r = BoekIndeling.rijen(List.of("zone1", "zone2", "zone3", "zone4", "zone5", "zone6", "zone7", "zone_ambachten",
+                "zone_niemandsland"));
+        helper.assertTrue(r.get(0).soort() == BoekIndeling.KOP && r.get(0).groep().equals(BoekIndeling.EILAND), "the islands first");
+        int kop = -1, n8 = -1, nl = -1, z6 = -1, overig = -1, ambacht = -1;
+        for (int i = 0; i < r.size(); i++) {
+            BoekIndeling.Rij x = r.get(i);
+            if (x.soort() == BoekIndeling.KOP && x.groep().equals(BoekIndeling.VASTELAND)) {
+                kop = i;
+            } else if (x.soort() == BoekIndeling.PLAATS && x.nr() == 8) {
+                n8 = i;
+            } else if (x.soort() == BoekIndeling.ZONE && x.nr() == 6) {
+                z6 = i;
+            } else if (x.soort() == BoekIndeling.ZONE && x.index() == 8) {
+                nl = i;
+            } else if (x.soort() == BoekIndeling.KOP && x.groep().equals(BoekIndeling.OVERIG)) {
+                overig = i;
+            } else if (x.soort() == BoekIndeling.ZONE && x.index() == 7) {
+                ambacht = i;
+            }
+        }
+        long plaats = r.stream().filter(x -> x.soort() == BoekIndeling.PLAATS).count();
+        helper.assertTrue(plaats == 5 && n8 > 0, "placeholders for zones 8-12: " + plaats);
+        helper.assertTrue(kop > 0 && z6 == kop + 1 && nl == z6 + 1, "the mainland: zone 6, then no-man's-land: " + kop + "/" + z6 + "/" + nl);
+        helper.assertTrue(overig > n8 && ambacht == overig + 1, "the Ambachten under Overig, at the end");
+        helper.assertTrue(BoekIndeling.nr("zone12") == 12 && BoekIndeling.nr("zone_ambachten") == 0 && BoekIndeling.nr("zone7") == 7, "zone numbers");
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        CompoundTag data = Voltooiing.schermData(p);
+        var zl = data.getListOrEmpty("zones");
+        boolean nr1 = false;
+        for (int i = 0; i < zl.size(); i++) {
+            CompoundTag zt = zl.getCompoundOrEmpty(i);
+            if (zt.getStringOr("id", "").equals("zone1")) {
+                nr1 = zt.getIntOr("nr", 0) == 1 && !zt.getBooleanOr("dicht", false);
+            }
+        }
+        helper.assertTrue(nr1, "zone 1 carries its number and is never closed");
+        helper.succeed();
+    }
 }

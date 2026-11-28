@@ -34,6 +34,9 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
  */
 public class RijdierScherm extends EcoScherm {
     private static final int RIJ = 20;   // (T-RIJDIER: 24 -> 20, room for 8+ mounts)
+    /** Round 3: the list is paged ("Pagina x van y", menu.Paginas like the Huisdieren tab): this many mounts per page, row height 19. */
+    public static final int PER_PAGINA = 9, RIJ_PAGINA = 19;
+    private int pagina = -1;
     private final Map<RijdierSoort, RijdierEntity> voorbeelden = new EnumMap<>(RijdierSoort.class);
     private int gekozen = -1;
     @Nullable
@@ -107,16 +110,29 @@ public class RijdierScherm extends EcoScherm {
     protected void inhoud(GuiGraphicsExtractor g, int mx, int my, float pt) {
         ListTag l = lijst();
         // ---- the list ------------------------------------------------------------------------------------------------------
-        // U-TAPIJT: rows get a bit lower when there are more than 9 mounts (they must stay above the hint/button at the bottom)
-        int rh = Math.min(RIJ, Math.max(14, (h - 34 - 26) / Math.max(1, l.size()) - 1));
-        for (int i = 0; i < l.size(); i++) {
+        // round 3: paged, "Vorige | Pagina x van y | Volgende" above it (the rows no longer shrink with every new mount)
+        int rh = RIJ_PAGINA, lijstTop = top + 38;
+        int paginas = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.aantal(l.size(), PER_PAGINA);
+        if (pagina < 0) {
+            pagina = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.van(gekozen, PER_PAGINA);
+        }
+        pagina = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.klem(pagina, l.size(), PER_PAGINA);
+        {
+            int kx = left + 8, ky = top + 21, kw = 122;
+            Component vorige = Component.literal("<"), volgende = Component.literal(">");
+            knop(g, mx, my, kx, ky, 16, 14, vorige, pagina > 0, () -> pagina--);
+            knop(g, mx, my, kx + kw - 16, ky, 16, 14, volgende, pagina < paginas - 1, () -> pagina++);
+            g.centeredText(font, Component.translatable("vadsrijk.menu.pagina", pagina + 1, paginas), kx + kw / 2, ky + 3, TEKST);
+        }
+        for (int i = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.eerste(pagina, PER_PAGINA),
+                eind = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.eind(pagina, l.size(), PER_PAGINA), n = 0; i < eind; i++, n++) {
             CompoundTag t = l.getCompoundOrEmpty(i);
             RijdierSoort s = RijdierSoort.van(t.getStringOr("soort", ""));
             if (s == null) {
                 continue;
             }
             boolean heeft = t.getBooleanOr("heeft", false), sel = i == gekozen;
-            int x = left + 8, y = top + 22 + i * (rh + 1), bw = 122;
+            int x = left + 8, y = lijstTop + n * (rh + 1), bw = 122;
             boolean hover = binnen(mx, my, x, y, bw, rh);
             g.fill(x, y, x + bw, y + rh, sel ? 0xFFFF5FAF : hover ? 0xFFFFB8DC : 0xFFF0B8D8);
             g.fill(x + 1, y + 1, x + bw - 1, y + rh - 1, heeft ? (sel ? 0xFFFFE0F0 : 0xFFFFF4FA) : 0xFFE6DCE4);
@@ -499,5 +515,19 @@ public class RijdierScherm extends EcoScherm {
         float ms = menuSchaal;
         g.entity(state, schaal * ms, new Vector3f(0, hoog * 0.5f + 4f / schaal, 0), pose, camera, Math.round(x1 * ms), Math.round(y1 * ms), Math.round(x2 * ms), Math.round(y2 * ms));
         g.disableScissor();
+    }
+
+    /** Round 3: the mouse wheel over the list turns its page. */
+    @Override
+    public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (sy != 0 && binnen((int) mx, (int) my, left, top, 136, h)) {
+            int oud = pagina;
+            pagina = nl.juiced.guhs.feature.vadsrijk.menu.Paginas.klem(pagina + (sy < 0 ? 1 : -1), lijst().size(), PER_PAGINA);
+            if (pagina != oud) {
+                geluid(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.2f);
+            }
+            return true;
+        }
+        return super.mouseScrolled(mx, my, sx, sy);
     }
 }

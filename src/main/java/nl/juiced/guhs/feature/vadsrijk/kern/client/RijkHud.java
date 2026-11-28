@@ -463,7 +463,9 @@ public final class RijkHud {
     private static void sprong(GuiGraphicsExtractor g, Font f, int x, int y, KernPayloads.Hud h) {
         int z = 16;
         int cd = h.cd()[4], max = Math.max(1, h.cdMax()[4]);
-        g.fill(x - 1, y - 1, x + z + 1, y + z + 1, cd > 0 ? 0xFF4A3A4A : 0xFF8FD4FF);
+        int lad = h.cd().length > 5 ? h.cd()[5] : (cd > 0 ? 0 : 1), ladMax = h.cdMax().length > 5 ? Math.max(1, h.cdMax()[5]) : 1;   // round 3: charges
+        boolean leeg = lad <= 0;
+        g.fill(x - 1, y - 1, x + z + 1, y + z + 1, leeg ? 0xFF4A3A4A : 0xFF8FD4FF);
         g.fill(x, y, x + z, y + z, 0xE0281A24);
         Identifier icoon = skillIcoon(skillId(4));
         if (icoon != null) {
@@ -473,9 +475,18 @@ public final class RijkHud {
         }
         if (cd > 0) {
             int hoog = (int) Math.ceil(z * (float) cd / max);
-            g.fill(x, y + z - hoog, x + z, y + z, 0xB0000000);
-            String s = String.valueOf((cd + 19) / 20);
-            g.text(f, s, x + z / 2 - f.width(s) / 2, y + 4, 0xFFFFFFFF, true);
+            g.fill(x, y + z - hoog, x + z, y + z, leeg ? 0xB0000000 : 0x60000000);   // (a charge left: only a light shade)
+            if (leeg) {
+                String s = String.valueOf((cd + 19) / 20);
+                g.text(f, s, x + z / 2 - f.width(s) / 2, y + 4, 0xFFFFFFFF, true);
+            }
+        }
+        if (ladMax > 1) {   // round 3 (continent): one pip per charge under the slot, filled = ready
+            for (int i = 0; i < ladMax; i++) {
+                int px = x + z / 2 - ladMax * 3 + i * 6 + 1;
+                g.fill(px, y + z + 2, px + 4, y + z + 5, 0xFF1A1018);
+                g.fill(px + 1, y + z + 3, px + 3, y + z + 4, i < lad ? 0xFF8FD4FF : 0xFF5A4A5A);
+            }
         }
         String toets = KernClient.SKILLS[4].getTranslatedKeyMessage().getString();
         if (toets.length() > 3) {

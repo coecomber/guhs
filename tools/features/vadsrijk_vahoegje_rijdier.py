@@ -29,6 +29,7 @@ LEER, RAND, GOUD = (232, 104, 168), (150, 52, 110), (246, 204, 96)
 # the saddle's UV strip (texture units, 256 wide): leather at (0, 44) 8x8, trim at (8, 44) 8x8, brass at (16, 44) 8x8
 VLAK = {"leer": (0, 44), "rand": (8, 44), "goud": (16, 44)}
 
+# (also the round-3 movement texts below: mounts + the C-leap on the continent)
 TEKSTEN = {
     "entity.guhs.vr_eco_vahoegje": "Vahoegje (groot)",
     "vadsrijk.economie.rijdier.vahoegje": "Vahoegje",
@@ -46,6 +47,13 @@ TEKSTEN = {
     "vadsrijk.vahoegje.groei.keizer.onder": "Stadium %s van %s: groot genoeg om te berijden",
     "vadsrijk.vahoegje.groei.keizer.chat": "Alle gestolen vahoegheid is terug! Vahoegje is zo groot dat je op hem kunt rijden, en hij VLIEGT. Fluit hem met je rijfluitje. VAHOEEEG!",
     "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s",
+    # round 3 (Ronde 19): the C-leap's 2 charges on the continent (kern.SprongLes)
+    "vadsrijk.kern.sprongles.titel": "Het vasteland is groot!",
+    "vadsrijk.kern.sprongles.onder": "Je C-sprong kan hier 2 keer opladen",
+    "vadsrijk.kern.sprongles.1": "Vahoeg, wat een land! Hier kan je Knuffelsprong (%s) 2 keer opladen: spring twee keer kort na elkaar, en elke lading komt in ~5 tellen terug.",
+    "vadsrijk.kern.sprongles.2": "De twee bolletjes onder je sprongknop laten zien hoeveel sprongen klaarstaan. Op de eilanden is het weer 1, njeg.",
+    "vadsrijk.kern.sprongles.probeer": "Probeer het: druk 2x kort na elkaar op %s!",
+    "vadsrijk.kern.sprongles.top": "Top! Twee sprongen achter elkaar. VAHOEG!",
 }
 
 

@@ -82,15 +82,22 @@ public class Z7RijdierenGameTests {
     public static void balans(GameTestHelper helper) {
         double wolf = RijdierSoort.GUHWOLF.snelheid(1), hupper = RijdierSoort.springHoogte(RijdierSoort.DUINHUPPER.sprong(1));
         for (RijdierSoort s : Z7Rijdieren.SOORTEN) {
-            helper.assertTrue(s.snelheid(1) < wolf, s.id() + ": not faster than the Guhwolf on plain ground");
+            helper.assertTrue(s.snelheidOp(1, false) < wolf, s.id() + ": not faster than the Guhwolf on plain ground");
             helper.assertTrue(RijdierSoort.springHoogte(s.sprong(1)) < hupper, s.id() + ": jumps lower than the Duinhupper");
             helper.assertTrue(s.stap() >= 0.5, s.id() + ": steps up the half-step routes");
             helper.assertTrue(s.prijs == 0, s.id() + ": not for sale (quest / drop)");
         }
         helper.assertTrue(RijdierSoort.STOOMSTAPPER.stap() >= 3.0 && RijdierSoort.STOOMSTAPPER.stevig(), "the Stoomstapper: 3 blocks, sturdy");
-        helper.assertTrue(RijdierSoort.STOOMSTAPPER.snelheid(1) < RijdierSoort.VADSFIETS.snelheid(1), "...but the slowest");
-        double weg = RijdierSoort.VADSFIETS.snelheid(1) * RijdierSoort.WEG_BONUS;
-        helper.assertTrue(weg > wolf && weg < wolf * 1.15, "the Vadsfiets on a road: a bit faster than the Guhwolf (" + weg + ")");
+        helper.assertTrue(RijdierSoort.STOOMSTAPPER.snelheid(1) < RijdierSoort.STOOMPONY.snelheid(1), "...but slow");
+        // round 3: the Vadsfiets is by far the fastest on a road, and off the roads the slowest after Slakkie
+        double weg = RijdierSoort.VADSFIETS.snelheidOp(1, true), gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
+        helper.assertTrue(weg > wolf * 1.4, "the Vadsfiets on a road: much faster than the Guhwolf (" + weg + ")");
+        for (RijdierSoort s : RijdierSoort.values()) {
+            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
+                helper.assertTrue(gras < s.snelheidOp(1, false), "off the road the Vadsfiets is slower than " + s.id() + " (" + gras + ")");
+            }
+        }
+        helper.assertTrue(gras > RijdierSoort.SLAKKIE.snelheid(1), "...but still faster than Slakkie");
         helper.assertTrue(RijdierSoort.springHoogte(RijdierSoort.VADSFIETS.sprong(1)) < 2.0, "the Vadsfiets hardly jumps");
         double vorige = 0;
         for (int t = 0; t <= RijdierSoort.OPWIND_TICKS + 10; t += 5) {

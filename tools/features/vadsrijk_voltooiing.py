@@ -18,6 +18,13 @@ def teksten():
         "vadsrijk.voltooiing.verkend": "%s van de %s gedaan",
         "vadsrijk.voltooiing.nodig": "Nodig voor de volgende zone: %s%%",   # 1.10.2
         "vadsrijk.voltooiing.bezig": "Hier ben je mee bezig!",
+        "vadsrijk.voltooiing.groep.eilanden": "De eilanden",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.groep.vasteland": "Het vasteland",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.groep.overig": "Overig",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.dicht": "Deze zone is voor jou nog dicht: kijk alvast wat er te ontdekken valt!",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.dicht.tip": "Nog dicht voor jou.",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.zone_nr": "Zone %s",   # round 3: the zone list of the book
+        "vadsrijk.voltooiing.onbekend.tip": "Nog niet ontdekt... ergens achter de Grauwe nevel, njeg.",   # round 3: the zone list of the book
         # categories
         "vadsrijk.voltooiing.cat.hoofd": "Hoofdverhaal",
         "vadsrijk.voltooiing.cat.zij": "Zijmissies",

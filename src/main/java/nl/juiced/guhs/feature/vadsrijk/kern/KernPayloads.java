@@ -276,7 +276,7 @@ public final class KernPayloads {
         for (var x : nl.juiced.guhs.feature.vadsrijk.kern.klasse.Klassen.alle()) {
             klasseLv.put(x.id(), d.level(x.id()));
         }
-        int[] cd = new int[5], cdMax = new int[5];   // (index 4 = the Knuffelsprong, every class)
+        int[] cd = new int[6], cdMax = new int[6];   // (index 4 = the Knuffelsprong, every class; round 3: index 5 = its charges / max)
         List<String> skills = new ArrayList<>();
         long nu = p.level().getGameTime();
         for (int i = 0; i < 4; i++) {
@@ -287,8 +287,12 @@ public final class KernPayloads {
                 cdMax[i] = Vaardigheden.cooldown(p, v);
             }
         }
-        cd[Knuffelsprong.SLOT] = (int) Math.max(0, d.klaarOp.getOrDefault(Knuffelsprong.ID, 0L) - nu);
+        int ladMax = Knuffelsprong.maxLadingen(p);
+        long ladRest = d.klaarOp.getOrDefault(Knuffelsprong.ID, 0L) - nu;
+        cd[Knuffelsprong.SLOT] = Knuffelsprong.volgende(ladRest, ladMax);
         cdMax[Knuffelsprong.SLOT] = Knuffelsprong.COOLDOWN;
+        cd[5] = Knuffelsprong.ladingen(ladRest, ladMax);   // round 3: the charges (the HUD draws pips when max > 1)
+        cdMax[5] = ladMax;
         skills.add("vadsrijk.kern.skill.knuffelsprong");
         int duiz = (int) Math.max(0, d.duizeligTot - nu);
         int cap = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.plafond(p);   // X-ZONE1: at the soft cap the bars show full (like the max)

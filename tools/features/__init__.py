@@ -326,6 +326,8 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_u_geroezemoes',   # U-GEROEZEMOES: guh crowd murmur beds + one-shots (Java: feature/vadsrijk/geluid)
             # U-Z6VERHAAL: 1.10 zone 6 "Het Zijdeland", the story (Java: feature/vadsrijk/zone6/verhaal)
             'vadsrijk_u_z6verhaal',
+            'vadsrijk_u_z7verhaal',   # Z7-verhaal: zone 7 Vadswatt, the story (Java: feature/vadsrijk/zone7/verhaal)
+            'vadsrijk_nl_leven',   # Z7-leven (round 3): life in no-man's-land between zone 6 and 7 (Java: feature/vadsrijk/niemandsland)
             # U-Z6WEZENS: zone-6 creatures, bosses, dungeon, loot, the Bultguh (Java: feature/vadsrijk/zone6/{wezens,bultguh}); after
             # vadsrijk_t_rijdier (tack texture) and BEFORE vadsrijk_t_vfx (it merges the vfx_* anims into our vr_z6_baas_* files)
             'vadsrijk_u_z6wezens',

@@ -110,10 +110,31 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         entityData.set(DATA_SPRONG, (float) soort().sprong(rijLevel()));
     }
 
-    /** The ridden speed (0.1 = walking): the synced number, or the default for its level (before the first sync). */
-    public double rijSnelheid() {
+    /** The ridden speed without the continent bonus (0.1 = walking): the synced number, or the default for its level. */
+    public double rijSnelheidBasis() {
         float f = entityData.get(DATA_SNELHEID);
         return f > 0 ? f : soort().snelheid(rijLevel());
+    }
+
+    /**
+     * The ridden speed (0.1 = walking = 100 %); round 3: + a flat {@link nl.juiced.guhs.feature.vadsrijk.indeling.Continent#RIJDIER_BONUS}
+     * (+100 points) on the continent (zone 6 and on, the no-man's-land), the same on the rider's client and the server (checked by
+     * position every 10 ticks). Also the carpet's and the boat's top speed.
+     */
+    public double rijSnelheid() {
+        return rijSnelheidBasis() + continentBonus();
+    }
+
+    private boolean continent;
+    private int continentT = -1;
+
+    /** Round 3: +0.1 (+100 points) on the continent, 0 on the islands. */
+    public double continentBonus() {
+        if (continentT < 0 || tickCount - continentT >= 10) {
+            continentT = tickCount;
+            continent = nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(this);
+        }
+        return continent ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS : 0.0;
     }
 
     /** The jump velocity: the synced number, or the default for its level. */
@@ -207,17 +228,17 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     protected float getRiddenSpeed(Player player) {
-        double v = rijSnelheid();
+        double v = rijSnelheidBasis();
         if (soort().heeft(RijdierSoort.Eigenschap.ZANDLOPER) && opZand()) {
             v *= 1.3;   // U-Z6WEZENS: the Bultguh on sand
         }
-        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER) && opWeg()) {
-            v *= RijdierSoort.WEG_BONUS;   // Z7-rijdieren: the Vadsfiets on a road / path / step
+        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER)) {
+            v *= opWeg() ? RijdierSoort.WEG_BONUS : RijdierSoort.OFFROAD;   // round 3: the Vadsfiets flies on roads, crawls off them
         }
         if (soort().heeft(RijdierSoort.Eigenschap.OPWIND)) {
             v *= RijdierSoort.opwind(opwind);   // Z7-rijdieren: the Stoompony winds up while you keep riding
         }
-        return (float) v;
+        return (float) (v + continentBonus());   // round 3: the continent's flat +100 points on top of the terrain rules
     }
 
     /** Z7-rijdieren: on a road (the Vadsfiets' bonus: {@link RijdierSoort#isWeg})? */

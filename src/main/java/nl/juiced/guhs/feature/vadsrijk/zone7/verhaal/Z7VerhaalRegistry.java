@@ -151,6 +151,7 @@ public final class Z7VerhaalRegistry {
         l.add(new Categorie("uitkijk", T + "cat.uitkijk", "minecraft:spyglass", ZoneBoeken.uitkijken(uit, geb)));
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire", ZoneBoeken.kampvuren(Z7VerhaalPlekken.KAMPVUREN, geb)));
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(geb)));
+        l.add(nl.juiced.guhs.feature.vadsrijk.niemandsland.NlRegistry.categorie());   // round 3: the sights of no-man's-land 6-7
         return l;
     }
 
