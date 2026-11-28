@@ -368,6 +368,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'erfenis_muziek',   # 1.10.10: the Erfenis Muziekdoosje's dance tune (feature/erfenis/ErfenisMuziek)
             'vadswatt_deco',   # 1.11 Vadswatt: the zone-7 deco blocks guhs:vw_* (feature/vadsrijk/zone7/deco)
             'vadsrijk_piepcape',   # 1.11: the Piepcape, Graaf Piepvel's joke cape (feature/vadsrijk/piepcape)
+            'vadsrijk_z7kerker',   # Z7-kerker: Het Hart van de Centrale + De Kopermijn (feature/vadsrijk/zone7/kerker)
             ]
 
 
