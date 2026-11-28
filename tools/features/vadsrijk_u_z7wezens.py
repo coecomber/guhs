@@ -1154,6 +1154,7 @@ TEKSTEN = {
     "item.guhs.tandwielslakje_sleutel.lore": "Rechtsklik op de grond: je Tandwielslakje komt daar zitten.",
     "item.guhs.tandwielslakje_sleutel.lore2": "Gewassen dichtbij groeien een beetje sneller. Shift-rechtsklik op het slakje: naar huis.",
     "entity.guhs.tandwielslakje_thuis": "Tandwielslakje",
+    "entity.guhs.vr_nl_beest": "Beestje",
     "item.guhs.vr_z7_opwindveertje": "Opwindveertje",
 }
 

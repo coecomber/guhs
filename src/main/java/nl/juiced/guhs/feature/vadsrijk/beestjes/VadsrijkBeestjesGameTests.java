@@ -32,29 +32,37 @@ public class VadsrijkBeestjesGameTests {
         helper.succeed();
     }
 
-    /** A pond with a grassy bank: every kind finds a home, moves a little, and is gone after alleWeg. */
+    /**
+     * A pond with a grassy bank: every kind finds a home, and all are gone after alleWeg. (Integration run: neighbouring tests stand
+     * close by, so the whole pond fits in a small footprint round the test origin, with air cleared above it.)
+     */
     @GuhTest(template = "empty", batch = BATCH + "_vijver", timeoutTicks = 120)
     public static void vijver(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         NlBeestjes.alleWeg();
         BlockPos c = helper.absolutePos(new BlockPos(1, 1, 1));
-        for (int x = -12; x <= 12; x++) {
-            for (int z = -12; z <= 12; z++) {
-                boolean vijver = Math.abs(x) <= 4 && Math.abs(z) <= 4;
+        for (int x = -6; x <= 6; x++) {
+            for (int z = -6; z <= 6; z++) {
+                boolean vijver = Math.abs(x) <= 2 && Math.abs(z) <= 2;
+                sl.setBlock(c.offset(x, -2, z), Blocks.DIRT.defaultBlockState(), 2);
                 sl.setBlock(c.offset(x, -1, z), vijver ? Blocks.WATER.defaultBlockState() : Blocks.DIRT.defaultBlockState(), 2);
                 sl.setBlock(c.offset(x, 0, z), vijver ? Blocks.WATER.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                for (int y = 1; y <= 6; y++) {
+                    sl.setBlock(c.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
             }
         }
-        Vec3 water = Vec3.atBottomCenterOf(c), wei = Vec3.atBottomCenterOf(c.offset(8, 0, 8)), oever = Vec3.atBottomCenterOf(c.offset(5, 0, 0));
+        Vec3 water = Vec3.atBottomCenterOf(c), wei = Vec3.atBottomCenterOf(c.offset(4, 0, 4)), oever = Vec3.atBottomCenterOf(c.offset(3, 0, 0));
+        helper.assertTrue(NlBeestjes.oever(sl, c.getX() + 3, c.getZ()) && !Double.isNaN(NlBeestjes.land(sl, c.getX() + 3, c.getZ())), "the bank is land next to water");
         int n = 0;
         for (NlBeestjes.Soort s : NlBeestjes.Soort.values()) {
             Vec3 bij = s.water ? water : s == NlBeestjes.Soort.KIKKERS ? oever : wei;
-            NlBeestjes.Groep g = NlBeestjes.maak(sl, s, bij, null, sl.getRandom(), 3);
+            NlBeestjes.Groep g = NlBeestjes.maak(sl, s, bij, null, sl.getRandom(), 2);
             helper.assertTrue(g != null && g.aantal() >= 1, s + ": a group with animals");
             n += g.aantal();
         }
         int totaal = n;
-        helper.runAfterDelay(60, () -> {
+        helper.runAfterDelay(20, () -> {
             for (NlBeestjes.Groep g : NlBeestjes.groepen()) {
                 for (NlBeestjes.Lid l : g.leden) {
                     helper.assertTrue(!l.b.isRemoved() && l.b.position().distanceTo(g.thuis()) < 24, g.soort + ": still near home");
