@@ -516,7 +516,14 @@ public final class StadClient {
         if (tikken % 200 == 0) {
             rondes = Math.max(rondes, 1);
         }
+        if (golfStart != Long.MIN_VALUE && !golfLoopt()) {
+            golfStart = Long.MIN_VALUE;   // the wave is through: two full passes so everything behind it is "vol"
+            rondes = Math.max(rondes, 2);
+        }
         if (rondes > 0 || golfLoopt()) {
+            if (rondes <= 0) {
+                rondes = 1;
+            }
             veeg(cl);
         }
         // the light of blocks switched while their chunk arrived (after the server's light data is in)

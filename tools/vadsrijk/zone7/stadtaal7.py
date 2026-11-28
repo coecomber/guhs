@@ -50,6 +50,7 @@ TEKST = {
     T + "chat.snelreis": "Je kunt nu met de Zweeftram tussen alle haltes van Vadswatt reizen: klik op de buispostzuil bij een halte.",
     # --- the puzzles -----------------------------------------------------------------------------------------------------------
     P + "stop": "Even weglopen",
+    P + "los": "Oplossen",
     P + "opgelost": "Puzzel opgelost!",
     # ambacht
     P + "ambacht.titel": "De laatste klok",
