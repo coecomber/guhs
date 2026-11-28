@@ -150,7 +150,7 @@ def _zone6():
 def _zone7():
     """Z7-verhaal: a little copper Guhrad on a brass foot, with a pink glowing hub."""
     return dict(nl="Koperen Guhradje", en="Little Copper Chonkwheel",
-                tex={"voet": "cut_copper", "rad": "copper_block", "spaak": "waxed_exposed_copper", "kern": "pink_stained_glass", "as": "gold_block"},
+                tex={"voet": "cut_copper", "rad": "copper_block", "spaak": "exposed_copper", "kern": "pink_stained_glass", "as": "gold_block"},
                 el=[doos((4, 0, 5), (12, 2, 11), "voet"),
                     doos((7, 2, 7.5), (9, 4, 8.5), "as"),
                     doos((3, 4, 7.25), (13, 5, 8.75), "rad"),

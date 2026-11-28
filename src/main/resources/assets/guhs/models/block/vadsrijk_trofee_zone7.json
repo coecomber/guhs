@@ -3,7 +3,7 @@
   "textures": {
     "voet": "minecraft:block/cut_copper",
     "rad": "minecraft:block/copper_block",
-    "spaak": "minecraft:block/waxed_exposed_copper",
+    "spaak": "minecraft:block/exposed_copper",
     "kern": "minecraft:block/pink_stained_glass",
     "as": "minecraft:block/gold_block",
     "particle": "minecraft:block/cut_copper"

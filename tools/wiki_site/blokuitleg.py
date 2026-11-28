@@ -2648,8 +2648,10 @@ UITLEG["vr_vitrine"] = dict(
     meer=[])
 _TROFEE = {"rekruut": ("als je rekruut van De Knuffelorde wordt (aan het einde van de opleiding in het Knuffelkamp)",
                        "when you become a recruit of the Snuggle Order (at the end of the training in the Snuggle Camp)"),
-           "raid": ("als je de raid van Het Vadsrijk voor het eerst uitspeelt", "when you first complete the raid of The Chonkdom")}
-for _n in range(1, 7):
+           "raid": ("als je de raid van Het Vadsrijk voor het eerst uitspeelt", "when you first complete the raid of The Chonkdom"),
+           "raid7": ("als je De Wijstoren, de raid van zone 7, voor het eerst uitspeelt",   # Z7-verhaal
+                     "when you first complete The Pointing Tower, the raid of zone 7")}
+for _n in range(1, 8):   # Z7-verhaal: + zone 7
     _TROFEE[f"zone{_n}"] = (f"als je alle hoofdquests van zone {_n} van Het Vadsrijk hebt uitgespeeld",
                             f"when you have finished every main quest of zone {_n} of The Chonkdom")
     _TROFEE[f"geheim{_n}"] = (f"als je alle geheimpjes, verloren knuffels en puzzels van zone {_n} van Het Vadsrijk hebt gevonden",
