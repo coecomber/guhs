@@ -54,7 +54,8 @@ public final class VahoegjeGroei {
 
     static void register() {
         QuestMotor.ACTIES.put(ACTIE, VahoegjeGroei::actie);
-        Aankleden.SOORT_BRON.put(RijdierSoort.VAHOEGJE, Uiterlijk.Bron.api("vahoegje_keizer"));   // text: vadsrijk.rijdier.bron.api.vahoegje_keizer
+        Aankleden.SOORT_BRON.put(RijdierSoort.VAHOEGJE, Uiterlijk.Bron.api("vahoegje_keizer"));
+        Uiterlijk.zonderGarderobe(RijdierSoort.VAHOEGJE);   // (the dragon wears its own saddle: no patterns or tack)   // text: vadsrijk.rijdier.bron.api.vahoegje_keizer
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 inhalen(p);
