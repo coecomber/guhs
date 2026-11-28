@@ -65,7 +65,21 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
 
     public RijdierEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+        var stap = getAttribute(Attributes.STEP_HEIGHT);   // Z7-rijdieren: the Stoomstapper steps higher (RijdierSoort.stap)
+        if (stap != null && soort().stap() != RijdierSoort.STAP) {
+            stap.setBaseValue(soort().stap());
+        }
     }
+
+    /**
+     * Z7-rijdieren: client-side extras per tick of a mount in view (zone7.rijdieren.client: steam and pink puffs while it rides).
+     * Common code holds only the list; the client registers into it.
+     */
+    public static final java.util.List<java.util.function.Consumer<RijdierEntity>> CLIENT_TIK = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** Z7-rijdieren: the Stoompony's wind-up (ticks ridden on) and the Tandwielspin's last ground height and climbing state. */
+    private int opwind, stilTicks;
+    private double grondY = Double.NaN;
+    private boolean klimt;
 
     public static AttributeSupplier.Builder attributen() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.STEP_HEIGHT, RijdierSoort.STAP)
@@ -197,7 +211,85 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         if (soort().heeft(RijdierSoort.Eigenschap.ZANDLOPER) && opZand()) {
             v *= 1.3;   // U-Z6WEZENS: the Bultguh on sand
         }
+        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER) && opWeg()) {
+            v *= RijdierSoort.WEG_BONUS;   // Z7-rijdieren: the Vadsfiets on a road / path / step
+        }
+        if (soort().heeft(RijdierSoort.Eigenschap.OPWIND)) {
+            v *= RijdierSoort.opwind(opwind);   // Z7-rijdieren: the Stoompony winds up while you keep riding
+        }
         return (float) v;
+    }
+
+    /** Z7-rijdieren: on a road (the Vadsfiets' bonus: {@link RijdierSoort#isWeg})? */
+    public boolean opWeg() {
+        if (RijdierSoort.isWeg(level().getBlockState(getBlockPosBelowThatAffectsMyMovement()))) {
+            return true;
+        }
+        // (standing ON a slab/stair: the "below" pos is the block under it; the one at the feet counts too)
+        return RijdierSoort.isWeg(level().getBlockState(blockPosition()));
+    }
+
+    /** Z7-rijdieren: the Stoompony's wind-up ticks (tests, HUD). */
+    public int opwindTicks() {
+        return opwind;
+    }
+
+    /** Z7-rijdieren: the Tandwielspin climbs: walking into a visible wall, not higher than {@link RijdierSoort#KLIM_MAX} above its ground. */
+    @Override
+    public boolean onClimbable() {
+        return klimt || super.onClimbable();
+    }
+
+    /** Z7-rijdieren: may the Tandwielspin climb here now (pure check, also for tests)? */
+    public boolean magKlimmen() {
+        if (!soort().heeft(RijdierSoort.Eigenschap.KLIMT) || getControllingPassenger() == null) {
+            return false;
+        }
+        if (!Double.isNaN(grondY) && getY() - grondY > RijdierSoort.KLIM_MAX) {
+            return false;
+        }
+        // only real, visible walls: never a barrier or another invisible wall (zone gates, push-back walls)
+        Vec3 kijk = Vec3.directionFromRotation(0, getYRot());
+        double r = getBbWidth() / 2 + 0.35;
+        boolean muur = false;
+        for (double dy : new double[] {0.4, 1.2}) {
+            net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(getX() + kijk.x * r, getY() + dy, getZ() + kijk.z * r);
+            net.minecraft.world.level.block.state.BlockState b = level().getBlockState(bp);
+            if (b.isAir()) {
+                continue;
+            }
+            if (b.is(net.minecraft.world.level.block.Blocks.BARRIER) || b.getRenderShape() == net.minecraft.world.level.block.RenderShape.INVISIBLE) {
+                return false;
+            }
+            muur |= !b.getCollisionShape(level(), bp).isEmpty();
+        }
+        return muur;
+    }
+
+    /** Z7-rijdieren: per tick on both sides (the riding client moves the mount): wind-up, ground height, climbing. */
+    private void z7Tik() {
+        RijdierSoort s = soort();
+        if (s.heeft(RijdierSoort.Eigenschap.OPWIND)) {
+            Player r = eigenRuiter();
+            double dx = getX() - xo, dz = getZ() - zo;
+            if (r != null && dx * dx + dz * dz > 0.0025) {
+                if (opwind == RijdierSoort.OPWIND_TICKS - 1 && r instanceof ServerPlayer sp) {
+                    sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("vadsrijk.z7rijdier.opgewonden"));
+                    level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value(),
+                            net.minecraft.sounds.SoundSource.NEUTRAL, 0.6f, 1.6f);
+                }
+                opwind = Math.min(RijdierSoort.OPWIND_TICKS, opwind + 1);
+                stilTicks = 0;
+            } else if (++stilTicks > 10) {
+                opwind = 0;   // stood still: wind it up again
+            }
+        }
+        if (s.heeft(RijdierSoort.Eigenschap.KLIMT)) {
+            if (onGround()) {
+                grondY = getY();
+            }
+            klimt = horizontalCollision && magKlimmen();
+        }
     }
 
     /** U-Z6WEZENS: on sand (vanilla sand / red sand / sandstone or a modded "zand" block)? */
@@ -281,7 +373,11 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
+        z7Tik();   // Z7-rijdieren
         if (level().isClientSide()) {
+            for (java.util.function.Consumer<RijdierEntity> c : CLIENT_TIK) {
+                c.accept(this);
+            }
             return;
         }
         if (eigenaar == null && !geladen) {

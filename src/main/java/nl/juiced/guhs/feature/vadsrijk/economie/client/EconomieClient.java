@@ -133,6 +133,13 @@ public final class EconomieClient {
     private static final DataTicket<Integer> KLEUR = DataTicket.create("guhs_vr_rijdier_kleur", Integer.class);
     private static final DataTicket<Float> GROEI = DataTicket.create("guhs_vr_rijdier_groei", Float.class);
     /** T-RIJDIER: the look string (coat|pattern|tack) for the coat texture. */
+    /** Z7-rijdieren: a silhouette preview (no glow). */
+    private static final DataTicket<Boolean> DONKER = DataTicket.create("guhs_vr_rijdier_donker", Boolean.class);
+    /**
+     * Z7-rijdieren: species with a glowmask (pink glow drawn full bright over every coat: one mask per species, same UV layout);
+     * zone7.rijdieren.client fills it.
+     */
+    public static final java.util.Map<RijdierSoort, Identifier> GLOED = new java.util.concurrent.ConcurrentHashMap<>();
     private static final DataTicket<String> LOOK = DataTicket.create("guhs_vr_rijdier_look", String.class);
 
     /**
@@ -161,12 +168,21 @@ public final class EconomieClient {
             this.soort = soort;
             this.shadowRadius = soort == RijdierSoort.PLUIMGUH ? 0.9f : 0.6f;
             withRenderLayer(new nl.juiced.guhs.feature.vadsrijk.rijdier.client.UiterlijkLaag(this, soort));   // T-RIJDIER: pattern + tack
+            withRenderLayer(new com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer<RijdierEntity, Void, LivingEntityRenderState>(this) {
+                @Nullable
+                @Override
+                protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(LivingEntityRenderState state) {
+                    Identifier g = GLOED.get(soort);   // Z7-rijdieren: the glowing parts (eyes, boiler windows, puffs)
+                    return g == null || state.getOrDefaultGeckolibData(DONKER, false) ? null : nl.juiced.guhs.client.GuhRenderTypes.eyes(g);
+                }
+            });
         }
 
         @Override
         public void addRenderData(RijdierEntity r, @Nullable Void related, LivingEntityRenderState state, float partialTick) {
             state.addGeckolibData(KLEUR, r.kleur().ordinal());
             state.addGeckolibData(LOOK, r.uiterlijk());   // T-RIJDIER
+            state.addGeckolibData(DONKER, r.silhouet);   // Z7-rijdieren
             float t = r.voorbeeld ? 99 : r.tickCount + partialTick;
             // pop-in: 0.2 -> 1.12 -> 1.0
             float g = t >= 9 ? 1f : t < 6 ? 0.2f + 0.92f * (t / 6f) : 1.12f - 0.12f * ((t - 6) / 3f);

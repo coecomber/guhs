@@ -52,6 +52,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.vfx.VfxRegistry.register(modBus);   // T-VFX: VFX kit v1 + boss bouwdoos
         nl.juiced.guhs.feature.vadsrijk.zone4.boot.BootRegistry.register(modBus);   // T-Z4BOOT: the zone-4 Zeilbootje
         nl.juiced.guhs.feature.vadsrijk.tapijt.TapijtRegistry.register(modBus);   // U-TAPIJT: the flying carpet (zone 6)
+        nl.juiced.guhs.feature.vadsrijk.zone7.rijdieren.Z7Rijdieren.register(modBus);   // Z7-rijdieren: Vadsfiets, Stoomstapper, Stoompony, Tandwielspin
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobotRegistry.register(modBus);   // U-QUESTROBOT: /guhs vadsrijk questrobot
         nl.juiced.guhs.feature.vadsrijk.questlopen.QuestLopenRegistry.register(modBus);   // U-QUESTLOPEN: /guhs vadsrijk questlopen (admin main-line walker)
         nl.juiced.guhs.feature.vadsrijk.web.WebRegistry.register(modBus);   // S-SITE: guhs.nl/vadsrijk live export (off by default) + wiki dump
