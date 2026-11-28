@@ -71,7 +71,7 @@ public final class ZoneBoeken {
         // J-INT: the Hoedhupper/Klodderros are gone (i-mounts); zone 1's mounts are the return quests' Knuffelhert + Wolkenschaapje.
         // Mounts only exist from zone 3 on, so this is a "later" category: shown, never counted (never blocks 100 %).
         l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle",
-                rijdieren(RijdierSoort.WOLKENSCHAAPJE, RijdierSoort.KNUFFELHERT), true));
+                rijdieren(RijdierSoort.WOLKENSCHAAPJE, RijdierSoort.KNUFFELHERT, RijdierSoort.ZWAMZWIJNTJE), true));
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", gebieden(GEBIEDEN_Z1)));
         return l;
     }
@@ -120,15 +120,20 @@ public final class ZoneBoeken {
     public static List<Ding> quests(int zone, Quest.Soort soort) {
         List<Ding> l = new ArrayList<>();
         for (Quest q : Quests.alle().values()) {
-            if (q.soort() != soort || zoneVan(q.id()) != zone || nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.isStap(q.id())) {
+            if (q.soort() != soort || zoneVan(q.id()) != zone || NiemandslandBoek.isQuest(q.id()) || nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.isStap(q.id())) {
                 continue;   // (1.10.4: the craft steps are not book rows: books already at 100 % stay there; the zone gate asks for them itself)
             }
-            boolean hoofd = soort == Quest.Soort.HOOFD;
-            String hint = hoofd ? T + "hint.verhaal" : T + "hint.quest";
-            String hintArg = hoofd || q.gever().isEmpty() ? "" : "vadsrijk.npc.naam." + q.gever();
-            l.add(new Ding(q.id(), q.titelKey(), "", hint, hintArg, true, p -> questStaat(p, q), null));
+            l.add(quest(q));
         }
         return l;
+    }
+
+    /** One quest row. */
+    static Ding quest(Quest q) {
+        boolean hoofd = q.soort() == Quest.Soort.HOOFD;
+        String hint = hoofd ? T + "hint.verhaal" : T + "hint.quest";
+        String hintArg = hoofd || q.gever().isEmpty() ? "" : "vadsrijk.npc.naam." + q.gever();
+        return new Ding(q.id(), q.titelKey(), "", hint, hintArg, true, p -> questStaat(p, q), null);
     }
 
     static Staat questStaat(ServerPlayer p, Quest q) {
@@ -166,6 +171,11 @@ public final class ZoneBoeken {
                     p -> Voltooiing.vuurAan(p, b) ? Staat.KLAAR : Staat.NIETS, b));
         }
         return l;
+    }
+
+    /** One campfire with its own name (no-man's-land). */
+    public static Ding kampvuur(BlockPos b, String naamKey) {
+        return new Ding("vuur_" + Voltooiing.sleutel(b), naamKey, "", "", "", false, p -> Voltooiing.vuurAan(p, b) ? Staat.KLAAR : Staat.NIETS, b);
     }
 
     /** Secrets found by walking up to them ({@code SpelerData.extra("npc").<map>}): knuffels, clues, treasures. */
@@ -220,6 +230,23 @@ public final class ZoneBoeken {
             case "zoutgrot" -> 6;
             default -> 1;
         };
+    }
+
+    /** Pets and mounts of a page from zone 4 on (user 2026-11-28): shown, never counted; an empty one is left out. */
+    public static void dieren(List<Categorie> l, int zone, RijdierSoort... soorten) {
+        List<Ding> huisdieren = huisdieren(zone);
+        if (!huisdieren.isEmpty()) {
+            l.add(new Categorie("huisdier", T + "cat.huisdier", "minecraft:lead", huisdieren, true));
+        }
+        if (soorten.length > 0) {
+            l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle", rijdieren(soorten), true));
+        }
+    }
+
+    /** Mount rows that are shown only: they never count for the zone's percentage. */
+    public static List<Ding> losseRijdieren(RijdierSoort... soorten) {
+        return rijdieren(soorten).stream().map(d -> new Ding(d.id(), d.naamKey(), d.naamArg(), d.hintKey(), d.hintArg(), d.geheim(), d.staat(), d.plek(), true))
+                .toList();
     }
 
     public static List<Ding> rijdieren(RijdierSoort... soorten) {
@@ -285,7 +312,7 @@ public final class ZoneBoeken {
     /** The name key of the area a spot is in (for "Ergens in ..."), or the zone's catch-all name. */
     static String gebiedNaam(BlockPos b, List<String> gebieden) {
         String g = gebiedId(b, gebieden);
-        return g != null ? "vadsrijk.kern.gebied." + g : gebieden == GEBIEDEN_Z2 ? "vadsrijk.kern.gebied.z2_ring"
-                : !gebieden.isEmpty() && gebieden.get(0).startsWith("z3_") ? "vadsrijk.kern.gebied.z3_ring" : "vadsrijk.kern.gebied.ring";
+        return g != null ? "vadsrijk.kern.gebied." + g : gebieden.isEmpty() ? T + "niemandsland.het" : gebieden == GEBIEDEN_Z2 ? "vadsrijk.kern.gebied.z2_ring"
+                : gebieden.get(0).startsWith("z3_") ? "vadsrijk.kern.gebied.z3_ring" : "vadsrijk.kern.gebied.ring";
     }
 }

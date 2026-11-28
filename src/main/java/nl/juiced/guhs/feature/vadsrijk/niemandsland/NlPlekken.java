@@ -72,9 +72,39 @@ public final class NlPlekken {
     public static final List<String> UITKIJK_IDS = List.of("z7_nl_uitkijktoren");
     /** The travel campfire at the caravan rest (the land slice places the block). */
     public static final BlockPos KAMPVUUR = new BlockPos(3698, 65, -1236);
+    /** Every campfire of no-man's-land by id (the caravan rest, land's {@code nl_kampvuur_*}): the Verkenningsboek's names and spots. */
+    public static final Map<String, BlockPos> KAMPVUREN = new LinkedHashMap<>();
+    /** Land's old Imperial boundary posts: found by walking up to them (Verkenningsboek). */
+    public static final Map<String, BlockPos> GRENSPALEN = new LinkedHashMap<>();
+    /** Land's sights: found by walking up to them (Verkenningsboek). */
+    public static final Map<String, BlockPos> PLEKJES = new LinkedHashMap<>();
     public static final int POI_STRAAL = 5, POI_HOOGTE = 8, VIND_STRAAL = 4, VIND_HOOGTE = 5;
 
     static {
+        // NIEMANDSLAND.md, the finals. What lies in the Grauwe nevel (kieszones, keizerzone) is only in the book once the nevel opens.
+        KAMPVUREN.put("nl_karavaanrust", KAMPVUUR);
+        KAMPVUREN.put("nl_kampvuur_saffraanweg", new BlockPos(4566, 69, -622));
+        KAMPVUREN.put("nl_kampvuur_lange_vinger", new BlockPos(5568, 68, -816));
+        KAMPVUREN.put("nl_kampvuur_oostweg", new BlockPos(4729, 78, -2020));
+        KAMPVUREN.put("nl_kampvuur_noordweg", new BlockPos(4572, 70, -2706));
+        KAMPVUREN.put("nl_kampvuur_keizerweg", new BlockPos(5980, 92, -2484));
+        KAMPVUREN.put("nl_kampvuur_grauwe_weg", new BlockPos(5538, 85, -3190));
+        KAMPVUREN.put("nl_kampvuur_kleinweg", new BlockPos(5788, 77, -1786));
+        GRENSPALEN.put("nl_grenspaal_saffraanweg", new BlockPos(4415, 73, -683));
+        GRENSPALEN.put("nl_grenspaal_oostweg", new BlockPos(4916, 74, -2152));
+        GRENSPALEN.put("nl_grenspaal_kleinweg", new BlockPos(5859, 74, -1665));
+        GRENSPALEN.put("nl_grenspaal_keizerweg", new BlockPos(6058, 95, -2623));
+        GRENSPALEN.put("nl_grenspaal_noordweg", new BlockPos(4696, 71, -2892));
+        PLEKJES.put("nl_karavaanrust", new BlockPos(3693, 65, -1231));
+        PLEKJES.put("nl_pluimguhstal", new BlockPos(3651, 66, -1300));
+        PLEKJES.put("nl_brugwachter", new BlockPos(3890, 66, -1361));
+        PLEKJES.put("nl_wegwijzer_kruispunt", new BlockPos(3862, 65, -1314));
+        PLEKJES.put("nl_wegwijzer_saffraan", new BlockPos(4322, 73, -725));
+        PLEKJES.put("nl_uitzichtbank", new BlockPos(3819, 65, -1400));
+        PLEKJES.put("nl_vissersplek", new BlockPos(4008, 65, -1434));
+        PLEKJES.put("nl_bloemenweide", new BlockPos(3760, 66, -1505));
+        PLEKJES.put("nl_omgevallen_kar", new BlockPos(4294, 69, -1428));
+        PLEKJES.put("nl_picknickplek", new BlockPos(4597, 71, -1920));
         List<String> k = new java.util.ArrayList<>(ALLE.keySet());
         java.util.Collections.sort(k);
         for (String s : k) {

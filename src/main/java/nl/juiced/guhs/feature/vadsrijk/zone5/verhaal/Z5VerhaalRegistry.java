@@ -175,6 +175,7 @@ public final class Z5VerhaalRegistry {
         }
         l.add(new Categorie("uitkijk", T + "cat.uitkijk", "minecraft:spyglass", ZoneBoeken.uitkijken(uit, GEBIEDEN_Z5)));
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire", ZoneBoeken.kampvuren(Z5VerhaalPlekken.KAMPVUREN, GEBIEDEN_Z5)));
+        ZoneBoeken.dieren(l, 5);
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(GEBIEDEN_Z5)));
         return l;
     }

@@ -401,6 +401,9 @@ public final class WikiExport {
                     dob.addProperty("h", d.hintKey());
                     dob.addProperty("ha", d.hintArg());
                     dob.addProperty("geheim", d.geheim());
+                    if (d.los()) {
+                        dob.addProperty("los", true);   // (shown, not counted)
+                    }
                     if (d.plek() != null) {
                         dob.add("pos", pos(d.plek()));
                     }

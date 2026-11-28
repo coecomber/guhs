@@ -4,20 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.neoforged.bus.api.IEventBus;
-import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.Categorie;
-import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.Ding;
+import nl.juiced.guhs.feature.vadsrijk.voltooiing.NiemandslandBoek;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
 
 /**
  * Round 3, slice leven: life in no-man's-land between Het Zijdeland and Vadswatt ({@link NlNpcs}, {@link NlHaken},
- * {@link NlPlekken}). The six small quests are data in data/guhs/vadsrijk/npc/quests_nl.json (ids {@code z7_nl_*}: they count for
- * zone 7 and follow its gate); texts tools/features/vadsrijk_nl_leven.py. Their Verkenningsboek place: zone 7's page, the quests in
- * "zij" (automatic) and the sights in the category {@link #CATEGORIE} ({@link #categorie}, added by Z7VerhaalRegistry).
+ * {@link NlPlekken}). The small quests are data in data/guhs/vadsrijk/npc/quests_nl.json (ids {@code z7_nl_*}: they follow zone 7's
+ * gate); texts tools/features/vadsrijk_nl_leven.py. Their Verkenningsboek place (2026-11-28): the sub-page "Niemandsland" of the
+ * nearest main zone, see {@link NiemandslandBoek} ({@link #boek}; texts tools/features/vadsrijk_voltooiing.py).
  */
 public final class NlRegistry {
-    /** The Verkenningsboek category id of the sights of no-man's-land on zone 7's page (guhs_vw_tools/NIEMANDSLAND.md). */
-    public static final String CATEGORIE = "niemandsland";
+    /** Vadsmunten for a full no-man's-land page. */
+    static final long BELONING = 20000;
 
     private NlRegistry() {
     }
@@ -25,18 +24,28 @@ public final class NlRegistry {
     public static void register(IEventBus modBus) {
         NlNpcs.init();
         NlHaken.registreer();
+        boek();
         nl.juiced.guhs.world.TikWacht.post("NlRegistry:tick", e -> NlHaken.tick(e.getServer()));
     }
 
-    /** Zone 7's book category "niemandsland": the knuffel at the overturned cart, the lookout tower, the travel campfire. */
-    public static Categorie categorie() {
-        List<Ding> l = new ArrayList<>(ZoneBoeken.geheimen(NlHaken.KNUFFELS, NlPlekken.KNUFFEL, "vadsrijk.nlleven.knuffel.", List.of()));
-        List<WereldPlekken.Uitkijk> uit = new ArrayList<>();
-        for (String id : NlPlekken.UITKIJK_IDS) {
-            uit.add(new WereldPlekken.Uitkijk(id, NlPlekken.poi(id)));
-        }
-        l.addAll(ZoneBoeken.uitkijken(uit, List.of()));
-        l.addAll(ZoneBoeken.kampvuren(List.of(NlPlekken.KAMPVUUR), List.of()));
-        return new Categorie(CATEGORIE, "vadsrijk.nlleven.categorie", "minecraft:oak_sign", l);
+    /** The no-man's-land pages round zone 6 and 7: what there is to find; the spots decide the page. */
+    private static void boek() {
+        String t = ZoneBoeken.T;
+        NiemandslandBoek.pagina(6, BELONING);
+        NiemandslandBoek.pagina(7, BELONING);
+        NiemandslandBoek.quests(id -> id.startsWith("z7_nl_"), q -> NlPlekken.NPC.get(q.gever()));
+        NiemandslandBoek.bron("uitkijk", t + "cat.uitkijk", "minecraft:spyglass", () -> {
+            List<WereldPlekken.Uitkijk> uit = new ArrayList<>();
+            for (String id : NlPlekken.UITKIJK_IDS) {
+                uit.add(new WereldPlekken.Uitkijk(id, NlPlekken.poi(id)));
+            }
+            return ZoneBoeken.uitkijken(uit, List.of());
+        });
+        NiemandslandBoek.bron("kampvuur", t + "cat.kampvuur", "minecraft:campfire", () -> NlPlekken.KAMPVUREN.entrySet().stream()
+                .map(e -> ZoneBoeken.kampvuur(e.getValue(), t + "nl.vuur." + e.getKey())).toList());
+        NiemandslandBoek.bron("knuffel", t + "cat.knuffel", "minecraft:pink_wool",
+                () -> ZoneBoeken.geheimen(NlHaken.KNUFFELS, NlPlekken.KNUFFEL, "vadsrijk.nlleven.knuffel.", List.of()));
+        NiemandslandBoek.plekjes("grenspaal", t + "cat.grenspaal", "minecraft:chiseled_polished_blackstone", t + "nl.", NlPlekken.GRENSPALEN);
+        NiemandslandBoek.plekjes("plekje", t + "cat.plekje", "minecraft:oak_sign", t + "nl.", NlPlekken.PLEKJES);
     }
 }

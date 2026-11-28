@@ -16,7 +16,8 @@ import nl.juiced.guhs.feature.vadsrijk.voltooiing.BoekIndeling;
 
 /**
  * I-VOLTOOIING: the Verkenningsboek. Round 3 (Ronde 19): the zones in a list on the left, grouped "De eilanden" (1-5) and
- * "Het vasteland" (6-12) (+ "Overig"), closed zones grey with a padlock and placeholders up to zone 12 ({@link BoekIndeling}); on the
+ * "Het vasteland" (6-12) (+ "Overig"), closed zones grey with a padlock and placeholders up to zone 12 ({@link BoekIndeling}), under a
+ * zone its indented "Niemandsland" (NiemandslandBoek); on the
  * right the category tabs of the chosen zone (icon, name, a progress line) with the zone % top right, and the page: the header
  * (explored, the gate marker, the 100 % reward) and the chosen category: done = green tick + name, busy = yellow dot, not done =
  * grey (secrets: "???" + a small hint).
@@ -95,7 +96,7 @@ public class BoekScherm extends EcoScherm {
     // lock, placeholders up to zone 12; on the right the category tabs of the chosen zone with its percentage top right, and the
     // open page below them (the header, the reward, the list of the chosen category).
 
-    private static final int RIJ_H = 12, KOP_H = 11;
+    private static final int RIJ_H = 12, RIJ_MIN = 10;
     private int zonePagina;
 
     private List<BoekIndeling.Rij> rijen() {
@@ -144,10 +145,12 @@ public class BoekScherm extends EcoScherm {
         g.fill(x, y, x + lw, onder, 0xFFFFF0F7);
         List<BoekIndeling.Rij> rijen = rijen();
         int ruimte = onder - y - 4;
-        int per = Math.max(4, ruimte / RIJ_H);
-        boolean paginas = rijen.size() * RIJ_H > ruimte;
+        // (the rows move a little closer together before the list splits into pages)
+        final int rijH = Math.max(RIJ_MIN, Math.min(RIJ_H, ruimte / Math.max(1, rijen.size())));
+        int per = Math.max(4, ruimte / rijH);
+        boolean paginas = rijen.size() * rijH > ruimte;
         if (paginas) {
-            per = Math.max(4, (ruimte - 14) / RIJ_H);
+            per = Math.max(4, (ruimte - 14) / rijH);
         }
         int aantal = Paginas.aantal(rijen.size(), per);
         zonePagina = Paginas.klem(zonePagina, rijen.size(), per);
@@ -157,25 +160,31 @@ public class BoekScherm extends EcoScherm {
             BoekIndeling.Rij rij = rijen.get(r);
             if (rij.soort() == BoekIndeling.KOP) {
                 klein(g, Component.translatable("vadsrijk.voltooiing.groep." + rij.groep()).withStyle(ChatFormatting.BOLD).getVisualOrderText(),
-                        x + 4, ry + 3, LINT);
-                g.fill(x + 4, ry + KOP_H - 1, x + lw - 4, ry + KOP_H, LINT_ZACHT);
-                ry += RIJ_H;
+                        x + 4, ry + rijH - 9, LINT);
+                g.fill(x + 4, ry + rijH - 2, x + lw - 4, ry + rijH - 1, LINT_ZACHT);
+                ry += rijH;
                 continue;
             }
             boolean plaats = rij.soort() == BoekIndeling.PLAATS;
             CompoundTag zt = plaats ? new CompoundTag() : zl.getCompoundOrEmpty(rij.index());
             boolean dicht = plaats || zt.getBooleanOr("dicht", false), sel = !plaats && rij.index() == zone;
-            boolean hover = binnen(mx, my, x + 1, ry, lw - 2, RIJ_H);
+            boolean hover = binnen(mx, my, x + 1, ry, lw - 2, rijH);
             if (sel || (hover && !plaats)) {
-                g.fill(x + 1, ry, x + lw - 1, ry + RIJ_H, sel ? LINT_ZACHT : 0xFFFFE2F0);
+                g.fill(x + 1, ry, x + lw - 1, ry + rijH, sel ? LINT_ZACHT : 0xFFFFE2F0);
             }
             if (sel) {
-                g.fill(x + 1, ry, x + 3, ry + RIJ_H, LINT);
+                g.fill(x + 1, ry, x + 3, ry + rijH, LINT);
             }
             // the zone number, the name, then the % (or a padlock)
-            String nrTekst = rij.nr() > 0 ? String.valueOf(rij.nr()) : "•";
-            klein(g, Component.literal(nrTekst).getVisualOrderText(), x + 6, ry + 3, dicht ? GRIJS : ZACHT);
-            int nx = x + 17;
+            boolean subRij = rij.soort() == BoekIndeling.SUB;   // (the no-man's-land of the zone above: indented, smaller, a little branch)
+            if (subRij) {
+                g.fill(x + 19, ry, x + 20, ry + rijH / 2 + 1, GRIJS);
+                g.fill(x + 19, ry + rijH / 2, x + 24, ry + rijH / 2 + 1, GRIJS);
+            } else {
+                String nrTekst = rij.nr() > 0 ? String.valueOf(rij.nr()) : "•";
+                klein(g, Component.literal(nrTekst).getVisualOrderText(), x + 6, ry + 3, dicht ? GRIJS : ZACHT);
+            }
+            int nx = x + (subRij ? 27 : 17);
             int rechts = x + lw - 4;
             if (dicht) {
                 slotje(g, rechts - 6, ry + 2, plaats ? GRIJS : ZACHT);
@@ -187,8 +196,13 @@ public class BoekScherm extends EcoScherm {
                 rechts -= pb + 3;
             }
             Component naam = plaats ? Component.literal("???") : Component.translatable(zt.getStringOr("naam", ""));
-            var label = nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, naam, Math.max(10, rechts - nx));
-            g.text(font, label, nx, ry + 2, plaats ? GRIJS : dicht ? 0xFF9A8094 : TEKST, false);
+            int naamKleur = plaats ? GRIJS : dicht ? 0xFF9A8094 : TEKST;
+            if (subRij) {
+                klein(g, nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, Component.translatable("vadsrijk.nlleven.categorie"),
+                        (int) (Math.max(10, rechts - nx) / 0.75f)), nx, ry + 3, naamKleur);
+            } else {
+                g.text(font, nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, naam, Math.max(10, rechts - nx)), nx, ry + 2, naamKleur, false);
+            }
             if (hover) {
                 List<Component> tip = new ArrayList<>();
                 if (plaats) {
@@ -202,17 +216,17 @@ public class BoekScherm extends EcoScherm {
                         tip.add(Component.translatable("vadsrijk.voltooiing.dicht.tip").withStyle(ChatFormatting.GOLD));
                     }
                 }
-                tip(mx, my, x + 1, ry, lw - 2, RIJ_H, tip);
+                tip(mx, my, x + 1, ry, lw - 2, rijH, tip);
             }
             if (!plaats && !sel) {
                 final int idx = rij.index();
-                klikvlak(x + 1, ry, lw - 2, RIJ_H, () -> {
+                klikvlak(x + 1, ry, lw - 2, rijH, () -> {
                     zone = idx;
                     categorie = 0;
                     scroll = 0;
                 });
             }
-            ry += RIJ_H;
+            ry += rijH;
         }
         if (paginas) {
             int py = onder - 13;
@@ -333,7 +347,7 @@ public class BoekScherm extends EcoScherm {
                 tip.add(cnaam.copy().withStyle(ChatFormatting.BOLD));
                 tip.add(Component.literal(ck + "/" + ct).withStyle(vol ? ChatFormatting.GREEN : ChatFormatting.GRAY));
                 if (later) {
-                    tip.add(Component.translatable("vadsrijk.voltooiing.later.tip").withStyle(ChatFormatting.GRAY));
+                    tip.add(Component.translatable("vadsrijk.voltooiing.telt_niet").withStyle(ChatFormatting.GRAY));
                 }
                 tip(mx, my, tx, y, tw, 17, tip);
             }
@@ -383,7 +397,11 @@ public class BoekScherm extends EcoScherm {
             y += 2;
         }
         y += 7;
-        Component beloning = zt.getBooleanOr("beloond", false)
+        boolean zonderTitel = zt.getStringOr("titel", "").isEmpty();   // (no-man's-land: only Vadsmunten)
+        Component beloning = zonderTitel
+                ? zt.getBooleanOr("beloond", false) ? Component.translatable("vadsrijk.voltooiing.beloning.behaald_munten", munten(zt.getLongOr("beloning", 0)))
+                        : Component.translatable("vadsrijk.voltooiing.beloning.nog_munten", munten(zt.getLongOr("beloning", 0)))
+                : zt.getBooleanOr("beloond", false)
                 ? Component.translatable("vadsrijk.voltooiing.beloning.behaald", titel(zt))
                 : Component.translatable("vadsrijk.voltooiing.beloning.nog", titel(zt), munten(zt.getLongOr("beloning", 0)));
         for (FormattedCharSequence line : font.split(beloning, (int) (pw / 0.75f))) {
@@ -437,6 +455,7 @@ public class BoekScherm extends EcoScherm {
             int kleur = klaar ? 0xFF1F7A44 : bezig ? 0xFF8A6000 : geheim ? GRIJS : ZACHT;
             String tekst = font.plainSubstrByWidth(d.getIntOr("nr", i + 1) + ". " + naam.getString(), pw - 12);
             g.text(font, tekst, tx, y + 1, kleur, false);
+            boolean los = d.getBooleanOr("l", false);   // (shown, not counted)
             // a hint after the name for what isn't done yet (secrets: only the hint)
             if (!klaar && d.contains("h")) {
                 Component hint = hint(d);
@@ -451,7 +470,12 @@ public class BoekScherm extends EcoScherm {
                 if (bezig) {
                     tip.add(Component.translatable("vadsrijk.voltooiing.bezig").withStyle(ChatFormatting.GOLD));
                 }
+                if (los) {
+                    tip.add(Component.translatable("vadsrijk.voltooiing.telt_niet").withStyle(ChatFormatting.GRAY));
+                }
                 tip(mx, my, x, y, pw, REGEL, tip);
+            } else if (los) {
+                tip(mx, my, x, y, pw, REGEL, List.of(naam, Component.translatable("vadsrijk.voltooiing.telt_niet").withStyle(ChatFormatting.GRAY)));
             } else if (bezig) {
                 tip(mx, my, x, y, pw, REGEL, List.of(naam, Component.translatable("vadsrijk.voltooiing.bezig").withStyle(ChatFormatting.GOLD)));
             }

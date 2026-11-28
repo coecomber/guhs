@@ -6,17 +6,20 @@ import java.util.List;
 /**
  * Round 3 (Ronde 19, "Verkenningsboek"): the left-hand zone list of the book, side-neutral so a gametest can check it. The zones go
  * in two groups, "De eilanden" (1-5) and "Het vasteland" (6-{@value #MAX_ZONE}); a zone without a book yet is a grey placeholder
- * ("???"), so the list already shows how it scales. A no-man's-land book (id contains "niemandsland") goes in the mainland group
- * right after zone 6 (it lies between 6 and 7); every other book without a zone number (e.g. the Ambachten) goes under "Overig".
+ * ("???"), so the list already shows how it scales. A no-man's-land book ({@code zone6_niemandsland}, see NiemandslandBoek) is an
+ * indented sub-row right under its zone; every other book without a zone number (e.g. the Ambachten) goes under "Overig".
  */
 public final class BoekIndeling {
     public static final int EILANDEN = 5, MAX_ZONE = 12;
-    public static final int KOP = 0, ZONE = 1, PLAATS = 2;
+    public static final int KOP = 0, ZONE = 1, PLAATS = 2, SUB = 3;
+    /** The end of a no-man's-land book's id. */
+    public static final String NIEMANDSLAND = "_niemandsland";
     public static final String EILAND = "eilanden", VASTELAND = "vasteland", OVERIG = "overig";
 
     /**
      * One row: a group header ({@link #KOP}, {@code groep}), a real book ({@link #ZONE}, {@code index} into the book list, its
-     * zone number or 0) or a placeholder ({@link #PLAATS}, zone number {@code nr}).
+     * zone number or 0), a placeholder ({@link #PLAATS}, zone number {@code nr}) or the no-man's-land book of the zone above it
+     * ({@link #SUB}, {@code index}, the number of that zone).
      */
     public record Rij(int soort, String groep, int index, int nr) {
     }
@@ -37,12 +40,17 @@ public final class BoekIndeling {
         return Integer.parseInt(id.substring(4));
     }
 
+    /** The zone a no-man's-land book belongs to ("zone6_niemandsland" -> 6), 0 for other books. */
+    public static int ouder(String id) {
+        return id.endsWith(NIEMANDSLAND) ? nr(id.substring(0, id.length() - NIEMANDSLAND.length())) : 0;
+    }
+
     /** The rows for the books with these ids (in the order the server sent them). */
     public static List<Rij> rijen(List<String> ids) {
         List<Rij> l = new ArrayList<>();
         int max = MAX_ZONE;
         for (String id : ids) {
-            max = Math.max(max, nr(id));
+            max = Math.max(max, Math.max(nr(id), ouder(id)));
         }
         l.add(new Rij(KOP, EILAND, -1, 0));
         for (int n = 1; n <= max; n++) {
@@ -51,17 +59,15 @@ public final class BoekIndeling {
             }
             int i = index(ids, n);
             l.add(i >= 0 ? new Rij(ZONE, n <= EILANDEN ? EILAND : VASTELAND, i, n) : new Rij(PLAATS, n <= EILANDEN ? EILAND : VASTELAND, -1, n));
-            if (n == EILANDEN + 1) {
-                for (int j = 0; j < ids.size(); j++) {
-                    if (nr(ids.get(j)) == 0 && ids.get(j).contains("niemandsland")) {
-                        l.add(new Rij(ZONE, VASTELAND, j, 0));
-                    }
+            for (int j = 0; j < ids.size(); j++) {
+                if (ouder(ids.get(j)) == n) {
+                    l.add(new Rij(SUB, n <= EILANDEN ? EILAND : VASTELAND, j, n));
                 }
             }
         }
         boolean kop = false;
         for (int j = 0; j < ids.size(); j++) {
-            if (nr(ids.get(j)) == 0 && !ids.get(j).contains("niemandsland")) {
+            if (nr(ids.get(j)) == 0 && ouder(ids.get(j)) == 0) {
                 if (!kop) {
                     l.add(new Rij(KOP, OVERIG, -1, 0));
                     kop = true;

@@ -30,6 +30,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtSchermen;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
 import nl.juiced.guhs.feature.vadsrijk.kern.Gebieden;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
@@ -194,6 +195,7 @@ public final class Z6VerhaalRegistry {
         }
         l.add(new Categorie("uitkijk", T + "cat.uitkijk", "minecraft:spyglass", ZoneBoeken.uitkijken(uit, GEBIEDEN_Z6)));
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire", ZoneBoeken.kampvuren(Z6VerhaalPlekken.KAMPVUREN, GEBIEDEN_Z6)));
+        ZoneBoeken.dieren(l, 6, RijdierSoort.TAPIJT, RijdierSoort.BULTGUH);
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(GEBIEDEN_Z6)));
         return l;
     }
