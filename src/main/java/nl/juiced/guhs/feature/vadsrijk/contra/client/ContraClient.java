@@ -27,6 +27,7 @@ public final class ContraClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Contrapties.BE.get(), ContraRenderer::new);
             e.registerEntityRenderer(nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.SCHIP.get(), VadsschipRenderer::new);   // VW-SCHIP
+            e.registerEntityRenderer(nl.juiced.guhs.feature.vadsrijk.zone7.stad.Z7Stad.CABINE.get(), TramCabineRenderer::new);   // Z7-STAD
         });
         modBus.addListener((RegisterRenderPipelinesEvent e) -> e.registerPipeline(Tekenaar.GLOED_PIJP));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tik());
@@ -54,6 +55,9 @@ public final class ContraClient {
             }
             try {
                 ContraRenderer.vul(STAAT, be, 0, oog);
+                if (STAAT.stil) {
+                    continue;   // Z7-STAD: a silent machine makes no steam, sparks or sounds
+                }
                 m.tik(STAAT, mc.level);
             } catch (RuntimeException ex) {
                 // (a particle or sound that failed: never break the game tick for a showpiece)

@@ -188,6 +188,8 @@ public final class Contrapties {
             case STOOMCARROUSEL -> new int[]{16, 0};
             case GUHRAD -> new int[]{40, 24};
             case VADSSCHIP -> new int[]{30, -1};
+            case KLOKSPITS -> new int[]{10, 3};
+            case TRAMRING -> new int[]{60, 40};
         };
     }
 

@@ -42,6 +42,8 @@ public class ContraRenderer implements BlockEntityRenderer<ContraBlokEntity, Con
         MODELLEN.put(ContraSoort.VADSSCHROEF, new VadsschroefModel());
         MODELLEN.put(ContraSoort.STOOMCARROUSEL, new CarrouselModel());
         MODELLEN.put(ContraSoort.GUHRAD, new GuhradModel());
+        MODELLEN.put(ContraSoort.KLOKSPITS, new KlokspitsModel());   // Z7-STAD
+        MODELLEN.put(ContraSoort.TRAMRING, new TramModel());   // Z7-STAD
     }
 
     public static class State extends BlockEntityRenderState {
@@ -69,6 +71,13 @@ public class ContraRenderer implements BlockEntityRenderer<ContraBlokEntity, Con
         s.fase = Model.hash((int) (s.pos.asLong() ^ (s.pos.asLong() >>> 32))) * 97f;
         for (int i = 0; i < ContraBlokEntity.TORENS; i++) {
             s.vulling[i] = be.vulling(i);
+        }
+        // Z7-STAD: per player: silent (frozen, no glow) or running (eased in from where it stood), the batteries per ward
+        nl.juiced.guhs.feature.vadsrijk.zone7.stad.client.StadClient.machine(be, s.t, s.vulling);
+        s.stil = be.stil;
+        s.t = be.tZicht;
+        if (s.stil) {
+            s.dag = 6000;
         }
         double dx = camera.x - (s.pos.getX() + 0.5), dy = camera.y - s.pos.getY(), dz = camera.z - (s.pos.getZ() + 0.5);
         s.afstand = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -106,6 +115,7 @@ public class ContraRenderer implements BlockEntityRenderer<ContraBlokEntity, Con
         }
         m.zorg();
         Tekenaar t = new Tekenaar(s.yaw(), s.licht, s.afstand);
+        t.gloed = !s.stil;   // Z7-STAD
         m.teken(t, s);
         t.verstuur(pose, collector);
     }
