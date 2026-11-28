@@ -7,7 +7,7 @@
   "quest.475548606F626425.quest_desc": [
     "Dit hoofdstuk komt na &dHet Guhrad&r in &dGuhs \\& basis&r: een guh die in een rad rent, maakt &bvadskracht&r. Met &dGuhdraad&r breng je die naar machines met een snoetje.",
     "",
-    "Het gaat in &6tiers&r: &aTier 1&r bouw je meteen thuis, &6Tier 2&r vraagt spullen uit de &6Guhbarbecuether&r, &bTier 3&r zijn de grote projecten en &5Tier 4&r ligt in het &5Guheinde&r. Kijk naar een rad, draad of machine en je ziet hoeveel vadskracht je opstelling gebruikt.",
+    "Het gaat in &6tiers&r: &aTier 1&r (Knutselen) bouw je meteen thuis, &6Tier 2&r (Zout) vraagt zoutkristal uit de &6Guhbarbecuether&r, &bTier 3&r (Saus) een receptkaart van de Uitvinder-guh, &cTier 4&r (Gloeister) een gloeister van de Aangebrande Mika en &5Tier 5&r ligt in het &5Guheinde&r. Kijk naar een rad, draad of machine en je ziet hoeveel vadskracht je opstelling gebruikt.",
     "",
     "Niks zit op slot: elke quest vinkt zichzelf af zodra je hem gedaan hebt, ook als dat al eerder was. Vink dit af en ga lekker vadsig aan de slag!",
   ],
@@ -123,6 +123,82 @@
   "quest.4755488802E43B45.quest_desc": [
     "Leg een voorbeeld in de &dBouwblokken-fabriek&r: hij maakt trappen, platen, muurtjes en gekleurde blokken. Koppel een Bank Guh of een kist (sluip en klik) en hij pakt zelf zijn spullen.",
   ],
+  "quest.4755483ABA5D8E9C.title": "Messing uit de oven",
+  "quest.4755483ABA5D8E9C.quest_desc": [
+    "Drie koperstaven en een goudstaaf geven 4 &dMessingmengsel&r. Alleen een &dGuhoven&r op vadskracht bakt dat tot &6messingstaven&r: een gewone oven snapt er niks van. Glimmen maar!",
+  ],
+  "quest.475548CB713ABB41.title": "Koperen buizen",
+  "quest.475548CB713ABB41.quest_desc": [
+    "Drie koperstaven op een rij geven 6 &dKoperen buizen&r. Ze dragen vadskracht net als Guhdraad, maar alleen door hun twee uiteinden, en ze gloeien roze zolang je net draait. Bochten maak je van drie buizen in een L.",
+  ],
+  "quest.475548BADE41ACAB.title": "Klep dicht, klep open",
+  "quest.475548BADE41ACAB.quest_desc": [
+    "Een messingstaaf op een buis geeft een &dKoperen klep&r. Klik erop: dicht knipt de lijn door en alles erachter valt in slaap. Pssst, zegt de stoom.",
+  ],
+  "quest.47554838B59B322E.title": "Blijf glimmen",
+  "quest.47554838B59B322E.quest_desc": [
+    "Koperen buizen en platen &everweren&r net als vanilla koper: eerst bruin, dan groen. Rechtsklik met &ehoningraat&r en ze blijven zoals ze zijn. Haal een gewaxte buis!",
+  ],
+  "quest.475548FA9A86829A.title": "Onder druk",
+  "quest.475548FA9A86829A.quest_desc": [
+    "Een &dVadsdrukmeter&r hangt aan je buizen of draad en laat echt zien hoe zwaar je net draait. In het rood? Dan vraag je te veel en staat alles stil.",
+  ],
+  "quest.4755482277210A4B.title": "Raderwerk",
+  "quest.4755482277210A4B.quest_desc": [
+    "&dVadsassen&r en &dTandwielen&r draaien mee zodra hun net vadskracht heeft. Zet er een paar naast elkaar: ze draaien om en om, net als in Vadswatt.",
+  ],
+  "quest.4755481741E60E97.title": "Een rad als een huis",
+  "quest.4755481741E60E97.quest_desc": [
+    "Vier grote tandwielen en een blok messing geven een &dReuzentandwiel&r van vijf blokken breed. Doet niks, ziet er vadsig uit.",
+  ],
+  "quest.475548A1F7B4CAB5.title": "Bakken in bulk",
+  "quest.475548A1F7B4CAB5.quest_desc": [
+    "De &dMega-oven&r is een hele guh-bakkerij op vadskracht. Klik met een lege hand om te kiezen wat hij bakt.",
+  ],
+  "quest.475548344C093E6F.title": "Weer voor de hele basis",
+  "quest.475548344C093E6F.quest_desc": [
+    "Zet een &dKnabbel-weerstation&r naast je Weer vadser en voer hem knabbels: het weertje geldt dan voor je hele basis.",
+  ],
+  "quest.4755481D33D17AEA.title": "Een sterrenhemel van guhs",
+  "quest.4755481D33D17AEA.quest_desc": [
+    "Bouw de &dSterrenkoepel&r en voer hem knabbels tot het eerste guh-sterrenbeeld oplicht. Oooh.",
+  ],
+  "quest.4755482DD09880EA.title": "Kermis voor guhs",
+  "quest.4755482DD09880EA.quest_desc": [
+    "Bouw een &dDraaimolen&r en koop een kaartje (een kaasknabbel): je guhs rijden mee en worden blij.",
+  ],
+  "quest.475548C601C9DF81.title": "Wolken vangen",
+  "quest.475548C601C9DF81.quest_desc": [
+    "Zet een &dWolkenvanger&r op het dak: hoe hoger, hoe meer pluis.",
+  ],
+  "quest.4755482B7D2B8727.title": "Een fossiel!",
+  "quest.4755482B7D2B8727.quest_desc": [
+    "&6Fossielen&r liggen in oude opgravingen, de fossielmijn van de Barbecuether, de verlaten guhmijn en bij de grotschilderingen onder de wol. Vind er een!",
+  ],
+  "quest.47554824583EC9A0.title": "De Fossiel-broedmachine",
+  "quest.47554824583EC9A0.quest_desc": [
+    "Stop een fossiel en 16 kaasknabbels in de &dFossiel-broedmachine&r en geef hem &b20 vadskracht&r.",
+  ],
+  "quest.4755486826FB3AE3.title": "Krak!",
+  "quest.4755486826FB3AE3.quest_desc": [
+    "Na een hele dag broeden kruipt er een baby-oerguh uit het ei. Hij is meteen van jou!",
+  ],
+  "quest.47554819DD50745F.title": "Mammoet-guh",
+  "quest.47554819DD50745F.quest_desc": [
+    "Een &dMammoet-guh&r doet zijn klusjes twee keer zo snel, en knuffelen geeft wol.",
+  ],
+  "quest.4755487AF029E682.title": "T-Guh",
+  "quest.4755487AF029E682.quest_desc": [
+    "Geef een &dT-Guh&r de klus &eWaken&r: hij ziet monsters van heel ver aankomen. Rawr, njeg.",
+  ],
+  "quest.475548D5A97A13A7.title": "Pteroguh",
+  "quest.475548D5A97A13A7.quest_desc": [
+    "Een &dPteroguh&r in een guhhuisje vliegt spullen naar kisten tot ver om het huisje heen.",
+  ],
+  "quest.475548787889088A.title": "Oer-stokstaartje-guh",
+  "quest.475548787889088A.quest_desc": [
+    "Neem een &dOer-stokstaartje-guh&r mee: hij gaat rechtop staan en wijst zeldzame guhs in de buurt aan.",
+  ],
   "quest.475548420F21E4DE.title": "De Oude Guhrad-centrale",
   "quest.475548420F21E4DE.quest_desc": [
     "In de &6Guhbarbecuether&r staat een oude centrale met twee schoorstenen, waar vijf oude guhs nog altijd rondjes rennen. Je Superkompas (Barbecue) wijst de weg.",
@@ -218,6 +294,54 @@
   "quest.475548CAB39407AC.title": "De bank als magazijn",
   "quest.475548CAB39407AC.quest_desc": [
     "Zet een Filterstuk tegen je Bank Guh, kies wat eruit mag en zet &elaat liggen 64&r. Je bank voert je ovens, maar houdt altijd een stapel voor jou achter.",
+  ],
+  "quest.475548E74091424C.title": "Hoog in de mast",
+  "quest.475548E74091424C.quest_desc": [
+    "Stapel een paar &dMastpalen&r (ze brengen vadskracht naar boven) en zet er een &dVadsmast&r op. Daar hang je kabels aan.",
+  ],
+  "quest.4755480E78F535EB.title": "Een lijn door de lucht",
+  "quest.4755480E78F535EB.quest_desc": [
+    "Klik met een &dVadskabel&r op een mast en dan op een tweede, tot &e48 blokken&r ver: er hangt een doorhangende kabel tussen en beide masten zijn een opstelling. Gespannen? Vink hem af.",
+  ],
+  "quest.4755486274BC4C56.title": "Een cel vol vads",
+  "quest.4755486274BC4C56.quest_desc": [
+    "De &dVadscel&r is een kleine batterij: hij spaart &b4500 vadskracht&r op, een kwart van een Knabbelbatterij. Handig achter een lange kabel.",
+  ],
+  "quest.47554819AC6AD4E9.title": "Naar boven!",
+  "quest.47554819AC6AD4E9.quest_desc": [
+    "Zet een &dVadslift&r (&b6 vadskracht&r) onderaan een schacht van 1 bij 1 blok. De liftkooi rijdt tot 96 blokken omhoog. Instappen met een klik, kijk omhoog of omlaag om te rijden.",
+  ],
+  "quest.475548276AC46EEA.title": "Ding! De lift is er",
+  "quest.475548276AC46EEA.quest_desc": [
+    "Hang op elke verdieping een &dLiftknop&r naast de schacht, op borsthoogte. Klik erop en de kooi komt eraan. Ding!",
+  ],
+  "quest.47554818B2023D00.title": "Een plek om te lanceren",
+  "quest.47554818B2023D00.quest_desc": [
+    "Maak een &dLanceerplatform&r en zet het op een open plek: de raket wordt groot!",
+  ],
+  "quest.475548044BCA1179.title": "De romp",
+  "quest.475548044BCA1179.quest_desc": [
+    "Klik op het platform met 64 knuffelsteen, 24 ijzer en 16 glas (in porties mag).",
+  ],
+  "quest.4755488593D48293.title": "De motor",
+  "quest.4755488593D48293.quest_desc": [
+    "Twee knabbelbatterijen, een Guhoven, 4 ijzerblokken en 16 redstone. Brommm!",
+  ],
+  "quest.47554853840EB6A3.title": "De brandstof",
+  "quest.47554853840EB6A3.quest_desc": [
+    "24 blokken kaasknabbels en 4 emmers kaassaus. Raketten rijden op kaas, dat weet iedereen.",
+  ],
+  "quest.475548C49AC8277E.title": "De bemanning",
+  "quest.475548C49AC8277E.quest_desc": [
+    "Trek drie guhs een &dastronautenpakje&r aan, neem ze mee naar het platform en klik erop.",
+  ],
+  "quest.47554832A7DE93A7.title": "Lancering!",
+  "quest.47554832A7DE93A7.quest_desc": [
+    "Klik op het platform: aftellen, motoren aan, en weg is de raket!",
+  ],
+  "quest.4755487EF180F842.title": "Eén kleine stap",
+  "quest.4755487EF180F842.quest_desc": [
+    "Plant een &dmaanvlaggetje&r op de Kaasmaan. Ruil kaasmaankristallen bij &dAstronaut Kaasje&r voor souvenirs.",
   ],
   "quest.475548EE50E67F23.title": "Saus en slangen",
   "quest.475548EE50E67F23.quest_desc": [
@@ -315,6 +439,22 @@
   "quest.47554885894ECF79.quest_desc": [
     "Met het &dBezorgguhtje-fluitje&r (van de Torenwachter-guh in de Rookguh-vuurtoren) komt je Bezorgguhtje naar je toe. Sluip en fluit: allemaal naar huis.",
   ],
+  "quest.4755481FC125A39D.title": "Sluisdeur op stroom",
+  "quest.4755481FC125A39D.quest_desc": [
+    "Met de &dreceptkaart: knabbelende machines&r maak je een &dSluisdeur&r. Hij staat open zolang zijn net vadskracht heeft (1 per blok). Een Vadsschakelaar of klep ervoor en je hebt een deur op stroom.",
+  ],
+  "quest.475548A87A800162.title": "Het valhek gaat omhoog",
+  "quest.475548A87A800162.quest_desc": [
+    "Een &dVadspoort&r is een messing valhek: open op vadskracht, dicht zonder. Bouw een hele poort en zet hem met een schakelaar open.",
+  ],
+  "quest.4755480FBD53E281.title": "Brug omlaag!",
+  "quest.4755480FBD53E281.quest_desc": [
+    "Een &dOphaalbrugsegment&r ligt plat zolang zijn net draait en klapt omhoog zonder vadskracht. Je eigen Vadswatt-brug, njeg!",
+  ],
+  "quest.475548BAC757AA62.title": "Alles op een schermpje",
+  "quest.475548BAC757AA62.quest_desc": [
+    "Het &dDrukmeter-display&r toont wat je net geeft, vraagt en spaart, en of alles draait. Voor de echte ingenieur.",
+  ],
   "quest.475548E6B2C7EA62.title": "Een gloeister",
   "quest.475548E6B2C7EA62.quest_desc": [
     "Een &dgloeister&r laat alleen de &cAangebrande Mika&r vallen, de baas van het Mika-grillpaleis in de Guhbarbecuether. Heet!",
@@ -355,26 +495,6 @@
   "quest.4755481356D8732B.quest_desc": [
     "Zet het &dKnabbelmachine-beeldje&r neer waar iedereen het ziet. Klik erop: hij knabbelt.",
   ],
-  "quest.475548A1F7B4CAB5.title": "Bakken in bulk",
-  "quest.475548A1F7B4CAB5.quest_desc": [
-    "De &dMega-oven&r is een hele guh-bakkerij op vadskracht. Klik met een lege hand om te kiezen wat hij bakt.",
-  ],
-  "quest.475548344C093E6F.title": "Weer voor de hele basis",
-  "quest.475548344C093E6F.quest_desc": [
-    "Zet een &dKnabbel-weerstation&r naast je Weer vadser en voer hem knabbels: het weertje geldt dan voor je hele basis.",
-  ],
-  "quest.4755481D33D17AEA.title": "Een sterrenhemel van guhs",
-  "quest.4755481D33D17AEA.quest_desc": [
-    "Bouw de &dSterrenkoepel&r en voer hem knabbels tot het eerste guh-sterrenbeeld oplicht. Oooh.",
-  ],
-  "quest.4755482DD09880EA.title": "Kermis voor guhs",
-  "quest.4755482DD09880EA.quest_desc": [
-    "Bouw een &dDraaimolen&r en koop een kaartje (een kaasknabbel): je guhs rijden mee en worden blij.",
-  ],
-  "quest.475548C601C9DF81.title": "Wolken vangen",
-  "quest.475548C601C9DF81.quest_desc": [
-    "Zet een &dWolkenvanger&r op het dak: hoe hoger, hoe meer pluis.",
-  ],
   "quest.475548B6445198F6.title": "Zestien knuffels",
   "quest.475548B6445198F6.quest_desc": [
     "Op de &dMega-knuffelcentrale&r knuffelen tot 16 tamme guhs, elk voor &b22 vadskracht&r. Voer ze en geef elke dag één wol voor verse dekentjes. Eén per net.",
@@ -390,62 +510,6 @@
   "quest.4755484F38966CF2.title": "Woesj!",
   "quest.4755484F38966CF2.quest_desc": [
     "Zet twee &dhamsterbuis-stations&r ver uit elkaar (mag in een andere dimensie). Stap in, kies waarheen, en woesj!",
-  ],
-  "quest.47554818B2023D00.title": "Een plek om te lanceren",
-  "quest.47554818B2023D00.quest_desc": [
-    "Maak een &dLanceerplatform&r en zet het op een open plek: de raket wordt groot!",
-  ],
-  "quest.475548044BCA1179.title": "De romp",
-  "quest.475548044BCA1179.quest_desc": [
-    "Klik op het platform met 64 knuffelsteen, 24 ijzer en 16 glas (in porties mag).",
-  ],
-  "quest.4755488593D48293.title": "De motor",
-  "quest.4755488593D48293.quest_desc": [
-    "Twee knabbelbatterijen, een Guhoven, 4 ijzerblokken en 16 redstone. Brommm!",
-  ],
-  "quest.47554853840EB6A3.title": "De brandstof",
-  "quest.47554853840EB6A3.quest_desc": [
-    "24 blokken kaasknabbels en 4 emmers kaassaus. Raketten rijden op kaas, dat weet iedereen.",
-  ],
-  "quest.475548C49AC8277E.title": "De bemanning",
-  "quest.475548C49AC8277E.quest_desc": [
-    "Trek drie guhs een &dastronautenpakje&r aan, neem ze mee naar het platform en klik erop.",
-  ],
-  "quest.47554832A7DE93A7.title": "Lancering!",
-  "quest.47554832A7DE93A7.quest_desc": [
-    "Klik op het platform: aftellen, motoren aan, en weg is de raket!",
-  ],
-  "quest.4755487EF180F842.title": "Eén kleine stap",
-  "quest.4755487EF180F842.quest_desc": [
-    "Plant een &dmaanvlaggetje&r op de Kaasmaan. Ruil kaasmaankristallen bij &dAstronaut Kaasje&r voor souvenirs.",
-  ],
-  "quest.4755482B7D2B8727.title": "Een fossiel!",
-  "quest.4755482B7D2B8727.quest_desc": [
-    "&6Fossielen&r liggen in oude opgravingen, de fossielmijn van de Barbecuether, de verlaten guhmijn en bij de grotschilderingen onder de wol. Vind er een!",
-  ],
-  "quest.47554824583EC9A0.title": "De Fossiel-broedmachine",
-  "quest.47554824583EC9A0.quest_desc": [
-    "Stop een fossiel en 16 kaasknabbels in de &dFossiel-broedmachine&r en geef hem &b20 vadskracht&r.",
-  ],
-  "quest.4755486826FB3AE3.title": "Krak!",
-  "quest.4755486826FB3AE3.quest_desc": [
-    "Na een hele dag broeden kruipt er een baby-oerguh uit het ei. Hij is meteen van jou!",
-  ],
-  "quest.47554819DD50745F.title": "Mammoet-guh",
-  "quest.47554819DD50745F.quest_desc": [
-    "Een &dMammoet-guh&r doet zijn klusjes twee keer zo snel, en knuffelen geeft wol.",
-  ],
-  "quest.4755487AF029E682.title": "T-Guh",
-  "quest.4755487AF029E682.quest_desc": [
-    "Geef een &dT-Guh&r de klus &eWaken&r: hij ziet monsters van heel ver aankomen. Rawr, njeg.",
-  ],
-  "quest.475548D5A97A13A7.title": "Pteroguh",
-  "quest.475548D5A97A13A7.quest_desc": [
-    "Een &dPteroguh&r in een guhhuisje vliegt spullen naar kisten tot ver om het huisje heen.",
-  ],
-  "quest.475548787889088A.title": "Oer-stokstaartje-guh",
-  "quest.475548787889088A.quest_desc": [
-    "Neem een &dOer-stokstaartje-guh&r mee: hij gaat rechtop staan en wijst zeldzame guhs in de buurt aan.",
   ],
   "quest.4755486C9C3A3914.title": "De werkplaats gaat open",
   "quest.4755486C9C3A3914.quest_desc": [

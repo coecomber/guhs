@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XPP",
+    "PTP",
+    "PPP"
+  ],
+  "key": {
+    "X": "guhs:techquest_recept_machines",
+    "P": "guhs:vk_koperplaat",
+    "T": "guhs:vk_tandwiel"
+  },
+  "result": {
+    "id": "guhs:vk_sluisdeur",
+    "count": 4
+  }
+}

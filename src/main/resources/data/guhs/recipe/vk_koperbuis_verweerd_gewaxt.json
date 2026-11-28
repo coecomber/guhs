@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "guhs:vk_koperbuis_verweerd",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "guhs:vk_koperbuis_verweerd_gewaxt",
+    "count": 1
+  }
+}

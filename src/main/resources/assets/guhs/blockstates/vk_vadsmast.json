@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=true": {
+      "model": "guhs:block/vk/vadsmast_aan"
+    },
+    "aan=false": {
+      "model": "guhs:block/vk/vadsmast"
+    }
+  }
+}

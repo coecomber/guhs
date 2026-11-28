@@ -86,6 +86,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhpixel.client.GuhpixelClient.init(modBus);
         // --- bbq2 ---
         nl.juiced.guhs.feature.vadskracht.client.VadskrachtClient.init(modBus);
+        nl.juiced.guhs.feature.vksurvival.client.VkClient.init(modBus);   // Z7-survival 1.11: gears, gauges, cables, lift cage
         nl.juiced.guhs.feature.wereld.client.WereldClient.init(modBus);
         nl.juiced.guhs.feature.bank.client.BankClient.init(modBus);
         nl.juiced.guhs.feature.techbron.client.TechbronClient.init(modBus);

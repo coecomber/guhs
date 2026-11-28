@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    " Z ",
+    "C C"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "Z": "guhs:zoutkristal"
+  },
+  "result": {
+    "id": "guhs:vk_mastpaal",
+    "count": 4
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MKM",
+    " B "
+  ],
+  "key": {
+    "M": "guhs:messingstaaf",
+    "K": "minecraft:compass",
+    "B": "guhs:vk_koperbuis"
+  },
+  "result": {
+    "id": "guhs:vk_drukmeter",
+    "count": 1
+  }
+}

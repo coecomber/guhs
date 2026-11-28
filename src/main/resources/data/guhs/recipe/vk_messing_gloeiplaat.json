@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "guhs:vk_messingplaat",
+    "minecraft:glowstone_dust",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "guhs:vk_messing_gloeiplaat",
+    "count": 1
+  }
+}

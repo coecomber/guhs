@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "CZC",
+    "CWC"
+  ],
+  "key": {
+    "M": "guhs:messingstaaf",
+    "C": "minecraft:copper_ingot",
+    "Z": "guhs:zoutkristal",
+    "W": "guhs:guh_wire"
+  },
+  "result": {
+    "id": "guhs:vk_vadscel",
+    "count": 1
+  }
+}

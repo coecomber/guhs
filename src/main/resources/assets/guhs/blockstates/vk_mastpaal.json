@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=false": {
+      "model": "guhs:block/vk/mastpaal"
+    },
+    "aan=true": {
+      "model": "guhs:block/vk/mastpaal"
+    }
+  }
+}

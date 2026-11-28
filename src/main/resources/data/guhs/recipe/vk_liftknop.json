@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "guhs:messingstaaf",
+    "minecraft:stone_button",
+    "guhs:zoutkristal"
+  ],
+  "result": {
+    "id": "guhs:vk_liftknop",
+    "count": 2
+  }
+}

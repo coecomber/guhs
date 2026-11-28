@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "guhs:vk_koperklinkplaat_geoxideerd",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "guhs:vk_koperklinkplaat_geoxideerd_gewaxt",
+    "count": 1
+  }
+}

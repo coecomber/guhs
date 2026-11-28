@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M",
+    "M",
+    "M"
+  ],
+  "key": {
+    "M": "guhs:messingstaaf"
+  },
+  "result": {
+    "id": "guhs:vk_as",
+    "count": 4
+  }
+}

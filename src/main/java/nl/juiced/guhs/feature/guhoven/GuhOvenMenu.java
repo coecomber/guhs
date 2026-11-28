@@ -38,6 +38,21 @@ public class GuhOvenMenu extends AbstractFurnaceMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int slotIndex) {
         Slot slot = this.slots.get(slotIndex);
+        if (slotIndex >= 3 && slot.hasItem() && GuhovenBakken.van(slot.getItem()) != null) {
+            // (1.11) what only the Guhoven bakes goes to the input slot like anything that smelts
+            ItemStack stack = slot.getItem();
+            ItemStack copy = stack.copy();
+            if (!moveItemStackTo(stack, 0, 1, false)) {
+                return ItemStack.EMPTY;
+            }
+            if (stack.isEmpty()) {
+                slot.setByPlayer(ItemStack.EMPTY);
+            } else {
+                slot.setChanged();
+            }
+            slot.onTake(player, stack);
+            return copy;
+        }
         if (slotIndex < 3 || !slot.hasItem() || canSmelt(slot.getItem())) {
             return super.quickMoveStack(player, slotIndex);
         }

@@ -3,7 +3,7 @@
   default_quest_shape: "circle",
   filename: "guhs_techniek",
   group: "475548DB0F6F37EB",
-  guhs_chapter_version: 65,
+  guhs_chapter_version: 66,
   icon: {
     components: {
       "ftbquests:icon": "guhs:textures/ftbquests/icon_guhs_techniek.png",
@@ -80,12 +80,48 @@
     },
     {
       height: 1.5625,
-      id: "4755480DE270BA5A",
-      image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_centrale.png",
+      id: "4755481A995CE2AA",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t1_koper.png",
       rotation: 0.0,
       width: 10.0,
       x: 4.5,
       y: 15.70625,
+      hover: [
+        "Komt na: De oven met een snoetje",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "475548CD1C034CBA",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_koepel.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 16.0,
+      y: 15.70625,
+      hover: [
+        "Komt na: Op de Guhtechniek-beurs",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "4755482B26471115",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_fossiel.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 4.5,
+      y: 19.66875,
+      hover: [
+        "Komt na: Op de Guhtechniek-beurs",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "4755480DE270BA5A",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_centrale.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 16.0,
+      y: 19.66875,
       hover: [
         "Komt na: Het is hier heet, njeg! (De Guhbarbecuether)",
       ],
@@ -96,10 +132,34 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_buizen.png",
       rotation: 0.0,
       width: 10.0,
-      x: 16.0,
-      y: 15.70625,
+      x: 4.5,
+      y: 25.131249999999998,
       hover: [
         "Komt na: Zout voor de buizen",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "4755486A306D766C",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_kabels.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 16.0,
+      y: 25.131249999999998,
+      hover: [
+        "Komt na: Een zak zout",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "4755481553809DBB",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_raket.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 4.5,
+      y: 30.593749999999996,
+      hover: [
+        "Komt na: De Knabbelbatterij",
       ],
     },
     {
@@ -108,8 +168,8 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_saus.png",
       rotation: 0.0,
       width: 10.0,
-      x: 4.5,
-      y: 21.16875,
+      x: 16.0,
+      y: 30.593749999999996,
       hover: [
         "Komt na: Drie receptkaarten",
       ],
@@ -120,8 +180,8 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_machines.png",
       rotation: 0.0,
       width: 10.0,
-      x: 16.0,
-      y: 21.16875,
+      x: 4.5,
+      y: 36.05625,
       hover: [
         "Komt na: Drie receptkaarten",
       ],
@@ -132,10 +192,22 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t2_bezorg.png",
       rotation: 0.0,
       width: 10.0,
-      x: 4.5,
-      y: 26.631249999999998,
+      x: 16.0,
+      y: 36.05625,
       hover: [
         "Komt na: Drie receptkaarten",
+      ],
+    },
+    {
+      height: 1.5625,
+      id: "475548A563F9124C",
+      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_sluizen.png",
+      rotation: 0.0,
+      width: 10.0,
+      x: 4.5,
+      y: 40.01875,
+      hover: [
+        "Komt na: Knabbelende machines",
       ],
     },
     {
@@ -145,21 +217,9 @@
       rotation: 0.0,
       width: 10.0,
       x: 16.0,
-      y: 26.631249999999998,
+      y: 40.01875,
       hover: [
         "Komt na: De oefenhal draait weer",
-      ],
-    },
-    {
-      height: 1.5625,
-      id: "475548CD1C034CBA",
-      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_koepel.png",
-      rotation: 0.0,
-      width: 10.0,
-      x: 4.5,
-      y: 32.09375,
-      hover: [
-        "Komt na: Op de Guhtechniek-beurs",
       ],
     },
     {
@@ -168,34 +228,10 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_kracht.png",
       rotation: 0.0,
       width: 10.0,
-      x: 16.0,
-      y: 32.09375,
+      x: 4.5,
+      y: 45.481249999999996,
       hover: [
         "Komt na: De Gloeisterkern",
-      ],
-    },
-    {
-      height: 1.5625,
-      id: "4755481553809DBB",
-      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_raket.png",
-      rotation: 0.0,
-      width: 10.0,
-      x: 4.5,
-      y: 36.05625,
-      hover: [
-        "Komt na: De Knabbelbatterij",
-      ],
-    },
-    {
-      height: 1.5625,
-      id: "4755482B26471115",
-      image: "guhs:textures/ftbquests/guhs_techniek/kop_t3_fossiel.png",
-      rotation: 0.0,
-      width: 10.0,
-      x: 16.0,
-      y: 36.05625,
-      hover: [
-        "Komt na: Op de Guhtechniek-beurs",
       ],
     },
     {
@@ -204,8 +240,8 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t4_werkplaats.png",
       rotation: 0.0,
       width: 10.0,
-      x: 4.5,
-      y: 40.01875,
+      x: 16.0,
+      y: 45.481249999999996,
       hover: [
         "Komt na: De Guhvatar (Guheinde: Guhvatar)",
       ],
@@ -216,8 +252,8 @@
       image: "guhs:textures/ftbquests/guhs_techniek/kop_t4_ballon.png",
       rotation: 0.0,
       width: 10.0,
-      x: 16.0,
-      y: 40.01875,
+      x: 4.5,
+      y: 50.943749999999994,
       hover: [
         "Komt na: Helemaal af",
       ],
@@ -229,7 +265,7 @@
       rotation: 0.0,
       width: 10.0,
       x: 4.5,
-      y: 46.418749999999996,
+      y: 57.34374999999999,
       hover: [
         "De Werktuigguh krabt achter zijn oortjes.",
         "\"Er bestaat nog een plek, nog dieper dan het &5Guheinde&r.",
@@ -1143,6 +1179,640 @@
       shape: "gear",
     },
     {
+      id: "4755483ABA5D8E9C",
+      icon: {
+        id: "guhs:messingstaaf",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:messingstaaf",
+          },
+          id: "475548E84C7A9417",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548AE8117D1CC",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548D7F84DCD3D",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 0.0,
+      y: 17.4875,
+    },
+    {
+      id: "475548CB713ABB41",
+      icon: {
+        id: "guhs:vk_koperbuis",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_koperbuis",
+          },
+          id: "475548CE575B72DC",
+        },
+      ],
+      rewards: [
+        {
+          id: "47554824FAD7ED79",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548ED826D895A",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 1.5,
+      y: 17.4875,
+    },
+    {
+      id: "475548BADE41ACAB",
+      icon: {
+        id: "guhs:vk_koperbuis_klep",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_koperbuis_klep",
+          },
+          id: "475548E8FFC328D5",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755485732736AF2",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "47554884B9D15AEB",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 3.0,
+      y: 17.4875,
+    },
+    {
+      id: "47554838B59B322E",
+      icon: {
+        id: "guhs:vk_koperbuis_gewaxt",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_koperbuis_gewaxt",
+          },
+          id: "4755489E6A2B9DAD",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548AEDC099DA2",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755482996782016",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 4.5,
+      y: 17.4875,
+    },
+    {
+      id: "475548FA9A86829A",
+      icon: {
+        id: "guhs:vk_drukmeter",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_drukmeter",
+          },
+          id: "4755480AFCD08847",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548A2CB2E4648",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548FF04498FFE",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 6.0,
+      y: 17.4875,
+    },
+    {
+      id: "4755482277210A4B",
+      icon: {
+        id: "guhs:vk_tandwiel",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_tandwiel",
+          },
+          id: "475548A5D07F78D6",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548FC302B75DF",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548C4FE6312C6",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 7.5,
+      y: 17.4875,
+    },
+    {
+      id: "4755481741E60E97",
+      icon: {
+        id: "guhs:vk_tandwiel_reus",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_tandwiel_reus",
+          },
+          id: "475548B468B0549E",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755480D1F1DF5B4",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755485BAE06DBAB",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 9.0,
+      y: 17.4875,
+    },
+    {
+      id: "475548A1F7B4CAB5",
+      icon: {
+        id: "guhs:mega_oven",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:mega_oven",
+          },
+          id: "4755484718D79614",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548E2F4BC28DD",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "4755485D94512995",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 11.5,
+      y: 17.4875,
+    },
+    {
+      id: "475548344C093E6F",
+      icon: {
+        id: "guhs:knabbel_weerstation",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:knabbel_weerstation",
+          },
+          id: "4755485314457A1E",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755484D5CD8457B",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "475548DBED6BA1DB",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 13.0,
+      y: 17.4875,
+    },
+    {
+      id: "4755481D33D17AEA",
+      icon: {
+        id: "guhs:sterrenkoepel",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:sterrenkoepel",
+          },
+          id: "4755486B289CAB6F",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548A48FE1428E",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "4755480487535319",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 14.5,
+      y: 17.4875,
+      shape: "gear",
+    },
+    {
+      id: "4755482DD09880EA",
+      icon: {
+        id: "guhs:draaimolen",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:draaimolen",
+          },
+          id: "475548D85DCB478F",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755489BEDFF7C85",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "475548A3E5AF2B8D",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 16.0,
+      y: 17.4875,
+    },
+    {
+      id: "475548C601C9DF81",
+      icon: {
+        id: "guhs:wolkenvanger",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:wolkenvanger",
+          },
+          id: "47554849AC5DEB60",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548626D3C0FB3",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "4755489B125D095B",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 17.5,
+      y: 17.4875,
+    },
+    {
+      id: "4755482B7D2B8727",
+      icon: {
+        id: "guhs:fossiel_mammoet",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_gevonden",
+          id: "4755481EF1722269",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548528F98F84C",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "47554832CA70D723",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 0.0,
+      y: 21.45,
+    },
+    {
+      id: "47554824583EC9A0",
+      icon: {
+        id: "guhs:fossiel_broedmachine",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_broedmachine",
+          id: "475548B94F79BCBA",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755488479BD1EE4",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "4755488BAD27BDF8",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 1.5,
+      y: 21.45,
+    },
+    {
+      id: "4755486826FB3AE3",
+      icon: {
+        id: "minecraft:sniffer_egg",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_uitgebroed",
+          id: "47554845B56DC486",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548DD8FB78291",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 32,
+        },
+        {
+          id: "475548C251515D1F",
+          type: "xp",
+          xp: 200,
+        },
+      ],
+      x: 3.0,
+      y: 21.45,
+      shape: "gear",
+    },
+    {
+      id: "47554819DD50745F",
+      icon: {
+        id: "guhs:fossiel_mammoet",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_mammoet",
+          id: "4755488DBABBE9D0",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548D69BAB0AA8",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "4755487274A7518A",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 4.5,
+      y: 21.45,
+    },
+    {
+      id: "4755487AF029E682",
+      icon: {
+        id: "guhs:fossiel_tguh",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_tguh",
+          id: "475548BFD5CA6973",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "47554879791E95E3",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "475548C248F334EB",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 6.0,
+      y: 21.45,
+    },
+    {
+      id: "475548D5A97A13A7",
+      icon: {
+        id: "guhs:fossiel_pteroguh",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_pteroguh",
+          id: "475548270EE1149C",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548A9FE460FF2",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "475548125DEEE1A6",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 7.5,
+      y: 21.45,
+    },
+    {
+      id: "475548787889088A",
+      icon: {
+        id: "guhs:fossiel_stokstaartje",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/fossiel_stokstaartje",
+          id: "4755484C051AA318",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548BEAA2129AA",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+        {
+          id: "4755486C69EBD4B2",
+          type: "xp",
+          xp: 100,
+        },
+      ],
+      x: 9.0,
+      y: 21.45,
+    },
+    {
       id: "475548420F21E4DE",
       icon: {
         id: "minecraft:waxed_weathered_cut_copper",
@@ -1170,8 +1840,8 @@
           xp: 100,
         },
       ],
-      x: 0.0,
-      y: 17.4875,
+      x: 11.5,
+      y: 21.45,
       shape: "hexagon",
     },
     {
@@ -1198,8 +1868,8 @@
           count: 8,
         },
       ],
-      x: 1.5,
-      y: 17.4875,
+      x: 13.0,
+      y: 21.45,
     },
     {
       id: "47554840FCE93158",
@@ -1225,8 +1895,8 @@
           count: 8,
         },
       ],
-      x: 3.0,
-      y: 17.4875,
+      x: 14.5,
+      y: 21.45,
     },
     {
       id: "4755483DB67F112D",
@@ -1252,8 +1922,8 @@
           count: 8,
         },
       ],
-      x: 4.5,
-      y: 17.4875,
+      x: 16.0,
+      y: 21.45,
     },
     {
       id: "4755483FA3802986",
@@ -1279,8 +1949,8 @@
           count: 8,
         },
       ],
-      x: 6.0,
-      y: 17.4875,
+      x: 17.5,
+      y: 21.45,
     },
     {
       id: "475548AAF387B15B",
@@ -1306,8 +1976,8 @@
           count: 8,
         },
       ],
-      x: 7.5,
-      y: 17.4875,
+      x: 19.0,
+      y: 21.45,
     },
     {
       id: "475548BBF8F93D33",
@@ -1333,8 +2003,8 @@
           count: 8,
         },
       ],
-      x: 9.0,
-      y: 17.4875,
+      x: 20.5,
+      y: 21.45,
     },
     {
       id: "47554806F65039F7",
@@ -1360,8 +2030,8 @@
           count: 8,
         },
       ],
-      x: 9.0,
-      y: 18.9875,
+      x: 20.5,
+      y: 22.95,
     },
     {
       id: "4755489C917DB8D2",
@@ -1392,8 +2062,8 @@
           xp: 100,
         },
       ],
-      x: 7.5,
-      y: 18.9875,
+      x: 19.0,
+      y: 22.95,
       shape: "gear",
     },
     {
@@ -1420,8 +2090,8 @@
           count: 8,
         },
       ],
-      x: 6.0,
-      y: 18.9875,
+      x: 17.5,
+      y: 22.95,
       shape: "rsquare",
     },
     {
@@ -1466,8 +2136,8 @@
           count: 8,
         },
       ],
-      x: 4.5,
-      y: 18.9875,
+      x: 16.0,
+      y: 22.95,
       shape: "diamond",
     },
     {
@@ -1497,8 +2167,8 @@
           count: 8,
         },
       ],
-      x: 11.5,
-      y: 17.4875,
+      x: 0.0,
+      y: 26.912499999999998,
       shape: "hexagon",
     },
     {
@@ -1525,8 +2195,8 @@
           count: 8,
         },
       ],
-      x: 13.0,
-      y: 17.4875,
+      x: 1.5,
+      y: 26.912499999999998,
     },
     {
       id: "47554874A4D9A550",
@@ -1554,8 +2224,8 @@
           count: 8,
         },
       ],
-      x: 14.5,
-      y: 17.4875,
+      x: 3.0,
+      y: 26.912499999999998,
     },
     {
       id: "475548663D30283F",
@@ -1581,8 +2251,8 @@
           count: 8,
         },
       ],
-      x: 16.0,
-      y: 17.4875,
+      x: 4.5,
+      y: 26.912499999999998,
     },
     {
       id: "4755480977191AF0",
@@ -1611,8 +2281,8 @@
           xp: 100,
         },
       ],
-      x: 17.5,
-      y: 17.4875,
+      x: 6.0,
+      y: 26.912499999999998,
       shape: "gear",
     },
     {
@@ -1641,8 +2311,8 @@
           count: 8,
         },
       ],
-      x: 19.0,
-      y: 17.4875,
+      x: 7.5,
+      y: 26.912499999999998,
     },
     {
       id: "47554882DC1A04E7",
@@ -1673,8 +2343,8 @@
           xp: 100,
         },
       ],
-      x: 20.5,
-      y: 17.4875,
+      x: 9.0,
+      y: 26.912499999999998,
       shape: "gear",
     },
     {
@@ -1701,8 +2371,8 @@
           count: 8,
         },
       ],
-      x: 20.5,
-      y: 18.9875,
+      x: 9.0,
+      y: 28.412499999999998,
     },
     {
       id: "475548BDFB85CAA9",
@@ -1728,8 +2398,8 @@
           count: 8,
         },
       ],
-      x: 19.0,
-      y: 18.9875,
+      x: 7.5,
+      y: 28.412499999999998,
     },
     {
       id: "47554898D099DC48",
@@ -1760,8 +2430,8 @@
           xp: 100,
         },
       ],
-      x: 17.5,
-      y: 18.9875,
+      x: 6.0,
+      y: 28.412499999999998,
       shape: "gear",
     },
     {
@@ -1788,8 +2458,8 @@
           count: 8,
         },
       ],
-      x: 16.0,
-      y: 18.9875,
+      x: 4.5,
+      y: 28.412499999999998,
     },
     {
       id: "4755489EE127F43A",
@@ -1817,8 +2487,8 @@
           count: 8,
         },
       ],
-      x: 14.5,
-      y: 18.9875,
+      x: 3.0,
+      y: 28.412499999999998,
     },
     {
       id: "475548CAB39407AC",
@@ -1842,9 +2512,366 @@
           count: 8,
         },
       ],
-      x: 13.0,
-      y: 18.9875,
+      x: 1.5,
+      y: 28.412499999999998,
       shape: "circle",
+    },
+    {
+      id: "475548E74091424C",
+      icon: {
+        id: "guhs:vk_vadsmast",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_vadsmast",
+          },
+          id: "475548184DBB8D03",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548047DFE7687",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755488E943DA961",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 11.5,
+      y: 26.912499999999998,
+    },
+    {
+      id: "4755480E78F535EB",
+      icon: {
+        id: "guhs:vadskabel",
+      },
+      tasks: [
+        {
+          type: "checkmark",
+          id: "4755480A7DBA4D45",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548C3AF9AC256",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "47554891B3DCD96A",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 13.0,
+      y: 26.912499999999998,
+    },
+    {
+      id: "4755486274BC4C56",
+      icon: {
+        id: "guhs:vk_vadscel",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_vadscel",
+          },
+          id: "4755482EF196CA95",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548D0BB7D747C",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755481EEF4E2AFF",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 14.5,
+      y: 26.912499999999998,
+    },
+    {
+      id: "47554819AC6AD4E9",
+      icon: {
+        id: "guhs:vk_vadslift",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_vadslift",
+          },
+          id: "475548AB87307044",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755484F4A1031E3",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548B5C86D0F0F",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 16.0,
+      y: 26.912499999999998,
+    },
+    {
+      id: "475548276AC46EEA",
+      icon: {
+        id: "guhs:vk_liftknop",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_liftknop",
+          },
+          id: "4755481E10AA6AD7",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755483E31DDC92D",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755489DCF72D160",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 17.5,
+      y: 26.912499999999998,
+    },
+    {
+      id: "47554818B2023D00",
+      icon: {
+        id: "guhs:lanceerplatform",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:lanceerplatform",
+          },
+          id: "47554856E47858C1",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548F25E58403D",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 0.0,
+      y: 32.375,
+    },
+    {
+      id: "475548044BCA1179",
+      icon: {
+        id: "guhs:knuffelsteen",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/raket_romp",
+          id: "475548E9C319AEA6",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548BEC21060A8",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 1.5,
+      y: 32.375,
+    },
+    {
+      id: "4755488593D48293",
+      icon: {
+        id: "guhs:knabbelbatterij",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/raket_motor",
+          id: "47554869208415CD",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755486C97733DD9",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 3.0,
+      y: 32.375,
+    },
+    {
+      id: "47554853840EB6A3",
+      icon: {
+        id: "guhs:block_of_kaasknabbels",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/raket_brandstof",
+          id: "4755480FDC7CE7E5",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755483537110104",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 4.5,
+      y: 32.375,
+    },
+    {
+      id: "475548C49AC8277E",
+      icon: {
+        id: "guhs:astronautenpakje",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/raket_bemanning",
+          id: "47554866E04F0C6C",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755487F18AD212B",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 6.0,
+      y: 32.375,
+    },
+    {
+      id: "47554832A7DE93A7",
+      icon: {
+        id: "guhs:lanceerplatform",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/raket_gelanceerd",
+          id: "475548E53B22500C",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548C1BAA4CB0E",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 7.5,
+      y: 32.375,
+    },
+    {
+      id: "4755487EF180F842",
+      icon: {
+        id: "guhs:maanvlaggetje",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/kaasmaan_vlag",
+          id: "4755486D0AB8C449",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548602103A518",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 16,
+        },
+      ],
+      x: 9.0,
+      y: 32.375,
     },
     {
       id: "475548EE50E67F23",
@@ -1872,8 +2899,8 @@
           count: 8,
         },
       ],
-      x: 0.0,
-      y: 22.95,
+      x: 11.5,
+      y: 32.375,
       shape: "hexagon",
     },
     {
@@ -1907,8 +2934,8 @@
           xp: 50,
         },
       ],
-      x: 1.5,
-      y: 22.95,
+      x: 13.0,
+      y: 32.375,
     },
     {
       id: "475548E3DE1ED0DD",
@@ -1934,8 +2961,8 @@
           count: 8,
         },
       ],
-      x: 3.0,
-      y: 22.95,
+      x: 14.5,
+      y: 32.375,
     },
     {
       id: "475548926B76ACE8",
@@ -1966,8 +2993,8 @@
           xp: 100,
         },
       ],
-      x: 4.5,
-      y: 22.95,
+      x: 16.0,
+      y: 32.375,
       shape: "gear",
     },
     {
@@ -2001,8 +3028,8 @@
           xp: 30,
         },
       ],
-      x: 6.0,
-      y: 22.95,
+      x: 17.5,
+      y: 32.375,
     },
     {
       id: "4755484DD06F433F",
@@ -2036,8 +3063,8 @@
           xp: 30,
         },
       ],
-      x: 7.5,
-      y: 22.95,
+      x: 19.0,
+      y: 32.375,
     },
     {
       id: "47554850B3FE62C9",
@@ -2063,8 +3090,8 @@
           count: 8,
         },
       ],
-      x: 9.0,
-      y: 22.95,
+      x: 20.5,
+      y: 32.375,
     },
     {
       id: "47554811EB698416",
@@ -2095,8 +3122,8 @@
           xp: 100,
         },
       ],
-      x: 9.0,
-      y: 24.45,
+      x: 20.5,
+      y: 33.875,
       shape: "gear",
     },
     {
@@ -2128,8 +3155,8 @@
           xp: 100,
         },
       ],
-      x: 7.5,
-      y: 24.45,
+      x: 19.0,
+      y: 33.875,
       shape: "gear",
     },
     {
@@ -2163,8 +3190,8 @@
           xp: 50,
         },
       ],
-      x: 6.0,
-      y: 24.45,
+      x: 17.5,
+      y: 33.875,
     },
     {
       id: "4755482AAA464E6F",
@@ -2190,8 +3217,8 @@
           count: 8,
         },
       ],
-      x: 4.5,
-      y: 24.45,
+      x: 16.0,
+      y: 33.875,
     },
     {
       id: "475548D2FB73B680",
@@ -2219,8 +3246,8 @@
           count: 8,
         },
       ],
-      x: 11.5,
-      y: 22.95,
+      x: 0.0,
+      y: 37.8375,
       shape: "hexagon",
     },
     {
@@ -2252,8 +3279,8 @@
           xp: 100,
         },
       ],
-      x: 13.0,
-      y: 22.95,
+      x: 1.5,
+      y: 37.8375,
       shape: "gear",
     },
     {
@@ -2280,8 +3307,8 @@
           count: 8,
         },
       ],
-      x: 14.5,
-      y: 22.95,
+      x: 3.0,
+      y: 37.8375,
     },
     {
       id: "47554801C8BC02C1",
@@ -2312,8 +3339,8 @@
           xp: 100,
         },
       ],
-      x: 16.0,
-      y: 22.95,
+      x: 4.5,
+      y: 37.8375,
       shape: "gear",
     },
     {
@@ -2340,8 +3367,8 @@
           count: 8,
         },
       ],
-      x: 17.5,
-      y: 22.95,
+      x: 6.0,
+      y: 37.8375,
     },
     {
       id: "4755481FE3A70B9B",
@@ -2367,8 +3394,8 @@
           count: 8,
         },
       ],
-      x: 19.0,
-      y: 22.95,
+      x: 7.5,
+      y: 37.8375,
     },
     {
       id: "475548572A1B862E",
@@ -2399,8 +3426,8 @@
           xp: 100,
         },
       ],
-      x: 20.5,
-      y: 22.95,
+      x: 9.0,
+      y: 37.8375,
       shape: "gear",
     },
     {
@@ -2429,8 +3456,8 @@
           count: 8,
         },
       ],
-      x: 0.0,
-      y: 28.412499999999998,
+      x: 11.5,
+      y: 37.8375,
       shape: "hexagon",
     },
     {
@@ -2457,8 +3484,8 @@
           count: 8,
         },
       ],
-      x: 1.5,
-      y: 28.412499999999998,
+      x: 13.0,
+      y: 37.8375,
     },
     {
       id: "4755484269E3BBBB",
@@ -2484,8 +3511,8 @@
           count: 8,
         },
       ],
-      x: 3.0,
-      y: 28.412499999999998,
+      x: 14.5,
+      y: 37.8375,
     },
     {
       id: "47554878BA1CB0B3",
@@ -2516,8 +3543,8 @@
           xp: 100,
         },
       ],
-      x: 4.5,
-      y: 28.412499999999998,
+      x: 16.0,
+      y: 37.8375,
       shape: "gear",
     },
     {
@@ -2544,8 +3571,8 @@
           count: 8,
         },
       ],
-      x: 6.0,
-      y: 28.412499999999998,
+      x: 17.5,
+      y: 37.8375,
       shape: "circle",
     },
     {
@@ -2572,9 +3599,145 @@
           count: 8,
         },
       ],
-      x: 7.5,
-      y: 28.412499999999998,
+      x: 19.0,
+      y: 37.8375,
       shape: "diamond",
+    },
+    {
+      id: "4755481FC125A39D",
+      icon: {
+        id: "guhs:vk_sluisdeur",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_sluisdeur",
+          },
+          id: "475548B2C84F3250",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755488C5E2A5E94",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "4755486F07370091",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 0.0,
+      y: 41.8,
+    },
+    {
+      id: "475548A87A800162",
+      icon: {
+        id: "guhs:vk_vadspoort",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_vadspoort",
+          },
+          id: "47554889603D24DF",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755484025743394",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548E1DBE60755",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 1.5,
+      y: 41.8,
+    },
+    {
+      id: "4755480FBD53E281",
+      icon: {
+        id: "guhs:vk_ophaalbrug",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_ophaalbrug",
+          },
+          id: "4755480125FB61E7",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548778F75445A",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548C97F9F9E4F",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 3.0,
+      y: 41.8,
+    },
+    {
+      id: "475548BAC757AA62",
+      icon: {
+        id: "guhs:vk_drukmeter_display",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vk_drukmeter_display",
+          },
+          id: "475548E941FC236D",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548A254B93FC8",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:kaas_knabbels",
+          },
+          count: 8,
+        },
+        {
+          id: "475548F5ABBC8EC0",
+          type: "xp",
+          xp: 50,
+        },
+      ],
+      x: 4.5,
+      y: 41.8,
     },
     {
       id: "475548E6B2C7EA62",
@@ -2603,7 +3766,7 @@
         },
       ],
       x: 11.5,
-      y: 28.412499999999998,
+      y: 41.8,
       shape: "hexagon",
     },
     {
@@ -2636,7 +3799,7 @@
         },
       ],
       x: 13.0,
-      y: 28.412499999999998,
+      y: 41.8,
       shape: "gear",
     },
     {
@@ -2664,7 +3827,7 @@
         },
       ],
       x: 14.5,
-      y: 28.412499999999998,
+      y: 41.8,
     },
     {
       id: "4755482A83C19F43",
@@ -2691,7 +3854,7 @@
         },
       ],
       x: 16.0,
-      y: 28.412499999999998,
+      y: 41.8,
     },
     {
       id: "475548F9410F7144",
@@ -2718,7 +3881,7 @@
         },
       ],
       x: 17.5,
-      y: 28.412499999999998,
+      y: 41.8,
     },
     {
       id: "4755488527E543A2",
@@ -2745,7 +3908,7 @@
         },
       ],
       x: 19.0,
-      y: 28.412499999999998,
+      y: 41.8,
     },
     {
       id: "475548AAAB47105E",
@@ -2772,7 +3935,7 @@
         },
       ],
       x: 20.5,
-      y: 28.412499999999998,
+      y: 41.8,
     },
     {
       id: "47554899F92839CC",
@@ -2804,7 +3967,7 @@
         },
       ],
       x: 20.5,
-      y: 29.912499999999998,
+      y: 43.3,
       shape: "gear",
     },
     {
@@ -2837,7 +4000,7 @@
         },
       ],
       x: 19.0,
-      y: 29.912499999999998,
+      y: 43.3,
       shape: "gear",
     },
     {
@@ -2865,179 +4028,8 @@
         },
       ],
       x: 17.5,
-      y: 29.912499999999998,
+      y: 43.3,
       shape: "diamond",
-    },
-    {
-      id: "475548A1F7B4CAB5",
-      icon: {
-        id: "guhs:mega_oven",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:mega_oven",
-          },
-          id: "4755484718D79614",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548E2F4BC28DD",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "4755485D94512995",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 0.0,
-      y: 33.875,
-    },
-    {
-      id: "475548344C093E6F",
-      icon: {
-        id: "guhs:knabbel_weerstation",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:knabbel_weerstation",
-          },
-          id: "4755485314457A1E",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755484D5CD8457B",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "475548DBED6BA1DB",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 1.5,
-      y: 33.875,
-    },
-    {
-      id: "4755481D33D17AEA",
-      icon: {
-        id: "guhs:sterrenkoepel",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:sterrenkoepel",
-          },
-          id: "4755486B289CAB6F",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548A48FE1428E",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "4755480487535319",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 3.0,
-      y: 33.875,
-      shape: "gear",
-    },
-    {
-      id: "4755482DD09880EA",
-      icon: {
-        id: "guhs:draaimolen",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:draaimolen",
-          },
-          id: "475548D85DCB478F",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755489BEDFF7C85",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "475548A3E5AF2B8D",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 4.5,
-      y: 33.875,
-    },
-    {
-      id: "475548C601C9DF81",
-      icon: {
-        id: "guhs:wolkenvanger",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:wolkenvanger",
-          },
-          id: "47554849AC5DEB60",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548626D3C0FB3",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "4755489B125D095B",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 6.0,
-      y: 33.875,
     },
     {
       id: "475548B6445198F6",
@@ -3068,8 +4060,8 @@
           xp: 100,
         },
       ],
-      x: 11.5,
-      y: 33.875,
+      x: 0.0,
+      y: 47.262499999999996,
     },
     {
       id: "4755485077753D1B",
@@ -3100,8 +4092,8 @@
           xp: 50,
         },
       ],
-      x: 13.0,
-      y: 33.875,
+      x: 1.5,
+      y: 47.262499999999996,
     },
     {
       id: "47554885F57F3160",
@@ -3134,8 +4126,8 @@
           xp: 100,
         },
       ],
-      x: 14.5,
-      y: 33.875,
+      x: 3.0,
+      y: 47.262499999999996,
     },
     {
       id: "4755484F38966CF2",
@@ -3169,424 +4161,8 @@
           xp: 100,
         },
       ],
-      x: 16.0,
-      y: 33.875,
-    },
-    {
-      id: "47554818B2023D00",
-      icon: {
-        id: "guhs:lanceerplatform",
-      },
-      tasks: [
-        {
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:lanceerplatform",
-          },
-          id: "47554856E47858C1",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548F25E58403D",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 0.0,
-      y: 37.8375,
-    },
-    {
-      id: "475548044BCA1179",
-      icon: {
-        id: "guhs:knuffelsteen",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/raket_romp",
-          id: "475548E9C319AEA6",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548BEC21060A8",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 1.5,
-      y: 37.8375,
-    },
-    {
-      id: "4755488593D48293",
-      icon: {
-        id: "guhs:knabbelbatterij",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/raket_motor",
-          id: "47554869208415CD",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755486C97733DD9",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 3.0,
-      y: 37.8375,
-    },
-    {
-      id: "47554853840EB6A3",
-      icon: {
-        id: "guhs:block_of_kaasknabbels",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/raket_brandstof",
-          id: "4755480FDC7CE7E5",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755483537110104",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
       x: 4.5,
-      y: 37.8375,
-    },
-    {
-      id: "475548C49AC8277E",
-      icon: {
-        id: "guhs:astronautenpakje",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/raket_bemanning",
-          id: "47554866E04F0C6C",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755487F18AD212B",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 6.0,
-      y: 37.8375,
-    },
-    {
-      id: "47554832A7DE93A7",
-      icon: {
-        id: "guhs:lanceerplatform",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/raket_gelanceerd",
-          id: "475548E53B22500C",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548C1BAA4CB0E",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 7.5,
-      y: 37.8375,
-    },
-    {
-      id: "4755487EF180F842",
-      icon: {
-        id: "guhs:maanvlaggetje",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/kaasmaan_vlag",
-          id: "4755486D0AB8C449",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548602103A518",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-      ],
-      x: 9.0,
-      y: 37.8375,
-    },
-    {
-      id: "4755482B7D2B8727",
-      icon: {
-        id: "guhs:fossiel_mammoet",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_gevonden",
-          id: "4755481EF1722269",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548528F98F84C",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "47554832CA70D723",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 11.5,
-      y: 37.8375,
-    },
-    {
-      id: "47554824583EC9A0",
-      icon: {
-        id: "guhs:fossiel_broedmachine",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_broedmachine",
-          id: "475548B94F79BCBA",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "4755488479BD1EE4",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "4755488BAD27BDF8",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 13.0,
-      y: 37.8375,
-    },
-    {
-      id: "4755486826FB3AE3",
-      icon: {
-        id: "minecraft:sniffer_egg",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_uitgebroed",
-          id: "47554845B56DC486",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548DD8FB78291",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 32,
-        },
-        {
-          id: "475548C251515D1F",
-          type: "xp",
-          xp: 200,
-        },
-      ],
-      x: 14.5,
-      y: 37.8375,
-      shape: "gear",
-    },
-    {
-      id: "47554819DD50745F",
-      icon: {
-        id: "guhs:fossiel_mammoet",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_mammoet",
-          id: "4755488DBABBE9D0",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548D69BAB0AA8",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "4755487274A7518A",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 16.0,
-      y: 37.8375,
-    },
-    {
-      id: "4755487AF029E682",
-      icon: {
-        id: "guhs:fossiel_tguh",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_tguh",
-          id: "475548BFD5CA6973",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "47554879791E95E3",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "475548C248F334EB",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 17.5,
-      y: 37.8375,
-    },
-    {
-      id: "475548D5A97A13A7",
-      icon: {
-        id: "guhs:fossiel_pteroguh",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_pteroguh",
-          id: "475548270EE1149C",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548A9FE460FF2",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "475548125DEEE1A6",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 19.0,
-      y: 37.8375,
-    },
-    {
-      id: "475548787889088A",
-      icon: {
-        id: "guhs:fossiel_stokstaartje",
-      },
-      tasks: [
-        {
-          type: "advancement",
-          advancement: "guhs:quest/fossiel_stokstaartje",
-          id: "4755484C051AA318",
-          criterion: "",
-        },
-      ],
-      rewards: [
-        {
-          id: "475548BEAA2129AA",
-          type: "item",
-          item: {
-            count: 1,
-            id: "guhs:kaas_knabbels",
-          },
-          count: 16,
-        },
-        {
-          id: "4755486C69EBD4B2",
-          type: "xp",
-          xp: 100,
-        },
-      ],
-      x: 20.5,
-      y: 37.8375,
+      y: 47.262499999999996,
     },
     {
       id: "4755486C9C3A3914",
@@ -3617,8 +4193,8 @@
           xp: 200,
         },
       ],
-      x: 0.0,
-      y: 41.8,
+      x: 11.5,
+      y: 47.262499999999996,
       shape: "gear",
     },
     {
@@ -3650,8 +4226,8 @@
           xp: 100,
         },
       ],
-      x: 1.5,
-      y: 41.8,
+      x: 13.0,
+      y: 47.262499999999996,
     },
     {
       id: "4755484919B04299",
@@ -3682,8 +4258,8 @@
           xp: 100,
         },
       ],
-      x: 3.0,
-      y: 41.8,
+      x: 14.5,
+      y: 47.262499999999996,
     },
     {
       id: "4755485469FDB005",
@@ -3714,8 +4290,8 @@
           xp: 100,
         },
       ],
-      x: 4.5,
-      y: 41.8,
+      x: 16.0,
+      y: 47.262499999999996,
     },
     {
       id: "475548ED2949994A",
@@ -3746,8 +4322,8 @@
           xp: 100,
         },
       ],
-      x: 6.0,
-      y: 41.8,
+      x: 17.5,
+      y: 47.262499999999996,
     },
     {
       id: "475548FF921ACE73",
@@ -3778,8 +4354,8 @@
           xp: 100,
         },
       ],
-      x: 7.5,
-      y: 41.8,
+      x: 19.0,
+      y: 47.262499999999996,
     },
     {
       id: "475548650E14A004",
@@ -3810,8 +4386,8 @@
           xp: 100,
         },
       ],
-      x: 9.0,
-      y: 41.8,
+      x: 20.5,
+      y: 47.262499999999996,
     },
     {
       id: "4755489AF6F07054",
@@ -3842,8 +4418,8 @@
           xp: 100,
         },
       ],
-      x: 9.0,
-      y: 43.3,
+      x: 20.5,
+      y: 48.762499999999996,
     },
     {
       id: "47554838F636EE19",
@@ -3874,8 +4450,8 @@
           xp: 200,
         },
       ],
-      x: 7.5,
-      y: 43.3,
+      x: 19.0,
+      y: 48.762499999999996,
       shape: "gear",
     },
     {
@@ -3907,8 +4483,8 @@
           xp: 100,
         },
       ],
-      x: 6.0,
-      y: 43.3,
+      x: 17.5,
+      y: 48.762499999999996,
     },
     {
       id: "4755480F23D80288",
@@ -3939,8 +4515,8 @@
           xp: 200,
         },
       ],
-      x: 4.5,
-      y: 43.3,
+      x: 16.0,
+      y: 48.762499999999996,
       shape: "gear",
     },
     {
@@ -3967,8 +4543,8 @@
           count: 8,
         },
       ],
-      x: 11.5,
-      y: 41.8,
+      x: 0.0,
+      y: 52.724999999999994,
     },
     {
       id: "475548A570C5F8D9",
@@ -3994,8 +4570,8 @@
           count: 8,
         },
       ],
-      x: 13.0,
-      y: 41.8,
+      x: 1.5,
+      y: 52.724999999999994,
     },
     {
       id: "4755485FD93F0316",
@@ -4021,8 +4597,8 @@
           count: 8,
         },
       ],
-      x: 14.5,
-      y: 41.8,
+      x: 3.0,
+      y: 52.724999999999994,
     },
     {
       id: "47554879788DCD2C",
@@ -4048,8 +4624,8 @@
           count: 8,
         },
       ],
-      x: 16.0,
-      y: 41.8,
+      x: 4.5,
+      y: 52.724999999999994,
     },
     {
       id: "4755488B9692F09D",
@@ -4075,8 +4651,8 @@
           count: 8,
         },
       ],
-      x: 17.5,
-      y: 41.8,
+      x: 6.0,
+      y: 52.724999999999994,
     },
     {
       id: "4755486E1D362EDF",
@@ -4102,8 +4678,8 @@
           count: 8,
         },
       ],
-      x: 19.0,
-      y: 41.8,
+      x: 7.5,
+      y: 52.724999999999994,
     },
     {
       id: "4755486223397A6F",
@@ -4134,8 +4710,8 @@
           xp: 100,
         },
       ],
-      x: 20.5,
-      y: 41.8,
+      x: 9.0,
+      y: 52.724999999999994,
       shape: "gear",
     },
     {
@@ -4162,8 +4738,8 @@
           count: 8,
         },
       ],
-      x: 20.5,
-      y: 43.3,
+      x: 9.0,
+      y: 54.224999999999994,
       shape: "diamond",
     },
     {
@@ -4190,8 +4766,8 @@
           count: 8,
         },
       ],
-      x: 19.0,
-      y: 43.3,
+      x: 7.5,
+      y: 54.224999999999994,
       shape: "circle",
     },
     {
@@ -4218,8 +4794,8 @@
           count: 8,
         },
       ],
-      x: 17.5,
-      y: 43.3,
+      x: 6.0,
+      y: 54.224999999999994,
       shape: "circle",
     },
     {
@@ -4246,8 +4822,8 @@
           count: 8,
         },
       ],
-      x: 16.0,
-      y: 43.3,
+      x: 4.5,
+      y: 54.224999999999994,
       shape: "rsquare",
     },
   ],

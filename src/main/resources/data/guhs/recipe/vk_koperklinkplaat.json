@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PN",
+    "NP"
+  ],
+  "key": {
+    "P": "guhs:vk_koperplaat",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "guhs:vk_koperklinkplaat",
+    "count": 2
+  }
+}

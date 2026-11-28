@@ -104,6 +104,11 @@ public class GuhOvenBlockEntity extends AbstractFurnaceBlockEntity implements Va
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, fuel);
             oven.setChanged();
         }
+        GuhovenBakken.Bak extra = GuhovenBakken.van(oven.items.get(SLOT_INPUT));
+        if (extra != null) {
+            oven.bakExtra(level, pos, extra);   // (1.11: what only the Guhoven bakes, e.g. Messingmengsel)
+            return;
+        }
         int toestand = oven.kracht ? oven.toestand(level) : NIKS;   // (asleep: it does not even look what is in it)
         if (oven.kracht && toestand == BAKT) {
             // one tick of "fire": the vanilla tick counts it down to 0... next tick we top it up again, as long as the guh runs
@@ -119,6 +124,45 @@ public class GuhOvenBlockEntity extends AbstractFurnaceBlockEntity implements Va
         Snoet snoet = Snoet.van(oven.kracht, toestand == VOL);
         if (now.is(GuhovenFeature.GUH_OVEN.get()) && (now.getValue(AbstractFurnaceBlock.LIT) != lit || now.getValue(GuhOvenBlock.SNOET) != snoet)) {
             level.setBlock(pos, now.setValue(AbstractFurnaceBlock.LIT, lit).setValue(GuhOvenBlock.SNOET, snoet), 3);
+        }
+    }
+
+    /**
+     * (1.11 survival) A Guhoven-only bake ({@link GuhovenBakken}): no furnace recipe, so the oven runs it itself with the same
+     * screen numbers (the arrow fills, the flame burns) instead of the vanilla tick. Without vadskracht it cools down like a
+     * furnace without fuel; a full result slot waits (surprised face).
+     */
+    private void bakExtra(ServerLevel level, BlockPos pos, GuhovenBakken.Bak bak) {
+        ItemStack uit = bak.uit().get();
+        ItemStack out = this.items.get(SLOT_RESULT);
+        boolean past = out.isEmpty() || ItemStack.isSameItemSameComponents(out, uit)
+                && out.getCount() + uit.getCount() <= Math.min(getMaxStackSize(), uit.getMaxStackSize());
+        boolean bakt = kracht && past;
+        this.dataAccess.set(DATA_COOKING_TOTAL_TIME, bak.tikken());
+        int voortgang = this.dataAccess.get(DATA_COOKING_PROGRESS);
+        if (bakt) {
+            this.dataAccess.set(DATA_LIT_TIME, 2);
+            this.dataAccess.set(DATA_LIT_DURATION, 1);
+            voortgang++;
+            if (voortgang >= bak.tikken()) {
+                voortgang = 0;
+                this.items.get(SLOT_INPUT).shrink(1);
+                if (out.isEmpty()) {
+                    this.items.set(SLOT_RESULT, uit.copy());
+                } else {
+                    out.grow(uit.getCount());
+                }
+            }
+            setChanged();
+        } else {
+            this.dataAccess.set(DATA_LIT_TIME, 0);
+            voortgang = Math.max(0, voortgang - 2);
+        }
+        this.dataAccess.set(DATA_COOKING_PROGRESS, voortgang);
+        BlockState now = level.getBlockState(pos);
+        Snoet snoet = Snoet.van(kracht, kracht && !past);
+        if (now.is(GuhovenFeature.GUH_OVEN.get()) && (now.getValue(AbstractFurnaceBlock.LIT) != bakt || now.getValue(GuhOvenBlock.SNOET) != snoet)) {
+            level.setBlock(pos, now.setValue(AbstractFurnaceBlock.LIT, bakt).setValue(GuhOvenBlock.SNOET, snoet), 3);
         }
     }
 

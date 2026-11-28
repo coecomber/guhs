@@ -162,6 +162,7 @@ public final class Features {
         nl.juiced.guhs.feature.mijnspellen.MijnspellenFeature.register(modBus);   // 1.7.0 Onder de Wol: Karretjes-wissels + Kegelgrot (minigames2)
         nl.juiced.guhs.feature.onderwol.stadje.Vadsmijnstadje.register(modBus);   // 1.7.0 Onder de Wol: the Vadsmijnstadje (Superkompas entry, its Bijvuller)
         nl.juiced.guhs.feature.techbeurs.TechbeursFeature.register(modBus);   // 1.7.0 (ronde 45-47): the Vadslamp + the Guhtechniek-beurs
+        nl.juiced.guhs.feature.vksurvival.VkFeature.register(modBus);   // Z7-survival 1.11: survival vadskracht T1-T3 (koper/messing, kabels, lift, sluizen)
         nl.juiced.guhs.feature.blub.BlubFeature.register(modBus);   // 1.8.0 (Guhdromenland): the Blub-guh (test build)
         nl.juiced.guhs.feature.weer.WeerFeature.register(modBus);   // 1.8.0: the Weer vadser (weather zones, guh-weertjes)
         nl.juiced.guhs.feature.droomblokken.DroomblokkenFeature.register(modBus);   // 1.8.0 (Guhdromenland): droomzand and the dream blocks
@@ -475,6 +476,7 @@ public final class Features {
         nl.juiced.guhs.feature.grotspellen.GrotSpellenFeature.creative(output);   // 1.7.0 Onder de Wol: the cave games' coins, blocks and deco
         nl.juiced.guhs.feature.mijnspellen.MijnspellenFeature.creative(output);   // 1.7.0 Onder de Wol: Karretjes-wissels + Kegelgrot (minigames2)
         nl.juiced.guhs.feature.techbeurs.TechbeursFeature.creative(output);   // 1.7.0 (ronde 45-47): the Vadslamp
+        nl.juiced.guhs.feature.vksurvival.VkFeature.creative(output);   // Z7-survival 1.11: survival vadskracht T1-T3
         nl.juiced.guhs.feature.blub.BlubFeature.creative(output);   // 1.8.0: the Blub-guh spawn egg
         nl.juiced.guhs.feature.weer.WeerFeature.creative(output);   // 1.8.0: the Weer vadser and the weerpotjes
         nl.juiced.guhs.feature.droomblokken.DroomblokkenFeature.creative(output);   // 1.8.0: droomzand and the dream blocks

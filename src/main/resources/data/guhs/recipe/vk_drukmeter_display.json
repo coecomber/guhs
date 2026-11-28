@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XM ",
+    "DGD",
+    "MWM"
+  ],
+  "key": {
+    "X": "guhs:techquest_recept_machines",
+    "M": "guhs:messingstaaf",
+    "D": "guhs:vk_drukmeter",
+    "G": "minecraft:pink_stained_glass_pane",
+    "W": "guhs:guh_wire"
+  },
+  "result": {
+    "id": "guhs:vk_drukmeter_display",
+    "count": 1
+  }
+}

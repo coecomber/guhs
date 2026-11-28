@@ -58,6 +58,8 @@ public final class VadsNet {
     final List<VadsBron> bronnen = new ArrayList<>();
     final List<VadsVerbruiker> verbruikers = new ArrayList<>();
     final List<VadsOpslag> opslag = new ArrayList<>();
+    /** (1.11 survival) The knopen that only watch whether the net runs ({@link VadsKijker}). */
+    final List<VadsKijker> kijkers = new ArrayList<>();
     /** The chunks it lies in, and the unloaded chunks it ends at (it is rebuilt when one of those loads). */
     final LongOpenHashSet chunks = new LongOpenHashSet(), rand = new LongOpenHashSet();
     boolean teGroot;
@@ -198,6 +200,9 @@ public final class VadsNet {
             if (k instanceof VadsOpslag o) {
                 opslag.add(o);
             }
+            if (k instanceof VadsKijker w) {
+                kijkers.add(w);
+            }
         }
         knoopOp.put(key, k);
     }
@@ -315,6 +320,9 @@ public final class VadsNet {
         for (VadsVerbruiker v : verbruikers) {
             beheer.vertel(v, aan);
         }
+        for (VadsKijker w : kijkers) {
+            beheer.vertel(w, aan);
+        }
         if (draadAan == null || draadAan != aan) {
             zetDraden(level, aan);
         }
@@ -326,6 +334,9 @@ public final class VadsNet {
         status = Status.GEEN_BRON;
         for (VadsVerbruiker v : verbruikers) {
             beheer.vertel(v, false);
+        }
+        for (VadsKijker w : kijkers) {
+            beheer.vertel(w, false);
         }
         zetDraden(level, false);
     }

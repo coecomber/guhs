@@ -46,6 +46,16 @@ public final class VadsKracht {
     }
 
     /**
+     * (1.11 survival, gauges and displays) The net of this knoop as it was at its last evaluation, without building or
+     * evaluating anything (null: none known yet). Cheap: one map lookup.
+     */
+    @Nullable
+    public static VadsNet bekend(ServerLevel level, BlockPos pos) {
+        VadsNet net = VadsNetten.van(level).bekend(pos);
+        return net == null || net.vervallen ? null : net;
+    }
+
+    /**
      * Something changed here: a knoop or Guhdraad was placed or removed (the nets around it are rebuilt next tick), or what
      * a knoop gives or asks changed (its net is evaluated again next tick). Cheap, call it freely.
      */
