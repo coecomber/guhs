@@ -28,9 +28,14 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Gebieden;
  */
 public final class StadsMuziek {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Guhs.MODID);
+    /** Z7-ambacht: the moods of Vadswatt (town ids of their own: tunes, ambience and bed per mood). */
+    public static final String VADSWATT = "vadswatt", VADSWATT_HALF = "vadswatt_half", VADSWATT_LUID = "vadswatt_luid";
     /** The towns, in a fixed order. */
     public static final List<String> STEDEN = List.of("zwamzoet", "knuffelkamp", "haven", "kandijkom", "honingtak",   // (K-INT: + Honingtak, zone 3)
-            "rozenkloof", "saffraanpoort");   // U-Z6MUZIEK: zone 6 (tunes rendered by tools/vadsrijk/geluid/zijdeland.py)
+            "rozenkloof", "saffraanpoort",   // U-Z6MUZIEK: zone 6 (tunes rendered by tools/vadsrijk/geluid/zijdeland.py)
+            // Z7-ambacht: Vadswatt in three moods (tools/vadsrijk/geluid/vadswatt.py): silent (Stiltebevel), half lit, lit. The area maps
+            // to "vadswatt"; the client picks the mood per player (Z7Klank: the wards this player lit, sent by the server)
+            VADSWATT, VADSWATT_HALF, VADSWATT_LUID);
     /** Tunes per town (at least two each, played one after the other). */
     public static final Map<String, List<DeferredHolder<SoundEvent, SoundEvent>>> MUZIEK = new LinkedHashMap<>();
     /** The ambience bed of each town (a seamless 20 s loop). */
@@ -45,6 +50,8 @@ public final class StadsMuziek {
         DeferredHolder<SoundEvent, SoundEvent> golfjes = geluid("vr.stad.bed.golfjes");
         DeferredHolder<SoundEvent, SoundEvent> haardvuur = geluid("vr.stad.bed.haardvuur");
         DeferredHolder<SoundEvent, SoundEvent> bazaar = geluid("vr.stad.bed.bazaar");   // U-Z6MUZIEK: Saffraanpoort's murmur
+        DeferredHolder<SoundEvent, SoundEvent> stoomstil = geluid("vr.stad.bed.stoomstil");   // Z7-ambacht: the silent steam town
+        DeferredHolder<SoundEvent, SoundEvent> stoomstad = geluid("vr.stad.bed.stoomstad");   // Z7-ambacht: the lit steam town
         for (String stad : STEDEN) {
             MUZIEK.put(stad, List.of(geluid("vr.stad.muziek." + stad + "_1"), geluid("vr.stad.muziek." + stad + "_2")));
             SFEER.put(stad, geluid("vr.stad.sfeer." + stad));
@@ -52,6 +59,8 @@ public final class StadsMuziek {
                 case "haven" -> golfjes;
                 case "kandijkom" -> haardvuur;
                 case "saffraanpoort" -> bazaar;
+                case VADSWATT -> stoomstil;
+                case VADSWATT_HALF, VADSWATT_LUID -> stoomstad;
                 default -> briesje;
             });
         }
@@ -80,6 +89,7 @@ public final class StadsMuziek {
             case "z3_honingtak" -> "honingtak";
             case "z6_rozenkloof" -> "rozenkloof";   // U-Z6MUZIEK: the zone-6 towns (u-z6wereld area ids)
             case "z6_saffraanpoort" -> "saffraanpoort";   // (K-INT: the beekeepers' town on the branch; a layer, so use stadOp(x, y, z))
+            case "z7_vadswatt" -> VADSWATT;   // Z7-ambacht (the mood: vadswattStemming)
             default -> null;
         };
     }
@@ -96,6 +106,14 @@ public final class StadsMuziek {
     public static String stadOp(double x, double y, double z) {
         Gebieden.Gebied g = Gebieden.op(x, y, z);
         return stadVan(g == null ? null : g.id());
+    }
+
+    /**
+     * Z7-ambacht: Vadswatt's mood for a player: 0 = silent (nothing lit), 1 = half (one or more wards lit), 2 = lit (the Centrale
+     * awake, {@code z7_licht:vol}) -> the town id whose tunes/ambience/bed play.
+     */
+    public static String vadswattStemming(int licht) {
+        return licht >= 2 ? VADSWATT_LUID : licht == 1 ? VADSWATT_HALF : VADSWATT;
     }
 
     /** The tunes of a town (empty outside the towns). */

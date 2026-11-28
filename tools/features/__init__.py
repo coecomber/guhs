@@ -322,6 +322,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             # 1.10 round U, U-TAPIJT: the flying carpet (zone 6; Java: feature/vadsrijk/tapijt); after vadsrijk_t_rijdier
             'vadsrijk_u_tapijt',
             'vadsrijk_u_z6muziek',   # U-Z6MUZIEK: zone-6 music + ambience (after u_audio2)
+            'vadsrijk_u_z7muziek',   # Z7-ambacht: zone-7 music + ambience + Vadswatt town life texts (after u_z6muziek)
             'vadsrijk_u_geroezemoes',   # U-GEROEZEMOES: guh crowd murmur beds + one-shots (Java: feature/vadsrijk/geluid)
             # U-Z6VERHAAL: 1.10 zone 6 "Het Zijdeland", the story (Java: feature/vadsrijk/zone6/verhaal)
             'vadsrijk_u_z6verhaal',
@@ -353,6 +354,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_ambacht_verhaal',
             # 1.10.4: T6 in Het Zijdeland (zone-6 gathering, T6 jewellery/Koken) + the islet's klaverhoning (after t_ambacht + u_ambacht2)
             'vadsrijk_ambacht_t6',
+            'vadsrijk_ambacht_t7',   # Z7-ambacht: T7 in Vadswatt (zone-7 gathering, T7 jewellery/Koken, Raderkern; after t6)
             # 1.10.10 Guhwinter: kern (pepernoot, tags, texts; Java: feature/guhwinter; API: guhs_winter/CONTRACT.md), then the slices (append only)
             'guhwinter_kern',
             'guhwinter_hoentjes',   # the waterhoentje + alpine hoentje (feature/guhwinter/hoentjes)

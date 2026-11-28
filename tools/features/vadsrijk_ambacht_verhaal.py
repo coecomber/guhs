@@ -168,6 +168,10 @@ VERHAAL_ITEMS = {  # id: (Dutch name, English name, vanilla texture, Dutch lore,
     "kompaskoord": ("Sterrenzijden kompaskoord", "Star-silk Compass Cord", "minecraft:item/string",
                     "Een kompasnaald van de oude Sterrenguhs draait alleen aan een draadje dat glinstert als de nacht.",
                     "A compass needle of the old Star Guhs only turns on a thread that glitters like the night."),
+    # Z7-ambacht (Ronde 18: Dutch only, en_us = the Dutch text); its own icon is painted by vadsrijk_ambacht_t7.py
+    "raderkoppeling": ("Messing raderkoppeling", "Messing raderkoppeling", "guhs:item/vadsrijk/ambacht/vr_amb_verhaal_raderkoppeling",
+                       "Twee tandwieltjes die elkaar een knuffel geven. Zonder deze koppeling draait de tram van Vadswatt geen centimeter.",
+                       "Twee tandwieltjes die elkaar een knuffel geven. Zonder deze koppeling draait de tram van Vadswatt geen centimeter."),
 }
 RECEPT_NAMEN = {  # recipe id: (Dutch, English)
     "tempelsleutel": ("Tempelsleutel (verhaal)", "Temple Key (story)"),
@@ -176,6 +180,7 @@ RECEPT_NAMEN = {  # recipe id: (Dutch, English)
     "koraallampion": ("Koraallampion (verhaal)", "Coral Lantern (story)"),
     "wolkendekentje": ("Wolkendekentje (verhaal)", "Cloud Blanket (story)"),
     "kompaskoord": ("Sterrenzijden kompaskoord (verhaal)", "Star-silk Compass Cord (story)"),
+    "raderkoppeling": ("Messing raderkoppeling (verhaal)", "Messing raderkoppeling (verhaal)"),   # Z7-ambacht
     "klein_vadsdrankje": ("Klein Vadsdrankje", "Small Vads Potion"),
 }
 for _id, (_nl, _en, _tex, _lnl, _len) in VERHAAL_ITEMS.items():
@@ -229,6 +234,11 @@ PLEKKEN = {
     "amb_z6_zijde": ("bij de moerbeibomen in De Palmenkloven, waar de zijderupsen wonen",
                      "by the mulberry trees in the Palm Gorges, where the silkworms live"),
     "amb_z6_erts": ("bij de ertsaders in De Zingende Zoutgrot, onder De Zoutvlakte", "by the ore veins in the Singing Salt Cave, under the Salt Flats"),
+    # Z7-ambacht (Dutch only)
+    "amb_z7_erts": ("bij de groene kopervenen aan de ingang van De Kopermijn, noordwest van Vadswatt",
+                    "bij de groene kopervenen aan de ingang van De Kopermijn, noordwest van Vadswatt"),
+    "amb_z7_hout": ("bij de stoomeiken van de Wortelhoeve, op het platteland ten noorden van de stad",
+                    "bij de stoomeiken van de Wortelhoeve, op het platteland ten noorden van de stad"),
 }
 for _id, (_nl, _en) in PLEKKEN.items():
     t(P + "plek.poi." + _id, _nl, _en)
@@ -263,6 +273,7 @@ NA_PATCH = {
     "z4_hq06_feest": ["z4_hq05b_lampion"],
     "z5_hq10_stormrand": ["z5_hq08b_dekentje"],   # (1.11 revamp: the lullaby is in hq10 now; hq09 is gone)
     "z6_hq08_sterrenwacht": ["z6_hq07b_kompaskoord"],
+    "z7_hq03_raderstation": ["z7_hq02b_raderkoppeling"],   # Z7-ambacht: the tram waits for its new gear coupling
 }
 
 # ===== the Ambachtseiland lesson (zone 1 tutorial, between Opruimen and the campfire) ======================================
@@ -626,6 +637,47 @@ Q("z6_hq07b_kompaskoord", "z6_hq07a_zijde", "z6_twinkel",
             "It glitters like the night. Just like in the drawing. Now the compass can turn again.")),
    ("npc", ("Op naar De Verzonken Sterrenwacht. Daar wacht het kompas op zijn koord.", "On to the Sunken Observatory. The compass is waiting there for its cord."))],
   xp=9000, munten=15000, lv=62, na=["z6_hq07a_zijde"])
+
+
+# ===== zone 7: a brass gear coupling for the tram (between Het Stille Bevel and Het Raderstation) =========================
+# (Z7-ambacht: T7 materials of Vadswatt: vadskoper from the Kopermijn, smeerhars from the steam oaks; forged at the Vadswatt smith
+# teacher. Ronde 18: Dutch only, so every text is given twice (en_us = the Dutch text). Tandje still whispers: the Stiltebevel.)
+def NL(s):
+    return (s, s)
+
+
+Q("z7_hq02a_vadskoper", "z7_hq02_stille_bevel", "z7_tandje",
+  NL("Koper voor de koppeling"),
+  NL("De tram van Het Raderstation staat stil: in de stilte is de messing raderkoppeling van de aandrijving gebarsten. Hoofdingenieur "
+     "Tandje fluistert dat je een nieuwe smeedt van vadskoper uit De Kopermijn, met smeerhars van de stoomeiken op het platteland "
+     "(Verzamelen niveau 56)."),
+  [D("verzamel", "guhs:vr_amb_vadskoper", 3, "Tik 3 vadskoper bij de ingang van De Kopermijn", "Tik 3 vadskoper bij de ingang van De Kopermijn",
+     bron="houd", plek="poi:amb_z7_erts"),
+   D("verzamel", "guhs:vr_amb_smeerhars", 2, "Hak 2 smeerhars bij de stoomeiken van de Wortelhoeve",
+     "Hak 2 smeerhars bij de stoomeiken van de Wortelhoeve", bron="houd", plek="poi:amb_z7_hout")],
+  [("npc", NL("Psst. Niet te hard, njeg. Kijk, dit is de raderkoppeling van de tram. Zie je die barst? Die kwam toen alles stil moest. "
+              "Zelfs het koper hield zijn adem in.")),
+   ("jij", NL("Kun je hem niet gewoon lijmen?")),
+   ("npc", NL("Lijmen? Een koppeling? Dan draait de tram rondjes om een theekopje. Nee, een nieuwe. Van vadskoper, het groene spul uit "
+              "De Kopermijn. En smeerhars van de stoomeiken, anders piept hij. En piepen mag niet, zegt Wijsneus. Nog niet, njeg.")),
+   ("npc", NL("Houd ze bij je. Ik teken intussen de tandjes. Op mijn tenen, natuurlijk."))],
+  NL("Drie vadskoper uit De Kopermijn en twee smeerhars van de stoomeiken (Verzamelen 56). Houd ze bij je."),
+  [("npc", NL("Oeh. Dat koper is nog warm van de berg. En die hars plakt precies goed. Vads.")),
+   ("npc", NL("Nu nog smeden. De leermeester van Smeden in Vadswatt heeft een aambeeld dat zachtjes kan. Zachtjes slaan is ook slaan."))],
+  xp=7500, munten=13000, lv=64, na=["z7_hq02_stille_bevel"], actie_klaar="start:z7_hq02b_raderkoppeling")
+
+Q("z7_hq02b_raderkoppeling", "z7_hq02a_vadskoper", "z7_tandje",
+  NL("De raderkoppeling"),
+  NL("Smeed de messing raderkoppeling bij de leermeester van Smeden in Vadswatt (Smeden niveau 56). Breng hem naar Hoofdingenieur Tandje, "
+     "dan kan de tram van Het Raderstation weer draaien."),
+  [D("verzamel", "guhs:vr_amb_verhaal_raderkoppeling", 1, "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 56)",
+     "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 56)", plek="npc:z7_leermeester_smeden")],
+  [("npc", NL("Kies 'Messing raderkoppeling' in de werkplaats. Smeden niveau 56: tandje voor tandje. Ik heet niet voor niets Tandje, njeg."))],
+  NL("De raderkoppeling smeed je bij de leermeester van Smeden in Vadswatt (Smeden 56)."),
+  [("npc", NL("Hij past. Hij PAST! Oh, pardon. Psst. Hij past.")),
+   ("npc", NL("Nu kan de tram weer naar boven, naar het perron. Kom, op naar Het Raderstation. Als hij gaat rijden mag je best een beetje "
+              "juichen. Heel zachtjes. Of een heel klein beetje hard."))],
+  xp=9500, munten=16000, lv=64, na=["z7_hq02a_vadskoper"])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------

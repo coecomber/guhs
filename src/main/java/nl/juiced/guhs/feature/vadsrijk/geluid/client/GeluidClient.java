@@ -50,6 +50,13 @@ public final class GeluidClient {
                 GebiedSfeerSpeler.stop();
             }
             case "nu" -> GeluidSpeler.nu();
+            case "z7licht" -> {   // Z7-ambacht: how lit Vadswatt is for this player (Z7Klank)
+                try {
+                    nl.juiced.guhs.feature.vadsrijk.stadsmuziek.client.StadsMuziekSpeler.vadswattLicht = Integer.parseInt(naam);
+                } catch (NumberFormatException ignored) {
+                    // (a newer server)
+                }
+            }
             case "info" -> GeluidSpeler.info();
             // U-AUDIO2
             case "fase" -> {

@@ -32,7 +32,7 @@ final class Babbels {
     static MutableComponent kletsregel(Steden.Stad stad, RandomSource r) {
         int k = r.nextInt(20);
         if (k < 9) {
-            return regel("roddel.z" + Math.max(1, Math.min(6, stad.zone())), ROD, r);
+            return regel("roddel.z" + Math.max(1, Math.min(7, stad.zone())), ROD, r);
         }
         if (k < 16) {
             return regel("klets", KLETS, r);

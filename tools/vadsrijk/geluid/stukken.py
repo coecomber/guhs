@@ -520,4 +520,6 @@ def alle():
         l.append(("stinger", n, f, {"galm": 2.4, "rms": -21.0, "uitval": 0.4, "kwaliteit": 0.5}))
     import zijdeland   # U-Z6MUZIEK: zone 6, het Zijdeland (area + town themes, bosses with phases + fanfares, 2 stingers)
     l += zijdeland.alle()
+    import vadswatt   # Z7-ambacht: zone 7, Vadswatt (area + town themes silent/half/lit, bosses with phases + fanfares, 2 stingers)
+    l += vadswatt.alle()
     return l

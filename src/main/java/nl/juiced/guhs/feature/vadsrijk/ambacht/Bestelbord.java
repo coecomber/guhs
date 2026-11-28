@@ -127,6 +127,9 @@ public final class Bestelbord {
 
     /** 1.10.4: T6 orders only for players who have been in zone 6 (it may still be closed). */
     static java.util.function.Predicate<ServerPlayer> ZONE6 = p -> nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogste(p) >= 6;
+    /** Z7-ambacht: T7 orders only while T7 is open and for players who have been in zone 7. */
+    static java.util.function.Predicate<ServerPlayer> ZONE7 = p -> AmbachtXp.OPEN_TIER >= 7
+            && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogste(p) >= 7;
 
     /** The tier of an order: the material's, the dish's/potion's recipe tier, or the tier of its level (gather/make orders). */
     static int tier(Bestelling b) {
@@ -140,6 +143,13 @@ public final class Bestelbord {
                 return r.tier();
             }
         }
+        if (b.soort().equals("verzamel") || b.soort().equals("maak")) {   // Z7-ambacht: "verzamel_<a>_<t>" / "maak_<a>_<t>" name their tier
+            try {
+                return Integer.parseInt(b.id().substring(b.id().lastIndexOf('_') + 1));
+            } catch (NumberFormatException e) {
+                // (an older id)
+            }
+        }
         return AmbachtXp.tierVoor(b.level());
     }
 
@@ -151,7 +161,8 @@ public final class Bestelbord {
             int lv = AmbachtData.level(p, b.ambacht());
             Materialen.Materiaal m = b.soort().equals("breng") ? Materialen.ALLE.get(b.wat()) : null;
             boolean imker = geenKorf && m != null && m.soort() == NodeSoort.KORF;
-            if (lv >= b.level() && lv <= b.level() + BOVEN && !imker && (tier(b) < 6 || ZONE6.test(p))) {
+            int t = tier(b);
+            if (lv >= b.level() && lv <= b.level() + BOVEN && !imker && (t < 6 || ZONE6.test(p)) && (t < 7 || ZONE7.test(p))) {
                 l.add(b);
             }
         }

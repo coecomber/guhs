@@ -61,6 +61,10 @@ public final class Brouwsels {
         d("saffraan_vadsdrank", 6, 2900, 0, false);
         d("saffraan_energiedrank", 6, 0, 350, false);
         d("sterrenelixer", 6, 1400, 180, true);
+        // Z7-ambacht: zone 7 (T7, Vadswatt)
+        d("stoom_vadsdrank", 7, 3400, 0, false);
+        d("stoom_energiedrank", 7, 0, 400, false);
+        d("vonkelixer", 7, 1700, 220, true);
     }
 
     private Brouwsels() {

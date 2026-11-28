@@ -1,6 +1,6 @@
 """
 1.10.4 "Grondstoffen zie je nu echt": the real, shared gathering blocks of Het Vadsrijk (Java: feature/vadsrijk/ambacht/GrondstofBlok
-+ Grondstoffen). One block per spot kind (vr_grondstof_erts/hout/kruid/vis/duik; hives stay drawn stands), properties tier 1..6 (1.10.4: T6 =
++ Grondstoffen). One block per spot kind (vr_grondstof_erts/hout/kruid/vis/duik; hives stay drawn stands), properties tier 1..7 (Z7-ambacht: T7 = Vadswatt; 1.10.4: T6 =
 zone 6, Het Zijdeland, its own look), vol (full / empty) and waterlogged (fishing + dive spots; not in the variant keys).
 
 Looks per tier (full -> empty):
@@ -26,8 +26,8 @@ A = os.path.join(R, "assets", "guhs")
 TEX = os.path.join(A, "textures", "block", "vr_grondstof")
 T = "guhs:block/vr_grondstof/"
 
-ERTS = {1: "ijzererts_knuffel", 2: "diamanterts_knuffel", 3: "kopererts_knuffel", 4: "gouderts_knuffel", 5: None, 6: None}
-TIERS = 6
+ERTS = {1: "ijzererts_knuffel", 2: "diamanterts_knuffel", 3: "kopererts_knuffel", 4: "gouderts_knuffel", 5: None, 6: None, 7: None}
+TIERS = 7   # Z7-ambacht: T7 = zone 7, Vadswatt
 HOUT = {  # tier: (side, top (full), top (empty: the cut))
     1: ("minecraft:block/mushroom_stem", "minecraft:block/mushroom_block_inside", "minecraft:block/mushroom_block_inside"),
     2: ("minecraft:block/spruce_log", "minecraft:block/spruce_log_top", "minecraft:block/stripped_spruce_log_top"),
@@ -35,6 +35,7 @@ HOUT = {  # tier: (side, top (full), top (empty: the cut))
     4: ("minecraft:block/bamboo_block", "minecraft:block/bamboo_block_top", "minecraft:block/stripped_bamboo_block_top"),
     5: ("minecraft:block/pale_oak_log", "minecraft:block/pale_oak_log_top", "minecraft:block/stripped_pale_oak_log_top"),
     6: ("minecraft:block/jungle_log", "minecraft:block/jungle_log_top", "minecraft:block/stripped_jungle_log_top"),
+    7: ("minecraft:block/mangrove_log", "minecraft:block/mangrove_log_top", "minecraft:block/stripped_mangrove_log_top"),   # (the steam oak)
 }
 KRUID = {  # tier: (full vanilla model, empty vanilla model)
     1: ("minecraft:block/flowering_azalea", "minecraft:block/azalea"),
@@ -43,6 +44,7 @@ KRUID = {  # tier: (full vanilla model, empty vanilla model)
     4: ("minecraft:block/torchflower", "minecraft:block/torchflower_crop_stage1"),
     5: ("minecraft:block/lily_of_the_valley", "minecraft:block/dead_bush"),
     6: ("minecraft:block/orange_tulip", "minecraft:block/short_dry_grass"),
+    7: ("minecraft:block/allium", "minecraft:block/short_dry_grass"),   # (Z7-ambacht: roof mint with a pink bloom)
 }
 SOORTEN = ("erts", "hout", "kruid", "vis", "duik")
 
@@ -135,6 +137,19 @@ def sterrengoud(im):
     return uit
 
 
+def vadskoper(im):
+    """Z7-ambacht T7 Vadskoper: the iron vein as weathered green copper (verdigris) with warm copper glints and a pink spark."""
+    uit = im.copy()
+    for (x, y) in _erts_masker(im):
+        px = im.getpixel((x, y))
+        v = (px[0] + px[1] + px[2]) / 3 / 255
+        glans = (x * 3 + y * 5) % 7 == 0
+        vonk = (x * 11 + y * 13) % 29 == 0
+        c = (255, 140, 200) if vonk else (int(215 + 35 * v), int(130 + 50 * v), int(70 + 30 * v)) if glans else             (int(60 + 60 * v), int(150 + 70 * v), int(120 + 60 * v))
+        uit.putpixel((x, y), (*[min(255, k) for k in c], 255))
+    return uit
+
+
 def rimpels():
     """The fishing spot: two pale ripple rings on transparent (cutout)."""
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -199,7 +214,7 @@ def modellen():
     mod["vr_grondstof_vis_leeg"] = {"textures": {"particle": f"{T}rimpel"}, "elements": []}
     for s in SOORTEN:
         v = {}
-        for tier in range(1, 7):
+        for tier in range(1, TIERS + 1):
             tt = min(TIERS, tier)
             for vol in (True, False):
                 w = "vol" if vol else "leeg"
@@ -222,7 +237,7 @@ def texturen():
         if naam:
             bron = _png(naam)
         else:
-            bron = (sterrengoud if tier == 6 else hemelzilver)(_png("ijzererts_knuffel"))
+            bron = (vadskoper if tier == 7 else sterrengoud if tier == 6 else hemelzilver)(_png("ijzererts_knuffel"))
             tex[f"erts_t{tier}"] = bron
         # (T6: the vein mask comes from the iron ore it was painted on; the empty rock is rose sandstone)
         tex[f"erts_t{tier}_leeg"] = leeg_erts(_png("ijzererts_knuffel"), rozensteen(_png("knuffelsteen"))) if tier == 6 else leeg_erts(bron)

@@ -55,6 +55,8 @@ public final class StadsMuziekSpeler {
     private static int klok, wegSinds = -1, volgendeLiedOp, volgendGeluidOp;
     @Nullable
     private static ClientLevel vorigLevel;
+    /** Z7-ambacht: how lit Vadswatt is for this player (0 silent, 1 half, 2 lit), sent by the server (geluid.Z7Klank). */
+    public static volatile int vadswattLicht;
 
     private StadsMuziekSpeler() {
     }
@@ -71,7 +73,8 @@ public final class StadsMuziekSpeler {
         if (mc.level == null || p == null || !Vadsrijk.in(mc.level)) {
             return null;
         }
-        return StadsMuziek.stadOp(p.getX(), p.getY(), p.getZ());
+        String s = StadsMuziek.stadOp(p.getX(), p.getY(), p.getZ());
+        return StadsMuziek.VADSWATT.equals(s) ? StadsMuziek.vadswattStemming(vadswattLicht) : s;   // Z7-ambacht: the town's mood
     }
 
     /** Something else owns the music now: a boss fight or a cutscene. */

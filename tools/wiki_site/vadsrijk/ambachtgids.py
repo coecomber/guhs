@@ -24,7 +24,8 @@ from .pages import ESC, t, p, spoiler, zbadge
 P = "ambachten/index.html"
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
 POI_BESTANDEN = {1: "wereld/WereldPlekken.java", 2: "zone2/wereld/Z2WereldPlekken.java", 3: "zone3/wereld/Z3WereldPlekken.java",
-                 4: "zone4/wereld/Z4WereldPlekken.java", 5: "zone5/wereld/Z5WereldPlekken.java", 6: "zone6/wereld/Z6WereldPlekken.java"}
+                 4: "zone4/wereld/Z4WereldPlekken.java", 5: "zone5/wereld/Z5WereldPlekken.java", 6: "zone6/wereld/Z6WereldPlekken.java",
+                 7: "zone7/wereld/Z7WereldPlekken.java"}   # Z7-ambacht
 PLEKKEN_JSON = os.path.join("docs", "wiki", "vadsrijk_ambacht_plekken.json")
 AMBACHTEN = [("verzamelen", "Gathering", "Verzamelen"), ("vissen", "Fishing", "Vissen"), ("smeden", "Smithing", "Smeden"), ("koken", "Cooking", "Koken")]
 AMB_EN = {a: en for a, en, _ in AMBACHTEN}
@@ -198,6 +199,12 @@ class Bron:
         mk = re.search(r'KORF_GROEP = "(\w+)", KORF_POI = "(\w+)"', z6)
         if mk:
             voeg(mk[1], 6, mk[2], "KORF", t6, 4, 36, honing=(re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1])
+        z7 = _java(self.root, "ambacht/Zone7Haken.java")   # Z7-ambacht: T7 (Vadswatt)
+        t7 = _num(z7, "TIER", 7)
+        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+)\)', z7):
+            voeg(m[1], 7, m[3], m[2], t7, int(m[4]), int(m[5]))
+        for m in re.finditer(r'"(z7_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)"\}', z7):
+            voeg(m[1], 7, m[2], "KORF", t7, 4, 36, honing=m[3])
         gd = _java(self.root, "grotten/GrotData.java")
         for m in re.finditer(r'new Amb\("(\w+)", "(\w+)", (\d), "(\w+)", (\d), (\d+), (\d+), "\w+"\)', gd):
             voeg(f"grot_{m[1]}_{m[2][m[2].rfind('amb'):]}", int(m[3]), m[2], m[4], int(m[5]), int(m[6]), int(m[7]), bron="grot")

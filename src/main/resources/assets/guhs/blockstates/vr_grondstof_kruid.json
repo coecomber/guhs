@@ -35,6 +35,12 @@
     },
     "tier=6,vol=false": {
       "model": "minecraft:block/short_dry_grass"
+    },
+    "tier=7,vol=true": {
+      "model": "minecraft:block/allium"
+    },
+    "tier=7,vol=false": {
+      "model": "minecraft:block/short_dry_grass"
     }
   }
 }

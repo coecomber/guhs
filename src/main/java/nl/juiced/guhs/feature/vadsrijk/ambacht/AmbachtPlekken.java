@@ -284,7 +284,7 @@ public final class AmbachtPlekken {
         WERKPLAATSEN.add(new Werkplaats(npc, zone, poi, a));
     }
 
-    /** A POI of zone 1..6 (null: not in this map). */
+    /** A POI of zone 1..7 (null: not in this map). */
     @Nullable
     public static BlockPos plek(int zone, String id) {
         if (id.startsWith("grot_")) {
@@ -297,6 +297,7 @@ public final class AmbachtPlekken {
             case 4 -> nl.juiced.guhs.feature.vadsrijk.zone4.wereld.Z4WereldPlekken.plek(id);   // T-INT
             case 5 -> nl.juiced.guhs.feature.vadsrijk.zone5.wereld.Z5WereldPlekken.plek(id);   // U-AMBACHT2
             case 6 -> nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.plek(id);   // 1.10.4: T6 (Zone6Haken)
+            case 7 -> nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.plek(id);   // Z7-ambacht: T7 (Zone7Haken)
             default -> null;
         };
     }

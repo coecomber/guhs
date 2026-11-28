@@ -93,6 +93,8 @@ public final class Recepten {
             HONING4 = List.of("lampionhoning", "duinhoning"), HONING5 = List.of("wolkenhoning", "hemelhoning");
     /** 1.10.4: the zone-6 fish (T6, Het Zijdeland). */
     static final List<String> VIS6 = List.of("oasekarper", "sterrenschubvis", "zandaal");
+    /** Z7-ambacht: the zone-7 fish and honey (T7, Vadswatt). */
+    static final List<String> VIS7 = List.of("koperbaars", "gloeipaling", "stoommeerval"), HONING7 = List.of("dakhoning", "molenhoning");
     /**
      * 1.10.4: the jewellery Smeden makes (Maatwerk + Meesterwerk). Per tier: ring = 5 ore + 1 wood, ketting = 4 ore + 2 fibre, oorbel =
      * 4 ore + 1 herb, armband = 3 ore + 2 wood + 1 fibre (from the tier's level + 0..3); Meesterwerk = 4 ore + glinstergruis + the core
@@ -100,7 +102,7 @@ public final class Recepten {
      */
     public static final List<String> SIERADEN = List.of("ring", "ketting", "oorbel", "armband");
     /** 1.10.4: the Smeden level of each tier's Meesterwerk (and boss core from splinters); index = tier (the recipe lines match). */
-    public static final int[] MEESTER_LEVEL = {0, 8, 18, 28, 37, 46, 54};
+    public static final int[] MEESTER_LEVEL = {0, 8, 18, 28, 37, 46, 54, 64};
     /** 1.10.4: the removed Maatwerk gear (no recipes any more; items and base types stay registered so nothing breaks). */
     public static final List<String> GESCHRAPT = List.of("zwaard", "boog", "staf", "helm", "borstplaat", "broek", "schoentjes");
     /**
@@ -206,6 +208,17 @@ public final class Recepten {
         r("meester_oorbel_t6", Ambacht.SMEDEN, 54, 6, "meester:oorbel", 1, i(4, "sterrengoud"), i(4, "glinstergruis"), i(2, "wierookhars"), i(1, "sterrenkern"));
         r("meester_armband_t6", Ambacht.SMEDEN, 54, 6, "meester:armband", 1, i(4, "sterrengoud"), i(4, "glinstergruis"), i(2, "wierookhars"), i(1, "sterrenkern"));
         r("kern_sterren", Ambacht.SMEDEN, 54, 6, "kern:sterrenkern", 1, i(5, "kernsplinter"));
+        // Z7-ambacht: T7 (zone 7, Vadswatt): vadskoper + steam-oak / polishing cotton / roof mint; Meesterwerk with grease resin
+        // (made only at the zone-7 teachers in Vadswatt: Werkplaats.magHier)
+        r("ring_t7", Ambacht.SMEDEN, 56, 7, "sieraad:ring", 1, i(5, "vadskoper"), i(1, "stoomeikhout"));
+        r("ketting_t7", Ambacht.SMEDEN, 57, 7, "sieraad:ketting", 1, i(4, "vadskoper"), i(2, "poetskatoen"));
+        r("oorbel_t7", Ambacht.SMEDEN, 58, 7, "sieraad:oorbel", 1, i(4, "vadskoper"), i(1, "dakmunt"));
+        r("armband_t7", Ambacht.SMEDEN, 59, 7, "sieraad:armband", 1, i(3, "vadskoper"), i(2, "stoomeikhout"), i(1, "poetskatoen"));
+        r("meester_ring_t7", Ambacht.SMEDEN, 64, 7, "meester:ring", 1, i(4, "vadskoper"), i(4, "glinstergruis"), i(2, "smeerhars"), i(1, "raderkern"));
+        r("meester_ketting_t7", Ambacht.SMEDEN, 64, 7, "meester:ketting", 1, i(4, "vadskoper"), i(4, "glinstergruis"), i(2, "smeerhars"), i(1, "raderkern"));
+        r("meester_oorbel_t7", Ambacht.SMEDEN, 64, 7, "meester:oorbel", 1, i(4, "vadskoper"), i(4, "glinstergruis"), i(2, "smeerhars"), i(1, "raderkern"));
+        r("meester_armband_t7", Ambacht.SMEDEN, 64, 7, "meester:armband", 1, i(4, "vadskoper"), i(4, "glinstergruis"), i(2, "smeerhars"), i(1, "raderkern"));
+        r("kern_rader", Ambacht.SMEDEN, 64, 7, "kern:raderkern", 1, i(5, "kernsplinter"));
         // cosmetics and deco that go home by the Post (what the old smidse and naaiatelier made)
         r("post_kokschort", Ambacht.SMEDEN, 3, 1, "post:kokschort", 1, i(5, "pluiskatoen"));
         r("post_mijnhelm", Ambacht.SMEDEN, 7, 1, "post:mijnhelm", 1, i(4, "pluisijzer"), i(1, "glinstergruis"));
@@ -240,6 +253,13 @@ public final class Recepten {
         r("saffraan_energiedrank", Ambacht.KOKEN, 51, 6, "drank:saffraan_energiedrank", 2, i(1, "saffraan"), i(1, VIS6));
         r("sterrenfeestmaal", Ambacht.KOKEN, 54, 6, "eten:sterrenfeestmaal", 1, i(2, VIS6), i(2, "saffraanhoning"), i(2, "saffraan"), i(1, "dadelpalmhout"));
         r("sterrenelixer", Ambacht.KOKEN, 56, 6, "drank:sterrenelixer", 2, i(1, "koninginnengelei"), i(2, "saffraanhoning"), i(1, "wierookhars"));
+        // ---- Z7-ambacht: T7 (zone 7, Vadswatt) Koken: roof mint, the canal fish, steam-oak smoke (only at the zone-7 teachers) -------
+        r("dakmuntsoep", Ambacht.KOKEN, 56, 7, "eten:dakmuntsoep", 2, i(3, "dakmunt"), i(1, VIS7));
+        r("stoom_vadsdrank", Ambacht.KOKEN, 56, 7, "drank:stoom_vadsdrank", 2, i(2, "dakmunt"), i(1, HONING7));
+        r("ketelstoofpot", Ambacht.KOKEN, 59, 7, "eten:ketelstoofpot", 2, i(2, "stoommeerval"), i(1, "dakmunt"), i(1, "stoomeikhout"));
+        r("stoom_energiedrank", Ambacht.KOKEN, 59, 7, "drank:stoom_energiedrank", 2, i(1, "dakmunt"), i(1, VIS7));
+        r("raderfeestmaal", Ambacht.KOKEN, 62, 7, "eten:raderfeestmaal", 1, i(2, VIS7), i(2, HONING7), i(2, "dakmunt"), i(1, "stoomeikhout"));
+        r("vonkelixer", Ambacht.KOKEN, 64, 7, "drank:vonkelixer", 2, i(1, "koninginnengelei"), i(2, HONING7), i(1, "smeerhars"));
     }
 
     private Recepten() {
