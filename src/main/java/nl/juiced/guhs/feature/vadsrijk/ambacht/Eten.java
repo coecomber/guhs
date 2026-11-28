@@ -84,6 +84,13 @@ public final class Eten {
         g("dakmuntsoep", 7, Stats.van(Stat.HEALKRACHT, 11, Stat.WIJSHEID, 22, Stat.VADS, 480), 1, 0, 1, false);
         g("ketelstoofpot", 7, Stats.van(Stat.VERDEDIGING, 30, Stat.VADS, 520), 1, 0, 1, false);
         g("raderfeestmaal", 7, Stats.van(Stat.VADS, 420, Stat.KRACHT, 15, Stat.BEHENDIGHEID, 15, Stat.WIJSHEID, 15), 1, 0, 1, true);
+        // 1.11: the dishes of level 58-80: never stronger than the T7 row above (the same numbers, or a T4/T5 family's on a T7 dish)
+        g("koperbaarssoep", 7, Stats.van(Stat.VERDEDIGING, 24, Stat.VADS, 400), 1, 0, 1, false);
+        g("gloeipalingspies", 7, Stats.van(Stat.KRITIEK, 5, Stat.KRACHT, 12), 1, 0, 1, false);
+        g("machinistenhapje", 7, new Stats(), 1.15, 0.15, 1, false);
+        g("vonkbloemsalade", 7, Stats.van(Stat.HEALKRACHT, 11, Stat.WIJSHEID, 22, Stat.VADS, 480), 1, 0, 1, false);
+        g("ketelkarper", 7, Stats.van(Stat.VERDEDIGING, 30, Stat.VADS, 520), 1, 0, 1, false);
+        g("vonkenfeestmaal", 7, Stats.van(Stat.VADS, 420, Stat.KRACHT, 15, Stat.BEHENDIGHEID, 15, Stat.WIJSHEID, 15), 1, 0, 1, true);
     }
 
     private Eten() {

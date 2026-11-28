@@ -160,9 +160,10 @@ public class VadsrijkAmbachtVierGameTests {
         // recipes: every recipe within the cap, tiers line up with the new levels
         for (Recepten.Recept r : Recepten.ALLE.values()) {
             helper.assertTrue(r.ambacht() == Ambacht.SMEDEN || r.ambacht() == Ambacht.KOKEN, r.id() + ": a making ambacht");
-            // (Z7-ambacht: T7 only exists with zone 7 open, then the cap is 70; the other tiers on today's rules)
+            // (Z7-ambacht: T7 only exists with zone 7 open, then the cap is 80; the other tiers on today's rules)
             int top = r.tier() >= 7 ? AmbachtXp.CAP_ZONE7 : AmbachtXp.tierTop(r.tier());
-            helper.assertTrue(r.level() >= AmbachtXp.tierLevel(r.tier()) - 3 && r.level() <= top, r.id() + " lv " + r.level() + " in T" + r.tier());
+            int vanaf = AmbachtXp.tierLevel(r.tier()) - 3 - (r.tier() >= 6 && r.soort().equals("verhaal") ? 8 : 0);   // (1.11: the continent's story items)
+            helper.assertTrue(r.level() >= vanaf && r.level() <= top, r.id() + " lv " + r.level() + " in T" + r.tier());
         }
         // story steps and titles follow the new scale
         helper.assertTrue(AmbachtNpcs.VERHAAL_LEVELS[4] == 32 && HoogvadsGilde.LEVELS[0] == 40 && AmbachtBoek.LEERLING == 15 && AmbachtBoek.GEZEL == 32, "levels");

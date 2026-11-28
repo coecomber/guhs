@@ -65,6 +65,11 @@ public final class Brouwsels {
         d("stoom_vadsdrank", 7, 3400, 0, false);
         d("stoom_energiedrank", 7, 0, 400, false);
         d("vonkelixer", 7, 1700, 220, true);
+        // 1.11: the drinks of level 61-80: the T7 numbers with other ingredients
+        d("muntsiroop", 7, 0, 400, false);
+        d("vonkenthee", 7, 3400, 0, false);
+        d("koperlimonade", 7, 0, 400, false);
+        d("topelixer", 7, 1700, 220, true);
     }
 
     private Brouwsels() {

@@ -21,9 +21,9 @@ import nl.juiced.guhs.feature.vadsrijk.ambacht.NodeSoort;
  * only the hive stands are still drawn by the client ({@link PlekTekenaar}) and hit through their own box ({@link #bekeken}).
  */
 public final class ClientPlekken {
-    /** One spot as the server sent it. */
+    /** One spot as the server sent it ({@code nodig}: the level it asks; 1.11 {@code eigenLv}: its own level, shown instead of the tier). */
     public record Plek(String id, BlockPos pos, NodeSoort soort, int tier, boolean leeg, boolean zeldzaam, boolean lvOk, boolean eigen, int raten,
-            List<BlockPos> bloemen, String honing, int nodig, boolean echt) {
+            List<BlockPos> bloemen, String honing, int nodig, boolean echt, boolean eigenLv) {
         /** The ambacht that levels here (1.10.4: from the spot kind). */
         public Ambacht ambacht() {
             return soort.ambacht;
@@ -65,7 +65,8 @@ public final class ClientPlekken {
             int tier = e.getIntOr("tier", 1);
             l.add(new Plek(e.getStringOr("id", ""), BlockPos.of(e.getLongOr("pos", 0L)), a == null ? NodeSoort.ERTS : a, tier,
                     e.getBooleanOr("leeg", false), e.getBooleanOr("zeldzaam", false), e.getBooleanOr("lvOk", true), e.getBooleanOr("eigen", false),
-                    e.getIntOr("raten", 0), bl, e.getStringOr("honing", ""), e.getIntOr("nodig", AmbachtXp.tierLevel(tier)), e.getBooleanOr("echt", false)));
+                    e.getIntOr("raten", 0), bl, e.getStringOr("honing", ""), e.getIntOr("nodig", AmbachtXp.tierLevel(tier)), e.getBooleanOr("echt", false),
+                    e.getBooleanOr("eigenLv", false)));
         }
         PLEKKEN = List.copyOf(l);
         buff = d.getStringOr("buff", "");

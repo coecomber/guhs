@@ -64,8 +64,9 @@ public final class Imkeren {
     }
 
     /**
-     * The Verzamelen level a meadow of this tier needs. Hives start in zone 3 for everyone (A3), so the gates are one tier softer
-     * than the other spots': zone 3 = 1, zone 4 = 12 (T2), zone 5 = 22 (T3), zone 6 volgt = 32 (T4). (1.10.4: was 1/20/35/45.)
+     * The Verzamelen level a meadow of this tier needs when it has no level of its own ({@link AmbachtPlekken.Groep#level}: 1.11, the
+     * meadows of zones 6 and 7 and their no-man's-land have one). Hives start in zone 3 for everyone (A3), so the gates are two tiers
+     * softer than the other spots': zone 3 = 1, zone 4 = 12 (T2), zone 5 = 22 (T3). (1.10.4: was 1/20/35/45.)
      */
     public static int korfLevel(int tier) {
         return tier <= 3 ? 1 : AmbachtXp.tierLevel(tier - 2);
@@ -124,9 +125,9 @@ public final class Imkeren {
     /** A click on a hive stand (see class doc). */
     static String klik(ServerPlayer p, Spot s, int score) {
         int lv = AmbachtData.level(p, Ambacht.VERZAMELEN);
-        if (!eigen(p, s) && lv < korfLevel(s.groep().tier())) {
+        if (!eigen(p, s) && lv < s.groep().level()) {
             p.sendOverlayMessage(Component.translatable("vadsrijk.ambacht.oogst.te_laag", Component.translatable(Ambacht.VERZAMELEN.naamKey()),
-                    korfLevel(s.groep().tier())).withStyle(ChatFormatting.RED));
+                    s.groep().level()).withStyle(ChatFormatting.RED));
             return "vadsrijk.ambacht.oogst.te_laag";
         }
         if (!eigen(p, s)) {
@@ -170,6 +171,7 @@ public final class Imkeren {
                     .withStyle(ChatFormatting.AQUA));
         }
         zet(p, s, 0);
+        Meesterproeven.korf(p, s.groep(), raten);   // 1.11: the mastery trials
         double xp = AmbachtXp.verzamel(AmbachtXp.tierVoor(lv), lv) * raten * (1 + 0.1 * q);
         AmbachtData.geefXp(p, Ambacht.VERZAMELEN, Math.round(xp), true);
         AmbachtData.voegToe(p, "plekken", s.groep().id());
@@ -313,7 +315,7 @@ public final class Imkeren {
         CompoundTag alle = korven(p);
         int zone = nieuw.groep().zone();
         if (!aangeboden || nieuw.groep().soort() != NodeSoort.KORF || eigen(p, nieuw) || !alle.contains(wegId) || zoneVan(alle, wegId) != zone
-                || inZone(p, zone) < PER_ZONE || AmbachtData.level(p, Ambacht.VERZAMELEN) < korfLevel(nieuw.groep().tier())) {
+                || inZone(p, zone) < PER_ZONE || AmbachtData.level(p, Ambacht.VERZAMELEN) < nieuw.groep().level()) {
             p.sendOverlayMessage(Component.translatable(K_WISSEL + "kan_niet").withStyle(ChatFormatting.RED));
             return K_WISSEL + "kan_niet";
         }

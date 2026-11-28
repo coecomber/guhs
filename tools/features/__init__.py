@@ -359,6 +359,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             # 1.10.4: T6 in Het Zijdeland (zone-6 gathering, T6 jewellery/Koken) + the islet's klaverhoning (after t_ambacht + u_ambacht2)
             'vadsrijk_ambacht_t6',
             'vadsrijk_ambacht_t7',   # Z7-ambacht: T7 in Vadswatt (zone-7 gathering, T7 jewellery/Koken, Raderkern; after t6)
+            'vadsrijk_ambacht_80',   # 1.11: per-spot levels on the continent, top materials, recipes to level 80, Meesterproeven (after t7)
             # 1.10.10 Guhwinter: kern (pepernoot, tags, texts; Java: feature/guhwinter; API: guhs_winter/CONTRACT.md), then the slices (append only)
             'guhwinter_kern',
             'guhwinter_hoentjes',   # the waterhoentje + alpine hoentje (feature/guhwinter/hoentjes)

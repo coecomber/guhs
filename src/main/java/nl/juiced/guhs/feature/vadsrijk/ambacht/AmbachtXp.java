@@ -10,20 +10,20 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
  *   <li>same shape as combat ({@code 40 + 25 lv^1.6}), own scale {@link #SCHAAL} 0.33 (3x faster than 1.10.3); cap {@link #CAP} 60;</li>
  *   <li>a gathering action gives a fixed amount per resource tier ({@link #VERZAMEL}): 1 -> 10 is ~40 harvests, 1 -> 20 ~250
  *   (30-40 min). Far above the tier ({@link #TE_HOOG} levels over its top) it gives half: you rise fastest on your own tier;</li>
- *   <li>tiers by level ({@link #TIER_MIN}): T1 1, T2 12, T3 22, T4 32, T5 40, T6 48 (zone 6);</li>
+ *   <li>tiers by level ({@link #TIER_MIN}): T1 1, T2 12, T3 22, T4 32, T5 40, T6 48 (zone 6), T7 56 (zone 7);</li>
+ *   <li>1.11: on the continent (zones 6, 7 and their no-man's-land) every spot group has its OWN level ({@link AmbachtPlekken#level}),
+ *   40-80, and its xp follows that level ({@link #plekXp}); zones 1-5 stay on the tier amounts;</li>
  *   <li>generic (main-level) xp: a little, ~20 % of what fighting gives in the same time ({@link #generiek});</li>
  *   <li>Uitgerust (rested): offline you build up to 2 h of double ambacht-xp (1 s per 6 s offline); every action uses 7 s.</li>
  * </ul>
  */
 public final class AmbachtXp {
-    /** The level cap (1.10.4: stays 60, also with zone 6's tier: T6 starts at 48; Z7: 70 while zone 7 is open, {@link #zones}). */
+    /** The level cap: 60 while zone 7 is closed (1.10.4: T6 does not raise it), 80 while zone 7 is open ({@link #zones}). */
     public static volatile int CAP = 60;
-    /** The cap per zone that is in the game (index = zone): the cap is the one of the highest zone that exists. */
-    public static final int[] CAP_PER_ZONE = {0, 30, 40, 50, 55, 60, 60, 70};
-    /** Zone 6 volgt: the cap once zone 6's tier is switched on (1.10.4: the cap stays 60). */
+    /** The cap while zone 7 is closed (also with zone 6's tier on). */
     public static final int CAP_ZONE6 = 60;
-    /** Z7-ambacht: the cap while zone 7 (Vadswatt, T7) is open ({@code openZones >= 7}). */
-    public static final int CAP_ZONE7 = 70;
+    /** 1.11: the cap while zone 7 (Vadswatt) is open ({@code openZones >= 7}; was 70). */
+    public static final int CAP_ZONE7 = 80;
     /** The highest tier that exists (Z7-ambacht: T7 = zone 7, Vadswatt: {@link Zone7Haken}; it only counts while zone 7 is open). */
     public static final int MAX_TIER = 7;
     /**
@@ -41,6 +41,16 @@ public final class AmbachtXp {
      * Hoogvads), T6 48 (zone 6, Het Zijdeland; 1.10.4), T7 56 (zone 7, Vadswatt). Was 1 / 20 / 35 / 50 / 55 (1.10.3).
      */
     public static final int[] TIER_MIN = {0, 1, 12, 22, 32, 40, 48, 56};
+    /**
+     * 1.11: the xp of one harvest by the level of the SPOT ({@link #plekXp}): straight lines between these points, the tier amounts
+     * ({@link #VERZAMEL}) at the tier starts; above 56 it rises on so a level keeps taking ~40-45 harvests up to the cap 80.
+     */
+    public static final int[] PLEK_LEVEL = {1, 12, 22, 32, 40, 48, 56, 64, 72, 80};
+    public static final int[] PLEK_XP = {30, 52, 62, 75, 90, 105, 140, 158, 178, 200};
+    /** 1.11: a spot with its own level gives half xp this many levels above it (a tier band, ~9 levels, + {@link #TE_HOOG}). */
+    public static final int PLEK_TE_HOOG = 14;
+    /** 1.11: from this spot level on a harvest gives one more, and one more per this many levels ({@link #plekExtra}). */
+    public static final int PLEK_EXTRA_VANAF = 56, PLEK_EXTRA_PER = 12;
     /** 1.10.4: half xp this many levels above a tier's top (tiers are ~10 levels wide now; was 8 on 15-level tiers). */
     public static final int TE_HOOG = 5;
     /** Generic xp per action: this part of a generic level (fighting: ~1/22 of a level a minute; 20 % of that over ~8 actions). */
@@ -52,7 +62,7 @@ public final class AmbachtXp {
     }
 
     /**
-     * Z7-ambacht: follow the zone gate: zone 7 open ({@code openZones >= 7}) = T7 open + cap 70, else T6 + cap 60 (live today).
+     * Z7-ambacht: follow the zone gate: zone 7 open ({@code openZones >= 7}) = T7 open + cap 80, else T6 + cap 60 (live today).
      * Returns true when something changed.
      */
     public static boolean zones(int openZones) {
@@ -125,6 +135,32 @@ public final class AmbachtXp {
         int t = Math.max(1, Math.min(VERZAMEL.length - 1, tier));
         int xp = VERZAMEL[t];
         return teHoog(t, level) ? xp / 2 : xp;
+    }
+
+    /** 1.11: the full xp of one harvest at a spot of this level (see {@link #PLEK_LEVEL}). */
+    public static int plekXp(int plekLevel) {
+        int n = PLEK_LEVEL.length;
+        if (plekLevel <= PLEK_LEVEL[0]) {
+            return PLEK_XP[0];
+        }
+        for (int i = 1; i < n; i++) {
+            if (plekLevel <= PLEK_LEVEL[i]) {
+                double f = (plekLevel - PLEK_LEVEL[i - 1]) / (double) (PLEK_LEVEL[i] - PLEK_LEVEL[i - 1]);
+                return (int) Math.round(PLEK_XP[i - 1] + f * (PLEK_XP[i] - PLEK_XP[i - 1]));
+            }
+        }
+        return PLEK_XP[n - 1];
+    }
+
+    /** 1.11: xp of one harvest at a spot with its own level, for a player of this ambacht level (half far above the spot). */
+    public static int verzamelPlek(int plekLevel, int level) {
+        int xp = plekXp(plekLevel);
+        return level > plekLevel + PLEK_TE_HOOG ? xp / 2 : xp;
+    }
+
+    /** 1.11: the extra yield of a hard spot: 0 below {@link #PLEK_EXTRA_VANAF} + {@link #PLEK_EXTRA_PER} (68), 1 to 79, 2 at 80. */
+    public static int plekExtra(int plekLevel) {
+        return Math.max(0, plekLevel - PLEK_EXTRA_VANAF) / PLEK_EXTRA_PER;
     }
 
     /**

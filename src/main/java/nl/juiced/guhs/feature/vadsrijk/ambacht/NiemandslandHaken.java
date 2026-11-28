@@ -34,26 +34,26 @@ public final class NiemandslandHaken {
         PLEKKEN.put("nl_amb_bosrand", new BlockPos(4096, 66, -1568));   // the first trees before Vadswatt's fields
     }
 
-    /** One group: id, kind, POI, spots, radius, the zone it counts for (6 or 7). */
-    public record Plek(String id, NodeSoort soort, String poi, int aantal, int straal, int zone) {
+    /** One group: id, kind, POI, spots, radius, the zone it counts for (6 or 7), its own level (1.11). */
+    public record Plek(String id, NodeSoort soort, String poi, int aantal, int straal, int zone, int level) {
     }
 
     public static final List<Plek> GROEPEN = List.of(
             // fishing in De Vadsstroom
-            new Plek("nl_vis_vissersplek", NodeSoort.VIS, "nl_vissersplek_stek", 5, 28, 7),
-            new Plek("nl_vis_brug", NodeSoort.VIS, "nl_brugwachter", 5, 28, 6),
-            new Plek("nl_vis_rivierbocht", NodeSoort.VIS, "nl_amb_rivierbocht", 4, 24, 7),
-            new Plek("nl_vis_kar", NodeSoort.VIS, "nl_amb_karoever", 4, 28, 7),
+            new Plek("nl_vis_vissersplek", NodeSoort.VIS, "nl_vissersplek_stek", 5, 28, 7, 61),
+            new Plek("nl_vis_brug", NodeSoort.VIS, "nl_brugwachter", 5, 28, 6, 55),
+            new Plek("nl_vis_rivierbocht", NodeSoort.VIS, "nl_amb_rivierbocht", 4, 24, 7, 70),
+            new Plek("nl_vis_kar", NodeSoort.VIS, "nl_amb_karoever", 4, 28, 7, 73),
             // gathering along the roads
-            new Plek("nl_pluk_bloemenweide", NodeSoort.KRUID, "nl_bloemenweide", 5, 28, 7),
-            new Plek("nl_pluk_uitkijk", NodeSoort.KRUID, "nl_uitkijktoren", 5, 28, 6),
-            new Plek("nl_hout_bosrand", NodeSoort.HOUT, "nl_amb_bosrand", 4, 32, 7),
+            new Plek("nl_pluk_bloemenweide", NodeSoort.KRUID, "nl_bloemenweide", 5, 28, 7, 68),
+            new Plek("nl_pluk_uitkijk", NodeSoort.KRUID, "nl_uitkijktoren", 5, 28, 6, 58),
+            new Plek("nl_hout_bosrand", NodeSoort.HOUT, "nl_amb_bosrand", 4, 32, 7, 70),
             // (copper/star-gold veins in the hill round the lookout tower; NOT near the hidden paradise tunnel at ~4447, -1399)
-            new Plek("nl_mijn_steenheuvel", NodeSoort.ERTS, "nl_uitkijktoren", 5, 24, 6));
-    /** The bee meadows: group id -> {POI, zone}; the honey is the zone's. */
+            new Plek("nl_mijn_steenheuvel", NodeSoort.ERTS, "nl_uitkijktoren", 5, 24, 6, 66));
+    /** The bee meadows: group id -> {POI, zone, own level (1.11)}; the honey is the zone's. */
     public static final Map<String, String[]> KORVEN = Map.of(
-            "nl_korf_bloemenweide", new String[] {"nl_bloemenweide_bijenkorf", "7"},
-            "nl_korf_uitkijk", new String[] {"nl_uitkijktoren", "6"});
+            "nl_korf_bloemenweide", new String[] {"nl_bloemenweide_bijenkorf", "7", "60"},
+            "nl_korf_uitkijk", new String[] {"nl_uitkijktoren", "6", "48"});
 
     private static boolean klaar;
 
@@ -69,10 +69,12 @@ public final class NiemandslandHaken {
         for (Plek p : GROEPEN) {
             AmbachtPlekken.groep(p.id(), p.zone(), p.poi(), p.soort(), p.zone(), p.aantal(), p.straal(),
                     p.soort() == NodeSoort.ERTS ? AmbachtPlekken.Zoek.KOPER : p.soort().zoek, AmbachtPlekken.LEEG_MIN, AmbachtPlekken.LEEG_MAX);
+            AmbachtPlekken.zetLevel(p.id(), p.level());
         }
         KORVEN.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
             int zone = Integer.parseInt(e.getValue()[1]);
             AmbachtPlekken.korfGroep(e.getKey(), zone, e.getValue()[0], zone, zone == 7 ? "molenhoning" : Zone6Haken.HONING, 4, 32);
+            AmbachtPlekken.zetLevel(e.getKey(), Integer.parseInt(e.getValue()[2]));
         });
     }
 

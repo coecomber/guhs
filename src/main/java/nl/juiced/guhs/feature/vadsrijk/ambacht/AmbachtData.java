@@ -177,10 +177,15 @@ public final class AmbachtData {
         return xp;
     }
 
+    /**
+     * Sets the xp, never above the cap. 1.11: what a player already has above the cap is KEPT (the cap follows the zone gate: 80 with
+     * zone 7 open, 60 without, and at server start before the first zone check): it just cannot grow.
+     */
     public static void zetXp(Player p, Ambacht a, long xp) {
         CompoundTag t = tag(p);
         CompoundTag x = t.getCompoundOrEmpty("xp").copy();
-        x.putLong(a.id, Math.max(0, Math.min(AmbachtXp.totaalVoor(AmbachtXp.CAP), xp)));
+        long grens = Math.max(AmbachtXp.totaalVoor(AmbachtXp.CAP), x.getLongOr(a.id, 0L));
+        x.putLong(a.id, Math.max(0, Math.min(grens, xp)));
         t.put("xp", x);
     }
 
@@ -227,6 +232,10 @@ public final class AmbachtData {
         if (na > voor) {
             p.sendSystemMessage(Component.translatable("vadsrijk.ambacht.level_op", Component.translatable(a.naamKey()), na).withStyle(ChatFormatting.GOLD));
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.3f);
+            Component nieuw = Ontgrendel.regel(p, a, voor, na);   // 1.11: what this level opens
+            if (nieuw != null) {
+                p.sendSystemMessage(nieuw);
+            }
             for (LevelOp l : LEVEL_OP) {
                 l.op(p, a, na);
             }

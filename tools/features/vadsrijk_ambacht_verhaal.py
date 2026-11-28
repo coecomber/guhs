@@ -594,9 +594,9 @@ Q("z5_hq08b_dekentje", "z5_hq08a_wolkenwol", "z5_koningin",
 Q("z6_hq07a_zijde", "z6_hq04_sultane", "z6_twinkel",
   ("Draad voor sterrenzijde", "Thread for star silk"),
   ("Het Sterrenkompas van de oude Sterrenguhs draait alleen aan een koord van sterrenzijde. Sterrenkijker Twinkel weet dat je dat spint "
-   "van zijdedraad uit de moerbeibomen van De Palmenkloven, met een draadje sterrengoud uit De Zingende Zoutgrot (Verzamelen niveau 48).",
+   "van zijdedraad uit de moerbeibomen van De Palmenkloven, met een draadje sterrengoud uit De Zingende Zoutgrot (Verzamelen niveau 40).",
    "The Star Compass of the old Star Guhs only turns on a cord of star silk. Stargazer Twinkle knows you spin that from silk thread from "
-   "the mulberry trees of the Palm Gorges, with a thread of star gold from the Singing Salt Cave (Gathering level 48)."),
+   "the mulberry trees of the Palm Gorges, with a thread of star gold from the Singing Salt Cave (Gathering level 40)."),
   [D("verzamel", "guhs:vr_amb_zijdedraad", 3, "Pluk 3 zijdedraad bij de moerbeibomen in De Palmenkloven",
      "Pick 3 silk thread by the mulberry trees in the Palm Gorges", bron="houd", plek="poi:amb_z6_zijde"),
    D("verzamel", "guhs:vr_amb_sterrengoud", 2, "Tik 2 sterrengoud in De Zingende Zoutgrot", "Tap 2 star gold in the Singing Salt Cave",
@@ -610,8 +610,8 @@ Q("z6_hq07a_zijde", "z6_hq04_sultane", "z6_twinkel",
             "gaat een draadje sterrengoud uit De Zingende Zoutgrot doorheen. Dan glinstert het als de nacht.",
             "You make it. The silkworms in the mulberry trees of the Palm Gorges spin the softest thread of the Silklands. A thread of "
             "star gold from the Singing Salt Cave goes through it. Then it glitters like the night."))],
-  ("Drie zijdedraad uit De Palmenkloven en twee sterrengoud uit De Zingende Zoutgrot (Verzamelen 48). Houd ze bij je.",
-   "Three silk thread from the Palm Gorges and two star gold from the Singing Salt Cave (Gathering 48). Keep them with you."),
+  ("Drie zijdedraad uit De Palmenkloven en twee sterrengoud uit De Zingende Zoutgrot (Verzamelen 40). Houd ze bij je.",
+   "Three silk thread from the Palm Gorges and two star gold from the Singing Salt Cave (Gathering 40). Keep them with you."),
   [("npc", ("Ja! Dat is het. Ik voel de sterren er al in kriebelen.", "Yes! That's it. I can already feel the stars tickling in it.")),
    ("npc", ("Nu nog smeden tot een koord. Dat doet de leermeester in de smidse van de Grote Bazaar. Die heeft de fijnste naalden van "
             "Saffraanpoort.",
@@ -622,17 +622,17 @@ Q("z6_hq07a_zijde", "z6_hq04_sultane", "z6_twinkel",
 Q("z6_hq07b_kompaskoord", "z6_hq07a_zijde", "z6_twinkel",
   ("Het kompaskoord", "The compass cord"),
   ("Smeed het sterrenzijden kompaskoord in de smidse van de Grote Bazaar in Saffraanpoort, bij Leermeester Smidguh Saffraan (Smeden "
-   "niveau 48). Breng het naar Sterrenkijker Twinkel.",
-   "Forge the star-silk compass cord in the smithy of the Grand Bazaar in Saffron Gate, at Mentor Smithguh Saffron (Smithing level 48). "
+   "niveau 40). Breng het naar Sterrenkijker Twinkel.",
+   "Forge the star-silk compass cord in the smithy of the Grand Bazaar in Saffron Gate, at Mentor Smithguh Saffron (Smithing level 40). "
    "Bring it to Stargazer Twinkle."),
-  [D("verzamel", "guhs:vr_amb_verhaal_kompaskoord", 1, "Smeed het kompaskoord in de smidse van de Grote Bazaar (Smeden 48)",
-     "Forge the compass cord in the smithy of the Grand Bazaar (Smithing 48)", plek="npc:z6_leermeester_smeden")],
-  [("npc", ("Kies 'Sterrenzijden kompaskoord' in de smidse van de bazaar. Smeden niveau 48, het is heel fijn werk. Adem niet te hard, "
+  [D("verzamel", "guhs:vr_amb_verhaal_kompaskoord", 1, "Smeed het kompaskoord in de smidse van de Grote Bazaar (Smeden 40)",
+     "Forge the compass cord in the smithy of the Grand Bazaar (Smithing 40)", plek="npc:z6_leermeester_smeden")],
+  [("npc", ("Kies 'Sterrenzijden kompaskoord' in de smidse van de bazaar. Smeden niveau 40, het is heel fijn werk. Adem niet te hard, "
             "dan waait het weg.",
-            "Choose 'Star-silk Compass Cord' in the bazaar smithy. Smithing level 48, it's very fine work. Don't breathe too hard, or it "
+            "Choose 'Star-silk Compass Cord' in the bazaar smithy. Smithing level 40, it's very fine work. Don't breathe too hard, or it "
             "blows away."))],
-  ("Het kompaskoord smeed je in de smidse van de Grote Bazaar in Saffraanpoort (Smeden 48).",
-   "You forge the compass cord in the smithy of the Grand Bazaar in Saffron Gate (Smithing 48)."),
+  ("Het kompaskoord smeed je in de smidse van de Grote Bazaar in Saffraanpoort (Smeden 40).",
+   "You forge the compass cord in the smithy of the Grand Bazaar in Saffron Gate (Smithing 40)."),
   [("npc", ("Het glinstert als de nacht. Precies zoals op de tekening. Nu kan het kompas weer draaien.",
             "It glitters like the night. Just like in the drawing. Now the compass can turn again.")),
    ("npc", ("Op naar De Verzonken Sterrenwacht. Daar wacht het kompas op zijn koord.", "On to the Sunken Observatory. The compass is waiting there for its cord."))],
@@ -650,7 +650,7 @@ Q("z7_hq02a_vadskoper", "z7_hq02_stille_bevel", "z7_tandje",
   NL("Koper voor de koppeling"),
   NL("De tram van Het Raderstation staat stil: in de stilte is de messing raderkoppeling van de aandrijving gebarsten. Hoofdingenieur "
      "Tandje fluistert dat je een nieuwe smeedt van vadskoper uit De Kopermijn, met smeerhars van de stoomeiken op het platteland "
-     "(Verzamelen niveau 56)."),
+     "(Verzamelen niveau 48)."),
   [D("verzamel", "guhs:vr_amb_vadskoper", 3, "Tik 3 vadskoper bij de ingang van De Kopermijn", "Tik 3 vadskoper bij de ingang van De Kopermijn",
      bron="houd", plek="poi:amb_z7_erts"),
    D("verzamel", "guhs:vr_amb_smeerhars", 2, "Hak 2 smeerhars bij de stoomeiken van de Wortelhoeve",
@@ -661,19 +661,19 @@ Q("z7_hq02a_vadskoper", "z7_hq02_stille_bevel", "z7_tandje",
    ("npc", NL("Lijmen? Een koppeling? Dan draait de tram rondjes om een theekopje. Nee, een nieuwe. Van vadskoper, het groene spul uit "
               "De Kopermijn. En smeerhars van de stoomeiken, anders piept hij. En piepen mag niet, zegt Wijsneus. Nog niet, njeg.")),
    ("npc", NL("Houd ze bij je. Ik teken intussen de tandjes. Op mijn tenen, natuurlijk."))],
-  NL("Drie vadskoper uit De Kopermijn en twee smeerhars van de stoomeiken (Verzamelen 56). Houd ze bij je."),
+  NL("Drie vadskoper uit De Kopermijn en twee smeerhars van de stoomeiken (Verzamelen 48). Houd ze bij je."),
   [("npc", NL("Oeh. Dat koper is nog warm van de berg. En die hars plakt precies goed. Vads.")),
    ("npc", NL("Nu nog smeden. De leermeester van Smeden in Vadswatt heeft een aambeeld dat zachtjes kan. Zachtjes slaan is ook slaan."))],
   xp=7500, munten=13000, lv=64, na=["z7_hq02_stille_bevel"], actie_klaar="start:z7_hq02b_raderkoppeling")
 
 Q("z7_hq02b_raderkoppeling", "z7_hq02a_vadskoper", "z7_tandje",
   NL("De raderkoppeling"),
-  NL("Smeed de messing raderkoppeling bij de leermeester van Smeden in Vadswatt (Smeden niveau 56). Breng hem naar Hoofdingenieur Tandje, "
+  NL("Smeed de messing raderkoppeling bij de leermeester van Smeden in Vadswatt (Smeden niveau 48). Breng hem naar Hoofdingenieur Tandje, "
      "dan kan de tram van Het Raderstation weer draaien."),
-  [D("verzamel", "guhs:vr_amb_verhaal_raderkoppeling", 1, "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 56)",
-     "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 56)", plek="npc:z7_leermeester_smeden")],
-  [("npc", NL("Kies 'Messing raderkoppeling' in de werkplaats. Smeden niveau 56: tandje voor tandje. Ik heet niet voor niets Tandje, njeg."))],
-  NL("De raderkoppeling smeed je bij de leermeester van Smeden in Vadswatt (Smeden 56)."),
+  [D("verzamel", "guhs:vr_amb_verhaal_raderkoppeling", 1, "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 48)",
+     "Smeed de raderkoppeling bij de leermeester van Smeden (Smeden 48)", plek="npc:z7_leermeester_smeden")],
+  [("npc", NL("Kies 'Messing raderkoppeling' in de werkplaats. Smeden niveau 48: tandje voor tandje. Ik heet niet voor niets Tandje, njeg."))],
+  NL("De raderkoppeling smeed je bij de leermeester van Smeden in Vadswatt (Smeden 48)."),
   [("npc", NL("Hij past. Hij PAST! Oh, pardon. Psst. Hij past.")),
    ("npc", NL("Nu kan de tram weer naar boven, naar het perron. Kom, op naar Het Raderstation. Als hij gaat rijden mag je best een beetje "
               "juichen. Heel zachtjes. Of een heel klein beetje hard."))],

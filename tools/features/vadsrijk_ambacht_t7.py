@@ -85,7 +85,7 @@ t(S + "tier.7", "tier 7")
 
 # ---- the zone-7 gathering groups (Zone7Haken.PLEKKEN + the bee meadows) -------------------------------------------------------------
 GROEPEN = {
-    "z7_mijn_kopermijn": "de eerste hal van De Kopermijn",
+    "z7_mijn_kopermijn": "de diepe hal van De Kopermijn",
     "z7_mijn_mijnkamer": "de groene kopervenen bij de ingang van De Kopermijn",
     "z7_mijn_weerheuvel": "de rotsen van de Weerheuvel",
     "z7_mijn_proefveld": "de kraters bij het zeppelinwrak op het proefveld",

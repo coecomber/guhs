@@ -167,7 +167,10 @@ public final class Werkplaats {
         for (ItemStack s : uit) {
             EcoUtil.geefOfBewaar(p, s);
         }
-        double xp = 0.7 * r.eenheden() * AmbachtXp.VERZAMEL[Math.max(1, Math.min(AmbachtXp.VERZAMEL.length - 1, r.tier()))] * aantal * (1 + 0.1 * q);
+        // (1.11: T7 recipes run to level 80: their xp follows the recipe's level, the tier amount at the tier's start)
+        int basis = r.tier() >= 7 ? AmbachtXp.plekXp(Math.max(AmbachtXp.tierLevel(7), r.level()))
+                : AmbachtXp.VERZAMEL[Math.max(1, Math.min(AmbachtXp.VERZAMEL.length - 1, r.tier()))];
+        double xp = 0.7 * r.eenheden() * basis * aantal * (1 + 0.1 * q);
         if (AmbachtXp.teHoog(r.tier(), lv)) {
             xp /= 2;
         }
@@ -175,6 +178,7 @@ public final class Werkplaats {
         AmbachtData.voegToe(p, "gemaakt", r.id());
         Bestelbord.gemaakt(p, r, r.aantal() * aantal);
         AmbachtVerhaal.gemaakt(p, r);   // 1.10.4: the story steps / Meester Knutsel's lesson listen
+        Meesterproeven.gemaakt(p, r, vads, massa ? 0 : q);   // 1.11: the mastery trials
         p.level().playSound(null, p.blockPosition(), r.soort().equals("post") && r.ambacht() == Ambacht.SMEDEN ? SoundEvents.WOOL_PLACE
                 : r.ambacht() == Ambacht.SMEDEN ? SoundEvents.ANVIL_USE : r.soort().equals("drank") || r.soort().equals("slijp") ? SoundEvents.BREWING_STAND_BREW
                 : SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.PLAYERS, 0.6f, 1.2f);

@@ -43,7 +43,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
  *   <li>The story: 5 steps per ambacht at ambacht level {@link #VERHAAL_LEVELS} (1.10.4: one chain per new ambacht, levels on the new
  *   tier scale; U-AMBACHT2: then more at Hoogvads' Ambachtsgilde,
  *   {@link HoogvadsGilde}); 3 pages each ({@code vadsrijk.ambacht.verhaal.<a>.<step>.<0-2>});
- *   rewards: munten + a bit of xp, and on the last step (lv 50) a keepsake for home by the Post (decoration only).</li>
+ *   rewards: munten + a bit of xp, and on the last step (lv 32) a keepsake for home by the Post (decoration only).</li>
  * </ul>
  */
 public final class AmbachtNpcs {
@@ -238,14 +238,14 @@ public final class AmbachtNpcs {
     static void waar(ServerPlayer p, @Nullable Entity spreker, Werkplaats w) {
         AmbachtPlekken.Groep beste = null;
         double bd = Double.MAX_VALUE;
-        int tier = AmbachtXp.tierVoor(AmbachtData.level(p, w.ambacht()));
+        int lv = AmbachtData.level(p, w.ambacht()), tier = AmbachtXp.tierVoor(lv);
         for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
             BlockPos a = g.anker();
-            boolean kan = AmbachtData.level(p, w.ambacht()) >= Verzamelen.nodig(g) && g.soort() != NodeSoort.KORF;   // (hives: the Gilde imker)
+            boolean kan = lv >= Verzamelen.nodig(g) && g.soort() != NodeSoort.KORF;   // (hives: the Gilde imker)
             if (g.ambacht() != w.ambacht() || a == null || !kan || !zoneBekend(p, g.zone())) {
                 continue;
             }
-            double d = a.distSqr(p.blockPosition()) - (g.tier() == tier ? 1e7 : 0);   // (your own tier first)
+            double d = a.distSqr(p.blockPosition()) - ((g.eigenLevel() ? g.level() >= lv - 10 : g.tier() == tier) ? 1e7 : 0);   // (your own tier first; 1.11: the continent by level)
             if (d < bd) {
                 bd = d;
                 beste = g;

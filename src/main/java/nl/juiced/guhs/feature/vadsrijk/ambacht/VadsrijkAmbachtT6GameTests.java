@@ -86,7 +86,7 @@ public class VadsrijkAmbachtT6GameTests {
         helper.succeed();
     }
 
-    /** A Verzamelen 48 player gathers T6 ore, wood, herbs and fish at the zone-6 groups; at 47 not. */
+    /** At a group's own level (1.11) a player gathers T6 ore, wood, herbs and fish at the zone-6 groups; a level below not. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void materialenTeHalen(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
@@ -96,9 +96,9 @@ public class VadsrijkAmbachtT6GameTests {
             Groep g = AmbachtPlekken.groep(id);
             Ambacht a = g.ambacht();
             Spot s = spot(helper, g, n++);
-            AmbachtData.zetLevel(p, a, 47);
-            helper.assertTrue(Verzamelen.doeOogst(p, sl, s, 1).equals("vadsrijk.ambacht.oogst.te_laag"), id + ": needs 48");
-            AmbachtData.zetLevel(p, a, 48);
+            AmbachtData.zetLevel(p, a, g.level() - 1);
+            helper.assertTrue(Verzamelen.doeOogst(p, sl, s, 1).equals("vadsrijk.ambacht.oogst.te_laag"), id + ": needs " + g.level());
+            AmbachtData.zetLevel(p, a, g.level());
             Verzamelen.LAATSTE.remove(p.getUUID());
             int voor = MateriaalTas.tel(p, x -> Materialen.van(x) != null && Materialen.van(x).tier() == 6 && Materialen.van(x).soort() == g.soort());
             String m = Verzamelen.doeOogst(p, sl, s, 2);
@@ -108,7 +108,7 @@ public class VadsrijkAmbachtT6GameTests {
         // the bee meadow of the Paradijstuin gives saffraanhoning
         Groep kg = AmbachtPlekken.groep(Zone6Haken.KORF_GROEP);
         Spot k = spot(helper, kg, n);
-        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, Imkeren.korfLevel(6));
+        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, kg.level());
         helper.assertTrue(Verzamelen.doeOogst(p, sl, k, 1).isEmpty() && Imkeren.eigen(p, k), "hive placed");
         Imkeren.vul(p, k);
         Verzamelen.doeOogst(p, sl, k, 2);
@@ -165,7 +165,7 @@ public class VadsrijkAmbachtT6GameTests {
             helper.assertTrue(d.plek().startsWith("poi:amb_z6_"), d.doel() + ": the tracker points into zone 6: " + d.plek());
         }
         Recepten.Recept koord = Recepten.van("kompaskoord");
-        helper.assertTrue(koord.tier() == 6 && koord.level() == 48 && koord.ambacht() == Ambacht.SMEDEN, "the cord: Smeden 48, T6");
+        helper.assertTrue(koord.tier() == 6 && koord.level() == 40 && koord.ambacht() == Ambacht.SMEDEN, "the cord: Smeden 40 (1.11), T6");
         helper.assertTrue(koord.in().stream().allMatch(i -> i.opties().stream().allMatch(o -> Materialen.ALLE.get(o).tier() == 6)), "from T6 materials");
         helper.assertTrue(Werkplaats.magHier("z6_leermeester_smeden", koord) && !Werkplaats.magHier("z5_leermeester_smeden", koord),
                 "made at the bazaar smidse of Saffraanpoort, not in Hoogvads any more");
