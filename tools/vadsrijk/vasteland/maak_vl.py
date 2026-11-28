@@ -243,6 +243,7 @@ def bouw(tx, tz, borden):
             if 0 <= a_ < n and 0 <= b_ < n and route[a_, b_] and hp[a_, b_] == hp[i, k] + 1:
                 return di, dk, f
         return None
+    platen = {}
     for i in range(1, n - 1):
         for k in range(1, n - 1):
             if not route[i, k] or buur(i, k, 1) is None:      # (8 neighbours: a diagonal walk also meets the half step)
@@ -259,8 +260,19 @@ def bouw(tx, tz, borden):
             s = P(f"{TRAP[mat]}[facing={o[2]},half=bottom,shape=straight]") if trap else SLAB[mat]
             if v[i - 1, r + 1, k - 1] == AIR:
                 v[i - 1, r + 1, k - 1] = s
+                if not trap:
+                    platen[(i, k)] = (r + 1, mat)
                 if v[i - 1, r, k - 1] == PAD:
                     v[i - 1, r, k - 1] = GROF
+    # [113-land] a slab one block below a neighbouring slab (in a bend two rises meet diagonally: B->Keizer 5978,-2473) becomes
+    # a stair facing that neighbour, so it is half + half again (the old hand fix, now in the generator)
+    for (i, k), (lv, mat) in platen.items():
+        for di, dk in BUUR8:
+            q = platen.get((i + di, k + dk))
+            if q is not None and q[0] == lv + 1:
+                f = "east" if abs(di) >= abs(dk) and di > 0 else "west" if abs(di) >= abs(dk) else "south" if dk > 0 else "north"
+                v[i - 1, lv, k - 1] = P(f"{TRAP[mat]}[facing={f},half=bottom,shape=straight]")
+                break
     # bridge railings, tunnel rails along the culvert, lights
     for i in range(1, n - 1):
         for k in range(1, n - 1):
@@ -450,6 +462,8 @@ def planten(v, c, X, Z):
         rand = 4 if zone[i, k] == 9 else 3
         if not (rand <= i < T - rand and rand <= k < T - rand):
             continue
+        if c["weg_d"][i, k] < c["weg_hw"][i, k] + 4.6:
+            continue                     # [113-land] (no canopy over a narrow trail / the goat path: headroom)
         g = int(h[i, k])
         buren = h[max(i - 1, 0):i + 2, max(k - 1, 0):k + 2]
         if buren.max() - buren.min() > 1:

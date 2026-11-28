@@ -123,7 +123,10 @@ def holle_naden(w62):
             xb, zb = xa, za + 1
         ha, vaa, wa = A
         hb, vab, wb = B
-        er = (ha > -9999) & (hb > -9999)
+        er = (ha > -9999) & (hb > -9999) & (ha >= 0) & (hb >= 0)
+        # (a bridge over water: its deck/piers are no ground; skip a water column next to a high one = a bridge or a sea cliff
+        # far above the water)
+        er &= ~((wa & (hb > 70)) | (wb & (ha > 70)))
         gat_a = np.where(er & (ha > hb + 1), vaa - (hb.astype(np.int32) + 1), 0)
         gat_b = np.where(er & (hb > ha + 1), vab - (ha.astype(np.int32) + 1), 0)
         gat = np.maximum(np.maximum(gat_a, gat_b), 0)
@@ -192,12 +195,16 @@ def main():
     # 1. holes
     lijst = PL.tegels()
     gaten = 0
+    waar = []
     for tx, tz in lijst:
         sx, sz = tx * T - X0, tz * T - Z0
         if 0 <= sx < W and 0 <= sz < H:
             blok = top[sx:sx + T, sz:sz + T]
-            gaten += int(((blok < 0) & ~w62[sx:sx + T, sz:sz + T]).sum())
-    r += ["## 1. Holes", "", f"- mainland tiles: {len(lijst)}; columns without any block (and no water): **{gaten}**", ""]
+            m = (blok < 0) & ~w62[sx:sx + T, sz:sz + T]
+            gaten += int(m.sum())
+            waar += [(int(a) + tx * T, int(b) + tz * T) for a, b in zip(*np.nonzero(m))][:3]
+    r += ["## 1. Holes", "", f"- mainland tiles: {len(lijst)}; columns without any block (and no water): **{gaten}**"
+          + (f" at {waar[:8]}" if waar else ""), ""]
     # 2. seams
     r += ["## 2. Seams (land columns, |top step| across an edge)", ""]
     for naam, (bx0, bz0, bx1, bz1) in (("zone 6", PL.Z6), ("zone 7", PL.Z7)):

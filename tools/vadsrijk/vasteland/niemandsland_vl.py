@@ -52,7 +52,7 @@ BRUGHUIS = (3896, -1361)
 
 # ---- level pads: (x, z, radius, shoulder, ground top y) ---------------------------------------------------------------------
 VLAKKEN = [
-    (3698, -1236, 9, 6, 64),                         # karavaanrust
+    (3696, -1236, 13, 6, 64),                        # karavaanrust (+ the tent and the wagon)
     (BRUGHUIS[0], BRUGHUIS[1], 6, 4, 65),            # brugwachtershuisje
     (3760, -1505, 5, 8, 65),                         # bloemenweide
     (TOREN[0], TOREN[1], 5, 4, 66),                  # uitkijktoren
@@ -293,11 +293,14 @@ def karavaanrust(B):
         B.zet(cx + dx, y + dy, cz - 5, "minecraft:barrel[facing=up,open=false]")
     B.zet(cx + 7, y, cz - 5, "minecraft:hay_block[axis=x]")
     bx, bz = POI["nl_karavaanrust_bultguh"][0], POI["nl_karavaanrust_bultguh"][2]
-    B.zet(bx + 2, y, bz - 2, "minecraft:spruce_fence")
-    B.zet(bx + 2, y + 1, bz - 2, "minecraft:spruce_fence")
-    B.zet(bx + 3, y, bz, "minecraft:water_cauldron[level=3]")
-    B.zet(bx + 3, y, bz + 1, "minecraft:water_cauldron[level=3]")
-    B.zet(bx + 3, y, bz + 3, "minecraft:hay_block[axis=y]")
+
+    def op(x, z):                    # (on the local ground: the rest's pad ends here)
+        return G.h(x, z) + 1
+    B.zet(bx + 2, op(bx + 2, bz - 2), bz - 2, "minecraft:spruce_fence")
+    B.zet(bx + 2, op(bx + 2, bz - 2) + 1, bz - 2, "minecraft:spruce_fence")
+    B.zet(bx + 3, op(bx + 3, bz), bz, "minecraft:water_cauldron[level=3]")
+    B.zet(bx + 3, op(bx + 3, bz + 1), bz + 1, "minecraft:water_cauldron[level=3]")
+    B.zet(bx + 3, op(bx + 3, bz + 3), bz + 3, "minecraft:hay_block[axis=y]")
     # lantern post + the welcome sign at the trail end (east side, facing the trail)
     lantaarnpaal(B, cx + 4, y, cz - 3)
     B.bord(cx + 9, y, cz - 2, f"minecraft:spruce_sign[rotation={ROT['east']},waterlogged=false]", "karavaan")
