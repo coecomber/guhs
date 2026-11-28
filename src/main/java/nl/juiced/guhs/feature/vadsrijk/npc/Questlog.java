@@ -88,6 +88,28 @@ public final class Questlog {
         return status(p, quest) == KLAAR;
     }
 
+    /**
+     * 1.11 wiki (the live export, read-only): {@link #status} without creating the player's quest storage (no slice, no "q" tag).
+     */
+    public static int statusLees(ServerPlayer p, String quest) {
+        CompoundTag d = Spelers.data(p).extra.get(SLICE);
+        if (d == null || !(d.get("q") instanceof CompoundTag q)) {
+            return 0;
+        }
+        int s = q.getCompoundOrEmpty(quest).getIntOr("s", 0);
+        if (s == 0) {
+            String na = INGEVOEGD.get(quest);
+            if (na != null && q.getCompoundOrEmpty(na).getIntOr("s", 0) != 0) {
+                return KLAAR;
+            }
+        }
+        return s;
+    }
+
+    public static boolean klaarLees(ServerPlayer p, String quest) {
+        return statusLees(p, quest) == KLAAR;
+    }
+
     public static boolean actief(ServerPlayer p, String quest) {
         return status(p, quest) == ACTIEF;
     }

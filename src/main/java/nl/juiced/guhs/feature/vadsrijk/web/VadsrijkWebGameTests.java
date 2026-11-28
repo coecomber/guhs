@@ -71,6 +71,39 @@ public class VadsrijkWebGameTests {
         helper.succeed();
     }
 
+    /**
+     * 1.11 wiki: the live export is READ-ONLY. A player who has been in zone 3 (so the real gate would grant zones 2-3 for good and
+     * store its one-time quest credit) is exported: afterwards his data is exactly what it was (no grant, no credit, no new or
+     * migrated slices), and the profile still reports where he may go.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void exportVerandertNiets(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        nl.juiced.guhs.feature.vadsrijk.kern.SpelerData d = nl.juiced.guhs.feature.vadsrijk.kern.Spelers.data(p);
+        d.extra("zonepoort").putInt("hoogste", 3);   // (been in zone 3; no "toegang" grant and no "hoogste_quests" credit stored yet)
+        java.util.Map<String, CompoundTag> voor = new java.util.TreeMap<>();
+        d.extra.forEach((k, v) -> voor.put(k, v.copy()));
+        CompoundTag t = WebExport.snapshot(p);
+        JsonObject prof = WebExport.profiel(t);
+        java.util.Map<String, CompoundTag> na = new java.util.TreeMap<>();
+        d.extra.forEach((k, v) -> na.put(k, v.copy()));
+        java.util.Set<String> anders = new java.util.TreeSet<>();
+        java.util.Set<String> alle = new java.util.TreeSet<>(voor.keySet());
+        alle.addAll(na.keySet());
+        for (String k : alle) {
+            if (!java.util.Objects.equals(voor.get(k), na.get(k))) {
+                anders.add(k + ": " + voor.get(k) + " -> " + na.get(k));
+            }
+        }
+        helper.assertTrue(anders.isEmpty(), "exporting changed the player's data: " + anders);
+        CompoundTag bank = d.extra("zonepoort");
+        helper.assertTrue(!bank.contains("toegang") && !bank.contains("hoogste_quests"), "no zone access was granted or stored: " + bank);
+        helper.assertTrue(prof.get("zone_hoogste").getAsInt() == 3, "the profile reports the highest zone entered: " + prof.get("zone_hoogste"));
+        int open = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE, nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open()));
+        helper.assertTrue(prof.get("zone_toegang").getAsInt() >= Math.min(3, open), "zones 2-3 count as reachable (been there): " + prof.get("zone_toegang"));
+        helper.succeed();
+    }
+
     /** U-SITE: the live map's privacy: an opted-out player is nowhere, a player in a dungeon only has a status (no coordinates). */
     @GuhTest(template = "empty", batch = BATCH)
     public static void posities(GameTestHelper helper) {

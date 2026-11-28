@@ -240,9 +240,57 @@ public final class WebExport {
 
     // ---- the allowlist -----------------------------------------------------------------------------------------------------
 
-    /** The ONLY player fields that ever leave the server. */
+    /**
+     * The ONLY player fields that ever leave the server. 1.11 wiki: READ-ONLY. The new fields use side-effect-free reads
+     * ({@link #ambacht}); some older counters (Verkenningsboek, mounts, caves) create EMPTY containers in the player's data when they
+     * read it, so those are taken out again afterwards: an export never adds, grants or saves anything (VadsrijkWebGameTests checks
+     * the player's data is identical before and after). Only online players are snapshotted; offline players are never loaded.
+     */
     public static CompoundTag snapshot(ServerPlayer p) {
         SpelerData d = Spelers.data(p);
+        java.util.Map<String, CompoundTag> voor = new java.util.HashMap<>();
+        d.extra.forEach((k, v) -> voor.put(k, v.copy()));
+        try {
+            return snapshotLees(p, d);
+        } finally {
+            d.extra.keySet().removeIf(k -> !voor.containsKey(k) && leeg(d.extra.get(k)));
+            voor.forEach((k, v) -> {
+                CompoundTag na = d.extra.get(k);
+                if (na != null) {
+                    ruimLeeg(v, na);
+                }
+            });
+        }
+    }
+
+    /** A compound that holds nothing (only empty compounds, at any depth). */
+    private static boolean leeg(@Nullable net.minecraft.nbt.Tag t) {
+        if (!(t instanceof CompoundTag c)) {
+            return false;
+        }
+        for (String k : c.keySet()) {
+            if (!leeg(c.get(k))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Removes from {@code na} (in place) every key that was not in {@code voor} and only holds empty containers. */
+    private static void ruimLeeg(CompoundTag voor, CompoundTag na) {
+        for (String k : new java.util.ArrayList<>(na.keySet())) {
+            net.minecraft.nbt.Tag x = na.get(k), oud = voor.get(k);
+            if (oud == null) {
+                if (leeg(x)) {
+                    na.remove(k);
+                }
+            } else if (oud instanceof CompoundTag o && x instanceof CompoundTag c) {
+                ruimLeeg(o, c);
+            }
+        }
+    }
+
+    private static CompoundTag snapshotLees(ServerPlayer p, SpelerData d) {
         CompoundTag t = new CompoundTag();
         t.putString("naam", p.getName().getString());
         t.putString("uuid", p.getUUID().toString());   // (public anyway: for the skin head on the site)
@@ -297,36 +345,33 @@ public final class WebExport {
 
     /**
      * 1.11 wiki: the craft levels/xp, the zones (highest entered + where the player may go now: server gate and per-player gate)
-     * and the craft steps that the NEXT zone gate asks for. Game stats only.
+     * and the craft steps that the NEXT zone gate asks for. Game stats only. READ-ONLY: only the {@code *Lees} variants, which never
+     * create, migrate, grant, cache or save anything in the player's data (an export must never change a player; VadsrijkWebGameTests
+     * checks it). The Verkenningsboek % comes from the numbers {@link #snapshot} already counted ({@code boek}).
      */
     static void ambacht(ServerPlayer p, CompoundTag t) {
         CompoundTag a = new CompoundTag();
         for (nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht am : nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht.values()) {
+            long xp = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.xpLees(p, am);
             CompoundTag e = new CompoundTag();
-            e.putInt("lv", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.level(p, am));
-            e.putLong("xp", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.xp(p, am));
+            e.putInt("lv", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtXp.levelVan(xp));
+            e.putLong("xp", xp);
             a.put(am.id, e);
         }
         t.put("ambacht", a);
         t.putInt("ambacht_cap", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtXp.CAP);
-        t.putInt("zone_hoogste", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogste(p));
-        int open = Math.min(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE, nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open());
-        int toegang = 1;
-        for (int z = 2; z <= open; z++) {   // (only open zones: a closed one is closed for everybody)
-            if (nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, z)) {
-                break;
-            }
-            toegang = z;
-        }
+        t.putInt("zone_hoogste", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogsteLees(p));
+        CompoundTag boek = t.getCompoundOrEmpty("boek");
+        int toegang = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.toegangLees(p, n -> boek.getIntOr("zone" + n, 0));
         t.putInt("zone_toegang", toegang);
-        int[] tel = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.telling(p, toegang);
+        int[] tel = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, toegang);
         CompoundTag st = new CompoundTag();
         st.putInt("zone", toegang);
         st.putInt("klaar", tel[0]);
         st.putInt("alle", tel[1]);
-        nl.juiced.guhs.feature.vadsrijk.npc.Quest q = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.eersteOpen(p, toegang);
-        if (q != null) {
-            st.putString("open", q.id());
+        String open = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.eersteOpenLees(p, toegang);
+        if (open != null) {
+            st.putString("open", open);
         }
         t.put("ambacht_stappen", st);
     }

@@ -158,6 +158,25 @@ public final class AmbachtData {
         return AmbachtXp.levelVan(xp(p, a));
     }
 
+    /**
+     * 1.11 wiki (the live export, read-only): {@link #xp} without creating the slice or running the one-time 9 -> 4 migration
+     * (an unmigrated slice: the highest xp of the merged old ambachten, as {@link #migreer} would give).
+     */
+    public static long xpLees(Player p, Ambacht a) {
+        CompoundTag t = Spelers.data(p).extra.get(SLICE);
+        if (t == null) {
+            return 0L;
+        }
+        CompoundTag x = t.getCompoundOrEmpty("xp");
+        long xp = x.getLongOr(a.id, 0L);
+        if (t.getIntOr("versie", 0) < VERSIE) {
+            for (String o : a.oud) {
+                xp = Math.max(xp, x.getLongOr(o, 0L));
+            }
+        }
+        return xp;
+    }
+
     public static void zetXp(Player p, Ambacht a, long xp) {
         CompoundTag t = tag(p);
         CompoundTag x = t.getCompoundOrEmpty("xp").copy();

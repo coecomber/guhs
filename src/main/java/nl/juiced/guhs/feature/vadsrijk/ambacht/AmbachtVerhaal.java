@@ -229,6 +229,39 @@ public final class AmbachtVerhaal {
         return new int[] {klaar, alle};
     }
 
+    /** 1.11 wiki (the live export, read-only): {@link #telling} without creating the player's quest storage. */
+    public static int[] tellingLees(ServerPlayer p, int n) {
+        int klaar = 0, alle = 0;
+        for (Keten k : KETENS) {
+            if (k.zone() > n) {
+                continue;
+            }
+            for (String q : k.quests()) {
+                alle++;
+                if (Questlog.klaarLees(p, q)) {
+                    klaar++;
+                }
+            }
+        }
+        return new int[] {klaar, alle};
+    }
+
+    /** 1.11 wiki (read-only): the id of the first open craft step of zones 1..n ({@link #eersteOpen}), or null. */
+    @Nullable
+    public static String eersteOpenLees(ServerPlayer p, int n) {
+        for (Keten k : KETENS) {
+            if (k.zone() > n) {
+                continue;
+            }
+            for (String id : k.quests()) {
+                if (Quests.van(id) != null && !Questlog.klaarLees(p, id)) {
+                    return id;
+                }
+            }
+        }
+        return null;
+    }
+
     /** Every craft step of zones 1..n done? (the per-player zone gate) */
     public static boolean ok(ServerPlayer p, int n) {
         int[] t = telling(p, n);
