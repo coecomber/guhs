@@ -453,7 +453,7 @@ public final class NlBeestjes {
             moeder.doel = d != null ? d : g.thuis;
             moeder.pauze = 40 + r.nextInt(120);
             if (r.nextInt(4) == 0) {
-                sl.playSound(null, BlockPos.containing(moeder.pos), SoundEvents.CHICKEN_AMBIENT, SoundSource.NEUTRAL, 0.5f, 1.9f);
+                sl.playSound(null, BlockPos.containing(moeder.pos), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(nl.juiced.guhs.Guhs.id("waterdiertjes.kuiken_piep")), SoundSource.NEUTRAL, 0.3f, 1.2f);
             }
         }
         moeder.b.zet(moeder.pos);
