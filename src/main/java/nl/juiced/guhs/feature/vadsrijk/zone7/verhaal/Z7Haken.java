@@ -86,6 +86,7 @@ public final class Z7Haken {
 
     static void registreer() {
         Haken.GEBIED_BETREDEN.add(Z7Haken::gebied);
+        NpcHaken.EIGEN_POI.add(id -> id.startsWith("z7_"));   // (our spots are counted here, in story order, with their moment)
         QuestMotor.KLIK_VOOR.add(Z7Haken::klikVoor);
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> {   // the quest robot: the spot triggers
             vergeetBij(p);

@@ -260,7 +260,8 @@ FTB_CHAPTER = "guhs_vadsrijk"
 FTB_PORTRAIT = "guh:golden"
 FTB_SECTIES = [
     ("vr_orde", "De Knuffelorde", "guh:normal", ["vr_ftb_rekruut"] + [f"vr_ftb_poort{n}" for n in range(2, 8)]),
-    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 8)] + ["vr_ftb_raid", "vr_ftb_raid7"]),
+    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 8)] + ["vr_ftb_raid", "vr_ftb_raid7"]
+     + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]),   # Z7-verhaal: + Vadswatt's field bosses, pets and the take-home snail
     ("vr_geheimpjes", "Geheimpjes", "guh:choco", [f"vr_ftb_geheimen{n}" for n in range(1, 8)]),
 ]
 # the only real dependencies of the chapter: what lies in a zone hangs behind that zone's "is open!" quest (the zone gate)
@@ -270,8 +271,11 @@ for _n in range(2, 8):
     FTB_DEPS[f"vr_ftb_geheimen{_n}"] = [f"vr_ftb_poort{_n}"]
 FTB_DEPS["vr_ftb_raid"] = ["vr_ftb_poort6"]
 FTB_DEPS["vr_ftb_raid7"] = ["vr_ftb_poort7"]
+for _k in ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]:
+    FTB_DEPS[_k] = ["vr_ftb_poort7"]
 # extra FTB Quests fields per quest
-FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7"]
+FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7"] + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]
+                                                           
                                                            + [f"vr_ftb_{s}{n}" for s in ("zone", "geheimen") for n in range(1, 8)]
                                                            + [f"vr_ftb_poort{n}" for n in range(2, 8)])}
 for _k in FTB_DEPS:
@@ -288,7 +292,7 @@ ELK = "Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.
 
 
 def ftb(fq):
-    q, adv, met = fq.q, fq.adv, fq.met
+    q, adv, met, item = fq.q, fq.adv, fq.met, fq.item
     q("vr_ftb_rekruut", "Word rekruut van De Knuffelorde",
       "Vind de ingestorte ordetempel in de Guhmensie en stap door het portaal. Op &dKnuffelkamp&r leert Sergeant Pluizebol je het vak: "
       "rond je opleiding af door de Klodderreus op te vrolijken. " + ELK + "\n\n" + CLAIM_REGEL,
@@ -310,6 +314,17 @@ def ftb(fq):
       "Klim met je groep (of heel dapper alleen) De Wijstoren in, de raid van zone 7, en vrolijk &dKanselier Wijsneus&r op. "
       "De eerste keer telt. " + ELK + "\n\n" + CLAIM_REGEL,
       f"guhs:{P}raid7", [met(adv("vr_ftb_raid7"), "De Wijstoren verslagen")], rewards=((f"guhs:{P}raid7", 1),), shape="gear")
+    # Z7-verhaal (wezens' request): Vadswatt's field bosses, its 8 pets and the take-home Tandwielslakje (a survival task)
+    q("vr_ftb_z7_veldbazen", "Vadswatt: de veldbazen",
+      "Stel &dDe Ontspoorde Stoomwals&r af (overdag op De Vadshoeves) en versla &dDe Vonkenkoningin&r ('s nachts bij de Grote Teslatoren). "
+      + ELK, "minecraft:copper_block", [met(adv("vr_ftb_z7_veldbazen"), "Beide veldbazen van Vadswatt")], rewards=(), shape="hexagon")
+    q("vr_ftb_z7_huisdieren", "Vadswatt: alle huisdieren",
+      "Verzamel de acht huisdieren van Vadswatt: vier automaatjes en vier stadsdiertjes. Je Verkenningsboek (B) zegt waar ze vandaan komen. "
+      + ELK, "minecraft:lead", [met(adv("vr_ftb_z7_huisdieren"), "Acht huisdieren van Vadswatt")], rewards=())
+    q("vr_ftb_z7_slakje", "Het Tandwielslakje thuis",
+      "Heb je het Tandwielslakje (de eerste Stoomwals-overwinning)? Dan ligt er thuis een &dOpwindsleuteltje&r in je inventaris. "
+      "Zet het slakje met een rechtsklik op of naast je akker: gewassen in de buurt groeien iets sneller.",
+      "minecraft:clock", [met(item("guhs:tandwielslakje_sleutel"), "Een Opwindsleuteltje")], rewards=())
     for n in range(1, 8):
         q(f"vr_ftb_geheimen{n}", f"Alle geheimpjes van zone {n}",
           f"Vind in &d{ZONES[n][0]}&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog "
@@ -319,14 +334,14 @@ def ftb(fq):
 
 def wiki_verborgen(open_zones=1):
     """The quest keys a player does not see yet while zones 1..open_zones are open (tools/wiki_site/gamedata.py leaves them out)."""
-    weg = ([] if open_zones >= 6 else ["vr_ftb_raid"]) + ([] if open_zones >= 7 else ["vr_ftb_raid7"])
+    weg = ([] if open_zones >= 6 else ["vr_ftb_raid"]) + ([] if open_zones >= 7 else ["vr_ftb_raid7"] + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"])
     for n in range(max(2, open_zones + 1), 8):
         weg += [f"vr_ftb_zone{n}", f"vr_ftb_geheimen{n}", f"vr_ftb_poort{n}"]
     return weg
 
 
 def advancement_namen():
-    return (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7"] + [f"vr_ftb_zone{n}" for n in range(1, 8)]
+    return (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7", "vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren"] + [f"vr_ftb_zone{n}" for n in range(1, 8)]
             + [f"vr_ftb_geheimen{n}" for n in range(1, 8)] + [f"vr_ftb_poort{n}" for n in range(2, 8)])
 
 

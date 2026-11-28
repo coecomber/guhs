@@ -91,6 +91,24 @@ public final class VrFtb {
         return Spelers.data(p).extra("z7raid").getBooleanOr("clear", false);
     }
 
+    /** Z7-verhaal: Vadswatt's two field bosses beaten once (wezens' first-kill keys, by string). */
+    public static boolean z7Veldbazen(ServerPlayer p) {
+        return Spelers.data(p).gezien.contains("baaskill:guhs:vr_z7_baas_stoomwals") && Spelers.data(p).gezien.contains("baaskill:guhs:vr_z7_baas_vonkenkoningin");
+    }
+
+    /** Z7-verhaal: the 8 pets of Vadswatt (wezens' ids; an id that is not in the tree is simply never owned). */
+    public static final java.util.List<String> Z7_HUISDIEREN = java.util.List.of("tandwielslakje", "opwindmuisje", "koperen_uiltje", "stoomkikker",
+            "dakduif", "roetkatje", "kanaaleend", "schoorsteenrat");
+
+    public static boolean z7Huisdieren(ServerPlayer p) {
+        for (String h : Z7_HUISDIEREN) {
+            if (!nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.heeft(p, h)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** The highest zone of the chapter (Z7-verhaal: 7 = Vadswatt). */
     public static final int ZONES = 7;
 
@@ -136,6 +154,12 @@ public final class VrFtb {
         }
         if (raid7Klaar(p)) {
             n += geef(p, "vr_ftb_raid7");
+        }
+        if (z7Veldbazen(p)) {
+            n += geef(p, "vr_ftb_z7_veldbazen");
+        }
+        if (z7Huisdieren(p)) {
+            n += geef(p, "vr_ftb_z7_huisdieren");
         }
         n += poorten(p);
         return n;
@@ -204,6 +228,8 @@ public final class VrFtb {
         }
         l.add("vr_ftb_raid");
         l.add("vr_ftb_raid7");
+        l.add("vr_ftb_z7_veldbazen");
+        l.add("vr_ftb_z7_huisdieren");
         for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_geheimen" + z);
         }

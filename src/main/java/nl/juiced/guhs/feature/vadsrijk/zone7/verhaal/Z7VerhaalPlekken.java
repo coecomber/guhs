@@ -267,7 +267,7 @@ public final class Z7VerhaalPlekken {
     /** The lookouts (kern Uitkijken.panorama; seen = gezien "vr_w_uitkijk_<id>"). */
     public static final List<String> UITKIJK_IDS = List.of("z7_uitkijk_centrale", "z7_uitkijk_zuidoever", "z7_uitkijk_weerheuvel", "z7_uitkijk_vuurtoren");
     /** The puzzle of each ward chain: wijk -> poi where it is (the stad slice's puzzle; our fallback counts it there). */
-    public static final Map<String, String> PUZZEL_POI = Map.of("ambacht", "z7_gieterij", "haven", "z7_sluis", "uitvinder", "z7_academie",
+    public static final Map<String, String> PUZZEL_POI = Map.of("ambacht", "z7_gieterij", "haven", "z7_sluis", "uitvinder", "z7_proeftuin",
             "station", "z7_buispostkantoor", "platteland", "z7_windpark");
 
     static {

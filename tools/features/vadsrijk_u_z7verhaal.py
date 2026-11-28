@@ -507,7 +507,8 @@ Q(HQ[1], "hoofd", "z7_tandje", "Het Stille Bevel",
   [("npc", "(fluistert) Stil is snel. Stil is SNEL? Ha. Ha. Sorry. Het ontsnapte."),
    ("npc", "(fluistert) Kanselier Wijsneus. Een Vinger van de Keizer. Hij wees naar het Guhrad. En de radguhs werden bang. Zo bang dat ze stopten."),
    ("npc", "(fluistert) En die stiltedirecteur... Fluisterpoot. Ik vertrouw hem niet. Niemand heeft zulke grote oorwarmers zonder reden."),
-   ("npc", "(fluistert) Als we het Guhrad weer willen laten draaien, hebben we eerst de tram nodig. Daar rijden de onderdelen mee. Ga mee naar het Raderstation.")],
+   ("npc", "(fluistert) Als we het Guhrad weer willen laten draaien, hebben we eerst de tram nodig. Daar rijden de onderdelen mee."),
+   ("npc", "(fluistert) Maar de aandrijving van de tram mist zijn koperen raderkoppeling. Die moeten we eerst maken. Ik leg het je uit.")],
   munten=58000, lv=64, na=[HQ[0]], inleveren="z7_tandje",
   praat={"z7_hoogehoed": [
       ("npc", "(fluistert) Een ridder? Heeft u een vergunning om te lopen? Nee? Dan sluipt u maar. Dat mag."),
@@ -530,7 +531,7 @@ Q(HQ[2], "hoofd", "z7_tandje", "Het Raderstation",
      bron="gebied:z7_vadswatt", kans=0.35, plek="gebied:z7_vadswatt"),
    D("gebied", "poi:z7_raderstation", 1, "Breng de veertjes naar Het Raderstation, de gebogen glazen hal in het zuidoosten",
      plek="poi:z7_raderstation"),
-   D("meld", "z7:tramrit", 1, "Maak de eerste tramrit over de daken (instappen op het perron boven in de Radertoren)",
+   D("meld", "z7:tramrit", 1, "Maak de eerste tramrit: rechtsklik de buispostzuil bij Het Raderstation en kies 'Rondrit over de daken'",
      plek="poi:z7_raderstation"),
    D("praat", "z7_tandje", 1, "Vertel Hoofdingenieur Tandje op het Centraleplein hoe de rit was", plek="npc:z7_tandje")],
   [("npc", "(fluistert) De tram. Als die weer rijdt, kunnen we onderdelen naar de Centrale brengen. En jij komt overal snel."),
@@ -630,8 +631,8 @@ Q("z7_amb2_messing", "zij", "z7_gietmeester", "De Messinggieterij: messing menge
 Q("z7_amb3_laatste_klok", "zij", "z7_gietmeester", "De Messinggieterij: haar laatste klok",
   "Het messing is gemengd, de oven gloeit. Nu moet de klok gegoten worden: gietvormen op hun plek, kleppen in de goede volgorde. "
   "Als het lukt, gaan de dakwindrozen van de Ambachtswijk weer draaien.",
-  [D("meld", "z7:puzzel_ambacht", 1, "Giet de klok in de Messinggieterij: zet de gietvormen en de kleppen in de goede volgorde",
-     plek="poi:z7_gieterij"),
+  [D("meld", "z7:puzzel_ambacht", 1, "Giet de klok: rechtsklik het klephuisje naast de Messinggieterij en zet de gietvormen en de kleppen "
+     "in de goede volgorde", plek="poi:z7_gieterij"),
    D("praat", "z7_gietmeester", 1, "Ga terug naar Gietmeester Klokje voor de Messinggieterij", plek="npc:z7_gietmeester")],
   [("npc", "(fluistert) Dit is het. Mijn laatste klok. Hij gaat in de toren van de gieterij. En als hij luidt..."),
    ("npc", "(fluistert) ...dan luidt hij. Wat de posters ook zeggen.")],
@@ -639,7 +640,8 @@ Q("z7_amb3_laatste_klok", "zij", "z7_gietmeester", "De Messinggieterij: haar laa
   [("npc", "(fluistert) Hij is perfect. Zo rond als een knuffel. Zo glanzend als een nieuwe cent."),
    ("npc", "(fluistert) Kijk omhoog! De dakwindrozen draaien! De Ambachtswijk gloeit! Een beetje. Half. Maar het gloeit!"),
    ("npc", "(fluistert) En kijk wie er uit mijn oven kruipt. Een roetkatje. Ze wil met je mee. Ze houdt van warme ridders.")],
-  munten=11000, loot="zeldzaam", lv=63, na=["z7_amb2_messing"], actie_klaar=doe("z7_licht:ambacht", "z7_huisdier:roetkatje"))
+  munten=11000, loot="zeldzaam", lv=63, na=["z7_amb2_messing"], actie_aanname="z7_stad:puzzel_ambacht",
+  actie_klaar=doe("z7_licht:ambacht", "z7_huisdier:roetkatje"))
 
 # --- Havenwijk: "Raderboot Ronkie" ----------------------------------------------------------------------------------------------
 Q("z7_hav1_sluis", "zij", "z7_peddel", "Raderboot Ronkie: vast in de sluis",
@@ -679,14 +681,16 @@ Q("z7_hav2_kranen", "zij", "z7_peddel", "Raderboot Ronkie: de stille kranen",
 Q("z7_hav3_ronkie", "zij", "z7_peddel", "Raderboot Ronkie: ronken!",
   "Ronkie is leeg en de kranen draaien. Nu moeten de sluiswaterstanden goed: eerst omhoog, dan gelijk, dan open. Lukt het, dan gaan de "
   "Raderkade en de Vadsschroef van de Havenwijk weer draaien.",
-  [D("meld", "z7:puzzel_haven", 1, "Zet de waterstanden van de sluis goed (bij de sluis ten westen van de Zuidpoort)", plek="poi:z7_sluis"),
+  [D("meld", "z7:puzzel_haven", 1, "Zet de waterstanden van de sluis goed: rechtsklik het klephuisje bij de sluis ten westen van de Zuidpoort",
+     plek="poi:z7_sluis"),
    D("praat", "z7_peddel", 1, "Ga terug naar Schipper Peddel bij de binnenhaven", plek="npc:z7_peddel")],
   [("npc", "(fluistert) Dit is het moment. Ik sta aan het roer. Jij doet het water. En dan... ronken. Een klein beetje.")],
   "De waterstanden in de sluis.",
   [("npc", "(fluistert) Hij vaart! Ronkie vaart! Hij ronkt! Zachtjes, maar hij ronkt!"),
    ("npc", "(fluistert) De Raderkade draait, de Vadsschroef pompt, de Havenwijk gloeit half roze. Prachtig."),
    ("npc", "(fluistert) En die kanaaleend die al weken op Ronkies dak woonde, wil met je mee. Ze vindt je stoer.")],
-  munten=11000, loot="zeldzaam", lv=63, na=["z7_hav2_kranen"], actie_klaar=doe("z7_licht:haven", "z7_huisdier:kanaaleend"))
+  munten=11000, loot="zeldzaam", lv=63, na=["z7_hav2_kranen"], actie_aanname="z7_stad:puzzel_haven",
+  actie_klaar=doe("z7_licht:haven", "z7_huisdier:kanaaleend"))
 
 # --- Uitvinderswijk: "Professor Piepklep" --------------------------------------------------------------------------------------
 Q("z7_uit1_vonken", "zij", "z7_piepklep", "Professor Piepklep: vonken in de proeftuin",
@@ -740,13 +744,14 @@ Q("z7_uit3_prototype", "zij", "z7_piepklep", "Professor Piepklep: het vliegpak",
 Q("z7_uit4_spoelen", "zij", "z7_piepklep", "Professor Piepklep: van spoel naar spoel",
   "Om de Uitvinderswijk weer te laten gloeien moet de stroom van spoel naar spoel springen, over de Hemelorrery op het dak van de "
   "Academie tot aan de Stormvanger op de weerheuvel.",
-  [D("meld", "z7:puzzel_uitvinder", 1, "Leid de stroom van spoel naar spoel bij de Uitvindersacademie", plek="poi:z7_academie"),
+  [D("meld", "z7:puzzel_uitvinder", 1, "Leid de stroom van spoel naar spoel: rechtsklik het klephuisje in de proeftuin achter de "
+     "Uitvindersacademie", plek="poi:z7_proeftuin"),
    D("praat", "z7_piepklep", 1, "Ga terug naar Professor Piepklep voor de Academie", plek="npc:z7_piepklep")],
   [("npc", "(fluistert) De spoelen staan klaar. Je moet de stroom de goede weg laten springen. Zzzt, zzzt, zzzt. Niet op mijn snor.")],
   "De stroom van spoel naar spoel leiden.",
   [("npc", "(fluistert) De Hemelorrery draait! De planeten! En de Stormvanger vangt bliksem op de heuvel! Mijn snor staat rechtop!"),
    ("npc", "(fluistert) De Uitvinderswijk gloeit half. Half is een goed begin. Half is de helft van alles.")],
-  munten=12000, loot="zeldzaam", lv=65, na=["z7_uit1_vonken"], actie_klaar="z7_licht:uitvinder")
+  munten=12000, loot="zeldzaam", lv=65, na=["z7_uit1_vonken"], actie_aanname="z7_stad:puzzel_uitvinder", actie_klaar="z7_licht:uitvinder")
 
 # --- Stationswijk: "De Laatste Buispost" ---------------------------------------------------------------------------------------
 Q("z7_sta1_brieven", "zij", "z7_buisje", "De Laatste Buispost: verdwaalde brieven",
@@ -783,14 +788,15 @@ Q("z7_sta2_grauwe_brief", "zij", "z7_buisje", "De Laatste Buispost: een grauwe b
 Q("z7_sta3_wissels", "zij", "z7_buisje", "De Laatste Buispost: de wissels",
   "De glazen buizen van de buispost lopen kriskras door de Stationswijk. Als de wissels goed staan, zoeven de capsules weer en gaan "
   "de zonnebloempanelen op de daken open.",
-  [D("meld", "z7:puzzel_station", 1, "Zet de buispostwissels goed in het Buispostkantoor", plek="poi:z7_buispostkantoor"),
+  [D("meld", "z7:puzzel_station", 1, "Zet de buispostwissels goed: rechtsklik het klephuisje bij het Buispostkantoor", plek="poi:z7_buispostkantoor"),
    D("praat", "z7_buisje", 1, "Ga terug naar Postmeester Buisje voor het Buispostkantoor", plek="npc:z7_buisje")],
   [("npc", "(fluistert) De wissels. Links, rechts, rechtdoor, floep. Als het goed staat, hoor je het.")],
   "De buispostwissels.",
   [("npc", "(fluistert) FLOEP! Oh. Sorry. Dat was ik. Van blijdschap. De buizen zoeven weer!"),
    ("npc", "(fluistert) De zonnebloempanelen draaien naar de zon. De Stationswijk gloeit half. Mijn hart helemaal."),
    ("npc", "(fluistert) En deze schoorsteenrat sliep in mijn sorteerbak. Ze wil met je mee. Ze kan heel goed brieven knabbelen. Eh, sorteren.")],
-  munten=11000, loot="zeldzaam", lv=64, na=["z7_sta2_grauwe_brief"], actie_klaar=doe("z7_licht:station", "z7_huisdier:schoorsteenrat"))
+  munten=11000, loot="zeldzaam", lv=64, na=["z7_sta2_grauwe_brief"], actie_aanname="z7_stad:puzzel_station",
+  actie_klaar=doe("z7_licht:station", "z7_huisdier:schoorsteenrat"))
 
 # --- Platteland: "Boer Bougie" --------------------------------------------------------------------------------------------------
 Q("z7_pla1_molens", "zij", "z7_bougie", "Boer Bougie: de windvliegers",
@@ -841,14 +847,15 @@ Q("z7_pla3_schuur", "zij", "z7_bougie", "Boer Bougie: de Guhrad-schuur",
 Q("z7_pla4_draden", "zij", "z7_bougie", "Boer Bougie: draden over de masten",
   "De draden van de hoeves lopen over hoge masten naar de stad. Koppel ze goed, dan gaan de Windvliegers en de Zonnekroon weer stroom "
   "leveren en gloeit het platteland.",
-  [D("meld", "z7:puzzel_platteland", 1, "Koppel de draden over de masten bij het windpark", plek="poi:z7_windpark"),
+  [D("meld", "z7:puzzel_platteland", 1, "Koppel de draden over de masten: rechtsklik het klephuisje bij het windpark", plek="poi:z7_windpark"),
    D("praat", "z7_bougie", 1, "Ga terug naar Boer Bougie bij de Raderhoeve", plek="npc:z7_bougie")],
   [("npc", "De laatste klus. De draden. Elke draad naar zijn eigen mast. Kijk goed naar de kleurtjes.")],
   "De draden over de masten koppelen.",
   [("npc", "Kijk! De Zonnekroon draait mee met de zon! De windvliegers zoemen! Het platteland gloeit!"),
    ("npc", "Voor jou. Een stoompony. Opwindbaar, koperen hoefjes, en een fluitje als hij blij is. Hij is altijd blij."),
    ("npc", "Wind hem op met het sleuteltje in zijn rug. Niet te ver. Dan wordt hij een stoomraket.")],
-  munten=12000, loot="zeldzaam", lv=66, na=["z7_pla3_schuur"], actie_klaar=doe("z7_licht:platteland", "z7_rijdier:stoompony"))
+  munten=12000, loot="zeldzaam", lv=66, na=["z7_pla3_schuur"], actie_aanname="z7_stad:puzzel_platteland",
+  actie_klaar=doe("z7_licht:platteland", "z7_rijdier:stoompony"))
 
 # ===== the mount quest: the Stoomstapper (at the monteurs, like zone 6's flying carpet) =========================================
 Q("z7_rq_stoomstapper", "rijdier", "z7_moer", "Een stoomstapper",
@@ -1129,6 +1136,7 @@ OVERIG = {
     Z + "baas.boorkop": "De Ontspoorde Boorkop",
     Z + "baas.grote_demper": "De Grote Demper",
     Z + "baas.wijsneus": "Kanselier Wijsneus",
+    Z + "geheim.eerste_guhrad": "Het allereerste Guhrad",
     # finds
     Z + "knuffel.gevonden": "Knuffel gevonden: %s! (%s/%s)",
     Z + "schat.titel": "Schat gevonden!",
@@ -1393,11 +1401,18 @@ def _schrijf(pad, obj):
         f.write("\n")
 
 
+_EIGEN_IDS = set(NPCS) | {q["id"] for q in QUESTS} | set(PLEK_POI) | set(PLEK_GEBIED) | set(PLEK_KAMPVUUR) | set(GIDS) | set(TIPS)
+
+
 def _mijn_sleutel(k):
     """The lang keys this generator owns (so a standalone run can drop the ones it no longer writes)."""
-    return (k.startswith(Z) or k.startswith("item.guhs.vr_z7_npc_") or (k.startswith(P) and ".z7_" in k)
-            or k.startswith("vadsrijk.wereld.uitkijk.z7_") or k.endswith("_vadswatt") and k.startswith(P)
-            or re.match(r'^vadsrijk\.npc\.praat\.(kk_poort|bond_bord)_vadswatt\.\d$', k) is not None)
+    if k.startswith(Z) or k.startswith("item.guhs.vr_z7_npc_") or k.startswith("vadsrijk.wereld.uitkijk.z7_"):
+        return True
+    if not k.startswith(P):
+        return False
+    m = re.search(r'\.((?:z7|kk_poort|bond_bord)_[a-z0-9_]+?)(?:\.|$)', k)
+    # (only OUR ids: the ambacht slice's craft steps z7_hq02a/b and other slices' z7_ keys are never touched)
+    return m is not None and m[1] in _EIGEN_IDS
 
 
 def _direct():

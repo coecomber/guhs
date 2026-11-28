@@ -127,6 +127,9 @@ public final class Z7VerhaalRegistry {
         l.add(new Categorie("zij", T + "cat.zij", "minecraft:paper", ZoneBoeken.quests(7, Quest.Soort.ZIJ)));
         List<Ding> geheim = new ArrayList<>(ZoneBoeken.geheimen(Z7Haken.SCHATTEN, Z7VerhaalPlekken.SCHAT, "vadsrijk.z7verhaal.schat.naam.", geb));
         geheim.addAll(ZoneBoeken.geheimen(Z7Haken.BRIEVEN, Z7VerhaalPlekken.BRIEF, "vadsrijk.z7verhaal.brief.naam.", geb));
+        // the secret shaft of De Kopermijn with the very first Guhrad (kerker's meld z7:eerste_guhrad, side quest z7_s07)
+        geheim.add(new Ding("z7_eerste_guhrad", "vadsrijk.z7verhaal.geheim.eerste_guhrad", "", T + "hint.ergens", "vadsrijk.kern.gebied.z7_kopermijn", true,
+                p -> Questlog.klaar(p, "z7_s07_eerste_guhrad") ? Voltooiing.Staat.KLAAR : Voltooiing.Staat.NIETS, Z7VerhaalPlekken.poi("z7_eerste_guhrad")));
         l.add(new Categorie("geheim", T + "cat.geheim", "minecraft:chest", geheim));
         l.add(new Categorie("knuffel", T + "cat.knuffel", "minecraft:pink_wool",
                 ZoneBoeken.geheimen(Z7Haken.KNUFFELS, Z7VerhaalPlekken.KNUFFEL, "vadsrijk.z7verhaal.knuffel.", geb)));
@@ -258,6 +261,11 @@ public final class Z7VerhaalRegistry {
             voltooi(p, Quests.van(Z7Haken.HOOFD.get(i)));
         }
         Quest q = Quests.van(Z7Haken.HOOFD.get(n - 1));
+        for (String na : q == null ? List.<String>of() : q.na()) {
+            if (na.startsWith("z7_")) {
+                voltooi(p, Quests.van(na));
+            }
+        }
         if (q != null && Questlog.status(p, q.id()) == 0) {
             Questlog.neemAan(p, q);
             QuestMotor.doeActie(p, q.actieAanname(), null);
@@ -267,6 +275,11 @@ public final class Z7VerhaalRegistry {
     static void voltooi(ServerPlayer p, Quest q) {
         if (q == null || Questlog.klaar(p, q.id())) {
             return;
+        }
+        for (String na : q.na()) {   // (the ambacht slice's craft steps between main steps first, e.g. z7_hq02a/b before step 3)
+            if (na.startsWith("z7_") && !Questlog.klaar(p, na)) {
+                voltooi(p, Quests.van(na));
+            }
         }
         if (Questlog.status(p, q.id()) == 0) {
             Questlog.neemAan(p, q);

@@ -3,7 +3,7 @@
   default_quest_shape: "circle",
   filename: "guhs_vadsrijk",
   group: "475548DB0F6F37EB",
-  guhs_chapter_version: 66,
+  guhs_chapter_version: 67,
   icon: {
     components: {
       "ftbquests:icon": "guhs:textures/ftbquests/icon_guhs_vadsrijk.png",
@@ -543,6 +543,75 @@
       ],
       hide_dependency_lines: true,
       shape: "gear",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755489C3E552C81",
+      icon: {
+        id: "minecraft:copper_block",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_z7_veldbazen",
+          id: "4755483FB5B68B42",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 17.5,
+      y: 8.0625,
+      dependencies: [
+        "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755484C5D80840F",
+      icon: {
+        id: "minecraft:lead",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_z7_huisdieren",
+          id: "4755488D5CD0564B",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 16.0,
+      y: 8.0625,
+      dependencies: [
+        "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755482B734C1A2E",
+      icon: {
+        id: "minecraft:clock",
+      },
+      tasks: [
+        {
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:tandwielslakje_sleutel",
+          },
+          id: "4755480E5CBBC583",
+        },
+      ],
+      rewards: [],
+      x: 14.5,
+      y: 8.0625,
+      dependencies: [
+        "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
       hide_until_deps_complete: true,
     },
     {
