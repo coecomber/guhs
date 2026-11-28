@@ -24,7 +24,7 @@ import re
 import shutil
 from html.parser import HTMLParser
 
-MAX_ZONE = 6
+MAX_ZONE = 7   # 113-wiki: the highest zone the site knows (bron.ZONES); --open-zones 6 no longer publishes zone 7
 TEASER_NL = "Binnenkort: nieuwe zones"
 TEASER_EN = "Coming soon: new zones"
 
@@ -205,7 +205,7 @@ def filter_data(full, n):
         if isinstance(ru.get(k), dict):
             ru[k] = {r: v for r, v in ru[k].items() if r in rij and tz(r, " ".join(map(str, v))) <= n}
     if isinstance(ru.get("prestaties"), list):
-        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone [2-6]", x)]
+        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone [2-7]", x)]
     # nested references to removed things (item sources, boss loot, NPC quest lists, ...)
     weg = set()
     for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen"):
@@ -474,10 +474,10 @@ def filter_wiki(site, root, n):
         low = _sl(pid.split("/", 1)[-1])
         z = max(in_id(plek, low) or [0])
         if "vr_" in pid.lower() or "vadsrijk" in pid.lower():
-            m = re.search(r"vr_z([2-6])", pid.lower())
+            m = re.search(r"vr_z([2-7])", pid.lower())
             z = max(z, int(m[1]) if m else 1, max(in_id(slugs, low) or [1]))
             # Y-INT: the FTB pronkstukken of round Y (vadsrijk_trofee_zoneN / _geheimN, _raid = zone 6): their names carry zone names
-            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim)([1-6])", pid.lower())
+            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim)([1-7])", pid.lower())
             z = max(z, int(mt[1]) if mt else 1, 6 if "vadsrijk_trofee_raid" in pid.lower() else 1)
             tekst = " ".join([pg.title or "", pg.title_en or "", pg.lead_nl or "", pg.lead_en or ""]
                              + [str(v) for _, _, v in pg.infobox] + [x[3] for x in pg.sections])

@@ -442,10 +442,12 @@ class Bron:
             zone = self.zone_van_gebied(nid)
             if zone == "zone1":   # W-SITE: shared NPC kinds named after a later town (bond_bord_rozenkloof, kk_poort_saffraanpoort, ...)
                 for g in sorted(self._gebied_ids(), key=len, reverse=True):
-                    m = re.match(r"z([2-6])_(.+)$", g)
+                    m = re.match(r"z([2-9])_(.+)$", g)
                     if m and nid.endswith("_" + m.group(2)):
                         zone = "zone" + m.group(1)
                         break
+            if zone == "zone1" and nid.startswith("nl_"):   # 113-wiki: no-man's-land (NlNpcs) counts for zone 7 and follows its gate
+                zone = "zone7"
             zone_van[nid] = zone
             out.append(dict(id=nid, naam=v, zone=zone, waar=self.t("vadsrijk.npc.plek.npc." + nid, ""), pos=plek.get(nid),
                             rol=rol.get(nid), praat=[self.nl[f"vadsrijk.npc.praat.{nid}.{i}"] for i in range(1, 9)
@@ -600,14 +602,14 @@ class Bron:
             iid = bt["id"]
             naam = self.t("vadsrijk.loot." + iid) or (self._itemnaam(bt["item"]) if bt.get("item") else None) or iid.replace("_", " ").capitalize()
             flav = [self.nl[f"vadsrijk.loot.{iid}.flavour.{i}"] for i in range(8) if f"vadsrijk.loot.{iid}.flavour.{i}" in self.nl]
-            zm = re.match(r"z([2-6])(?:baas|droom|raid)_", iid)
+            zm = re.match(r"z([2-9])(?:baas|droom|raid)_", iid)
             zone = f"zone{zm[1]}" if zm else ("zone5" if iid.startswith("mw_") else "zone6" if set_van.get(iid) in Z6_SETS else None)
             tabellen = bronnen.get(iid, [])
             if zone is None:
-                zs = {(f"zone{t[1]}" if re.match(r"z[2-6]", t) else "zone1") for t in tabellen}
+                zs = {(f"zone{t[1]}" if re.match(r"z[2-9]", t) else "zone1") for t in tabellen}
                 zone = sorted(zs)[0] if zs else "zone1"
             baas = None
-            m = re.match(r"(?:z[2-6])?baas_(.+)$", iid)
+            m = re.match(r"(?:z[2-9])?baas_(.+)$", iid)
             bron_baas = []
             for tid in tabellen:
                 kort = tid.split(":")[-1]
