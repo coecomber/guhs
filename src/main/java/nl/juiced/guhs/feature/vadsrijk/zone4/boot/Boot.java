@@ -114,8 +114,10 @@ public final class Boot {
             return s;
         }
         boolean zee = magVaren(p, p.getX(), p.getZ());
-        boolean wilBoot = zee && (p.isInWater() || BootZee.dichtbij(p.getX(), p.getZ(), BootZee.AANLEG_AFSTAND) != null
-                || (s == RijdierSoort.ZEILBOOTJE && zoekWater(p.level(), p.position(), ZOEK) != null));
+        // round 3 bug fix: in ANY water (a river on the continent, the Paradijs tunnel, ...) the key calls the boat, not the land
+        // mount; at a zone-4 dock too, and with the boat chosen next to water anywhere
+        boolean wilBoot = p.isInWater() || (zee && BootZee.dichtbij(p.getX(), p.getZ(), BootZee.AANLEG_AFSTAND) != null)
+                || (s == RijdierSoort.ZEILBOOTJE && zoekWater(p.level(), p.position(), ZOEK) != null);
         return kiesSoort(p, s, wilBoot);
     }
 
@@ -209,8 +211,13 @@ public final class Boot {
     /** Server, every 10 ticks while sailing: "at sea" flag, docks you pass, the mooring hint, the current's warning. */
     static void opZeeTik(ServerPlayer p, BootEntity b) {
         CompoundTag t = tag(p);
-        if (!t.getBooleanOr("opzee", false)) {
-            t.putBoolean("opzee", true);
+        boolean zee = BootZee.opZee(b.getX(), b.getZ());   // (round 3: sailing a river elsewhere is not "at sea": no dock wake-up at login)
+        if (zee != t.getBooleanOr("opzee", false)) {
+            if (zee) {
+                t.putBoolean("opzee", true);
+            } else {
+                t.remove("opzee");
+            }
         }
         double diepte = BootZee.kring().r(b.getX(), b.getZ()) < BootZee.STROOM_TOT ? BootZee.kring().diepte(b.getX(), b.getZ()) : 0;
         if (diepte > 0) {
