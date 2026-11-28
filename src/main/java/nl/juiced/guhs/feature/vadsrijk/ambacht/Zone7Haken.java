@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.server.MinecraftServer;
-import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
 import nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken;
 import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
 
@@ -21,8 +20,8 @@ import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
  *   Bloemenhof square and the academy's test garden, polishing cotton at the Pluishoeve; fish in the Binnenhaven, at the Sluis, the
  *   Noordhaven quays, the west moat by the Kadepoortje and the Vadsschroef reservoir; bees on the roof gardens round the
  *   Bloementoren and in the flower meadow of the Knabbelhoeve;</li>
- *   <li>the workshops are the zone-7 teachers of the verhaal slice ({@code z7_leermeester_*}, by string): this class hooks their talk
- *   options ({@link #koppel}) and T7 recipes are made only there ({@link Werkplaats#magHier}).</li>
+ *   <li>the workshops are the zone-7 teachers of the verhaal slice ({@code z7_leermeester_*}; verhaal's Z7VerhaalRegistry hooks
+ *   their Werkplaats/Ambachtenboek options, like zone 6) and T7 recipes are made only there ({@link Werkplaats#magHier}).</li>
  * </ul>
  * Live safety: zone 7 is closed on live ({@code openZones 6}); {@link AmbachtXp#zones} keeps T7 shut and the cap at 60 until it opens,
  * and the zone-7 spots/orders only show to players who have been in zone 7. Group names: {@code vadsrijk.ambacht.groep.<id>}.
@@ -73,10 +72,6 @@ public final class Zone7Haken {
             "z7_korf_daktuinen", new String[] {"bloementoren", "dakhoning"},
             "z7_korf_molens", new String[] {"knabbelhoeve", "molenhoning"});
 
-    /** The zone-7 teachers (verhaal's NPC ids) -> the workshop they open (naaien = Smeden, brouwen = Koken, like zones 5/6). */
-    static final Map<String, Ambacht> LEERMEESTERS = Map.of("z7_leermeester_smeden", Ambacht.SMEDEN, "z7_leermeester_naaien", Ambacht.SMEDEN,
-            "z7_leermeester_koken", Ambacht.KOKEN, "z7_leermeester_brouwen", Ambacht.KOKEN);
-    static final String IMKER = "z7_leermeester_imkeren";
 
     private static boolean klaar;
 
@@ -94,19 +89,7 @@ public final class Zone7Haken {
         }
         KORVEN.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .forEach(e -> AmbachtPlekken.korfGroep(e.getKey(), 7, e.getValue()[0], TIER, e.getValue()[1], 4, 36));
-        koppel();
         nl.juiced.guhs.world.TikWacht.post("Zone7Haken.zones", e -> tik(e.getServer()));
-    }
-
-    /** The teachers' talk options (by string: the NPCs are the verhaal slice's; nothing happens while they do not exist). */
-    static void koppel() {
-        LEERMEESTERS.forEach((npc, a) -> optie(npc, new QuestMotor.ExtraOptie("vadsrijk.ambacht.optie.werk", p -> true,
-                p -> AmbachtSchermen.werkplaats(p, a, npc))));
-        optie(IMKER, new QuestMotor.ExtraOptie("vadsrijk.ambacht.optie.boek", p -> true, p -> AmbachtSchermen.boek(p, "recepten", Ambacht.VERZAMELEN)));
-    }
-
-    private static void optie(String npc, QuestMotor.ExtraOptie o) {
-        QuestMotor.EXTRA.computeIfAbsent(npc, k -> new java.util.concurrent.CopyOnWriteArrayList<>()).add(o);
     }
 
     /** Every 5 s: the open tier and the cap follow the zone gate ({@code /guhs vadsrijk zones open <n>} works at once). */

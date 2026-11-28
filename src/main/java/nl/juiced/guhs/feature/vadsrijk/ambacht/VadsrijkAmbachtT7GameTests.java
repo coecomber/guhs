@@ -164,7 +164,7 @@ public class VadsrijkAmbachtT7GameTests {
         helper.assertTrue(Werkplaats.magHier("z6_leermeester_smeden", t6), "Saffraanpoort keeps T6");
         helper.assertTrue(Werkplaats.nietHier(7).equals("vadsrijk.ambacht.werk.vadswatt") && Werkplaats.nietHier(6).equals("vadsrijk.ambacht.werk.zijdeland"),
                 "the 'only in Vadswatt' line");
-        // the teachers' talk options are hooked by string (the NPCs are the verhaal slice's)
+        // the teachers' talk options: exactly one each (verhaal's Z7VerhaalRegistry hooks them; ambacht no longer does, no doubles)
         for (String npc : List.of("z7_leermeester_smeden", "z7_leermeester_naaien", "z7_leermeester_koken", "z7_leermeester_brouwen", "z7_leermeester_imkeren")) {
             helper.assertTrue(QuestMotor.EXTRA.getOrDefault(npc, List.of()).size() == 1, npc + ": one workshop/book option");
         }

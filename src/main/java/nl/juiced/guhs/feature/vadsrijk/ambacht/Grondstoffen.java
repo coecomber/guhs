@@ -148,7 +148,7 @@ public final class Grondstoffen extends SavedData {
         if (b == null) {
             return Blocks.AIR.defaultBlockState();
         }
-        return b.defaultBlockState().setValue(GrondstofBlok.TIER, Math.max(1, Math.min(6, tier))).setValue(GrondstofBlok.VOL, vol)
+        return b.defaultBlockState().setValue(GrondstofBlok.TIER, Math.max(1, Math.min(AmbachtXp.MAX_TIER, tier))).setValue(GrondstofBlok.VOL, vol)
                 .setValue(GrondstofBlok.WATERLOGGED, s == NodeSoort.VIS || s == NodeSoort.DUIK);
     }
 
