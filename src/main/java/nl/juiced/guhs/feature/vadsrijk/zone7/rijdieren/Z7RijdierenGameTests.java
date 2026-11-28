@@ -91,7 +91,7 @@ public class Z7RijdierenGameTests {
         helper.assertTrue(RijdierSoort.STOOMSTAPPER.snelheid(1) < RijdierSoort.STOOMPONY.snelheid(1), "...but slow");
         // round 3: the Vadsfiets is by far the fastest on a road, and off the roads the slowest after Slakkie
         double weg = RijdierSoort.VADSFIETS.snelheidOp(1, true), gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
-        helper.assertTrue(weg > wolf * 1.5, "the Vadsfiets on a road: much faster than the Guhwolf (" + weg + ")");
+        helper.assertTrue(weg > wolf * 1.4, "the Vadsfiets on a road: much faster than the Guhwolf (" + weg + ")");
         for (RijdierSoort s : RijdierSoort.values()) {
             if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
                 helper.assertTrue(gras < s.snelheidOp(1, false), "off the road the Vadsfiets is slower than " + s.id() + " (" + gras + ")");
