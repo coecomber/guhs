@@ -19,7 +19,7 @@ import math
 import os
 import re
 
-from .pages import ESC, t, p, spoiler, zbadge
+from .pages import ESC, t, p, spoiler, zbadge, is_nl, ztok, filterbalk
 from . import stijl
 
 P = "ambachten/index.html"
@@ -635,7 +635,7 @@ class Gids:
             tekst = t(self.br.en_(k, ""), self.br.nl_(k, ""))
             amb = (f' <span class="badge">{t(AMB_EN[a], AMB_NL[a])}{" " + str(lv) if lv else ""}</span>' if a else "")
             delen.append(f"<li>{tekst}{amb}<br>{self.kaart(self.doel_plek(d))}</li>")
-        return (f'<tr{self.dz(zone)}><td>{zbadge(f"zone{zone}", self.b.z[f"zone{zone}"]["naam"]) if f"zone{zone}" in self.b.z else zone}</td>'
+        return (f'<tr id="vq-{qid}"{self.dz(zone)}><td>{zbadge(f"zone{zone}", self.b.z[f"zone{zone}"]["naam"]) if f"zone{zone}" in self.b.z else zone}</td>'
                 f'<td><b>{self.quest_titel(qid)}</b><br><small class="muted">{t("player level", "speelniveau")} {q.get("lv", "?")}</small></td>'
                 f'<td><ul class="kaal">{"".join(delen)}</ul></td></tr>')
 
@@ -726,46 +726,281 @@ class Gids:
             rijen.append(f'<tr{self.dz(tier)}><td class="num">{tier}</td><td>{br.tier_min[tier]}+</td><td>{"<br>".join(s_txt) or "-"}</td><td>{"<br>".join(k_txt) or "-"}</td></tr>')
         return self.tabel([("Tier", 1), (t("From level", "Vanaf niveau"), 0), (t("Smithing", "Smeden"), 0), (t("Cooking", "Koken"), 0)], rijen)
 
-    # -- all of it
+    # -- 113-wiki: one table per tab ------------------------------------------------------------------------------------------------
+    def naam_nl(self, g):
+        k = "vadsrijk.ambacht.groep." + g["id"]
+        nl = self.br.nl_(k, g["id"])
+        return nl[:1].upper() + nl[1:]
+
+    def half(self, tier):
+        """The level from which a tier gives half xp (AmbachtXp.TE_HOOG above the tier's band)."""
+        return _tier_top(self.br, tier) + self.br.te_hoog + 1
+
+    def spot_rijen(self, aid, groepen=None, rij_id=True, met_zone=True, P_=P):
+        """Gathering / fishing: one row per spot group (all tiers), with the data the filters and the advice script read."""
+        br = self.br
+        soorten = ("ERTS", "HOUT", "KRUID", "KORF") if aid == "verzamelen" else ("VIS", "DUIK")
+        gs = [g for g in (groepen if groepen is not None else br.groepen) if g["soort"] in soorten and self.toon(self.zone_van(g))]
+        gs.sort(key=lambda g: (self.nodig(g), g["bron"] != "eiland", g["zone"], g["soort"], g["id"]))
+        rijen = []
+        for g in gs:
+            z = self.zone_van(g)
+            nl = is_nl(g["id"]) or is_nl(g["poi"])
+            leeg = f'{g["leeg"][0]}-{g["leeg"][1]} s' if g["soort"] != "KORF" else t(f"{br.raat_min} min per comb", f"{br.raat_min} min per raat")
+            xp = 0 if g["soort"] == "KORF" else br.verzamel[g["tier"]]
+            rid = f' id="g-{g["id"]}"' if rij_id else ""
+            naam = self.groepnaam(g)
+            if not rij_id:
+                naam = f'<a href="../ambachten/index.html#g-{g["id"]}">{naam}</a>'
+            zc = f'<td data-s="{z}">{self.waar(g)}</td>' if met_zone else f'<td>{self.l_gebied(g)}<br>{self.kaart(g["anker"])}</td>'
+            rijen.append(f'<tr{rid}{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}"'
+                         f' data-xp="{xp}" data-half="{self.half(g["tier"])}" data-naam="{ESC(self.naam_nl(g))}">'
+                         f'<td class="num">{self.nodig(g)}</td><td><b>{naam}</b><br><small class="muted">{t(*SOORT[g["soort"]])}</small></td>'
+                         f'<td>{self.geeft(g)}</td><td class="num">{g["tier"]}</td>{zc}<td class="num">{g["aantal"]}</td><td>{leeg}</td></tr>')
+        return rijen
+
+    def spot_tabel(self, tid, rijen, per=25):
+        return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th class="num">{t("Level", "Niveau")}</th>'
+                f'<th>{t("Spot group", "Plekgroep")}</th><th>{t("Gives", "Geeft")}</th><th class="num">Tier</th><th>{t("Where", "Waar")}</th>'
+                f'<th class="num">{t("Spots", "Plekken")}</th><th>{t("Back after", "Terug na")}</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
+
+    def recept_rijen2(self, aid):
+        rijen = []
+        for r in self.recepten(aid):
+            z = max(r["tier"], self.b.tekst_zone(self.br.nl_("vadsrijk.ambacht.recept." + r["id"], "")))
+            waar, wz = self.waar_maken(aid, r["tier"])
+            zz = max(z, wz)
+            extra = (f'<br><small class="muted">{t("only while its story step asks for it", "alleen tijdens de verhaalstap die erom vraagt")}</small>' if r["soort"] == "verhaal" else "")
+            aantal = f' x{r["aantal"]}' if r.get("aantal", 1) > 1 else ""
+            nl_naam = self.br.nl_("vadsrijk.ambacht.recept." + r["id"], r["id"])
+            rijen.append(f'<tr id="r-{r["id"]}"{self.dz(zz)} data-z="{ztok(zz)}" data-niveau="{r["level"]}" data-tier="{r["tier"]}" data-soort="{r["soort"]}"'
+                         f' data-xp="{0 if r["soort"] == "verhaal" else _maak_xp(self.br, r)}" data-half="{self.half(r["tier"])}" data-naam="{ESC(nl_naam)}">'
+                         f'<td class="num">{r["level"]}</td><td><b>{self.recept_naam(r)}</b>{aantal}{extra}</td>'
+                         f'<td>{t(*UIT.get(r["soort"], (r["soort"], r["soort"])))}</td><td class="num">{r["tier"]}</td><td>{self.ingr(r)}</td>'
+                         f'<td class="num">{_maak_xp(self.br, r)}</td><td><small>{waar}</small></td></tr>')
+        return rijen
+
+    def plek_rijen(self):
+        """The Plekken tab: every spot group with all its positions (from the live scan)."""
+        br = self.br
+        rijen = []
+        gs = [g for g in br.groepen if self.toon(self.zone_van(g))]
+        gs.sort(key=lambda g: (g["zone"], {"eiland": 0, "ap": 1, "grot": 2}.get(g["bron"], 3), ["ERTS", "HOUT", "KRUID", "KORF", "VIS", "DUIK"].index(g["soort"]), g["id"]))
+        for g in gs:
+            z = self.zone_van(g)
+            pos, live = self.posities(g)
+            spots = (br.live.get("_spots") or {}).get(g["id"])
+            if live:
+                lijst = " &middot; ".join(f'<a href="../kaart.html?x={x}&amp;z={zz}">{x} {y} {zz}</a>' for x, y, zz in pos)
+                na = g["aantal"]
+                blok = f'<details><summary>{t(f"{len(pos)} positions ({spots} of {na} spots found)", f"{len(pos)} posities ({spots} van {na} plekken gevonden)")}</summary><p class="posities">{lijst}</p></details>'
+            else:
+                blok = f'<small class="muted">{t("only the anchor (not scanned yet; the spots lie within " + str(g["straal"]) + " blocks)", "alleen het anker (nog niet gescand; de plekken liggen binnen " + str(g["straal"]) + " blokken)")}</small>'
+            if g["id"] in GEHEIM_GROEPEN:
+                blok = spoiler(blok, "Secret spot: click to show the positions", "Geheime plek: klik voor de posities")
+            nl = is_nl(g["id"]) or is_nl(g["poi"])
+            rijen.append(f'<tr id="p-{g["id"]}"{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}">'
+                         f'<td><b>{self.groepnaam(g)}</b><br><small class="muted">{t(*SOORT[g["soort"]])}{" &middot; " + t("cave", "grot") if g["bron"] == "grot" else ""}</small></td>'
+                         f'<td class="num" data-s="{g["tier"]}">T{g["tier"]} <small class="muted">({t("level", "niveau")} {self.nodig(g)})</small></td><td>{self.geeft(g)}</td>'
+                         f'<td data-s="{z}">{self.waar(g)}{blok}</td></tr>')
+        return rijen
+
+    def filters(self, tid, aid, soorten, rijen):
+        """The filter bar of a tab: search, kind, tier, "alleen wat ik nu kan" (against this craft's level) and the zone chips."""
+        tiers = sorted({int(m) for m in re.findall(r'data-tier="(\d+)"', "".join(rijen))})
+        so = "".join(f'<option value="{k.lower()}">{ESC(v[1])}</option>' for k, v in soorten if f'data-soort="{k.lower()}"' in "".join(rijen))
+        extra = ""
+        if so:
+            extra += f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{so}</select>'
+        extra += (f'<select data-filter="#{tid}" data-filter-attr="tier" aria-label="Tier"><option value="">Elke tier</option>'
+                  + "".join(f'<option value="{x}"{self.dz(x)}>Tier {x}</option>' for x in tiers) + "</select>")
+        if aid:
+            extra += (f'<label><input type="checkbox" data-filter="#{tid}" data-filter-kan="niveau" data-niveau-van="#niv-{aid}"> '
+                      f'{t("only what I can do now", "alleen wat ik nu kan")}</label>')
+        met_nl = 'data-z="z7 continent nl"' in "".join(rijen)
+        return filterbalk(f"#{tid}", self.b.d["zones"], extra=extra, met_nl=met_nl, teller=t("rows", "rijen"))
+
+    def uitleg_blok(self, aid):
+        """The craft's explanation (closed): the intro and the route tips per tier."""
+        if aid in ("verzamelen", "vissen"):
+            intro = self.verzamel_intro(aid)
+        else:
+            intro = self.maak_intro(aid)
+        tips = "".join(f'<li{self.dz(tier)}><b>Tier {tier}:</b> {t(*tip)}</li>' for (a, tier), tip in BAND_TIP.items() if a == aid and self.toon(tier))
+        return (f'<details class="kaartje uitlegvak"><summary>{t("How it works", "Hoe het werkt")}: {t(AMB_EN[aid], AMB_NL[aid])}</summary>{intro}'
+                + (f'<h4>Tips</h4><ul>{tips}</ul>' if tips else "") + "</details>")
+
+    def verzamel_intro(self, aid):
+        br = self.br
+        if aid == "verzamelen":
+            return (p(ESC(f"Gathering = ore, wood, herbs and your own beehives. Every spot shows its tier; you need the tier's level to harvest it. Perfect in the little game = extra vadsig (+20% xp), good = vadsig (+10%). A glittering spot ({round(br.zeldzaam_kans * 100)}% of refills) gives 3x the yield and 3x the xp, plus a {round(br.zeldzaam_mat * 100)}% chance on the rare material. Harvesting for 10 minutes without walking 5 blocks halves the yield."),
+                      ESC(f"Verzamelen = erts, hout, kruiden en je eigen bijenkorven. Elke plek toont zijn tier; je hebt het niveau van die tier nodig om te oogsten. Perfect in het spelletje = extra vadsig (+20% xp), goed = vadsig (+10%). Een glinsterende plek ({round(br.zeldzaam_kans * 100)}% van de keren) geeft 3x zoveel en 3x de xp, plus {round(br.zeldzaam_mat * 100)}% kans op het zeldzame materiaal. 10 minuten oogsten zonder 5 blokken te lopen halveert de opbrengst."))
+                    + p(ESC("The little games: herbs = hold, let go in the green; ore = tap three times on the pink; wood = tap twice, quickly. Sneak + right-click harvests at once. Spots only show up for YOU."),
+                        ESC("De spelletjes: kruiden = vasthouden, loslaten in het groen; erts = drie keer tikken op het roze; hout = twee keer snel tikken. Sluipen + rechtsklik oogst meteen. Plekken zie alleen JIJ."))
+                    + p(ESC(f"Beehives: max {br.per_zone} per zone (the Ambachtseiland counts as zone 1). A hive fills one comb every {br.raat_min} minutes, max {br.max_raten}. Harvest = xp of YOUR tier per comb. Too early = grumpy bees: sticky, never damage."),
+                        ESC(f"Bijenkorven: max {br.per_zone} per zone (het Ambachtseiland telt als zone 1). Een korf vult elke {br.raat_min} minuten een raat, max {br.max_raten}. Oogsten = de xp van JOUW tier per raat. Te vroeg = chagrijnige bijen: plakkerig, nooit schade.")))
+        return p(ESC("Fishing = fishing spots and (from tier 4) coral diving. Wait for BITE! and click at once. Per tier there is a normal fish, a night fish and a rain fish (35% chance at night / in the rain). Divers find a Parelschelp 6% of the time."),
+                 ESC("Vissen = visplekken en (vanaf tier 4) koraalduiken. Wacht op BEET! en klik meteen. Per tier is er een gewone vis, een nachtvis en een regenvis (35% kans 's nachts / bij regen). Duikers vinden 6% van de keren een Parelschelp."))
+
+    def maak_intro(self, aid):
+        if aid == "smeden":
+            intro = p(ESC("Smithing makes jewellery from level 1 (ring, necklace, earring, bracelet), Masterwork jewellery with a boss core, boss cores from 5 core splinters, and decoration that goes home by the Post. Maatwerk = an Epic piece where you choose 2 bonuses (about 10% better than the zone's Epic drops); Masterwork = Legendary, 3 bonuses + a property."),
+                      ESC("Smeden maakt sieraden vanaf niveau 1 (ring, ketting, oorbel, armband), Meesterwerk-sieraden met een bazenkern, bazenkernen uit 5 kernsplinters, en versiering die met de Post naar huis gaat. Maatwerk = een Episch stuk waarop je 2 bonussen kiest (ongeveer 10% beter dan de Epische buit van die zone); Meesterwerk = Legendarisch, 3 bonussen + een eigenschap."))
+        else:
+            intro = p(ESC("Cooking makes food and every potion (the shops only sell the Klein Vadsdrankje), and from level 9 it cuts crystals one quality up. Food: one buff at a time, 30 minutes, it stays when you faint. A feast gives the party nearby the buff plus Gezellig."),
+                      ESC("Koken maakt eten en alle drankjes (de winkels verkopen alleen het Klein Vadsdrankje), en vanaf niveau 9 slijpt het kristallen een kwaliteit hoger. Eten: één buff tegelijk, 30 minuten, hij blijft bij flauwvallen. Een feestmaal geeft de party in de buurt de buff plus Gezellig."))
+        return intro + p(ESC("Making is a little timing game: stop the bar in the pink for a higher Vadsigheid (Make 10x skips it). Xp per make = 0.7 x the number of ingredients x the gathering xp of the recipe's tier, +10% per minigame step. More than 5 levels above a tier's band = half xp."),
+                         ESC("Maken is een timingspelletje: stop het streepje in het roze voor een hogere Vadsigheid (Maak 10x slaat het over). Xp per keer = 0,7 x het aantal ingrediënten x de verzamel-xp van de tier van het recept, +10% per stap in het spelletje. Meer dan 5 niveaus boven de band van een tier = halve xp."))
+
     def html(self):
         br = self.br
-        sprongen = [("hoe", "How levelling works", "Zo werkt levelen")] + [(a, en, nl) for a, en, nl in AMBACHTEN] + [
-            ("plekken", "Every spot", "Alle plekken"), ("verhaal", "Story and quests", "Verhaal en quests"), ("recepten", "Recipes per tier", "Recepten per tier")]
-        nav = '<p class="sprong">' + " &middot; ".join(f'<a href="#{i}">{t(en, nl)}</a>' for i, en, nl in sprongen) + "</p>"
+        n_groepen = sum(1 for g in br.groepen if self.toon(self.zone_van(g)))
         n_live = sum(len(v) for k, v in br.live.items() if not k.startswith("_") and isinstance(v, list)
                      and any(g["id"] == k and self.toon(self.zone_van(g)) for g in br.groepen))
-        n_groepen = sum(1 for g in br.groepen if self.toon(self.zone_van(g)))
-        lead = p(ESC("The full levelling guide for the four crafts: what each level unlocks, where to go (with coordinates and the map), how much xp everything gives, every gathering spot, and every story step that asks for a craft. Spoilers: this page shows everything (the zone switch at the top still hides later zones)."),
-                 ESC("De complete levelgids voor de vier ambachten: wat elk niveau vrijspeelt, waar je naartoe gaat (met coördinaten en de kaart), hoeveel xp alles geeft, elke verzamelplek, en elke verhaalstap die om een ambacht vraagt. Spoilers: deze pagina laat alles zien (de zoneschakelaar bovenaan verbergt latere zones nog wel)."))
-        hoe = (f'<h2 id="hoe">{t("How levelling works", "Zo werkt levelen")}</h2>'
-               + p(ESC(f"Every craft goes to level {br.cap}. The tiers follow the zones: a tier's materials, spots and recipes open at the tier's first level. Xp to the next level = (40 + 25 x level^1.6) x {br.schaal}. You rise fastest on your own tier: more than {br.te_hoog} levels above a tier's band you only get half xp there. Offline you build up rested xp (double xp, max 2 hours). Higher levels also give more per harvest: +1 per 8 levels above the tier, and a small chance on double."),
-                       ESC(f"Elk ambacht gaat tot niveau {br.cap}. De tiers volgen de zones: de materialen, plekken en recepten van een tier gaan open op het eerste niveau van die tier. Xp naar het volgende niveau = (40 + 25 x niveau^1,6) x {str(br.schaal).replace('.', ',')}. Je stijgt het snelst op je eigen tier: meer dan {br.te_hoog} niveaus boven de band van een tier krijg je daar maar de halve xp. Offline bouw je uitgerust-xp op (dubbele xp, max 2 uur). Hogere niveaus geven ook meer per oogst: +1 per 8 niveaus boven de tier, en een kleine kans op dubbel."))
-               + self.xp_tabel()
-               + p(ESC("The Ambachtenboek (key Y) shows your levels, every recipe and the spots of each zone. Master guhs stand round every town square; the Ambachtseiland next to Knuffelkamp has all four huts in one place. More mechanics on the Mechanics page."),
-                   ESC("Het Ambachtenboek (toets Y) toont je niveaus, elk recept en de plekken per zone. Leermeester-guhs staan rond elk stadsplein; het Ambachtseiland naast Knuffelkamp heeft alle vier de huisjes bij elkaar. Meer uitleg op de pagina Systemen."))
-               + f'<p><a href="../systemen/ambachten.html">{t("Crafts on the Mechanics page", "Ambachten op de pagina Systemen")}</a></p>')
-        delen = [f'<h1>{t("Crafts: the levelling guide", "Ambachten: de levelgids")}</h1>', f'<div class="lead">{lead}</div>', nav, hoe]
-        for aid, en, nl in AMBACHTEN:
-            body = self.verzamel_sectie(aid) if aid in ("verzamelen", "vissen") else self.maak_sectie(aid)
-            delen.append(f'<h2 id="{aid}">{t(en, nl)}</h2>{body}')
-        datum = (re.search(r"\d{4}-\d\d-\d\d", br.live.get("_bron", "")) or ["2026-11-25"])[0]
-        delen.append(f'<h2 id="plekken">{t("Every spot, per zone", "Alle plekken, per zone")}</h2>'
-                     + p(ESC(f"Every gathering group with all the positions its spots move between (a spot comes back full at another of its positions). Positions from a scan of the live server ({datum}); a group the server has not scanned yet shows its anchor. Click a position to see it on the map."),
-                             ESC(f"Elke verzamelgroep met alle posities waartussen zijn plekken verschuiven (een plek komt vol terug op een andere van zijn posities). Posities uit een scan van de live server ({datum}); een groep die de server nog niet gescand heeft, toont zijn anker. Klik op een positie om hem op de kaart te zien."))
-                     + self.alle_plekken())
-        delen.append(f'<h2 id="verhaal">{t("Story steps and quests", "Verhaalstappen en quests")}</h2>' + self.verhaal_sectie())
-        delen.append(f'<h2 id="recepten">{t("What each tier lets you make", "Wat je per tier kunt maken")}</h2>' + self.tier_overzicht()
-                     + p(ESC("The full recipe lists (with ingredients and xp) are in the Smithing and Cooking sections above."),
-                         ESC("De volledige receptlijsten (met ingrediënten en xp) staan hierboven bij Smeden en Koken.")))
-        stijl = ('<style>.sprong{font-weight:700;line-height:2}.posities{font:500 12px/1.9 var(--mono,monospace);word-spacing:2px}'
-                 'ul.kaal{list-style:none;padding:0;margin:0}ul.kaal li+li{margin-top:6px}h4{margin:14px 0 6px}</style>')
         self.telling = (n_groepen, n_live)
-        return stijl + "\n".join(delen)
+        lead = p(ESC("Everything about the four crafts on one page, in tabs. Pick who you are in the game: the page reads your craft levels from the live server, shows what you can do now and recommends the best spots and recipes for you. Not on the server (or no connection)? Fill in your levels yourself; the page remembers them."),
+                 ESC("Alles over de vier ambachten op één pagina, in tabs. Kies wie je bent in het spel: de pagina leest je ambachtsniveaus van de live server, laat zien wat je nu kunt en raadt de beste plekken en recepten voor je aan. Niet op de server (of geen verbinding)? Vul je niveaus zelf in; de pagina onthoudt ze."))
+        niv = "".join(f'<label>{t(en, nl)} <input type="number" id="niv-{a}" min="1" max="{br.cap}" value="1" inputmode="numeric"></label>' for a, en, nl in AMBACHTEN)
+        balk = (f'<div class="spelerbalk" id="spelerbalk" data-cap="{br.cap}"><label>{t("Who are you?", "Wie ben jij?")} <select id="ikben" aria-label="Speler">'
+                f'<option value="">kies je speler...</option></select></label>{niv}'
+                f'<span class="status" id="ikben-status">{t("Your levels (fill in yourself, or pick your player).", "Je niveaus (zelf invullen, of kies je speler).")}</span></div>')
+        datum = (re.search(r"\d{4}-\d\d-\d\d", br.live.get("_bron", "")) or ["2026-11-25"])[0]
+        hoe = (f'<details class="kaartje uitlegvak" id="hoe"><summary>{t("How levelling works (xp, tiers, workshops, titles)", "Zo werkt levelen (xp, tiers, werkplaatsen, titels)")}</summary>'
+               + p(ESC(f"Every craft goes to level {br.cap}. The tiers follow the zones: a tier's materials, spots and recipes open at the tier's first level. Xp to the next level = (40 + 25 x level^1.6) x {br.schaal}. You rise fastest on your own tier: more than {br.te_hoog} levels above a tier's band you only get half xp there. Offline you build up rested xp (double xp, max 2 hours)."),
+                       ESC(f"Elk ambacht gaat tot niveau {br.cap}. De tiers volgen de zones: de materialen, plekken en recepten van een tier gaan open op het eerste niveau van die tier. Xp naar het volgende niveau = (40 + 25 x niveau^1,6) x {str(br.schaal).replace('.', ',')}. Je stijgt het snelst op je eigen tier: meer dan {br.te_hoog} niveaus boven de band van een tier krijg je daar maar de halve xp. Offline bouw je uitgerust-xp op (dubbele xp, max 2 uur)."))
+               + self.xp_tabel()
+               + f'<h4>{t("Workshops", "Werkplaatsen")}</h4>'
+               + p(ESC("The master guhs stand in a ring around the town squares; the Ambachtseiland next to Knuffelkamp has all four huts in one place. Click one: Workshop, Recipe book, Tell me... The Ambachtenboek (key Y) shows your levels, every recipe and the spots of each zone."),
+                   ESC("De leermeester-guhs staan in een ring rond de stadspleinen; het Ambachtseiland naast Knuffelkamp heeft alle vier de huisjes bij elkaar. Klik er een: Werkplaats, Receptenboek, Vertel eens... Het Ambachtenboek (toets Y) toont je niveaus, elk recept en de plekken per zone."))
+               + p(ESC("Titles: Apprentice at level 15, Journeyman at 32, Master at the top level, Ambachtskenner for the whole book. Highscores per craft on the Highscores page. Order board: 3 orders a day (new at 06:00); 12 in a week = the Ambachtskist."),
+                   ESC("Titels: Leerling op niveau 15, Gezel op 32, Meester op het hoogste niveau, Ambachtskenner voor het hele boek. Ranglijsten per ambacht op de Highscores-pagina. Bestelbord: 3 bestellingen per dag (nieuw om 06:00); 12 in een week = de Ambachtskist."))
+               + f'<h4>{t("What each tier lets you make", "Wat je per tier kunt maken")}</h4>' + self.tier_overzicht() + "</details>")
+        tabs = []
+        for aid, en, nl in AMBACHTEN:
+            tid = f"amb-{aid}"
+            if aid in ("verzamelen", "vissen"):
+                rijen = self.spot_rijen(aid)
+                soorten = [(k, SOORT[k]) for k in (("ERTS", "HOUT", "KRUID", "KORF") if aid == "verzamelen" else ("VIS", "DUIK"))]
+                tabel = self.spot_tabel(tid, rijen)
+            else:
+                rijen = self.recept_rijen2(aid)
+                soorten = [(k, v) for k, v in UIT.items() if k != "item"]
+                tabel = (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="25"><thead><tr><th class="num">{t("Level", "Niveau")}</th><th>{t("Recipe", "Recept")}</th>'
+                         f'<th>{t("Makes", "Maakt")}</th><th class="num">Tier</th><th>{t("Needs", "Nodig")}</th><th class="num">{t("Xp per make", "Xp per keer")}</th>'
+                         f'<th>{t("Made at", "Maken bij")}</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
+            ab = (f'<div class="aanbevolen" id="ab-{aid}" data-amb="{aid}" data-tabel="#{tid}" aria-live="polite"><h3>{t("Recommended for you", "Aanbevolen voor jou")}</h3>'
+                  f'<p class="muted">{t("Pick your player or fill in your level above.", "Kies je speler of vul hierboven je niveau in.")}</p></div>')
+            tabs.append((aid, en, nl, len(rijen), self.uitleg_blok(aid) + ab + self.filters(tid, aid, soorten, rijen) + tabel))
+        pr = self.plek_rijen()
+        plekken = (p(ESC(f"Every gathering group with all the positions its spots move between (a spot comes back full at another of its positions). Positions from a scan of the live server ({datum}); a group the server has not scanned yet shows its anchor. Click a position to see it on the map."),
+                     ESC(f"Elke verzamelgroep met alle posities waartussen zijn plekken verschuiven (een plek komt vol terug op een andere van zijn posities). Posities uit een scan van de live server ({datum}); een groep die de server nog niet gescand heeft, toont zijn anker. Klik op een positie om hem op de kaart te zien."))
+                   + self.filters("amb-plekken", None, [(k, SOORT[k]) for k in ("ERTS", "HOUT", "KRUID", "KORF", "VIS", "DUIK")], pr)
+                   + f'<div class="tscroll"><table class="data sort" id="amb-plekken" data-pagina="25"><thead><tr><th>{t("Spot group", "Plekgroep")}</th><th>Tier</th>'
+                   f'<th>{t("Gives", "Geeft")}</th><th>{t("Where + positions", "Waar + posities")}</th></tr></thead><tbody>' + "".join(pr) + "</tbody></table></div>")
+        tabs.append(("plekken", "Spots", "Plekken", len(pr), plekken))
+        tabs.append(("verhaalstappen", "Story steps", "Verhaalstappen", None, self.verhaal_sectie()))
+        knop = "".join(f'<button type="button" role="tab" aria-controls="{i}" aria-selected="{"true" if k == 0 else "false"}">{t(en, nl)}'
+                       + (f' <span class="n">{c}</span>' if c else "") + "</button>" for k, (i, en, nl, c, _) in enumerate(tabs))
+        panelen = "".join(f'<section class="tabpaneel" id="{i}" role="tabpanel">{h}</section>' for i, _, _, _, h in tabs)
+        stijl_ = ('<style>.posities{font:500 12px/1.9 var(--mono,monospace);word-spacing:2px}ul.kaal{list-style:none;padding:0;margin:0}ul.kaal li+li{margin-top:6px}'
+                  'h4{margin:14px 0 6px}.uitlegvak{margin:10px 0}.uitlegvak>summary{cursor:pointer;font-weight:700}.uitlegvak[open]>summary{margin-bottom:8px}</style>')
+        return (stijl_ + f'<h1>{t("Crafts", "Ambachten")}</h1><div class="lead">{lead}</div>' + balk + hoe
+                + f'<div class="vr-tabs"><div class="tabbalk" role="tablist" aria-label="Ambachten">{knop}</div>{panelen}</div>')
+
+
+def gids_van(b):
+    """One Gids per build (the zone hubs and the page share it)."""
+    g = getattr(b, "_ambachtgids", None)
+    if g is None:
+        g = Gids(b)
+        b._ambachtgids = g
+    return g
+
+
+def zone_tab(b, z, P_):
+    """113-wiki: the Ambacht tab of a zone hub: the zone's spot groups (gathering + fishing), each linking to its row on the Ambachten
+    page. Returns (count, html) or None."""
+    g = gids_van(b)
+    groepen = [x for x in g.br.groepen if x["zone"] == z["nr"]]
+    rijen = g.spot_rijen("verzamelen", groepen, rij_id=False, met_zone=False) + g.spot_rijen("vissen", groepen, rij_id=False, met_zone=False)
+    if not rijen:
+        return None
+    rijen.sort(key=lambda r: int(re.search(r'data-niveau="(\d+)"', r)[1]))
+    html = (p(ESC("The gathering and fishing spots of this zone. Click a spot for its row on the Ambachten page (with the advice for your own levels)."),
+              ESC("De verzamel- en visplekken van deze zone. Klik op een plek voor zijn rij op de Ambachten-pagina (met het advies voor jouw eigen niveaus)."))
+            + f'<p><a class="knop" href="../ambachten/index.html">{t("Crafts page", "Ambachten-pagina")}</a></p>'
+            + filterbalk("#za", None, extra=f'<select data-filter="#za" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>'
+                         + "".join(f'<option value="{k.lower()}">{ESC(v[1])}</option>' for k, v in SOORT.items() if f'data-soort="{k.lower()}"' in "".join(rijen)) + "</select>",
+                         teller=t("spot groups", "plekgroepen"))
+            + g.spot_tabel("za", rijen, per=15))
+    return len(rijen), html
+
+
+AMB_JS = r"""
+(function(){
+  var AMB=['verzamelen','vissen','smeden','koken'],NAAM={verzamelen:'Verzamelen',vissen:'Vissen',smeden:'Smeden',koken:'Koken'};
+  var balk=document.getElementById('spelerbalk');if(!balk)return;
+  var CAP=+balk.getAttribute('data-cap')||60,sel=document.getElementById('ikben'),st=document.getElementById('ikben-status'),speler=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function inp(a){return document.getElementById('niv-'+a);}
+  function niv(a){var e=inp(a);return e?Math.max(1,Math.min(CAP,+e.value||1)):1;}
+  function status(h){if(st)st.innerHTML=h;}
+  function handmatig(){try{return JSON.parse(VR.read('guhs-vr-ambniv')||'null')||{};}catch(e){return {};}}
+  function zetNiv(o,vast){AMB.forEach(function(a){var e=inp(a);if(!e)return;if(o&&o[a]!=null)e.value=o[a];e.readOnly=!!vast;e.title=vast?VR.t('From the live server','Van de live server'):'';});
+    AMB.forEach(function(a){VR.filter('#amb-'+a);});alles();}
+  zetNiv(handmatig(),false);
+  AMB.forEach(function(a){var e=inp(a);if(e)e.addEventListener('input',function(){if(speler)return;var o={};AMB.forEach(function(x){o[x]=niv(x);});VR.store('guhs-vr-ambniv',JSON.stringify(o));alles();});});
+  // ---- the player (live: spelers/index.json + spelers/<naam>.json; older servers: the ambacht hiscores) ----
+  function laad(naam){status(VR.t('Loading ','Laden: ')+esc(naam)+'...');
+    VR.haal('spelers/'+encodeURIComponent(naam.toLowerCase())+'.json').then(function(p){
+      if(p&&p.ambacht){var o={};AMB.forEach(function(a){o[a]=(p.ambacht[a]||{}).lv||1;});klaar(naam,p,o);return;}
+      return Promise.all(AMB.map(function(a){return VR.haal('hiscores/ambacht_'+a+'.json').then(function(l){var r=(l.rijen||[]).filter(function(x){return String(x.naam).toLowerCase()===naam.toLowerCase();})[0];return r?r.waarde:1;},function(){return 1;});}))
+        .then(function(l){var o={};AMB.forEach(function(a,i){o[a]=l[i];});klaar(naam,p||{},o);});
+    }).catch(function(){speler=null;zetNiv(handmatig(),false);status(VR.t('Could not load ','Kon ')+esc(naam)+VR.t(': fill in your levels yourself.',' niet laden: vul je niveaus zelf in.'));});}
+  function klaar(naam,p,o){speler={naam:naam,p:p};zetNiv(o,true);
+    status(VR.t('Levels of ','Niveaus van ')+'<b>'+esc(naam)+'</b> '+VR.t('from the live server','van de live server')+(p.gezien?' ('+VR.t('last seen ','laatst gezien ')+esc(p.gezien)+')':'')+
+      (p.zone_toegang?' &middot; '+VR.t('may enter up to zone ','mag tot zone ')+p.zone_toegang+VR.t('',' in'):'')+'. <a href="#" id="ikben-los">'+VR.t('Fill in yourself','Zelf invullen')+'</a>');
+    var los=document.getElementById('ikben-los');if(los)los.addEventListener('click',function(e){e.preventDefault();sel.value='';VR.store('guhs-vr-ikben','');speler=null;zetNiv(handmatig(),false);status(VR.t('Your own levels (remembered in this browser).','Je eigen niveaus (onthouden in deze browser).'));});}
+  sel.addEventListener('change',function(){if(sel.value){VR.store('guhs-vr-ikben',sel.value);laad(sel.value);}else{VR.store('guhs-vr-ikben','');speler=null;zetNiv(handmatig(),false);
+    status(VR.t('Your own levels (remembered in this browser).','Je eigen niveaus (onthouden in deze browser).'));}});
+  VR.haal('spelers/index.json').then(function(ix){var namen=(ix.spelers||[]).map(function(s){return s.naam;}).filter(Boolean).sort(function(a,b){return a.localeCompare(b,'nl',{sensitivity:'base'});});
+    namen.forEach(function(n){var o=document.createElement('option');o.value=o.textContent=n;sel.appendChild(o);});
+    var b=VR.read('guhs-vr-ikben');if(b&&namen.indexOf(b)>=0){sel.value=b;laad(b);}
+    else if(!namen.length){sel.disabled=true;status(VR.t('No players on the live server yet: fill in your levels yourself.','Nog geen spelers op de live server: vul je niveaus zelf in.'));}},
+    function(){sel.disabled=true;status(VR.t('Live data not reachable: fill in your levels yourself (remembered in this browser).','Live-gegevens niet bereikbaar: vul je niveaus zelf in (onthouden in deze browser).'));});
+  // ---- the advice per craft ----
+  function rijen(sel_){var t=document.querySelector(sel_);return t?[].slice.call(t.tBodies[0].rows):[];}
+  function zoneVan(r){return +(r.getAttribute('data-zone')||1);}
+  function link(r){var n=esc(r.getAttribute('data-naam'));return r.id?'<a href="#'+r.id+'">'+n+'</a>':n;}
+  function alles(){var zt=speler&&speler.p&&speler.p.zone_toegang?speler.p.zone_toegang:99,spoil=VR.zone(),zmax=Math.min(spoil,zt);
+    document.querySelectorAll('.aanbevolen[data-amb]').forEach(function(box){var a=box.getAttribute('data-amb'),lv=niv(a),R=rijen(box.getAttribute('data-tabel'));
+      R.forEach(function(r){var n=+r.getAttribute('data-niveau');r.classList.toggle('kan-bijna',n>lv&&n<=lv+5);r.classList.toggle('kan-niet',n>lv+5);});
+      var kan=R.filter(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)<=zmax;});
+      function eff(r){var x=+r.getAttribute('data-xp')||0;return lv>=+r.getAttribute('data-half')?x/2:x;}
+      var best=kan.filter(function(r){return eff(r)>0;}).sort(function(x,y){return eff(y)-eff(x)||(+y.getAttribute('data-niveau'))-(+x.getAttribute('data-niveau'))||zoneVan(y)-zoneVan(x);}).slice(0,4);
+      var later=R.filter(function(r){return +r.getAttribute('data-niveau')>lv&&zoneVan(r)<=spoil;});
+      var volgende=later.length?Math.min.apply(null,later.map(function(r){return +r.getAttribute('data-niveau');})):null;
+      var verstopt=R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>spoil&&zoneVan(r)<=zt&&eff(r)>(best[0]?eff(best[0]):0);});
+      var h='<h3>'+VR.t('Recommended for you','Aanbevolen voor jou')+' <small class="muted">('+NAAM[a]+' '+lv+(speler?', '+esc(speler.naam):'')+')</small></h3>';
+      if(lv>=CAP)h+='<p><b>'+VR.t('Master! You reached the top level.','Meester! Je hebt het hoogste niveau.')+'</b></p>';
+      h+='<div class="ab-grid"><div><h4>'+VR.t('Most xp now','Meeste xp nu')+'</h4>'+(best.length?'<ul>'+best.map(function(r){var x=eff(r);return '<li>'+link(r)+' <small class="muted">('+VR.t('level','niveau')+' '+r.getAttribute('data-niveau')+', '+Math.round(x)+' xp'+(x<+r.getAttribute('data-xp')?', '+VR.t('half','half'):'')+')</small></li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Nothing yet at this level.','Nog niets op dit niveau.')+'</p>')+'</div>';
+      h+='<div><h4>'+VR.t('Next unlock','Volgende ontgrendeling')+'</h4>'+(volgende!=null?'<p>'+VR.t('At level ','Op niveau ')+volgende+':</p><ul>'+later.filter(function(r){return +r.getAttribute('data-niveau')===volgende;}).slice(0,4).map(function(r){return '<li>'+link(r)+'</li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Everything is open.','Alles is open.')+'</p>')+'</div>';
+      var top=best[0],half=top?+top.getAttribute('data-half'):0,tip=[];
+      if(top&&lv<half&&half-lv<=3)tip.push(VR.t('From level '+half+' tier '+top.getAttribute('data-tier')+' gives half xp: move on to the next tier.','Vanaf niveau '+half+' geeft tier '+top.getAttribute('data-tier')+' nog maar de halve xp: schuif door naar de volgende tier.'));
+      if(verstopt)tip.push(VR.t('There are better options in zones your spoiler setting hides.','Er zijn betere opties in zones die je spoilerinstelling nu verbergt.'));
+      if(zt<99&&R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>zt&&zoneVan(r)<=spoil;}))tip.push(VR.t('Some of what your level allows is in zones you cannot enter yet (up to zone '+zt+').','Een deel van wat je niveau toelaat ligt in zones waar je nog niet in mag (je mag tot zone '+zt+').'));
+      var s=speler&&speler.p&&speler.p.ambacht_stappen;
+      if(s&&s.alle>s.klaar)tip.push(VR.t('For the gate to the next zone you still need '+(s.alle-s.klaar)+' of '+s.alle+' craft story steps','Voor de poort naar de volgende zone heb je nog '+(s.alle-s.klaar)+' van de '+s.alle+' ambachtsverhaalstappen nodig')+(s.open&&document.getElementById('vq-'+s.open)?': <a href="#vq-'+esc(s.open)+'">'+VR.t('the next one','de eerstvolgende')+'</a>':'')+'.');
+      h+='<div><h4>'+VR.t('Good to know','Goed om te weten')+'</h4>'+(tip.length?'<ul>'+tip.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Nothing special.','Niets bijzonders.')+'</p>')+'</div></div>';
+      box.innerHTML=h;});}
+  document.addEventListener('vr-zone',alles);alles();
+})();
+"""
 
 
 def pagina(b):
-    g = Gids(b)
+    g = gids_van(b)
     main = g.html()
-    b.schrijf(P, "Ambachten: de levelgids", "Crafts: the levelling guide", main, P,
-              beschrijving="De levelgids voor de ambachten van Het Vadsrijk: per niveau wat je vrijspeelt, waar je heen gaat, xp en alle verzamelplekken.")
+    b.schrijf(P, "Ambachten", "Crafts", main, P, script=f"<script>{AMB_JS}</script>",
+              beschrijving="De ambachten van Het Vadsrijk in tabs: verzamelplekken, visstekken, recepten en alle posities, met advies voor jouw niveaus van de live server.")
     return g
