@@ -57,6 +57,14 @@ public final class WebPosities {
         return x >= 3936 && x < 4066 && z >= -988 && z < -954 && y >= 24 && y < 50;
     }
 
+    /**
+     * Z7-verhaal: under Vadswatt: the rooms of Het Hart van de Centrale (under the Centrale, the kerker slice's) and De Kopermijn's
+     * lift shaft (under the mine entrance): a status, never a position.
+     */
+    public static boolean inZ7Kerker(double x, double y, double z) {
+        return y < 60 && (x >= 3770 && x < 3910 && z >= -1980 && z < -1870 || x >= 3640 && x < 3780 && z >= -2440 && z < -2320);
+    }
+
     /** The harbour zone code of Lijnen.Haven -> the town the ship flies to. */
     private static final Map<String, String> STAD = Map.of("kamp", "knuffelkamp", "z1", "zwamzoet", "z2", "kandijkom", "z3", "honingtak",
             "z4", "lampionhaven", "z5", "hoogvads", "z6", "rozenkloof");   // U-SITE: + line E
