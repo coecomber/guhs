@@ -63,14 +63,24 @@ public class VastelandGameTests {
                 "the west tunnel chunk: stone bricks " + tunnel[0] + ", lights " + tunnel[1] + ", culvert water " + tunnel[2]);
         int[] poort = tel(helper, 6085, -2670, 60, 200, "iron_bars", "deepslate");
         helper.assertTrue(poort[0] > 10 && poort[1] > 100, "a Keizer gate: bars " + poort[0] + ", deepslate " + poort[1]);
-        // 2. the barrier: one free mainland, a forbidden ring + Keizerzone
+        // 2. the barrier: one free mainland, a forbidden ring + Keizerzone (the shape itself: Grauwe nevel off, paradise open)
         helper.assertTrue(Barrieres.vrij(3880, 67, -1390), "the Vadsstroom bridge (no-man's-land) is free");
         helper.assertTrue(Barrieres.vrij(4000, 66, -1300), "the no-man's-land between zone 6 and 7 is free");
         helper.assertTrue(Barrieres.vrij(3730, 70, -760) && Barrieres.vrij(3840, 64, -1828), "zone 6 and zone 7 stay free");
-        helper.assertTrue(Barrieres.vrij(5200, 70, -480) && Barrieres.vrij(5480, 76, -2280), "kieszone A and B are free");
-        helper.assertTrue(Barrieres.vrij(4950, 66, -1250), "the paradise basin is free");
-        helper.assertTrue(Barrieres.vrij(4550, 66, -1399) && Barrieres.vrij(4950, 77, -1000), "inside both tunnels is free");
-        helper.assertTrue(Barrieres.vrij(5170, 115, -1730), "the pass is free");
+        try {
+            GrauweNevel.aan = false;
+            GrauweNevel.paradijsOpen = true;
+            helper.assertTrue(Barrieres.vrij(5200, 70, -480) && Barrieres.vrij(5480, 76, -2280), "kieszone A and B are land");
+            helper.assertTrue(Barrieres.vrij(4950, 66, -1250), "the paradise basin is open land");
+            helper.assertTrue(Barrieres.vrij(4550, 66, -1399) && Barrieres.vrij(4950, 77, -1000), "inside both tunnels is open");
+            helper.assertTrue(Barrieres.vrij(5170, 115, -1730), "the pass is open");
+        } finally {
+            GrauweNevel.aan = true;
+            GrauweNevel.paradijsOpen = GrauweNevel.PARADIJS_OPEN;
+        }
+        // Ronde 19: the Grauwe nevel keeps kieszone A/B out, the paradise is closed past its entrances (GrauweNevelGameTests)
+        helper.assertTrue(!Barrieres.vrij(5200, 70, -480) && !Barrieres.vrij(5480, 76, -2280), "kieszone A and B lie behind the nevel");
+        helper.assertTrue(!Barrieres.vrij(4950, 66, -1250) && Barrieres.vrij(4405, 66, -1399), "the paradise is closed, its west entrance not");
         helper.assertTrue(!Barrieres.vrij(4950, 224, -1774), "the ring's crest is forbidden");
         helper.assertTrue(!Barrieres.vrij(4550, 217, -1399), "the ring above the west tunnel is forbidden");
         helper.assertTrue(!Barrieres.vrij(6250, 146, -3150), "the Keizerzone is forbidden");
