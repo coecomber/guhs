@@ -64,6 +64,7 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.questlopen.client.QuestLopenClient.init(modBus);   // U-QUESTLOPEN: the admin main-line screen
         nl.juiced.guhs.feature.vadsrijk.vitrine.client.VitrineClient.init(modBus);   // Y-VITRINE: the vitrine renderer
         nl.juiced.guhs.feature.vadsrijk.zone7.deco.client.VwDecoClient.init(modBus);   // 1.11 Vadswatt deco: moving parts
+        nl.juiced.guhs.feature.vadsrijk.zone7.kerker.client.Z7KerkerClient.init(modBus);   // Z7-kerker: boss renderers + the Gedempt muffle
         nl.juiced.guhs.feature.vadsrijk.contra.client.ContraClient.init(modBus);   // VW-CONTRA: the moving machines' renderer
         nl.juiced.guhs.feature.vadsrijk.zone7.stad.client.StadClient.init(modBus);   // Z7-stad: per-player city light, clock, parade, bridge
         nl.juiced.guhs.feature.vadsrijk.party.client.PartyClient.init(modBus);   // W-PARTY: Party tab, invite toast, nep-speler renderer + setting

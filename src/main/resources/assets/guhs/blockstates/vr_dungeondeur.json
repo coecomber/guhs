@@ -53,6 +53,15 @@
     },
     "deel=2,thema=zout": {
       "model": "guhs:block/vr_dungeondeur_zout_luik"
+    },
+    "deel=0,thema=koper": {
+      "model": "guhs:block/vr_dungeondeur_koper_paneel"
+    },
+    "deel=1,thema=koper": {
+      "model": "guhs:block/vr_dungeondeur_koper_klink"
+    },
+    "deel=2,thema=koper": {
+      "model": "guhs:block/vr_dungeondeur_koper_luik"
     }
   }
 }

@@ -52,7 +52,7 @@ import nl.juiced.guhs.feature.vadsrijk.dungeon.DungeonDeurData.Deur;
  */
 public final class DungeonDeur {
     public enum Thema implements StringRepresentable {
-        ZWAM, KRISTAL, WORTEL, KORAAL, WOLK, ZOUT;
+        ZWAM, KRISTAL, WORTEL, KORAAL, WOLK, ZOUT, KOPER;   // (Z7-kerker: + KOPER, De Kopermijn)
 
         @Override
         public String getSerializedName() {
