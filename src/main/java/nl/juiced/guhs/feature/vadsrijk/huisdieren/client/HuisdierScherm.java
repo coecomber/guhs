@@ -169,6 +169,10 @@ public class HuisdierScherm extends EcoScherm {
             if (h.id().equals(actief())) {
                 tip.add(Component.translatable("vadsrijk.huisdieren.loopt_mee").withStyle(ChatFormatting.GREEN));
             }
+            if (nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus.van(h.id()) != null) {   // ronde 19: the always-on bonus
+                tip.add(Component.translatable("vadsrijk.huisdieren.altijd", Component.translatable(nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus.tekstKey(h.id())))
+                        .withStyle(ChatFormatting.AQUA));
+            }
             tip.add(Component.translatable("vadsrijk.huisdieren.hoe").withStyle(ChatFormatting.GOLD));
             for (var line : font.getSplitter().splitLines(Component.translatable(h.bronKey()), 200, net.minecraft.network.chat.Style.EMPTY)) {
                 tip.add(Component.literal(line.getString()).withStyle(heeft ? ChatFormatting.GRAY : ChatFormatting.YELLOW));
@@ -273,6 +277,12 @@ public class HuisdierScherm extends EcoScherm {
         for (var line : font.split(Component.translatable("vadsrijk.huisdieren.passief", Component.translatable("vadsrijk.huisdier.kracht." + kracht.id() + ".passief")), pw)) {
             g.text(font, line, px, iy, 0xFF2E7A5A, false);
             iy += 9;
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus.van(h.id()) != null) {   // ronde 19: the always-on bonus of this pet
+            for (var line : font.split(Component.translatable("vadsrijk.huisdieren.altijd", Component.translatable(nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus.tekstKey(h.id()))), pw)) {
+                g.text(font, line, px, iy, 0xFF1F6A9A, false);
+                iy += 9;
+            }
         }
         if (h.id().equals(Vahoegje.ID)) {
             int st = data.getIntOr("vahoegje", 0);
