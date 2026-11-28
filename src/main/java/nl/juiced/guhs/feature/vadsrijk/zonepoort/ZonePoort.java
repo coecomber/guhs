@@ -91,7 +91,7 @@ public final class ZonePoort {
     }
 
     public static boolean alleOpen() {
-        return open() >= 6;
+        return open() >= MAX_ZONE;   // Z7-verhaal: was 6 (with openZones 6 the safety net stopped and zone 7 stood open on foot)
     }
 
     /** Ops, creative and spectator walk through the gate (testing). */
@@ -173,6 +173,9 @@ public final class ZonePoort {
         }
         if (n == 5) {
             return nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6Verhaal.magZien(p);
+        }
+        if (n == 6) {   // Z7-verhaal: the Zijdeland's story done (zone 7 lies north over the bridge, no airship line)
+            return Questlog.vlag(p, "zone6_klaar") || Questlog.klaar(p, "z6_hq10_moederoase");
         }
         for (Quest q : Quests.alle().values()) {   // (fallback: every main quest of zone n done)
             if (q.hoofd() && ZoneBoeken.zoneVan(q.id()) == n && !Questlog.klaar(p, q.id())) {

@@ -18,10 +18,10 @@ public final class ReiskaartIndeling {
     }
 
     // ---- the world -> image mapping (art script: keep "NAME = value;" on one line) --------------------------------------------
-    public static final int W = 1256;
-    public static final int H = 688;
+    public static final int W = 1304;   // Z7-verhaal: was 1256 (zone 7 reaches x 4479)
+    public static final int H = 941;   // Z7-verhaal: was 688 (zone 7 Vadswatt lies north, to z -2496)
     public static final int X0 = -720;
-    public static final int Z0 = -1530;
+    public static final int Z0 = -2540;   // Z7-verhaal: was -1530
     public static final float S = 0.25f;
     /** Zone 5 floats: drawn this many image pixels higher than its real x/z. */
     public static final int Z5_OPTIL = 34;
@@ -66,7 +66,8 @@ public final class ReiskaartIndeling {
             new Plek("schemerwortel", 3, 1404, -576, VadsrijkZones.LAND_Z3),
             new Plek("lampionkust", 4, 1846, -470, VadsrijkZones.LAND_Z4),
             new Plek("hoogvads", 5, 2716, -520, VadsrijkZones.LAND_Z5),
-            new Plek("zijdeland", 6, 3762, -800, VadsrijkZones.LAND_Z6));
+            new Plek("zijdeland", 6, 3762, -800, VadsrijkZones.LAND_Z6),
+            new Plek("vadswatt", 7, 3840, -1866, VadsrijkZones.LAND_Z7));
 
     @Nullable
     public static Plek plek(String id) {
@@ -128,5 +129,9 @@ public final class ReiskaartIndeling {
             new Naam("z6_roze_duinen", 6, 3530, -620),
             new Naam("z6_ruinedal", 6, 4015, -980),
             new Naam("z6_zoutvlakte", 6, 3946, -600),
-            new Naam("z6_moederoase", 6, 4090, -760));
+            new Naam("z6_moederoase", 6, 4090, -760),
+            new Naam("z7_hoeves", 7, 4230, -2170),
+            new Naam("z7_kopermijn", 7, 3700, -2400),
+            new Naam("z7_proefveld", 7, 4240, -2330),
+            new Naam("z7_zijdeoever", 7, 3700, -1630));
 }
