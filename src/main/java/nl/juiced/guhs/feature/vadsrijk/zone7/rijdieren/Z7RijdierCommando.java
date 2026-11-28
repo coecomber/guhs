@@ -98,13 +98,19 @@ final class Z7RijdierCommando {
             boolean raak = Z7Rijdieren.rolRaid(p);
             return zeg(c, raak ? "raak: de Tandwielspin!" : "mis (of al van jou); pech: " + nl.juiced.guhs.feature.vadsrijk.vint.RijdierBuit.pech(p, Z7Rijdieren.RAID_BRON));
         }));
+        b.then(Commands.literal("pluimtraining").then(Commands.argument("aan", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            boolean aan = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "aan");
+            nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.zet(p, aan);
+            return zeg(c, "Pluimguh getraind: " + aan + " (fluit hem opnieuw voor de nieuwe snelheid)");
+        })));   // round 3 (dev): the Pluimguh training on/off
         b.then(Commands.literal("status").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!(p.getVehicle() instanceof RijdierEntity r)) {
                 return zeg(c, "je zit niet op een rijdier");
             }
             RijdierSoort s = r.soort();
-            return zeg(c, s.id() + ": basis " + Math.round(r.rijSnelheidBasis() * 1000) + " %" + (r.continentBonus() > 0 ? " (+100 continent)" : "") + ", stap " + r.maxUpStep() + (s.heeft(RijdierSoort.Eigenschap.WEGRIJDER)
+            return zeg(c, s.id() + ": basis " + Math.round(r.rijSnelheidBasis() * 1000) + " %" + (r.extraSnelheid() > 0 ? " (getraind: +" + Math.round(r.extraSnelheid() * 1000) + ")" : "") + (r.continentBonus() > 0 ? " (+100 continent)" : "") + ", stap " + r.maxUpStep() + (s.heeft(RijdierSoort.Eigenschap.WEGRIJDER)
                     ? ", op de weg: " + (r.opWeg() ? "ja (x" + RijdierSoort.WEG_BONUS + ")" : "nee (x" + RijdierSoort.OFFROAD + ")") : "") + (s.heeft(RijdierSoort.Eigenschap.OPWIND)
                     ? ", opgewonden: " + r.opwindTicks() + "/" + RijdierSoort.OPWIND_TICKS + " (x" + String.format(java.util.Locale.ROOT, "%.2f", RijdierSoort.opwind(r.opwindTicks())) + ")" : "")
                     + (s.heeft(RijdierSoort.Eigenschap.KLIMT) ? ", klimmen mag hier: " + (r.magKlimmen() ? "ja" : "nee") : ""));

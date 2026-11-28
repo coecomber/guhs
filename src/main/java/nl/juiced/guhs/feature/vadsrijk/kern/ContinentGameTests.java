@@ -58,6 +58,29 @@ public class ContinentGameTests {
         helper.succeed();
     }
 
+    @GuhTest(template = "empty", batch = BATCH + "_pluim")
+    public static void pluimTraining(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        var pt = nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.class;
+        helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.bonus(p, RijdierSoort.PLUIMGUH) == 0, "untrained: no bonus");
+        var actie = nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor.ACTIES.get("nl_pluimguh");
+        helper.assertTrue(actie != null && pt != null, "quest action nl_pluimguh registered");
+        actie.accept(p, "training");
+        double b = nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.bonus(p, RijdierSoort.PLUIMGUH);
+        helper.assertTrue(b == nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.BONUS
+                && nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.bonus(p, RijdierSoort.GUHWOLF) == 0, "trained: only the Pluimguh");
+        helper.assertTrue(Math.round((RijdierSoort.PLUIMGUH.snelheid(1) + b) * 1000) == 400
+                && Math.round((RijdierSoort.PLUIMGUH.snelheidOp(1, false, true) + b) * 1000) == 500, "350 % becomes 400 % everywhere, 500 % on the continent");
+        BlockPos c = helper.absolutePos(new BlockPos(1, 2, 1));
+        RijdierEntity e = EcoSpul.type(RijdierSoort.PLUIMGUH).create(helper.getLevel(), EntitySpawnReason.COMMAND);
+        e.snapTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
+        e.zetExtraSnelheid(b);
+        helper.assertTrue(Math.round(e.rijSnelheid() * 1000) == 400, "the summoned trained Pluimguh rides at 400 % on the islands, got " + e.rijSnelheid());
+        nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.zet(p, false);
+        helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.bonus(p, RijdierSoort.PLUIMGUH) == 0, "dev: off again");
+        helper.succeed();
+    }
+
     @GuhTest(template = "empty", batch = BATCH + "_ladingen")
     public static void ladingen(GameTestHelper helper) {
         int c = Knuffelsprong.COOLDOWN;

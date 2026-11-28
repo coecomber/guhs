@@ -60,7 +60,9 @@ public final class Stal {
             t.putInt("level", level);
             t.putLong("xp", heeft ? Rijdieren.xp(p, s) : 0);
             t.putLong("nodig", RijdierSoort.xpNodig(level));
-            t.putDouble("snelheid", s.snelheid(level));
+            double training = nl.juiced.guhs.feature.vadsrijk.rijdier.PluimTraining.bonus(p, s);   // round 3: the trained Pluimguh
+            t.putDouble("snelheid", s.snelheid(level) + training);
+            t.putBoolean("getraind", training > 0);
             t.putDouble("sprong", s.sprong(level));
             t.putBoolean("actief", s == actief);
             t.putLong("prijs", s.prijs);

@@ -128,7 +128,8 @@ public final class RijdierExtraRegistry {
         Schade.NA_KLAP.add(Maatjes::klap);
         Haken.VERSLAGEN.add(Maatjes::verslagen);
         nl.juiced.guhs.world.TikWacht.post("RijdierExtraRegistry:130", e -> tick(e.getServer()));
-        VahoegjeGroei.register();   // Vahoegje groeit (2026-11-28): stages per raid, the moment, the Keizer form
+        VahoegjeGroei.register();
+        PluimTraining.register();   // round 3: the action nl_pluimguh:training (+50 points for the Pluimguh)   // Vahoegje groeit (2026-11-28): stages per raid, the moment, the Keizer form
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 Maatjes.uitgelogd(p);

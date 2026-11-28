@@ -54,6 +54,9 @@ TEKSTEN = {
     "vadsrijk.kern.sprongles.2": "De twee bolletjes onder je sprongknop laten zien hoeveel sprongen klaarstaan. Op de eilanden is het weer 1, njeg.",
     "vadsrijk.kern.sprongles.probeer": "Probeer het: druk 2x kort na elkaar op %s!",
     "vadsrijk.kern.sprongles.top": "Top! Twee sprongen achter elkaar. VAHOEG!",
+    # round 3: the Pluimguh training (rijdier.PluimTraining)
+    "vadsrijk.rijdier.pluimtraining.klaar": "Je Pluimguh is getraind! Voortaan rent hij overal 50%% sneller, ook op de eilanden. Njeg, wat een renner!",
+    "vadsrijk.rijdier.pluimtraining.scherm": "Getraind: +50%% snelheid",
 }
 
 

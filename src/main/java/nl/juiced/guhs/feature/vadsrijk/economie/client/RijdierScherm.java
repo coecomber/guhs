@@ -284,6 +284,10 @@ public class RijdierScherm extends EcoScherm {
         double sn = t.getDoubleOr("snelheid", 0), sp = t.getDoubleOr("sprong", 0);
         balkje(g, ix, iy, iw, Component.translatable("vadsrijk.economie.stal.snelheid", Math.round(sn / 0.1 * 100)), sn / 0.45);
         iy += 16;
+        if (t.getBooleanOr("getraind", false)) {   // round 3: the Pluimguh training
+            g.text(font, Component.translatable("vadsrijk.rijdier.pluimtraining.scherm"), ix, iy - 3, GOUD, false);
+            iy += 9;
+        }
         balkje(g, ix, iy, iw, Component.translatable("vadsrijk.economie.stal.sprong", String.format(Locale.ROOT, "%.1f", RijdierSoort.springHoogte(sp))),
                 sp / 1.05);
         iy += 18;

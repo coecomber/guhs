@@ -51689,5 +51689,7 @@
   "vadsrijk.huisdier.roetkatje.altijd": "3%% kans op extra buit",
   "vadsrijk.huisdier.kanaaleend.altijd": "je zwemt een beetje sneller",
   "vadsrijk.huisdier.schoorsteenrat.altijd": "Kritiek +1,5%%",
-  "vadsrijk.huisdieren.altijd": "Eigen bonus (altijd): %s"
+  "vadsrijk.huisdieren.altijd": "Eigen bonus (altijd): %s",
+  "vadsrijk.rijdier.pluimtraining.klaar": "Je Pluimguh is getraind! Voortaan rent hij overal 50%% sneller, ook op de eilanden. Njeg, wat een renner!",
+  "vadsrijk.rijdier.pluimtraining.scherm": "Getraind: +50%% snelheid"
 }

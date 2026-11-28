@@ -104,9 +104,21 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         return entityData.get(DATA_LEVEL);
     }
 
+    /** Round 3: extra base speed of THIS player's mount (the trained Pluimguh: +0.05), part of the synced speed. */
+    private double extraSnelheid;
+
+    public void zetExtraSnelheid(double extra) {
+        extraSnelheid = extra;
+        entityData.set(DATA_SNELHEID, (float) (soort().snelheid(rijLevel()) + extraSnelheid));
+    }
+
+    public double extraSnelheid() {
+        return extraSnelheid;
+    }
+
     void zetLevel(int level) {
         entityData.set(DATA_LEVEL, Math.max(1, level));
-        entityData.set(DATA_SNELHEID, (float) soort().snelheid(rijLevel()));
+        entityData.set(DATA_SNELHEID, (float) (soort().snelheid(rijLevel()) + extraSnelheid));
         entityData.set(DATA_SPRONG, (float) soort().sprong(rijLevel()));
     }
 
