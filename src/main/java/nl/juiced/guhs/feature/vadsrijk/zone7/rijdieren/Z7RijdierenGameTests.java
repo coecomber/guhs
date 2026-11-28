@@ -42,6 +42,11 @@ public class Z7RijdierenGameTests {
         return r;
     }
 
+    private static String waar(RijdierEntity r) {
+        return "y=" + r.getY() + " onder=" + r.level().getBlockState(r.getBlockPosBelowThatAffectsMyMovement()) + " hier="
+                + r.level().getBlockState(r.blockPosition());
+    }
+
     @GuhTest(template = "empty", batch = BATCH)
     public static void registratie(GameTestHelper helper) {
         Z7Rijdieren.registreer();
@@ -140,7 +145,7 @@ public class Z7RijdierenGameTests {
         ServerLevel sl = helper.getLevel();
         for (int x = 0; x < 6; x++) {
             for (int z = 0; z < 6; z++) {
-                sl.setBlock(helper.absolutePos(new BlockPos(x, 0, z)), (x < 3 ? Blocks.DIRT_PATH : Blocks.GRASS_BLOCK).defaultBlockState(), 2);
+                sl.setBlock(helper.absolutePos(new BlockPos(x, 0, z)), (x < 3 ? Blocks.STONE_BRICKS : Blocks.GRASS_BLOCK).defaultBlockState(), 2);
             }
         }
         RijdierEntity fietsWeg = zet(helper, RijdierSoort.VADSFIETS, new BlockPos(1, 1, 1), 0);
@@ -154,7 +159,8 @@ public class Z7RijdierenGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         helper.runAfterDelay(3, () -> {
             try {
-                helper.assertTrue(fietsWeg.opWeg() && !fietsGras.opWeg(), "the Vadsfiets knows the path from the grass");
+                helper.assertTrue(fietsWeg.opWeg() && !fietsGras.opWeg(), "the Vadsfiets knows the street from the grass: weg " + fietsWeg.opWeg() + " "
+                        + waar(fietsWeg) + ", gras " + fietsGras.opWeg() + " " + waar(fietsGras));
                 helper.assertTrue(Math.abs(stapper.maxUpStep() - RijdierSoort.HOOG_STAP) < 1e-6, "the Stoomstapper steps 3: " + stapper.maxUpStep());
                 helper.assertTrue(Math.abs(pony.maxUpStep() - RijdierSoort.STAP) < 1e-6 && fietsWeg.maxUpStep() >= 0.5, "the others step " + RijdierSoort.STAP);
                 helper.assertTrue(pony.opwindTicks() == 0, "a pony nobody rides is not wound up");
