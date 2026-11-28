@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 
 /**
  * The fixed animal spots of the no-man's-land between zone 6 and 7 (Ronde 19; the land slice builds the places, guhs_vw_tools/
- * NIEMANDSLAND.md). Each spot always gets its own group when a player comes within {@link NlBeestjes#ZIEN} blocks; the group searches
+ * NIEMANDSLAND.md, final coordinates 2026-11-28). Each spot always gets its own group when a player comes within {@link NlBeestjes#ZIEN} blocks; the group searches
  * its habitat (water / grass) within 14 blocks, so the spot may be a little off. When the land slice's spot class exists
  * ({@code feature.vadsrijk.niemandsland.NlWereldPlekken#plek(String)}, by reflection) its real spot wins over the target here.
  */
@@ -19,15 +19,15 @@ public final class NlPlekken {
     public static final List<Plek> ALLE = new ArrayList<>();
 
     static {
-        p("vissersplek_eendjes", "nl_vissersplek", NlBeestjes.Soort.EENDJES, 4000, -1428);
-        p("vissersplek_otter", "nl_vissersplek", NlBeestjes.Soort.OTTER, 4006, -1432);
-        p("vissersplek_visjes", "nl_vissersplek", NlBeestjes.Soort.VISJES, 3994, -1434);
-        p("bloemenweide_vlinders", "nl_bloemenweide", NlBeestjes.Soort.VLINDERS, 3760, -1505);
-        p("bloemenweide_konijntjes", "nl_bloemenweide", NlBeestjes.Soort.KONIJNTJES, 3770, -1498);
+        p("vissersplek_eendjes", "nl_vissersplek", NlBeestjes.Soort.EENDJES, 4015, -1420);
+        p("vissersplek_otter", "nl_vissersplek", NlBeestjes.Soort.OTTER, 4008, -1428);
+        p("vissersplek_visjes", "nl_vissersplek", NlBeestjes.Soort.VISJES, 4022, -1412);
+        p("bloemenweide_vlinders", "nl_bloemenweide", NlBeestjes.Soort.VLINDERS, 3765, -1508);
+        p("bloemenweide_konijntjes", "nl_bloemenweide", NlBeestjes.Soort.KONIJNTJES, 3752, -1497);
         p("brugwachter_eendjes", "nl_brugwachter", NlBeestjes.Soort.EENDJES, 3890, -1385);
-        p("brugwachter_kikkers", "nl_brugwachter", NlBeestjes.Soort.KIKKERS, 3895, -1372);
-        p("karavaanrust_kudde", "nl_karavaanrust", NlBeestjes.Soort.GUHKUDDE, 3715, -1250);
-        p("omgevallen_kar_blubs", "nl_omgevallen_kar", NlBeestjes.Soort.BLUBKUDDE, 4290, -1465);
+        p("brugwachter_kikkers", "nl_brugwachter", NlBeestjes.Soort.KIKKERS, 3886, -1372);
+        p("karavaanrust_kudde", "nl_karavaanrust", NlBeestjes.Soort.GUHKUDDE, 3716, -1252);
+        p("omgevallen_kar_blubs", "nl_omgevallen_kar", NlBeestjes.Soort.BLUBKUDDE, 4285, -1436);
     }
 
     private NlPlekken() {
@@ -41,21 +41,21 @@ public final class NlPlekken {
 
     private static int doelX(String id) {
         return switch (id) {
-            case "nl_vissersplek" -> 4000;
+            case "nl_vissersplek" -> 4008;
             case "nl_bloemenweide" -> 3760;
-            case "nl_brugwachter" -> 3905;
-            case "nl_karavaanrust" -> 3700;
-            default -> 4300;
+            case "nl_brugwachter" -> 3890;
+            case "nl_karavaanrust" -> 3698;
+            default -> 4294;
         };
     }
 
     private static int doelZ(String id) {
         return switch (id) {
-            case "nl_vissersplek" -> -1428;
+            case "nl_vissersplek" -> -1434;
             case "nl_bloemenweide" -> -1505;
-            case "nl_brugwachter" -> -1362;
-            case "nl_karavaanrust" -> -1235;
-            default -> -1455;
+            case "nl_brugwachter" -> -1361;
+            case "nl_karavaanrust" -> -1236;
+            default -> -1428;
         };
     }
 
