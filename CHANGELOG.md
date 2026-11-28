@@ -3,6 +3,17 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.11.0 — Minecraft 26.1.2
+
+- **Het Vadsrijk grows a continent:** zone 6 Het Zijdeland (main line shortened) and zone 7 Vadswatt (town, quests, 14 enemy kinds, field bosses, the Kopermijn run, Het Hart van de Centrale, the raid De Wijstoren, 4 mounts, 8 pets), no-man's-land between them, the Grauwe nevel around the open part; the Piep Paradijs stays closed (`GrauweNevel.PARADIJS_OPEN`).
+- **Login migration:** zone 5 and 6 main lines 10 -> 5 steps (`HoofdlijnMigratie`); nobody loses or repeats a step.
+- **Mounts** +100 points on the continent (not Slakkie), Vadsfiets, Pluimguh stable, Vahoegje grows with raid clears; two C leaps on the continent.
+- **Ambacht:** cap 80 while zone 7 is open, own level per continent spot (40-80), unlocks up to 80, Meesterproeven. Meester / Grootmeester stay at 60.
+- **Boss xp:** cave bosses of zones 5-7 half a level first, then a quarter (was 86 % / 82 % each run); raid end bosses 50 / 25 %, other raid bosses 25 / 10 %; zone 6 main quests pay full xp.
+- **Verkenningsboek:** zones left, category tabs in up to two rows, pets and mounts per zone (not counted), no-man's-land pages under their zone; title for 100 % of the continent. Zone 7 shows in the Bazen tab.
+- **Survival:** vadskracht T1-T3 (58 blocks).
+- **Wiki:** the whole continent, one spoiler step.
+
 ## 1.10.33 — Minecraft 26.1.2
 
 - **Skillboom in the common menu frame (owner: "hij verspringt bij die pagina's"):** `BoomScherm` asked for its own 400 x 423 minimum, which defeated the scale-up; it now takes `MenuClient.kader()` like every other tab. New `klassen/boom/BoomIndeling` (geometry): the tree column is a scissor-clipped view that scrolls by wheel, by dragging the tree or the scroll bar; rows 34-38 px apart; badges beside the tree when there is room; a node is clicked on release and only without a drag; the Done button sits in the title band.
