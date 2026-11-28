@@ -235,7 +235,8 @@ public final class Plekken {
                 for (Plek pl : v.lijst[s.ordinal()]) {
                     double dx = pl.pos.getX() + 0.5 - p.x, dz = pl.pos.getZ() + 0.5 - p.z;
                     double d = dx * dx + dz * dz;
-                    if (d >= rMin * rMin && d <= rMax * rMax) {
+                    if (d >= rMin * rMin && d <= rMax * rMax
+                            && (Math.abs(pl.pos.getY() - p.y) < 4 || !StadsLeven.geenLeven(Vec3.atBottomCenterOf(pl.pos)))) {   // (113-kerkerfix: not down in a dungeon)
                         uit.add(pl);
                     }
                 }

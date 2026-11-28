@@ -63,6 +63,8 @@ public final class Z7RaidRegistry {
 
     public static void register(IEventBus modBus) {
         Z7RaidLoot.SET_ITEMS.size();   // (the item holders exist before ITEMS is registered)
+        // 113-kerkerfix (kerker agent, test client 3): the pocket lies under Vadswatt's town area: no town life (animals, ijscoguh) in it
+        nl.juiced.guhs.feature.vadsrijk.stadsleven.StadsLeven.GEEN_LEVEN.add(v -> Z7RaidPlekken.inToren(v.x, v.y, v.z));
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> {

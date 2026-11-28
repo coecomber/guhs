@@ -101,6 +101,8 @@ public final class Z7KerkerRegistry {
         arenas();
         Hart.registreer();
         Kopermijn.registreer();
+        // 113-kerkerfix: the Hart and the mine lie under Vadswatt's town area: no town life (guhs, Blubs, town animals) in them
+        nl.juiced.guhs.feature.vadsrijk.stadsleven.StadsLeven.GEEN_LEVEN.add(v -> Z7KerkerPlekken.inKerker(v.x, v.y, v.z) || Z7KerkerPlekken.inMijn(v.x, v.y, v.z));
         NeoForge.EVENT_BUS.addListener(Z7KerkerCommando::register);
     }
 

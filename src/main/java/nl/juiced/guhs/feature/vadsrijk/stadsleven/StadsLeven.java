@@ -54,6 +54,27 @@ public final class StadsLeven {
 
     public static final String TAG = "guhs_vr_stadsleven";
     public static final int MAX_GUHS = 48, MAX_ENTITEITEN = 140;
+    /**
+     * 113-kerkerfix (test client 3: "in Het Hart van de Centrale spawnen vredige guhs, Blubs en stadsdiertjes; in de Wijstoren
+     * stadsdiertjes en de ijscoguh"): places that are NOT town even though they lie under/in a town's area (dungeons, raid pockets).
+     * A player there does not count as being in the town (no scenes planned round him, the ones near him go) and no scene spot
+     * is scanned there (spots are scanned only round kijkers, in their height band). Built in: every dungeon of the door system ({@code Dungeons}), zone 6's Sterrenwacht and raid tower;
+     * other slices add theirs (zone 7: the Hart + the Kopermijn from zone7.kerker, the Wijstoren pocket from zone7.raid).
+     */
+    public static final List<java.util.function.Predicate<Vec3>> GEEN_LEVEN = new java.util.concurrent.CopyOnWriteArrayList<>(List.of(
+            v -> nl.juiced.guhs.feature.vadsrijk.dungeon.Dungeons.alle().stream().anyMatch(d -> d.bevat(v.x, v.y, v.z)),
+            v -> nl.juiced.guhs.feature.vadsrijk.zone6.wezens.Z6WezensPlekken.inKerker(v.x, v.y, v.z),
+            v -> nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6RaidPlekken.inToren(v.x, v.y, v.z)));
+
+    /** Is this spot a dungeon/raid inside a town (no town life)? */
+    public static boolean geenLeven(Vec3 v) {
+        for (var t : GEEN_LEVEN) {
+            if (t.test(v)) {
+                return true;
+            }
+        }
+        return false;
+    }
     static boolean aan = true;
     /** Dev: a forced level for everybody (null = each player's own setting). */
     @Nullable
@@ -111,8 +132,8 @@ public final class StadsLeven {
             List<Kijker> kijkers = new ArrayList<>();
             List<Vec3> ogen = new ArrayList<>();   // everybody who sees town life, also just outside a town
             for (ServerPlayer p : sl.players()) {
-                if (p.isSpectator() || !ziet(p)) {
-                    continue;
+                if (p.isSpectator() || !ziet(p) || geenLeven(p.position())) {
+                    continue;   // (113-kerkerfix: in a dungeon/raid pocket under a town: no town life round you)
                 }
                 ogen.add(p.position());
                 Steden.Stad s = Steden.op(p.position());
