@@ -35,7 +35,7 @@ import org.joml.Matrix4f;
 /**
  * Ronde 19, the client side of {@link GrauweNevel}: a dense grey mist wall along the edge of the playable mainland (the land
  * behind it stays vaguely visible), a few drifting wisps near it, and grey fog that thickens when you come close.
- * <p>FPS: the edge is found per 64-block cell with marching squares over {@link GrauweNevel#diepte} (a 17x17 grid, only for cells
+ * <p>FPS: the edge is found per 64-block cell with marching squares over {@link GrauweNevel#diepteZicht} (a 17x17 grid, only for cells
  * near the edge, cached, at most {@value #CELLEN_PER_TIK} new cells per tick); the wall is ~4 translucent layers of quads over
  * the edge pieces within {@value #ZICHT} blocks, one draw call; the wisps are at most 2 particles per 2 ticks.
  */
@@ -81,14 +81,14 @@ public final class GrauweNevelClient {
         if (!VastelandVorm.inGebied(x0 + CEL / 2.0, z0 + CEL / 2.0) && !VastelandVorm.inGebied(x0, z0) && !VastelandVorm.inGebied(x0 + CEL, z0 + CEL)) {
             return new float[0];
         }
-        double mid = GrauweNevel.diepte(x0 + CEL / 2.0, z0 + CEL / 2.0);
+        double mid = GrauweNevel.diepteZicht(x0 + CEL / 2.0, z0 + CEL / 2.0);
         if (Math.abs(mid) > CEL * 0.75 + 12) {
             return new float[0];   // (diepte changes at most ~1 per block: no edge in this cell)
         }
         double[][] d = new double[N + 1][N + 1];
         for (int i = 0; i <= N; i++) {
             for (int j = 0; j <= N; j++) {
-                d[i][j] = GrauweNevel.diepte(x0 + i * STAP, z0 + j * STAP);
+                d[i][j] = GrauweNevel.diepteZicht(x0 + i * STAP, z0 + j * STAP);
             }
         }
         List<float[]> stukken = new ArrayList<>();
@@ -154,7 +154,7 @@ public final class GrauweNevelClient {
         boolean vasteland = VastelandVorm.inGebied(x, z);
         // the fog at the camera
         if (vasteland && VastelandVorm.vrij(x, z)) {
-            double d = GrauweNevel.diepte(x, z);
+            double d = GrauweNevel.diepteZicht(x, z);
             doel = d >= AANLOOP ? 0f : d >= 0 ? 0.55f * glad((float) (1 - d / AANLOOP)) : 0.55f + 0.45f * Mth.clamp((float) (-d / 16), 0f, 1f);
         } else {
             doel = 0f;

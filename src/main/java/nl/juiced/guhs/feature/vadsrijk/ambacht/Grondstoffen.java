@@ -281,7 +281,7 @@ public final class Grondstoffen extends SavedData {
                         sl.setBlock(n.pos, staat(soort, g.tier(), true), FLAGS);
                     }
                     return;
-                } else if (st.getValue(GrondstofBlok.VOL) != vol || st.getValue(GrondstofBlok.TIER) != Math.max(1, Math.min(6, g.tier()))) {
+                } else if (st.getValue(GrondstofBlok.VOL) != vol || st.getValue(GrondstofBlok.TIER) != Math.max(1, Math.min(AmbachtXp.MAX_TIER, g.tier()))) {
                     sl.setBlock(n.pos, staat(soort, g.tier(), vol), FLAGS);
                     return;
                 }

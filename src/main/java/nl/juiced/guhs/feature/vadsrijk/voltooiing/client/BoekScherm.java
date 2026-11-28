@@ -124,10 +124,10 @@ public class BoekScherm extends EcoScherm {
         zoneLijst(g, mx, my, lx, y0, lw, onder);
         int rx = lx + lw + 5, rr = left + w - 6;
         int pctW = 48;
-        categorieTabs(g, mx, my, rx, y0, rr - pctW - 4 - rx);
+        int tabsH = categorieTabs(g, mx, my, rx, y0, rr - pctW - 4 - rx, rr - rx);
         procent(g, rr - pctW, y0, pctW);
         // the open page
-        int bt = y0 + 19;
+        int bt = y0 + tabsH + 2;
         g.fill(rx - 1, bt - 1, rr + 1, onder + 1, 0xFFE7B9CF);
         g.fill(rx, bt, rr, onder, PAPIER);
         g.fill(rx, onder - 2, rr, onder, PAPIER_RAND);
@@ -231,14 +231,82 @@ public class BoekScherm extends EcoScherm {
         g.fill(x + 2, y + 5, x + 4, y + 6, PAPIER);
     }
 
-    /** The category tabs of the chosen zone along the top (icon, short name, a progress line). */
-    private void categorieTabs(GuiGraphicsExtractor g, int mx, int my, int x, int y, int bw) {
+    private static final int TAB_H = 17, TAB_GAT = 2;
+
+    /**
+     * Where each category tab goes: packed by its natural width (icon + full name) into the fewest rows (the first row next to the
+     * percentage, {@code bw}; the rows below the full width, {@code bwOnder}), each row stretched to fill. More than 2 rows needed:
+     * 2 rows with equal widths (names shortened). (User 2026-11-28: no "..." on the tabs, two rows on top are fine.)
+     */
+    private int[][] tabPlaatsen(ListTag cl, int x, int y, int bw, int bwOnder) {
+        int n = cl.size();
+        int[] nat = new int[n];
+        for (int i = 0; i < n; i++) {
+            nat[i] = 19 + font.width(Component.translatable(cl.getCompoundOrEmpty(i).getStringOr("naam", ""))) + 4;
+        }
+        List<List<Integer>> rijen = new ArrayList<>();
+        List<Integer> rij = new ArrayList<>();
+        int breed = 0;
+        for (int i = 0; i < n; i++) {
+            int max = rijen.isEmpty() ? bw : bwOnder;
+            int erbij = (rij.isEmpty() ? 0 : TAB_GAT) + nat[i];
+            if (!rij.isEmpty() && breed + erbij > max) {
+                rijen.add(rij);
+                rij = new ArrayList<>();
+                breed = 0;
+                erbij = nat[i];
+            }
+            rij.add(i);
+            breed += erbij;
+        }
+        if (!rij.isEmpty()) {
+            rijen.add(rij);
+        }
+        boolean gelijk = rijen.size() > 2;
+        if (gelijk) {   // (too many names for two rows: split in half, equal widths)
+            rijen.clear();
+            int helft = (n + 1) / 2;
+            List<Integer> a = new ArrayList<>(), b = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                (i < helft ? a : b).add(i);
+            }
+            rijen.add(a);
+            if (!b.isEmpty()) {
+                rijen.add(b);
+            }
+        }
+        int[][] uit = new int[n][];
+        for (int r = 0; r < rijen.size(); r++) {
+            List<Integer> l = rijen.get(r);
+            int max = r == 0 ? bw : bwOnder, gaten = TAB_GAT * (l.size() - 1);
+            int som = 0;
+            for (int i : l) {
+                som += gelijk ? 0 : nat[i];
+            }
+            int tx = x, ty = y + r * (TAB_H + TAB_GAT), rest = max - gaten;
+            for (int k = 0; k < l.size(); k++) {
+                int i = l.get(k);
+                int tw = gelijk || som == 0 ? rest / l.size() : nat[i] + (rest - som) / l.size();
+                if (k == l.size() - 1) {
+                    tw = x + max - tx;   // (the last one takes the rounding)
+                }
+                uit[i] = new int[] {tx, ty, Math.max(22, tw)};
+                tx += tw + TAB_GAT;
+            }
+        }
+        return uit;
+    }
+
+    /** The category tabs of the chosen zone along the top (icon, name, a progress line), in one or two rows. Returns their height. */
+    private int categorieTabs(GuiGraphicsExtractor g, int mx, int my, int x, int y, int bw, int bwOnder) {
         ListTag cl = cats();
         categorie = Math.min(categorie, Math.max(0, cl.size() - 1));
-        int n = Math.max(1, cl.size()), gat = 2;
-        int tw = Math.max(22, (bw - gat * (n - 1)) / n);
-        int tx = x;
+        int[][] plek = tabPlaatsen(cl, x, y, bw, bwOnder);
+        int hoog = TAB_H;
         for (int i = 0; i < cl.size(); i++) {
+            int tx = plek[i][0], tw = plek[i][2];
+            y = plek[i][1];
+            hoog = Math.max(hoog, y + TAB_H - plek[0][1]);
             CompoundTag c = cl.getCompoundOrEmpty(i);
             int ck = c.getIntOr("k", 0), ct = c.getIntOr("t", 0);
             boolean sel = i == categorie, hover = binnen(mx, my, tx, y, tw, 17), vol = ck >= ct, later = c.getBooleanOr("later", false);
@@ -276,8 +344,8 @@ public class BoekScherm extends EcoScherm {
                     scroll = 0;
                 });
             }
-            tx += tw + gat;
         }
+        return hoog;
     }
 
     /** The zone's percentage, top right. */

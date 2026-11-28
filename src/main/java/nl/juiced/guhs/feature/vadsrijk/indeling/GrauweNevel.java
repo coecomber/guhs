@@ -97,9 +97,11 @@ public final class GrauweNevel {
     public record Kom(String id) implements Gebied {
         @Override
         public double diepte(double x, double z) {
-            if (!paradijsOpen) {
-                return -Double.MAX_VALUE;
-            }
+            return paradijsOpen ? open(x, z) : -Double.MAX_VALUE;
+        }
+
+        /** The depth as if the paradise were open (the client's mist: the ring itself is the wall, the basin never gets grey fog). */
+        public double open(double x, double z) {
             double dx = x - VastelandVorm.RING_X, dz = (z - VastelandVorm.RING_Z) / VastelandVorm.RING_SQ;
             return (VastelandVorm.RING_RI + VastelandVorm.RING_RO) / 2 - Math.hypot(dx, dz);
         }
@@ -186,6 +188,24 @@ public final class GrauweNevel {
         double best = -Double.MAX_VALUE;
         for (Gebied g : SPEELBAAR) {
             double d = g.diepte(x, z);
+            if (d > best) {
+                best = d;
+                if (d > 64) {
+                    return d;
+                }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * {@link #diepte} for the client's mist: the paradise basin counts as playable even while it is closed (user 2026-11-28: no grey
+     * fog inside the basin; the ring is the wall there and the server still sends survival players back while it is closed).
+     */
+    public static double diepteZicht(double x, double z) {
+        double best = -Double.MAX_VALUE;
+        for (Gebied g : SPEELBAAR) {
+            double d = g instanceof Kom k ? k.open(x, z) : g.diepte(x, z);
             if (d > best) {
                 best = d;
                 if (d > 64) {
