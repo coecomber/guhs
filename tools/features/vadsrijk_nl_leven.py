@@ -26,6 +26,7 @@ _BRUG = "bij het brugwachtershuisje aan de grote brug over De Vadsstroom, op de 
 _STEIGER = "bij de steiger aan De Vadsstroom, oostelijk van de grote brug"
 _WEIDE = "op de bloemenweide met de bijenkorf, ten zuiden van de brug naar Vadswatt"
 _TOREN = "bij de vervallen uitkijktoren, ten oosten van de weg naar Vadswatt"
+_STAL = "bij de Pluimguh-stal aan de weg van het Zijdeland naar Vadswatt, waar het zand groen wordt (ten noordoosten van de karavaanrustplaats)"
 
 NPCS = {
     "nl_karavaanguh": ("Karavaanguh Kameelhaar", [
@@ -79,6 +80,11 @@ NPCS = {
         "Vroeger stonden hier grenspalen van de Keizer. Grauw en lelijk. Nu groeit er mos op. Veel mooier.",
         "Het Piep Paradijs? Ik ben er geweest. Denk ik. Het was roze en er piepte iets. Of dat was mijn knie."],
         "langs de weg bij de vervallen uitkijktoren"),
+    "nl_pluimmeester": ("Stalmeester Pluimpaard", [
+        "Welkom in de Pluimguh-stal! Hier trainen we Pluimguhs voor de lange wegen van het vasteland. Veertjes overal. Niezen mag.",
+        "Een Pluimguh op een eiland rent prima. Maar op het vasteland zijn de wegen lang. Dan moet je veren goed liggen.",
+        "Ik heb ooit een Pluimguh getraind die zo snel was dat zijn eigen veren hem niet bijhielden. Ze kwamen een uur later."],
+        _STAL + ", bij de staldeur"),
     "nl_reiziger_6": ("Reizigster Kompasje", [
         "Ik warm mijn pootjes bij dit kampvuurtje. Daarna op naar het Piep Paradijs. Of naar Kieszone B. Wat het eerst komt.",
         "Een geitenpaadje over de bergen, zeggen ze. Vanaf het noordoosten. Ik ben bang voor geiten.",
@@ -96,12 +102,18 @@ PLEK_POI = {
     "z7_nl_kist": "bij de oever onder de grote brug over De Vadsstroom, aan de zuidkant (de kist ligt tussen het riet)",
     "z7_nl_uitkijktoren": "boven op de vervallen uitkijktoren ten oosten van de weg naar Vadswatt",
     "z7_nl_steiger": _STEIGER,
+    "z7_nl_pluimguhstal": _STAL,
+    "z7_nl_baan_1": _STAL + ", bij de eerste paal van de oefenbaan",
+    "z7_nl_baan_2": _STAL + ", bij de tweede paal van de oefenbaan (de bocht)",
+    "z7_nl_baan_3": _STAL + ", bij de derde paal van de oefenbaan (het heuveltje)",
+    "z7_nl_baan_4": _STAL + ", bij de finishpaal van de oefenbaan",
     "z7_nl_weide": _WEIDE,
 }
 
 VONDST_TEKST = {
     "z7_nl_dobber": "Het rode dobbertje van Dobber! (%s/%s)",
     "z7_nl_bloemen": "Een bloemetje voor de picknick! (%s/%s)",
+    "z7_nl_veren": "Een losgeschud pluimveertje! (%s/%s)",
 }
 KNUFFELS = {"knuffel_kar": "Karknuffeltje"}
 UITKIJKEN = {"z7_nl_uitkijktoren": "De vervallen uitkijktoren"}
@@ -185,6 +197,45 @@ Q("z7_nl_uitkijk", "nl_kampvuurguh", "De vervallen uitkijktoren",
    ("npc", "Weet je wat ook mooi is? Een grap. Waarom huilde de toren? Hij was vervallen! Hihi.")],
   munten=4000, xp=600)
 
+# ===== De Pluimguh-stal (request 2026-11-28): 3 steps at the stable master; the reward is the mounts slice's nl_pluimguh:training
+Q("z7_nl_pluim1", "nl_pluimmeester", "Pluimguh-stal: veertjes overal",
+  "In de Pluimguh-stal hebben de Pluimguhs zich uitgeschud. Overal liggen veertjes. Stalmeester Pluimpaard wil ze terug: een Pluimguh "
+  "zonder al zijn veren rent scheef.",
+  [D("geheim", "teller:z7_nl_veren", 3, "Raap 3 losgeschudde pluimveertjes op rond de Pluimguh-stal: zoek de witte glinsters",
+     plek="poi:z7_nl_pluimguhstal")],
+  [("npc", "Hatsjoe! Pardon. De Pluimguhs hebben zich uitgeschud. Hier ligt een veer, daar ligt een veer, in mijn thee ligt een veer."),
+   ("npc", "Raap er drie op, dan steek ik ze terug. Voorzichtig. Ze kriebelen.")],
+  "Drie pluimveertjes rond de stal.",
+  [("npc", "Drie! Kijk, ze passen precies. Deze Pluimguh rent weer rechtdoor. Bijna."),
+   ("npc", "Heb jij zelf een Pluimguh? Dan heb ik iets voor je. Een oefenbaan. Voor de lange wegen van het vasteland.")],
+  munten=4000, xp=800)
+Q("z7_nl_pluim2", "nl_pluimmeester", "Pluimguh-stal: de oefenbaan",
+  "Achter de stal ligt een oefenbaan met vier palen. Rij er met je eigen Pluimguh langs, in de goede volgorde. Lopen telt niet: "
+  "Pluimpaard kijkt.",
+  [D("gebied", "poi:z7_nl_baan_1", 1, "Rij op je Pluimguh langs de eerste paal van de oefenbaan", plek="poi:z7_nl_baan_1"),
+   D("gebied", "poi:z7_nl_baan_2", 1, "Door de bocht, langs de tweede paal", plek="poi:z7_nl_baan_2"),
+   D("gebied", "poi:z7_nl_baan_3", 1, "Over het heuveltje, langs de derde paal", plek="poi:z7_nl_baan_3"),
+   D("gebied", "poi:z7_nl_baan_4", 1, "En door naar de finishpaal", plek="poi:z7_nl_baan_4")],
+  [("npc", "Vier palen. Eerste, bocht, heuveltje, finish. Rij op je eigen Pluimguh, anders telt het niet. Ik zie alles. Ik heb een verrekijker."),
+   ("npc", "Geen Pluimguh? Die kies je bij Stalmeester Veertje in de Pluimstal van Honingtak. Ik wacht wel. Ik ben geduldig. En ik heb thee.")],
+  "Op je Pluimguh langs de vier palen van de oefenbaan.",
+  [("npc", "Wat een rondje! Je Pluimguh liep alsof de wind hem duwde. Of was dat jij? Hihi."),
+   ("npc", "Nog één ding. De veerkeuring. Dan weet ik of hij klaar is voor het vasteland.")],
+  munten=5000, lv=62, xp=900)
+Q("z7_nl_pluim3", "nl_pluimmeester", "Pluimguh-stal: de veerkeuring",
+  "De laatste stap: Stalmeester Pluimpaard keurt de veren van je Pluimguh. Goedgekeurd? Dan loopt hij voortaan overal een stuk harder.",
+  [D("meld", "z7_nl:keuring", 1, "Laat Stalmeester Pluimpaard je Pluimguh keuren, bij de staldeur", plek="npc:nl_pluimmeester")],
+  [("npc", "De veerkeuring! Elke veer bekijk ik. Elke. Veer. Dat duurt even. Ga maar vast zitten."),
+   ("npc", "Klik nog eens op me als je klaar bent. Met je Pluimguh erbij, natuurlijk.")],
+  "De veerkeuring bij Pluimpaard.",
+  [("npc", "Goedgekeurd! Met een tien. Nou ja, een negen-en-een-veertje."),
+   ("npc", "Vanaf nu rent je Pluimguh overal een stuk sneller. Op de eilanden, op het vasteland, overal. Hij heeft de training in zijn veren.")],
+  munten=6000, xp=1000)
+# (the steps follow each other; the reward goes through z7_doe so a missing mounts slice waits instead of being lost)
+QUESTS[-2]["na"] = ["z7_nl_pluim1"]
+QUESTS[-1]["na"] = ["z7_nl_pluim2"]
+QUESTS[-1]["actie_klaar"] = "z7_doe:nl_pluimguh:training"
+
 OVERIG = {
     Z + "tol.betaal": "Je legt een knabbel in het bakje van Knabbeltol. Hij legt hem er meteen weer uit en geeft hem terug. 'Grapje!'",
     Z + "tol.al": "Knabbeltol zwaait. 'Jij hebt al betaald. Voor altijd. Met een knuffel.'",
@@ -192,6 +243,10 @@ OVERIG = {
     Z + "uitkijk": "Vanaf de vervallen toren zie je de roze duinen van het Zijdeland, de rivier, en in het noorden de koperen torens van Vadswatt.",
     Z + "kist": "Tussen het riet ligt een kist met dadels. Hij ruikt zoet. Je tilt hem op. Zwaar, maar te doen.",
     Z + "categorie": "Niemandsland",
+    Z + "pluim.geen": "Je hebt nog geen Pluimguh. Die kies je bij Stalmeester Veertje in de Pluimstal van Honingtak (zone 3). Kom daarna terug!",
+    Z + "pluim.rijden": "Rij op je Pluimguh langs de palen: lopen telt niet. (Roep hem met X.)",
+    Z + "pluim.keuring": "Pluimpaard bekijkt elke veer met een vergrootglas. Hij knikt, telt, fluit, en plakt een roze sticker op het zadel: GOEDGEKEURD.",
+    Z + "pluim.wacht": "(De extra snelheid voor je Pluimguh staat klaar. Hij komt zodra de training in het spel zit.)",
 }
 
 EN = {}
@@ -255,7 +310,7 @@ def quests_json():
         uit.append(dict(id=q["id"], soort=q["soort"], gever=q["gever"], inleveren=q["inleveren"], lv=q["lv"], na=q["na"],
                         doelen=[dict(soort=d["soort"], doel=d["doel"], n=d["n"], bron=d["bron"], kans=d["kans"], plek=d["plek"]) for d in q["doelen"]],
                         beloning=q["beloning"], aanbod=[w for w, _x in q["aanbod"]], klaar=[w for w, _x in q["klaar"]],
-                        praat={n: [w for w, _x in r] for n, r in q["praat"].items()}, actie_aanname="", actie_klaar="", start_items=[],
+                        praat={n: [w for w, _x in r] for n, r in q["praat"].items()}, actie_aanname="", actie_klaar=q.get("actie_klaar", ""), start_items=[],
                         auto=False))
     return {"_": "generated by tools/features/vadsrijk_nl_leven.py; do not edit", "quests": uit}
 

@@ -52,6 +52,7 @@ public final class NlNpcs {
         npc("nl_reiziger_3", 180, GuhVariant.NORMAL, Gedrag.SLENTER, null, 0.95f, CAMPINGMARKT_HOEDJE, DOOLHOF_RUGZAKJE, DOOLHOF_KOMPAS);
         npc("nl_reiziger_4", 270, GuhVariant.BLOESEMGUH, Gedrag.SLENTER, null, 1f, ZONNEHOEDJE, KNUS_SJAALTJE, CAMPINGMARKT_RUGZAK);
         npc("nl_reiziger_5", 0, GuhVariant.OPA_GUH, Gedrag.SLENTER, null, 1f, BOSWACHTERSHOED, WINTER_SCARF, GUH_BACKPACK);
+        npc("nl_pluimmeester", 180, GuhVariant.CHOCO, Gedrag.STAAN, null, 1.1f, JOCKEY_PET, JOCKEY_JASJE, SAFARI_VERREKIJKER);
         npc("nl_reiziger_6", 270, GuhVariant.MINT, Gedrag.ZITTEN, null, 1f, DOOLHOF_HOEDJE, DOOLHOF_KOMPAS, CAMPINGMARKT_RUGZAK);
         npc("nl_reiziger_7", 270, GuhVariant.GOLDEN, Gedrag.ZITTEN, null, 1f, HANDDOEK_TULBAND, CAMPINGMARKT_HALSDOEK, GUH_BACKPACK);
     }

@@ -178,6 +178,7 @@ public class Z7TrackerGameTests {
     @GuhTest(template = "empty", batch = B + "_robot", timeoutTicks = 1200)
     public static void robotSpeeltVadswatt(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
+        nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.TEST_RIJDT.add(p.getUUID());   // (the Pluimguh-stal track: "on your Pluimguh")
         try {
             QuestRobot.Rapport r = QuestRobot.speel(p, 7);
             int z7 = 0, gehaald = 0;
@@ -198,10 +199,43 @@ public class Z7TrackerGameTests {
             }
             int lv = Spelers.level(p);
             com.mojang.logging.LogUtils.getLogger().info("Z7 robot: zone 7 {}/{} done, level at the end {}{}", gehaald, z7, lv, vast);
-            helper.assertTrue(z7 >= 39 && gehaald == z7, "every zone-7 quest done by the robot: " + gehaald + "/" + z7 + vast);
+            helper.assertTrue(z7 >= 44 && gehaald == z7, "every zone-7 quest done by the robot: " + gehaald + "/" + z7 + vast);
             helper.assertTrue(lv < 90, "nobody near 100 after zone 7: level " + lv);
         } finally {
+            nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.TEST_RIJDT.remove(p.getUUID());
             Questlog.wisAlles(p);
+        }
+        helper.succeed();
+    }
+
+    /** The Pluimguh-stal: the training track only counts on your Pluimguh; the reward waits (flag) when the mounts slice is absent. */
+    @GuhTest(template = "empty", batch = B)
+    public static void pluimguhstal(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        java.util.function.BiConsumer<ServerPlayer, String> training = nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor.ACTIES.remove("nl_pluimguh");
+        try {
+            Quest baan = Quests.van("z7_nl_pluim2"), keuring = Quests.van("z7_nl_pluim3");
+            helper.assertTrue(baan != null && keuring != null && keuring.actieKlaar().contains("nl_pluimguh:training"), "the stable's quests and reward");
+            Questlog.neemAan(p, baan);
+            BlockPos paal = NlPlekken.poi("z7_nl_baan_1");
+            double ox = p.getX(), oy = p.getY(), oz = p.getZ();
+            p.setPos(paal.getX() + 0.5, paal.getY(), paal.getZ() + 0.5);
+            nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.stap(p, helper.getLevel());
+            helper.assertTrue(!Questlog.doelKlaar(p, baan, 0), "walking past the post does not count");
+            nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.TEST_RIJDT.add(p.getUUID());
+            nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.stap(p, helper.getLevel());
+            p.setPos(ox, oy, oz);
+            helper.assertTrue(Questlog.doelKlaar(p, baan, 0), "on the Pluimguh it counts");
+            nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor.doeActie(p, keuring.actieKlaar(), null);
+            helper.assertTrue(Questlog.vlag(p, "nl_pluimguh_wacht"), "without the mounts slice the training waits (flag)");
+        } finally {
+            if (training != null) {
+                nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor.ACTIES.put("nl_pluimguh", training);
+            }
+            nl.juiced.guhs.feature.vadsrijk.niemandsland.NlHaken.TEST_RIJDT.remove(p.getUUID());
+            Questlog.zetVlag(p, "nl_pluimguh_wacht", false);
+            Questlog.wisAlles(p);
+            QuestStap.TEST_IN_RIJK.remove(p.getUUID());
         }
         helper.succeed();
     }
