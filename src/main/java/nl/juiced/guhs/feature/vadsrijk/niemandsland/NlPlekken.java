@@ -49,6 +49,16 @@ public final class NlPlekken {
             Map.entry("npc:nl_reiziger_3", new BlockPos(3860, 66, -1580)),
             Map.entry("npc:nl_reiziger_4", new BlockPos(4292, 69, -1424)),
             Map.entry("npc:nl_reiziger_5", new BlockPos(4155, 67, -1295)),
+            // the Pluimguh stable (request 2026-11-28; land's finals nl_pluimguhstal(_meester), nl_pluimguhstal_baan_1..3, baan = start/finish)
+            Map.entry("npc:nl_pluimmeester", new BlockPos(3649, 66, -1305)),
+            Map.entry("poi:z7_nl_pluimguhstal", new BlockPos(3651, 66, -1300)),
+            Map.entry("vondst:z7_nl_veren:1", new BlockPos(3655, 66, -1296)),
+            Map.entry("vondst:z7_nl_veren:2", new BlockPos(3657, 66, -1306)),
+            Map.entry("vondst:z7_nl_veren:3", new BlockPos(3650, 66, -1310)),
+            Map.entry("poi:z7_nl_baan_1", new BlockPos(3622, 66, -1313)),
+            Map.entry("poi:z7_nl_baan_2", new BlockPos(3598, 66, -1300)),
+            Map.entry("poi:z7_nl_baan_3", new BlockPos(3622, 66, -1287)),
+            Map.entry("poi:z7_nl_baan_4", new BlockPos(3646, 66, -1300)),
             // travellers resting at campfires along the other mainland roads (land's nl_kampvuur_*: stand spot 2 east of the fire)
             Map.entry("npc:nl_reiziger_6", new BlockPos(4731, 78, -2020)),
             Map.entry("npc:nl_reiziger_7", new BlockPos(4568, 69, -622)));
@@ -58,7 +68,7 @@ public final class NlPlekken {
     public static final Map<String, BlockPos> KNUFFEL = new LinkedHashMap<>();
     /** Finds per kind ("z7_nl_dobber" -> "dobber_1" -> spot), only while their quest runs ({@link #VONDST_QUEST}). */
     public static final Map<String, Map<String, BlockPos>> VONDST = new LinkedHashMap<>();
-    public static final Map<String, String> VONDST_QUEST = Map.of("z7_nl_dobber", "z7_nl_dobber", "z7_nl_bloemen", "z7_nl_picknick");
+    public static final Map<String, String> VONDST_QUEST = Map.of("z7_nl_dobber", "z7_nl_dobber", "z7_nl_bloemen", "z7_nl_picknick", "z7_nl_veren", "z7_nl_pluim1");
     public static final List<String> UITKIJK_IDS = List.of("z7_nl_uitkijktoren");
     /** The travel campfire at the caravan rest (the land slice places the block). */
     public static final BlockPos KAMPVUUR = new BlockPos(3698, 65, -1236);

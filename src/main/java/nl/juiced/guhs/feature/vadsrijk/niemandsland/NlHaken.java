@@ -62,7 +62,29 @@ public final class NlHaken {
         return false;
     }
 
+    /** Does this player own a Pluimguh (the zone-3 mount; the stable's training track needs one)? */
+    public static boolean heeftPluimguh(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.economie.Rijdieren.heeft(p, nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort.PLUIMGUH);
+    }
+
     static boolean klikVoor(ServerPlayer p, RijkGuh g) {
+        if (g.npcId().equals("nl_pluimmeester")) {
+            if (wachtOp(p, "z7_nl:keuring")) {   // step 3: the feather inspection, at the stable master
+                if (!heeftPluimguh(p) && !TEST_RIJDT.contains(p.getUUID())) {
+                    Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(g, "", Z + "pluim.geen")));
+                    return true;
+                }
+                Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(g, "", Z + "pluim.keuring")));
+                p.level().playSound(null, g.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.6f);
+                NpcApi.meld(p, "z7_nl", "keuring");
+                return true;
+            }
+            if (Questlog.actief(p, "z7_nl_pluim2") && !heeftPluimguh(p) && !TEST_RIJDT.contains(p.getUUID())) {
+                Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(g, "", Z + "pluim.geen")));
+                return true;
+            }
+            return false;
+        }
         if (!g.npcId().equals("nl_brugwachter") || !wachtOp(p, "z7_nl:tol")) {
             return false;
         }
@@ -81,6 +103,9 @@ public final class NlHaken {
             return;
         }
         for (ServerPlayer p : sl.players()) {
+            if (server.getTickCount() % 100 == 5) {
+                beloning(p);
+            }
             if (!p.isSpectator() && NlPlekken.tussen67(p.getX(), p.getY(), p.getZ()) && !RijkScenes.bezig(p)) {
                 stap(p, sl);
             }
@@ -88,7 +113,7 @@ public final class NlHaken {
     }
 
     /** One check of everything here for this player (also the quest robot and the tests). */
-    static void stap(ServerPlayer p, ServerLevel sl) {
+    public static void stap(ServerPlayer p, ServerLevel sl) {
         // spot objectives, in story order
         for (Quest q : Questlog.actieve(p)) {
             for (int i = 0; i < q.doelen().size(); i++) {
@@ -99,6 +124,10 @@ public final class NlHaken {
                 if (d.type() == Quest.Doel.Type.GEBIED && d.doel().startsWith("poi:z7_nl_")) {
                     String poi = d.doel().substring(4);
                     BlockPos b = NlPlekken.poi(poi);
+                    if (b != null && poi.startsWith("z7_nl_baan_") && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE) && !opPluimguh(p)) {
+                        p.sendOverlayMessage(Component.translatable(heeftPluimguh(p) ? Z + "pluim.rijden" : Z + "pluim.geen").withStyle(ChatFormatting.GOLD));
+                        break;   // (the training track counts on your own Pluimguh only)
+                    }
                     if (b != null && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE)) {
                         Questlog.tel(p, d.type(), x -> x == d, 1);
                         if (poi.equals("z7_nl_kist")) {
@@ -152,6 +181,30 @@ public final class NlHaken {
                     Questlog.kijkLive(p);
                 }
             }
+        }
+    }
+
+    /** (tests) players who count as riding their Pluimguh (the gametest has no mount entity). */
+    public static final java.util.Set<java.util.UUID> TEST_RIJDT = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Riding a mount while owning a Pluimguh (the summoned mount is a vr_eco_* entity; its kind is the mounts slice's business). */
+    static boolean opPluimguh(ServerPlayer p) {
+        if (TEST_RIJDT.contains(p.getUUID())) {
+            return true;
+        }
+        net.minecraft.world.entity.Entity v = p.getVehicle();
+        if (v == null || !heeftPluimguh(p)) {
+            return false;
+        }
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath();
+        return id.contains("pluim") || id.startsWith("vr_eco_") && !id.contains("vadsfiets");
+    }
+
+    /** Every 5 s: the stable's reward waits for the mounts slice when its action is not in the tree yet. */
+    static void beloning(ServerPlayer p) {
+        if (Questlog.vlag(p, "nl_pluimguh_wacht") && QuestMotor.ACTIES.containsKey("nl_pluimguh")) {
+            Questlog.zetVlag(p, "nl_pluimguh_wacht", false);
+            QuestMotor.doeActie(p, "nl_pluimguh:training", null);
         }
     }
 

@@ -265,6 +265,148 @@
       "actie_klaar": "",
       "start_items": [],
       "auto": false
+    },
+    {
+      "id": "z7_nl_pluim1",
+      "soort": "zij",
+      "gever": "nl_pluimmeester",
+      "inleveren": "nl_pluimmeester",
+      "lv": 62,
+      "na": [],
+      "doelen": [
+        {
+          "soort": "geheim",
+          "doel": "teller:z7_nl_veren",
+          "n": 3,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z7_nl_pluimguhstal"
+        }
+      ],
+      "beloning": {
+        "xp": 800,
+        "munten": 4000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc"
+      ],
+      "praat": {},
+      "actie_aanname": "",
+      "actie_klaar": "",
+      "start_items": [],
+      "auto": false
+    },
+    {
+      "id": "z7_nl_pluim2",
+      "soort": "zij",
+      "gever": "nl_pluimmeester",
+      "inleveren": "nl_pluimmeester",
+      "lv": 62,
+      "na": [
+        "z7_nl_pluim1"
+      ],
+      "doelen": [
+        {
+          "soort": "gebied",
+          "doel": "poi:z7_nl_baan_1",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z7_nl_baan_1"
+        },
+        {
+          "soort": "gebied",
+          "doel": "poi:z7_nl_baan_2",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z7_nl_baan_2"
+        },
+        {
+          "soort": "gebied",
+          "doel": "poi:z7_nl_baan_3",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z7_nl_baan_3"
+        },
+        {
+          "soort": "gebied",
+          "doel": "poi:z7_nl_baan_4",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "poi:z7_nl_baan_4"
+        }
+      ],
+      "beloning": {
+        "xp": 900,
+        "munten": 5000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc"
+      ],
+      "praat": {},
+      "actie_aanname": "",
+      "actie_klaar": "",
+      "start_items": [],
+      "auto": false
+    },
+    {
+      "id": "z7_nl_pluim3",
+      "soort": "zij",
+      "gever": "nl_pluimmeester",
+      "inleveren": "nl_pluimmeester",
+      "lv": 62,
+      "na": [
+        "z7_nl_pluim2"
+      ],
+      "doelen": [
+        {
+          "soort": "meld",
+          "doel": "z7_nl:keuring",
+          "n": 1,
+          "bron": "",
+          "kans": 0.0,
+          "plek": "npc:nl_pluimmeester"
+        }
+      ],
+      "beloning": {
+        "xp": 1000,
+        "munten": 6000,
+        "items": [],
+        "wapen": false,
+        "loot": ""
+      },
+      "aanbod": [
+        "npc",
+        "npc"
+      ],
+      "klaar": [
+        "npc",
+        "npc"
+      ],
+      "praat": {},
+      "actie_aanname": "",
+      "actie_klaar": "z7_doe:nl_pluimguh:training",
+      "start_items": [],
+      "auto": false
     }
   ]
 }

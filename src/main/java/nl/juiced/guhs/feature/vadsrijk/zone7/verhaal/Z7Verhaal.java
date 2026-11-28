@@ -153,6 +153,10 @@ public final class Z7Verhaal {
         switch (actie) {
             case "z7_stad:brug" -> speel(p, "brug", null);   // (its end melds z7:brug_omlaag)
             case "z7_licht:vol" -> speel(p, "ontwaken", null);
+            case "nl_pluimguh:training" -> {   // (the mounts slice gives the +50 % base speed; until then it waits: NlHaken.beloning)
+                Questlog.zetVlag(p, "nl_pluimguh_wacht", true);
+                p.sendSystemMessage(Component.translatable("vadsrijk.nlleven.pluim.wacht").withStyle(ChatFormatting.GRAY));
+            }
             default -> {
             }
         }
