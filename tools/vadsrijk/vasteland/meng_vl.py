@@ -52,6 +52,8 @@ PLANT = {"minecraft:short_grass", "minecraft:short_dry_grass", "minecraft:tall_d
 HOOG_PLANT = {"minecraft:sugar_cane", "minecraft:tall_grass", "minecraft:large_fern", "minecraft:seagrass", "minecraft:lily_pad",
               "minecraft:kelp", "minecraft:kelp_plant", "minecraft:tall_seagrass", "minecraft:sea_pickle"}
 LEEG = {"minecraft:air", "minecraft:cave_air"}
+WEGRESTEN = {"minecraft:dirt_path", "minecraft:spruce_stairs", "minecraft:mud_brick_slab", "minecraft:mud_brick_stairs",
+             "minecraft:smooth_sandstone_stairs", "guhs:dadelpalm_hek", "guhs:messing_lantaarn"}
 # the zones' deep strata (the side walls of their tiles): natural below y 58 (above it these are buildings)
 LAGEN = {"guhs:pleister_perzik", "guhs:pleister_roze", "guhs:roze_marmer", "minecraft:stone_bricks"}
 LAGEN_TOT = 62
@@ -210,7 +212,12 @@ def verwerk(tx, tz, zone, staat, droog=False):
         k0, l0, k1, l1 = cfg["kanaal"]
         kanaal = (X >= k0) & (X <= k1) & (Z >= l0) & (Z <= l1)
     is_kade = np.array([n in ("minecraft:cobblestone", "minecraft:mossy_cobblestone") for n in namen])[gi] & kanaal[:, None, :]
-    vreemd = ~(is_nat | is_plant | is_leeg | is_water | is_laag | is_kade)
+    # [113-land] what an earlier blend laid for a plan road (dirt path + its step blocks) is ground again near a plan road
+    W_ = PL.wegen()
+    dw, _iw = W_["boom"].query(np.c_[X.ravel() + 0.5, Z.ravel() + 0.5], distance_upper_bound=8)
+    kor = (~np.isinf(dw)).reshape(X.shape)
+    is_rest = np.array([n.split("[")[0] in WEGRESTEN for n in namen])[gi] & kor[:, None, :]
+    vreemd = ~(is_nat | is_plant | is_leeg | is_water | is_laag | is_kade | is_rest)
     natuur = ~vreemd.any(axis=1) & ~Tg.slot
     for b0, c0, b1, c1 in cfg["vrij"]:
         natuur &= ~((X >= b0) & (X <= b1) & (Z >= c0) & (Z <= c1))

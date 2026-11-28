@@ -449,22 +449,26 @@ def vissersplek(B):
     B.zet(ex + 2, dek + 1, ez + 1, "minecraft:barrel[facing=up,open=false]")
     lantaarnpaal(B, ex + 2, dek + 1, ez + 4)
     B.zet(ex - 3, dek + 1, ez + 1, "minecraft:spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
-    # the walk up the bank: planks on the ground, a stair on every rise (half steps)
+    # the walk up the bank: planks at deck level until the bank is higher, then on the ground with a stair on every rise
     vorige = dek
-    for z in range(z_kust, z_kust - 7, -1):
+    for z in range(z_kust, z_kust - 8, -1):
         if not G.land(ex, z):
             break
-        gg = G.h(ex, z)
+        niveau = max(dek, G.h(ex, z))
+        niveau = min(niveau, vorige + 1)
         for x in range(ex - 2, ex + 2):
             if not G.land(x, z):
                 continue
             gx = G.h(x, z)
-            if gx > vorige:
-                B.zet(x, gx, z, "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]")
+            for yy in range(gx, niveau):
+                B.zet(x, yy, z, "minecraft:cobblestone")
+            if niveau > vorige:
+                B.zet(x, niveau, z, "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]")
             else:
-                B.zet(x, gx, z, "minecraft:spruce_planks")
-            B.leeg(x, gx + 1, z)
-        vorige = gg
+                B.zet(x, niveau, z, "minecraft:spruce_planks")
+            for yy in range(niveau + 1, max(gx, niveau) + 3):
+                B.leeg(x, yy, z)
+        vorige = niveau
     # lily pads + reeds around the jetty, a drying rack on the bank
     for x in range(ex - 9, ex + 10):
         for z in range(ez - 4, ez + 8):
@@ -553,7 +557,7 @@ def uitkijktoren(B):
         return -1.9 < a < -0.6
     cellen = [(x, z) for x in range(tx - 4, tx + 5) for z in range(tz - 4, tz + 5)]
     # the inner ring (spiral stair) cells ordered by angle, starting at the door side (south) going clockwise
-    ring = sorted([(x, z) for x, z in cellen if 0.9 <= math.hypot(x - tx, z - tz) < R_IN],
+    ring = sorted([(x, z) for x, z in cellen if 1.5 <= math.hypot(x - tx, z - tz) < R_IN],
                   key=lambda q: (math.atan2(q[1] - tz, q[0] - tx) - math.pi / 2) % (2 * math.pi))
     n = len(ring)
     treden = {}
@@ -572,7 +576,7 @@ def uitkijktoren(B):
             top = VLOER - 1 if not kapot(x, z) else VLOER - 5 - int(h01(x, z, 343) * 4)
             for yy in range(g + 1, top + 1):
                 B.zet(x, yy, z, mat(x, yy, z))
-        elif d < 0.9:                                            # the central pillar
+        elif d < 1.5:                                            # the central pillar (3 x 3)
             for yy in range(g + 1, VLOER + 1):
                 B.zet(x, yy, z, "minecraft:stone_bricks")
         else:
@@ -593,8 +597,8 @@ def uitkijktoren(B):
         if d > R_UIT:
             continue
         stappen = treden.get((x, z), [])
-        if any(VLOER - 4 <= s < VLOER for s in stappen):
-            continue
+        if any(VLOER - 4 <= s <= VLOER for s in stappen):
+            continue                                             # (the stairwell; the last step at VLOER is part of the floor)
         if kapot(x, z) and d >= R_IN - 0.5:
             continue                                             # the collapsed edge
         if (x, z) == (dx_, dz_) or (x, z) == (tx, tz):
@@ -731,7 +735,7 @@ def grenspaal(B, pid):
     B.zet(px, gp + 3, pz, "minecraft:deepslate_bricks")
     B.zet(px, gp + 4, pz, "minecraft:chiseled_deepslate")
     B.zet(px, gp + 5, pz, "minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]")
-    B.bord(px + ux, gp + 2, pz + uz, f"minecraft:dark_oak_wall_sign[facing={f},waterlogged=false]", "grens")
+    B.bord(px + ux, gp + 3, pz + uz, f"minecraft:dark_oak_wall_sign[facing={f},waterlogged=false]", "grens")   # (above a guh's head)
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)):
         xx, zz = px + dx, pz + dz
         if (xx, zz) != (x, z) and G.land(xx, zz) and not G.weg(xx, zz) and h01(xx, zz, 371) < 0.6:
