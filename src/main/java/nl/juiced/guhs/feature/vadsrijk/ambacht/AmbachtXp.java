@@ -34,7 +34,8 @@ public final class AmbachtXp {
     /** 1.10.4: 0.33 (3x faster; was 1). */
     public static volatile double SCHAAL = 0.33;
     /** Xp of one gathering action per tier (index = tier 1..7). */
-    public static final int[] VERZAMEL = {0, 30, 52, 62, 75, 90, 105, 120};
+    // (Ronde 19 audit: T7 140, so a T7 level takes about as many actions as a T6 level: mid-T6 lv 52 ~44, mid-T7 lv 63 ~45)
+    public static final int[] VERZAMEL = {0, 30, 52, 62, 75, 90, 105, 140};
     /**
      * The first level of each tier (index = tier): T1 1 (zone 1/2), T2 12, T3 22, T4 32 (zone 4, Lampionkust), T5 40 (zone 5,
      * Hoogvads), T6 48 (zone 6, Het Zijdeland; 1.10.4), T7 56 (zone 7, Vadswatt). Was 1 / 20 / 35 / 50 / 55 (1.10.3).

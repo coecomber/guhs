@@ -293,6 +293,9 @@ public final class AmbachtPlekken {
         if (id.startsWith("grot_")) {
             return nl.juiced.guhs.feature.vadsrijk.grotten.Grotten.plek(id);   // U-GROTTEN: the cave spots (any zone)
         }
+        if (id.startsWith("nl_")) {
+            return NiemandslandHaken.plek(id);   // Ronde 19: the no-man's-land spots between zones 6 and 7 (counting for zone 6 or 7)
+        }
         return switch (zone) {
             case 1 -> WereldPlekken.plek(id);
             case 2 -> Z2WereldPlekken.plek(id);

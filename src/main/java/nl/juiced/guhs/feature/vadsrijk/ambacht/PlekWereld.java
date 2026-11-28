@@ -465,7 +465,7 @@ public final class PlekWereld extends SavedData {
                 && !s.is(BlockTags.TERRACOTTA) && !s.is(BlockTags.DOORS) && !s.is(BlockTags.TRAPDOORS) && !s.isAir();
     }
 
-    private static boolean stamBij(Level l, BlockPos p) {
+    static boolean stamBij(Level l, BlockPos p) {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 if (Math.abs(dx) + Math.abs(dz) == 0) {
