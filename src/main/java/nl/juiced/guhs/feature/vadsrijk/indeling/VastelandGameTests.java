@@ -67,8 +67,10 @@ public class VastelandGameTests {
         // spots are built (the caravan rest's campfire + tent, the bridge-keeper's cottage door + chimney)
         int[] gordijn = tel(helper, 4446, -1400, 66, 76, "water");
         helper.assertTrue(gordijn[0] > 20, "the west mouth's waterfall curtain: water " + gordijn[0]);
-        int[] rust = tel(helper, 3698, -1236, 60, 75, "campfire", "wool");
-        helper.assertTrue(rust[0] >= 1 && rust[1] > 10, "the caravan rest: campfire " + rust[0] + ", tent wool " + rust[1]);
+        int[] rust = tel(helper, 3698, -1236, 60, 75, "campfire", "barrel");
+        helper.assertTrue(rust[0] >= 1 && rust[1] >= 3, "the caravan rest: campfire " + rust[0] + ", crates " + rust[1]);
+        int[] stal = tel(helper, 3658, -1300, 60, 85, "hay_block", "dark_oak_stairs");
+        helper.assertTrue(stal[0] >= 3 && stal[1] > 20, "the Pluimguh stable: hay " + stal[0] + ", roof " + stal[1]);
         int[] huis = tel(helper, 3896, -1361, 60, 85, "spruce_door", "bricks");
         helper.assertTrue(huis[0] >= 2 && huis[1] > 4, "the bridge-keeper's cottage: door " + huis[0] + ", chimney " + huis[1]);
         // 2. the barrier: one free mainland, a forbidden ring + Keizerzone
