@@ -259,6 +259,11 @@ public final class Z7Haken {
 
     /** Every 5 s: the loud flag, the epilogue after the raid. */
     static void langzaam(ServerPlayer p) {
+        // the lead-in: zone 6's story done and zone 7 open for this player -> one hint north (the tracker shows Klinkhamer's offer)
+        if (Questlog.vlag(p, "zone6_klaar") && Questlog.status(p, EERSTE) == 0 && !nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, 7)
+                && !RijkScenes.bezig(p) && !Praat.bezig(p) && eenmalig(p, "teaser")) {
+            Z7Verhaal.zeg(p, "aankomst.zijdeland", ChatFormatting.LIGHT_PURPLE);
+        }
         if (Z7Verhaal.luid(p) && !Questlog.vlag(p, Z7Verhaal.VLAG_LUID)) {
             Questlog.zetVlag(p, Z7Verhaal.VLAG_LUID, true);
         }
