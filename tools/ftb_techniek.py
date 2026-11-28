@@ -7,76 +7,71 @@ modules themselves stay empty) and links each section's quests one after another
 The quest keys stay the same, so the quest ids (qid(key)) and the progress of every player stay the same too; only the
 sections, the order and the texts change. The English: EN at the bottom, and tools/lang/en/c218_ftb_techniek.json.
 
-  Tier 1  Vadskracht thuis          everything you build from things of the overworld and the Guhmensie
-  Tier 2  Met de Barbecuether       zoutkristal, grillspiesen, the receptkaarten and the gloeister
-  Tier 3  Grote projecten           the Koepel, the Mega-knuffelcentrale, the Hamsterbuis, the Kaasraket and the fossils
-  Tier 4  Het Guheinde              the werkplaats of the Werktuigguh and the Vredesballon
+  (1.11 survival: the tier numbers follow the code tiers of the Guh-technologie, VASTELAND_REVAMP "Feiten uit de
+  inventaris"; each section stands in the tier of what its recipes need)
+  Tier 1  Knutselen    everything you build from things of the overworld and the Guhmensie (also the Koepel, the fossils,
+                       and 1.11's copper and brass)
+  Tier 2  Zout         zoutkristal from the Guhbarbecuether: buizen, de bank, de Kaasraket, 1.11's cables, cells and lifts
+  Tier 3  Saus         a receptkaart of the Uitvinder-guh: saus, knabbelende machines, het Bezorgguhtje, 1.11's sluizen
+  Tier 4  Gloeister    a gloeister of the Aangebrande Mika: de Grote Knabbelmachine, de Mega-knuffelcentrale
+  Tier 5  Guheinde     the werkplaats of the Werktuigguh and the Vredesballon
+  (Tier 6, Het echte Guheinde, has no section yet.)
 """
 
-TIERS = {1: "lime", 2: "orange", 3: "cyan", 4: "purple"}
+TIERS = {1: "lime", 2: "orange", 3: "cyan", 4: "red", 5: "purple"}
 
 # (sid, tier, title, portrait or "<module>" = the portrait of that module's own section, upstream, [quest keys])
 SECTIES = [
     ("t1_begin", 1, "Tier 1: Je eerste vadskracht", "item:guhs:guh_wire", "intro",
-     ["tech_quests_rad", "tech_quests_draad", "tk_schakelaar", "tech_quests_oven", "tech_quests_vadslamp",
-      "tech_quests_aflezen", "tech_quests_hoeveel", "tech_quests_beurs"]),
+     ["tech_quests_rad", "tech_quests_draad", "tk_schakelaar", "tech_quests_oven", "tech_quests_vadslamp", "tech_quests_aflezen", "tech_quests_hoeveel", "tech_quests_beurs"]),
     ("t1_kracht", 1, "Tier 1: Meer kracht, minder werk", "item:guhs:block/guh_oven_front_on", "tech_quests_oven",
-     ["tech_quests_trechters", "tech_quests_molen", "tech_quests_knuffel", "tech_quests_disco", "vb_knabbelketel",
-      "vb_antenne", "tk_slijmhuisje"]),
+     ["tech_quests_trechters", "tech_quests_molen", "tech_quests_knuffel", "tech_quests_disco", "vb_knabbelketel", "vb_antenne", "tk_slijmhuisje"]),
     ("t1_klusjes", 1, "Tier 1: Guhs aan het werk", "guh:normal", "tech_quests_oven",
      ["tech_quests_klus_machines", "tech_quests_klus_oogst", "kaaskas_band", "tk_kassier"]),
     ("t1_wol", 1, "Tier 1: Kaaskas & wolfabriek", "item:guhs:kaaskas", "tech_quests_draad",
-     ["kaaskas_kas", "kaaskas_pluis", "fabriek_scheerstal", "fabriek_recycler", "fabriek_spin", "fabriek_verf",
-      "fabriek_kleurmolen", "fabriek_regenboogpers", "fabriek_bouwblokken"]),
-    ("t2_centrale", 2, "Tier 2: De Oude Guhrad-centrale", "npc:uitvinderguh", "bbq_dimensie",
-     ["tech_quests_centrale_vind", "tech_quests_techniek_1", "tech_quests_techniek_2", "tech_quests_techniek_3",
-      "tech_quests_techniek_4", "tech_quests_techniek_5", "tech_quests_techniek_6", "tech_quests_techniek_7",
-      "tech_quests_techniek_8", "tech_quests_maagje", "tech_quests_kaarten"]),
-    ("t2_buizen", 2, "Tier 2: Buizen & de bank", "item:guhs:block/hapluikje_voor_werkt", "tech_quests_techniek_4",
-     ["tech_quests_zout", "tech_quests_buis", "tech_quests_richting", "tech_quests_filter", "tech_quests_sorteer",
-      "tech_quests_sleutel", "tech_quests_hapluikje", "tech_quests_klus_luikje", "tech_quests_opzuiger",
-      "tech_quests_oogster", "tech_quests_sensor", "tech_quests_batterij", "tech_quests_magazijn"]),
-    ("t2_saus", 2, "Tier 2: Saus & slangen", "item:guhs:block/sauspomp_voor_werkt", "tech_quests_kaarten",
-     ["tech_quests_saus_kaart", "tk_sausslang", "tech_quests_pomp", "tech_quests_vat", "vb_saustank", "vb_sausbuis",
-      "tech_quests_frituur", "tech_quests_brouw", "tech_quests_pers", "vb_generator", "tech_quests_blub"]),
-    ("t2_machines", 2, "Tier 2: Knabbelende machines", "item:guhs:block/knabbelaar_voor_werkt", "tech_quests_kaarten",
-     ["tech_quests_machine_kaart", "tech_quests_knabbelaar", "tech_quests_neerzetter", "tech_quests_plantagebak",
-      "tech_quests_klus_plantage", "tech_quests_tekening", "tech_quests_knutsel"]),
-    ("t2_bezorg", 2, "Tier 2: Het Bezorgguhtje", "<tech_bezorg>", "tech_quests_kaarten",
-     ["tech_quests_bezorg_kaart", "tech_quests_station", "tech_quests_halte", "tech_quests_bezorgd",
-      "tech_quests_guhtje", "tech_quests_fluitje"]),
-    ("t2_knabbelmachine", 2, "Tier 2: De Grote Knabbelmachine", "item:guhs:perfecte_knabbel", "tech_quests_techniek_8",
-     ["tech_quests_gloeister", "tech_quests_kern", "tech_quests_knabbelmachine_1", "tech_quests_knabbelmachine_2",
-      "tech_quests_knabbelmachine_3", "tech_quests_knabbelmachine_4", "tech_quests_knabbelmachine_5",
-      "tech_quests_knabbelmachine_6", "tech_quests_perfect", "tech_quests_beeldje"]),
-    ("t3_koepel", 3, "Tier 3: De Koepel", "<koepel>", "tech_quests_beurs",
+     ["kaaskas_kas", "kaaskas_pluis", "fabriek_scheerstal", "fabriek_recycler", "fabriek_spin", "fabriek_verf", "fabriek_kleurmolen", "fabriek_regenboogpers", "fabriek_bouwblokken"]),
+    # 1.11 survival (feature/vksurvival)
+    ("t1_koper", 1, "Tier 1: Koper & messing", "item:guhs:messingstaaf", "tech_quests_oven",
+     ["vk_messing", "vk_koperbuis", "vk_klep", "vk_wax", "vk_drukmeter", "vk_tandwiel", "vk_reuzentandwiel"]),
+    ("t3_koepel", 1, "Tier 1: De Koepel", "<koepel>", "tech_quests_beurs",
      ["koepel_oven", "koepel_station", "koepel_koepel", "koepel_molen", "koepel_vanger"]),
-    ("t3_kracht", 3, "Tier 3: Mega-kracht & hamsterbuizen", "item:guhs:mega_knuffelcentrale", "tech_quests_kern",
+    ("t3_fossiel", 1, "Tier 1: Fossielen & oerguhs", "<fossiel>", "tech_quests_beurs",
+     ["fossiel_gevonden", "fossiel_broedmachine", "fossiel_uitgebroed", "fossiel_mammoet", "fossiel_tguh", "fossiel_pteroguh", "fossiel_stokstaartje"]),
+    ("t2_centrale", 2, "Tier 2: De Oude Guhrad-centrale", "npc:uitvinderguh", "bbq_dimensie",
+     ["tech_quests_centrale_vind", "tech_quests_techniek_1", "tech_quests_techniek_2", "tech_quests_techniek_3", "tech_quests_techniek_4", "tech_quests_techniek_5", "tech_quests_techniek_6", "tech_quests_techniek_7", "tech_quests_techniek_8", "tech_quests_maagje", "tech_quests_kaarten"]),
+    ("t2_buizen", 2, "Tier 2: Buizen & de bank", "item:guhs:block/hapluikje_voor_werkt", "tech_quests_techniek_4",
+     ["tech_quests_zout", "tech_quests_buis", "tech_quests_richting", "tech_quests_filter", "tech_quests_sorteer", "tech_quests_sleutel", "tech_quests_hapluikje", "tech_quests_klus_luikje", "tech_quests_opzuiger", "tech_quests_oogster", "tech_quests_sensor", "tech_quests_batterij", "tech_quests_magazijn"]),
+    # 1.11 survival (feature/vksurvival)
+    ("t2_kabels", 2, "Tier 2: Kabels, cellen & liften", "item:guhs:vk_vadsmast", "tech_quests_zout",
+     ["vk_mast", "vk_kabel", "vk_vadscel", "vk_lift", "vk_liftknop"]),
+    ("t3_raket", 2, "Tier 2: De Kaasraket", "<raket>", "tech_quests_batterij",
+     ["raket_platform", "raket_romp", "raket_motor", "raket_brandstof", "raket_bemanning", "raket_gelanceerd", "kaasmaan_vlag"]),
+    ("t2_saus", 3, "Tier 3: Saus & slangen", "item:guhs:block/sauspomp_voor_werkt", "tech_quests_kaarten",
+     ["tech_quests_saus_kaart", "tk_sausslang", "tech_quests_pomp", "tech_quests_vat", "vb_saustank", "vb_sausbuis", "tech_quests_frituur", "tech_quests_brouw", "tech_quests_pers", "vb_generator", "tech_quests_blub"]),
+    ("t2_machines", 3, "Tier 3: Knabbelende machines", "item:guhs:block/knabbelaar_voor_werkt", "tech_quests_kaarten",
+     ["tech_quests_machine_kaart", "tech_quests_knabbelaar", "tech_quests_neerzetter", "tech_quests_plantagebak", "tech_quests_klus_plantage", "tech_quests_tekening", "tech_quests_knutsel"]),
+    ("t2_bezorg", 3, "Tier 3: Het Bezorgguhtje", "<tech_bezorg>", "tech_quests_kaarten",
+     ["tech_quests_bezorg_kaart", "tech_quests_station", "tech_quests_halte", "tech_quests_bezorgd", "tech_quests_guhtje", "tech_quests_fluitje"]),
+    # 1.11 survival (feature/vksurvival)
+    ("t3_sluizen", 3, "Tier 3: Sluizen & meters", "item:guhs:vk_sluisdeur", "tech_quests_machine_kaart",
+     ["vk_sluisdeur", "vk_poort", "vk_ophaalbrug", "vk_display"]),
+    ("t2_knabbelmachine", 4, "Tier 4: De Grote Knabbelmachine", "item:guhs:perfecte_knabbel", "tech_quests_techniek_8",
+     ["tech_quests_gloeister", "tech_quests_kern", "tech_quests_knabbelmachine_1", "tech_quests_knabbelmachine_2", "tech_quests_knabbelmachine_3", "tech_quests_knabbelmachine_4", "tech_quests_knabbelmachine_5", "tech_quests_knabbelmachine_6", "tech_quests_perfect", "tech_quests_beeldje"]),
+    ("t3_kracht", 4, "Tier 4: Mega-kracht & hamsterbuizen", "item:guhs:mega_knuffelcentrale", "tech_quests_kern",
      ["centrale_knuffel", "centrale_export", "tech_hamsterknooppunt", "tech_hamsterbuis_station"]),
-    ("t3_raket", 3, "Tier 3: De Kaasraket", "<raket>", "tech_quests_batterij",
-     ["raket_platform", "raket_romp", "raket_motor", "raket_brandstof", "raket_bemanning", "raket_gelanceerd",
-      "kaasmaan_vlag"]),
-    ("t3_fossiel", 3, "Tier 3: Fossielen & oerguhs", "<fossiel>", "tech_quests_beurs",
-     ["fossiel_gevonden", "fossiel_broedmachine", "fossiel_uitgebroed", "fossiel_mammoet", "fossiel_tguh",
-      "fossiel_pteroguh", "fossiel_stokstaartje"]),
-    ("t4_werkplaats", 4, "Tier 4: De werkplaats", "<einde2_trap5_machines>", "einde2_h4_vuur_guhvatar",
-     ["einde2_trap5_machines_werkplaats", "einde2_trap5_machines_zender", "einde2_trap5_machines_terminal",
-      "einde2_trap5_machines_bestel", "einde2_trap5_machines_poortbuis", "einde2_trap5_machines_thuispoort",
-      "einde2_trap5_machines_elementen", "einde2_trap5_machines_enderguhrad", "einde2_trap5_machines_komeet",
-      "einde2_trap5_machines_bronnen", "einde2_trap5_machines_klaar"]),
-    ("t4_ballon", 4, "Tier 4: De Vredesballon", "<einde2_trap5_ballon>", "einde2_trap5_machines_klaar",
-     ["einde2_trap5_ballon_vredesballon_1", "einde2_trap5_ballon_vredesballon_2", "einde2_trap5_ballon_vredesballon_3",
-      "einde2_trap5_ballon_vredesballon_4", "einde2_trap5_ballon_vredesballon_5", "einde2_trap5_ballon_vredesballon_6",
-      "einde2_trap5_ballon_vredesballon_7", "einde2_trap5_ballon_beeldje", "einde2_trap5_ballon_zweven",
-      "einde2_trap5_ballon_zakje", "einde2_trap5_ballon_titel"]),
+    ("t4_werkplaats", 5, "Tier 5: De werkplaats", "<einde2_trap5_machines>", "einde2_h4_vuur_guhvatar",
+     ["einde2_trap5_machines_werkplaats", "einde2_trap5_machines_zender", "einde2_trap5_machines_terminal", "einde2_trap5_machines_bestel", "einde2_trap5_machines_poortbuis", "einde2_trap5_machines_thuispoort", "einde2_trap5_machines_elementen", "einde2_trap5_machines_enderguhrad", "einde2_trap5_machines_komeet", "einde2_trap5_machines_bronnen", "einde2_trap5_machines_klaar"]),
+    ("t4_ballon", 5, "Tier 5: De Vredesballon", "<einde2_trap5_ballon>", "einde2_trap5_machines_klaar",
+     ["einde2_trap5_ballon_vredesballon_1", "einde2_trap5_ballon_vredesballon_2", "einde2_trap5_ballon_vredesballon_3", "einde2_trap5_ballon_vredesballon_4", "einde2_trap5_ballon_vredesballon_5", "einde2_trap5_ballon_vredesballon_6", "einde2_trap5_ballon_vredesballon_7", "einde2_trap5_ballon_beeldje", "einde2_trap5_ballon_zweven", "einde2_trap5_ballon_zakje", "einde2_trap5_ballon_titel"]),
 ]
 
 INTRO = [
     "Dit hoofdstuk komt na &dHet Guhrad&r in &dGuhs & basis&r: een guh die in een rad rent, maakt &bvadskracht&r. "
     "Met &dGuhdraad&r breng je die naar machines met een snoetje.",
-    "Het gaat in &6tiers&r: &aTier 1&r bouw je meteen thuis, &6Tier 2&r vraagt spullen uit de &6Guhbarbecuether&r, "
-    "&bTier 3&r zijn de grote projecten en &5Tier 4&r ligt in het &5Guheinde&r. Kijk naar een rad, draad of machine en je "
-    "ziet hoeveel vadskracht je opstelling gebruikt.",
+    "Het gaat in &6tiers&r: &aTier 1&r (Knutselen) bouw je meteen thuis, &6Tier 2&r (Zout) vraagt zoutkristal uit de "
+    "&6Guhbarbecuether&r, &bTier 3&r (Saus) een receptkaart van de Uitvinder-guh, &cTier 4&r (Gloeister) een gloeister van "
+    "de Aangebrande Mika en &5Tier 5&r ligt in het &5Guheinde&r. Kijk naar een rad, draad of machine en je ziet hoeveel "
+    "vadskracht je opstelling gebruikt.",
     "Niks zit op slot: elke quest vinkt zichzelf af zodra je hem gedaan hebt, ook als dat al eerder was. Vink dit af en ga "
     "lekker vadsig aan de slag!",
 ]
@@ -87,6 +82,23 @@ NIEUW = [
     ("tk_kassier", "De kas plukt zichzelf", "guhs:kaaskas", "check"),
     ("tk_sausslang", "Een slang vol saus", "guhs:sausslang", "item"),
     ("tk_slijmhuisje", "Een huisje voor een slijmpje", "guhs:slijmhuisje", "item"),   # 1.10.10 (feature/slijmhuisje)
+    # 1.11 survival vadskracht T1-T3 (feature/vksurvival)
+    ("vk_messing", "Messing uit de oven", "guhs:messingstaaf", "item"),
+    ("vk_koperbuis", "Koperen buizen", "guhs:vk_koperbuis", "item"),
+    ("vk_klep", "Klep dicht, klep open", "guhs:vk_koperbuis_klep", "item"),
+    ("vk_wax", "Blijf glimmen", "guhs:vk_koperbuis_gewaxt", "item"),
+    ("vk_drukmeter", "Onder druk", "guhs:vk_drukmeter", "item"),
+    ("vk_tandwiel", "Raderwerk", "guhs:vk_tandwiel", "item"),
+    ("vk_reuzentandwiel", "Een rad als een huis", "guhs:vk_tandwiel_reus", "item"),
+    ("vk_mast", "Hoog in de mast", "guhs:vk_vadsmast", "item"),
+    ("vk_kabel", "Een lijn door de lucht", "guhs:vadskabel", "check"),
+    ("vk_vadscel", "Een cel vol vads", "guhs:vk_vadscel", "item"),
+    ("vk_lift", "Naar boven!", "guhs:vk_vadslift", "item"),
+    ("vk_liftknop", "Ding! De lift is er", "guhs:vk_liftknop", "item"),
+    ("vk_sluisdeur", "Sluisdeur op stroom", "guhs:vk_sluisdeur", "item"),
+    ("vk_poort", "Het valhek gaat omhoog", "guhs:vk_vadspoort", "item"),
+    ("vk_ophaalbrug", "Brug omlaag!", "guhs:vk_ophaalbrug", "item"),
+    ("vk_display", "Alles op een schermpje", "guhs:vk_drukmeter_display", "item"),
 ]
 
 # key: (title, text). Short: one to three sentences, a guh joke where it fits.
@@ -116,6 +128,55 @@ TEKST = {
     "tech_quests_beurs": ("Op de Guhtechniek-beurs",
         "In de Guhmensie staat een glazen hal waar &delke machine echt werkt&r (Superkompas, onder Knus). Elke stand heeft een "
         "bordje en een beursguh die vertelt welke quest hem leert. Kijken mag, pakken niet!"),
+    # --- Tier 1: Koper & messing (1.11 survival)
+    "vk_messing": ("Messing uit de oven",
+        "Drie koperstaven en een goudstaaf geven 4 &dMessingmengsel&r. Alleen een &dGuhoven&r op vadskracht bakt dat tot "
+        "&6messingstaven&r: een gewone oven snapt er niks van. Glimmen maar!"),
+    "vk_koperbuis": ("Koperen buizen",
+        "Drie koperstaven op een rij geven 6 &dKoperen buizen&r. Ze dragen vadskracht net als Guhdraad, maar alleen door hun "
+        "twee uiteinden, en ze gloeien roze zolang je net draait. Bochten maak je van drie buizen in een L."),
+    "vk_klep": ("Klep dicht, klep open",
+        "Een messingstaaf op een buis geeft een &dKoperen klep&r. Klik erop: dicht knipt de lijn door en alles erachter valt in "
+        "slaap. Pssst, zegt de stoom."),
+    "vk_wax": ("Blijf glimmen",
+        "Koperen buizen en platen &everweren&r net als vanilla koper: eerst bruin, dan groen. Rechtsklik met &ehoningraat&r en "
+        "ze blijven zoals ze zijn. Haal een gewaxte buis!"),
+    "vk_drukmeter": ("Onder druk",
+        "Een &dVadsdrukmeter&r hangt aan je buizen of draad en laat echt zien hoe zwaar je net draait. In het rood? Dan vraag "
+        "je te veel en staat alles stil."),
+    "vk_tandwiel": ("Raderwerk",
+        "&dVadsassen&r en &dTandwielen&r draaien mee zodra hun net vadskracht heeft. Zet er een paar naast elkaar: ze draaien om "
+        "en om, net als in Vadswatt."),
+    "vk_reuzentandwiel": ("Een rad als een huis",
+        "Vier grote tandwielen en een blok messing geven een &dReuzentandwiel&r van vijf blokken breed. Doet niks, ziet er "
+        "vadsig uit."),
+    # --- Tier 2: Kabels, cellen & liften (1.11 survival)
+    "vk_mast": ("Hoog in de mast",
+        "Stapel een paar &dMastpalen&r (ze brengen vadskracht naar boven) en zet er een &dVadsmast&r op. Daar hang je kabels "
+        "aan."),
+    "vk_kabel": ("Een lijn door de lucht",
+        "Klik met een &dVadskabel&r op een mast en dan op een tweede, tot &e48 blokken&r ver: er hangt een doorhangende kabel "
+        "tussen en beide masten zijn een opstelling. Gespannen? Vink hem af."),
+    "vk_vadscel": ("Een cel vol vads",
+        "De &dVadscel&r is een kleine batterij: hij spaart &b4500 vadskracht&r op, een kwart van een Knabbelbatterij. Handig "
+        "achter een lange kabel."),
+    "vk_lift": ("Naar boven!",
+        "Zet een &dVadslift&r (&b6 vadskracht&r) onderaan een schacht van 1 bij 1 blok. De liftkooi rijdt tot 96 blokken "
+        "omhoog. Instappen met een klik, kijk omhoog of omlaag om te rijden."),
+    "vk_liftknop": ("Ding! De lift is er",
+        "Hang op elke verdieping een &dLiftknop&r naast de schacht, op borsthoogte. Klik erop en de kooi komt eraan. Ding!"),
+    # --- Tier 3: Sluizen & meters (1.11 survival)
+    "vk_sluisdeur": ("Sluisdeur op stroom",
+        "Met de &dreceptkaart: knabbelende machines&r maak je een &dSluisdeur&r. Hij staat open zolang zijn net vadskracht "
+        "heeft (1 per blok). Een Vadsschakelaar of klep ervoor en je hebt een deur op stroom."),
+    "vk_poort": ("Het valhek gaat omhoog",
+        "Een &dVadspoort&r is een messing valhek: open op vadskracht, dicht zonder. Bouw een hele poort en zet hem met een "
+        "schakelaar open."),
+    "vk_ophaalbrug": ("Brug omlaag!",
+        "Een &dOphaalbrugsegment&r ligt plat zolang zijn net draait en klapt omhoog zonder vadskracht. Je eigen Vadswatt-brug, "
+        "njeg!"),
+    "vk_display": ("Alles op een schermpje",
+        "Het &dDrukmeter-display&r toont wat je net geeft, vraagt en spaart, en of alles draait. Voor de echte ingenieur."),
     # --- Tier 1: Meer kracht, minder werk
     "tech_quests_trechters": ("Nooit meer zelf bakken",
         "Een kist met een &etrechter&r boven je Guhoven, een trechter eronder naar een tweede kist. Gooi erin, loop weg, "
@@ -392,7 +453,7 @@ TEKST = {
         "Een &dPteroguh&r in een guhhuisje vliegt spullen naar kisten tot ver om het huisje heen."),
     "fossiel_stokstaartje": ("Oer-stokstaartje-guh",
         "Neem een &dOer-stokstaartje-guh&r mee: hij gaat rechtop staan en wijst zeldzame guhs in de buurt aan."),
-    # --- Tier 4: De werkplaats van de Werktuigguh
+    # --- Tier 5: De werkplaats van de Werktuigguh
     "einde2_trap5_machines_werkplaats": ("De werkplaats gaat open",
         "Na de finale van het Guhvatar-verhaal gaat de werkplaats in de &dZuidelijke Luchttempel&r open. De &6Werktuigguh&r "
         "geeft je zijn Bouwplan voor alle machines hieronder."),
@@ -418,7 +479,7 @@ TEKST = {
         "Een draaiend Enderguhrad en een gloeiende Komeetkern, allebei in je eigen net."),
     "einde2_trap5_machines_klaar": ("Helemaal af",
         "Vertel het de Werktuigguh. Voor het eerst in honderd jaar maakt hij iets af: een diploma, voor jou."),
-    # --- Tier 4: De Vredesballon
+    # --- Tier 5: De Vredesballon
     "einde2_trap5_ballon_vredesballon_1": ("Een plan met oortjes",
         "De Werktuigguh heeft nog één groot plan. Klik op het bord op de &6bouwplaats&r achter zijn werkplaats."),
     "einde2_trap5_ballon_vredesballon_2": ("Het doek",
