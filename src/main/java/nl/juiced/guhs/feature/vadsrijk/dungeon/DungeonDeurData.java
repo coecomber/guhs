@@ -42,7 +42,10 @@ public final class DungeonDeurData {
                     new BlockPos(2494, 205, -520), 90.0f, new BlockPos(2492, 199, -517), 0.0f, false),
             new Deur("zoutgrot", true, "zout", false,
                     List.of(new int[] {3873, 50, -523, 0}, new int[] {3873, 51, -523, 0}, new int[] {3873, 52, -523, 0}, new int[] {3873, 53, -523, 0}, new int[] {3874, 50, -523, 0}, new int[] {3874, 51, -523, 1}, new int[] {3874, 52, -523, 0}, new int[] {3874, 53, -523, 0}, new int[] {3875, 50, -523, 0}, new int[] {3875, 51, -523, 0}, new int[] {3875, 52, -523, 0}, new int[] {3875, 53, -523, 0}),
-                    new BlockPos(3874, 50, -521), -180.0f, new BlockPos(3874, 50, -526), -180.0f, false));
+                    new BlockPos(3874, 50, -521), -180.0f, new BlockPos(3874, 50, -526), -180.0f, false),
+            new Deur("kopermijn", true, "koper", false,
+                    List.of(new int[] {3688, 54, -2413, 0}, new int[] {3688, 55, -2413, 0}, new int[] {3688, 56, -2413, 0}, new int[] {3688, 57, -2413, 0}, new int[] {3688, 58, -2413, 0}, new int[] {3689, 54, -2413, 0}, new int[] {3689, 55, -2413, 0}, new int[] {3689, 56, -2413, 0}, new int[] {3689, 57, -2413, 0}, new int[] {3689, 58, -2413, 0}, new int[] {3690, 54, -2413, 0}, new int[] {3690, 55, -2413, 1}, new int[] {3690, 56, -2413, 0}, new int[] {3690, 57, -2413, 0}, new int[] {3690, 58, -2413, 0}, new int[] {3691, 54, -2413, 0}, new int[] {3691, 55, -2413, 0}, new int[] {3691, 56, -2413, 0}, new int[] {3691, 57, -2413, 0}, new int[] {3691, 58, -2413, 0}, new int[] {3692, 54, -2413, 0}, new int[] {3692, 55, -2413, 0}, new int[] {3692, 56, -2413, 0}, new int[] {3692, 57, -2413, 0}, new int[] {3692, 58, -2413, 0}),
+                    new BlockPos(3690, 55, -2410), -180.0f, new BlockPos(3690, 52, -2419), -180.0f, false));
 
     private DungeonDeurData() {
     }

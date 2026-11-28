@@ -28,7 +28,7 @@ ROOT = os.path.abspath(os.path.join(HIER, "..", ".."))
 A = os.path.join(ROOT, "src", "main", "resources", "assets", "guhs")
 JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "dungeon", "DungeonDeurData.java")
 BLOK = "vr_dungeondeur"
-THEMAS = ["zwam", "kristal", "wortel", "koraal", "wolk", "zout"]
+THEMAS = ["zwam", "kristal", "wortel", "koraal", "wolk", "zout", "koper"]   # Z7-kerker: + koper (De Kopermijn)
 
 
 # ===================================================================================================================== doors
@@ -164,6 +164,11 @@ def deuren():
     # with u-z6wereld's POI "zoutgrot" (3874, 50, -534) like the rest of the zone-6 cave entry
     D.append(dict(dungeon="zoutgrot", hoofd=True, thema="zout", cellen=_muur(3873, 3875, 50, 53, -523),
                   voor=(3874, 50, -521), binnen=(3874, 50, -526)))
+    # Z7-kerker, zone 7, De Kopermijn: across the entrance tunnel where it reaches the Liftstation (5 wide x 5 high, the stair at
+    # y 53 under it). The Liftstation and everything below are built by the game (zone7/kerker/MijnBouw: the countryside's
+    # underground is empty air in the tiles), so the tile leak check cannot see the mine's walls here.
+    D.append(dict(dungeon="kopermijn", hoofd=True, thema="koper", cellen=_muur(3688, 3692, 54, 58, -2413),
+                  voor=(3690, 55, -2410), binnen=(3690, 52, -2419), runtime=True))
     open_ = _open_fn()
     for d in D:
         d.setdefault("luik", False)
@@ -263,7 +268,7 @@ def controle(D, stil=False):
         # X-DUNGEON: zone 6 too. Its tiles leave out what is not built, and in the game that IS air (VadsrijkGenerator is void
         # under the map, Ondergrond fills nothing there): the stair is a closed tube (crystal walls x 3872/3876, calcite floor,
         # terracotta ceiling), so the tiles are exactly the game's world and the check below is the real seal proof
-        lek = _lek(L, d, [c for e in D if e["dungeon"] == d["dungeon"] for c in e["cellen"]])
+        lek = None if d.get("runtime") else _lek(L, d, [c for e in D if e["dungeon"] == d["dungeon"] for c in e["cellen"]])
         if lek:
             fout.append(f"{naam}: LEK: {lek}")
     for d in D:
@@ -407,6 +412,7 @@ KLEUR = {
     "koraal": ((52, 112, 108), (98, 170, 160), (130, 196, 184), (255, 132, 122), (255, 210, 190)),
     "wolk": ((196, 204, 220), (240, 244, 250), (255, 255, 255), (232, 190, 110), (255, 230, 160)),
     "zout": ((210, 170, 176), (246, 222, 226), (255, 238, 240), (214, 168, 64), (255, 220, 120)),
+    "koper": ((84, 58, 40), (196, 112, 70), (222, 140, 92), (90, 170, 140), (255, 140, 200)),        # copper + verdigris, pink rivets
 }
 
 
