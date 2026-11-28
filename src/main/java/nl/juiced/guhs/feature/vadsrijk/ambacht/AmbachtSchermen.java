@@ -136,7 +136,7 @@ public final class AmbachtSchermen {
             t.putInt("verhaal", AmbachtData.verhaal(p, x));
             t.putString("icoon", x.icoon);
             t.putInt("kleur", x.kleur);
-            t.putBoolean("meester", lv >= AmbachtXp.CAP);   // U-AMBACHT2: the Meesterschort path
+            t.putBoolean("meester", lv >= Meesterschap.NIVEAU);   // U-AMBACHT2: the Meesterschort path
             Meesterproeven.scherm(p, x, t);   // 1.11: the star and the challenges at 80
             tegels.add(t);
         }

@@ -221,8 +221,14 @@ public class VadsrijkZ7RaidGameTests {
         helper.assertTrue(Z7Raid.gedempt(a), "solo: muted");
         o.doelGebruikt(zelf, a);
         a.snapTo(zelf.getX() + 1, zelf.getY(), zelf.getZ());
+        double[] ver = {0};
+        helper.onEachTick(() -> {   // (his hits push the mock player around: hold it next to the horn, "stay next to it" is what we test)
+            ver[0] = Math.max(ver[0], Math.sqrt(a.distanceToSqr(zelf)));
+            a.snapTo(zelf.getX() + 1, zelf.getY(), zelf.getZ());
+        });
         helper.runAfterDelay(Omroep.ZELF_TICKS + 60, () -> {
-            helper.assertTrue(zelf.stand() == 0 && !Z7Raid.gedempt(a), "solo: switched off himself after 3 s next to it");
+            helper.assertTrue(zelf.stand() == 0 && !Z7Raid.gedempt(a), "solo: switched off himself after 3 s next to it (stand " + zelf.stand()
+                    + ", muted " + Z7Raid.gedempt(a) + ", off " + o.uitgezet + ", moved to " + ver[0] + ", alive " + a.isAlive() + "/" + zelf.isAlive() + "/" + o.isAlive() + ")");
             Z7Raid.wisAlles();
             o.discard();
             helper.succeed();

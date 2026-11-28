@@ -41,12 +41,17 @@ public final class ZoneBoeken {
     public static final ZoneBoek ZONE1 = new ZoneBoek("zone1", T + "zone.zone1", "vr_kenner_van_zwamzoet", 5000, ZoneBoeken::zone1);
     public static final ZoneBoek ZONE2 = new ZoneBoek("zone2", T + "zone.zone2", "vr_kenner_van_de_splinterpieken", 25000, ZoneBoeken::zone2);
 
+    /** User 2026-11-28: the no-man's-land quests on the Zijdeland's sub-page follow zone 6's gate (their ids say z7_: never rename, saves use them). */
+    public static final java.util.Set<String> NL_ZONE6 = java.util.Set.of("z7_nl_kist", "z7_nl_tol", "z7_nl_geruchten", "z7_nl_uitkijk", "z7_nl_pluim1",
+            "z7_nl_pluim2", "z7_nl_pluim3");
+
     private ZoneBoeken() {
     }
 
     static void registreer() {
         Voltooiing.registreer(ZONE1);
         Voltooiing.registreer(ZONE2);
+        VoltooiingTitels.registreerContinent();
     }
 
     // ---- the two pages ----------------------------------------------------------------------------------------------------------
@@ -107,6 +112,9 @@ public final class ZoneBoeken {
      * quests are called "z01_..".."z20_..".)
      */
     public static int zoneVan(String id) {
+        if (NL_ZONE6.contains(id)) {
+            return 6;
+        }
         if (id.length() > 3 && id.charAt(0) == 'z' && id.charAt(1) >= '2' && id.charAt(1) <= '9' && id.charAt(2) == '_') {
             return id.charAt(1) - '0';
         }

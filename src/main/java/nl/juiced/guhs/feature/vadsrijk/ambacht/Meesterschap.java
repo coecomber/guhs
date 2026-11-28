@@ -11,16 +11,20 @@ import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
 
 /**
  * U-AMBACHT2: the Meesterschort path (VOORSTEL_PROFESSIONS "Meesterschort", deferred by t-ambacht because lv 100 was beyond the cap).
- * It now SCALES WITH THE CAP: an ambacht at the current cap ({@link AmbachtXp#CAP}: 60, 80 while zone 7 is open) makes you
+ * An ambacht at {@link #NIVEAU} (60, the cap of zones 1-5; it no longer follows the cap) makes you
  * "Meester-&lt;ambacht&gt;" (a title, shown at home too) and the first time unlocks the Meesterschort, a cosmetic cape in the
- * Kledingkast (A2: cosmetics, never power). All four (1.10.4; was nine) at the cap = "Grootmeester". Every new cap is a new mastery moment: the
- * reward is remembered per ambacht AND cap ({@code AmbachtData "meester"}: "smeden@60"), so when the cap rises to 80 reaching 80
- * gives the moment (+ Knutselpenningen) again; the title always follows the current cap.
+ * Kledingkast (A2: cosmetics, never power). All four (1.10.4; was nine) at the cap = "Grootmeester". The moment is
+ * remembered per ambacht ({@code AmbachtData "meester"}: "smeden@60").
  * At the cap of zone 7 the {@link Meesterproeven} open (1.11).
  */
 public final class Meesterschap {
     public static final String KAAP = "kaap:meesterschort";
     public static final int PENNINGEN = 20;
+    /**
+     * User 2026-11-28: the Meester / Grootmeester titles stay at the cap of zones 1-5 (60), so nobody who earned one loses it when the
+     * continent raises the cap to 80; level 80 has its own {@link Meesterproeven}, and 100 % of the continent its own title.
+     */
+    public static final int NIVEAU = AmbachtXp.CAP_ZONE6;
 
     private Meesterschap() {
     }
@@ -33,14 +37,14 @@ public final class Meesterschap {
             String id = titelId(a);
             if (Titels.van(id) == null) {
                 Titels.registreer(new Titels.Titel(id, "gui.guhs.titels.naam." + id, ChatFormatting.LIGHT_PURPLE, a.icoon,
-                        p -> AmbachtData.level(p, a) >= AmbachtXp.CAP));
+                        p -> AmbachtData.level(p, a) >= NIVEAU));
             }
         }
         if (Titels.van("vr_amb_grootmeester") == null) {
             Titels.registreer(new Titels.Titel("vr_amb_grootmeester", "gui.guhs.titels.naam.vr_amb_grootmeester", ChatFormatting.GOLD, "minecraft:nether_star",
                     p -> {
                         for (Ambacht a : Ambacht.values()) {
-                            if (AmbachtData.level(p, a) < AmbachtXp.CAP) {
+                            if (AmbachtData.level(p, a) < NIVEAU) {
                                 return false;
                             }
                         }
@@ -49,7 +53,7 @@ public final class Meesterschap {
         }
         Meesterproeven.registreer();
         AmbachtData.LEVEL_OP.add((p, a, lv) -> {
-            if (lv >= AmbachtXp.CAP) {
+            if (lv >= NIVEAU) {
                 beloon(p, a);
             }
         });
@@ -60,7 +64,7 @@ public final class Meesterschap {
     }
 
     public static boolean meester(ServerPlayer p, Ambacht a) {
-        return AmbachtData.level(p, a) >= AmbachtXp.CAP;
+        return AmbachtData.level(p, a) >= NIVEAU;
     }
 
     /** At login (a player who reached the cap before this existed) and on a level-up to the cap. */
@@ -74,10 +78,10 @@ public final class Meesterschap {
 
     /** The mastery moment, once per ambacht per cap. */
     static void beloon(ServerPlayer p, Ambacht a) {
-        if (!AmbachtData.voegToe(p, "meester", a.id + "@" + AmbachtXp.CAP)) {
+        if (!AmbachtData.voegToe(p, "meester", a.id + "@" + NIVEAU)) {
             return;
         }
-        p.sendSystemMessage(Component.translatable("vadsrijk.ambacht.meester.nu", Component.translatable(a.naamKey()), AmbachtXp.CAP)
+        p.sendSystemMessage(Component.translatable("vadsrijk.ambacht.meester.nu", Component.translatable(a.naamKey()), NIVEAU)
                 .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
         EcoUtil.geluid(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.0f);
         Knutselwinkel.geef(p, PENNINGEN);

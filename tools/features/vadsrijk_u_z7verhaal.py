@@ -1112,6 +1112,8 @@ OVERIG = {
     "vadsrijk.voltooiing.zone.zone7": "Vadswatt",
     "gui.guhs.titels.naam.vr_kenner_van_vadswatt": "Kenner van Vadswatt",
     "gui.guhs.titels.hint.vr_kenner_van_vadswatt": "Verken Vadswatt helemaal (Verkenningsboek, toets B).",
+    "gui.guhs.titels.naam.vr_kenner_van_het_continent": "Kenner van het Continent",
+    "gui.guhs.titels.hint.vr_kenner_van_het_continent": "Doe alles in Het Zijdeland, Vadswatt en het niemandsland eromheen (Verkenningsboek, B).",
     "gui.guhs.titels.naam.vr_ridder_van_vadswatt": "Ridder van Vadswatt",
     "gui.guhs.titels.hint.vr_ridder_van_vadswatt": "Speel 'De Stille Stad' uit.",
     # travel

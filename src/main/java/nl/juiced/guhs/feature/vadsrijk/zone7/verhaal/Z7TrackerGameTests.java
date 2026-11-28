@@ -184,7 +184,7 @@ public class Z7TrackerGameTests {
             int z7 = 0, gehaald = 0;
             StringBuilder vast = new StringBuilder();
             for (QuestRobot.Uitslag u : r.quests.values()) {
-                if (u.zone != 7) {
+                if (u.zone != 7 && !nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.NL_ZONE6.contains(u.quest)) {   // (+ the 7 NL quests on zone 6's gate)
                     continue;
                 }
                 z7++;

@@ -14,7 +14,7 @@ import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing;
  *   <li><b>checked</b> every {@link KledingRegistry#CHECK} ticks for players in the Vadsrijk ({@link #check}): "start", "binnen",
  *   "vlag:&lt;story flag&gt;" (npc Questlog flags: zone1_klaar, zone2_klaar, zone3_klaar), "boek:&lt;zone&gt;:&lt;pct&gt;"
  *   (Verkenningsboek percentage), "level:&lt;n&gt;" (current class level), "veren:&lt;n&gt;" (Gouden Veren collected: the counter, or
- *   already traded for the gold Pluimguh), "kills:&lt;n&gt;" (account-wide cheer-ups), "alleboeken" (every registered zone 100 %),
+ *   already traded for the gold Pluimguh), "kills:&lt;n&gt;" (account-wide cheer-ups), "alleboeken" (every registered zone 100 %, the no-man's-land pages excepted),
  *   and "verhaal:vahoegnir" also falls back on the zone3_klaar flag (old saves);</li>
  *   <li><b>given</b> directly by a hook: "verhaal:vahoegnir" (z3-bazen moment), "vahoeg" (a rare Vahoeg boss drop), "vahoegkill"
  *   (the first Vahoeg boss), "geheim:&lt;id&gt;" ({@link Kledingkast#geheim}).</li>
@@ -75,7 +75,7 @@ public final class Bronnen {
                         return false;
                     }
                     for (Voltooiing.ZoneBoek z : zones) {
-                        if (procent(p, z.id(), boekCache) < 100) {
+                        if (!z.titelId().isEmpty() && procent(p, z.id(), boekCache) < 100) {   // (the no-man's-land pages never count, user 2026-11-28)
                             return false;
                         }
                     }
