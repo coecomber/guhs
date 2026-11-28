@@ -330,6 +330,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_u_z6wezens',
             # 1.10 round U, U-Z6RAID: the raid De Sterrendovende Toren (Java: feature/vadsrijk/zone6/raid); after t_vfx + t_kleding (uses their helpers)
             'vadsrijk_u_z6raid',
+            'vadsrijk_u_z7raid',   # Z7-raid: De Wijstoren, raid van de stilte (Java: feature/vadsrijk/zone7/raid)
             # 1.10 round U, U-OPSLAGVIP: "Binnenkort!" storage tabs + the WORD GUH VIP++ parody (Java: feature/vadsrijk/opslag)
             'vadsrijk_u_opslagvip',
             # 1.10 round U, U-QUESTLOPEN: the admin main-line walker (texts only)
