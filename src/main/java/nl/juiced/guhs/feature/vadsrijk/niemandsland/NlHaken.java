@@ -75,7 +75,7 @@ public final class NlHaken {
                     return true;
                 }
                 Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(g, "", Z + "pluim.keuring")));
-                p.level().playSound(null, g.blockPosition(), SoundEvents.CHICKEN_AMBIENT, SoundSource.PLAYERS, 1f, 1.3f);
+                p.level().playSound(null, g.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.6f);
                 NpcApi.meld(p, "z7_nl", "keuring");
                 return true;
             }
