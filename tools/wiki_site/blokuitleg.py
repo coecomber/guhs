@@ -2735,3 +2735,92 @@ UITLEG["vw_seinpaalarm"] = dict(
        "slanted up means safe.\n"
        "\n"
        "In creative, right-click it to put the arm up or down.")
+
+# 1.11 survival vadskracht T1-T3 (feature/vksurvival, tools/features/vk_survival.py)
+_VK_BUIS = dict(
+    nl="Een koperen buis die vadskracht draagt, net als Guhdraad, maar alleen door zijn twee uiteinden: een rechte buis langs "
+       "zijn as, een bocht door zijn twee zijkanten, een klep alleen als hij open staat. Zolang het net vadskracht heeft, "
+       "gloeit de buis roze en puft hij af en toe een roze wolkje.\n"
+       "\n"
+       "- Bocht: sluip en rechtsklik met een lege hand om hem naar de volgende bocht te draaien.\n"
+       "- Klep: rechtsklik om hem open of dicht te draaien. Dicht knipt de lijn door: alles erachter slaapt.\n"
+       "- Hij verweert zoals vanilla koper (blootgesteld, verweerd, geoxideerd). Rechtsklik met honingraat om hem zo te houden, "
+       "schraap hem met een bijl om terug te gaan.\n"
+       "- Recept: drie koperstaven op een rij geven 6 buizen; drie buizen in een L geven 3 bochten; een messingstaaf boven een "
+       "buis geeft een klep.",
+    en="A copper pipe that carries chonk power like Guh Wire, but only through its two ends: a straight pipe along its axis, a "
+       "bend through its two sides, a valve only while it is open. While the net has chonk power the pipe glows pink and puffs "
+       "a little pink cloud now and then.\n"
+       "\n"
+       "- Bend: sneak and right-click with an empty hand to turn it to the next bend.\n"
+       "- Valve: right-click to open or close it. Closed cuts the line: everything behind it sleeps.\n"
+       "- It weathers like vanilla copper (exposed, weathered, oxidized). Right-click with honeycomb to keep it as it is, scrape "
+       "it with an axe to go back.\n"
+       "- Recipe: three copper ingots in a row give 6 pipes; three pipes in an L give 3 bends; a brass ingot above a pipe gives "
+       "a valve.",
+    meer=["systemen/guh-technologie"])
+for _soort in ("koperbuis", "koperbuis_bocht", "koperbuis_klep"):
+    for _fase in ("", "_blootgesteld", "_verweerd", "_geoxideerd"):
+        for _was in ("", "_gewaxt"):
+            UITLEG[f"vk_{_soort}{_fase}{_was}"] = _VK_BUIS
+UITLEG["vk_liftknop"] = dict(
+    nl="De belknop van de Vadslift. Bouw een schacht van 1 bij 1 blok lucht met onderaan een Vadslift (de motor, hij wil 6 "
+       "vadskracht) en hang op elke verdieping een Liftknop naast de schacht, op borsthoogte: de liftkooi stopt dan met zijn "
+       "vloer een blok onder de knop.\n"
+       "\n"
+       "- Rechtsklik op de knop: de kooi komt naar jouw verdieping. Ding!\n"
+       "- Rechtsklik op de kooi om in te stappen. Kijk omhoog of omlaag om naar de volgende verdieping te rijden, sluip om uit "
+       "te stappen.\n"
+       "- Zonder vadskracht, of als er iets in de schacht staat, blijft de kooi staan en zegt de knop waarom.\n"
+       "- De schacht mag tot 96 blokken hoog zijn.",
+    en="The call button of the Chonk Lift. Build a shaft of 1 by 1 block of air with a Chonk Lift at the bottom (the motor, it "
+       "wants 6 chonk power) and hang a Lift Button next to the shaft on every floor, at chest height: the cage then stops with "
+       "its floor one block below the button.\n"
+       "\n"
+       "- Right-click the button: the cage comes to your floor. Ding!\n"
+       "- Right-click the cage to step in. Look up or down to ride to the next floor, sneak to step out.\n"
+       "- Without chonk power, or with something in the shaft, the cage stays where it is and the button tells you why.\n"
+       "- The shaft may be up to 96 blocks high.",
+    meer=["systemen/guh-technologie"])
+UITLEG["vk_vadsmast"] = dict(
+    nl="Een mast voor lange vadskrachtlijnen. Zet hem op een paar Mastpalen (die geleiden vadskracht naar boven) en klik met een "
+       "Vadskabel op deze mast en dan op een tweede, tot 48 blokken ver: er hangt een kabel tussen en beide masten zijn één "
+       "net. De kabel hangt mooi door en gloeit roze zolang het net vadskracht heeft.\n"
+       "\n"
+       "- Een mast houdt 4 kabels. Klik twee verbonden masten opnieuw aan om de kabel los te halen (je krijgt hem terug).\n"
+       "- Breek je een mast, dan vallen zijn kabels eraf.",
+    en="A mast for long chonk power lines. Put it on a few Mast Poles (they carry chonk power upwards) and click this mast with "
+       "a Chonk Cable, then a second one, up to 48 blocks away: a cable hangs between them and both masts are one net. The "
+       "cable sags nicely and glows pink while the net has chonk power.\n"
+       "\n"
+       "- A mast holds 4 cables. Click two joined masts again to take the cable off (you get it back).\n"
+       "- Break a mast and its cables fall off.",
+    meer=["systemen/guh-technologie"])
+_VK_DEUR = dict(
+    nl="Gaat open op vadskracht. Elk blok vraagt 1 vadskracht en zit via al zijn kanten aan het net, dus een hele muur van "
+       "deze blokken is één net. Zolang dat net vadskracht heeft staat hij open (een ophaalbrug ligt dan plat, je kunt eroverheen); "
+       "zonder vadskracht gaat hij dicht (de ophaalbrug klapt omhoog).\n"
+       "\n"
+       "Zet een Vadsschakelaar of een koperen klep in de lijn naar je deuren: daarmee doe je ze open en dicht.",
+    en="Opens on chonk power. Every block asks 1 chonk power and joins the net through all its sides, so a whole wall of these "
+       "blocks is one net. While that net has chonk power it is open (a drawbridge then lies flat and you can walk over it); "
+       "without chonk power it closes (the drawbridge folds up).\n"
+       "\n"
+       "Put a Chonk Switch or a copper valve in the line to your doors: that is how you open and close them.",
+    meer=["systemen/guh-technologie"])
+for _id in ("vk_sluisdeur", "vk_vadspoort", "vk_ophaalbrug"):
+    UITLEG[_id] = _VK_DEUR
+UITLEG["vk_drukmeter"] = dict(
+    nl="Een koperen drukmeter die echt laat zien hoe je net draait. Hang hem tegen je buizen, draad of een machine (hij zit via "
+       "alle kanten behalve zijn wijzerplaat aan het net). De naald ligt stil zonder vadskracht, staat links als er niks wordt "
+       "gevraagd en loopt naar rechts naarmate je machines meer vragen; in het rood staat alles stil omdat het te zwaar is.",
+    en="A copper pressure gauge that really shows how your net runs. Hang it against your pipes, wire or a machine (it joins the "
+       "net through every side but its dial). The needle lies still without chonk power, points left when nothing is asked and "
+       "moves right the more your machines ask; in the red everything stands still because it is too heavy.",
+    meer=["systemen/guh-technologie"])
+UITLEG["vk_drukmeter_display"] = dict(
+    nl="Een messing schermpje met de getallen van je net: wat je bronnen geven, wat je machines vragen, hoe vol je batterijen "
+       "zijn en of alles draait. Hang hem tegen je draad of buizen.",
+    en="A brass little screen with the numbers of your net: what your sources give, what your machines ask, how full your "
+       "batteries are and whether everything runs. Hang it against your wire or pipes.",
+    meer=["systemen/guh-technologie"])
