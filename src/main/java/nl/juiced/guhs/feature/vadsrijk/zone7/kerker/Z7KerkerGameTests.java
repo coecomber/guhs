@@ -111,11 +111,17 @@ public class Z7KerkerGameTests {
         BlockState noord = sl.getBlockState(new BlockPos(x, f + 2, z - h));
         helper.assertTrue(zuid.isAir() && !noord.isAir(), "open to the south (the Liftstation), bars on the north");
         helper.assertTrue(!sl.getBlockState(new BlockPos(x, f, z + Z7KerkerPlekken.SCHACHT_HALF)).isAir(), "the gangway over the gap");
+        int g = Z7KerkerPlekken.SCHACHT_HALF;
+        helper.assertTrue(!sl.getBlockState(new BlockPos(x + h, f, z + g)).isAir() && !sl.getBlockState(new BlockPos(x - h, f, z + g)).isAir(),
+                "113: the gangway spans the cage's whole side");
+        helper.assertTrue(!sl.getBlockState(new BlockPos(x + g, f + 1, z + g)).isAir() && !sl.getBlockState(new BlockPos(x - g, f + 2, z + g)).isAir(),
+                "113: a railing closes the gap at both ends of the gangway");
         Map<BlockPos, BlockState> dicht = Liftkooi.blokken(f, -2);
         helper.assertTrue(dicht.containsKey(new BlockPos(x, f + 2, z + h)), "shut: bars all round");
         Liftkooi.deur(sl, f, 0, -2);
         helper.assertTrue(!sl.getBlockState(new BlockPos(x, f + 2, z + h)).isAir(), "the door shuts");
         helper.assertTrue(sl.getBlockState(new BlockPos(x, f, z + Z7KerkerPlekken.SCHACHT_HALF)).isAir(), "the gangway goes");
+        helper.assertTrue(sl.getBlockState(new BlockPos(x + Z7KerkerPlekken.SCHACHT_HALF, f + 1, z + Z7KerkerPlekken.SCHACHT_HALF)).isAir(), "and its railing");
         Liftkooi.stap(sl, f, -1, List.of());
         helper.assertTrue(sl.getBlockState(new BlockPos(x, f - 1, z)).is(Blocks.WAXED_CUT_COPPER) && sl.getBlockState(new BlockPos(x, f, z)).isAir(),
                 "one block down: the new floor, the old one gone");
@@ -166,5 +172,52 @@ public class Z7KerkerGameTests {
             k.discard();
             helper.succeed();
         });
+    }
+
+    /** 113-kerkerfix: no town life (guhs, Blubs, town animals, ijscoguh) in the dungeons and raid pockets that lie under a town. */
+    @GuhTest(template = "empty", batch = B + "_leven", timeoutTicks = 100)
+    public static void geenStadslevenInKerkers(GameTestHelper helper) {
+        Vec3 ketel = Vec3.atBottomCenterOf(Z7KerkerPlekken.KETELZAAL), kern = Vec3.atBottomCenterOf(Z7KerkerPlekken.KERNHAL);
+        helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.stadsleven.Steden.op(ketel) != null, "(the cause: the Hart lies in Vadswatt's town area)");
+        for (Vec3 v : List.of(ketel, kern, Vec3.atBottomCenterOf(Z7KerkerPlekken.AANKOMST), Vec3.atBottomCenterOf(Z7KerkerPlekken.MIJN_BINNEN),
+                Vec3.atBottomCenterOf(Z7KerkerPlekken.boorput()), Vec3.atBottomCenterOf(Z7KerkerPlekken.GUHRAD_KAMER),
+                Vec3.atBottomCenterOf(nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.anker()).add(0, 2, 0),
+                Vec3.atBottomCenterOf(nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6RaidPlekken.anker()).add(0, 2, 0),
+                Vec3.atBottomCenterOf(nl.juiced.guhs.feature.vadsrijk.zone6.wezens.Z6WezensPlekken.KERKER_AANKOMST))) {
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.stadsleven.StadsLeven.geenLeven(v), "no town life at " + v);
+        }
+        BlockPos plein = Z7KerkerPlekken.BOVEN_PLEIN;
+        helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.stadsleven.StadsLeven.geenLeven(Vec3.atBottomCenterOf(plein)), "town life on the Centrale plein above");
+        helper.succeed();
+    }
+
+    /** 113-kerkerfix: who falls down the shaft gets the message and is put out of the cave after 10 s. */
+    @GuhTest(template = "empty", batch = B + "_val", timeoutTicks = 100)
+    public static void gevallenUitDeMijn(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        ServerPlayer p = speler(helper, new Vec3(Z7KerkerPlekken.SCHACHT_X + 1.5, 20, Z7KerkerPlekken.SCHACHT_Z + 0.5), false);
+        int oud = Kopermijn.vloer;
+        boolean test = Kopermijn.TEST;
+        try {
+            Kopermijn.TEST = true;
+            Kopermijn.vloer = Z7KerkerPlekken.STOP_Y[1];
+            sl.getChunk(p.blockPosition());
+            helper.assertTrue(Kopermijn.valt(p), "below the cage in the shaft = fell");
+            long nu = sl.getGameTime();
+            Kopermijn.gevallen(sl, List.of(p), nu);
+            helper.assertTrue(Kopermijn.GEVALLEN.containsKey(p.getUUID()), "the message + 10 s countdown");
+            helper.assertTrue(Language.getInstance().getOrDefault("vadsrijk.z7grot.gevallen").startsWith("Oh.. Das nie slim he..."), "the user's text");
+            Kopermijn.gevallen(sl, List.of(p), nu + 20);
+            helper.assertTrue(Z7KerkerPlekken.inMijn(p.getX(), p.getY(), p.getZ()), "not yet after 1 s");
+            Kopermijn.gevallen(sl, List.of(p), nu + Kopermijn.VAL_TICKS);
+            helper.assertTrue(!Z7KerkerPlekken.inMijn(p.getX(), p.getY(), p.getZ()) && !Kopermijn.GEVALLEN.containsKey(p.getUUID()), "out of the cave after 10 s");
+            p.snapTo(Z7KerkerPlekken.SCHACHT_X + 0.5, Z7KerkerPlekken.STOP_Y[1] + 1, Z7KerkerPlekken.SCHACHT_Z + 0.5);
+            helper.assertTrue(!Kopermijn.valt(p), "standing in the cage is not falling");
+        } finally {
+            Kopermijn.vloer = oud;
+            Kopermijn.TEST = test;
+            Kopermijn.GEVALLEN.clear();
+        }
+        helper.succeed();
     }
 }

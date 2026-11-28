@@ -236,6 +236,9 @@ public final class Kopermijn implements Dungeon {
             }
             return;
         }
+        if (nu % 2 == 0) {
+            gevallen(sl, leden, nu);
+        }
         if (nu % 10 == 0) {
             geheim(sl, leden);
             niveauCheck(sl, leden);
@@ -541,6 +544,57 @@ public final class Kopermijn implements Dungeon {
         }
     }
 
+    // ---- 113-kerkerfix: whoever falls down the shaft (out of the cage on purpose) is put out after 10 s -------------------
+    public static int VAL_TICKS = 200;
+    /** Who fell, and when (game time). */
+    static final Map<UUID, Long> GEVALLEN = new java.util.HashMap<>();
+
+    /** In the shaft's column (inside its walls)? */
+    public static boolean inSchacht(double x, double z) {
+        return Math.abs(x - (SCHACHT_X + 0.5)) <= SCHACHT_HALF + 0.5 && Math.abs(z - (SCHACHT_Z + 0.5)) <= SCHACHT_HALF + 0.5;
+    }
+
+    /** Fell: in the shaft below the cage's floor (the Boorput's floor is the cage's when it is down there). */
+    public static boolean valt(ServerPlayer p) {
+        return inSchacht(p.getX(), p.getZ()) && p.getY() < vloer - 1.5;
+    }
+
+    static void gevallen(ServerLevel sl, List<ServerPlayer> leden, long nu) {
+        for (ServerPlayer p : leden) {
+            if (!GEVALLEN.containsKey(p.getUUID()) && valt(p)) {
+                GEVALLEN.put(p.getUUID(), nu);
+                p.sendSystemMessage(Component.translatable("vadsrijk.z7grot.gevallen").withStyle(ChatFormatting.LIGHT_PURPLE));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, VAL_TICKS + 40, 0, false, false));
+                p.resetFallDistance();
+            }
+        }
+        for (var it = GEVALLEN.entrySet().iterator(); it.hasNext();) {
+            var e = it.next();
+            ServerPlayer p = sl.getPlayerByUUID(e.getKey()) instanceof ServerPlayer sp ? sp : null;
+            if (p == null || !inMijn(p.getX(), p.getY(), p.getZ())) {
+                it.remove();   // (gone already: logged out, fainted, left)
+                continue;
+            }
+            p.resetFallDistance();
+            if (nu - e.getValue() >= VAL_TICKS) {
+                it.remove();
+                eruit(sl, p);
+            }
+        }
+    }
+
+    /** Out of the cave: counts as leaving the run (the door system puts you on the stand spot in front of the door). */
+    static void eruit(ServerLevel sl, ServerPlayer p) {
+        p.removeEffect(net.minecraft.world.effect.MobEffects.SLOW_FALLING);
+        if (!TEST && DungeonRij.lid(p, MIJN)) {
+            DungeonRij.verlaat(p, MIJN);
+        }
+        if (inMijn(p.getX(), p.getY(), p.getZ())) {   // (not a member / tests: the safe spot in front of the door)
+            BlockPos v = new BlockPos(SCHACHT_X, STOP_Y[0] + 4, DEUR_Z + 3);
+            p.teleportTo(sl, v.getX() + 0.5, v.getY(), v.getZ() + 0.5, Set.of(), 0, p.getXRot(), true);
+        }
+    }
+
     private static final Map<UUID, Integer> BOVEN = new java.util.HashMap<>();
 
     /** A member higher up than the cage for 10 s (back in through the door) is fetched into it (not while it rides). */
@@ -549,7 +603,7 @@ public final class Kopermijn implements Dungeon {
             return;
         }
         for (ServerPlayer p : leden) {
-            if (p.getY() > vloer + 6 && !Liftkooi.aanBoord(p, vloer)) {
+            if (p.getY() > vloer + 4.5 && !Liftkooi.aanBoord(p, vloer) && !GEVALLEN.containsKey(p.getUUID())) {   // (+ on the cage's roof)
                 int t = BOVEN.merge(p.getUUID(), 1, Integer::sum);
                 if (t == 1) {
                     p.sendOverlayMessage(Component.translatable("vadsrijk.z7grot.ophalen").withStyle(ChatFormatting.GOLD));
@@ -601,6 +655,7 @@ public final class Kopermijn implements Dungeon {
         }
         LEVEND.clear();
         GEDAAN.clear();
+        GEVALLEN.clear();
         baas = null;
         if (staat != Staat.SLAAPT && sl.isLoaded(MIJN_BINNEN)) {
             Liftkooi.wisAlles(sl);
