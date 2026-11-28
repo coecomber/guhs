@@ -51484,5 +51484,12 @@
   "vadsrijk.vahoegje.groei.keizer.titel": "Vahoegje is volgroeid!",
   "vadsrijk.vahoegje.groei.keizer.onder": "Stadium %s van %s: groot genoeg om te berijden",
   "vadsrijk.vahoegje.groei.keizer.chat": "Alle gestolen vahoegheid is terug! Vahoegje is zo groot dat je op hem kunt rijden, en hij VLIEGT. Fluit hem met je rijfluitje. VAHOEEEG!",
-  "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s"
+  "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s",
+  "vadsrijk.voltooiing.groep.eilanden": "De eilanden",
+  "vadsrijk.voltooiing.groep.vasteland": "Het vasteland",
+  "vadsrijk.voltooiing.groep.overig": "Overig",
+  "vadsrijk.voltooiing.dicht": "Deze zone is voor jou nog dicht: kijk alvast wat er te ontdekken valt!",
+  "vadsrijk.voltooiing.dicht.tip": "Nog dicht voor jou.",
+  "vadsrijk.voltooiing.zone_nr": "Zone %s",
+  "vadsrijk.voltooiing.onbekend.tip": "Nog niet ontdekt... ergens achter de Grauwe nevel, njeg."
 }

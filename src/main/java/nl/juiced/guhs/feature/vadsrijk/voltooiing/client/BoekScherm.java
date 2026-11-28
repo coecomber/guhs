@@ -11,16 +11,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import nl.juiced.guhs.feature.vadsrijk.economie.client.EcoScherm;
+import nl.juiced.guhs.feature.vadsrijk.menu.Paginas;
+import nl.juiced.guhs.feature.vadsrijk.voltooiing.BoekIndeling;
 
 /**
- * I-VOLTOOIING: the Verkenningsboek. An open pink book: zone bookmarks on top; the left page shows the zone's overall percentage
- * (a big number + a ribbon bar), the 100 % reward, and every category with its icon, x/y and a little bar (click one); the right
- * page lists the chosen category: done = green tick + name, busy = yellow dot, not done = grey (secrets: "???" + a small hint).
+ * I-VOLTOOIING: the Verkenningsboek. Round 3 (Ronde 19): the zones in a list on the left, grouped "De eilanden" (1-5) and
+ * "Het vasteland" (6-12) (+ "Overig"), closed zones grey with a padlock and placeholders up to zone 12 ({@link BoekIndeling}); on the
+ * right the category tabs of the chosen zone (icon, name, a progress line) with the zone % top right, and the page: the header
+ * (explored, the gate marker, the 100 % reward) and the chosen category: done = green tick + name, busy = yellow dot, not done =
+ * grey (secrets: "???" + a small hint).
  * 1.10.3: every row is numbered ("3. ???"), the same numbers as the Geheimen page on guhs.nl (WikiExport.boek).
  * The collection tabs (Rijdieren / Huisdieren / Verkenningsboek) sit above the panel (i-ui CollectieTabs, via EcoScherm). All data comes from the server.
  */
 public class BoekScherm extends EcoScherm {
-    private static final int RIJ = 13, REGEL = 11;
+    private static final int REGEL = 11;
     private static final int PAPIER = 0xFFFFF8EC, PAPIER_RAND = 0xFFF2D9C8, LINT = 0xFFFF5FAF, LINT_ZACHT = 0xFFFFD0E6, GRIJS = 0xFFA898A4;
     private int zone, categorie, scroll;
     private boolean eerste = true;
@@ -87,6 +91,26 @@ public class BoekScherm extends EcoScherm {
     }
 
     // ---- drawing --------------------------------------------------------------------------------------------------------------
+    // Round 3 (Ronde 19): the zones in a list on the LEFT (De eilanden 1-5, Het vasteland 6-12, Overig), closed zones grey with a
+    // lock, placeholders up to zone 12; on the right the category tabs of the chosen zone with its percentage top right, and the
+    // open page below them (the header, the reward, the list of the chosen category).
+
+    private static final int RIJ_H = 12, KOP_H = 11;
+    private int zonePagina;
+
+    private List<BoekIndeling.Rij> rijen() {
+        ListTag zl = zones();
+        List<String> ids = new ArrayList<>();
+        for (int i = 0; i < zl.size(); i++) {
+            ids.add(zl.getCompoundOrEmpty(i).getStringOr("id", ""));
+        }
+        return BoekIndeling.rijen(ids);
+    }
+
+    private static int pct(CompoundTag zt) {
+        int k = zt.getIntOr("k", 0), t = zt.getIntOr("t", 0);
+        return t == 0 ? 100 : (int) Math.floor(k * 100.0 / t);
+    }
 
     @Override
     protected void inhoud(GuiGraphicsExtractor g, int mx, int my, float pt) {
@@ -94,98 +118,203 @@ public class BoekScherm extends EcoScherm {
         if (zl.isEmpty()) {
             return;
         }
-        // ---- zone bookmarks (U-TABS: a row of equal tabs under the title band; they ran off the left edge in the band) ------
-        int rij = top + 21, gat = 3, n = zl.size();
-        // 1.10.27: the tabs are as wide as their names need (they were equal and cut the names mid-word): the open zone keeps its
-        // whole name, the others share the rest in proportion and end in "…" when they are still too long
-        int ruimte = w - 12 - gat * (n - 1), som = 0, gekozenB = 0;
-        int[] breed = new int[n];
-        for (int i = 0; i < n; i++) {
-            breed[i] = font.width(Component.translatable(zl.getCompoundOrEmpty(i).getStringOr("naam", ""))) + 8;
-            som += breed[i];
-            if (i == zone) {
-                gekozenB = Math.min(breed[i], ruimte / 2);
-            }
+        int y0 = top + 21, onder = top + h - 6;
+        int lw = Math.max(108, Math.min(150, w * 27 / 100));
+        int lx = left + 6;
+        zoneLijst(g, mx, my, lx, y0, lw, onder);
+        int rx = lx + lw + 5, rr = left + w - 6;
+        int pctW = 48;
+        categorieTabs(g, mx, my, rx, y0, rr - pctW - 4 - rx);
+        procent(g, rr - pctW, y0, pctW);
+        // the open page
+        int bt = y0 + 19;
+        g.fill(rx - 1, bt - 1, rr + 1, onder + 1, 0xFFE7B9CF);
+        g.fill(rx, bt, rr, onder, PAPIER);
+        g.fill(rx, onder - 2, rr, onder, PAPIER_RAND);
+        g.fill(rr - 16, bt, rr - 10, bt + 14, LINT);   // a ribbon bookmark
+        g.fill(rr - 16, bt + 14, rr - 13, bt + 17, LINT);
+        g.fill(rr - 13, bt + 14, rr - 10, bt + 17, LINT);
+        int y = kop(g, rx + 7, bt + 5, rr - rx - 34);
+        rechterPagina(g, mx, my, rx + 7, y + 3, rr - rx - 14 - 8, onder - 4);
+    }
+
+    /** The zone list on the left, with group headers, locks, placeholders and (when it doesn't fit) pages. */
+    private void zoneLijst(GuiGraphicsExtractor g, int mx, int my, int x, int y, int lw, int onder) {
+        g.fill(x - 1, y - 1, x + lw + 1, onder + 1, 0xFFE7B9CF);
+        g.fill(x, y, x + lw, onder, 0xFFFFF0F7);
+        List<BoekIndeling.Rij> rijen = rijen();
+        int ruimte = onder - y - 4;
+        int per = Math.max(4, ruimte / RIJ_H);
+        boolean paginas = rijen.size() * RIJ_H > ruimte;
+        if (paginas) {
+            per = Math.max(4, (ruimte - 14) / RIJ_H);
         }
-        if (som > ruimte) {
-            int rest = Math.max(1, som - breed[Math.min(zone, n - 1)]), over = ruimte - gekozenB;
-            for (int i = 0; i < n; i++) {
-                breed[i] = i == zone ? gekozenB : Math.max(20, breed[i] * over / rest);
+        int aantal = Paginas.aantal(rijen.size(), per);
+        zonePagina = Paginas.klem(zonePagina, rijen.size(), per);
+        int ry = y + 3;
+        ListTag zl = zones();
+        for (int r = Paginas.eerste(zonePagina, per); r < Paginas.eind(zonePagina, rijen.size(), per); r++) {
+            BoekIndeling.Rij rij = rijen.get(r);
+            if (rij.soort() == BoekIndeling.KOP) {
+                klein(g, Component.translatable("vadsrijk.voltooiing.groep." + rij.groep()).withStyle(ChatFormatting.BOLD).getVisualOrderText(),
+                        x + 4, ry + 3, LINT);
+                g.fill(x + 4, ry + KOP_H - 1, x + lw - 4, ry + KOP_H, LINT_ZACHT);
+                ry += RIJ_H;
+                continue;
             }
-        } else {
-            for (int i = 0; i < n; i++) {
-                breed[i] += (ruimte - som) / n;
+            boolean plaats = rij.soort() == BoekIndeling.PLAATS;
+            CompoundTag zt = plaats ? new CompoundTag() : zl.getCompoundOrEmpty(rij.index());
+            boolean dicht = plaats || zt.getBooleanOr("dicht", false), sel = !plaats && rij.index() == zone;
+            boolean hover = binnen(mx, my, x + 1, ry, lw - 2, RIJ_H);
+            if (sel || (hover && !plaats)) {
+                g.fill(x + 1, ry, x + lw - 1, ry + RIJ_H, sel ? LINT_ZACHT : 0xFFFFE2F0);
             }
-        }
-        int bx = left + 6;
-        for (int i = 0; i < n; i++) {
-            CompoundTag zt = zl.getCompoundOrEmpty(i);
-            Component naam = Component.translatable(zt.getStringOr("naam", ""));
-            int bwElk = breed[i];
-            boolean sel = i == zone, hover = binnen(mx, my, bx, rij, bwElk, 14);
-            g.fill(bx, rij, bx + bwElk, rij + 14, sel ? 0xFFFF7FC0 : hover ? 0xFFFFB0D8 : 0xFFFFC8E4);
-            int k = zt.getIntOr("k", 0), t = zt.getIntOr("t", 0), pct = t == 0 ? 100 : (int) Math.floor(k * 100.0 / t);
-            var label = nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, naam, bwElk - 6);
-            g.text(font, label, bx + (bwElk - font.width(label)) / 2, rij + 3, sel ? WIT : TEKST, false);
+            if (sel) {
+                g.fill(x + 1, ry, x + 3, ry + RIJ_H, LINT);
+            }
+            // the zone number, the name, then the % (or a padlock)
+            String nrTekst = rij.nr() > 0 ? String.valueOf(rij.nr()) : "•";
+            klein(g, Component.literal(nrTekst).getVisualOrderText(), x + 6, ry + 3, dicht ? GRIJS : ZACHT);
+            int nx = x + 17;
+            int rechts = x + lw - 4;
+            if (dicht) {
+                slotje(g, rechts - 6, ry + 2, plaats ? GRIJS : ZACHT);
+                rechts -= 9;
+            } else {
+                String p = pct(zt) + "%";
+                int pb = (int) (font.width(p) * 0.75f);
+                klein(g, Component.literal(p).getVisualOrderText(), rechts - pb, ry + 3, pct(zt) >= 100 ? GOUD : ZACHT);
+                rechts -= pb + 3;
+            }
+            Component naam = plaats ? Component.literal("???") : Component.translatable(zt.getStringOr("naam", ""));
+            var label = nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, naam, Math.max(10, rechts - nx));
+            g.text(font, label, nx, ry + 2, plaats ? GRIJS : dicht ? 0xFF9A8094 : TEKST, false);
             if (hover) {
-                tip(mx, my, bx, rij, bwElk, 14, List.of(naam.copy().withStyle(ChatFormatting.BOLD), Component.translatable("vadsrijk.voltooiing.verkend", k, t)
-                        .append(" (" + pct + "%)").withStyle(ChatFormatting.GRAY)));
+                List<Component> tip = new ArrayList<>();
+                if (plaats) {
+                    tip.add(Component.translatable("vadsrijk.voltooiing.zone_nr", rij.nr()).withStyle(ChatFormatting.GRAY));
+                    tip.add(Component.translatable("vadsrijk.voltooiing.onbekend.tip").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
+                } else {
+                    tip.add(naam.copy().withStyle(ChatFormatting.BOLD));
+                    tip.add(Component.translatable("vadsrijk.voltooiing.verkend", zt.getIntOr("k", 0), zt.getIntOr("t", 0))
+                            .append(" (" + pct(zt) + "%)").withStyle(ChatFormatting.GRAY));
+                    if (dicht) {
+                        tip.add(Component.translatable("vadsrijk.voltooiing.dicht.tip").withStyle(ChatFormatting.GOLD));
+                    }
+                }
+                tip(mx, my, x + 1, ry, lw - 2, RIJ_H, tip);
             }
-            final int idx = i;
-            if (!sel) {
-                klikvlak(bx, rij, bwElk, 14, () -> {
+            if (!plaats && !sel) {
+                final int idx = rij.index();
+                klikvlak(x + 1, ry, lw - 2, RIJ_H, () -> {
                     zone = idx;
                     categorie = 0;
                     scroll = 0;
                 });
             }
-            bx += bwElk + gat;
+            ry += RIJ_H;
         }
-
-        // ---- the open book -----------------------------------------------------------------------------------------------------
-        int bl = left + 6, bt = top + 38, br = left + w - 6, bb = top + h - 6, mid = (bl + br) / 2;
-        g.fill(bl - 1, bt - 1, br + 1, bb + 1, 0xFFE7B9CF);
-        g.fill(bl, bt, mid - 2, bb, PAPIER);
-        g.fill(mid + 2, bt, br, bb, PAPIER);
-        g.fill(mid - 2, bt, mid + 2, bb, 0xFFE89CC4);   // the spine
-        g.fill(mid - 1, bt, mid, bb, 0xFFD078A8);
-        g.fill(bl, bb - 2, mid - 2, bb, PAPIER_RAND);
-        g.fill(mid + 2, bb - 2, br, bb, PAPIER_RAND);
-        // a ribbon bookmark hanging from the top of the right page
-        g.fill(br - 16, bt, br - 10, bt + 14, LINT);
-        g.fill(br - 16, bt + 14, br - 13, bt + 17, LINT);
-        g.fill(br - 13, bt + 14, br - 10, bt + 17, LINT);
-
-        linkerPagina(g, mx, my, bl + 7, bt + 6, mid - 2 - bl - 14, bb - 6);
-        rechterPagina(g, mx, my, mid + 9, bt + 6, br - mid - 2 - 14 - 10, bb - 6);
-
+        if (paginas) {
+            int py = onder - 13;
+            g.centeredText(font, (zonePagina + 1) + "/" + aantal, x + lw / 2, py + 2, ZACHT);
+            knop(g, mx, my, x + 3, py, 14, 11, Component.literal("<"), zonePagina > 0, () -> zonePagina--);
+            knop(g, mx, my, x + lw - 17, py, 14, 11, Component.literal(">"), zonePagina < aantal - 1, () -> zonePagina++);
+        }
     }
 
-    private void linkerPagina(GuiGraphicsExtractor g, int mx, int my, int x, int y, int pw, int onder) {
-        CompoundTag zt = z();
-        int k = zt.getIntOr("k", 0), t = zt.getIntOr("t", 0), pct = t == 0 ? 100 : (int) Math.floor(k * 100.0 / t);
-        // big percentage + zone name
-        String p = pct + "%";
+    /** A little padlock (closed zones). */
+    private static void slotje(GuiGraphicsExtractor g, int x, int y, int kleur) {
+        g.fill(x + 1, y, x + 5, y + 1, kleur);
+        g.fill(x + 1, y, x + 2, y + 4, kleur);
+        g.fill(x + 4, y, x + 5, y + 4, kleur);
+        g.fill(x, y + 3, x + 6, y + 8, kleur);
+        g.fill(x + 2, y + 5, x + 4, y + 6, PAPIER);
+    }
+
+    /** The category tabs of the chosen zone along the top (icon, short name, a progress line). */
+    private void categorieTabs(GuiGraphicsExtractor g, int mx, int my, int x, int y, int bw) {
+        ListTag cl = cats();
+        categorie = Math.min(categorie, Math.max(0, cl.size() - 1));
+        int n = Math.max(1, cl.size()), gat = 2;
+        int tw = Math.max(22, (bw - gat * (n - 1)) / n);
+        int tx = x;
+        for (int i = 0; i < cl.size(); i++) {
+            CompoundTag c = cl.getCompoundOrEmpty(i);
+            int ck = c.getIntOr("k", 0), ct = c.getIntOr("t", 0);
+            boolean sel = i == categorie, hover = binnen(mx, my, tx, y, tw, 17), vol = ck >= ct, later = c.getBooleanOr("later", false);
+            g.fill(tx, y, tx + tw, y + 17, sel ? 0xFFFF7FC0 : hover ? 0xFFFFB0D8 : 0xFFFFC8E4);
+            g.pose().pushMatrix();
+            g.pose().translate(tx + 3, y + 3);
+            g.pose().scale(0.6875f, 0.6875f);
+            g.item(icoon(c.getStringOr("icoon", "")), 0, 0);
+            g.pose().popMatrix();
+            Component cnaam = Component.translatable(c.getStringOr("naam", ""));
+            int over = tw - 19;
+            if (over > 10) {
+                var label = nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, cnaam, over);
+                g.text(font, label, tx + 16, y + 3, sel ? WIT : vol ? GROEN : later ? ZACHT : TEKST, false);
+            }
+            // a progress line along the bottom of the tab
+            int v = ct == 0 ? tw - 2 : Math.round((tw - 2) * Math.min(1f, ck / (float) ct));
+            g.fill(tx + 1, y + 14, tx + tw - 1, y + 15, 0x40FFFFFF);
+            if (v > 0) {
+                g.fill(tx + 1, y + 14, tx + 1 + v, y + 15, vol ? 0xFFF0B800 : 0xFFD0307E);
+            }
+            if (hover) {
+                List<Component> tip = new ArrayList<>();
+                tip.add(cnaam.copy().withStyle(ChatFormatting.BOLD));
+                tip.add(Component.literal(ck + "/" + ct).withStyle(vol ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+                if (later) {
+                    tip.add(Component.translatable("vadsrijk.voltooiing.later.tip").withStyle(ChatFormatting.GRAY));
+                }
+                tip(mx, my, tx, y, tw, 17, tip);
+            }
+            final int idx = i;
+            if (!sel) {
+                klikvlak(tx, y, tw, 17, () -> {
+                    categorie = idx;
+                    scroll = 0;
+                });
+            }
+            tx += tw + gat;
+        }
+    }
+
+    /** The zone's percentage, top right. */
+    private void procent(GuiGraphicsExtractor g, int x, int y, int bw) {
+        int p = pct(z());
+        g.fill(x, y, x + bw, y + 17, p >= 100 ? 0xFFFFE9A8 : 0xFFFFF0F7);
+        g.fill(x, y + 15, x + bw, y + 17, p >= 100 ? GOUD : LINT);
+        String s = p + "%";
         g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        g.pose().scale(2f, 2f);
-        g.text(font, p, 0, 0, pct >= 100 ? GOUD : LINT, false);
+        g.pose().translate(x + bw / 2f - font.width(s) * 0.75f, y + 2);
+        g.pose().scale(1.5f, 1.5f);
+        g.text(font, s, 0, 0, p >= 100 ? GOUD : LINT, false);
         g.pose().popMatrix();
-        int nx = x + font.width(p) * 2 + 6;
-        g.text(font, Component.translatable(zt.getStringOr("naam", "")).withStyle(ChatFormatting.BOLD), nx, y, TEKST, false);
-        g.text(font, Component.translatable("vadsrijk.voltooiing.verkend", k, t), nx, y + 9, ZACHT, false);
-        y += 21;
-        balk(g, x, y, pw, 5, t == 0 ? 1 : k / (float) t, pct >= 100);
+    }
+
+    /** The page's header: zone name, explored count, the bar (with the gate marker), the reward line. Returns the y below it. */
+    private int kop(GuiGraphicsExtractor g, int x, int y, int pw) {
+        CompoundTag zt = z();
+        int k = zt.getIntOr("k", 0), t = zt.getIntOr("t", 0), p = pct(zt);
+        Component naam = Component.translatable(zt.getStringOr("naam", "")).withStyle(ChatFormatting.BOLD);
+        g.text(font, naam, x, y, TEKST, false);
+        klein(g, Component.translatable("vadsrijk.voltooiing.verkend", k, t).getVisualOrderText(), x + font.width(naam) + 6, y + 1, ZACHT);
+        y += 10;
+        if (zt.getBooleanOr("dicht", false)) {
+            klein(g, Component.translatable("vadsrijk.voltooiing.dicht").getVisualOrderText(), x, y, GOUD);
+            y += 8;
+        }
+        balk(g, x, y, pw, 4, t == 0 ? 1 : k / (float) t, p >= 100);
         int eis = zt.getIntOr("eis", 0);
         if (eis > 0 && eis < 100) {   // 1.10.2: the marker of the per-player zone gate ("needed for the next zone")
-            int mx75 = x + Math.round(pw * eis / 100f);
-            g.fill(mx75 - 1, y - 2, mx75 + 1, y + 7, pct >= eis ? GROEN : GOUD);
-            y += 9;
-            klein(g, Component.translatable("vadsrijk.voltooiing.nodig", eis).getVisualOrderText(), x, y, pct >= eis ? GROEN : GOUD);
+            int m = x + Math.round(pw * eis / 100f);
+            g.fill(m - 1, y - 2, m + 1, y + 6, p >= eis ? GROEN : GOUD);
+            y += 6;
+            klein(g, Component.translatable("vadsrijk.voltooiing.nodig", eis).getVisualOrderText(), x, y, p >= eis ? GROEN : GOUD);
             y += 2;
         }
-        y += 9;
-        // the reward line
+        y += 7;
         Component beloning = zt.getBooleanOr("beloond", false)
                 ? Component.translatable("vadsrijk.voltooiing.beloning.behaald", titel(zt))
                 : Component.translatable("vadsrijk.voltooiing.beloning.nog", titel(zt), munten(zt.getLongOr("beloning", 0)));
@@ -193,48 +322,8 @@ public class BoekScherm extends EcoScherm {
             klein(g, line, x, y, zt.getBooleanOr("beloond", false) ? GROEN : GOUD);
             y += 7;
         }
-        y += 4;
-        // the categories
-        ListTag cl = cats();
-        categorie = Math.min(categorie, Math.max(0, cl.size() - 1));
-        // 1.10.27: the rows get lower when the page is short (the last categories fell off the page in the smallest frame)
-        final int RIJ = Math.max(10, Math.min(BoekScherm.RIJ, (onder - y) / Math.max(1, cl.size())));
-        for (int i = 0; i < cl.size() && y + RIJ <= onder; i++) {
-            CompoundTag c = cl.getCompoundOrEmpty(i);
-            int ck = c.getIntOr("k", 0), ct = c.getIntOr("t", 0);
-            boolean sel = i == categorie, hover = binnen(mx, my, x - 2, y, pw + 4, RIJ), vol = ck >= ct;
-            if (sel || hover) {
-                g.fill(x - 2, y, x + pw + 2, y + RIJ, sel ? LINT_ZACHT : 0xFFFFEAF4);
-            }
-            if (sel) {
-                g.fill(x - 2, y, x, y + RIJ, LINT);
-            }
-            g.pose().pushMatrix();
-            g.pose().translate(x + 1, y + (RIJ - 11) / 2);
-            g.pose().scale(0.6875f, 0.6875f);
-            g.item(icoon(c.getStringOr("icoon", "")), 0, 0);
-            g.pose().popMatrix();
-            boolean later = c.getBooleanOr("later", false);   // (J-INT: e.g. mounts before zone 3: not counted)
-            Component cnaam = Component.translatable(c.getStringOr("naam", ""));
-            if (later) {
-                cnaam = Component.translatable("vadsrijk.voltooiing.cat.later", cnaam);
-                if (hover) {
-                    tip(mx, my, x - 2, y, pw + 4, RIJ, List.of(Component.translatable("vadsrijk.voltooiing.later.tip").withStyle(ChatFormatting.GRAY)));
-                }
-            }
-            int ty = y + (RIJ - 8) / 2 + 1;
-            g.text(font, cnaam, x + 15, ty, vol ? GROEN : later ? ZACHT : TEKST, false);
-            String teller = ck + "/" + ct;
-            int tx = x + pw - 34 - font.width(teller);
-            g.text(font, teller, tx, ty, vol ? GROEN : ZACHT, false);
-            balk(g, x + pw - 30, ty + 2, 30, 3, ct == 0 ? 1 : ck / (float) ct, vol);
-            final int idx = i;
-            klikvlak(x - 2, y, pw + 4, RIJ, () -> {
-                categorie = idx;
-                scroll = 0;
-            });
-            y += RIJ;
-        }
+        g.fill(x, y + 2, x + pw, y + 3, LINT_ZACHT);
+        return y + 4;
     }
 
     private void rechterPagina(GuiGraphicsExtractor g, int mx, int my, int x, int y, int pw, int onder) {

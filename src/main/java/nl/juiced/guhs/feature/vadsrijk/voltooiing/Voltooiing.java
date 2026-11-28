@@ -379,6 +379,11 @@ public final class Voltooiing {
             zt.putLong("beloning", z.beloning());
             zt.putBoolean("beloond", beloond(p, z.id()));
             zt.putInt("eis", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.boek());   // 1.10.2: the % the next zone needs (0 = none)
+            int nr = BoekIndeling.nr(z.id());   // round 3: the zone list groups by number and greys out the zones still closed
+            zt.putInt("nr", nr);
+            if (nr > 1 && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, nr)) {
+                zt.putBoolean("dicht", true);
+            }
             ListTag cl = new ListTag();
             int k = 0, t = 0;
             for (Categorie c : categorieen(z)) {
