@@ -128,7 +128,7 @@ public class GrauweNevelGameTests {
             helper.assertTrue(GrauweNevel.diepte(p.getX(), p.getZ()) > 4 && Barrieres.vrij(p.getX(), 70, p.getZ()),
                     "put on playable ground: " + p.position());
             // 5. the closed paradise: pushed back out of the west tunnel
-            Barrieres.zetLaatstVrij(p, new Vec3(4440.5, 66, -1398.5));
+            Barrieres.zetLaatstVrij(p, new Vec3(4452.5, 66, -1398.5));   // (within 24 blocks: a push, not a put-back)
             p.snapTo(4470.5, 66, -1398.5);
             p.setDeltaMovement(0.3, 0, 0);
             if (GrauweNevel.paradijsDicht(p.getX(), p.getY(), p.getZ())) {
