@@ -44,6 +44,16 @@ public class VadsrijkWebGameTests {
         }
         helper.assertTrue(t.getStringOr("gezien", "").matches("\\d{4}-\\d{2}-\\d{2}"), "last seen is a date only");
         helper.assertTrue(t.getIntOr("lv", 0) >= 1, "the snapshot has a level");
+        // 1.11 wiki: craft levels, zone access and the craft steps of the next zone gate (the Ambachten page's "Aanbevolen voor jou")
+        JsonObject prof = WebExport.profiel(t);
+        helper.assertTrue(prof.has("ambacht"), "the profile has the craft levels");
+        for (String a : new String[] {"verzamelen", "vissen", "smeden", "koken"}) {
+            helper.assertTrue(prof.getAsJsonObject("ambacht").has(a) && prof.getAsJsonObject("ambacht").getAsJsonObject(a).get("lv").getAsInt() >= 1,
+                    "the profile has craft " + a);
+        }
+        helper.assertTrue(prof.get("zone_toegang").getAsInt() >= 1 && prof.get("zone_hoogste").getAsInt() >= 1, "the profile has the zone access");
+        helper.assertTrue(prof.has("ambacht_stappen") && prof.getAsJsonObject("ambacht_stappen").get("alle").getAsInt() >= 0, "the profile has the craft steps");
+        helper.assertTrue(prof.get("ambacht_cap").getAsInt() >= 60, "the profile has the craft cap");
         // status + world build without a crash (also without the Vadsrijk dimension)
         JsonObject s = WebExport.status(helper.getLevel().getServer());
         helper.assertTrue(s.has("online") && s.has("aantal"), "status.json has online + count");

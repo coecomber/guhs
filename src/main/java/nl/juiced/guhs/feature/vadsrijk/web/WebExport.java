@@ -74,7 +74,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Contracten;
  *   <li>{@code spelers/<naam>.json} + {@code spelers/index.json} (with the hiscores): every player's public profile.</li>
  * </ul>
  * <b>Privacy (user decision W1):</b> everything is public, but the export is an ALLOWLIST ({@link #snapshot}): never an IP, never a
- * position of a player, never chat, coins or trades; "last seen" is a date only.
+ * position of a player, never chat, coins or trades; "last seen" is a date only. 1.11 wiki: + the craft levels/xp, zone access
+ * (highest entered, may enter now) and the craft steps for the next zone gate ({@link #ambacht}).
  * <p><b>Threads:</b> the data is copied on the server thread into plain JSON objects; serialising and writing happen on one
  * background thread, each file atomically (write {@code .tmp}, then move/rename).
  * <p><b>Config:</b> {@code config/guhs-vadsrijk-web.properties}, written with the defaults on the first start: {@code aan=false}
@@ -286,11 +287,48 @@ public final class WebExport {
             gear(gear, s.name().toLowerCase(Locale.ROOT), st == null || st.isEmpty() ? null : Rollen.van(st));
         }
         t.put("gear", gear);
+        ambacht(p, t);   // 1.11 wiki: the Ambachten page's "Aanbevolen voor jou"
         t.putString("gezien", LocalDate.now(ZoneId.of("Europe/Amsterdam")).toString());   // a DAY, never a time or a place
         if (d.level() >= 50) {
             t.putLong("eerste_50", System.currentTimeMillis());   // (WebStats keeps the first one)
         }
         return t;
+    }
+
+    /**
+     * 1.11 wiki: the craft levels/xp, the zones (highest entered + where the player may go now: server gate and per-player gate)
+     * and the craft steps that the NEXT zone gate asks for. Game stats only.
+     */
+    static void ambacht(ServerPlayer p, CompoundTag t) {
+        CompoundTag a = new CompoundTag();
+        for (nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht am : nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht.values()) {
+            CompoundTag e = new CompoundTag();
+            e.putInt("lv", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.level(p, am));
+            e.putLong("xp", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtData.xp(p, am));
+            a.put(am.id, e);
+        }
+        t.put("ambacht", a);
+        t.putInt("ambacht_cap", nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtXp.CAP);
+        t.putInt("zone_hoogste", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.hoogste(p));
+        int open = Math.min(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE, nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open());
+        int toegang = 1;
+        for (int z = 2; z <= open; z++) {   // (only open zones: a closed one is closed for everybody)
+            if (nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, z)) {
+                break;
+            }
+            toegang = z;
+        }
+        t.putInt("zone_toegang", toegang);
+        int[] tel = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.telling(p, toegang);
+        CompoundTag st = new CompoundTag();
+        st.putInt("zone", toegang);
+        st.putInt("klaar", tel[0]);
+        st.putInt("alle", tel[1]);
+        nl.juiced.guhs.feature.vadsrijk.npc.Quest q = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.eersteOpen(p, toegang);
+        if (q != null) {
+            st.putString("open", q.id());
+        }
+        t.put("ambacht_stappen", st);
     }
 
     private static void gear(CompoundTag gear, String slot, @Nullable Uitrusting u) {
@@ -471,7 +509,7 @@ public final class WebExport {
         schrijf("hiscores/" + id + ".json", o);
     }
 
-    private static JsonObject profiel(CompoundTag t) {
+    static JsonObject profiel(CompoundTag t) {
         JsonObject o = new JsonObject();
         for (String k : List.of("naam", "uuid", "klasse", "titel", "gezien")) {
             o.addProperty(k, t.getStringOr(k, ""));
@@ -500,6 +538,31 @@ public final class WebExport {
             gear.add(slot, j);
         }
         o.add("gear", gear);
+        if (t.contains("ambacht")) {   // 1.11 wiki (older snapshots: left out)
+            JsonObject am = new JsonObject();
+            CompoundTag a = t.getCompoundOrEmpty("ambacht");
+            for (String k : a.keySet()) {
+                CompoundTag e = a.getCompoundOrEmpty(k);
+                JsonObject j = new JsonObject();
+                j.addProperty("lv", e.getIntOr("lv", 1));
+                j.addProperty("xp", e.getLongOr("xp", 0L));
+                am.add(k, j);
+            }
+            o.add("ambacht", am);
+            o.addProperty("ambacht_cap", t.getIntOr("ambacht_cap", 0));
+            o.addProperty("zone_hoogste", t.getIntOr("zone_hoogste", 1));
+            o.addProperty("zone_toegang", t.getIntOr("zone_toegang", 1));
+            CompoundTag st = t.getCompoundOrEmpty("ambacht_stappen");
+            JsonObject sj = new JsonObject();
+            sj.addProperty("zone", st.getIntOr("zone", 1));
+            sj.addProperty("klaar", st.getIntOr("klaar", 0));
+            sj.addProperty("alle", st.getIntOr("alle", 0));
+            String open = st.getStringOr("open", "");
+            if (!open.isEmpty()) {
+                sj.addProperty("open", open);
+            }
+            o.add("ambacht_stappen", sj);
+        }
         long e50 = t.getLongOr("eerste_50", 0L);
         if (e50 > 0) {
             o.addProperty("eerste_50", LocalDateTime.ofInstant(Instant.ofEpochMilli(e50), ZoneId.of("Europe/Amsterdam")).toLocalDate().toString());
