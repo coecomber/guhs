@@ -44,7 +44,9 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             // T-Z5VERHAAL: zone 5 (tools/features/vadsrijk_t_z5verhaal.py GIDS)
             "z5_hoogvads", "z5_speuren", "z5_soepkeuken", "z5_ambachten", "z5_reizen",
             // U-Z6VERHAAL: zone 6 (tools/features/vadsrijk_u_z6verhaal.py GIDS)
-            "z6_zijdeland", "z6_bakens", "z6_rijdieren", "z6_steden", "z6_toren"};
+            "z6_zijdeland", "z6_bakens", "z6_rijdieren", "z6_steden", "z6_toren",
+            // Z7-verhaal: zone 7 (tools/features/vadsrijk_u_z7verhaal.py GIDS)
+            "z7_vadswatt", "z7_wijken", "z7_rijdieren", "z7_reizen", "z7_steden", "z7_wijstoren"};
     private static final String[] TABS = {"quests", "geheimen", "wezens", "gids"};
 
     private CompoundTag data;
@@ -69,7 +71,11 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             default -> "";
         };
         if (tab == 3) {
+            boolean z7 = data.toString().contains("z7_");   // Z7-verhaal: zone 7's pages only once a zone-7 quest is in your log (no spoilers while it is closed)
             for (String g : GIDS) {
+                if (g.startsWith("z7_") && !z7) {
+                    continue;
+                }
                 CompoundTag t = new CompoundTag();
                 t.putString("Id", g);
                 l.add(t);
