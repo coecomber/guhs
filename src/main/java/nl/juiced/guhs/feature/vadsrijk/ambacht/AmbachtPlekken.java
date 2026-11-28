@@ -23,7 +23,12 @@ public final class AmbachtPlekken {
     public enum Zoek {
         GROND, STEEN, BOOM, WATER, BLOEM,
         /** U-AMBACHT2: coral diving (zone 4): a sea floor under 2-8 blocks of water (the diver reaches it, and comes up again). */
-        KORAAL
+        KORAAL,
+        /**
+         * Ronde 19 (zone 7 + no-man's-land): copper veins. Vadswatt has no bare rock outside its paved streets (real-tile audit): veins sit
+         * in real rock, in the Kopermijn hall's tuff floor, in crater dirt and gravel, or in a grassy hillside; never on a street or a roof.
+         */
+        KOPER
     }
 
     /**
@@ -292,6 +297,9 @@ public final class AmbachtPlekken {
     public static BlockPos plek(int zone, String id) {
         if (id.startsWith("grot_")) {
             return nl.juiced.guhs.feature.vadsrijk.grotten.Grotten.plek(id);   // U-GROTTEN: the cave spots (any zone)
+        }
+        if (id.startsWith("nl_")) {
+            return NiemandslandHaken.plek(id);   // Ronde 19: the no-man's-land spots between zones 6 and 7 (counting for zone 6 or 7)
         }
         return switch (zone) {
             case 1 -> WereldPlekken.plek(id);

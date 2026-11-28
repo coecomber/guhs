@@ -92,8 +92,8 @@ GROEPEN = {
     "z7_hout_wortelhoeve": "de stoomeiken bij de Wortelhoeve",
     "z7_hout_windpark": "de stoomeiken bij de Knabbelhoeve",
     "z7_hout_noordweg": "de stoomeiken langs de noordweg",
-    "z7_pluk_hoogkas": "de Hoogkas van Vadswatt",
-    "z7_pluk_bloemenhof": "de daktuintjes rond het Bloemenhof",
+    "z7_pluk_hoogkas": "de kruidentuin van de Knabbelhoeve",
+    "z7_pluk_bloemenhof": "de kruidenrand van de Wortelhoeve",
     "z7_pluk_pluishoeve": "de katoenvelden van de Pluishoeve",
     "z7_pluk_proeftuin": "de proeftuin van de Uitvindersacademie",
     "z7_vis_binnenhaven": "de Binnenhaven van Vadswatt",
@@ -104,6 +104,19 @@ GROEPEN = {
     "z7_korf_daktuinen": "de daktuinen rond de Bloementoren",
     "z7_korf_molens": "de bloemenwei bij de Knabbelhoeve",
 }
+# Ronde 19: the no-man's-land groups between zones 6 and 7 (NiemandslandHaken; they count for the nearest zone)
+GROEPEN.update({
+    "nl_vis_vissersplek": "het vissersplekje aan De Vadsstroom",
+    "nl_vis_brug": "De Vadsstroom onder de grote brug",
+    "nl_vis_rivierbocht": "de brede bocht van De Vadsstroom, west van de brug",
+    "nl_vis_kar": "De Vadsstroom bij de omgevallen kar",
+    "nl_pluk_bloemenweide": "de bloemenweide in het niemandsland",
+    "nl_pluk_uitkijk": "de wei rond de vervallen uitkijktoren",
+    "nl_hout_bosrand": "de eerste bomen voor de velden van Vadswatt",
+    "nl_mijn_steenheuvel": "de heuvel rond de vervallen uitkijktoren",
+    "nl_korf_bloemenweide": "de bijenkorf in de bloemenweide",
+    "nl_korf_uitkijk": "de bloemen rond de vervallen uitkijktoren",
+})
 for _id, _nl in GROEPEN.items():
     t(S + "groep." + _id, _nl)
 

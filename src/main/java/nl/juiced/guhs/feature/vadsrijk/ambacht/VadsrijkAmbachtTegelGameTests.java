@@ -1,0 +1,164 @@
+package nl.juiced.guhs.feature.vadsrijk.ambacht;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtPlekken.Groep;
+import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtPlekken.Zoek;
+import nl.juiced.guhs.feature.vadsrijk.ambacht.PlekWereld.Spot;
+import nl.juiced.guhs.feature.vadsrijk.kern.wereld.TegelBlokken;
+import nl.juiced.guhs.feature.vadsrijk.npc.NpcDef;
+import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
+import nl.juiced.guhs.gametest.GuhTest;
+
+/**
+ * Ronde 19 audit (user: "checken of de resources wel echt spawnen"): every zone-7 and no-man's-land gathering / fishing / bee group
+ * is scanned on the REAL map tiles (copied far away in the test world, like {@code hoogvadsVisplekkenHebbenWater}): it must find its
+ * spots, fishing spots in still water with a shore, ore on real rock, herbs on real soil, wood beside a real trunk, hives near
+ * flowers. Plus the Vadswatt teachers (exist, stand on real floor, one workshop option each) and the T7 xp pace.
+ * Run: {@code runGameTestServer -Pgt=VadsrijkAmbachtTegel}.
+ */
+public class VadsrijkAmbachtTegelGameTests {
+    private static final String BATCH = "vadsrijk_ambacht_tegel";
+
+    /** Copies the map tiles round {@code a} (radius r, y -30..+20) to {@code naar}; returns the placed positions. */
+    private static List<BlockPos> kopieer(ServerLevel sl, TegelBlokken tegels, BlockPos a, BlockPos naar, int r) {
+        BlockPos d = naar.subtract(a);
+        List<BlockPos> gezet = new ArrayList<>();
+        for (int x = a.getX() - r; x <= a.getX() + r; x++) {
+            for (int z = a.getZ() - r; z <= a.getZ() + r; z++) {
+                sl.getChunk(new BlockPos(x, 0, z).offset(d));
+                for (int y = a.getY() - 31; y <= a.getY() + 22; y++) {
+                    BlockPos p = new BlockPos(x, y, z), q = p.offset(d);
+                    BlockState s = tegels.staat(p);
+                    if (!s.isAir()) {
+                        sl.setBlock(q, s, 2 | 16);
+                        gezet.add(q);
+                    } else if (!sl.getBlockState(q).isAir()) {
+                        sl.setBlock(q, Blocks.AIR.defaultBlockState(), 2 | 16);
+                    }
+                }
+            }
+        }
+        return gezet;
+    }
+
+    /** Is a found position "the real thing" for its group kind? */
+    private static boolean echt(ServerLevel sl, Groep g, BlockPos q) {
+        BlockState onder = sl.getBlockState(q.below());
+        return switch (g.zoek()) {
+            case WATER -> Grondstoffen.magHier(sl, NodeSoort.VIS, q);
+            case STEEN -> PlekWereld.steen(onder);
+            case KOPER -> PlekWereld.koperGrond(onder);
+            case GROND -> PlekWereld.grond(onder);
+            case BOOM -> PlekWereld.stamBij(sl, q);
+            case BLOEM -> !PlekWereld.bloemenBij(sl, q, 6).isEmpty();
+            default -> true;
+        };
+    }
+
+    private static void controleer(GameTestHelper helper, java.util.function.Predicate<Groep> welke, int startNr, String wat) {
+        ServerLevel sl = helper.getLevel();
+        TegelBlokken tegels = new TegelBlokken(sl);
+        List<String> fout = new ArrayList<>();
+        StringBuilder log = new StringBuilder(wat + ":");
+        int nr = startNr, n = 0;
+        for (Groep g : List.copyOf(AmbachtPlekken.GROEPEN)) {
+            if (!welke.test(g)) {
+                continue;
+            }
+            n++;
+            BlockPos a = g.anker();
+            if (a == null || !tegels.heeftTegel(a)) {
+                fout.add(g.id() + ": anchor " + a + " not on the map tiles");
+                continue;
+            }
+            BlockPos naar = new BlockPos(61016 + 220 * nr++, a.getY(), 61016);
+            List<BlockPos> gezet = kopieer(sl, tegels, a, naar, g.straal() + 4);
+            List<Spot> l = PlekWereld.scan(sl, naar, g);
+            int pos = 0, echt = 0;
+            boolean binnen = true;
+            for (Spot s : l) {
+                for (BlockPos q : s.posities()) {
+                    pos++;
+                    echt += echt(sl, g, q) ? 1 : 0;
+                    double dx = q.getX() - naar.getX(), dz = q.getZ() - naar.getZ();   // (horizontal: spots may lie 30 below / 20 above)
+                    binnen &= dx * dx + dz * dz <= (g.straal() + 1.5) * (g.straal() + 1.5);
+                }
+            }
+            for (BlockPos q : gezet) {
+                sl.setBlock(q, Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+            int minSpots = g.soort() == NodeSoort.KORF ? 1 : Math.max(1, (g.aantal() + 1) / 2);
+            boolean ok = l.size() >= minSpots && binnen && (g.zoek() == Zoek.WATER ? echt == pos : echt * 2 >= pos);
+            log.append(String.format(java.util.Locale.ROOT, " %s %d/%d spots %d/%d real;", g.id(), l.size(), g.aantal(), echt, pos));
+            if (!ok) {
+                fout.add(g.id() + " at " + a.toShortString() + " r" + g.straal() + ": " + l.size() + "/" + g.aantal() + " spots, " + echt + "/" + pos
+                        + " positions on the real thing" + (binnen ? "" : ", outside the radius"));
+            }
+        }
+        org.slf4j.LoggerFactory.getLogger("guhs").info("[ambacht-tegel] {}", log);
+        helper.assertTrue(n > 0, wat + ": no groups");
+        helper.assertTrue(fout.isEmpty(), wat + ": " + fout);
+    }
+
+    /** Every zone-7 group finds its spots on the real Vadswatt tiles. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 1200)
+    public static void zone7PlekkenOpEchteTegels(GameTestHelper helper) {
+        controleer(helper, g -> g.zone() == 7 && g.id().startsWith("z7_"), 0, "zone 7");
+        helper.succeed();
+    }
+
+    /** Every no-man's-land group (between zones 6 and 7) finds its spots on the real tiles and counts for zone 6 or 7. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 1200)
+    public static void niemandslandPlekkenOpEchteTegels(GameTestHelper helper) {
+        for (NiemandslandHaken.Plek p : NiemandslandHaken.GROEPEN) {
+            Groep g = AmbachtPlekken.groep(p.id());
+            helper.assertTrue(g != null && (g.zone() == 6 || g.zone() == 7) && g.tier() == g.zone() && g.anker() != null, p.id() + ": registered for zone 6/7");
+        }
+        for (String k : NiemandslandHaken.KORVEN.keySet()) {
+            Groep g = AmbachtPlekken.groep(k);
+            helper.assertTrue(g != null && g.soort() == NodeSoort.KORF && Materialen.ALLE.get(g.honing()).tier() == g.zone(), k + ": the zone's honey");
+        }
+        controleer(helper, g -> g.id().startsWith("nl_"), 40, "niemandsland");
+        helper.succeed();
+    }
+
+    /** The Vadswatt teachers exist, stand on real floor in the town tiles, and each has exactly one workshop/book option. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void vadswattLeermeesters(GameTestHelper helper) {
+        TegelBlokken tegels = new TegelBlokken(helper.getLevel());
+        for (String npc : List.of("z7_leermeester_smeden", "z7_leermeester_naaien", "z7_leermeester_koken", "z7_leermeester_brouwen", "z7_leermeester_imkeren")) {
+            NpcDef d = Npcs.van(npc);
+            helper.assertTrue(d != null, npc + " exists");
+            BlockPos p = d.plek();
+            helper.assertTrue(tegels.heeftTegel(p), npc + " on the map tiles");
+            boolean vloer = false;
+            for (int dy = -2; dy <= 2 && !vloer; dy++) {   // (the guh is placed on the floor near its spot)
+                BlockPos q = p.above(dy);
+                vloer = !tegels.staat(q.below()).isAir() && tegels.staat(q).getCollisionShape(helper.getLevel(), q).isEmpty()
+                        && tegels.staat(q.above()).getCollisionShape(helper.getLevel(), q.above()).isEmpty();
+            }
+            helper.assertTrue(vloer, npc + " at " + p.toShortString() + " stands on a floor with head room");
+            helper.assertTrue(QuestMotor.EXTRA.getOrDefault(npc, List.of()).size() == 1, npc + ": exactly one workshop/book option");
+        }
+        helper.succeed();
+    }
+
+    /** T7 xp pace: a mid-T7 level takes about as many harvests as a mid-T6 level (within 15 %), and T7 crafting pays more than T6. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void t7XpTempo(GameTestHelper helper) {
+        double t6 = AmbachtXp.xpVoor(52) / (double) AmbachtXp.VERZAMEL[6], t7 = AmbachtXp.xpVoor(63) / (double) AmbachtXp.VERZAMEL[7];
+        helper.assertTrue(Math.abs(t7 / t6 - 1) < 0.15, "harvests per level: T6 " + t6 + ", T7 " + t7);
+        long t7Band = AmbachtXp.totaalVoor(70) - AmbachtXp.totaalVoor(56), t6Band = AmbachtXp.totaalVoor(56) - AmbachtXp.totaalVoor(48);
+        double acties7 = t7Band / (double) AmbachtXp.VERZAMEL[7], acties6 = t6Band / (double) AmbachtXp.VERZAMEL[6];
+        helper.assertTrue(acties7 > acties6 && acties7 < acties6 * 2.5, "the T7 band (14 levels) " + acties7 + " harvests vs T6 (8 levels) " + acties6);
+        helper.succeed();
+    }
+}

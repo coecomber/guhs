@@ -305,7 +305,8 @@ public final class PlekWereld extends SavedData {
      * 1.10.14: groups inside a small closed room whose anchor is the free block above its floor. The normal top-down scan found the
      * roof of the secret IJsgrot (zone 2) and a sealed hollow under its floor: on live none of its 12 positions could be reached.
      */
-    public static final Set<String> BINNEN = Set.of("z2_mijn_ijsgrot");
+    public static final Set<String> BINNEN = Set.of("z2_mijn_ijsgrot",
+            "z7_mijn_kopermijn");   // Ronde 19: the Kopermijn hall under a hill (top-down found the grass on the hill above it)
 
     /** 1.10.14: a room spot: floor - 1 .. floor + 1 around the anchor height, and only where a player can walk from the anchor. */
     @Nullable
@@ -399,6 +400,7 @@ public final class PlekWereld extends SavedData {
             }
             boolean ok = switch (zoek) {
                 case STEEN -> streng ? steen(onder) : natuur(onder);
+                case KOPER -> streng ? koperGrond(onder) : natuur(onder);   // Ronde 19
                 case GROND, BLOEM -> streng ? grond(onder) : natuur(onder);
                 case BOOM -> los ? strand(onder) : (streng ? grond(onder) : natuur(onder)) && stamBij(l, m);
                 default -> false;
@@ -458,6 +460,11 @@ public final class PlekWereld extends SavedData {
                 || b == Blocks.PACKED_ICE || b == Blocks.BLUE_ICE || b == Blocks.COBBLED_DEEPSLATE || b == Blocks.TERRACOTTA;
     }
 
+    /** Ronde 19: copper-vein ground (Zoek.KOPER): rock, the mine hall's tuff, crater dirt / gravel, or natural soil of a hillside. */
+    static boolean koperGrond(BlockState s) {
+        return steen(s) || grond(s) || s.is(Blocks.TUFF_BRICKS) || s.is(Blocks.POLISHED_TUFF) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GRAVEL);
+    }
+
     /** Any natural solid floor: not a path, not a building (planks, slabs, stairs, wool, glass...), not leaves. */
     static boolean natuur(BlockState s) {
         return !PAD.contains(s.getBlock()) && !s.is(BlockTags.PLANKS) && !s.is(BlockTags.SLABS) && !s.is(BlockTags.STAIRS) && !s.is(BlockTags.WOOL)
@@ -465,7 +472,7 @@ public final class PlekWereld extends SavedData {
                 && !s.is(BlockTags.TERRACOTTA) && !s.is(BlockTags.DOORS) && !s.is(BlockTags.TRAPDOORS) && !s.isAir();
     }
 
-    private static boolean stamBij(Level l, BlockPos p) {
+    static boolean stamBij(Level l, BlockPos p) {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 if (Math.abs(dx) + Math.abs(dz) == 0) {
