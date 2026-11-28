@@ -3,6 +3,23 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.10.31 — Minecraft 26.1.2
+
+- **Kapitein Roquefort, fase 3 (owner: "veel te kort, ik ga direct dood, geheel onduidelijk"):** the sinking telegraph is 10 s (`ZINK_TICKS = 200`, was 120), the fase-3 card stays for the whole telegraph, the overlay line counts down every second, and a pink `Vfx.zuil` stands on the wreck for the rest of the fight. Hits count from the moment the deck sank: the first about a second later, the first two 15 %, then 30 %. The red deck circle no longer covers the wreck (it lies 3 blocks down in a pit beside the deck: `roquefort_wrak` = 1686,221,-805, arena 1692,224,-821), the hull rim counts as on the wreck, and from the sinking on the whole wreck counts as the fight (35 of its 105 floor cells lay outside the arena disc). New `VadsrijkZ3RoquefortGameTests` on the real tiles.
+
+## 1.10.30 — Minecraft 26.1.2
+
+- **Knapzak bigger (owner request):** 7 tabs instead of 5 (`Knapzak.MAX_TABS`), 3 free for every character instead of 1 (`GRATIS`), and every slot holds ten normal stacks (640 / 160; unstackables stay 1). A big stack is saved as several vanilla entries with the same slot (the item codec's 99 limit), so old saves load unchanged and a rollback keeps the rest in `onleesbaar`. The menu caps cursor / hotbar / shift-click moves at a normal stack; counts above 99 are drawn small. Bank and Knuffelbond bank unchanged.
+- **"Alles ➜ tas"** in the knapzak and "Alles opbergen" in the Materiaaltas share `Materiaaltas.allesOpbergen`, which now also sweeps every tab of the active character's knapzak (was: the 36 inventory slots only), with a feedback line.
+- **Korf at 4/4 in a zone (owner request):** a click on a free hive stand opens `KorfWisselScherm`: your hives in that zone with their combs, pick one to remove, a warning that its saved-up honey is lost, and on confirm the old hive is deleted and the new one placed in the same action (`Imkeren.wissel`, server-validated offer). Dev: `/guhs vadsrijk ambacht korfwissel`.
+- **Glinstergruis (owner):** a glittering ore spot always gives it (was 35%), a plain ore spot 1 in 5 times (was never); `Verzamelen.zeldzaamMateriaalKans`. Other kinds unchanged (35% on a glittering spot only). Was about 1 per 57 ore harvests, now about 1 per 4.
+
+## 1.10.29 — Minecraft 26.1.2
+
+- **Quest marker sent you from the whale's head to Lampionhaven (live: "De adem van Moeder Wolkwal", ~750 blocks):** `Z4Haken.route` tested "in zone 4" by x/z only, and zone 4's box runs to x 2559 under the west end of Hoogvads, so a player at x < 2560 on the whale with a target at x >= 2560 got "take Windvaan's airship first". New `Z4Haken.opDeKust(x,y,z)` (zone 4's box minus y >= 150 inside zone 5's box) for player and target. Affected every zone-5 step seen from the middle blowhole, Ooggaarde and eye balcony (432 targets in the new `Z5TrackerGameTests`). `QuestStap.inRijk` / `TEST_IN_RIJK`: a test seam so zone routes run on the gametest server.
+- **Ambachten zone 5, fishing place 12 had no spots (live: 0 found):** `z5_vis_spuitgat` was anchored at `spuitgat_midden`, a street crossing without water. Now anchored at `spuitgat_zuid`, radius 28, 1 spot (the park fountain at 2586..2588,225,-544..-542), named "de fontein bij het zuidelijke spuitgat"; the changed anchor makes the server rescan it by itself. New test `hoogvadsVisplekkenHebbenWater`.
+- Known, not changed: north/south words in Hoogvads texts are flipped versus Minecraft (the "noordelijke" blowhole is at z -495).
+
 ## 1.10.28 — Minecraft 26.1.2
 
 - **No chest after Zilverstaart -> Grauwe Droom (live: Luc_Ermeling):** `Z5Droom.tick` read "no chest block at the chest spot" as "chest opened", but on a real server the chest first falls from the sky (`Kistceremonie`), so the player woke within half a second of the defeat; and `Z5Baas.verslagen` started the dream right after handing out Zilverstaart's chest. Now the player only wakes once the chest was seen standing and is gone again (90 s maximum stays), chests left on the cloud and in the Wolkwaldroom are handed over on waking (`BaasKist.lever` / `vanSpeler`), and once per server run for a player who cheered up the dream and comes within 6 blocks of the middle blowhole (also finds chests from before the fix).
