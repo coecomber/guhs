@@ -9,44 +9,129 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 
 /**
- * T-RIJDIER: Vahoegje, the baby dragon from zone 3, grows with the story (WERELDVERHAAL §4.3: "groeit per deel"):
- * {@link #KLEIN} (hatched at the end of zone 3) and {@link #MIDDEL} after zone 5 (Hoogvads). Bigger = a bigger model (synced to the
- * pet entity) and a stronger {@link Maatjes#DRAKENWARMTE} (heals more, adds a shield, shorter cooldown).
- * <p>When does it grow: the story flag {@value #VLAG_ZONE5} (the zone-5 story should set it at its end, like zone2_klaar /
- * zone3_klaar), or any {@link #GROEI} check (other slices), or the dev override {@code /guhs vadsrijk huisdier vahoegje <0|1|auto>}.
+ * T-RIJDIER: Vahoegje, the baby dragon from zone 3, grows with the story (WERELDVERHAAL §4.3: "groeit per deel";
+ * VASTELAND_REVAMP "Vahoegje groeit", 2026-11-28):
+ * <ul>
+ *   <li>{@link #KLEIN} (hatched at the end of zone 3), {@link #MIDDEL} after zone 5 (story flag {@value #VLAG_ZONE5});</li>
+ *   <li>then <b>+1 stage per distinct mainland raid cleared for the first time</b> ({@link #RAIDS}: De Sterrendovende Toren,
+ *       De Wijstoren; the two choice-zone raids of Generaal Brie van Bluf and Maarschalk Drukduim add ONE line each later):
+ *       "Vahoegje groeit dankzij de terugwinst van vahoegheid die de Mika's gestolen hadden". The stage is computed from the
+ *       clears, so players who cleared before this update have it at once (VahoegjeGroei shows a line at login);</li>
+ *   <li>{@link #keizerStadium()}: after the Mika Keizer (the quest flag {@value #VLAG_KEIZER}, or the action
+ *       {@code vahoegje:keizer}) Vahoegje is big enough to RIDE and FLY (the mount {@code RijdierSoort.VAHOEGJE}).</li>
+ * </ul>
+ * Bigger = a bigger model ({@link #SCHAAL}, synced to the pet entity) and a stronger {@link Maatjes#DRAKENWARMTE} ({@link #groei}).
+ * Dev override: {@code /guhs vadsrijk huisdier vahoegje <klein|middel|0..6|keizer|auto>}.
  */
 public final class Vahoegje {
     public static final int KLEIN = 0, MIDDEL = 1;
-    /** The story flag after zone 5 (Questlog.vlag). */
     public static final String VLAG_ZONE5 = "zone5_klaar";
+    /** The Questlog flag the Keizer raid sets on its clear (the Keizer does not exist yet: dev command / action for now). */
+    public static final String VLAG_KEIZER = "keizer_verslagen";
     public static final String ID = "vahoegje";
-    /** Extra "it has grown" checks (other slices). */
+
+    /** A mainland raid whose FIRST clear makes Vahoegje grow one stage. */
+    public record Raid(String sleutel, Predicate<ServerPlayer> gehaald) {
+    }
+
+    /** The raids (add-only; one line per future choice-zone raid). */
+    public static final List<Raid> RAIDS = new CopyOnWriteArrayList<>();
+    /** How many raids there will be before the Keizer (Zijdeland, Wijstoren, Brie van Bluf, Drukduim): fixes the stage count. */
+    public static final int GEPLANDE_RAIDS = 4;
+    /** Extra "it has grown to MIDDEL" checks (other slices). */
     public static final List<Predicate<ServerPlayer>> GROEI = new CopyOnWriteArrayList<>();
-    /** Render scale per stage (times the pet's own scale). */
-    public static final float[] SCHAAL = {1.0f, 1.55f};
+    /** Render scale per stage (times the pet's own scale): modest steps, bigger each time, still a pet; the last = the Keizer form. */
+    public static final float[] SCHAAL = {1.0f, 1.55f, 1.8f, 2.08f, 2.4f, 2.75f, 3.2f};
+
+    static {
+        RAIDS.add(new Raid("z6raid", p -> Spelers.data(p).extra("z6raid").getBooleanOr("clear", false)));   // De Sterrendovende Toren (Ringeling)
+        RAIDS.add(new Raid("z7raid", p -> Spelers.data(p).extra("z7raid").getBooleanOr("clear", false)));   // De Wijstoren (Wijsneus)
+        // later: RAIDS.add(new Raid("<kieszone>raid", p -> ...));   // Generaal Brie van Bluf, Maarschalk Drukduim
+    }
 
     private Vahoegje() {
+    }
+
+    /** The last stage before the Keizer (all planned raids done). */
+    public static int maxVoorKeizer() {
+        return MIDDEL + GEPLANDE_RAIDS;
+    }
+
+    /** The final, rideable stage. */
+    public static int keizerStadium() {
+        return maxVoorKeizer() + 1;
+    }
+
+    /** How many of the registered raids this player cleared at least once. */
+    public static int raids(ServerPlayer p) {
+        int n = 0;
+        for (Raid r : RAIDS) {
+            try {
+                if (r.gehaald().test(p)) {
+                    n++;
+                }
+            } catch (RuntimeException e) {
+                // (a raid slice failed: it simply does not count)
+            }
+        }
+        return n;
+    }
+
+    /** After the Mika Keizer (quest flag or the action / dev command)? */
+    public static boolean keizer(ServerPlayer p) {
+        try {
+            if (Questlog.vlag(p, VLAG_KEIZER)) {
+                return true;
+            }
+        } catch (RuntimeException e) {
+            // (no quest data yet)
+        }
+        return Spelers.data(p).gezien.contains("vahoegje:keizer");
     }
 
     /** The stage for this player (dev override first). */
     public static int stadium(ServerPlayer p) {
         int dev = Spelers.data(p).extra("huisdieren").getIntOr("vahoegje_dev", -1);
         if (dev >= 0) {
-            return Math.min(MIDDEL, dev);
+            return Math.min(keizerStadium(), dev);
         }
+        if (keizer(p)) {
+            return keizerStadium();
+        }
+        int basis = KLEIN;
         try {
             if (Questlog.vlag(p, VLAG_ZONE5)) {
-                return MIDDEL;
+                basis = MIDDEL;
             }
         } catch (RuntimeException e) {
             // (no quest data yet)
         }
         for (Predicate<ServerPlayer> g : GROEI) {
             if (g.test(p)) {
-                return MIDDEL;
+                basis = MIDDEL;
             }
         }
-        return KLEIN;
+        int r = raids(p);
+        if (r > 0) {
+            basis = MIDDEL;   // (a mainland raid means zone 5 is behind you, also on an old character without the flag)
+        }
+        return Math.min(maxVoorKeizer(), basis + r);
+    }
+
+    /** DRAKENWARMTE's strength factor for a stage: 1 up to MIDDEL, +12 % per raid stage, x1.6 in the Keizer form. */
+    public static double groei(int stadium) {
+        if (stadium >= keizerStadium()) {
+            return 1.6;
+        }
+        return 1 + 0.12 * Math.max(0, stadium - MIDDEL);
+    }
+
+    public static double groei(ServerPlayer p) {
+        return groei(stadium(p));
+    }
+
+    public static float schaal(int stadium) {
+        return SCHAAL[Math.max(0, Math.min(SCHAAL.length - 1, stadium))];
     }
 
     /** Dev: force a stage (-1 = automatic again). */

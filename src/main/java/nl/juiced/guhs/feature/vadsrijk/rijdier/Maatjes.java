@@ -162,14 +162,16 @@ public final class Maatjes {
     public static final Kracht DRAKENWARMTE = registreer(new Kracht("drakenwarmte", Rol.STEUNER, new HuisdierEffect() {
         @Override
         public void tick(ServerPlayer p, HuisdierEntity h) {
-            boolean groot = Vahoegje.stadium(p) >= Vahoegje.MIDDEL;
+            int st = Vahoegje.stadium(p);
+            boolean groot = st >= Vahoegje.MIDDEL;
+            double g = Vahoegje.groei(st);   // Vahoegje groeit: +12 % per raid stage, x1.6 in the Keizer form
             if (!inGevecht(p) && Spelers.vads(p) < Spelers.maxVads(p)) {
-                Schade.heal(null, p, Spelers.maxVads(p) * (groot ? 0.015 : 0.01) * sterkte(p));
+                Schade.heal(null, p, Spelers.maxVads(p) * (groot ? 0.015 : 0.01) * g * sterkte(p));
             }
-            if (inGevecht(p) && Spelers.vads(p) < Spelers.maxVads(p) * 0.35 && klaar(p, "drakenwarmte", groot ? 60 : 75)) {
-                Schade.heal(null, p, Spelers.maxVads(p) * (groot ? 0.22 : 0.15) * sterkte(p));
+            if (inGevecht(p) && Spelers.vads(p) < Spelers.maxVads(p) * 0.35 && klaar(p, "drakenwarmte", groot ? Math.max(48, 60 - 3 * (st - Vahoegje.MIDDEL)) : 75)) {
+                Schade.heal(null, p, Spelers.maxVads(p) * (groot ? 0.22 : 0.15) * g * sterkte(p));
                 if (groot) {
-                    Statussen.geef(p, Status.KNUFFELSCHILD, 120, Spelers.maxVads(p) * 0.08 * sterkte(p), p);
+                    Statussen.geef(p, Status.KNUFFELSCHILD, 120, Spelers.maxVads(p) * 0.08 * g * sterkte(p), p);
                 }
                 vlammetje(p, h, groot);
                 melding(p, groot ? "vadsrijk.huisdier.kracht.drakenwarmte.doet_groot" : "vadsrijk.huisdier.kracht.drakenwarmte.doet");
@@ -468,5 +470,6 @@ public final class Maatjes {
         }
         d.put("levels", l);
         d.putInt("vahoegje", Vahoegje.stadium(p));
+        d.putInt("vahoegje_max", Vahoegje.keizerStadium());   // Vahoegje groeit: "stadium x/max" in the Huisdieren tab
     }
 }

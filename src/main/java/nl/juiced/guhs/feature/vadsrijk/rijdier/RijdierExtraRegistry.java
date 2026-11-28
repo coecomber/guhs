@@ -128,6 +128,7 @@ public final class RijdierExtraRegistry {
         Schade.NA_KLAP.add(Maatjes::klap);
         Haken.VERSLAGEN.add(Maatjes::verslagen);
         nl.juiced.guhs.world.TikWacht.post("RijdierExtraRegistry:130", e -> tick(e.getServer()));
+        VahoegjeGroei.register();   // Vahoegje groeit (2026-11-28): stages per raid, the moment, the Keizer form
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 Maatjes.uitgelogd(p);
@@ -146,9 +147,10 @@ public final class RijdierExtraRegistry {
                 continue;
             }
             Maatjes.tick(p);
+            VahoegjeGroei.tick(p, p.level().getGameTime());
             HuisdierEntity e = Huisdieren.uit(p);
             if (e != null) {
-                e.zetGrootte(Vahoegje.ID.equals(e.soortId()) ? Vahoegje.SCHAAL[Vahoegje.stadium(p)] : 1f);
+                e.zetGrootte(Vahoegje.ID.equals(e.soortId()) ? Vahoegje.schaal(Vahoegje.stadium(p)) : 1f);
             }
             if (t % 200 == 7) {
                 Aankleden.inhalen(p);
@@ -308,11 +310,33 @@ public final class RijdierExtraRegistry {
             return 1;
         }));
         m.then(Commands.literal("vahoegje").then(Commands.argument("stadium", StringArgumentType.word())
-                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"klein", "middel", "auto"}, b))
+                .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"klein", "middel", "2", "3", "4", "5", "keizer", "auto", "moment",
+                        "rijdier"}, b))
                 .executes(c -> {
                     String s = StringArgumentType.getString(c, "stadium");
-                    Vahoegje.zetDev(speler(c), s.equals("klein") ? Vahoegje.KLEIN : s.equals("middel") ? Vahoegje.MIDDEL : -1);
-                    zeg(c, "Vahoegje: " + s);
+                    ServerPlayer p = speler(c);
+                    switch (s) {
+                        case "moment" -> VahoegjeGroei.moment(p, Vahoegje.stadium(p));   // (the growth moment now, current stage)
+                        case "rijdier" -> VahoegjeGroei.keizer(p);   // (the real Keizer hook: flag + the flying mount)
+                        default -> {
+                            int st = switch (s) {
+                                case "klein" -> Vahoegje.KLEIN;
+                                case "middel" -> Vahoegje.MIDDEL;
+                                case "keizer" -> Vahoegje.keizerStadium();
+                                case "auto" -> -1;
+                                default -> {
+                                    try {
+                                        yield Math.max(0, Math.min(Vahoegje.keizerStadium(), Integer.parseInt(s)));
+                                    } catch (NumberFormatException ex) {
+                                        yield -1;
+                                    }
+                                }
+                            };
+                            Vahoegje.zetDev(p, st);
+                        }
+                    }
+                    zeg(c, "Vahoegje: " + s + " (stadium nu " + Vahoegje.stadium(p) + "/" + Vahoegje.keizerStadium() + ", raids " + Vahoegje.raids(p)
+                            + ", keizer " + Vahoegje.keizer(p) + ")");
                     return 1;
                 })));
         m.then(Commands.literal("snuffel").executes(c -> {

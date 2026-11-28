@@ -374,6 +374,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_piepcape',   # 1.11: the Piepcape, Graaf Piepvel's joke cape (feature/vadsrijk/piepcape)
             'vk_survival',   # Z7-survival 1.11: survival vadskracht T1-T3 (feature/vksurvival)
             'vadsrijk_z7rijdieren',   # Z7-rijdieren: the four zone-7 mounts (feature/vadsrijk/zone7/rijdieren)
+            'vadsrijk_vahoegje_rijdier',   # Vahoegje groeit: the grown Vahoegje as a flying mount (reads the pet model)
             'vadsrijk_z7kerker',   # Z7-kerker: Het Hart van de Centrale + De Kopermijn (feature/vadsrijk/zone7/kerker)
             ]
 

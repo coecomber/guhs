@@ -51453,5 +51453,20 @@
   "vadsrijk.huisdier.schoorsteenrat.tekst": "Een rat met een hoge hoed en een borsteltje. Heel netjes.",
   "vadsrijk.huisdier.schoorsteenrat.bron": "Een quest in Vadswatt.",
   "vadsrijk.npc.q.z7_hq02_stille_bevel.klaar.4": "(fluistert) Maar de aandrijving van de tram mist zijn koperen raderkoppeling. Die moeten we eerst maken. Ik leg het je uit.",
-  "vadsrijk.z7verhaal.geheim.eerste_guhrad": "Het allereerste Guhrad"
+  "vadsrijk.z7verhaal.geheim.eerste_guhrad": "Het allereerste Guhrad",
+  "entity.guhs.vr_eco_vahoegje": "Vahoegje (groot)",
+  "vadsrijk.economie.rijdier.vahoegje": "Vahoegje",
+  "vadsrijk.economie.rijdier.eigen.vahoegje": "Vahoegje is groot genoeg om op te rijden, en hij kan VLIEGEN! Spring = omhoog, kijk omlaag en rij door = duiken.",
+  "vadsrijk.economie.stal.nog_niet.vahoegje": "Vahoegje is nog te klein om te berijden. Na de Mika Keizer is hij groot genoeg.",
+  "item.guhs.vr_item_zadel_vahoegje": "Drakenzadel van Vahoegje",
+  "vadsrijk.rijdier.bron.api.vahoegje_keizer": "Versla de Mika Keizer: dan is Vahoegje groot genoeg om te berijden (en te vliegen).",
+  "vadsrijk.vahoegje.groei.titel": "Vahoegje groeit!",
+  "vadsrijk.vahoegje.groei.onder": "Stadium %s van %s",
+  "vadsrijk.vahoegje.groei.chat": "Vahoegje groeit dankzij de terugwinst van vahoegheid die de Mika's gestolen hadden! Njeg, wat een flinke draak.",
+  "vadsrijk.vahoegje.groei.sterker": "Drakenwarmte is nu %s%% sterker.",
+  "vadsrijk.vahoegje.groei.inhaal": "Vahoegje is gegroeid terwijl je weg was: stadium %s van %s. Vahoeg!",
+  "vadsrijk.vahoegje.groei.keizer.titel": "Vahoegje is volgroeid!",
+  "vadsrijk.vahoegje.groei.keizer.onder": "Stadium %s van %s: groot genoeg om te berijden",
+  "vadsrijk.vahoegje.groei.keizer.chat": "Alle gestolen vahoegheid is terug! Vahoegje is zo groot dat je op hem kunt rijden, en hij VLIEGT. Fluit hem met je rijfluitje. VAHOEEEG!",
+  "vadsrijk.vahoegje.groei.scherm": "Vahoegje groeit: stadium %s/%s"
 }

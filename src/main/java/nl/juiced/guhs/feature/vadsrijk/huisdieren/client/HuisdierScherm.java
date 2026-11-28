@@ -275,7 +275,10 @@ public class HuisdierScherm extends EcoScherm {
             iy += 9;
         }
         if (h.id().equals(Vahoegje.ID)) {
-            g.text(font, Component.translatable("vadsrijk.huisdieren.stadium." + Math.min(1, data.getIntOr("vahoegje", 0))), px, iy, 0xFFB0307A, false);
+            int st = data.getIntOr("vahoegje", 0);
+            g.text(font, Component.translatable("vadsrijk.huisdieren.stadium." + Math.min(1, st)), px, iy, 0xFFB0307A, false);
+            iy += 9;
+            g.text(font, Component.translatable("vadsrijk.vahoegje.groei.scherm", st, data.getIntOr("vahoegje_max", 6)), px, iy, 0xFFB0307A, false);   // Vahoegje groeit
             iy += 9;
         }
         iy += 3;
