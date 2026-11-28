@@ -18,10 +18,10 @@ public final class ReiskaartIndeling {
     }
 
     // ---- the world -> image mapping (art script: keep "NAME = value;" on one line) --------------------------------------------
-    public static final int W = 1304;   // Z7-verhaal: was 1256 (zone 7 reaches x 4479)
-    public static final int H = 941;   // Z7-verhaal: was 688 (zone 7 Vadswatt lies north, to z -2496)
+    public static final int W = 1930;   // round 3: the whole continent (east coast ~x 6900); Z7: 1304
+    public static final int H = 1346;   // round 3: the whole continent (north coast ~z -4080); Z7: 941
     public static final int X0 = -720;
-    public static final int Z0 = -2540;   // Z7-verhaal: was -1530
+    public static final int Z0 = -4160;   // round 3: the whole continent; Z7: -2540
     public static final float S = 0.25f;
     /** Zone 5 floats: drawn this many image pixels higher than its real x/z. */
     public static final int Z5_OPTIL = 34;

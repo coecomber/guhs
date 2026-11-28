@@ -10,7 +10,11 @@ The landscapes: Knuffelkamp (camp island, tents + campfire), zone 1 Zwamzoet (gr
 zone 2 De Splinterpieken (snowy peaks around the pink Kandijkom geode, a frozen lake), zone 3 De Schemerwortel (a dusky root
 forest with the giant tree), zone 4 De Lampionkust (sandy islets with lanterns in turquoise shallows), zone 5 Hoogvads (a floating
 island with a soft shadow, drawn Z5_OPTIL pixels higher) and zone 6 Het Zijdeland (silk-pink dunes, palms, an oasis, the start of
-the mainland running off the east edge). Icons, routes, names, area labels, campfires, mist and "?" marks are drawn by the client.
+the mainland), zone 7 Vadswatt. Round 3: the WHOLE continent (Het Grote Vasteland) from the mainland plan
+tools/vadsrijk/vasteland/plan_vl.py (its coarse 4-block grid = 1 map pixel: the real coast, heights, De Vadsstroom and the other
+rivers, the roads, the ring of Het Verborgen Paradijs, the walled Keizerzone), drawn in the same hand-drawn style; everything beyond
+the land you can reach lies under De Grauwe nevel (a grey haze). Needs numpy/scipy/matplotlib (plan_vl; ~20 s the first time).
+Icons, routes, names, area labels, campfires, mist and "?" marks are drawn by the client.
 
 Run from the worktree root: python tools/features/vadsrijk_reiskaart_art.py  (deterministic: fixed seeds)
 Optional: --voorbeeld <dir>  also writes <dir>/reiskaart_kaal.png (the art) and <dir>/reiskaart_mock.png (a rough mock of the
@@ -369,28 +373,204 @@ def zone5(img, rnd):
             boom(d, bx, by, rnd.uniform(5, 7), (150, 210, 150))
 
 
+# ---- round 3: Het Grote Vasteland ----------------------------------------------------------------------------------------------
+# The whole continent from the mainland plan (tools/vadsrijk/vasteland/plan_vl.py: its coarse 4-block grid, the same coast,
+# heights, rivers, roads, the Verborgen Paradijs ring and the Keizerzone as the real tiles), drawn in the map's hand-drawn style.
+# 1 grid cell = 4 blocks = exactly 1 map pixel (S = 0.25). Zones 6 and 7 are painted over it (zone6(), zone7()); the land the
+# player can't reach yet lies under the Grauwe nevel (a grey haze from the edge of the playable land).
+LAND = None            # the continent mask (PIL "L", 255 = land), for clipping zone tints
+VL = None              # the plan module (rivers, roads, ring, zones)
+
+
+def _plan():
+    global VL
+    if VL is None:
+        hier = os.path.join("tools", "vadsrijk", "vasteland")
+        if hier not in sys.path:
+            sys.path.insert(0, hier)
+        import plan_vl  # noqa: E402  (numpy/scipy; ~20 s the first time, then cached in tools/vadsrijk/_cache)
+        VL = plan_vl
+    return VL
+
+
+def _rooster(arr):
+    """A grid array of plan_vl.grof() (rows z, columns x; 4 blocks per cell) cut to the map image (1 cell = 1 pixel)."""
+    import numpy as np
+    PL = _plan()
+    di, dj = (C["X0"] - PL.XMIN) // 4, (C["Z0"] - PL.ZMIN) // 4
+    uit = np.zeros((H, W), arr.dtype)
+    a = arr[max(0, dj):dj + H, max(0, di):di + W]
+    uit[max(0, -dj):max(0, -dj) + a.shape[0], max(0, -di):max(0, -di) + a.shape[1]] = a
+    return uit
+
+
+def _masker(bool_arr, blur=1.6):
+    """A smooth, slightly rounded mask (the coast looks drawn, not pixel-stepped)."""
+    import numpy as np
+    m = Image.fromarray((bool_arr.astype(np.uint8) * 255), "L").filter(ImageFilter.GaussianBlur(blur))
+    return m.point(lambda v: 255 if v >= 128 else 0)
+
+
+def _lijn(d, pts, kleur, breed):
+    q = [(px(x), py(z)) for x, z in _plan().catmull(pts, 24.0)]
+    d.line(q, fill=kleur, width=max(1, int(round(breed))), joint="curve")
+    for x, y in q:
+        r = breed / 2
+        d.ellipse([x - r, y - r, x + r, y + r], fill=kleur)
+
+
+def vasteland(img, rnd):
+    import numpy as np
+    global LAND
+    PL = _plan()
+    g = PL.grof()
+    land = _masker(_rooster(g["C"]) > 0)
+    LAND = land
+    E = _rooster(g["E"])
+    woest = _rooster(g["WOEST"])
+    grauw = _rooster(g["GRAUW"])
+    # shallows round the coast, then a sand rim, then the land
+    rand = land.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(6))
+    zachte = Image.new("RGBA", img.size, ONDIEP + (0,))
+    zachte.putalpha(rand.point(lambda v: v * 200 // 255))
+    img.alpha_composite(zachte)
+    zand = land.filter(ImageFilter.MaxFilter(5))
+    laag = Image.new("RGBA", img.size, ZAND + (0,))
+    laag.putalpha(zand.filter(ImageFilter.GaussianBlur(0.8)))
+    img.alpha_composite(laag)
+    # the land colour: soft greens, darker and olive higher up, pink desert near the Zijdeland, grey near the Keizer
+    hoog = np.clip((E - 0.35) / 0.5, 0, 1)[..., None]
+    gras = np.array((204, 228, 176), np.float32) * (1 - hoog) + np.array((168, 190, 150), np.float32) * hoog
+    w = np.clip(woest * 1.3, 0, 1)[..., None]
+    kleur = gras * (1 - w) + np.array((246, 222, 204), np.float32) * w
+    gr = np.clip(grauw * 1.4, 0, 1)[..., None]
+    kleur = kleur * (1 - gr) + np.array((190, 186, 196), np.float32) * gr
+    vlak = Image.fromarray(np.clip(kleur, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    vlak.putalpha(land.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7)))
+    img.alpha_composite(vlak)
+    d = ImageDraw.Draw(img)
+    L = np.asarray(land) > 0
+    # little woods and hills where it fits (not in zones 6/7, those draw themselves)
+    def vrij_land(x, y, marge=4):
+        xi, yi = int(x), int(y)
+        if not (marge <= xi < W - marge and marge <= yi < H - marge):
+            return False
+        if not L[yi - marge:yi + marge, xi - marge:xi + marge].all():
+            return False
+        wx, wz = xi / S + C["X0"], yi / S + C["Z0"]
+        for b in ("LAND_Z6", "LAND_Z7"):
+            x0, z0, x1, z1 = C["land"][b]
+            if x0 - 40 <= wx <= x1 + 40 and z0 - 40 <= wz <= z1 + 40:
+                return False
+        return True
+    for _ in range(2600):
+        x, y = rnd.uniform(0, W), rnd.uniform(0, H)
+        if not vrij_land(x, y, 6):
+            continue
+        e = E[int(y), int(x)]
+        if e > 0.66:
+            berg(d, x, y, rnd.uniform(7, 11), (178, 172, 188), (246, 246, 250) if e > 0.78 else (196, 190, 206))
+        elif 0.42 < e < 0.58 and rnd.random() < 0.35:
+            boom(d, x, y, rnd.uniform(2.2, 3.2), rnd.choice([(126, 176, 120), (110, 160, 112), (140, 186, 128)]))
+    # Het Verborgen Paradijs: a ring of steep peaks round a hidden basin with a little lake
+    cx, cy = px(PL.RING_CX), py(PL.RING_CZ)
+    ri, ro = PL.RING_RI * S, PL.RING_RO * S
+    zachte_laag(img, lambda dd: dd.ellipse([cx - ri, cy - ri * 0.96, cx + ri, cy + ri * 0.96], fill=255), 4, (184, 226, 168, 255))
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - 16, cy - 9, cx + 14, cy + 9], fill=(150, 212, 232))
+    d.ellipse([cx - 9, cy - 5, cx + 3, cy + 1], fill=(196, 238, 248))
+    for k in range(64):
+        a = 2 * math.pi * k / 64 + rnd.uniform(-0.03, 0.03)
+        r = rnd.uniform(ri + 6, ro - 4)
+        berg(d, cx + math.cos(a) * r, cy + math.sin(a) * r * 0.96, rnd.uniform(9, 14), (170, 160, 186), (246, 246, 250))
+    # rivers and roads
+    riv = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    rd = ImageDraw.Draw(riv)
+    for naam, breed, pts in PL.RIVIEREN:
+        _lijn(rd, pts, (130, 196, 220), max(2.0, breed * S * 0.8))
+    from PIL import ImageChops
+    riv.putalpha(ImageChops.multiply(riv.getchannel("A"), land.filter(ImageFilter.MaxFilter(5))))   # (the mouths end at the coast)
+    img.alpha_composite(riv)
+    d = ImageDraw.Draw(img)
+    for wid, soort, hw, pts, brug in PL.WEGEN:
+        if soort == "tunnel":
+            continue
+        q = [(px(x), py(z)) for x, z in pts]
+        for i in range(len(q) - 1):
+            (x0, y0), (x1, y1) = q[i], q[i + 1]
+            l = max(1.0, math.hypot(x1 - x0, y1 - y0))
+            s = 0.0
+            while s < l:
+                t0, t1 = s / l, min(1.0, (s + 4) / l)
+                d.line([(x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0), (x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1)], fill=(222, 204, 166), width=2)
+                s += 7
+    # the bridge over De Vadsstroom
+    bx, by = px(3880), py(-1390)
+    d.rectangle([bx - 4, by - 6, bx + 4, by + 6], fill=(200, 160, 120), outline=(150, 112, 86))
+    # De Keizerzone: a grey land behind a high wall with towers
+    kei = PL.vorm("K")
+    zachte_laag(img, lambda dd: dd.polygon([(px(x), py(z)) for x, z in kei], fill=255), 6, (176, 172, 186, 200))
+    d = ImageDraw.Draw(img)
+    q = [(px(x), py(z)) for x, z in kei] + [(px(kei[0][0]), py(kei[0][1]))]
+    d.line(q, fill=(120, 112, 132), width=3, joint="curve")
+    for k in range(0, len(kei), 20):
+        x, y = px(kei[k][0]), py(kei[k][1])
+        d.rectangle([x - 2, y - 6, x + 2, y + 1], fill=(120, 112, 132))
+    kx, ky = px(6250), py(-3150)
+    d.rectangle([kx - 6, ky - 22, kx + 6, ky], fill=(140, 132, 150))
+    d.polygon([(kx - 8, ky - 22), (kx, ky - 34), (kx + 8, ky - 22)], fill=(110, 102, 122))
+
+
+def nevel(img):
+    """De Grauwe nevel (Ronde 19): everything of the continent beyond the land you can reach now (zone 6, zone 7, the land between
+    and a rim) lies under a grey haze; the wall itself is a denser band. The islands and their sea stay clear."""
+    import numpy as np
+    open_ = Image.new("L", img.size, 0)
+    d = ImageDraw.Draw(open_)
+    for b in ("LAND_Z6", "LAND_Z7"):
+        x0, z0, x1, z1 = C["land"][b]
+        d.rounded_rectangle([px(x0) - 26, py(z0) - 26, px(x1) + 26, py(z1) + 26], 60, fill=255)
+    d.rounded_rectangle([px(3240), py(-1660), px(4540), py(-1020)], 60, fill=255)   # the land between 6 and 7 (De Vadsstroom, the bridge)
+    d.ellipse([px(3700), py(-2800), px(4120), py(-2420)], fill=255)                  # the Noordhaven's sea (the Vadsschip's trip)
+    open_ = open_.filter(ImageFilter.GaussianBlur(22)).point(lambda v: 255 if v > 110 else 0).filter(ImageFilter.GaussianBlur(12))
+    # the haze lies over the continent and a broad sea margin along its coast (not over the islands' sea)
+    oost = LAND.filter(ImageFilter.GaussianBlur(40)).point(lambda v: 255 if v > 6 else 0).filter(ImageFilter.GaussianBlur(26))
+    o = np.asarray(open_).astype(np.float32) / 255
+    e = np.asarray(oost).astype(np.float32) / 255
+    xs = (np.arange(W, dtype=np.float32) / S + C["X0"])[None, :]
+    west = np.clip((xs - 3380) / 300, 0, 1)                     # (the sea west of the mainland is the islands' sea: no haze)
+    a = np.clip(e * (1 - o) * west, 0, 1)
+    band = np.clip(1 - np.abs(a - 0.5) / 0.35, 0, 1)            # the wall: densest just beyond the open land
+    alfa = (a * 120 + band * 70).astype(np.uint8)
+    laag = Image.new("RGBA", img.size, (150, 146, 162, 0))
+    laag.putalpha(Image.fromarray(alfa, "L"))
+    img.alpha_composite(laag)
+    d = ImageDraw.Draw(img)
+    rnd = random.Random(19)
+    A = np.asarray(Image.fromarray(alfa, "L"))
+    for _ in range(900):
+        x, y = rnd.uniform(0, W - 1), rnd.uniform(0, H - 1)
+        if A[int(y), int(x)] > 110:
+            r = rnd.uniform(10, 22)
+            d.arc([x - r, y - r * 0.4, x + r, y + r * 0.4], 200, 340, fill=(206, 202, 214), width=1)
+
+
+def _tint(img, doos_, kleur, blur):
+    """A soft colour wash over a box, only on the continent's land."""
+    from PIL import ImageChops
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle(doos_, 24, fill=255)
+    m = ImageChops.multiply(m.filter(ImageFilter.GaussianBlur(blur)), LAND.filter(ImageFilter.MinFilter(3)))
+    laag = Image.new("RGBA", img.size, kleur + (0,))
+    laag.putalpha(m)
+    img.alpha_composite(laag)
+
+
 def zone6(img, rnd):
     x0, y0, x1, y1 = doos("LAND_Z6")
-    # the mainland: from the west coast it runs off the east edge of the map
-    r6 = random.Random(71)
-    kust = []
-    n = 40
-    for i in range(n + 1):   # north coast, west -> east
-        t = i / n
-        kust.append((x0 + 18 + (W + 20 - x0) * t, y0 + 6 + math.sin(t * 9) * 5 + r6.uniform(-3, 3)))
-    kust.append((W + 20, y1 - 6))
-    for i in range(n, -1, -1):   # south coast, east -> west
-        t = i / n
-        kust.append((x0 + 18 + (W + 20 - x0) * t, y1 - 4 + math.sin(t * 7 + 1) * 6 + r6.uniform(-3, 3)))
-    west = [(x0 + 6 + math.sin(k) * 6, y1 - (y1 - y0) * k / 8) for k in range(9)]
-    pts = kust + west
-    zachte_laag(img, lambda dd: dd.polygon(pts, fill=255), 7, ONDIEP + (200,))
-    laag = Image.new("RGBA", img.size, (246, 226, 200, 0))
-    d = ImageDraw.Draw(laag)
-    d.polygon(pts, fill=(246, 226, 200, 255))
-    shrink = [((x - (x0 + 300 * S)) * 0.985 + (x0 + 300 * S), (y - (y0 + y1) / 2) * 0.95 + (y0 + y1) / 2) for x, y in pts]
-    d.polygon(shrink, fill=(244, 212, 206, 255))
-    img.alpha_composite(laag.filter(ImageFilter.GaussianBlur(0.9)))
+    # round 3: the land itself is the continent (vasteland()); the Zijdeland only gets its silk-pink tint, clipped to the coast
+    _tint(img, [x0 - 6, y0 - 6, x1 + 6, y1 + 6], (246, 222, 204), 12)
+    _tint(img, [x0 + 40, y0 + 30, x1 - 30, y1 - 20], (244, 212, 206), 18)
     d = ImageDraw.Draw(img)
     # Roze Duinen: soft pink dune arcs (south-west half)
     for _ in range(60):
@@ -444,27 +624,9 @@ def zone7(img, rnd):
     the Tesla tower on the proefveld and the Noordhaven on the north coast."""
     x0, y0, x1, y1 = doos("LAND_Z7")
     r7 = random.Random(77)
-    # the land: from the Zijdeland's north coast up to the north coast of zone 7 (a soft blob over its box)
-    pts = []
-    n = 48
-    for i in range(n):
-        t = i / n * 2 * math.pi
-        cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2 + 30, (x1 - x0) / 2 + 6, (y1 - y0) / 2 + 40
-        pts.append((cx + math.cos(t) * rx * (1 + r7.uniform(-0.03, 0.03)), cy + math.sin(t) * ry * (1 + r7.uniform(-0.03, 0.03))))
-    zachte_laag(img, lambda dd: dd.polygon(pts, fill=255), 7, ONDIEP + (200,))
-    # the land between the Zijdeland and Vadswatt (the continent: grass, the river De Vadsstroom and its bridge)
-    tus = [(px(3560), py(-1640)), (px(4420), py(-1640)), (px(4440), py(-1040)), (px(3540), py(-1040))]
-    tus = [(x + r7.uniform(-6, 6), y) for x, y in tus]
-    laag = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(laag).polygon(pts, fill=(196, 222, 170, 255))
-    ImageDraw.Draw(laag).polygon(tus, fill=(204, 226, 176, 255))
-    img.alpha_composite(laag.filter(ImageFilter.GaussianBlur(0.9)))
+    # round 3: the land is the continent (vasteland(): coast, De Vadsstroom, the bridge, the roads); Vadswatt gets a fresh green tint
+    _tint(img, [x0 + 10, y0 + 30, x1 - 10, y1 - 4], (196, 224, 168), 14)
     d = ImageDraw.Draw(img)
-    rivier = [(px(3540), py(-1330)), (px(3700), py(-1360)), (px(3880), py(-1390)), (px(4060), py(-1370)), (px(4200), py(-1400)),
-              (px(4440), py(-1380))]
-    d.line(rivier, fill=(130, 196, 220), width=5, joint="curve")
-    d.rectangle([px(3880) - 3, py(-1400) - 4, px(3880) + 3, py(-1380) + 4], fill=(200, 160, 120))
-    d.line([(px(3880), py(-1060)), (px(3870), py(-1300)), (px(3850), py(-1640))], fill=(230, 214, 180), width=2)
     # the hoeves (north-east): field strips and wind kites
     for _ in range(22):
         bx, by = rnd.uniform(px(4120), px(4400)), rnd.uniform(py(-2250), py(-2060))
@@ -534,12 +696,13 @@ def decor(img, rnd):
     d.ellipse([wx - 16, wy - 4, wx - 12, wy], fill=INKT)
     d.arc([wx - 20, wy - 22, wx - 8, wy - 10], 200, 340, fill=(230, 244, 252), width=2)
     # little boats
-    for bx, by in ((620, 560), (900, 420), (380, 640), (1050, 560)):
+    for wx_, wz_ in ((1760, -300), (2880, -860), (800, 20), (3060, -120)):
+        bx, by = px(wx_), py(wz_)
         d.polygon([(bx - 7, by), (bx + 7, by), (bx + 4, by + 4), (bx - 4, by + 4)], fill=(190, 140, 110))
         d.polygon([(bx, by - 11), (bx, by - 1), (bx + 7, by - 2)], fill=(255, 250, 240))
     # a few fish
     for _ in range(8):
-        fx, fy = rnd.uniform(500, W - 40), rnd.uniform(360, H - 30)
+        fx, fy = rnd.uniform(px(0), px(3100)), rnd.uniform(py(-1500), H - 30)
         d.ellipse([fx - 3, fy - 1.5, fx + 3, fy + 1.5], fill=(196, 226, 240))
 
 
@@ -563,9 +726,11 @@ def maak():
     zone2(img, random.Random(3))
     zone3(img, random.Random(4))
     zone4(img, random.Random(5))
+    vasteland(img, random.Random(9))   # round 3: the whole continent
     zone6(img, random.Random(7))
     zone7(img, random.Random(8))   # Z7-verhaal
     zone5(img, random.Random(6))   # last: it floats above the east of zone 4
+    nevel(img)   # round 3: De Grauwe nevel over the land you can't reach yet
     lijst(img)
     return img
 
