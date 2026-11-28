@@ -77,17 +77,25 @@ public final class Liftkooi {
         }
         m.put(new BlockPos(SCHACHT_X, f + 5, SCHACHT_Z), ketting());
         m.put(new BlockPos(SCHACHT_X, f + 6, SCHACHT_Z), ketting());
-        // the gangway over the gap to the gallery (not in the Boorput: its own floor is there)
+        // the gangway over the gap to the gallery (not in the Boorput: its own floor is there). 113-kerkerfix (test client 3: you
+        // could step off the gangway sideways into the gap and fall down the shaft): the gangway spans the cage's whole side and a
+        // railing of bars closes the gap at both its ends
         if (kant >= 0) {
             int g = SCHACHT_HALF;
-            for (int s = -2; s <= 2; s++) {
+            for (int s = -g; s <= g; s++) {
                 BlockPos p = switch (kant) {
                     case 0 -> new BlockPos(SCHACHT_X + s, f, SCHACHT_Z + g);
                     case 1 -> new BlockPos(SCHACHT_X + g, f, SCHACHT_Z + s);
                     case 2 -> new BlockPos(SCHACHT_X - g, f, SCHACHT_Z + s);
                     default -> new BlockPos(SCHACHT_X + s, f, SCHACHT_Z - g);
                 };
-                m.put(p, Blocks.WAXED_EXPOSED_CUT_COPPER.defaultBlockState());
+                if (Math.abs(s) < g) {
+                    m.put(p, Blocks.WAXED_EXPOSED_CUT_COPPER.defaultBlockState());
+                } else {
+                    for (int y = f + 1; y <= f + 3; y++) {
+                        m.put(p.atY(y), tralie());
+                    }
+                }
             }
         }
         return m;
@@ -119,7 +127,8 @@ public final class Liftkooi {
             }
             for (int k = 0; k < 4; k++) {
                 for (BlockPos p : blokken(f, k).keySet()) {
-                    if (sl.getBlockState(p).is(Blocks.WAXED_EXPOSED_CUT_COPPER)) {
+                    BlockState s = sl.getBlockState(p);
+                    if (s.is(Blocks.WAXED_EXPOSED_CUT_COPPER) || s.is(tralie().getBlock())) {   // (gangway + its railings)
                         sl.setBlock(p, basis(p), Block.UPDATE_CLIENTS);
                     }
                 }

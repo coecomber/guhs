@@ -385,6 +385,8 @@ def teksten():
         G + "klaar": "De Ontspoorde Boorkop toetert blij en blaast roze stoom: weer helemaal afgesteld!",
         G + "terug": "Stap in de kooi om terug naar boven te gaan (of verlaat de dungeon via je inventaris).",
         G + "boven": "Terug in het Liftstation. Goed gedaan, mijnwerkers!",
+        # 113-kerkerfix: fell down the shaft (the user's own words, test client 3)
+        G + "gevallen": "Oh.. Das nie slim he... Wel leuk geprobeerd hihi. Maar we kicken je over 10 seconden de grot uit, begin maar opnieuw :3.",
         G + "venster.lift": "De liftschacht",
         G + "venster.lift.uitleg": "Je zakt met een koperen liftkooi verdieping voor verdieping omlaag. Bij elke stop komt er een golf; de kooi gaat pas verder als iedereen aan boord is. Onderin wacht de Boorkop.",
         G + "venster.stukken": "2 uitrustingsstukken van lv %s + Opwindveertjes",
