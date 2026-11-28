@@ -57,8 +57,9 @@ public final class Zone7Haken {
             new Plek("z7_hout_windpark", NodeSoort.HOUT, "knabbelhoeve", 8, 44),   // (the windpark itself is bare hillside)
             new Plek("z7_hout_noordweg", NodeSoort.HOUT, "kampvuur_noordweg", 6, 40),
             // herbs: roof mint in the greenhouses and gardens, polishing cotton at the hoeves
-            new Plek("z7_pluk_hoogkas", NodeSoort.KRUID, "hoogkas", 6, 24),
-            new Plek("z7_pluk_bloemenhof", NodeSoort.KRUID, "plein_bloemenhof", 6, 28),
+            // (Ronde 19 audit: the Hoogkas and the Bloemenhof are paved/indoors on the real tiles: their herbs grow at the hoeves now)
+            new Plek("z7_pluk_hoogkas", NodeSoort.KRUID, "knabbelhoeve", 6, 24),
+            new Plek("z7_pluk_bloemenhof", NodeSoort.KRUID, "wortelhoeve", 6, 28),
             new Plek("z7_pluk_pluishoeve", NodeSoort.KRUID, "pluishoeve", 8, 36),
             new Plek("z7_pluk_proeftuin", NodeSoort.KRUID, "academie_proeftuin", 5, 20),
             // fish: the harbours, the lock, the moat
@@ -84,8 +85,9 @@ public final class Zone7Haken {
             return;
         }
         klaar = true;
-        for (Plek p : PLEKKEN) {
-            AmbachtPlekken.groep(p.id(), 7, p.poi(), p.soort(), TIER, p.aantal(), p.straal(), AmbachtPlekken.LEEG_MIN, AmbachtPlekken.LEEG_MAX);
+        for (Plek p : PLEKKEN) {   // (Ronde 19: copper veins with Zoek.KOPER, see there)
+            AmbachtPlekken.groep(p.id(), 7, p.poi(), p.soort(), TIER, p.aantal(), p.straal(),
+                    p.soort() == NodeSoort.ERTS ? AmbachtPlekken.Zoek.KOPER : p.soort().zoek, AmbachtPlekken.LEEG_MIN, AmbachtPlekken.LEEG_MAX);
         }
         KORVEN.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .forEach(e -> AmbachtPlekken.korfGroep(e.getKey(), 7, e.getValue()[0], TIER, e.getValue()[1], 4, 36));

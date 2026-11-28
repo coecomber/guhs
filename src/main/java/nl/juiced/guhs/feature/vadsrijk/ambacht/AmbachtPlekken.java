@@ -23,7 +23,12 @@ public final class AmbachtPlekken {
     public enum Zoek {
         GROND, STEEN, BOOM, WATER, BLOEM,
         /** U-AMBACHT2: coral diving (zone 4): a sea floor under 2-8 blocks of water (the diver reaches it, and comes up again). */
-        KORAAL
+        KORAAL,
+        /**
+         * Ronde 19 (zone 7 + no-man's-land): copper veins. Vadswatt has no bare rock outside its paved streets (real-tile audit): veins sit
+         * in real rock, in the Kopermijn hall's tuff floor, in crater dirt and gravel, or in a grassy hillside; never on a street or a roof.
+         */
+        KOPER
     }
 
     /**

@@ -55,6 +55,7 @@ public class VadsrijkAmbachtTegelGameTests {
         return switch (g.zoek()) {
             case WATER -> Grondstoffen.magHier(sl, NodeSoort.VIS, q);
             case STEEN -> PlekWereld.steen(onder);
+            case KOPER -> PlekWereld.koperGrond(onder);
             case GROND -> PlekWereld.grond(onder);
             case BOOM -> PlekWereld.stamBij(sl, q);
             case BLOEM -> !PlekWereld.bloemenBij(sl, q, 6).isEmpty();
@@ -87,7 +88,8 @@ public class VadsrijkAmbachtTegelGameTests {
                 for (BlockPos q : s.posities()) {
                     pos++;
                     echt += echt(sl, g, q) ? 1 : 0;
-                    binnen &= q.distSqr(naar) <= (g.straal() + 1.5) * (g.straal() + 1.5);
+                    double dx = q.getX() - naar.getX(), dz = q.getZ() - naar.getZ();   // (horizontal: spots may lie 30 below / 20 above)
+                    binnen &= dx * dx + dz * dz <= (g.straal() + 1.5) * (g.straal() + 1.5);
                 }
             }
             for (BlockPos q : gezet) {
