@@ -11,6 +11,14 @@ import re
 from .pages import ESC, t, p
 
 
+NIEMANDSLAND = "_niemandsland"   # (the game's BoekIndeling.NIEMANDSLAND: "zone6_niemandsland" = the sub-page under zone 6)
+
+
+def _site_zone(zid):
+    """The site zone of a book page: no-man's-land follows zone 7's gate (like its NPCs and quests, see pages.is_nl)."""
+    return "zone7" if zid.endswith(NIEMANDSLAND) else zid
+
+
 def _fmt(sjabloon, args):
     """Java's %s / %1$s / %% on a lang string."""
     it = iter(args)
@@ -71,8 +79,8 @@ def data(bron, oud):
         return best
     gecorrigeerd, erbij = [], []
 
-    later_nl = bron.t("vadsrijk.voltooiing.cat.later", "%s (later)")
-    later_en = bron.en.get("vadsrijk.voltooiing.cat.later", "%s (later)")
+    later_nl = "%s (telt niet mee)"   # (2026-11-28: also the pets from zone 4 on, so no longer only "later")
+    later_en = "%s (not counted)"
     out = []
     for z in rt:
         cats = []
@@ -84,20 +92,20 @@ def data(bron, oud):
             for i, d in enumerate(c.get("dingen", []), 1):
                 nn, ne = _tekst(bron, d["n"], d.get("na", ""))
                 hn, he = _tekst(bron, d.get("h", ""), d.get("ha", ""))
-                e = dict(nr=i, id=d["id"], naam=nn, en=ne, hint=hn, hint_en=he, geheim=bool(d.get("geheim")), pos=d.get("pos"))
+                e = dict(nr=i, id=d["id"], naam=nn, en=ne, hint=hn, hint_en=he, geheim=bool(d.get("geheim")), pos=d.get("pos"), los=bool(d.get("los")))
                 v = verborgen.get((z["id"], d["id"]))
                 if v:   # 1.10.21: a secret boss row: its place + how to find it come from the secrets list
                     v["boek_nr"] = (c["id"], cn, ce, i)
                     e.update(pos=v["pos"], gebied_naam=v["gebied_naam"], verborgen=v["id"])
                 elif e["pos"]:
-                    g = zoek_oud(z["id"], e["pos"], d["id"])
+                    g = zoek_oud(_site_zone(z["id"]), e["pos"], d["id"])
                     if g:
                         if list(g["pos"]) != list(e["pos"]) and g["soort"] not in ("uitkijk", "kampvuur", "puzzel"):
                             gecorrigeerd.append(f'{g["id"]} {g["pos"]} -> {e["pos"]}')   # the book = where the game counts it
                             g["pos"] = list(e["pos"])
                         e.update(tekst=g["tekst"], beloning=g["beloning"], gebied_naam=g["gebied_naam"], lijst=g["id"])
                     elif e["geheim"]:   # a secret only the book knows (e.g. the Grauwe brief): on the map layer too
-                        g = dict(zone=z["id"], soort="brief" if "brieven" in d["id"] else "uitkijk" if "uitzicht" in c["id"] or "uitkijk" in c["id"] else "schat",
+                        g = dict(zone=_site_zone(z["id"]), soort="brief" if "brieven" in d["id"] else "uitkijk" if "uitzicht" in c["id"] or "uitkijk" in c["id"] else "schat",
                                  id=f'{z["id"]}:boek:{d["id"]}', naam=nn, tekst="", pos=list(e["pos"]), gebied=None, gebied_naam="",
                                  beloning="Een vinkje in je Verkenningsboek.")
                         oud.append(g)
@@ -205,9 +213,14 @@ def pagina(b):
         for c in (bz or {}).get("categorieen", []):
             if not c["dingen"]:
                 continue
-            n += 0 if c["later"] else len(c["dingen"])
+            n += 0 if c["later"] else sum(1 for e in c["dingen"] if not e.get("los"))
             inner += (f'<h3>{t(c["en"], c["naam"])} <small class="muted">({len(c["dingen"])})</small></h3>'
                       + "".join(_rij(b, P, z["id"], c, e, vnr) for e in c["dingen"]))
+        nl = B.get(z["id"] + NIEMANDSLAND)   # the no-man's-land round this zone (its own page and percentage in the book)
+        if nl:
+            inner += (f'<h3 id="{ESC(nl["zone"])}">{t(nl["en"], nl["naam"])}</h3>'
+                      + "".join(f'<h4>{t(c["en"], c["naam"])} <small class="muted">({len(c["dingen"])})</small></h4>'
+                                + "".join(_rij(b, P, nl["zone"], c, e, vnr) for e in c["dingen"]) for c in nl["categorieen"]))
         if V:
             inner += (f'<h3 id="{ESC(z["id"])}-verborgen">{t("Secret quests, bosses and places", "Geheime quests, bazen en plekken")} '
                       f'<small class="muted">({len(V)})</small></h3>'
