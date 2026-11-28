@@ -1,5 +1,24 @@
 """The stylesheet and scripts of guhs.nl/vadsrijk (on top of the wiki's own site.css: the same tokens, fonts and frame)."""
 
+# 113-wiki (user 2026-11-28, VASTELAND_REVAMP.md "Wiki-spoilers"): the spoiler switch "Toon tot" has its own step per island
+# (zones 1-5) and ONE step "Het continent" for the whole mainland (zone 6 Het Zijdeland, no-man's-land, zone 7 Vadswatt and the
+# later zones up to ZONE_MAX, the Keizerrijk included for now): after zone 5 the game is no longer linear. Elements keep their real
+# zone in data-zone (the publish gate poort.strip_html needs it); html[data-zonetot] is "1".."5" or CONTINENT_WAARDE.
+CONTINENT = 6            # the first zone on the mainland
+ZONE_MAX = 12            # the highest zone number the switch knows (future continent zones)
+CONTINENT_WAARDE = "c"   # data-zonetot / the <option> value / the sessionStorage value of the continent step
+
+
+def _zone_regels():
+    """The CSS of the switch: at step N (1..5) every element of a later zone is hidden and its "hidden" note shown; at the
+    continent step nothing is hidden."""
+    verberg, notitie = [], []
+    for tot in range(1, CONTINENT):
+        for z in range(tot + 1, ZONE_MAX + 1):
+            verberg.append(f'html[data-zonetot="{tot}"] [data-zone="{z}"]:not(.verstopt-zone)')
+            notitie.append(f'html[data-zonetot="{tot}"] .verstopt-zone[data-zone="{z}"]')
+    return ",".join(verberg) + "{display:none!important}", ",".join(notitie) + "{display:block}"
+
 CSS = r"""
 /* ---- Het Vadsrijk (S-SITE): on top of the wiki stylesheet ---- */
 :root{--vr:#c2577f;--vr-goud:#c8955a;--vr-soft:#f8e4ea;--zone1:#e0559a;--zone2:#5aa9e6;--zone3:#e8a33a;--zone4:#2bb3a3;--zone5:#9b7be0;--zone6:#e07a5f;--ok:#2f9e5b;--uit:#c0392b}
@@ -67,9 +86,9 @@ details.spoiler>summary{cursor:pointer;font-weight:700;color:var(--vr)}
 .spoileruitleg label{font-size:14px;color:var(--muted);cursor:pointer}
 .spoileruitleg .knop{min-width:80px;cursor:pointer}
 .verstopt-zone{border:1.5px dashed var(--line2);border-radius:14px;padding:10px 14px;color:var(--muted);margin:10px 0}
-html[data-zonetot="1"] [data-zone="2"]:not(.verstopt-zone),html[data-zonetot="1"] [data-zone="3"]:not(.verstopt-zone),html[data-zonetot="1"] [data-zone="4"]:not(.verstopt-zone),html[data-zonetot="1"] [data-zone="5"]:not(.verstopt-zone),html[data-zonetot="1"] [data-zone="6"]:not(.verstopt-zone),html[data-zonetot="2"] [data-zone="3"]:not(.verstopt-zone),html[data-zonetot="2"] [data-zone="4"]:not(.verstopt-zone),html[data-zonetot="2"] [data-zone="5"]:not(.verstopt-zone),html[data-zonetot="2"] [data-zone="6"]:not(.verstopt-zone),html[data-zonetot="3"] [data-zone="4"]:not(.verstopt-zone),html[data-zonetot="3"] [data-zone="5"]:not(.verstopt-zone),html[data-zonetot="3"] [data-zone="6"]:not(.verstopt-zone),html[data-zonetot="4"] [data-zone="5"]:not(.verstopt-zone),html[data-zonetot="4"] [data-zone="6"]:not(.verstopt-zone),html[data-zonetot="5"] [data-zone="6"]:not(.verstopt-zone){display:none!important}
+/*ZONE-VERBERG*/
 .verstopt-zone{display:none}
-html[data-zonetot="1"] .verstopt-zone[data-zone="2"],html[data-zonetot="1"] .verstopt-zone[data-zone="3"],html[data-zonetot="1"] .verstopt-zone[data-zone="4"],html[data-zonetot="1"] .verstopt-zone[data-zone="5"],html[data-zonetot="1"] .verstopt-zone[data-zone="6"],html[data-zonetot="2"] .verstopt-zone[data-zone="3"],html[data-zonetot="2"] .verstopt-zone[data-zone="4"],html[data-zonetot="2"] .verstopt-zone[data-zone="5"],html[data-zonetot="2"] .verstopt-zone[data-zone="6"],html[data-zonetot="3"] .verstopt-zone[data-zone="4"],html[data-zonetot="3"] .verstopt-zone[data-zone="5"],html[data-zonetot="3"] .verstopt-zone[data-zone="6"],html[data-zonetot="4"] .verstopt-zone[data-zone="5"],html[data-zonetot="4"] .verstopt-zone[data-zone="6"],html[data-zonetot="5"] .verstopt-zone[data-zone="6"]{display:block}
+/*ZONE-NOTITIE*/
 .zonevak{border:1px solid var(--line);border-left:6px solid var(--zk,var(--vr));border-radius:14px;background:var(--card);margin:10px 0;box-shadow:var(--shadow)}
 .zonevak>summary{cursor:pointer;padding:12px 16px;font:700 19px/1.3 var(--display,inherit);list-style:none}
 .zonevak>summary::-webkit-details-marker{display:none}
@@ -183,8 +202,9 @@ JS = r"""
   function showTheme(){if(tb)tb.innerHTML=isDark()?'&#9788;':'&#9790;';}
   if(tb){tb.addEventListener('click',function(){var t=isDark()?'light':'dark';html.setAttribute('data-theme',t);store('guhs-wiki-theme',t);showTheme();});}
   showTheme();
-  // spoiler switch: show everything up to zone X
+  // spoiler switch: show everything up to zone X (1..5), or "c" = the whole continent (113-wiki: zone 6 and later are one step)
   var zs=document.getElementById('zonetot');
+  function zoneStap(z){z=String(z||'');return (/^\d+$/.test(z)&&+z>=6)?'c':z;}   // (an old "6"/"7" choice = the continent)
   // W-SITE: a new visit starts at zone 1 (tutorial + zone 1). 1.10.18 (user): the choice holds while you click through the site
   // in this tab (sessionStorage), so another page no longer jumps back to zone 1; a new tab/visit starts at zone 1 again.
   function sread(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
@@ -192,6 +212,7 @@ JS = r"""
   function setZone(z,bewaar){html.setAttribute('data-zonetot',z);if(zs)zs.value=z;if(bewaar)sstore('guhs-vr-zonetot',z);document.dispatchEvent(new Event('vr-zone'));}
   try{localStorage.removeItem('guhs-vr-zonetot');}catch(e){}
   var gekozen=sread('guhs-vr-zonetot');
+  if(gekozen&&zoneStap(gekozen)!==gekozen){gekozen=zoneStap(gekozen);sstore('guhs-vr-zonetot',gekozen);}
   if(gekozen&&(!zs||!Array.prototype.some.call(zs.options,function(o){return o.value===gekozen;})))gekozen=null;   // (a zone not on this site)
   setZone(gekozen||'1');
   // W-SITE: a friendly note on load; "niet meer tonen" only hides the NOTE next time (the switch still starts at zone 1)
@@ -199,15 +220,16 @@ JS = r"""
   function sluitUitleg(){if(uitleg){uitleg.remove();uitleg=null;}}
   if(zs){zs.addEventListener('change',function(){setZone(zs.value,true);sluitUitleg();});}
   if(!gekozen&&read('guhs-vr-spoileruitleg-weg')!=='1'&&zs&&zs.options.length>1){   // (not again once a zone was chosen this visit)   // X-SITE: only one open zone = nothing to explain
+    var mc=!!zs.querySelector('option[value="c"]');   // (113-wiki: the continent step, only when the mainland is published)
     uitleg=document.createElement('div');uitleg.className='spoileruitleg';uitleg.setAttribute('role','dialog');uitleg.setAttribute('aria-live','polite');
     uitleg.setAttribute('aria-label','Spoilers');
-    uitleg.innerHTML='<p><span lang="nl">Alle informatie toont alleen de tutorial en de eerste zone. Spoilers of meer informatie? Kies rechtsboven bij <b>Toon tot</b> tot welke zone je alles wilt zien.</span>'+
-      '<span lang="en">Everything shows only the tutorial and the first zone. Want spoilers or more information? Pick up to which zone you want to see everything at <b>Show up to</b> (top right).</span></p>'+
+    uitleg.innerHTML='<p><span lang="nl">Alle informatie toont alleen de tutorial en de eerste zone. Spoilers of meer informatie? Kies rechtsboven bij <b>Toon tot</b> tot welke zone je alles wilt zien'+(mc?', of kies <b>Het continent</b> voor alles':'')+'.</span>'+
+      '<span lang="en">Everything shows only the tutorial and the first zone. Want spoilers or more information? Pick up to which zone you want to see everything at <b>Show up to</b> (top right)'+(mc?', or pick <b>Het continent</b> for everything':'')+'.</span></p>'+
       '<div class="su-knoppen"><label><input type="checkbox" id="su-weg"> <span lang="nl">Niet meer tonen</span><span lang="en">Don&#39;t show again</span></label>'+
       '<button type="button" class="knop" id="su-ok">OK</button></div>';
     body.appendChild(uitleg);
     uitleg.querySelector('#su-ok').addEventListener('click',function(){if(uitleg.querySelector('#su-weg').checked)store('guhs-vr-spoileruitleg-weg','1');sluitUitleg();});}
-  window.VR={lang:function(){return html.getAttribute('data-lang')||'nl';},zone:function(){return +(html.getAttribute('data-zonetot')||1);},
+  window.VR={lang:function(){return html.getAttribute('data-lang')||'nl';},zone:function(){var z=html.getAttribute('data-zonetot')||'1';return z==='c'?99:+z;},
     t:function(en,nl){return (html.getAttribute('data-lang')==='en')?en:nl;},root:body.getAttribute('data-root')||'',
     live:body.getAttribute('data-live')||''};
   // filter tables: <input data-filter="#id">, <select data-filter-col="n" data-filter="#id">
@@ -427,3 +449,5 @@ KAART_JS = r"""
   var pfout=0,ptik=0;posities();setInterval(function(){ptik++;if(pfout<2||ptik%6===0)posities();},10000);
 })();
 """
+
+CSS = CSS.replace("/*ZONE-VERBERG*/", _zone_regels()[0]).replace("/*ZONE-NOTITIE*/", _zone_regels()[1])

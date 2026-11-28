@@ -9,6 +9,7 @@ not there), into <root>/site_build/vadsrijk:
 The real site (what tools/make_wiki_site.py --vadsrijk does): live data from live.guhs.nl, no drafts:
     python tools/make_vadsrijk_site.py --out docs/site/vadsrijk --live-url https://live.guhs.nl/ --echt
 X-SITE: --open-zones N (default 1) publishes only the tutorial + zones 1..N (the server's zone gate); --open-zones 6 = everything.
+113-wiki: zone 7 (Vadswatt) exists in the data now: --open-zones 6 leaves it out, --open-zones 7 = everything.
 
 Inputs (all in the repo): quests*.json, lang, POI_*.md, tools/features/vadsrijk*_npc_wiki.py, docs/patchnotes/*.md,
 docs/wiki/vadsrijk_runtime.json (the mod's WikiExport dump) and docs/wiki/vadsrijk_kaart/ (the map tiles of
@@ -38,7 +39,7 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
          open_zones=None, komt_eraan=None):
     """Builds the section into `out`; returns (pages written, notes). Used by make_wiki_site.py too.
     X-SITE: open_zones (default OPEN_ZONES = 1): only the tutorial + zones 1..N are published (pages, data, map, pictures);
-    later zones are one "Binnenkort: nieuwe zones" card. 6 = the full site."""
+    later zones are one "Binnenkort: nieuwe zones" card. poort.MAX_ZONE (7) = the full site; 6 = everything up to Het Zijdeland."""
     from wiki_site.vadsrijk import poort
     n_open = max(1, min(poort.MAX_ZONE, int(open_zones if open_zones is not None else OPEN_ZONES)))
     t0 = time.time()
@@ -90,7 +91,7 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
         print(f"Vadsrijk site -> {out}  ({time.time() - t0:.0f} s)")
         print(f"  pages: {len(pages)}; quests {len(data['quests'])}, npcs {len(data['npcs'])}, creatures {len(data['wezens'])}, bosses {len(data['bazen'])}, "
               f"items {len(data['items'])} ({len(b.iconen)} with an icon), map points {len(data['punten'])}, secrets counted {sum(data['geheimen'].values())}")
-        print(f"  open zones: {n_open}{' (full site)' if n_open >= 6 else ' (later zones not published)'}")
+        print(f"  open zones: {n_open}{' (full site)' if n_open >= poort.MAX_ZONE else ' (later zones not published)'}")
         print(f"  runtime dump: {'yes' if data['meta']['runtime'] else 'NO'}; map tiles: {'yes' if kaart else 'NO'}; live: {live_url}")
         print(f"  links checked: {res['links']} links + {res['images']} pictures -> {len(res['broken'])} broken; size {size / 1e6:.1f} MB")
         for n in bron.notes + b.notities:
