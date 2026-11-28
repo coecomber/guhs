@@ -67,8 +67,8 @@ final class VadsNetten {
     /** Chunks that loaded / unloaded since the last tick (events may come from the loading code: handled at the tick). */
     private final LongArrayList erbij = new LongArrayList(), weg = new LongArrayList();
     private final LongOpenHashSet netWeg = new LongOpenHashSet();
-    /** What each consumer was told last. */
-    private final Map<VadsVerbruiker, Boolean> verteld = new WeakHashMap<>();
+    /** What each consumer (or watcher) was told last. */
+    private final Map<VadsKnoop, Boolean> verteld = new WeakHashMap<>();
     private long foutGemeld = Long.MIN_VALUE;
 
     private VadsNetten(ServerLevel level) {
@@ -360,6 +360,16 @@ final class VadsNetten {
                         }
                     }
                 }
+                // 1.11 survival: a cable to a far knoop (Vadsmast to Vadsmast) joins both nets when both ends list each other
+                for (BlockPos ver : hier.vadsVerre()) {
+                    if (!mag(net, ver)) {
+                        continue;
+                    }
+                    VadsKnoop k = knoop(ver, level.getBlockState(ver));
+                    if (k != null && k != hier && k.vadsVerre().contains(hier.vadsPlek()) && !erbij(net, ver, k, todo)) {
+                        return net;
+                    }
+                }
             }
         }
         return net;
@@ -442,6 +452,14 @@ final class VadsNetten {
         Boolean was = verteld.put(v, aan);
         if (was == null || was != aan) {
             v.vadsStroom(aan);
+        }
+    }
+
+    /** (1.11 survival) The same for a knoop that only watches ({@link VadsKijker}). */
+    void vertel(VadsKijker w, boolean aan) {
+        Boolean was = verteld.put(w, aan);
+        if (was == null || was != aan) {
+            w.vadsStroom(aan);
         }
     }
 

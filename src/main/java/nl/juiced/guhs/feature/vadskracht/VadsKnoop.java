@@ -21,6 +21,14 @@ public interface VadsKnoop {
         return true;
     }
 
+    /**
+     * (1.11 survival, Vadskabel) The far knopen this one is joined to by a cable (a Vadsmast): the net goes on to each of them
+     * when it lists this one back. Asked only when a net is built, never per tick. Default: none.
+     */
+    default java.util.Collection<BlockPos> vadsVerre() {
+        return java.util.List.of();
+    }
+
     /** Extra hover lines of this very block (server side; send translatable Components). */
     default void vadsRegels(Consumer<Component> regels) {
     }
