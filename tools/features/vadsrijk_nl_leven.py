@@ -26,7 +26,7 @@ _BRUG = "bij het brugwachtershuisje aan de grote brug over De Vadsstroom, op de 
 _STEIGER = "bij de steiger aan De Vadsstroom, oostelijk van de grote brug"
 _WEIDE = "op de bloemenweide met de bijenkorf, ten zuiden van de brug naar Vadswatt"
 _TOREN = "bij de vervallen uitkijktoren, ten oosten van de weg naar Vadswatt"
-_STAL = "bij de Pluimguh-stal aan de weg van het Zijdeland naar Vadswatt, waar het zand groen wordt (ten noordoosten van de karavaanrustplaats)"
+_STAL = "bij de Pluimguh-stal aan de weg van het Zijdeland naar Vadswatt, waar het zand groen wordt (ten zuidwesten van de karavaanrustplaats, het zandpaadje 'stalpad' af)"
 
 NPCS = {
     "nl_karavaanguh": ("Karavaanguh Kameelhaar", [
@@ -103,10 +103,10 @@ PLEK_POI = {
     "z7_nl_uitkijktoren": "boven op de vervallen uitkijktoren ten oosten van de weg naar Vadswatt",
     "z7_nl_steiger": _STEIGER,
     "z7_nl_pluimguhstal": _STAL,
-    "z7_nl_baan_1": _STAL + ", bij de eerste paal van de oefenbaan",
-    "z7_nl_baan_2": _STAL + ", bij de tweede paal van de oefenbaan (de bocht)",
-    "z7_nl_baan_3": _STAL + ", bij de derde paal van de oefenbaan (het heuveltje)",
-    "z7_nl_baan_4": _STAL + ", bij de finishpaal van de oefenbaan",
+    "z7_nl_baan_1": _STAL + ", op de slalom langs de pluimpalen op het noordelijke rechte stuk van de oefenbaan",
+    "z7_nl_baan_2": _STAL + ", op het westelijke eind van de ovale oefenbaan",
+    "z7_nl_baan_3": _STAL + ", op het zuidelijke rechte stuk van de oefenbaan",
+    "z7_nl_baan_4": _STAL + ", terug bij de start van de oefenbaan, naast het bordje 'Trainingsbaan'",
     "z7_nl_weide": _WEIDE,
 }
 
@@ -210,13 +210,14 @@ Q("z7_nl_pluim1", "nl_pluimmeester", "Pluimguh-stal: veertjes overal",
    ("npc", "Heb jij zelf een Pluimguh? Dan heb ik iets voor je. Een oefenbaan. Voor de lange wegen van het vasteland.")],
   munten=4000, xp=800)
 Q("z7_nl_pluim2", "nl_pluimmeester", "Pluimguh-stal: de oefenbaan",
-  "Achter de stal ligt een oefenbaan met vier palen. Rij er met je eigen Pluimguh langs, in de goede volgorde. Lopen telt niet: "
-  "Pluimpaard kijkt.",
-  [D("gebied", "poi:z7_nl_baan_1", 1, "Rij op je Pluimguh langs de eerste paal van de oefenbaan", plek="poi:z7_nl_baan_1"),
-   D("gebied", "poi:z7_nl_baan_2", 1, "Door de bocht, langs de tweede paal", plek="poi:z7_nl_baan_2"),
-   D("gebied", "poi:z7_nl_baan_3", 1, "Over het heuveltje, langs de derde paal", plek="poi:z7_nl_baan_3"),
-   D("gebied", "poi:z7_nl_baan_4", 1, "En door naar de finishpaal", plek="poi:z7_nl_baan_4")],
-  [("npc", "Vier palen. Eerste, bocht, heuveltje, finish. Rij op je eigen Pluimguh, anders telt het niet. Ik zie alles. Ik heb een verrekijker."),
+  "Naast de stal ligt een ovale oefenbaan, tegen de klok in: de slalom langs de pluimpalen, het westelijke eind, het zuidelijke rechte "
+  "stuk en terug naar de start. Rij hem met je eigen Pluimguh. Lopen telt niet: Pluimpaard kijkt.",
+  [D("gebied", "poi:z7_nl_baan_1", 1, "Rij op je Pluimguh de slalom langs de pluimpalen (noordelijke rechte stuk van de oefenbaan)",
+     plek="poi:z7_nl_baan_1"),
+   D("gebied", "poi:z7_nl_baan_2", 1, "Door de bocht naar het westelijke eind van de baan", plek="poi:z7_nl_baan_2"),
+   D("gebied", "poi:z7_nl_baan_3", 1, "Over het zuidelijke rechte stuk", plek="poi:z7_nl_baan_3"),
+   D("gebied", "poi:z7_nl_baan_4", 1, "En terug naar de start, bij het bordje 'Trainingsbaan'", plek="poi:z7_nl_baan_4")],
+  [("npc", "Tegen de klok in: slalom, bocht, rechte stuk, finish. Rij op je eigen Pluimguh, anders telt het niet. Ik zie alles. Ik heb een verrekijker."),
    ("npc", "Geen Pluimguh? Die kies je bij Stalmeester Veertje in de Pluimstal van Honingtak. Ik wacht wel. Ik ben geduldig. En ik heb thee.")],
   "Op je Pluimguh langs de vier palen van de oefenbaan.",
   [("npc", "Wat een rondje! Je Pluimguh liep alsof de wind hem duwde. Of was dat jij? Hihi."),

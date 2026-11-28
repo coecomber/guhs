@@ -49,16 +49,16 @@ public final class NlPlekken {
             Map.entry("npc:nl_reiziger_3", new BlockPos(3860, 66, -1580)),
             Map.entry("npc:nl_reiziger_4", new BlockPos(4292, 69, -1424)),
             Map.entry("npc:nl_reiziger_5", new BlockPos(4155, 67, -1295)),
-            // the Pluimguh stable (request 2026-11-28; land's nl_pluimguhstal, target ~3640, -1300 until NIEMANDSLAND.md has finals)
-            Map.entry("npc:nl_pluimmeester", new BlockPos(3640, 65, -1300)),
-            Map.entry("poi:z7_nl_pluimguhstal", new BlockPos(3644, 65, -1302)),
-            Map.entry("vondst:z7_nl_veren:1", new BlockPos(3636, 65, -1294)),
-            Map.entry("vondst:z7_nl_veren:2", new BlockPos(3650, 65, -1306)),
-            Map.entry("vondst:z7_nl_veren:3", new BlockPos(3642, 65, -1310)),
-            Map.entry("poi:z7_nl_baan_1", new BlockPos(3630, 65, -1290)),
-            Map.entry("poi:z7_nl_baan_2", new BlockPos(3615, 65, -1300)),
-            Map.entry("poi:z7_nl_baan_3", new BlockPos(3625, 65, -1318)),
-            Map.entry("poi:z7_nl_baan_4", new BlockPos(3645, 65, -1322)),
+            // the Pluimguh stable (request 2026-11-28; land's finals nl_pluimguhstal(_meester), nl_pluimguhstal_baan_1..3, baan = start/finish)
+            Map.entry("npc:nl_pluimmeester", new BlockPos(3649, 66, -1305)),
+            Map.entry("poi:z7_nl_pluimguhstal", new BlockPos(3651, 66, -1300)),
+            Map.entry("vondst:z7_nl_veren:1", new BlockPos(3655, 66, -1296)),
+            Map.entry("vondst:z7_nl_veren:2", new BlockPos(3657, 66, -1306)),
+            Map.entry("vondst:z7_nl_veren:3", new BlockPos(3650, 66, -1310)),
+            Map.entry("poi:z7_nl_baan_1", new BlockPos(3622, 66, -1313)),
+            Map.entry("poi:z7_nl_baan_2", new BlockPos(3598, 66, -1300)),
+            Map.entry("poi:z7_nl_baan_3", new BlockPos(3622, 66, -1287)),
+            Map.entry("poi:z7_nl_baan_4", new BlockPos(3646, 66, -1300)),
             // travellers resting at campfires along the other mainland roads (land's nl_kampvuur_*: stand spot 2 east of the fire)
             Map.entry("npc:nl_reiziger_6", new BlockPos(4731, 78, -2020)),
             Map.entry("npc:nl_reiziger_7", new BlockPos(4568, 69, -622)));
