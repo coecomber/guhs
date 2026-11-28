@@ -6,9 +6,16 @@
 
 ## 2. Seams (land columns, |top step| across an edge)
 
-- zone 6: noord: 1004 land, max 4, >2: 7, mean 0.11; zuid: 987 land, max 1, >2: 0, mean 0.13; west: 199 land, max 3, >2: 1, mean 0.24; oost: 768 land, max 1, >2: 0, mean 0.14
-- zone 7: noord: 425 land, max 2, >2: 0, mean 0.18; zuid: 941 land, max 3, >2: 1, mean 0.03; west: 832 land, max 3, >2: 3, mean 0.26; oost: 896 land, max 3, >2: 4, mean 0.05
-- every tile edge (land): steps > 2: 3526 of 306083 (inside tiles: 1.80 % of the x-steps are > 2)
+- zone 6: noord: 1024 land, max 0, >2: 0, mean 0.00; zuid: 987 land, max 0, >2: 0, mean 0.00; west: 219 land, max 0, >2: 0, mean 0.00; oost: 768 land, max 1, >2: 0, mean 0.00
+- zone 7: noord: 425 land, max 0, >2: 0, mean 0.00; zuid: 941 land, max 0, >2: 0, mean 0.00; west: 832 land, max 0, >2: 0, mean 0.00; oost: 896 land, max 1, >2: 0, mean 0.01
+- every tile edge (land): steps > 2: 3568 of 306143 (inside tiles: 1.80 % of the x-steps are > 2)
+
+## 2b. Exposed hollows across tile edges (a hollow column side facing open air: the 'look into the abyss' seam)
+
+- columns without any ground (and no water) along the zone-box edges: **0**
+- zone box <-> mainland: **5** edge cells with a hole of >= 2 blocks; worst: 14 at (3263, -744) tops 49/64, 14 at (3263, -745) tops 49/64, 14 at (3263, -746) tops 49/64, 9 at (3263, -743) tops 49/65, 9 at (3263, -747) tops 49/65
+- mainland <-> mainland: **4** edge cells with a hole of >= 2 blocks; worst: 60 at (5503, -3196) tops 120/59, 60 at (5503, -3197) tops 120/59, 18 at (6015, -2522) tops 79/60, 3 at (5482, -3201) tops 123/127
+- inside a zone (its own tiles): **1606** edge cells with a hole of >= 2 blocks; worst: 84 at (3839, -1959) tops 63/148, 81 at (3839, -1890) tops 148/66, 63 at (4031, -1828) tops 128/63, 63 at (4031, -1835) tops 128/63, 63 at (4031, -1836) tops 128/63, 57 at (4172, -2369) tops 63/121, 57 at (4168, -2369) tops 63/121, 54 at (4149, -705) tops 77/132, 54 at (4130, -705) tops 77/133, 47 at (3839, -1813) tops 63/111, 46 at (3967, -1893) tops 63/110, 46 at (3967, -1895) tops 63/110
 
 ## 3. Routes (roads, bridges, tunnels, pass)
 
@@ -17,12 +24,15 @@
 | saffraan_a (weg) | 945 | 945 | 0 | 0 | 0.00 at None |
 | a_s (weg) | 1097 | 1097 | 0 | 0 | 0.00 at None |
 | zijde_vadswatt (weg) | 456 | 456 | 0 | 0 | 0.00 at None |
+| zijde_noord (weg) | 0 | 0 | 0 | 0 | 0.00 at None |
+| karavaanpad (weg) | 143 | 143 | 0 | 0 | 0.00 at None |
+| stalpad (weg) | 110 | 110 | 0 | 0 | 0.00 at None |
 | tunnel_w (tunnel) | 971 | 971 | 0 | 0 | 0.00 at None |
 | tunnel_z (tunnel) | 770 | 770 | 0 | 0 | 0.00 at None |
 | vadswatt_b (weg) | 1111 | 1111 | 0 | 0 | 0.00 at None |
 | pas_no (pas) | 829 | 829 | 0 | 0 | 0.00 at None |
 | vadswatt_c (weg) | 1038 | 1038 | 0 | 0 | 0.00 at None |
-| b_keizer (weg) | 764 | 764 | 0 | 0 | 0.00 at None |
+| b_keizer (weg) | 764 | 764 | 0 | 1 | 1.00 at (5978, -2473) |
 | c_keizer (weg) | 638 | 638 | 0 | 0 | 0.00 at None |
 | s_b (weg) | 1163 | 1163 | 0 | 0 | 0.00 at None |
 
