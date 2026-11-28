@@ -148,7 +148,10 @@ EXTRA_BAZEN = {
     4: [],
     5: [("Gorgonzola", lambda: baas_std(59)), ("Donderbuik", lambda: baas_std(60))],
     6: [("Astrolabiumwachter", lambda: baas_std(66)), ("Glimmertje", lambda: baas_std(67)), ("Sterrenguh", lambda: baas_std(68))],
-    7: [],   # (the zone-7 bosses all hang on quests: BAAS_EVENT)
+    # Z7-verhaal: the dungeon's minibosses (De Grote Demper itself is the quest meld z7:kerker_klaar) and the raid De Wijstoren (lv 70,
+    # after the story: first clear; kerker + raid requests in Z7_IDS)
+    7: [("Ketelsmoor", lambda: baas_std(66)), ("Opperdemper", lambda: baas_std(67)), ("Posterwand", lambda: baas_std(70)),
+        ("De Omroep", lambda: baas_std(70)), ("Kanselier Wijsneus", lambda: baas_std(70))],
 }
 
 ZIJ = ("zij", "rijdier")

@@ -337,7 +337,7 @@ public class VadsrijkFtbGameTests {
         int invisible = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?invisible\"?\\s*:\\s*true").matcher(h).results().count();
         helper.assertTrue(invisible == 6, "six gate quests stay invisible until their zone opens: " + invisible);
         int verborgen = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?hide_until_deps_complete\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(verborgen == 14, "14 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
+        helper.assertTrue(verborgen == 17, "17 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
         helper.succeed();
     }
 

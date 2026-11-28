@@ -159,6 +159,7 @@
         "npc",
         "npc",
         "npc",
+        "npc",
         "npc"
       ],
       "praat": {
@@ -584,7 +585,7 @@
         "npc"
       ],
       "praat": {},
-      "actie_aanname": "",
+      "actie_aanname": "z7_stad:puzzel_ambacht",
       "actie_klaar": "z7_doe:z7_licht:ambacht+z7_huisdier:roetkatje",
       "start_items": [],
       "auto": false
@@ -762,7 +763,7 @@
         "npc"
       ],
       "praat": {},
-      "actie_aanname": "",
+      "actie_aanname": "z7_stad:puzzel_haven",
       "actie_klaar": "z7_doe:z7_licht:haven+z7_huisdier:kanaaleend",
       "start_items": [],
       "auto": false
@@ -968,7 +969,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:z7_academie"
+          "plek": "poi:z7_proeftuin"
         },
         {
           "soort": "praat",
@@ -994,7 +995,7 @@
         "npc"
       ],
       "praat": {},
-      "actie_aanname": "",
+      "actie_aanname": "z7_stad:puzzel_uitvinder",
       "actie_klaar": "z7_licht:uitvinder",
       "start_items": [],
       "auto": false
@@ -1156,7 +1157,7 @@
         "npc"
       ],
       "praat": {},
-      "actie_aanname": "",
+      "actie_aanname": "z7_stad:puzzel_station",
       "actie_klaar": "z7_doe:z7_licht:station+z7_huisdier:schoorsteenrat",
       "start_items": [],
       "auto": false
@@ -1374,7 +1375,7 @@
         "npc"
       ],
       "praat": {},
-      "actie_aanname": "",
+      "actie_aanname": "z7_stad:puzzel_platteland",
       "actie_klaar": "z7_doe:z7_licht:platteland+z7_rijdier:stoompony",
       "start_items": [],
       "auto": false
