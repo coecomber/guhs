@@ -180,9 +180,9 @@ public final class Z7VerhaalPlekken {
     );
 
     // ---- the zone box ------------------------------------------------------------------------------------------------------------
-    /** Is this point in zone 7 (its tile box, any height)? */
+    /** Is this point in zone 7? (Round 3: the 3D zone lookup, VadsrijkZones.zoneVan(x, y, z), never x/z alone.) */
     public static boolean zone7(double x, double y, double z) {
-        return Z7WereldPlekken.inTegels(x, z);
+        return nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(x, y, z) == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z7;
     }
 
     /** Is this point inside the town wall (the safe town area)? */

@@ -219,7 +219,7 @@ public final class Z7Haken {
      */
     static QuestStap route(ServerPlayer p, QuestStap s) {
         BlockPos d = s.doel();
-        if (d == null || !Vadsrijk.in(p) || !Z7VerhaalPlekken.zone7(d.getX(), d.getY(), d.getZ())
+        if (d == null || !QuestStap.inRijk(p) || !Z7VerhaalPlekken.zone7(d.getX(), d.getY(), d.getZ())
                 || Z7VerhaalPlekken.zone7(p.getX(), p.getY(), p.getZ())) {
             return s;
         }
