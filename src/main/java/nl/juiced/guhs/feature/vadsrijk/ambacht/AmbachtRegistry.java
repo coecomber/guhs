@@ -531,6 +531,17 @@ public final class AmbachtRegistry {
                     }
                     return 1;
                 })));
+        // 1.11 dev: the Meesterproeven of an ambacht: show, all but one step done (the next one finishes it), or forgotten
+        k.then(Commands.literal("proeven").then(Commands.argument("ambacht", StringArgumentType.word())
+                .suggests((c, b) -> SharedSuggestionProvider.suggest(ambachten(), b)).executes(c -> proeven(c, "")).then(Commands.argument("wat", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("bijna", "klaar", "reset"), b))
+                        .executes(c -> proeven(c, StringArgumentType.getString(c, "wat"))))));
+        // 1.11 dev: every continent group with its own level
+        k.then(Commands.literal("niveaus").executes(c -> {
+            AmbachtPlekken.GROEPEN.stream().filter(AmbachtPlekken.Groep::eigenLevel).sorted(java.util.Comparator.comparingInt(AmbachtPlekken.Groep::level))
+                    .forEach(g -> zeg(c, " " + g.level() + " " + g.ambacht().id + " " + g.id()));
+            return 1;
+        }));
         k.then(Commands.literal("reset").executes(c -> {
             ServerPlayer p = speler(c);
             AmbachtData.reset(p);
@@ -539,6 +550,22 @@ public final class AmbachtRegistry {
             return 1;
         }));
         event.getDispatcher().register(VadsrijkCommando.wortel(k));
+    }
+
+    private static int proeven(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String wat) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        Ambacht a = Ambacht.van(StringArgumentType.getString(c, "ambacht"));
+        if (a == null) {
+            return 0;
+        }
+        ServerPlayer p = speler(c);
+        for (Meesterproeven.Proef pr : Meesterproeven.van(a)) {
+            if (!wat.isEmpty()) {
+                Meesterproeven.zet(p, pr, wat.equals("reset") ? 0 : wat.equals("klaar") ? pr.doel() : pr.doel() - 1);
+            }
+            zeg(c, " " + pr.id() + " " + Meesterproeven.stand(p, pr) + "/" + pr.doel());
+        }
+        zeg(c, "Proeven van " + a.id + (Meesterproeven.open(p, a) ? " tellen nu" : " tellen nog niet (niveau " + AmbachtXp.CAP_ZONE7 + " en zone 7 open)"));
+        return 1;
     }
 
     private static List<String> lijstMetAlle() {

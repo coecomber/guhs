@@ -44,7 +44,7 @@ public final class Bestelbord {
 
     static {
         for (Materialen.Materiaal m : Materialen.ALLE.values()) {
-            if (m.tier() > 0) {
+            if (m.tier() > 0 && !m.top()) {   // (1.11: no orders for the top materials of the hardest spots)
                 boolean korf = m.soort() == NodeSoort.KORF;
                 b("breng_" + m.id(), "breng", m.ambacht(), korf ? Imkeren.korfLevel(m.tier()) : AmbachtXp.tierLevel(m.tier()), m.id(), korf ? 4 : 10);
             }

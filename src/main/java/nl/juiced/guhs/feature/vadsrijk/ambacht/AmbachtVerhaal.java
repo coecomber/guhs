@@ -44,7 +44,7 @@ import nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken;
  *   ({@link #gemist}) so the story the player is in stays in front, and the per-player zone gate asks for every chain of the zones
  *   up to the one he wants to leave ({@link #ok}, {@code ZonePoort.toegang}). Who already stands in a later zone keeps it.</li>
  *   <li><b>Story items</b> ({@link #ITEMS}, {@code guhs:vr_amb_verhaal_<id>}) are {@code Recepten.verhaalRecept}s at the zone's tier
- *   level (z1 5, z2 12, z3 22, z4 32, z5 40, z6 48, z7 56), only makeable while their step asks for them ({@link #magMaken}).</li>
+ *   level (z1 5, z2 12, z3 22, z4 32, z5 40; 1.11: on the continent the start of the tier before: z6 40, z7 48), only makeable while their step asks for them ({@link #magMaken}).</li>
  *   <li><b>Listening</b>: gathering ({@code MateriaalTas.GEGEVEN}: {@code meld "ambacht_oogst:<kind>"}) and making
  *   ({@link #gemaakt}: {@code meld "ambacht_maak:<recipe>"} and {@code "ambacht_maak:<soort>_<doel>"}).</li>
  * </ul>
@@ -88,7 +88,10 @@ public final class AmbachtVerhaal {
         }
     }
 
-    /** The recipes: per zone the tier level of that zone ({@link AmbachtXp#TIER_MIN}), from that zone's gathered materials. */
+    /**
+     * The recipes: per zone the tier level of that zone ({@link AmbachtXp#TIER_MIN}), from that zone's gathered materials. 1.11: zones 6
+     * and 7 ask only the start of the tier before (40 / 48), like the spots of their gather step (Zone6Haken/Zone7Haken).
+     */
     static void recepten() {
         Recepten.verhaalRecept("tempelsleutel", Ambacht.SMEDEN, 5, 1, () -> new ItemStack(ITEMS.get("tempelsleutel").get()),
                 Recepten.ingredient(4, "zwamsteel"), Recepten.ingredient(4, "pluisijzer"));
@@ -102,10 +105,10 @@ public final class AmbachtVerhaal {
                 Recepten.ingredient(5, "wolkenwol"));
         // 1.10.4: zone 6 has its own T6 materials now (Zone6Haken): silk thread from the mulberry trees + star gold, at the smidse of
         // Saffraanpoort's bazaar (T6 recipes: only at the zone-6 teachers)
-        Recepten.verhaalRecept("kompaskoord", Ambacht.SMEDEN, 48, 6, () -> new ItemStack(ITEMS.get("kompaskoord").get()),
+        Recepten.verhaalRecept("kompaskoord", Ambacht.SMEDEN, 40, 6, () -> new ItemStack(ITEMS.get("kompaskoord").get()),
                 Recepten.ingredient(3, "zijdedraad"), Recepten.ingredient(2, "sterrengoud"));
         // Z7-ambacht: zone 7's T7 materials (Zone7Haken): Kopermijn copper + steam-oak grease resin, at the Vadswatt smith teacher
-        Recepten.verhaalRecept("raderkoppeling", Ambacht.SMEDEN, 56, 7, () -> new ItemStack(ITEMS.get("raderkoppeling").get()),
+        Recepten.verhaalRecept("raderkoppeling", Ambacht.SMEDEN, 48, 7, () -> new ItemStack(ITEMS.get("raderkoppeling").get()),
                 Recepten.ingredient(3, "vadskoper"), Recepten.ingredient(2, "smeerhars"));
         // Meester Knutsel's lesson: the Klein Vadsdrankje (the only potion the shops still sell) is a Koken T1 recipe too
         Recepten.WAREN.put("klein_vadsdrankje", () -> new ItemStack(EcoSpul.KLEIN_VADSDRANKJE.get()));

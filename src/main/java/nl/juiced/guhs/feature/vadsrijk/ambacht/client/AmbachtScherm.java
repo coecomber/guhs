@@ -99,7 +99,11 @@ public class AmbachtScherm extends EcoScherm {
             g.fill(x, y, x + bw - 3, y + bh, ((i + i / kol) % 2 == 0) ? RIJ_A : RIJ_B);
             slot(g, mx, my, x + 3, y + 3, icoon(t.getStringOr("icoon", "minecraft:book")), false);
             String id = t.getStringOr("id", "");
-            g.text(font, Component.translatable("vadsrijk.ambacht.naam." + id).withStyle(ChatFormatting.BOLD), x + 24, y + 4, TEKST, false);
+            Component naam = Component.translatable("vadsrijk.ambacht.naam." + id).withStyle(ChatFormatting.BOLD);
+            g.text(font, naam, x + 24, y + 4, TEKST, false);
+            if (t.getBooleanOr("ster", false)) {   // 1.11: every Meesterproef of this ambacht done
+                g.text(font, Component.translatable("vadsrijk.ambacht.proef.ster"), x + 27 + font.width(naam), y + 4, GOUD, false);
+            }
             int lv = t.getIntOr("level", 1);
             g.text(font, Component.translatable("vadsrijk.ambacht.lv", lv, data.getIntOr("cap", 60)), x + 24, y + 15, ZACHT, false);
             if (t.getBooleanOr("meester", false)) {
@@ -111,6 +115,7 @@ public class AmbachtScherm extends EcoScherm {
             g.fill(bx, y + 30, bx + bbw, y + 36, 0xFFE8C8DC);
             g.fill(bx, y + 30, bx + (int) (bbw * (nodig <= 0 ? 1 : Math.min(1.0, in / (double) nodig))), y + 36, t.getIntOr("kleur", 0xFFFF6FB5));
             tip(mx, my, bx, y + 28, bbw, 10, List.of(Component.translatable("vadsrijk.ambacht.xp_balk", in, nodig)));
+            proeven(g, mx, my, t.getListOrEmpty("proeven"), x, y, bw);
             klikvlak(x, y, bw - 3, bh, () -> open("recepten", id, ""));
         }
         int y = top + 42 + ((l.size() + kol - 1) / kol) * (bh + 3) + 2;
@@ -121,6 +126,26 @@ public class AmbachtScherm extends EcoScherm {
         long u = data.getLongOr("uitgerust", 0);
         g.text(font, Component.translatable("vadsrijk.ambacht.boek.uitgerust", u / 60, 120), left + 8, y + 11, ZACHT, false);
         g.text(font, Component.translatable("vadsrijk.ambacht.penning.stand", data.getIntOr("penningen", 0)), left + 8, y + 22, GOUD, false);
+    }
+
+    /** 1.11: the Meesterproeven of one ambacht at the top level: "Meesterproeven 2/4" in its tile, the list on hover. */
+    private void proeven(GuiGraphicsExtractor g, int mx, int my, ListTag l, int x, int y, int bw) {
+        if (l.isEmpty()) {
+            return;
+        }
+        int klaar = 0;
+        List<Component> regels = new java.util.ArrayList<>();
+        regels.add(Component.translatable("vadsrijk.ambacht.proef.kop").withStyle(ChatFormatting.GOLD));
+        for (int k = 0; k < l.size(); k++) {
+            CompoundTag e = l.getCompoundOrEmpty(k);
+            int doel = e.getIntOr("doel", 1), stand = e.getIntOr("stand", 0);
+            klaar += stand >= doel ? 1 : 0;
+            regels.add(Component.translatable("vadsrijk.ambacht.proef.regel", Component.translatable(e.getStringOr("key", ""), doel), stand, doel)
+                    .withStyle(stand >= doel ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+        }
+        Component kort = Component.translatable("vadsrijk.ambacht.proef.kort", klaar, l.size());
+        g.text(font, kort, x + bw - 8 - font.width(kort), y + 15, GOUD, false);
+        tip(mx, my, x, y, bw - 3, 26, regels);
     }
 
     private void ambachtKeuze(GuiGraphicsExtractor g, int mx, int my, String tab, boolean totaal) {

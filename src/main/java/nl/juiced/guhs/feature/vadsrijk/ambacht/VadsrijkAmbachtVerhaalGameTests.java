@@ -125,10 +125,10 @@ public class VadsrijkAmbachtVerhaalGameTests {
         }
         helper.assertTrue(volgorde.indexOf("hq03c_opruimen") < volgorde.indexOf("hq03d_knutsel")
                 && volgorde.indexOf("hq03f_maken") < volgorde.indexOf("hq04_kampvuur"), "the lesson sits between Opruimen and the campfire");
-        // story recipes: the zone's tier level (z1 5, z2 12, z3 22, z4 32, z5 40, z6 48)
+        // story recipes: the zone's tier level (z1 5, z2 12, z3 22, z4 32, z5 40; 1.11: z6 40, z7 48)
         Object[][] eis = {{"tempelsleutel", Ambacht.SMEDEN, 5}, {"warme_kandijsoep", Ambacht.KOKEN, 12}, {"lijmdrankje", Ambacht.KOKEN, 22},
-                {"koraallampion", Ambacht.SMEDEN, 32}, {"wolkendekentje", Ambacht.SMEDEN, 40}, {"kompaskoord", Ambacht.SMEDEN, 48},
-                {"raderkoppeling", Ambacht.SMEDEN, 56}};   // (Z7-ambacht: z7 56)
+                {"koraallampion", Ambacht.SMEDEN, 32}, {"wolkendekentje", Ambacht.SMEDEN, 40}, {"kompaskoord", Ambacht.SMEDEN, 40},
+                {"raderkoppeling", Ambacht.SMEDEN, 48}};   // (1.11: the continent asks the start of the tier before)
         for (Object[] e : eis) {
             Recepten.Recept r = Recepten.van((String) e[0]);
             helper.assertTrue(r != null && r.soort().equals("verhaal") && r.ambacht() == e[1] && r.level() == (int) e[2],
@@ -163,16 +163,27 @@ public class VadsrijkAmbachtVerhaalGameTests {
                 Materialen.Materiaal m = Materialen.van(new ItemStack(Questlog.item(d.doel())));
                 helper.assertTrue(m != null, q.id() + ": " + d.doel() + " is a material");
                 boolean ergens = false;
+                int laagste = 999;
                 for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
                     if (g.zone() != zone || g.anker() == null) {
                         continue;
                     }
-                    ergens |= g.soort() == NodeSoort.KORF ? m.id().equals(g.honing())
+                    boolean hier = g.soort() == NodeSoort.KORF ? m.id().equals(g.honing())
                             : g.soort() == m.soort() && g.tier() == m.tier() || m.id().equals("roze_hars") && g.soort() == NodeSoort.HOUT && g.tier() == 3;
+                    ergens |= hier;
+                    if (hier) {
+                        laagste = Math.min(laagste, g.level());
+                    }
                 }
                 helper.assertTrue(ergens, q.id() + ": " + m.id() + " is gathered somewhere in zone " + zone);
-                int nodig = m.soort() == NodeSoort.KORF ? Imkeren.korfLevel(zone) : AmbachtXp.tierLevel(m.tier());
-                helper.assertTrue(nodig <= Math.max(1, AmbachtXp.TIER_MIN[zone]), q.id() + ": " + m.id() + " needs level " + nodig);
+                // (1.11: the continent's steps ask the start of the tier before; the tracker's spot too)
+                int mag = Math.max(1, AmbachtXp.TIER_MIN[zone >= 6 ? zone - 1 : zone]);
+                helper.assertTrue(laagste <= mag, q.id() + ": " + m.id() + " needs level " + laagste + " > " + mag);
+                if (zone >= 6) {
+                    BlockPos doel = nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek.POI.get(d.plek().substring("poi:".length()));
+                    helper.assertTrue(AmbachtPlekken.GROEPEN.stream().anyMatch(g -> g.zone() == zone && g.soort() == m.soort() && g.level() <= mag
+                            && g.anker() != null && g.anker().equals(doel)), q.id() + ": the tracker of " + m.id() + " points at a spot of level <= " + mag);
+                }
             }
         }
         helper.succeed();

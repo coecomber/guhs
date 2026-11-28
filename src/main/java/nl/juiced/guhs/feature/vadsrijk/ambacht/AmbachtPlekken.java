@@ -53,6 +53,20 @@ public final class AmbachtPlekken {
         public Ambacht ambacht() {
             return soort.ambacht;
         }
+
+        /** 1.11: does this group have its own level (the continent)? Zones 1-5: no, they follow their tier. */
+        public boolean eigenLevel() {
+            return LEVELS.containsKey(id);
+        }
+
+        /**
+         * The ambacht level this group needs: its own (1.11, the continent) or its tier's start (hives: the softer
+         * {@link Imkeren#korfLevel}).
+         */
+        public int level() {
+            Integer l = LEVELS.get(id);
+            return l != null ? l : soort == NodeSoort.KORF ? Imkeren.korfLevel(tier) : AmbachtXp.tierLevel(tier);
+        }
     }
 
     /** A workshop/board guh in a hub: its NPC id, the hub's POI, the workshop (null = the Bestel- en Ambachtsbord). */
@@ -66,6 +80,8 @@ public final class AmbachtPlekken {
     public static final int POSITIES = 4;
     /** The default empty time of a harvested spot (seconds). */
     public static final int LEEG_MIN = 60, LEEG_MAX = 120;
+    /** 1.11: group id -> its own level (the groups of zones 6 and 7 and their no-man's-land; every other group follows its tier). */
+    private static final Map<String, Integer> LEVELS = new java.util.concurrent.ConcurrentHashMap<>();
     public static final List<Groep> GROEPEN = new ArrayList<>();
     public static final List<Werkplaats> WERKPLAATSEN = new ArrayList<>();
     /** 1.10.4: workshop guhs that stand exactly on their POI (the Ambachtseiland huts) instead of in a ring round a hub square. */
@@ -236,6 +252,14 @@ public final class AmbachtPlekken {
                 Zoek.BLOEM, honing, LEEG_MIN, LEEG_MAX);
         voeg(g);
         return g;
+    }
+
+    /** 1.11: gives an already registered group its own level (1-80; see {@link Groep#level}). */
+    public static void zetLevel(String groep, int level) {
+        if (groep(groep) == null) {
+            throw new IllegalArgumentException("no ambacht group " + groep);
+        }
+        LEVELS.put(groep, Math.max(1, Math.min(AmbachtXp.CAP_ZONE7, level)));
     }
 
     /**

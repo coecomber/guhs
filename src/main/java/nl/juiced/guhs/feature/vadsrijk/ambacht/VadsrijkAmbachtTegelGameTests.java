@@ -156,9 +156,11 @@ public class VadsrijkAmbachtTegelGameTests {
     public static void t7XpTempo(GameTestHelper helper) {
         double t6 = AmbachtXp.xpVoor(52) / (double) AmbachtXp.VERZAMEL[6], t7 = AmbachtXp.xpVoor(63) / (double) AmbachtXp.VERZAMEL[7];
         helper.assertTrue(Math.abs(t7 / t6 - 1) < 0.15, "harvests per level: T6 " + t6 + ", T7 " + t7);
-        long t7Band = AmbachtXp.totaalVoor(70) - AmbachtXp.totaalVoor(56), t6Band = AmbachtXp.totaalVoor(56) - AmbachtXp.totaalVoor(48);
-        double acties7 = t7Band / (double) AmbachtXp.VERZAMEL[7], acties6 = t6Band / (double) AmbachtXp.VERZAMEL[6];
-        helper.assertTrue(acties7 > acties6 && acties7 < acties6 * 2.5, "the T7 band (14 levels) " + acties7 + " harvests vs T6 (8 levels) " + acties6);
+        // 1.11: at spots of your own level a level keeps taking about as many harvests all the way to the cap 80
+        for (int lv = 46; lv < 80; lv++) {
+            double n = AmbachtXp.xpVoor(lv) / (double) AmbachtXp.plekXp(lv);
+            helper.assertTrue(n >= 35 && n <= 47, "harvests for level " + lv + ": " + n + " (mid-T6 on the tier amount: " + t6 + ")");
+        }
         helper.succeed();
     }
 }

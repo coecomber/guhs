@@ -47,7 +47,7 @@ public final class Materialen {
 
     /**
      * One material: its spot kind ({@link NodeSoort}: which ambacht gathers it), tier (0 = rare), its colour (icon), and for fish:
-     * when it bites ("" always, "nacht", "regen"; "duik" = a coral find).
+     * when it bites ("" always, "nacht", "regen"; "duik" = a coral find); "top" = a top material (1.11, any kind).
      */
     public record Materiaal(String id, NodeSoort soort, int tier, int kleur, String wanneer) {
         /** The ambacht that gathers it (1.10.4: Verzamelen or Vissen). */
@@ -72,12 +72,19 @@ public final class Materialen {
             return soort == NodeSoort.DUIK;
         }
 
+        /** 1.11: a top material (only from continent spots of level {@link Verzamelen#TOP_NIVEAU} and up, next to the normal find). */
+        public boolean top() {
+            return TOP.equals(wanneer);
+        }
+
         /** A real fish (the fish collection). */
         public boolean vis() {
             return soort == NodeSoort.VIS && tier > 0;
         }
     }
 
+    /** 1.11: {@link Materiaal#wanneer} of the top materials. */
+    public static final String TOP = "top";
     public static final Map<String, Materiaal> ALLE = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<MateriaalItem>> ITEM = new LinkedHashMap<>();
 
@@ -163,6 +170,12 @@ public final class Materialen {
         v("stoommeerval", 7, 0x8A9AA8, "regen");
         m("dakhoning", NodeSoort.KORF, 7, 0xF0B060);
         m("molenhoning", NodeSoort.KORF, 7, 0xE8C878);
+        // ---- 1.11: the top materials of the continent (only from spots of level 70 and up, as an extra): glow bronze from the deepest
+        // veins, boiler-hard wood, the spark flower and the cogwheel carp; recipes of level 70-80 ----------------------------------
+        top("gloeibrons", NodeSoort.ERTS, 0xFF8AB8);
+        top("ketelhout", NodeSoort.HOUT, 0x6A3A2A);
+        top("vonkenbloem", NodeSoort.KRUID, 0xFFB84A);
+        top("tandwielkarper", NodeSoort.VIS, 0xE8B850);
     }
 
     /**
@@ -193,6 +206,10 @@ public final class Materialen {
         voeg(new Materiaal(id, s, tier, kleur, ""));
     }
 
+    private static void top(String id, NodeSoort s, int kleur) {
+        voeg(new Materiaal(id, s, 7, kleur, TOP));
+    }
+
     private static void v(String id, int tier, int kleur, String wanneer) {
         voeg(new Materiaal(id, "duik".equals(wanneer) ? NodeSoort.DUIK : NodeSoort.VIS, tier, kleur, wanneer));
     }
@@ -200,7 +217,7 @@ public final class Materialen {
     private static void voeg(Materiaal m) {
         ALLE.put(m.id(), m);
         ITEM.put(m.id(), ITEMS.registerItem(m.itemId(), p -> new MateriaalItem(p, m), () -> new Item.Properties().stacksTo(64)
-                .rarity(m.zeldzaam() ? Rarity.RARE : Rarity.COMMON)));
+                .rarity(m.zeldzaam() || m.top() ? Rarity.RARE : Rarity.COMMON)));
     }
 
     // ---- helpers -----------------------------------------------------------------------------------------------------------------
@@ -228,22 +245,33 @@ public final class Materialen {
         return s.getItem() instanceof MateriaalItem m ? m.materiaal : null;
     }
 
-    /** The materials of one spot kind and tier (rare ones: tier 0). */
+    /** 1.11: the top material of a spot kind (null: none). */
+    @Nullable
+    public static Materiaal top(NodeSoort s) {
+        for (Materiaal m : ALLE.values()) {
+            if (m.soort() == s && m.top()) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    /** The materials of one spot kind and tier (rare ones: tier 0; 1.11: the top materials are not in it). */
     public static List<Materiaal> van(NodeSoort s, int tier) {
         List<Materiaal> l = new ArrayList<>();
         for (Materiaal m : ALLE.values()) {
-            if (m.soort() == s && m.tier() == tier) {
+            if (m.soort() == s && m.tier() == tier && !m.top()) {
                 l.add(m);
             }
         }
         return l;
     }
 
-    /** The materials an ambacht gathers on a tier (every kind of it). */
+    /** The materials an ambacht gathers on a tier (every kind of it; not the top materials). */
     public static List<Materiaal> van(Ambacht a, int tier) {
         List<Materiaal> l = new ArrayList<>();
         for (Materiaal m : ALLE.values()) {
-            if (m.ambacht() == a && m.tier() == tier) {
+            if (m.ambacht() == a && m.tier() == tier && !m.top()) {
                 l.add(m);
             }
         }

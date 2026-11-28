@@ -260,10 +260,14 @@ public final class AmbachtClient {
                         g.guiHeight() / 2 + 14, 0xFFB8B8C8);
             } else if (p != null) {
                 Component c = p.soort() == NodeSoort.KORF
-                        ? Component.translatable(p.eigen() ? "vadsrijk.ambacht.hud.korf" : "vadsrijk.ambacht.hud.korf_vrij", p.raten(),
+                        ? !p.eigen() && !p.lvOk() ? Component.translatable("vadsrijk.ambacht.hud.te_laag_lv", Component.translatable(p.soort().naamKey()), p.nodig())
+                        : Component.translatable(p.eigen() ? "vadsrijk.ambacht.hud.korf" : "vadsrijk.ambacht.hud.korf_vrij", p.raten(),
                                 Component.translatable("item.guhs.vr_amb_" + p.honing()))
-                        : Component.translatable(p.lvOk() ? "vadsrijk.ambacht.hud.plek" : "vadsrijk.ambacht.hud.te_laag", Component.translatable(p.soort().naamKey()),
-                                p.tier(), p.nodig());
+                        : p.eigenLv()   // 1.11: the continent's spots show their own level
+                                ? Component.translatable(p.lvOk() ? "vadsrijk.ambacht.hud.plek_lv" : "vadsrijk.ambacht.hud.te_laag_lv",
+                                        Component.translatable(p.soort().naamKey()), p.nodig())
+                                : Component.translatable(p.lvOk() ? "vadsrijk.ambacht.hud.plek" : "vadsrijk.ambacht.hud.te_laag",
+                                        Component.translatable(p.soort().naamKey()), p.tier(), p.nodig());
                 g.centeredText(mc.font, c, g.guiWidth() / 2, g.guiHeight() / 2 + 14, p.lvOk() ? 0xFFFFE8F4 : 0xFFFF9090);
                 if (p.zeldzaam()) {
                     g.centeredText(mc.font, Component.translatable("vadsrijk.ambacht.hud.zeldzaam"), g.guiWidth() / 2, g.guiHeight() / 2 + 25, 0xFFFFD84A);

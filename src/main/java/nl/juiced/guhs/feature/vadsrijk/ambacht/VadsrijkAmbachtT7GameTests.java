@@ -50,7 +50,7 @@ public class VadsrijkAmbachtT7GameTests {
         AmbachtXp.zones(ZonePoort.open());
     }
 
-    /** Zone 7 closed (live): every tier rule is 1.10.4's (T6 runs to cap 60); open: T7 from 56 and cap 70. */
+    /** Zone 7 closed (live): every tier rule is 1.10.4's (T6 runs to cap 60); open: T7 from 56 and cap 80 (1.11). */
     @GuhTest(template = "empty", batch = BATCH)
     public static void tierVolgtDeZonepoort(GameTestHelper helper) {
         try {
@@ -59,10 +59,10 @@ public class VadsrijkAmbachtT7GameTests {
             helper.assertTrue(AmbachtXp.tierVoor(60) == 6 && AmbachtXp.tierVoor(56) == 6 && AmbachtXp.tierTop(6) == 60, "closed: T6 runs to 60 (live today)");
             helper.assertTrue(AmbachtXp.verzamel(6, 60) == AmbachtXp.VERZAMEL[6] && AmbachtXp.levelVan(Long.MAX_VALUE / 4) == 60, "closed: full xp on T6, capped at 60");
             AmbachtXp.zones(7);
-            helper.assertTrue(AmbachtXp.OPEN_TIER == 7 && AmbachtXp.CAP == 70 && Zone7Haken.CAP == 70, "open: T7 + cap 70");
+            helper.assertTrue(AmbachtXp.OPEN_TIER == 7 && AmbachtXp.CAP == 80 && Zone7Haken.CAP == 80, "open: T7 + cap 80");
             helper.assertTrue(AmbachtXp.MAX_TIER == 7 && AmbachtXp.TIER_MIN[7] == 56 && AmbachtXp.tierVoor(56) == 7 && AmbachtXp.tierVoor(55) == 6,
                     "T7 from 56");
-            helper.assertTrue(AmbachtXp.tierTop(6) == 55 && AmbachtXp.tierTop(7) == 70 && AmbachtXp.levelVan(Long.MAX_VALUE / 4) == 70, "open: bands");
+            helper.assertTrue(AmbachtXp.tierTop(6) == 55 && AmbachtXp.tierTop(7) == 80 && AmbachtXp.levelVan(Long.MAX_VALUE / 4) == 80, "open: bands");
             helper.assertTrue(AmbachtXp.VERZAMEL[7] > AmbachtXp.VERZAMEL[6], "T7 gives more xp a harvest");
         } finally {
             herstel();
@@ -115,9 +115,19 @@ public class VadsrijkAmbachtT7GameTests {
         helper.succeed();
     }
 
-    /** A Verzamelen 56 player gathers T7 ore, wood, herbs and fish at the zone-7 groups; at 55 not; the roof hive gives dakhoning. */
+    /** At a group's own level (1.11) a player gathers T7 ore, wood, herbs and fish; a level below not; the roof hive gives dakhoning. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void materialenTeHalen(GameTestHelper helper) {
+        try {
+            AmbachtXp.zones(7);
+            materialen(helper);
+        } finally {
+            herstel();
+        }
+        helper.succeed();
+    }
+
+    private static void materialen(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         ServerPlayer p = speler(helper);
         int n = 0;
@@ -125,9 +135,9 @@ public class VadsrijkAmbachtT7GameTests {
             Groep g = AmbachtPlekken.groep(id);
             Ambacht a = g.ambacht();
             Spot s = spot(helper, g, n++);
-            AmbachtData.zetLevel(p, a, 55);
-            helper.assertTrue(Verzamelen.doeOogst(p, sl, s, 1).equals("vadsrijk.ambacht.oogst.te_laag"), id + ": needs 56");
-            AmbachtData.zetLevel(p, a, 56);
+            AmbachtData.zetLevel(p, a, g.level() - 1);
+            helper.assertTrue(Verzamelen.doeOogst(p, sl, s, 1).equals("vadsrijk.ambacht.oogst.te_laag"), id + ": needs " + g.level());
+            AmbachtData.zetLevel(p, a, g.level());
             Verzamelen.LAATSTE.remove(p.getUUID());
             int voor = MateriaalTas.tel(p, x -> Materialen.van(x) != null && Materialen.van(x).tier() == 7 && Materialen.van(x).soort() == g.soort());
             String m = Verzamelen.doeOogst(p, sl, s, 2);
@@ -136,13 +146,12 @@ public class VadsrijkAmbachtT7GameTests {
         }
         Groep kg = AmbachtPlekken.groep("z7_korf_daktuinen");
         Spot k = spot(helper, kg, n);
-        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, Imkeren.korfLevel(7));
+        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, kg.level());
         helper.assertTrue(Verzamelen.doeOogst(p, sl, k, 1).isEmpty() && Imkeren.eigen(p, k), "hive placed on the roof garden");
         Imkeren.vul(p, k);
         Verzamelen.doeOogst(p, sl, k, 2);
         helper.assertTrue(MateriaalTas.tel(p, x -> Materialen.van(x) != null && Materialen.van(x).id().equals("dakhoning")) == Imkeren.MAX_RATEN,
                 "dakhoning harvested");
-        helper.succeed();
     }
 
     /** T7 recipes: jewellery, Meesterwerk, Koken; made only at the Vadswatt teachers (who make T1-T6 too); zone 6 stays at T6. */
@@ -197,7 +206,7 @@ public class VadsrijkAmbachtT7GameTests {
             helper.assertTrue(d.plek().startsWith("poi:amb_z7_"), d.doel() + ": the tracker points into zone 7: " + d.plek());
         }
         Recepten.Recept koppeling = Recepten.van("raderkoppeling");
-        helper.assertTrue(koppeling.tier() == 7 && koppeling.level() == 56 && koppeling.ambacht() == Ambacht.SMEDEN, "the coupling: Smeden 56, T7");
+        helper.assertTrue(koppeling.tier() == 7 && koppeling.level() == 48 && koppeling.ambacht() == Ambacht.SMEDEN, "the coupling: Smeden 48 (1.11), T7");
         helper.assertTrue(Werkplaats.magHier("z7_leermeester_smeden", koppeling) && !Werkplaats.magHier("z6_leermeester_smeden", koppeling), "made in Vadswatt");
         helper.assertTrue(b.doelen().get(0).plek().equals("npc:z7_leermeester_smeden"), "the tracker points at the Vadswatt smith teacher");
         ServerPlayer p = speler(helper);

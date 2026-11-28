@@ -124,6 +124,18 @@ public final class Recepten {
         POST.put("opperzwambeeld", () -> new ItemStack(EcoSpul.OPPERZWAM_BEELD.get()));
         POST.put("mini_koning", () -> new ItemStack(EcoSpul.MINI_KONING_KLODDER.get()));
         POST.put("vlieger", () -> new ItemStack(Materialen.VLIEGER.get()));   // U-AMBACHT2
+        // 1.11: the continent's post items (level 61-80): clothes that are also sold for coins elsewhere, like the ones above. Never the
+        // vw_ deco of Vadswatt (user decision: not craftable, not for sale) and only what scheiding.ThuisWaren lets home
+        POST.put("plukmandje", () -> new ItemStack(ModItems.clothingItem(GuhClothes.PLUKMANDJE)));
+        POST.put("visvest", () -> new ItemStack(ModItems.clothingItem(GuhClothes.VISVEST)));
+        POST.put("mijnoverall", () -> new ItemStack(ModItems.clothingItem(GuhClothes.KAASMIJN_OVERALL)));
+        POST.put("mijnzakdoek", () -> new ItemStack(ModItems.clothingItem(GuhClothes.KAASMIJN_ZAKDOEK)));
+        POST.put("koksmuts", () -> new ItemStack(ModItems.clothingItem(GuhClothes.GRILL_KOKSMUTS)));
+        POST.put("racebril", () -> new ItemStack(ModItems.clothingItem(GuhClothes.RACEBRIL)));
+        POST.put("ballonbril", () -> new ItemStack(ModItems.clothingItem(GuhClothes.BALLONBRIL)));
+        POST.put("ballonpet", () -> new ItemStack(ModItems.clothingItem(GuhClothes.BALLONPET)));
+        POST.put("duikbril", () -> new ItemStack(ModItems.clothingItem(GuhClothes.DUIKBRIL)));
+        POST.put("sterrencape", () -> new ItemStack(ModItems.clothingItem(GuhClothes.STERRENCAPE)));
         WAREN.put("snelpootjesdrankje", () -> new ItemStack(EcoSpul.SNELPOOTJESDRANKJE.get()));   // 1.10.4: no longer in the shops
         WAREN.put("vahoegdrankje", () -> new ItemStack(EcoSpul.VAHOEGDRANKJE.get()));
 
@@ -231,6 +243,18 @@ public final class Recepten {
         r("post_klodderknuffel", Ambacht.SMEDEN, 27, 3, "post:klodderknuffel", 1, i(6, "schemerzijde"), i(4, "pluiskatoen"), i(1, "gouden_klaver"));
         // kite building (zone 4's Vliegereiland): a guh-kite for home, sewn on kite bamboe
         r("post_vlieger", Ambacht.SMEDEN, 35, 4, "post:vlieger", 1, i(3, "zeegaren"), i(2, "vliegerbamboe"));
+        // 1.11: something new every 2 levels up to 80 (T7: only at the Vadswatt teachers); clothes for home, never power. From 72 on
+        // with the top materials of the hardest spots
+        r("post_plukmandje", Ambacht.SMEDEN, 61, 7, "post:plukmandje", 1, i(4, "poetskatoen"), i(2, "stoomeikhout"));
+        r("post_visvest", Ambacht.SMEDEN, 63, 7, "post:visvest", 1, i(5, "poetskatoen"), i(1, VIS7));
+        r("post_mijnoverall", Ambacht.SMEDEN, 66, 7, "post:mijnoverall", 1, i(5, "poetskatoen"), i(2, "vadskoper"));
+        r("post_mijnzakdoek", Ambacht.SMEDEN, 68, 7, "post:mijnzakdoek", 1, i(4, "poetskatoen"), i(2, "dakmunt"));
+        r("post_koksmuts", Ambacht.SMEDEN, 70, 7, "post:koksmuts", 1, i(6, "poetskatoen"), i(1, "dakmunt"));
+        r("post_racebril", Ambacht.SMEDEN, 72, 7, "post:racebril", 1, i(2, "gloeibrons"), i(4, "vadskoper"), i(1, "smeerhars"));
+        r("post_ballonbril", Ambacht.SMEDEN, 74, 7, "post:ballonbril", 1, i(2, "gloeibrons"), i(2, "ketelhout"), i(2, "smeerhars"));
+        r("post_ballonpet", Ambacht.SMEDEN, 76, 7, "post:ballonpet", 1, i(2, "gloeibrons"), i(4, "poetskatoen"), i(1, "ketelhout"));
+        r("post_duikbril", Ambacht.SMEDEN, 78, 7, "post:duikbril", 1, i(3, "gloeibrons"), i(2, "smeerhars"), i(1, "tandwielkarper"));
+        r("post_sterrencape", Ambacht.SMEDEN, 80, 7, "post:sterrencape", 1, i(4, "gloeibrons"), i(6, "poetskatoen"), i(4, "glinstergruis"), i(2, "vonkenbloem"));
 
         // ---- U-AMBACHT2: T4 (zone 4, De Lampionkust) and T5 (zone 5, Hoogvads) Koken ------------------------------------------------
         // (T4/T5 are made in Hoogvads' Ambachtsgilde; T4 Koken also at Kok Garnaal's kitchen in Lampionhaven: see Werkplaats.magHier)
@@ -260,6 +284,18 @@ public final class Recepten {
         r("stoom_energiedrank", Ambacht.KOKEN, 59, 7, "drank:stoom_energiedrank", 2, i(1, "dakmunt"), i(1, VIS7));
         r("raderfeestmaal", Ambacht.KOKEN, 62, 7, "eten:raderfeestmaal", 1, i(2, VIS7), i(2, HONING7), i(2, "dakmunt"), i(1, "stoomeikhout"));
         r("vonkelixer", Ambacht.KOKEN, 64, 7, "drank:vonkelixer", 2, i(1, "koninginnengelei"), i(2, HONING7), i(1, "smeerhars"));
+        // ---- 1.11: something new every 2-3 levels up to 80 (never stronger than the T7 row above: other ingredients, the same or weaker
+        // buffs), the last ones with the top materials of the hardest spots ---------------------------------------------------------
+        r("koperbaarssoep", Ambacht.KOKEN, 58, 7, "eten:koperbaarssoep", 2, i(2, "koperbaars"), i(1, "dakmunt"));
+        r("muntsiroop", Ambacht.KOKEN, 61, 7, "drank:muntsiroop", 2, i(2, "dakmunt"), i(1, HONING7));
+        r("gloeipalingspies", Ambacht.KOKEN, 66, 7, "eten:gloeipalingspies", 2, i(2, "gloeipaling"), i(1, "dakmunt"), i(1, "stoomeikhout"));
+        r("machinistenhapje", Ambacht.KOKEN, 68, 7, "eten:machinistenhapje", 2, i(2, "dakmunt"), i(1, HONING7), i(1, VIS7));
+        r("vonkenthee", Ambacht.KOKEN, 70, 7, "drank:vonkenthee", 2, i(1, "vonkenbloem"), i(1, HONING7));
+        r("vonkbloemsalade", Ambacht.KOKEN, 72, 7, "eten:vonkbloemsalade", 2, i(1, "vonkenbloem"), i(2, "dakmunt"));
+        r("koperlimonade", Ambacht.KOKEN, 74, 7, "drank:koperlimonade", 2, i(1, "vonkenbloem"), i(2, "dakmunt"));
+        r("ketelkarper", Ambacht.KOKEN, 76, 7, "eten:ketelkarper", 2, i(1, "tandwielkarper"), i(1, "dakmunt"), i(1, "ketelhout"));
+        r("vonkenfeestmaal", Ambacht.KOKEN, 78, 7, "eten:vonkenfeestmaal", 1, i(1, "tandwielkarper"), i(2, "vonkenbloem"), i(2, HONING7), i(1, "dakmunt"));
+        r("topelixer", Ambacht.KOKEN, 80, 7, "drank:topelixer", 2, i(1, "vonkenbloem"), i(1, "koninginnengelei"), i(2, HONING7));
     }
 
     private Recepten() {

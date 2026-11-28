@@ -49,6 +49,16 @@ public final class Verzamelen {
     /** 1.10.30 (owner): an ORE spot gives its rare material (Glinstergruis) always when it glitters, and 1 in 5 times when it does not. */
     public static final double ERTS_GRUIS_GLINSTER = 1.0, ERTS_GRUIS_GEWOON = 0.20;
 
+    /** 1.11: spots of this level and up (the continent's hardest) sometimes give their top material as an extra. */
+    public static final int TOP_NIVEAU = 70;
+    /** 1.11: the chance on the resin (wierookhars, smeerhars) at a wood spot of T6/T7, next to the wood. */
+    public static final double HARS_KANS = 0.40;
+
+    /** 1.11: the chance on the top material at a spot of this level: 15 % at 70, 35 % at 80; always on a glittering one. */
+    public static double topKans(int plekLevel, boolean zeldzaam) {
+        return plekLevel < TOP_NIVEAU ? 0 : zeldzaam ? 1 : 0.15 + 0.02 * (plekLevel - TOP_NIVEAU);
+    }
+
     /** The chance that a spot of this kind gives its rare material ({@code zeldzaam}: a glittering spot). Only ore gives it on a plain spot. */
     public static double zeldzaamMateriaalKans(NodeSoort soort, boolean zeldzaam) {
         if (soort == NodeSoort.ERTS) {
@@ -236,8 +246,9 @@ public final class Verzamelen {
             if (g.zoek() == AmbachtPlekken.Zoek.KORAAL) {
                 e.putBoolean("duik", true);   // U-AMBACHT2: the client draws coral and an underwater hit box
             }
+            e.putInt("nodig", nodig(g));   // 1.11: every spot (the continent spots have their own level)
+            e.putBoolean("eigenLv", g.eigenLevel());
             if (g.soort() == NodeSoort.KORF) {
-                e.putInt("nodig", nodig(g));
                 Imkeren.syncInfo(p, s, e);
             }
             l.add(e);
@@ -288,7 +299,7 @@ public final class Verzamelen {
         if (nu < st.klaar()) {
             return meld(p, "vadsrijk.ambacht.oogst.leeg");
         }
-        int lv = AmbachtData.level(p, g.ambacht()), nodig = AmbachtXp.tierLevel(g.tier());
+        int lv = AmbachtData.level(p, g.ambacht()), nodig = nodig(g);
         if (lv < nodig) {
             p.sendOverlayMessage(Component.translatable("vadsrijk.ambacht.oogst.te_laag", Component.translatable(g.ambacht().naamKey()), nodig)
                     .withStyle(ChatFormatting.RED));
@@ -303,8 +314,8 @@ public final class Verzamelen {
         boolean zeld = st.zeldzaam();
         boolean afk = afk(p);
         // the yield: 1 + a little per level above the tier (1.10.4: per 8 levels, tiers are ~10 wide), a chance on double, x3 when
-        // rare, halved when not moving
-        int n = 1 + Math.max(0, lv - nodig) / 8;
+        // rare, halved when not moving. 1.11: a continent spot of level 68+ gives one more (80: two)
+        int n = 1 + Math.max(0, lv - nodig) / 8 + (g.eigenLevel() ? AmbachtXp.plekExtra(nodig) : 0);
         if (p.getRandom().nextDouble() < 0.05 + 0.01 * (lv / 10) + Eten.dubbelKans(p)) {
             n++;
         }
@@ -338,6 +349,14 @@ public final class Verzamelen {
                 MateriaalTas.geef(p, k);
             }
         }
+        Materiaal hars = g.soort() == NodeSoort.HOUT && g.tier() >= 6 ? hars(g.tier()) : null;
+        if (hars != null && p.getRandom().nextDouble() < HARS_KANS) {
+            MateriaalTas.geef(p, Materialen.stack(hars.id(), q, zeld ? 3 : 1));   // (1.11: T6/T7 resin comes next to the wood, like T3's)
+        }
+        Materiaal top = Materialen.top(g.soort());
+        if (top != null && p.getRandom().nextDouble() < topKans(nodig, zeld)) {
+            geefTop(p, g, top, q);   // 1.11: the hardest continent spots
+        }
         if (g.soort() == NodeSoort.HOUT && g.tier() == 3 && p.getRandom().nextDouble() < 0.3) {
             MateriaalTas.geef(p, Materialen.stack("roze_hars", q, 1));
         }
@@ -345,12 +364,14 @@ public final class Verzamelen {
             MateriaalTas.geef(p, Materialen.stack("parelschelp", q, 1));   // U-AMBACHT2: divers sometimes find a pearl shell
         }
         // xp: the tier amount, +10 % per quality step, x3 on a rare spot, halved when AFK
-        double xp = AmbachtXp.verzamel(g.tier(), lv) * (1 + 0.1 * q) * (zeld ? 3 : 1) * (afk ? 0.5 : 1);
+        // (1.11: a continent spot gives the xp of its own level)
+        double xp = (g.eigenLevel() ? AmbachtXp.verzamelPlek(nodig, lv) : AmbachtXp.verzamel(g.tier(), lv)) * (1 + 0.1 * q) * (zeld ? 3 : 1) * (afk ? 0.5 : 1);
         AmbachtData.geefXp(p, g.ambacht(), Math.round(xp), true);
         AmbachtData.voegToe(p, "plekken", g.id());
         AmbachtData.tag(p).putLong("oogsten", AmbachtData.tag(p).getLongOr("oogsten", 0L) + 1);
         nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Premies.meld(p, "ambacht", 1);   // ("event:ambacht" bounties, if any)
         Bestelbord.verzameld(p, g.ambacht(), n);
+        Meesterproeven.oogst(p, g, nodig, q, zeld, m);   // 1.11: the mastery trials
         // the spot empties for EVERYONE (1.10.4: a real block) for the group's time (1.10.4: per group), then it comes back full,
         // usually elsewhere (Grondstoffen.bijwerk moves it), sometimes rare
         gs.geoogst(sl, s, nu + 20L * (g.leegMin() + p.getRandom().nextInt(Math.max(1, g.leegMax() - g.leegMin() + 1))),
@@ -363,6 +384,27 @@ public final class Verzamelen {
         return "";
     }
 
+    /** 1.11: a top material from a hard spot (a message, the fish collection, the mastery trials). */
+    private static void geefTop(ServerPlayer p, Groep g, Materiaal top, int q) {
+        MateriaalTas.geef(p, Materialen.stack(top.id(), q, 1));
+        p.sendSystemMessage(Component.translatable("vadsrijk.ambacht.oogst.top", Component.translatable(top.naamKey())).withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (top.vis() && AmbachtData.voegToe(p, "vissen", top.id())) {
+            p.sendSystemMessage(Component.translatable("vadsrijk.ambacht.vis.nieuw", Component.translatable(top.naamKey())).withStyle(ChatFormatting.AQUA));
+        }
+        Meesterproeven.top(p, g.ambacht());
+    }
+
+    /** The resin of a wood tier from T6 on (null: none): it comes next to the wood ({@link #HARS_KANS}). */
+    @Nullable
+    static Materiaal hars(int tier) {
+        for (Materiaal m : Materialen.van(NodeSoort.HOUT, tier)) {
+            if (m.id().endsWith("hars")) {
+                return m;
+            }
+        }
+        return null;
+    }
+
     private static String meld(ServerPlayer p, String key) {
         p.sendOverlayMessage(Component.translatable(key).withStyle(ChatFormatting.GRAY));
         return key;
@@ -372,6 +414,9 @@ public final class Verzamelen {
     @Nullable
     static Materiaal kies(ServerPlayer p, ServerLevel sl, Groep g) {
         List<Materiaal> l = Materialen.van(g.soort(), g.tier());
+        if (g.soort() == NodeSoort.HOUT && g.tier() >= 6) {   // (1.11: was a coin flip between wood and resin; the resin is an extra)
+            l.remove(hars(g.tier()));
+        }
         if (l.isEmpty()) {
             return null;
         }
@@ -397,7 +442,9 @@ public final class Verzamelen {
     }
 
     private static ItemStack kristal(ServerPlayer p, int tier) {
-        List<String> soorten = tier >= 4 ? nl.juiced.guhs.feature.vadsrijk.zone4.wezens.loot.Z4Loot.KRISTALLEN   // U-AMBACHT2 (z4/z5 coast + sky)
+        List<String> soorten = tier >= 7 ? nl.juiced.guhs.feature.vadsrijk.zone7.wezens.loot.Z7Loot.KRISTALLEN   // 1.11: T6/T7 their own zone's
+                : tier == 6 ? nl.juiced.guhs.feature.vadsrijk.zone6.wezens.loot.Z6Loot.KRISTALLEN
+                : tier >= 4 ? nl.juiced.guhs.feature.vadsrijk.zone4.wezens.loot.Z4Loot.KRISTALLEN   // U-AMBACHT2 (z4/z5 coast + sky)
                 : tier >= 3 ? nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Z3Kristallen.SOORTEN
                 : List.of("rozekwarts", "zonnesteen", "galmkristal", "spiegelkwarts", "vonkkristal", "ijsglans");
         return nl.juiced.guhs.feature.vadsrijk.zone2.systemen.Kristallen.stack(soorten.get(p.getRandom().nextInt(soorten.size())), 0, 1);
@@ -414,9 +461,9 @@ public final class Verzamelen {
         return nu - a.sinds() > 20L * 60 * AFK_MINUTEN;
     }
 
-    /** The minimum level for a group: the tier's start (hives: the softer {@link Imkeren#korfLevel}). */
+    /** The minimum level for a group ({@link Groep#level}: its own on the continent, else its tier's start; hives softer). */
     public static int nodig(Groep g) {
-        return g.soort() == NodeSoort.KORF ? Imkeren.korfLevel(g.tier()) : AmbachtXp.tierLevel(g.tier());
+        return g.level();
     }
 
     static void effect(ServerPlayer p, ServerLevel sl, BlockPos pos, NodeSoort s, int q, boolean zeldzaam) {

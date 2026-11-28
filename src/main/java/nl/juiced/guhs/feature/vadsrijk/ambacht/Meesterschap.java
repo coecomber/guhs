@@ -11,11 +11,12 @@ import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
 
 /**
  * U-AMBACHT2: the Meesterschort path (VOORSTEL_PROFESSIONS "Meesterschort", deferred by t-ambacht because lv 100 was beyond the cap).
- * It now SCALES WITH THE CAP: an ambacht at the current cap ({@link AmbachtXp#CAP}, 60) makes you
+ * It now SCALES WITH THE CAP: an ambacht at the current cap ({@link AmbachtXp#CAP}: 60, 80 while zone 7 is open) makes you
  * "Meester-&lt;ambacht&gt;" (a title, shown at home too) and the first time unlocks the Meesterschort, a cosmetic cape in the
  * Kledingkast (A2: cosmetics, never power). All four (1.10.4; was nine) at the cap = "Grootmeester". Every new cap is a new mastery moment: the
- * reward is remembered per ambacht AND cap ({@code AmbachtData "meester"}: "smeden@60"), so when the cap rises to 70 reaching 70
+ * reward is remembered per ambacht AND cap ({@code AmbachtData "meester"}: "smeden@60"), so when the cap rises to 80 reaching 80
  * gives the moment (+ Knutselpenningen) again; the title always follows the current cap.
+ * At the cap of zone 7 the {@link Meesterproeven} open (1.11).
  */
 public final class Meesterschap {
     public static final String KAAP = "kaap:meesterschort";
@@ -46,6 +47,7 @@ public final class Meesterschap {
                         return true;
                     }));
         }
+        Meesterproeven.registreer();
         AmbachtData.LEVEL_OP.add((p, a, lv) -> {
             if (lv >= AmbachtXp.CAP) {
                 beloon(p, a);
