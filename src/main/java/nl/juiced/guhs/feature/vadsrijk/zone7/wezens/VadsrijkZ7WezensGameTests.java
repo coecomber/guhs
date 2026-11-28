@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
@@ -220,7 +220,7 @@ public class VadsrijkZ7WezensGameTests {
                 if (x == 0 && z == 0) {
                     continue;
                 }
-                sl.setBlock(c.offset(x, 0, z), Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7), 2);
+                sl.setBlock(c.offset(x, 0, z), Blocks.FARMLAND.defaultBlockState().setValue(FarmlandBlock.MOISTURE, 7), 2);
                 sl.setBlock(c.offset(x, 1, z), Blocks.WHEAT.defaultBlockState(), 2);
             }
         }
