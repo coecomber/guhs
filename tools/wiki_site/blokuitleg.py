@@ -2735,3 +2735,27 @@ UITLEG["vw_seinpaalarm"] = dict(
        "slanted up means safe.\n"
        "\n"
        "In creative, right-click it to put the arm up or down.")
+# Z7-stad: a few Vadswatt deco blocks do something at their spot in the city (zone 7)
+UITLEG["vw_klephuisje"] = dict(
+    nl="Een koperen klephuisje met een handwiel en een drukmetertje, voor op of tussen de buizen.\n"
+       "\n"
+       "In Vadswatt staat er bij elke wijk een klephuisje dat echt werkt: bij de Messinggieterij, de sluis, de proeftuin van de "
+       "Academie, het Buispostkantoor en het windpark. Rechtsklik erop voor de puzzel van die wijk (kleppen op volgorde, "
+       "sluiswaterstanden, het spoelenpad, de buizenpostwissels of de draden over de masten). Opgelost? Dan kan de wijk weer "
+       "gaan gloeien.",
+    en="A copper valve box with a hand wheel and a little gauge, for on or between pipes.\n"
+       "\n"
+       "In Vadswatt every ward has one valve box that really works: at the Messinggieterij, the lock, the Academy's test garden, "
+       "the tube-post office and the wind park. Right-click it for that ward's puzzle (valves in order, lock water levels, the "
+       "coil path, the tube-post switches or the wires over the masts). Solved? Then the ward can start to glow again.")
+UITLEG["vw_postzuil"] = dict(
+    nl="Een koperen buispostzuil met een gloeiend roze klepje.\n"
+       "\n"
+       "In Vadswatt staat er een bij elke halte van de Zweeftram (Raderstation, Zuidpoort, Binnenhaven, Messinggieterij, "
+       "Academie en Marktplein). Rechtsklik erop: zolang de stad stil is hangt de tram stil, maar als het Raderstation weer "
+       "draait maak je eerst een rondrit over de daken en reis je daarna in een paar tellen naar elke andere halte.",
+    en="A copper tube-post pillar with a glowing pink flap.\n"
+       "\n"
+       "In Vadswatt there is one at every stop of the Zweeftram (Raderstation, Zuidpoort, Binnenhaven, Messinggieterij, Academy "
+       "and market square). Right-click it: while the city is silent the tram hangs still, but once the Raderstation turns again "
+       "you first take a round trip over the roofs and after that you travel to any other stop in a few seconds.")
