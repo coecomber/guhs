@@ -665,8 +665,7 @@ def icoon(naam):
 # =====================================================================================================================
 NAMEN = {"vadsfiets": "Vadsfiets", "stoomstapper": "Stoomstapper", "stoompony": "Stoompony", "tandwielspin": "Tandwielspin"}
 EIGEN = {
-    "vadsfiets": "Een koperen driewieler met een stoomketeltje en een roze pufwolkje. Op straten, paden en trapjes trapt hij 35% "
-                 "sneller, njeg! Daarbuiten is het gewoon fietsen.",
+    "vadsfiets": "Een koperen driewieler met een stoomketeltje en een roze pufwolkje. Op straten, paden en trapjes is hij razendsnel, njeg! Maar daarbuiten trapt hij zich een ongeluk: in het gras is alleen Slakkie trager.",
     "stoomstapper": "Een tweebenige stoomloper met een guhkop als cabine. Langzaam maar stevig: hij stapt zo over drie blokken hoog "
                     "en schrikt niet van de eerste klap.",
     "stoompony": "Een opwindpony van koper met een sleutel in zijn rug. Hij begint rustig, maar hoe langer je doorrijdt, hoe sneller "
@@ -696,7 +695,7 @@ Z = "vadsrijk.z7rijdier."
 TEKSTEN_Z7 = {
     Z + "al": "Die heb je al, vads.",
     Z + "pech.waar.raid": "de raid De Wijstoren (zone 7)",
-    Z + "tip.weg": "Vadsfiets: op straten, paden en trapjes trap je 35% sneller!",
+    Z + "tip.weg": "Vadsfiets: op straten, paden en trapjes ben je razendsnel. Blijf op de weg, in het gras gaat het heeeel traag!",
     Z + "tip.opwind": "Stoompony: blijf doorrijden, dan windt hij zich op en gaat hij steeds harder. VAHOEG!",
     Z + "tip.klim": "Tandwielspin: loop tegen een muur aan en hij klautert omhoog (tot zes blokken).",
     Z + "tip.stap": "Stoomstapper: hij stapt zo over drie blokken hoog, en een klap schudt hij van zich af.",

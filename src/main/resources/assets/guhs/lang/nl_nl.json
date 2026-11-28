@@ -49654,7 +49654,7 @@
   "entity.guhs.vr_eco_vadsfiets": "Vadsfiets",
   "vadsrijk.economie.rijdier.vadsfiets": "Vadsfiets",
   "item.guhs.vr_item_zadel_vadsfiets": "Sleuteltje van de Vadsfiets",
-  "vadsrijk.economie.rijdier.eigen.vadsfiets": "Een koperen driewieler met een stoomketeltje en een roze pufwolkje. Op straten, paden en trapjes trapt hij 35% sneller, njeg! Daarbuiten is het gewoon fietsen.",
+  "vadsrijk.economie.rijdier.eigen.vadsfiets": "Een koperen driewieler met een stoomketeltje en een roze pufwolkje. Op straten, paden en trapjes is hij razendsnel, njeg! Maar daarbuiten trapt hij zich een ongeluk: in het gras is alleen Slakkie trager.",
   "vadsrijk.economie.stal.nog_niet.vadsfiets": "Help Vadswatt in hoofdstap 3 (het Raderstation): dan krijg je je eigen Vadsfiets.",
   "vadsrijk.rijdier.bron.api.z7_vadsfiets": "Quest: hoofdstap 3 van Vadswatt (het Raderstation).",
   "vadsrijk.rijdier.bron.prestatie.lv10_vadsfiets": "Prestatie: je Vadsfiets op level 10.",
@@ -49697,7 +49697,7 @@
   "vadsrijk.rijdier.vacht.tandwielspin.nachtkoper": "Nachtkoper",
   "vadsrijk.z7rijdier.al": "Die heb je al, vads.",
   "vadsrijk.z7rijdier.pech.waar.raid": "de raid De Wijstoren (zone 7)",
-  "vadsrijk.z7rijdier.tip.weg": "Vadsfiets: op straten, paden en trapjes trap je 35% sneller!",
+  "vadsrijk.z7rijdier.tip.weg": "Vadsfiets: op straten, paden en trapjes ben je razendsnel. Blijf op de weg, in het gras gaat het heeeel traag!",
   "vadsrijk.z7rijdier.tip.opwind": "Stoompony: blijf doorrijden, dan windt hij zich op en gaat hij steeds harder. VAHOEG!",
   "vadsrijk.z7rijdier.tip.klim": "Tandwielspin: loop tegen een muur aan en hij klautert omhoog (tot zes blokken).",
   "vadsrijk.z7rijdier.tip.stap": "Stoomstapper: hij stapt zo over drie blokken hoog, en een klap schudt hij van zich af.",
@@ -51493,5 +51493,11 @@
   "vadsrijk.voltooiing.zone_nr": "Zone %s",
   "vadsrijk.voltooiing.onbekend.tip": "Nog niet ontdekt... ergens achter de Grauwe nevel, njeg.",
   "vadsrijk.kern.gebied.z7_hart": "Het Hart van de Centrale",
-  "vadsrijk.kern.gebied.z7_wijstoren": "De Wijstoren"
+  "vadsrijk.kern.gebied.z7_wijstoren": "De Wijstoren",
+  "vadsrijk.kern.sprongles.titel": "Het vasteland is groot!",
+  "vadsrijk.kern.sprongles.onder": "Je C-sprong kan hier 2 keer opladen",
+  "vadsrijk.kern.sprongles.1": "Vahoeg, wat een land! Hier kan je Knuffelsprong (%s) 2 keer opladen: spring twee keer kort na elkaar, en elke lading komt in ~5 tellen terug.",
+  "vadsrijk.kern.sprongles.2": "De twee bolletjes onder je sprongknop laten zien hoeveel sprongen klaarstaan. Op de eilanden is het weer 1, njeg.",
+  "vadsrijk.kern.sprongles.probeer": "Probeer het: druk 2x kort na elkaar op %s!",
+  "vadsrijk.kern.sprongles.top": "Top! Twee sprongen achter elkaar. VAHOEG!"
 }

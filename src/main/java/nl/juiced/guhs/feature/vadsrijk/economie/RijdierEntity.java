@@ -110,10 +110,26 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         entityData.set(DATA_SPRONG, (float) soort().sprong(rijLevel()));
     }
 
-    /** The ridden speed (0.1 = walking): the synced number, or the default for its level (before the first sync). */
+    /**
+     * The ridden speed (0.1 = walking): the synced number, or the default for its level (before the first sync); round 3: x
+     * {@link nl.juiced.guhs.feature.vadsrijk.indeling.Continent#RIJDIER_FACTOR} on the continent (zone 6 and on, the no-man's-land),
+     * the same on the rider's client and the server (checked by position every 10 ticks). Also the carpet's and the boat's top speed.
+     */
     public double rijSnelheid() {
         float f = entityData.get(DATA_SNELHEID);
-        return f > 0 ? f : soort().snelheid(rijLevel());
+        return (f > 0 ? f : soort().snelheid(rijLevel())) * continentFactor();
+    }
+
+    private boolean continent;
+    private int continentT = -1;
+
+    /** Round 3: x2 on the continent, 1 on the islands. */
+    public double continentFactor() {
+        if (continentT < 0 || tickCount - continentT >= 10) {
+            continentT = tickCount;
+            continent = nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(this);
+        }
+        return continent ? nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_FACTOR : 1.0;
     }
 
     /** The jump velocity: the synced number, or the default for its level. */
@@ -211,8 +227,8 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         if (soort().heeft(RijdierSoort.Eigenschap.ZANDLOPER) && opZand()) {
             v *= 1.3;   // U-Z6WEZENS: the Bultguh on sand
         }
-        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER) && opWeg()) {
-            v *= RijdierSoort.WEG_BONUS;   // Z7-rijdieren: the Vadsfiets on a road / path / step
+        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER)) {
+            v *= opWeg() ? RijdierSoort.WEG_BONUS : RijdierSoort.OFFROAD;   // round 3: the Vadsfiets flies on roads, crawls off them
         }
         if (soort().heeft(RijdierSoort.Eigenschap.OPWIND)) {
             v *= RijdierSoort.opwind(opwind);   // Z7-rijdieren: the Stoompony winds up while you keep riding

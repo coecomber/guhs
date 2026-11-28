@@ -1,0 +1,77 @@
+package nl.juiced.guhs.feature.vadsrijk.kern;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
+import nl.juiced.guhs.feature.vadsrijk.economie.EcoSpul;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
+import nl.juiced.guhs.feature.vadsrijk.indeling.Continent;
+import nl.juiced.guhs.gametest.GuhMockPlayer;
+import nl.juiced.guhs.gametest.GuhTest;
+
+/**
+ * Round 3 (Ronde 19): the continent rules. Run: {@code runGameTestServer -Pgt=ContinentGameTests}.
+ * <ul>
+ *   <li>where the continent is (3D zone lookup: zone 6, zone 7, the no-man's-land yes; camp, zones 1-5 incl. the sky island no);</li>
+ *   <li>mounts x2 there, x1 on the islands; the Vadsfiets: fastest on a road, slowest but Slakkie off it;</li>
+ *   <li>the C-leap's charges: 2 on the continent, refilling one by one; back on the islands never more than one cooldown;</li>
+ *   <li>the 2-charges lesson: two leaps close together finish it, once per character.</li>
+ * </ul>
+ */
+public class ContinentGameTests {
+    private static final String BATCH = "vadsrijk_continent";
+
+    @GuhTest(template = "empty", batch = BATCH + "_waar")
+    public static void waarEnRijdieren(GameTestHelper helper) {
+        helper.assertTrue(Continent.op(3800, 70, -800) && Continent.op(3840, 70, -1920) && Continent.op(3700, 66, -1235),
+                "zone 6, zone 7 and the no-man's-land are the continent");
+        helper.assertTrue(!Continent.op(0, 64, 0) && !Continent.op(2000, 64, -500) && !Continent.op(2800, 200, -500) && !Continent.op(-370, 64, 990),
+                "zone 1, zone 4, the zone-5 sky island and the camp are not");
+        double wolf = RijdierSoort.GUHWOLF.snelheid(1);
+        helper.assertTrue(RijdierSoort.VADSFIETS.snelheidOp(1, true) > wolf * 1.5, "the Vadsfiets on a road: very fast");
+        double gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
+        for (RijdierSoort s : RijdierSoort.values()) {
+            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
+                helper.assertTrue(gras < s.snelheidOp(1, false), "off the road slower than " + s.id());
+            }
+        }
+        helper.assertTrue(gras > RijdierSoort.SLAKKIE.snelheid(1) && RijdierSoort.GUHWOLF.snelheidOp(1, false) == wolf, "Slakkie still the slowest; others the same everywhere");
+        BlockPos c = helper.absolutePos(new BlockPos(1, 2, 1));
+        RijdierEntity e = EcoSpul.type(RijdierSoort.GUHWOLF).create(helper.getLevel(), EntitySpawnReason.COMMAND);
+        e.snapTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
+        helper.assertTrue(e.continentFactor() == 1.0 && Continent.RIJDIER_FACTOR == 2.0, "the test world is no continent: x1 (x2 there)");
+        helper.succeed();
+    }
+
+    @GuhTest(template = "empty", batch = BATCH + "_ladingen")
+    public static void ladingen(GameTestHelper helper) {
+        int c = Knuffelsprong.COOLDOWN;
+        helper.assertTrue(Knuffelsprong.ladingen(0, 2) == 2 && Knuffelsprong.ladingen(-50, 2) == 2, "full: 2");
+        helper.assertTrue(Knuffelsprong.ladingen(c, 2) == 1 && Knuffelsprong.volgende(c, 2) == c, "one leap: 1 left, the next back in one cooldown");
+        helper.assertTrue(Knuffelsprong.ladingen(2L * c, 2) == 0, "two leaps: empty");
+        helper.assertTrue(Knuffelsprong.ladingen(c + c / 2, 2) == 0 && Knuffelsprong.volgende(c + c / 2, 2) == c / 2, "refilling one by one");
+        helper.assertTrue(Knuffelsprong.ladingen(0, 1) == 1 && Knuffelsprong.ladingen(c, 1) == 0, "islands: one charge as before");
+        helper.assertTrue(Knuffelsprong.rest(2L * c, 1) == c && Knuffelsprong.volgende(2L * c, 1) == c, "back on the islands: never more than one cooldown");
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        helper.assertTrue(Knuffelsprong.maxLadingen(p) == 1, "the test world: 1 charge");
+        helper.succeed();
+    }
+
+    @GuhTest(template = "empty", batch = BATCH + "_les")
+    public static void les(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        long nu = helper.getLevel().getGameTime();
+        SprongLes.tick(p, nu);
+        helper.assertTrue(!SprongLes.bezig(p) && !Spelers.data(p).gezien.contains(SprongLes.UITLEG), "not on the continent: no lesson");
+        SprongLes.start(p, nu);
+        helper.assertTrue(SprongLes.bezig(p) && Spelers.data(p).gezien.contains(SprongLes.UITLEG), "the lesson runs");
+        SprongLes.gesprongen(p, nu + 5);
+        helper.assertTrue(SprongLes.bezig(p), "one leap: not yet");
+        SprongLes.gesprongen(p, nu + 5 + SprongLes.SAMEN);
+        helper.assertTrue(!SprongLes.bezig(p) && Spelers.data(p).gezien.contains(SprongLes.GEDAAN), "two leaps close together: done");
+        SprongLes.vergeet(p.getUUID());
+        helper.succeed();
+    }
+}
