@@ -19,8 +19,8 @@ import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
  *   <li>the gathering groups ({@link #PLEKKEN}): green copper veins at the Kopermijn (entrance + the first hall), on the Weerheuvel and
  *   in the craters by the zeppelin wreck; steam oaks at the Wortelhoeve, the windpark and the north road; roof mint in the Hoogkas, the
  *   Bloemenhof square and the academy's test garden, polishing cotton at the Pluishoeve; fish in the Binnenhaven, at the Sluis, the
- *   Noordhaven quays, the city moat and the Vadsschroef reservoir; bees on the roof gardens round the Bloementoren and by the
- *   windmills;</li>
+ *   Noordhaven quays, the west moat by the Kadepoortje and the Vadsschroef reservoir; bees on the roof gardens round the
+ *   Bloementoren and in the flower meadow of the Knabbelhoeve;</li>
  *   <li>the workshops are the zone-7 teachers of the verhaal slice ({@code z7_leermeester_*}, by string): this class hooks their talk
  *   options ({@link #koppel}) and T7 recipes are made only there ({@link Werkplaats#magHier}).</li>
  * </ul>
@@ -48,13 +48,14 @@ public final class Zone7Haken {
     /** The gathering groups of zone 7 (T7, the default 60-120 s respawn). */
     public static final List<Plek> PLEKKEN = List.of(
             // ore: green copper veins (vadskoper) at the Kopermijn, the Weerheuvel and the test field's craters
-            new Plek("z7_mijn_kopermijn", NodeSoort.ERTS, "kopermijn_ingang", 8, 30),
-            new Plek("z7_mijn_mijnkamer", NodeSoort.ERTS, "kopermijn_kamer", 6, 20),
+            // (the first hall of the mine has the rock; by the entrance the veins sit in the hillside)
+            new Plek("z7_mijn_kopermijn", NodeSoort.ERTS, "kopermijn_kamer", 8, 30),
+            new Plek("z7_mijn_mijnkamer", NodeSoort.ERTS, "kopermijn_ingang", 6, 30),
             new Plek("z7_mijn_weerheuvel", NodeSoort.ERTS, "weerheuvel", 6, 30),
             new Plek("z7_mijn_proefveld", NodeSoort.ERTS, "zeppelinwrak", 6, 36),
             // wood: steam oaks (and their grease resin) on the platteland
             new Plek("z7_hout_wortelhoeve", NodeSoort.HOUT, "wortelhoeve", 8, 44),
-            new Plek("z7_hout_windpark", NodeSoort.HOUT, "windpark", 8, 44),
+            new Plek("z7_hout_windpark", NodeSoort.HOUT, "knabbelhoeve", 8, 44),   // (the windpark itself is bare hillside)
             new Plek("z7_hout_noordweg", NodeSoort.HOUT, "kampvuur_noordweg", 6, 40),
             // herbs: roof mint in the greenhouses and gardens, polishing cotton at the hoeves
             new Plek("z7_pluk_hoogkas", NodeSoort.KRUID, "hoogkas", 6, 24),
@@ -65,12 +66,12 @@ public final class Zone7Haken {
             new Plek("z7_vis_binnenhaven", NodeSoort.VIS, "binnenhaven", 6, 28),
             new Plek("z7_vis_sluis", NodeSoort.VIS, "sluis", 5, 28),
             new Plek("z7_vis_noordhaven", NodeSoort.VIS, "noordhaven", 6, 40),
-            new Plek("z7_vis_gracht", NodeSoort.VIS, "kampvuur_zuidoever", 6, 36),
+            new Plek("z7_vis_gracht", NodeSoort.VIS, "kadepoortje", 6, 36),   // (the west moat by the quay gate)
             new Plek("z7_vis_reservoir", NodeSoort.VIS, "vadsschroef_reservoir", 4, 24));
     /** The bee meadows of zone 7: group id -> {POI, honey}. */
     public static final Map<String, String[]> KORVEN = Map.of(
             "z7_korf_daktuinen", new String[] {"bloementoren", "dakhoning"},
-            "z7_korf_molens", new String[] {"windpark", "molenhoning"});
+            "z7_korf_molens", new String[] {"knabbelhoeve", "molenhoning"});
 
     /** The zone-7 teachers (verhaal's NPC ids) -> the workshop they open (naaien = Smeden, brouwen = Koken, like zones 5/6). */
     static final Map<String, Ambacht> LEERMEESTERS = Map.of("z7_leermeester_smeden", Ambacht.SMEDEN, "z7_leermeester_naaien", Ambacht.SMEDEN,

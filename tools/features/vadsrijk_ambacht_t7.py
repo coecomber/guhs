@@ -85,12 +85,12 @@ t(S + "tier.7", "tier 7")
 
 # ---- the zone-7 gathering groups (Zone7Haken.PLEKKEN + the bee meadows) -------------------------------------------------------------
 GROEPEN = {
-    "z7_mijn_kopermijn": "de groene kopervenen bij de ingang van De Kopermijn",
-    "z7_mijn_mijnkamer": "de eerste hal van De Kopermijn",
+    "z7_mijn_kopermijn": "de eerste hal van De Kopermijn",
+    "z7_mijn_mijnkamer": "de groene kopervenen bij de ingang van De Kopermijn",
     "z7_mijn_weerheuvel": "de rotsen van de Weerheuvel",
     "z7_mijn_proefveld": "de kraters bij het zeppelinwrak op het proefveld",
     "z7_hout_wortelhoeve": "de stoomeiken bij de Wortelhoeve",
-    "z7_hout_windpark": "de stoomeiken bij het windpark",
+    "z7_hout_windpark": "de stoomeiken bij de Knabbelhoeve",
     "z7_hout_noordweg": "de stoomeiken langs de noordweg",
     "z7_pluk_hoogkas": "de Hoogkas van Vadswatt",
     "z7_pluk_bloemenhof": "de daktuintjes rond het Bloemenhof",
@@ -99,10 +99,10 @@ GROEPEN = {
     "z7_vis_binnenhaven": "de Binnenhaven van Vadswatt",
     "z7_vis_sluis": "de grote sluis van de Havenwijk",
     "z7_vis_noordhaven": "de kades van de Noordhaven",
-    "z7_vis_gracht": "de stadsgracht bij de zuidoever",
+    "z7_vis_gracht": "de westgracht bij het Kadepoortje",
     "z7_vis_reservoir": "het reservoir van de Vadsschroef",
     "z7_korf_daktuinen": "de daktuinen rond de Bloementoren",
-    "z7_korf_molens": "de bloemenwei bij de windmolens",
+    "z7_korf_molens": "de bloemenwei bij de Knabbelhoeve",
 }
 for _id, _nl in GROEPEN.items():
     t(S + "groep." + _id, _nl)
