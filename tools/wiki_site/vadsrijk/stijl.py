@@ -123,6 +123,7 @@ td.tipcel{min-width:220px;font-size:14px}
 .filters label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
 .filters input[type=checkbox]{flex:none;min-width:0;width:18px;height:18px;padding:0;accent-color:var(--vr)}
 .filters input[type=number]{flex:none;min-width:0;width:84px}
+.filters select{max-width:100%;min-width:0;text-overflow:ellipsis}
 .filters .teller{margin-left:auto;color:var(--muted);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%}
 .chips .groep{font:700 11.5px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 2px 0 6px}

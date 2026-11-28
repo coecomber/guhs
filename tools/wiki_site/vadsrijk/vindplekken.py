@@ -421,7 +421,7 @@ def doel_select(sets, tid):
         dz = f' data-zone="{n}"' if n > 1 else ""
         opties += f'<optgroup label="Zone {n}"{dz}>' + "".join(f'<option value="{s["id"]}"{dz}>{ESC(s["nl"])} ({len(s["dingen"])})</option>'
                                                              for s in sets if s["zone"] == z) + "</optgroup>"
-    return (f'<select data-filter="#{tid}" data-filter-attr="doel" aria-label="Doel" id="{tid}-doel"><option value="">{t("Every goal", "Elk doel")}</option>'
+    return (f'<select data-filter="#{tid}" data-filter-attr="doel" aria-label="Doel" id="{tid}-doel"><option value="">Elk doel</option>'
             + opties + "</select>")
 
 

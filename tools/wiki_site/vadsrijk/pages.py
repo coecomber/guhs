@@ -96,6 +96,11 @@ def is_nl(xid):
     return x.startswith(("nl_", "z7_nl_")) or "_nl_" in x[:8]
 
 
+def dzone(nr):
+    """ data-zone="N" for zone > 1 (zone 1: nothing)."""
+    return f' data-zone="{nr}"' if nr > 1 else ""
+
+
 def ztok(nr, nl=False):
     """113-wiki: the data-z tokens of a list row for the zone chips: "z3", "z7 continent", "z7 continent nl"."""
     return f"z{nr}" + (" continent" if nr >= stijl.CONTINENT else "") + (" nl" if nl else "")
@@ -388,13 +393,17 @@ class Bouwer:
         # favicon: the guh face coin / the wiki's own guh picture
         from PIL import Image
         # U-SITE round 3: zone 6 has no FTB header yet -> a 1024x160 band cut from the story concept picture (Rozenkloof)
-        kop6, bron6 = os.path.join(img, "kop_zone6.webp"), os.path.join(self.root, "docs", "wiki", "vadsrijk_verhaal", "zijdeland.webp")
-        if not os.path.exists(kop6) and os.path.exists(bron6):
-            im = Image.open(bron6).convert("RGB")
-            w = 1024
-            im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            top = max(0, (im.height - 160) // 2)
-            im.crop((0, top, w, top + 160)).save(kop6, "WEBP", quality=82)
+        kop7 = os.path.join(self.root, "docs", "wiki", "vadsrijk_kop_zone7.webp")   # 113-wiki: zone 7's band, cut once from renders-vadswatt/skyline_duinen.png
+        if os.path.exists(kop7):
+            shutil.copyfile(kop7, os.path.join(img, "kop_zone7.webp"))
+        for zn, naam in ((6, "zijdeland.webp"),):
+            kop6, bron6 = os.path.join(img, f"kop_zone{zn}.webp"), os.path.join(self.root, "docs", "wiki", "vadsrijk_verhaal", naam)
+            if not os.path.exists(kop6) and os.path.exists(bron6):
+                im = Image.open(bron6).convert("RGB")
+                w = 1024
+                im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                top = max(0, (im.height - 160) // 2)
+                im.crop((0, top, w, top + 160)).save(kop6, "WEBP", quality=82)
         fav = None
         for c in (os.path.join(tex, "item", "vadsrijk", "economie", "vadsmunt_goud.png"), os.path.join(self.root, "docs", "wiki", "img", "icon_picked_up_guh.png"),
                   os.path.join(self.root, "docs", "wiki", "img", "guh.png")):
@@ -660,8 +669,10 @@ class Bouwer:
                          f'<td>{t("town: shops, quests, safe", "stad: winkels, quests, veilig") if g["stad"] else t("adventure", "avontuur")}</td></tr>')
         waar = ('<div class="tscroll"><table class="data sort"><thead><tr><th class="num">' + t("Level", "Level") + "</th><th>Zone</th><th>"
                 + t("Area", "Gebied") + "</th><th>" + t("What", "Wat") + "</th></tr></thead><tbody>" + "".join(rijen) + "</tbody></table></div>")
-        topics = "".join(f'<div class="kaartje" data-zone="{int(g["id"][1]) if re.match(r"z[2-9]_", g["id"]) else GIDS_ZONE.get(g["id"], 1)}"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
-                         for g in self.d["gids"])
+        topics = "".join(f'<div class="kaartje" data-zone="{GIDS_ZONE.get(g["id"], 1)}"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
+                         for g in self.d["gids"] if not re.match(r"z[2-9]_", g["id"]))   # 113-wiki: the zone topics live on the zone hubs now
+        topics += (f'<div class="kaartje"><h3>{t("Per zone", "Per zone")}</h3><p>{t("What the guide tells about one zone (its town, travel, its own systems) is on that zone page, tab Overview.", "Wat de gids over één zone vertelt (de stad, reizen, de eigen systemen) staat op die zonepagina, tab Overzicht.")}</p>'
+                   + "<p>" + " &middot; ".join(f'<a href="zones/{z["id"]}.html"{dzone(z["nr"])}>{ESC(z["naam"])}</a>' for z in self.d["zones"]) + "</p></div>")
         elem = (f'<p>{t("Fire beats Mushroom beats Slime beats Fire: x1.5 on a weakness, x0.7 the other way round. Pink (vads) is extra strong against everything that lost its vads.", "Vuur wint van Zwam, Zwam van Slijm, Slijm van Vuur: x1,5 op een zwakte en x0,7 andersom. Roze (vads) is extra sterk tegen alles wat ontvadst is.")}</p>')
         main = f"""<h1>{t("Guide for new adventurers", "Gids voor nieuwe avonturiers")}</h1>
 <p class="lead">{t("Your first hour in the Vadsrijk, the keys, where to go at which level, and everything the in-game guide (J > Gids) tells you.", "Je eerste uur in het Vadsrijk, de toetsen, waar je op welk level heen gaat, en alles wat de gids in het spel (J > Gids) je vertelt.")}</p>
@@ -683,45 +694,117 @@ class Bouwer:
             kaarten += teaser(t)
         self.schrijf("zones/index.html", "Zones", "Zones", f'<h1>{t("Zones", "Zones")}</h1><div class="grid">{kaarten}</div>', "zones/index.html")
         for z in self.d["zones"]:
-            P = f"zones/{z['id']}.html"
-            n = z["nr"]
-            gs = [self.gebied[g] for g in z["gebieden"] if g in self.gebied]
-            gr = "".join(f'<tr><td>{self.l_gebied(g["id"], P)}{" &#9873;" if g["stad"] else ""}</td><td class="num" data-s="{g["lv"][0]}">{g["lv"][0]}-{g["lv"][1]}</td>'
-                         f'<td class="num">{self.d["geheimen"].get(g["id"], 0) or ""}</td>'
-                         f'<td class="num">{sum(1 for x in self.d["punten"] if x["gebied"] == g["id"] and x["soort"] == "kampvuur") or ""}</td></tr>'
-                         for g in sorted(gs, key=lambda g: g["lv"][0]))
-            gtab = ('<div class="tscroll"><table class="data sort"><thead><tr><th>' + t("Area", "Gebied") + '</th><th class="num">Level</th><th class="num">'
-                    + t("Secrets", "Geheimen") + '</th><th class="num">' + t("Campfires", "Kampvuren") + "</th></tr></thead><tbody>" + gr + "</tbody></table></div>")
-            bz = "".join(self._baas_kaartje(b, P) for b in self.d["bazen"] if b["zone"] == z["id"])
-            if z["id"] == "zone6":   # U-SITE round 3
-                from . import raid
-                bz += raid.kaartje(self, P)
-            wz = ", ".join(self.l_wezen(w["id"], P) for w in self.d["wezens"] if w["zone"] == z["id"] and not w["critter"])
-            hq = [q for q in self.d["quests"] if q["zone"] == z["id"] and q["soort"] == "hoofd"]
-            zq = [q for q in self.d["quests"] if q["zone"] == z["id"] and q["soort"] in ("zij", "klasse", "rijdier")]
-            ql = '<ol>' + "".join(f"<li>{self.l_quest(q['id'], P)} {lv([q['lv'], q['lv']])}</li>" for q in hq) + "</ol>"
-            zl = '<ul>' + "".join(f"<li>{self.l_quest(q['id'], P)} <small class='muted'>{t(*SOORT_Q[q['soort']])}</small></li>" for q in zq) + "</ul>"
-            sets = [s for s in self.d["sets"] if any(self.items.get(x, {}).get("zone") == z["id"] for x in s["stukken"])]
-            sl = "".join(f'<li><a href="../systemen/sets.html#{s["id"]}">{ESC(s["naam"])}</a></li>' for s in sets)
-            lore = "".join(f'<h3>{ESC(l["titel"])}</h3><p>{ESC(l["tekst"])}</p>' + "".join(f"<h4>{ESC(k)}</h4><p>{ESC(v)}</p>" for k, v in l["stukken"])
-                           for l in self.d["lore"] if l["zone"] == z["id"])
-            geheim = sum(v for k, v in self.d["geheimen"].items() if (self.gebied.get(k, {}).get("zone") or k) == z["id"])
-            info = feiten([(t("Levels", "Levels"), lv(z["lv"])), (t("Town", "Stad"), self.l_gebied(z["hub"], P)),
-                           (t("Quests", "Quests"), str(len(hq) + len(zq))), (t("Secrets", "Geheimen"), str(geheim)),
-                           (t("Campfires", "Kampvuren"), str(sum(1 for x in self.d["punten"] if x["zone"] == z["id"] and x["soort"] == "kampvuur")))])
-            main = f"""<div data-zone="{n}"><img src="../img/kop_{z['id']}.webp" alt="" style="width:100%;border-radius:16px" width="1024" height="160">
-<h1>{ESC(z['naam'])} <small class="muted">{t('zone', 'zone')} {n}</small></h1>
-<div class="tw"><div>{''.join(f'<p class="lead">{ESC(l["tekst"])}</p>' for l in self.d["lore"] if l["zone"] == z["id"])[:1200] if False else ''}
-<h2>{t('Areas', 'Gebieden')}</h2>{gtab}
-<h2>{t('Bosses', 'Bazen')}</h2><div class="grid">{bz}</div>
-<h2>{t('Creatures', 'Wezens')}</h2><p>{wz or '<span class="leeg">-</span>'}</p>
-<h2>{t('Main story', 'Hoofdverhaal')}</h2>{ql}
-<h2>{t('Side quests', 'Zijquests')}</h2>{zl}
-{('<h2>' + t('Sets', 'Sets') + '</h2><ul>' + sl + '</ul>') if sl else ''}
-{('<h2>' + t('About this zone', 'Over deze zone') + '</h2>' + lore) if lore else ''}
-</div><aside class="zij"><div class="kaartje">{info}<p><a class="knop" href="../kaart.html?plek={z['hub']}">{t('On the map', 'Op de kaart')}</a></p></div></aside></div></div>
-<div class="verstopt-zone" data-zone="{n}">{t('This zone is hidden by your spoiler setting (top right).', 'Deze zone is verborgen door je spoilerinstelling (rechtsboven).')}</div>"""
-            self.schrijf(P, z["naam"], z["naam_en"], main, "zones/index.html", beschrijving=f"{z['naam']}: zone {n} van Het Vadsrijk (lv {z['lv'][0]}-{z['lv'][1]}).")
+            self.zonehub(z)
+
+    def hubmenu(self, actief):
+        """113-wiki: the side menu of the zone hubs: the islands, the continent as a group, then grey "komt later" lines
+        (zones 8-12 and Het Keizerrijk, on the continent spoiler step)."""
+        h = f'<nav class="hubmenu" aria-label="Zones"><div class="kop">{t("Islands", "Eilanden")}</div>'
+        for z in self.d["zones"]:
+            if z["nr"] == stijl.CONTINENT:
+                h += f'<div class="kop" data-zone="{stijl.CONTINENT}">{t("The continent", "Het continent")}</div>'
+            cur = ' aria-current="page"' if z["id"] == actief else ""
+            h += f'<a href="{z["id"]}.html"{cur}{dzone(z["nr"])}>{ESC(z["naam"])} <small>lv {z["lv"][0]}-{z["lv"][1]}</small></a>'
+        if not any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]):
+            return h + "</nav>"
+        later = [f"Zone {n}" for n in range(max(z["nr"] for z in self.d["zones"]) + 1, stijl.ZONE_MAX + 1)] + ["Het Keizerrijk"]
+        h += "".join(f'<span class="later" data-zone="{stijl.CONTINENT}">{ESC(n)} <small>{t("coming later", "komt later")}</small></span>' for n in later)
+        return h + "</nav>"
+
+    def zonehub(self, z):
+        """113-wiki: a zone page is a hub with tabs (Overzicht, Verhaal, Personages, Wezens & bazen, Geheimen, Ambacht; only the tabs
+        that have something), with the side menu of every zone."""
+        P = f"zones/{z['id']}.html"
+        n = z["nr"]
+        gs = [self.gebied[g] for g in z["gebieden"] if g in self.gebied]
+        gr = "".join(f'<tr><td>{self.l_gebied(g["id"], P)}{" &#9873;" if g["stad"] else ""}</td><td class="num" data-s="{g["lv"][0]}">{g["lv"][0]}-{g["lv"][1]}</td>'
+                     f'<td class="num">{self.d["geheimen"].get(g["id"], 0) or ""}</td>'
+                     f'<td class="num">{sum(1 for x in self.d["punten"] if x["gebied"] == g["id"] and x["soort"] == "kampvuur") or ""}</td></tr>'
+                     for g in sorted(gs, key=lambda g: g["lv"][0]))
+        gtab = ('<div class="tscroll"><table class="data sort"><thead><tr><th>' + t("Area", "Gebied") + '</th><th class="num">Level</th><th class="num">'
+                + t("Secrets", "Geheimen") + '</th><th class="num">' + t("Campfires", "Kampvuren") + "</th></tr></thead><tbody>" + gr + "</tbody></table></div>") if gr else ""
+        bz = "".join(self._baas_kaartje(b, P) for b in self.d["bazen"] if b["zone"] == z["id"])
+        if z["id"] == "zone6":   # U-SITE round 3
+            from . import raid
+            bz += raid.kaartje(self, P)
+        ws = [w for w in self.d["wezens"] if w["zone"] == z["id"] and not w["critter"]]
+        qs = [q for q in self.d["quests"] if q["zone"] == z["id"]]
+        hq = [q for q in qs if q["soort"] == "hoofd" and not is_nl(q["id"])]
+        npcs = [x for x in self.d["npcs"] if x["zone"] == z["id"]]
+        sets = [s for s in self.d["sets"] if any(self.items.get(x, {}).get("zone") == z["id"] for x in s["stukken"])]
+        sl = "".join(f'<li><a href="../systemen/sets.html#{s["id"]}">{ESC(s["naam"])}</a></li>' for s in sets)
+        lore = "".join(f'<h3>{ESC(l["titel"])}</h3><p>{ESC(l["tekst"])}</p>' + "".join(f"<h4>{ESC(k)}</h4><p>{ESC(v)}</p>" for k, v in l["stukken"])
+                       for l in self.d["lore"] if l["zone"] == z["id"])
+        gids = "".join(f'<div class="kaartje"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
+                       for g in self.d["gids"] if re.match(r"z[2-9]_", g["id"]) and int(g["id"][1]) == n)
+        geheim = sum(v for k, v in self.d["geheimen"].items() if (self.gebied.get(k, {}).get("zone") or k) == z["id"])
+        info = feiten([(t("Levels", "Levels"), lv(z["lv"])), (t("Town", "Stad"), self.l_gebied(z["hub"], P)),
+                       (t("Quests", "Quests"), str(len([q for q in qs if q["soort"] != "geheim"]))), (t("Characters", "Personages"), str(len(npcs))),
+                       (t("Secrets", "Geheimen"), str(geheim)),
+                       (t("Campfires", "Kampvuren"), str(sum(1 for x in self.d["punten"] if x["zone"] == z["id"] and x["soort"] == "kampvuur")))])
+        tabs = []   # (id, en, nl, count, html)
+        ov = (f'<div class="tw"><div>{("<h2>" + t("Areas", "Gebieden") + "</h2>" + gtab) if gtab else ""}'
+              + (f'<h2>{t("From the guide", "Uit de gids")}</h2><div class="grid">{gids}</div>' if gids else "")
+              + (f'<h2>{t("Sets", "Sets")}</h2><ul>{sl}</ul>' if sl else "")
+              + f'</div><aside class="zij"><div class="kaartje">{info}<p><a class="knop" href="../kaart.html?plek={z["hub"]}">{t("On the map", "Op de kaart")}</a></p></div></aside></div>')
+        tabs.append(("overzicht", "Overview", "Overzicht", None, ov))
+        if qs or lore:
+            vh = ""
+            if hq:
+                vh += f'<h2>{t("Main story", "Hoofdverhaal")}</h2><ol>' + "".join(f"<li>{self.l_quest(q['id'], P)} {lv([q['lv'], q['lv']])}</li>" for q in hq) + "</ol>"
+            if qs:
+                soorten = "".join(f'<option value="{k}">{ESC(v[1])}</option>' for k, v in SOORT_Q.items() if any(q["soort"] == k for q in qs))
+                extra = f'<select data-filter="#zq" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{soorten}</select>'
+                if any(is_nl(q["id"]) for q in qs):
+                    extra += self._nl_chips("#zq")
+                vh += f'<h2>{t("Every quest", "Alle quests")}</h2>' + filterbalk("#zq", None, extra=extra, teller="quests") + self.quest_tabel(qs, "zq", P, met_zone=False, per=15)
+            if lore:
+                vh += f'<h2>{t("About this zone", "Over deze zone")}</h2>' + lore
+            tabs.append(("verhaal", "Story", "Verhaal", len([q for q in qs if q["soort"] != "geheim"]) or None, vh))
+        if npcs:
+            soorten = "".join(f'<option value="{k}">{ESC(v[1])}</option>' for k, v in self.NPC_SOORT.items() if any(self.npc_soort(x) == k for x in npcs))
+            extra = (f'<select data-filter="#zn" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{soorten}</select>'
+                     + (self._nl_chips("#zn") if any(is_nl(x["id"]) for x in npcs) else ""))
+            tabs.append(("personages", "Characters", "Personages", len(npcs), filterbalk("#zn", None, extra=extra, teller=t("characters", "personages"))
+                         + self.npc_tabel(npcs, "zn", P, met_zone=False, per=15)))
+        if ws or bz:
+            wr = "".join(f'<tr><td><a class="metfoto" href="../wezens/{slug(w["kort"])}.html">{self.render("wezen_" + w["kort"], P, "render mini")}{ESC(w["naam"])}</a></td>'
+                         f'<td class="num" data-s="{(w["lv"] or [0])[0]}">{(str(w["lv"][0]) + "-" + str(w["lv"][1])) if w["lv"] else ""}</td><td>{elems(w["elementen"])}</td>'
+                         f'<td>{", ".join(ESC(self.gebied.get(g, {}).get("naam", g)) for g in w["gebieden"][:3])}</td></tr>' for w in sorted(ws, key=lambda w: (w["lv"] or [0])[0]))
+            wtab = ('<div class="tscroll"><table class="data sort"><thead><tr><th>' + t("Name", "Naam") + '</th><th class="num">Level</th><th>Element</th><th>'
+                    + t("Where", "Waar") + "</th></tr></thead><tbody>" + wr + "</tbody></table></div>") if wr else ""
+            tabs.append(("wezens", "Creatures & bosses", "Wezens & bazen", len(ws) + bz.count('class="kaartje') or None,
+                         (f'<h2>{t("Bosses", "Bazen")}</h2><div class="grid">{bz}</div>' if bz else "") + (f'<h2>{t("Creatures", "Wezens")}</h2>{wtab}' if wtab else "")))
+        from . import vindplekken
+        vs = [s for s in (self.d.get("vindplekken") or []) if s["zone"] == z["id"]]
+        if vs or geheim:
+            gh = p(ESC("Everything the quests of this zone send you looking for, with coordinates. The Verkenningsboek secrets (with their story and reward, each behind a click) are on the Secrets page."),
+                   ESC("Alles waar de quests van deze zone je naar laten zoeken, met coördinaten. De geheimen uit het Verkenningsboek (met verhaaltje en beloning, elk achter een klik) staan op de Geheimen-pagina."))
+            gh += f'<p><a class="knop" href="../geheimen/index.html#{z["id"]}">{t("Secrets of this zone", "Geheimen van deze zone")}</a></p>'
+            if vs:
+                gh += filterbalk("#zv", None, extra=vindplekken.doel_select(vs, "zv"), teller=t("spots", "plekken")) + vindplekken.tabel(self, vs, "zv", P, met_zone=False, per=15)
+            tabs.append(("geheimen", "Secrets", "Geheimen", sum(len(s["dingen"]) for s in vs) or geheim or None, gh))
+        from . import ambachtgids
+        amb = ambachtgids.zone_tab(self, z, P)
+        if amb:
+            tabs.append(("ambacht", "Crafts", "Ambacht", amb[0], amb[1]))
+        balk = "".join(f'<button type="button" role="tab" aria-controls="{i}" aria-selected="{"true" if k == 0 else "false"}">{t(en, nl)}'
+                       + (f' <span class="n">{c}</span>' if c else "") + "</button>" for k, (i, en, nl, c, _) in enumerate(tabs))
+        panelen = "".join(f'<section class="tabpaneel" id="{i}" role="tabpanel">{h}</section>' for i, _, _, _, h in tabs)
+        kop = f'<img src="../img/kop_{z["id"]}.webp" alt="" style="width:100%;border-radius:16px" width="1024" height="160">'
+        sub = t("zone", "zone") + f" {n}" + ((" &middot; " + t("the continent", "het continent")) if n >= stijl.CONTINENT else "")
+        main = (f'<div class="hub">{self.hubmenu(z["id"])}<div>'
+                f'<div data-zone="{n}">{kop}<h1>{ESC(z["naam"])} <small class="muted">{sub}</small></h1>'
+                f'<div class="vr-tabs"><div class="tabbalk" role="tablist" aria-label="{ESC(z["naam"])}">{balk}</div>{panelen}</div></div>'
+                f'<div class="verstopt-zone" data-zone="{n}">{t("This zone is hidden by your spoiler setting (top right).", "Deze zone is verborgen door je spoilerinstelling (rechtsboven).")}</div>'
+                f'</div></div>')
+        self.schrijf(P, z["naam"], z["naam_en"], main, "zones/index.html", beschrijving=f"{z['naam']}: zone {n} van Het Vadsrijk (lv {z['lv'][0]}-{z['lv'][1]}).")
+
+    def _nl_chips(self, sel):
+        """113-wiki: the Niemandsland chip of a zone-7 list (inside a zone hub)."""
+        return (f'<div class="chips" data-filter="{sel}" data-filter-attr="z" role="group" aria-label="Niemandsland">'
+                f'<button type="button" data-v="" aria-pressed="true">{t("All", "Alles")}</button>'
+                + '<button type="button" data-v="nl" aria-pressed="false" style="--zk:#8a7a5a">' + t("No-man's-land", "Niemandsland") + "</button></div>")
 
     def _baas_kaartje(self, b, P):
         n = ZONE_NR[b["zone"]]
@@ -785,8 +868,8 @@ class Bouwer:
                 + '</th><th class="num">XP</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
 
     def quest_filters(self, tid, zones, met_nl, qs):
-        soorten = "".join(f'<option value="{k}">{t(*v)}</option>' for k, v in SOORT_Q.items() if any(q["soort"] == k for q in qs))
-        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">{t("Every kind", "Elke soort")}</option>{soorten}</select>'
+        soorten = "".join(f'<option value="{k}">{ESC(v[1])}</option>' for k, v in SOORT_Q.items() if any(q["soort"] == k for q in qs))
+        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{soorten}</select>'
                  f'<label>Lv <input type="number" min="1" max="100" data-filter="#{tid}" data-filter-min="lv" aria-label="Level vanaf" placeholder="1"></label>'
                  f'<label>{t("to", "tot")} <input type="number" min="1" max="100" data-filter="#{tid}" data-filter-max="lv" aria-label="Level tot" placeholder="100"></label>')
         return filterbalk(f"#{tid}", zones, extra=extra, met_nl=met_nl, teller="quests")
@@ -874,8 +957,8 @@ class Bouwer:
                 + "".join(rijen) + "</tbody></table></div>")
 
     def npc_filters(self, tid, zones, met_nl):
-        soorten = "".join(f'<option value="{k}">{t(*v)}</option>' for k, v in self.NPC_SOORT.items())
-        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">{t("Every kind", "Elke soort")}</option>{soorten}</select>'
+        soorten = "".join(f'<option value="{k}">{ESC(v[1])}</option>' for k, v in self.NPC_SOORT.items())
+        extra = (f'<select data-filter="#{tid}" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{soorten}</select>'
                  f'<label><input type="checkbox" data-filter="#{tid}" data-filter-attr="quest"> {t("only with quests", "alleen met quests")}</label>')
         return filterbalk(f"#{tid}", zones, extra=extra, met_nl=met_nl, teller=t("characters", "personages"))
 
