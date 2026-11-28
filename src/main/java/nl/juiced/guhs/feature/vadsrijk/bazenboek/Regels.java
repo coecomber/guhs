@@ -39,6 +39,11 @@ final class Regels {
         for (String r : new String[] {"z6raid_zandwachter", "z6raid_spiegelvizier", "z6raid_sterrenbeelden", "z6raid_ringeling"}) {
             Bazenboek.REGELS.put(r, p -> Toegang.ja(Component.translatable(K + "toegang.raid")));
         }
+        // Z7-RAID: De Wijstoren (three floors), only in a raid group; sealed until the quest opened it
+        for (String r : new String[] {"z7raid_posterwand", "z7raid_omroep", "z7raid_wijsneus"}) {
+            Bazenboek.REGELS.put(r, p -> nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
+                    : Toegang.nee(Component.translatable("vadsrijk.z7raid.toegang.verzegeld")));
+        }
     }
 
     static Toegang boormeester(ServerPlayer p) {

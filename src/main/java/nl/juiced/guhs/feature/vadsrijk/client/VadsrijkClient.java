@@ -48,6 +48,7 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.piepcape.client.PiepcapeClient.init(modBus);   // 1.11: the Piepcape (angry eyebrows, the BOOS click)
         nl.juiced.guhs.feature.vadsrijk.luchtschip.client.LuchtschipClient.init(modBus);   // T-LUCHTSCHIP: airships + silhouettes
         nl.juiced.guhs.feature.vadsrijk.zone6.raid.client.Z6RaidClient.init(modBus);   // U-Z6RAID: raid renderers + raid frames
+        nl.juiced.guhs.feature.vadsrijk.zone7.raid.client.Z7RaidClient.init(modBus);   // Z7-raid: De Wijstoren renderers, raid frames, the silence
         nl.juiced.guhs.feature.vadsrijk.karakter.client.KarakterClient.init(modBus);   // T-KARAKTER: character screen + badges
         nl.juiced.guhs.feature.vadsrijk.zichtbaar.client.ZichtbaarClient.init(modBus);   // U-ZICHTBAAR: cape/gloves/jewellery on the player model
         nl.juiced.guhs.feature.vadsrijk.ruiters.client.RuitersClient.init(modBus);   // U-RUITERS: riding guhs renderers

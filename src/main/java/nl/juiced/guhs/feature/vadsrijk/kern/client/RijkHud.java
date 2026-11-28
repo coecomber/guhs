@@ -190,6 +190,17 @@ public final class RijkHud {
     private static final List<Extra> EXTRA = new java.util.concurrent.CopyOnWriteArrayList<>();
     /** Extra pixels taken below the boss bar (T-OPSLAG's boss cast bar), so {@link #bovenVrij} moves the quest tracker down. */
     public static java.util.function.IntSupplier BOVEN_EXTRA = () -> 0;
+    /** Z7-RAID: HUD parts hidden right now (the Wijstoren's silence hides some hints): "tip" or an {@link #voegToe} id. Add-only. */
+    public static final List<java.util.function.Predicate<String>> STIL_VERBORGEN = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    static boolean verborgen(String id) {
+        for (java.util.function.Predicate<String> v : STIL_VERBORGEN) {
+            if (v.test(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     // ---- U-HUD: the HUD editor (feature/vadsrijk/hud, NOTITIES_U_HUD.md) -------------------------------------------------------
 
@@ -268,6 +279,7 @@ public final class RijkHud {
             case "baasgiet" -> new int[] {c - 80, 45, 160, 9};
             case "party" -> new int[] {4, h / 2 - 62, 114, 124};   // U-HUD: party frames {x, y, breed, hoog}
             case "z6raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // V-INT: u-z6raid's raid frames {x, y, breed, hoog} (right edge)
+            case "z7raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // Z7-RAID: De Wijstoren's raid frames (same spot: never both at once)
             default -> new int[] {0, 0, 0, 0};
         };
     }
@@ -368,10 +380,15 @@ public final class RijkHud {
         if (!EIGEN_PARTY.getAsBoolean()) {   // (U-HUD: the party frames draw the party)
             party(g, f, hh);
         }
-        deel(g, "tip", w, hh);
-        tip(g, f, w);
-        deelUit(g);
+        if (!verborgen("tip")) {   // (Z7-RAID: hidden in the Wijstoren's silence)
+            deel(g, "tip", w, hh);
+            tip(g, f, w);
+            deelUit(g);
+        }
         for (Extra x : EXTRA) {   // (T-OPSLAG: the HUD API)
+            if (verborgen(x.id())) {
+                continue;
+            }
             Plaatser pl = PLAATSER;   // (U-HUD: a plek() call inside the element moves it along)
             if (pl != null) {
                 pl.extraBegin(g, x.id(), w, hh);

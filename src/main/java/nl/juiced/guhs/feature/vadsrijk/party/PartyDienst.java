@@ -218,7 +218,7 @@ public final class PartyDienst {
                 }
             }
             case "rij" -> rij(p, arg);
-            case "raid" -> raid(p);
+            case "raid" -> raid(p, arg == null ? "" : arg);   // (Z7-RAID: "z6" | "z7" | "" = by where you stand)
             case "nepweg" -> {
                 if (id != null) {
                     nepWeg(p, id);
@@ -332,7 +332,11 @@ public final class PartyDienst {
     }
 
     public static void raid(ServerPlayer p) {
-        Component w = Wachtrijen.raid(p);
+        raid(p, "");
+    }
+
+    public static void raid(ServerPlayer p, String welke) {
+        Component w = Wachtrijen.raid(p, welke);
         if (w != null) {
             zeg(p, w, ChatFormatting.GOLD);
         } else {
@@ -397,7 +401,11 @@ public final class PartyDienst {
                 .then(Commands.literal("raid").executes(c -> {
                     raid(c.getSource().getPlayerOrException());
                     return 1;
-                }))
+                }).then(Commands.argument("welke", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(List.of("z6", "z7"), b)).executes(c -> {
+                            raid(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "welke"));   // Z7-RAID
+                            return 1;
+                        })))
                 .then(Commands.literal("rij").then(Commands.argument("dungeon", StringArgumentType.word())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Wachtrijen.DUNGEON == null ? List.of() : Wachtrijen.DUNGEON.dungeons(), b))
                         .executes(c -> {
