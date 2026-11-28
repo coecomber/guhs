@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "v": "guhs:block/vk/display_voor",
+    "z": "guhs:block/vk/messingplaat",
+    "particle": "guhs:block/vk/display_voor"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1,
+        13
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            16,
+            15
+          ],
+          "texture": "#v"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            3,
+            15
+          ],
+          "texture": "#z"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            16,
+            15
+          ],
+          "texture": "#z"
+        },
+        "west": {
+          "uv": [
+            13,
+            1,
+            16,
+            15
+          ],
+          "texture": "#z"
+        },
+        "up": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#z"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "b": "guhs:block/vk/koperbuis_geoxideerd",
+    "r": "guhs:block/vk/koperbuis_rand_geoxideerd",
+    "g": "guhs:block/vk/gloed",
+    "particle": "guhs:block/vk/koperbuis_geoxideerd"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        0.5
+      ],
+      "to": [
+        11,
+        11,
+        5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11,
+            5,
+            15.5,
+            11
+          ],
+          "texture": "#b"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            5,
+            5,
+            11
+          ],
+          "texture": "#b"
+        },
+        "up": {
+          "uv": [
+            5,
+            0.5,
+            11,
+            5
+          ],
+          "texture": "#b"
+        },
+        "down": {
+          "uv": [
+            5,
+            11,
+            11,
+            15.5
+          ],
+          "texture": "#b"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#r"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            4,
+            16,
+            12
+          ],
+          "texture": "#r"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#r"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            1.5,
+            12
+          ],
+          "texture": "#r"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            12,
+            1.5
+          ],
+          "texture": "#r"
+        },
+        "down": {
+          "uv": [
+            4,
+            14.5,
+            12,
+            16
+          ],
+          "texture": "#r"
+        }
+      }
+    }
+  ]
+}

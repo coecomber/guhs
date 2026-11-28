@@ -1,0 +1,64 @@
+{
+  "values": {
+    "guhs:vk_koperplaat": {
+      "waxed": "guhs:vk_koperplaat_gewaxt"
+    },
+    "guhs:vk_koperplaat_blootgesteld": {
+      "waxed": "guhs:vk_koperplaat_blootgesteld_gewaxt"
+    },
+    "guhs:vk_koperplaat_verweerd": {
+      "waxed": "guhs:vk_koperplaat_verweerd_gewaxt"
+    },
+    "guhs:vk_koperplaat_geoxideerd": {
+      "waxed": "guhs:vk_koperplaat_geoxideerd_gewaxt"
+    },
+    "guhs:vk_koperklinkplaat": {
+      "waxed": "guhs:vk_koperklinkplaat_gewaxt"
+    },
+    "guhs:vk_koperklinkplaat_blootgesteld": {
+      "waxed": "guhs:vk_koperklinkplaat_blootgesteld_gewaxt"
+    },
+    "guhs:vk_koperklinkplaat_verweerd": {
+      "waxed": "guhs:vk_koperklinkplaat_verweerd_gewaxt"
+    },
+    "guhs:vk_koperklinkplaat_geoxideerd": {
+      "waxed": "guhs:vk_koperklinkplaat_geoxideerd_gewaxt"
+    },
+    "guhs:vk_koperbuis": {
+      "waxed": "guhs:vk_koperbuis_gewaxt"
+    },
+    "guhs:vk_koperbuis_blootgesteld": {
+      "waxed": "guhs:vk_koperbuis_blootgesteld_gewaxt"
+    },
+    "guhs:vk_koperbuis_verweerd": {
+      "waxed": "guhs:vk_koperbuis_verweerd_gewaxt"
+    },
+    "guhs:vk_koperbuis_geoxideerd": {
+      "waxed": "guhs:vk_koperbuis_geoxideerd_gewaxt"
+    },
+    "guhs:vk_koperbuis_bocht": {
+      "waxed": "guhs:vk_koperbuis_bocht_gewaxt"
+    },
+    "guhs:vk_koperbuis_bocht_blootgesteld": {
+      "waxed": "guhs:vk_koperbuis_bocht_blootgesteld_gewaxt"
+    },
+    "guhs:vk_koperbuis_bocht_verweerd": {
+      "waxed": "guhs:vk_koperbuis_bocht_verweerd_gewaxt"
+    },
+    "guhs:vk_koperbuis_bocht_geoxideerd": {
+      "waxed": "guhs:vk_koperbuis_bocht_geoxideerd_gewaxt"
+    },
+    "guhs:vk_koperbuis_klep": {
+      "waxed": "guhs:vk_koperbuis_klep_gewaxt"
+    },
+    "guhs:vk_koperbuis_klep_blootgesteld": {
+      "waxed": "guhs:vk_koperbuis_klep_blootgesteld_gewaxt"
+    },
+    "guhs:vk_koperbuis_klep_verweerd": {
+      "waxed": "guhs:vk_koperbuis_klep_verweerd_gewaxt"
+    },
+    "guhs:vk_koperbuis_klep_geoxideerd": {
+      "waxed": "guhs:vk_koperbuis_klep_geoxideerd_gewaxt"
+    }
+  }
+}

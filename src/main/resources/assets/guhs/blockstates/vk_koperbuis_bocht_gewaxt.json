@@ -1,0 +1,138 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_hub"
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_oost|noord_west|noord_boven|noord_onder",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm"
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_oost|zuid_oost|oost_boven|oost_onder",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bocht": "zuid_oost|zuid_west|zuid_boven|zuid_onder",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_west|zuid_west|west_boven|west_onder",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_boven|zuid_boven|oost_boven|west_boven",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_onder|zuid_onder|oost_onder|west_onder",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_hub_aan"
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_oost|noord_west|noord_boven|noord_onder",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan"
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_oost|zuid_oost|oost_boven|oost_onder",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bocht": "zuid_oost|zuid_west|zuid_boven|zuid_onder",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_west|zuid_west|west_boven|west_onder",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_boven|zuid_boven|oost_boven|west_boven",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "bocht": "noord_onder|zuid_onder|oost_onder|west_onder",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_nieuw_arm_aan",
+        "x": 90
+      }
+    }
+  ]
+}

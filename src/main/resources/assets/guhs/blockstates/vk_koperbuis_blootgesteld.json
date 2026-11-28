@@ -1,0 +1,138 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_hub"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "aan": "false"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_hub_aan"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "aan": "true"
+      },
+      "apply": {
+        "model": "guhs:block/vk/koperbuis_blootgesteld_arm_aan",
+        "x": 90
+      }
+    }
+  ]
+}

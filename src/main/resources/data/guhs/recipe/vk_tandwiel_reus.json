@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GBG",
+    " G "
+  ],
+  "key": {
+    "G": "guhs:vk_tandwiel_groot",
+    "B": "guhs:vk_messingblok"
+  },
+  "result": {
+    "id": "guhs:vk_tandwiel_reus",
+    "count": 1
+  }
+}

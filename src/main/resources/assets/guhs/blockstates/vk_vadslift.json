@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aan=false": {
+      "model": "guhs:block/vk/vadslift"
+    },
+    "aan=true": {
+      "model": "guhs:block/vk/vadslift_aan"
+    }
+  }
+}

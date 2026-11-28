@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "guhs:vk_messingblok"
+  ],
+  "result": {
+    "id": "guhs:messingstaaf",
+    "count": 9
+  }
+}

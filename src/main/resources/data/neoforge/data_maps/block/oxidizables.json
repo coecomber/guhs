@@ -1,0 +1,49 @@
+{
+  "values": {
+    "guhs:vk_koperplaat": {
+      "next_oxidation_stage": "guhs:vk_koperplaat_blootgesteld"
+    },
+    "guhs:vk_koperplaat_blootgesteld": {
+      "next_oxidation_stage": "guhs:vk_koperplaat_verweerd"
+    },
+    "guhs:vk_koperplaat_verweerd": {
+      "next_oxidation_stage": "guhs:vk_koperplaat_geoxideerd"
+    },
+    "guhs:vk_koperklinkplaat": {
+      "next_oxidation_stage": "guhs:vk_koperklinkplaat_blootgesteld"
+    },
+    "guhs:vk_koperklinkplaat_blootgesteld": {
+      "next_oxidation_stage": "guhs:vk_koperklinkplaat_verweerd"
+    },
+    "guhs:vk_koperklinkplaat_verweerd": {
+      "next_oxidation_stage": "guhs:vk_koperklinkplaat_geoxideerd"
+    },
+    "guhs:vk_koperbuis": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_blootgesteld"
+    },
+    "guhs:vk_koperbuis_blootgesteld": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_verweerd"
+    },
+    "guhs:vk_koperbuis_verweerd": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_geoxideerd"
+    },
+    "guhs:vk_koperbuis_bocht": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_bocht_blootgesteld"
+    },
+    "guhs:vk_koperbuis_bocht_blootgesteld": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_bocht_verweerd"
+    },
+    "guhs:vk_koperbuis_bocht_verweerd": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_bocht_geoxideerd"
+    },
+    "guhs:vk_koperbuis_klep": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_klep_blootgesteld"
+    },
+    "guhs:vk_koperbuis_klep_blootgesteld": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_klep_verweerd"
+    },
+    "guhs:vk_koperbuis_klep_verweerd": {
+      "next_oxidation_stage": "guhs:vk_koperbuis_klep_geoxideerd"
+    }
+  }
+}

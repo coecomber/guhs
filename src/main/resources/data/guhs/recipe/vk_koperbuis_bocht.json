@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B ",
+    "BB"
+  ],
+  "key": {
+    "B": "guhs:vk_koperbuis"
+  },
+  "result": {
+    "id": "guhs:vk_koperbuis_bocht",
+    "count": 3
+  }
+}

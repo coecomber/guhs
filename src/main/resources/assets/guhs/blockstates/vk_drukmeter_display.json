@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vk/drukmeter_display"
+    },
+    "facing=east": {
+      "model": "guhs:block/vk/drukmeter_display",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vk/drukmeter_display",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vk/drukmeter_display",
+      "y": 270
+    }
+  }
+}

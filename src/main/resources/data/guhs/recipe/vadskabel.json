@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CWC",
+    "WZW",
+    "CWC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "W": "guhs:guh_wire",
+    "Z": "guhs:zoutkristal"
+  },
+  "result": {
+    "id": "guhs:vadskabel",
+    "count": 4
+  }
+}

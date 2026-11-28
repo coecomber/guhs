@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TMT",
+    " T "
+  ],
+  "key": {
+    "T": "guhs:vk_tandwiel",
+    "M": "guhs:messingstaaf"
+  },
+  "result": {
+    "id": "guhs:vk_tandwiel_groot",
+    "count": 1
+  }
+}

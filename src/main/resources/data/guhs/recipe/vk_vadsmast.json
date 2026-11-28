@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "MZM",
+    " P "
+  ],
+  "key": {
+    "G": "minecraft:pink_stained_glass",
+    "M": "guhs:messingstaaf",
+    "Z": "guhs:zoutkristal",
+    "P": "guhs:vk_mastpaal"
+  },
+  "result": {
+    "id": "guhs:vk_vadsmast",
+    "count": 1
+  }
+}

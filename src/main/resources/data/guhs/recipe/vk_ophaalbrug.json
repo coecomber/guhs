@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X  ",
+    "PPP",
+    "CTC"
+  ],
+  "key": {
+    "X": "guhs:techquest_recept_machines",
+    "P": "#minecraft:planks",
+    "C": "guhs:vk_koperplaat",
+    "T": "guhs:vk_tandwiel"
+  },
+  "result": {
+    "id": "guhs:vk_ophaalbrug",
+    "count": 3
+  }
+}
