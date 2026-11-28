@@ -188,7 +188,7 @@ public class Vonkenkoningin extends Z7Baas {
         int duur = fase() >= 3 ? AARDING * 3 / 4 : AARDING;
         geaard.put(d.getUUID(), sl.getGameTime() + duur);
         d.zetStand(1);
-        d.speel("aard");
+        d.speel("klop");
         sl.playSound(null, d.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.2f, 1.2f);
         sl.sendParticles(ParticleTypes.SMOKE, d.getX(), d.getY() + 2, d.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
         zeg("vadsrijk.z7wezens.vk.geaard", ChatFormatting.LIGHT_PURPLE, geladen(sl));

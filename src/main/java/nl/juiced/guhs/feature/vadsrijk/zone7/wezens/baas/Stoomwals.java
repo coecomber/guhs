@@ -314,7 +314,7 @@ public class Stoomwals extends Z7Baas {
             return;
         }
         d.zetStand(d.stand() + 1);
-        d.speel("draai");
+        d.speel("klop");
         sl.playSound(null, d.blockPosition(), SoundEvents.COPPER_BULB_TURN_ON, SoundSource.PLAYERS, 1f, 0.8f + 0.3f * d.stand());
         if (d.stand() < KLEP_KLIKKEN) {
             p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("vadsrijk.z7wezens.sw.klep_half").withStyle(ChatFormatting.LIGHT_PURPLE));

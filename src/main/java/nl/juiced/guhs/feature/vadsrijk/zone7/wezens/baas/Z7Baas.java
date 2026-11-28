@@ -111,12 +111,6 @@ public abstract class Z7Baas extends Z3Baas {
     }
 
     @Override
-    public void registerControllers(com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar controllers) {
-        super.registerControllers(controllers);
-        nl.juiced.guhs.feature.vadsrijk.vfx.BaasAnims.controllers(controllers);
-    }
-
-    @Override
     protected void opPlof() {
         if (!(level() instanceof ServerLevel sl)) {
             return;

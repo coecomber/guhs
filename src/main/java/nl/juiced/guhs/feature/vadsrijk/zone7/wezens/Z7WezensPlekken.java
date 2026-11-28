@@ -56,15 +56,15 @@ public final class Z7WezensPlekken {
     // ---- areas -------------------------------------------------------------------------------------------------------------------
 
     /** A spawn area with its level band. */
-    public record Gebied(String id, int minLevel, int maxLevel) {
+    public record Band(String id, int minLevel, int maxLevel) {
     }
 
-    public static final List<Gebied> GEBIEDEN = List.of(new Gebied("straten", 62, 64), new Gebied("zuidoever", 62, 63), new Gebied("hoeves", 64, 66),
-            new Gebied("weiden", 64, 66), new Gebied("kopermijn", 66, 68), new Gebied("weerheuvel", 66, 68), new Gebied("proefveld", 68, 70));
+    public static final List<Band> GEBIEDEN = List.of(new Band("straten", 62, 64), new Band("zuidoever", 62, 63), new Band("hoeves", 64, 66),
+            new Band("weiden", 64, 66), new Band("kopermijn", 66, 68), new Band("weerheuvel", 66, 68), new Band("proefveld", 68, 70));
 
     @Nullable
-    public static Gebied gebied(String id) {
-        for (Gebied g : GEBIEDEN) {
+    public static Band gebied(String id) {
+        for (Band g : GEBIEDEN) {
             if (g.id().equals(id)) {
                 return g;
             }

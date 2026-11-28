@@ -79,7 +79,7 @@ public final class Z7WezensSpawners {
         Map<String, Integer> teller = new LinkedHashMap<>();
         for (Z7WezensPlekken.Regio r : Z7WezensPlekken.REGIOS) {
             List<Soort> m = mix(r.gebied());
-            Z7WezensPlekken.Gebied g = Z7WezensPlekken.gebied(r.gebied());
+            Z7WezensPlekken.Band g = Z7WezensPlekken.gebied(r.gebied());
             int i = teller.merge(r.gebied(), 1, Integer::sum) - 1;
             for (int k = 0; k < 2; k++) {
                 Soort s = m.get((i * 2 + k) % m.size());
