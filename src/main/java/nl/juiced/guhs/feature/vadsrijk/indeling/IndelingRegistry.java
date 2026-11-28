@@ -47,9 +47,9 @@ public final class IndelingRegistry {
         RANDEN.put("mistbank", new Vec3(2470, 64, -300));           // zone 4 south-east (zone 4's own map)
         RANDEN.put("hoog_wind", new Vec3(560, 150, -720));          // high over the Splinterwand (the wind wall)
         // Ronde 19: the Grauwe nevel (y NaN = on the ground) and the closed paradise
-        RANDEN.put("nevel_saffraan", new Vec3(4330, Double.NaN, -730));     // the road to kieszone A fades into the nevel
-        RANDEN.put("nevel_oostweg", new Vec3(4560, Double.NaN, -1890));     // the Oostweg towards kieszone B
-        RANDEN.put("nevel_noordoost", new Vec3(4500, Double.NaN, -2460));   // north-east of Vadswatt, towards kieszone C
+        RANDEN.put("nevel_saffraan", new Vec3(4640, Double.NaN, -605));     // the road to kieszone A fades into the nevel past its campfire
+        RANDEN.put("nevel_oostweg", new Vec3(4770, Double.NaN, -2045));     // the Oostweg towards kieszone B
+        RANDEN.put("nevel_noordoost", new Vec3(4590, Double.NaN, -2720));   // north-east of Vadswatt, towards kieszone C
         RANDEN.put("nevel_zijdeland_oost", new Vec3(4260, Double.NaN, -420)); // east of the Zijdeland, towards the coast
         RANDEN.put("nevel_niemandsland", new Vec3(4300, Double.NaN, -1150));  // the no-man's-land, south of the ring
         RANDEN.put("paradijs_tunnel_w", new Vec3(4405, Double.NaN, -1399)); // the west tunnel's mouth (closed inside)

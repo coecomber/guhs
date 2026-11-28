@@ -172,10 +172,11 @@ public final class GrauweNevel {
         l.add(new Kom("paradijs"));                                                 // closed for now: PARADIJS_OPEN
         gang(l, "tunnel_w");                                                        // the west tunnel + its brook into the basin
         gang(l, "tunnel_w_beek");
-        // the roads to the closed zones run on for a bit and fade into the nevel (plan_vl WEGEN)
-        l.add(weg("weg_saffraan_a", 20, 4250, -750, 4296, -742, 4420, -695));       // towards kieszone A
-        l.add(weg("weg_oostweg", 20, 4480, -1880, 4540, -1882, 4640, -1960));       // the Oostweg towards kieszone B
-        l.add(weg("weg_vadswatt_c", 20, 4482, -2400, 4520, -2510, 4545, -2585));    // north-east towards kieszone C
+        // the roads to the closed zones run on up to their first campfire (NIEMANDSLAND.md nl_kampvuur_*, travellers rest there)
+        // and then fade into the nevel; the old Imperial boundary posts further on stay vaguely visible behind it (plan_vl WEGEN)
+        l.add(weg("weg_saffraan_a", 22, 4250, -750, 4296, -742, 4480, -668, 4650, -600));        // towards kieszone A
+        l.add(weg("weg_oostweg", 22, 4480, -1880, 4540, -1882, 4640, -1960, 4790, -2060));       // the Oostweg towards kieszone B
+        l.add(weg("weg_vadswatt_c", 22, 4482, -2400, 4520, -2510, 4560, -2625, 4600, -2745));    // north-east towards kieszone C
         SPEELBAAR = List.copyOf(l);
     }
 

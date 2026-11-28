@@ -43,9 +43,18 @@ public class GrauweNevelGameTests {
             for (int[] v : vrij) {
                 helper.assertTrue(Barrieres.vrij(v[0], 70, v[1]), "free at " + v[0] + "," + v[1] + " (diepte " + (int) GrauweNevel.diepte(v[0], v[1]) + ")");
             }
+            // every published no-man's-land spot near zone 6/7 (guhs_vw_tools/NIEMANDSLAND.md, land slice) is playable
+            int[][] plekken = {{3698, -1236}, {3704, -1231}, {3693, -1231}, {3890, -1361}, {4008, -1434}, {4008, -1428}, {3760, -1505},
+                    {3767, -1511}, {4150, -1300}, {4294, -1428}, {4297, -1426}, {4566, -622}, {4568, -622}, {4729, -2020}, {4731, -2020},
+                    {4572, -2706}, {4574, -2706}, {4415, -683}, {4597, -1920}, {3862, -1314}, {4322, -725}, {3819, -1400}, {3872, -1374},
+                    {4447, -1399}};
+            for (int[] v : plekken) {
+                helper.assertTrue(Barrieres.vrij(v[0], 70, v[1]), "no-man's-land spot " + v[0] + "," + v[1] + " is playable (diepte "
+                        + (int) GrauweNevel.diepte(v[0], v[1]) + ")");
+            }
             // nevel: the planned zones and the land east of zone 6 / 7
-            int[][] nevel = {{5200, -480}, {5480, -2280}, {5080, -3200}, {5980, -1250}, {4700, -900}, {4800, -2100}, {4700, -2000},
-                    {4600, -700}};
+            int[][] nevel = {{5200, -480}, {5480, -2280}, {5080, -3200}, {5980, -1250}, {4700, -900}, {4800, -2100}, {4700, -2140},
+                    {4600, -760}, {4760, -560}, {4916, -2152}, {4696, -2892}};
             for (int[] v : nevel) {
                 helper.assertTrue(!Barrieres.vrij(v[0], 70, v[1]) && "nevel".equals(Barrieres.soort(v[0], 70, v[1], false)),
                         "nevel at " + v[0] + "," + v[1] + ": " + Barrieres.soort(v[0], 70, v[1], false));
@@ -104,16 +113,16 @@ public class GrauweNevelGameTests {
             p.setGameMode(GameType.SURVIVAL);
             GrauweNevel.opsVrij = false;   // (whatever the mock's permissions)
             // 1. near the edge east of the saffraan road end: pushed back west-ish, towards the last free spot
-            p.snapTo(4448.5, 70, -690.5);
+            p.snapTo(4680.5, 70, -588.5);
             helper.assertTrue("nevel".equals(Barrieres.soort(p.getX(), p.getY(), p.getZ(), false)), "in the nevel at the road's end");
-            Barrieres.zetLaatstVrij(p, new Vec3(4430.5, 70, -695.5));
+            Barrieres.zetLaatstVrij(p, new Vec3(4662.5, 70, -595.5));
             p.setDeltaMovement(0.3, 0.2, 0);
             helper.assertTrue(Barrieres.controleer(sl, p, 8), "caught by the nevel");
             helper.assertTrue(p.getDeltaMovement().x < -0.2 && p.getDeltaMovement().y <= 0, "pushed back west, no climbing: " + p.getDeltaMovement());
             // 2. the same in a boat (the root vehicle is pushed)
             Boat boot = EntityType.OAK_BOAT.create(sl, EntitySpawnReason.COMMAND);
             helper.assertTrue(boot != null, "a boat");
-            boot.snapTo(4448.5, 70, -690.5);
+            boot.snapTo(4680.5, 70, -588.5);
             helper.assertTrue(p.startRiding(boot, true, false), "in the boat");
             boot.setDeltaMovement(0.3, 0, 0);
             helper.assertTrue(Barrieres.controleer(sl, p, 12) && boot.getDeltaMovement().x < -0.2, "the boat is pushed back: " + boot.getDeltaMovement());
@@ -143,7 +152,7 @@ public class GrauweNevelGameTests {
             // 6. ops (the default) and creative pass the nevel; the old barriers still hold for ops
             GrauweNevel.opsVrij = true;
             p.setGameMode(GameType.CREATIVE);
-            p.snapTo(4448.5, 70, -690.5);
+            p.snapTo(4680.5, 70, -588.5);
             helper.assertTrue(!Barrieres.controleer(sl, p, 36), "creative: free");
         } finally {
             herstel();
