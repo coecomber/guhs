@@ -370,8 +370,9 @@ public final class Z7Haken {
     static void verhaal(ServerPlayer p, ServerLevel sl) {
         long nu = sl.getGameTime();
         // hq01: the drawbridge (stad's scene; ours when that slice is absent; asked again after 30 s when it was cut short)
-        if (wachtOp(p, "z7:brug_omlaag") && NpcHaken.bij(p, Z7VerhaalPlekken.BRUGHOOFD, 12, 10) && probeer(p, nu, 600)) {
-            Z7Verhaal.doe(p, "z7_stad:brug");
+        if (wachtOp(p, "z7:brug_omlaag") && NpcHaken.bij(p, Z7VerhaalPlekken.BRUGHOOFD, 12, 10)
+                && (!Z7Verhaal.heeft("z7_stad") ? probeer(p, nu, 600) : later(p, nu, 600))) {
+            Z7Verhaal.doe(p, "z7_stad:brug");   // (stad's scene was started by accepting the quest: ask again only when its meld never came)
             return;
         }
         // hq03: the first tram ride (stad: z7_stad:tram + meld z7:tramrit); without it our ride scene at the Raderstation
@@ -443,6 +444,15 @@ public final class Z7Haken {
                 return;
             }
         }
+    }
+
+    /** Like {@link #probeer}, but the first call only starts the clock (true only after {@code ticks} of waiting). */
+    static boolean later(ServerPlayer p, long nu, int ticks) {
+        if (!GEPROBEERD.containsKey(p.getUUID())) {
+            GEPROBEERD.put(p.getUUID(), nu);
+            return false;
+        }
+        return probeer(p, nu, ticks);
     }
 
     /** True at most once per {@code ticks} for this player (retries, no spam). */
