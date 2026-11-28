@@ -37,7 +37,8 @@ SOORT = {"ERTS": ("Ore", "Erts"), "HOUT": ("Wood", "Hout"), "KRUID": ("Herbs", "
 MINI = {"ERTS": ("tap three times on the pink", "drie keer tikken op het roze"), "HOUT": ("tap twice, quickly", "twee keer snel tikken"),
         "KRUID": ("hold, let go in the green", "vasthouden, loslaten in het groen"), "VIS": ("wait for BITE! and click", "wacht op BEET! en klik"),
         "DUIK": ("dive down to the coral", "duik naar het koraal"), "KORF": ("smoke, then harvest the combs", "rook, dan de raten oogsten")}
-WANNEER = {"": ("always", "altijd"), "nacht": ("at night", "'s nachts"), "regen": ("in the rain", "bij regen"), "duik": ("diving", "duiken")}
+WANNEER = {"": ("always", "altijd"), "nacht": ("at night", "'s nachts"), "regen": ("in the rain", "bij regen"), "duik": ("diving", "duiken"),
+           "top": ("rare, hardest spots only", "zeldzaam, alleen de moeilijkste plekken")}   # 1.11
 UIT = {"eten": ("Dish", "Gerecht"), "drank": ("Potion", "Drankje"), "item": ("Potion", "Drankje"), "sieraad": ("Maatwerk jewellery", "Maatwerk-sieraad"),
        "meester": ("Masterwork jewellery", "Meesterwerk"), "verhaal": ("Story item", "Verhaalvoorwerp"), "slijp": ("Cut crystals", "Kristal slijpen"),
        "kern": ("Boss core", "Bazenkern"), "post": ("Decoration (sent home)", "Versiering (naar huis)")}
@@ -88,10 +89,14 @@ class Bron:
         self.schaal = _num(xp, "SCHAAL", 0.33)
         self.te_hoog = _num(xp, "TE_HOOG", 5)
         self.cap = _num(xp, "CAP", 60)
+        self.cap_zone7 = _num(xp, "CAP_ZONE7", 80)   # 1.11: the cap while zone 7 is open (Gids.__init__ picks it)
+        self.plek_level, self.plek_xp_ = _ints(xp, "PLEK_LEVEL", [1]), _ints(xp, "PLEK_XP", [30])   # 1.11: xp by the level of the spot
+        self.plek_te_hoog = _num(xp, "PLEK_TE_HOOG", 14)
         self.max_tier = _num(xp, "MAX_TIER", 6)
         imk = _java(root, "ambacht/Imkeren.java")
         self.raat_min, self.max_raten, self.per_zone = _num(imk, "RAAT_MINUTEN", 10), _num(imk, "MAX_RATEN", 8), _num(imk, "PER_ZONE", 4)
         vz = _java(root, "ambacht/Verzamelen.java")
+        self.top_niveau = _num(vz, "TOP_NIVEAU", 70)
         self.zeldzaam_kans, self.zeldzaam_mat = _num(vz, "ZELDZAAM_KANS", 0.05), _num(vz, "ZELDZAAM_MATERIAAL", 0.35)
         self.verhaal_levels = _ints(_java(root, "ambacht/AmbachtNpcs.java"), "VERHAAL_LEVELS", [1, 6, 12, 22, 32])
         gilde = _java(root, "ambacht/HoogvadsGilde.java")
@@ -132,6 +137,16 @@ class Bron:
             if la and g["anker"] and la != g["anker"]:
                 self.notes.append(f"ambachtgids: live scan of {g['id']} was made for anchor {la}, the Java anchor is {g['anker']} (positions may be stale)")
 
+    def plek_xp(self, lv):
+        """AmbachtXp.plekXp: the xp of one harvest at a spot of this level."""
+        l, x = self.plek_level, self.plek_xp_
+        if lv <= l[0]:
+            return x[0]
+        for i in range(1, len(l)):
+            if lv <= l[i]:
+                return int(math.floor(x[i - 1] + (lv - l[i - 1]) / (l[i] - l[i - 1]) * (x[i] - x[i - 1]) + 0.5))
+        return x[-1]
+
     # -- lookups
     def nl_(self, k, d=None):
         return self.nl.get(k, d if d is not None else k)
@@ -142,6 +157,8 @@ class Bron:
     def plek(self, zone, pid):
         if pid.startswith("grot_"):
             return self.poi.get(0, {}).get(pid)
+        if pid.startswith("nl_"):   # the no-man's-land anchors (NiemandslandHaken)
+            return self.poi.get("nl", {}).get(pid)
         return self.poi.get(zone, {}).get(pid)
 
     def _pois(self):
@@ -149,6 +166,8 @@ class Bron:
         for z, rel in POI_BESTANDEN.items():
             out[z] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
                       for m in re.finditer(r'Map\.entry\("([\w.]+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, rel))}
+        out["nl"] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
+                     for m in re.finditer(r'PLEKKEN\.put\("(\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, "ambacht/NiemandslandHaken.java"))}
         grot = _java(self.root, "grotten/GrotData.java")
         out[0] = {}
         self.grotten = {}
@@ -168,6 +187,8 @@ class Bron:
             out[m[1]] = dict(id=m[1], soort=m[2], tier=int(m[3]), wanneer="")
         for m in re.finditer(r'\bv\("(\w+)", (\d+), 0x[0-9A-Fa-f]+, "(\w*)"\)', tekst):
             out[m[1]] = dict(id=m[1], soort="DUIK" if m[3] == "duik" else "VIS", tier=int(m[2]), wanneer=m[3])
+        for m in re.finditer(r'\btop\("(\w+)", NodeSoort\.(\w+), 0x', tekst):   # 1.11: the top materials (T7, level 70+ spots)
+            out[m[1]] = dict(id=m[1], soort=m[2], tier=7, wanneer="top")
         if not out:
             self.notes.append("ambachtgids: no materials parsed from Materialen.java")
         return out
@@ -177,8 +198,8 @@ class Bron:
         lmin, lmax = _num(ap, "LEEG_MIN", 60), _num(ap, "LEEG_MAX", 120)
         out = []
 
-        def voeg(gid, zone, poi, soort, tier, aantal, straal, honing="", leeg=(lmin, lmax), bron="ap"):
-            out.append(dict(id=gid, zone=zone, poi=poi, soort=soort, tier=tier, aantal=aantal, straal=straal, honing=honing, leeg=leeg, bron=bron,
+        def voeg(gid, zone, poi, soort, tier, aantal, straal, honing="", leeg=(lmin, lmax), bron="ap", level=None):
+            out.append(dict(level=level, id=gid, zone=zone, poi=poi, soort=soort, tier=tier, aantal=aantal, straal=straal, honing=honing, leeg=leeg, bron=bron,
                             anker=self.plek(zone, poi)))
         for m in re.finditer(r'\bg\("(\w+)", (\d), "([\w.]+)", NodeSoort\.(\w+), (\d), (\d+), (\d+), Zoek\.\w+\);', ap):
             voeg(m[1], int(m[2]), m[3], m[4], int(m[5]), int(m[6]), int(m[7]))
@@ -195,17 +216,27 @@ class Bron:
             voeg(m[1], int(m[2]), el_poi.get(m[1], ""), "KORF", int(m[3]), int(m[4]), int(m[5]), honing=honing, bron="eiland")
         z6 = _java(self.root, "ambacht/Zone6Haken.java")
         t6 = _num(z6, "TIER", 6)
-        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+)\)', z6):
-            voeg(m[1], 6, m[3], m[2], t6, int(m[4]), int(m[5]))
+        # (1.11: every continent group has its own level, the last number)
+        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d+)\)', z6):
+            voeg(m[1], 6, m[3], m[2], t6, int(m[4]), int(m[5]), level=int(m[6]))
         mk = re.search(r'KORF_GROEP = "(\w+)", KORF_POI = "(\w+)"', z6)
         if mk:
-            voeg(mk[1], 6, mk[2], "KORF", t6, 4, 36, honing=(re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1])
+            voeg(mk[1], 6, mk[2], "KORF", t6, 4, 36, honing=(re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1], level=_num(z6, "KORF_LEVEL", None))
         z7 = _java(self.root, "ambacht/Zone7Haken.java")   # Z7-ambacht: T7 (Vadswatt)
         t7 = _num(z7, "TIER", 7)
-        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+)\)', z7):
-            voeg(m[1], 7, m[3], m[2], t7, int(m[4]), int(m[5]))
-        for m in re.finditer(r'"(z7_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)"\}', z7):
-            voeg(m[1], 7, m[2], "KORF", t7, 4, 36, honing=m[3])
+        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d+)\)', z7):
+            voeg(m[1], 7, m[3], m[2], t7, int(m[4]), int(m[5]), level=int(m[6]))
+        for m in re.finditer(r'"(z7_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)", "(\d+)"\}', z7):
+            voeg(m[1], 7, m[2], "KORF", t7, 4, 36, honing=m[3], level=int(m[4]))
+        nls = _java(self.root, "ambacht/NiemandslandHaken.java")   # the no-man's-land groups (they count for the nearest zone)
+        h6 = (re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1]
+        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d), (\d+)\)', nls):
+            voeg(m[1], int(m[6]), m[3], m[2], int(m[6]), int(m[4]), int(m[5]), bron="nl", level=int(m[7]))
+        for m in re.finditer(r'"(nl_korf_\w+)", new String\[\] \{"(\w+)", "(\d)", "(\d+)"\}', nls):
+            voeg(m[1], int(m[3]), m[2], "KORF", int(m[3]), 4, 32, honing="molenhoning" if m[3] == "7" else h6, bron="nl", level=int(m[4]))
+        for zone in (6, 7):
+            if not any(g["zone"] == zone and g["level"] for g in out):
+                self.notes.append(f"ambachtgids: no spot levels parsed for zone {zone}")
         gd = _java(self.root, "grotten/GrotData.java")
         for m in re.finditer(r'new Amb\("(\w+)", "(\w+)", (\d), "(\w+)", (\d), (\d+), (\d+), "\w+"\)', gd):
             voeg(f"grot_{m[1]}_{m[2][m[2].rfind('amb'):]}", int(m[3]), m[2], m[4], int(m[5]), int(m[6]), int(m[7]), bron="grot")
@@ -241,7 +272,8 @@ def _tier_top(br, tier):
 def _maak_xp(br, r):
     eenheden = 3 if r["soort"] == "slijp" else sum(n for n, _ in r["in_id"])
     tier = max(1, min(len(br.verzamel) - 1, r["tier"]))
-    return round(0.7 * eenheden * br.verzamel[tier])
+    basis = br.plek_xp(max(br.tier_min[7], r["level"])) if tier >= 7 else br.verzamel[tier]   # (1.11: T7 by the recipe's level)
+    return round(0.7 * eenheden * basis)
 
 
 # ---- the page -----------------------------------------------------------------------------------------------------------------
@@ -250,6 +282,10 @@ class Gids:
         self.b = b
         self.br = Bron(b.root)
         self.open = b.open_zones
+        if self.open >= 7:
+            self.br.cap = self.br.cap_zone7   # 1.11: the cap follows the zone gate (AmbachtXp.zones)
+        else:
+            self.br.max_tier = min(self.br.max_tier, 6)
         for n in self.br.notes:
             b.notities.append(n)
 
@@ -318,7 +354,9 @@ class Gids:
         return ([g["anker"]] if g["anker"] else []), False
 
     def nodig(self, g):
-        """The level a group needs (hives: Imkeren.korfLevel, one tier softer from zone 4 on)."""
+        """The level a group needs (1.11: its own on the continent; hives: Imkeren.korfLevel, two tiers softer from zone 4 on)."""
+        if g.get("level"):
+            return g["level"]
         if g["soort"] == "KORF":
             return 1 if g["tier"] <= 3 else self.br.tier_min[g["tier"] - 2]
         return self.br.tier_min[g["tier"]]
@@ -328,7 +366,8 @@ class Gids:
         if g["soort"] == "KORF":
             ids = [g["honing"], "bijenwas"]
         else:
-            ids = [m["id"] for m in self.br.materialen.values() if m["soort"] == g["soort"] and m["tier"] == g["tier"]]
+            ids = [m["id"] for m in self.br.materialen.values() if m["soort"] == g["soort"] and m["tier"] == g["tier"]
+                   and (m["wanneer"] != "top" or self.nodig(g) >= self.br.top_niveau)]
             if g["soort"] == "HOUT" and g["tier"] == 3 and "roze_hars" not in ids:
                 ids.append("roze_hars")
         delen = []
@@ -504,6 +543,8 @@ class Gids:
                      "Kok Garnaal in De Blije Bot (Lampionhaven), of het Ambachtsgilde in Hoogvads"), 5
         if tier <= 5:
             return t("the Ambachtsgilde in Hoogvads", "het Ambachtsgilde in Hoogvads"), 5
+        if tier >= 7:
+            return t("the teachers of Vadswatt", "de leermeesters van Vadswatt"), 7
         return t("the teachers of Saffraanpoort", "de leermeesters van Saffraanpoort"), 6
 
     def recept_rijen(self, lijst, aid):
@@ -736,6 +777,15 @@ class Gids:
         """The level from which a tier gives half xp (AmbachtXp.TE_HOOG above the tier's band)."""
         return _tier_top(self.br, tier) + self.br.te_hoog + 1
 
+    def spot_xp(self, g):
+        """Xp of one harvest (1.11: a continent spot by its own level)."""
+        if g["soort"] == "KORF":
+            return 0
+        return self.br.plek_xp(g["level"]) if g.get("level") else self.br.verzamel[g["tier"]]
+
+    def spot_half(self, g):
+        return g["level"] + self.br.plek_te_hoog + 1 if g.get("level") else self.half(g["tier"])
+
     def spot_rijen(self, aid, groepen=None, rij_id=True, met_zone=True, P_=P):
         """Gathering / fishing: one row per spot group (all tiers), with the data the filters and the advice script read."""
         br = self.br
@@ -747,21 +797,21 @@ class Gids:
             z = self.zone_van(g)
             nl = is_nl(g["id"]) or is_nl(g["poi"])
             leeg = f'{g["leeg"][0]}-{g["leeg"][1]} s' if g["soort"] != "KORF" else t(f"{br.raat_min} min per comb", f"{br.raat_min} min per raat")
-            xp = 0 if g["soort"] == "KORF" else br.verzamel[g["tier"]]
+            xp = self.spot_xp(g)
             rid = f' id="g-{g["id"]}"' if rij_id else ""
             naam = self.groepnaam(g)
             if not rij_id:
                 naam = f'<a href="../ambachten/index.html#g-{g["id"]}">{naam}</a>'
             zc = f'<td data-s="{z}">{self.waar(g)}</td>' if met_zone else f'<td>{self.l_gebied(g)}<br>{self.kaart(g["anker"])}</td>'
             rijen.append(f'<tr{rid}{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}"'
-                         f' data-xp="{xp}" data-half="{self.half(g["tier"])}" data-naam="{ESC(self.naam_nl(g))}">'
+                         f' data-xp="{xp}" data-half="{self.spot_half(g)}" data-naam="{ESC(self.naam_nl(g))}">'
                          f'<td class="num">{self.nodig(g)}</td><td><b>{naam}</b><br><small class="muted">{t(*SOORT[g["soort"]])}</small></td>'
-                         f'<td>{self.geeft(g)}</td><td class="num">{g["tier"]}</td>{zc}<td class="num">{g["aantal"]}</td><td>{leeg}</td></tr>')
+                         f'<td>{self.geeft(g)}</td><td class="num">{g["tier"]}</td><td class="num">{xp or "-"}</td>{zc}<td class="num">{g["aantal"]}</td><td>{leeg}</td></tr>')
         return rijen
 
     def spot_tabel(self, tid, rijen, per=25):
         return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th class="num">{t("Level", "Niveau")}</th>'
-                f'<th>{t("Spot group", "Plekgroep")}</th><th>{t("Gives", "Geeft")}</th><th class="num">Tier</th><th>{t("Where", "Waar")}</th>'
+                f'<th>{t("Spot group", "Plekgroep")}</th><th>{t("Gives", "Geeft")}</th><th class="num">Tier</th><th class="num">Xp</th><th>{t("Where", "Waar")}</th>'
                 f'<th class="num">{t("Spots", "Plekken")}</th><th>{t("Back after", "Terug na")}</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
 
     def recept_rijen2(self, aid):
@@ -830,7 +880,41 @@ class Gids:
         return (f'<details class="kaartje uitlegvak"><summary>{t("How it works", "Hoe het werkt")}: {t(AMB_EN[aid], AMB_NL[aid])}</summary>{intro}'
                 + (f'<h4>Tips</h4><ul>{tips}</ul>' if tips else "") + "</details>")
 
+    def continent_regel(self, aid):
+        """1.11: on the continent every spot has its own level (zones 6 and 7 and the no-man's-land)."""
+        if not self.toon(6):
+            return ""
+        br = self.br
+        lv = sorted(g["level"] for g in br.groepen if g.get("level") and SOORT_AMB[g["soort"]] == aid and self.toon(self.zone_van(g)))
+        if not lv:
+            return ""
+        top = [self.matnaam(m["id"]) for m in br.materialen.values() if m["wanneer"] == "top" and SOORT_AMB[m["soort"]] == aid] if self.toon(7) else []
+        return (f'<div data-zone="6"><p>{t(f"On the continent every spot has its own level (here {lv[0]}-{lv[-1]}); it shows when you look at it. Its xp follows that level, and a spot of level 68 or higher gives more per harvest. More than {br.plek_te_hoog} levels above a spot = half xp.", f"Op het continent heeft elke plek een eigen niveau (hier {lv[0]}-{lv[-1]}); je ziet het als je ernaar kijkt. De xp volgt dat niveau, en een plek van niveau 68 of hoger geeft meer per oogst. Meer dan {br.plek_te_hoog} niveaus boven een plek = halve xp.")}</p></div>'
+                + (f'<div data-zone="7"><p>{t(f"Spots from level {br.top_niveau} on sometimes give a top material as an extra (15% at 70, 35% at 80, always on a glittering spot): ", f"Plekken vanaf niveau {br.top_niveau} geven soms een topmateriaal erbij (15% op 70, 35% op 80, altijd op een glinsterende plek): ")}{", ".join(top)}.</p></div>' if top else ""))
+
+    def proeven_blok(self):
+        """1.11: the Meesterproeven per ambacht (read from Meesterproeven.java + the lang)."""
+        if not self.toon(7):
+            return ""
+        java = _java(self.br.root, "ambacht/Meesterproeven.java")
+        delen = []
+        for aid, en, nl in AMBACHTEN:
+            rij = [(m[2], m[3]) for m in re.finditer(r'new Proef\(Ambacht\.(\w+), "(\w+)", (\d+)\)', java) if m[1].lower() == aid]
+            if rij:
+                li = "".join("<li>" + t(*(f(f"vadsrijk.ambacht.proef.{aid}.{i}", i).replace("%s", n) for f in (self.br.en_, self.br.nl_))) + "</li>" for i, n in rij)
+                delen.append(f"<h5>{t(en, nl)}</h5><ul>{li}</ul>")
+        if not delen:
+            self.b.notities.append("ambachtgids: no Meesterproeven parsed from Meesterproeven.java")
+            return ""
+        return (f'<div data-zone="7"><h4>Meesterproeven</h4>'
+                + p(ESC(f"At level {self.br.cap} every craft has a few challenges. All of one craft done = a star behind its name in the Ambachtenboek, a title and Knutselpenningen: only for show, never power."),
+                    ESC(f"Op niveau {self.br.cap} heeft elk ambacht een paar uitdagingen. Alles van één ambacht gehaald = een sterretje achter de naam in het Ambachtenboek, een titel en Knutselpenningen: voor de sier, nooit kracht."))
+                + "".join(delen) + "</div>")
+
     def verzamel_intro(self, aid):
+        return self.verzamel_intro_(aid) + self.continent_regel(aid)
+
+    def verzamel_intro_(self, aid):
         br = self.br
         if aid == "verzamelen":
             return (p(ESC(f"Gathering = ore, wood, herbs and your own beehives. Every spot shows its tier; you need the tier's level to harvest it. Perfect in the little game = extra vadsig (+20% xp), good = vadsig (+10%). A glittering spot ({round(br.zeldzaam_kans * 100)}% of refills) gives 3x the yield and 3x the xp, plus a {round(br.zeldzaam_mat * 100)}% chance on the rare material. Harvesting for 10 minutes without walking 5 blocks halves the yield."),
@@ -874,7 +958,7 @@ class Gids:
                    ESC("De leermeester-guhs staan in een ring rond de stadspleinen; het Ambachtseiland naast Knuffelkamp heeft alle vier de huisjes bij elkaar. Klik er een: Werkplaats, Receptenboek, Vertel eens... Het Ambachtenboek (toets Y) toont je niveaus, elk recept en de plekken per zone."))
                + p(ESC("Titles: Apprentice at level 15, Journeyman at 32, Master at the top level, Ambachtskenner for the whole book. Highscores per craft on the Highscores page. Order board: 3 orders a day (new at 06:00); 12 in a week = the Ambachtskist."),
                    ESC("Titels: Leerling op niveau 15, Gezel op 32, Meester op het hoogste niveau, Ambachtskenner voor het hele boek. Ranglijsten per ambacht op de Highscores-pagina. Bestelbord: 3 bestellingen per dag (nieuw om 06:00); 12 in een week = de Ambachtskist."))
-               + f'<h4>{t("What each tier lets you make", "Wat je per tier kunt maken")}</h4>' + self.tier_overzicht() + "</details>")
+               + f'<h4>{t("What each tier lets you make", "Wat je per tier kunt maken")}</h4>' + self.tier_overzicht() + self.proeven_blok() + "</details>")
         tabs = []
         for aid, en, nl in AMBACHTEN:
             tid = f"amb-{aid}"
@@ -986,7 +1070,7 @@ AMB_JS = r"""
       h+='<div class="ab-grid"><div><h4>'+VR.t('Most xp now','Meeste xp nu')+'</h4>'+(best.length?'<ul>'+best.map(function(r){var x=eff(r);return '<li>'+link(r)+' <small class="muted">('+VR.t('level','niveau')+' '+r.getAttribute('data-niveau')+', '+Math.round(x)+' xp'+(x<+r.getAttribute('data-xp')?', '+VR.t('half','half'):'')+')</small></li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Nothing yet at this level.','Nog niets op dit niveau.')+'</p>')+'</div>';
       h+='<div><h4>'+VR.t('Next unlock','Volgende ontgrendeling')+'</h4>'+(volgende!=null?'<p>'+VR.t('At level ','Op niveau ')+volgende+':</p><ul>'+later.filter(function(r){return +r.getAttribute('data-niveau')===volgende;}).slice(0,4).map(function(r){return '<li>'+link(r)+'</li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Everything is open.','Alles is open.')+'</p>')+'</div>';
       var top=best[0],half=top?+top.getAttribute('data-half'):0,tip=[];
-      if(top&&lv<half&&half-lv<=3)tip.push(VR.t('From level '+half+' tier '+top.getAttribute('data-tier')+' gives half xp: move on to the next tier.','Vanaf niveau '+half+' geeft tier '+top.getAttribute('data-tier')+' nog maar de halve xp: schuif door naar de volgende tier.'));
+      if(top&&lv<half&&half-lv<=3)tip.push(VR.t('From level '+half+' '+top.getAttribute('data-naam')+' gives half xp: move on to a higher one.','Vanaf niveau '+half+' geeft '+top.getAttribute('data-naam')+' nog maar de halve xp: schuif door naar iets hogers.'));
       if(verstopt)tip.push(VR.t('There are better options in zones your spoiler setting hides.','Er zijn betere opties in zones die je spoilerinstelling nu verbergt.'));
       if(zt<99&&R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>zt&&zoneVan(r)<=spoil;}))tip.push(VR.t('Some of what your level allows is in zones you cannot enter yet (up to zone '+zt+').','Een deel van wat je niveau toelaat ligt in zones waar je nog niet in mag (je mag tot zone '+zt+').'));
       var s=speler&&speler.p&&speler.p.ambacht_stappen;
