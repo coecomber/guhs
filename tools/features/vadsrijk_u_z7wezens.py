@@ -817,6 +817,126 @@ HUISDIEREN = [("tandwielslakje", p_tandwielslakje), ("koperen_uiltje", p_koperen
 
 
 # =====================================================================================================================
+# Ronde 19: the new no-man's-land animals (NlBeestjes; the others reuse guh_eendje, kikkerguh, guh_konijntje, knabbelvlindertje, blubguh)
+# =====================================================================================================================
+NLSUB = "vadsrijk/beestjes"
+
+
+def b_visje():
+    m = Model("visje", px=4, breedte=64, bounds=(0.6, 0.4, 0.3))
+    m.bone("root")
+    m.bone("lijf", "root", (0, 1.5, 0))
+    m.cube("lijf", "schub", (-1.2, 0.2, -3), (2.4, 2.6, 4.5), gezicht={"mood": "blij", "ey": 0.45})
+    m.cube("lijf", "buik", (-1.0, 0.1, -2.6), (2.0, 0.6, 3.8))
+    m.cube("lijf", "vin", (-0.2, 2.8, -1.2), (0.4, 1.2, 2.2))
+    m.bone("staart", "lijf", (0, 1.5, 1.5))
+    m.cube("staart", "vin", (-0.2, 0.3, 1.5), (0.4, 2.4, 2.2))
+    a = {"idle": anim(1.0, samen(draai("staart", 15, 1.0, "y"), bob("lijf", 1.0, 0.2))),
+         "zwem": anim(0.5, samen(draai("staart", 30, 0.5, "y"), draai("lijf", 6, 0.5, "y"))),
+         "spring": anim(0.7, samen({"lijf": {"rotation": kf([(0, (30, 0, 0)), (0.35, (0, 0, 0)), (0.7, (-30, 0, 0))])}}, draai("staart", 40, 0.25, "y")))}
+    return m, a
+
+
+def b_otterguh():
+    m = Model("otterguh", px=4, breedte=96, bounds=(1, 0.6, 0.4))
+    m.bone("root")
+    m.bone("lijf", "root", (0, 1, 0))
+    m.cube("lijf", "vacht", (-2.5, 0, -3.5), (5, 3, 8))
+    m.cube("lijf", "buik", (-2, 3, -3), (4, 0.4, 7))
+    m.bone("kop", "lijf", (0, 2, -3.5))
+    m.cube("kop", "vacht", (-2.4, 0.6, -7.5), (4.8, 4.2, 4), rot=(-35, 0, 0), pivot=(0, 2, -4.5), gezicht={"mood": "blij", "ey": 0.5})
+    for sx in (-1, 1):
+        m.cube("kop", "vacht", (sx * 1.8 - 0.6, 4.4, -6.6), (1.2, 1.2, 0.8), rot=(-35, 0, 0), pivot=(0, 2, -4.5))
+    m.bone("pootjes", "lijf", (0, 3.2, -1))
+    for sx in (-1, 1):
+        m.cube("pootjes", "poot", (sx * 1.3 - 0.6, 3.2, -1.6), (1.2, 1.2, 2))
+    m.cube("pootjes", "schelp", (-1.2, 3.6, -0.6), (2.4, 0.8, 2))
+    m.bone("staart", "lijf", (0, 1.5, 4.5))
+    m.cube("staart", "vacht", (-1, 0.8, 4.5), (2, 1.4, 4))
+    for sx in (-1, 1):
+        m.cube("lijf", "poot", (sx * 1.6 - 0.6, 2.6, 3.2), (1.2, 1.2, 1.4))
+    a = {"idle": anim(2.0, samen(bob("lijf", 2.0, 0.2), draai("staart", 10, 2.0, "y"))),
+         "drijf": anim(3.0, samen({"lijf": {"rotation": kf([(0, (0, 0, -4)), (1.5, (0, 0, 4)), (3.0, (0, 0, -4))])}}, draai("staart", 12, 3.0, "y"),
+                                  draai("kop", 5, 3.0, "x"))),
+         "klap": anim(0.4, samen({"pootjes": {"position": kf([(0, (0, 0, 0)), (0.2, (0, 1, 0)), (0.4, (0, 0, 0))])}}, draai("kop", 8, 0.4, "x")))}
+    return m, a
+
+
+def b_wilde_guh():
+    m = Model("wilde_guh", px=4, breedte=96, bounds=(1, 1, 0.5))
+    m.bone("root")
+    for nm, x, z in (("poot_lv", -2, -3), ("poot_rv", 2, -3), ("poot_la", -2, 3), ("poot_ra", 2, 3)):
+        m.bone(nm, "root", (x, 3, z))
+        m.cube(nm, "poot", (x - 1, 0, z - 1), (2, 3, 2))
+    m.bone("lijf", "root", (0, 3, 0))
+    m.cube("lijf", "vacht", (-3.5, 3, -4.5), (7, 6, 9))
+    m.cube("lijf", "buik", (-3, 2.8, -4), (6, 0.5, 8))
+    m.bone("staart", "lijf", (0, 7, 4.5), (-30, 0, 0))
+    m.cube("staart", "vacht", (-0.8, 6.2, 4.5), (1.6, 1.6, 3))
+    m.bone("kop", "lijf", (0, 8, -4))
+    m.cube("kop", "vacht", (-3.5, 6.5, -9.5), (7, 6.5, 6), gezicht={"mood": "blij", "ey": 0.5})
+    m.cube("kop", "snuit", (-1.5, 7, -10.2), (3, 1.8, 0.8))
+    for sx, nm in ((-1, "oor_l"), (1, "oor_r")):
+        m.bone(nm, "kop", (sx * 2.4, 13, -6.5))
+        m.cube(nm, "oor", (sx * 2.4 - 1.4, 12.8, -7.2), (2.8, 2.8, 1.2))
+    lk4 = lambda t, a_: {"poot_lv": lk(a_, t), "poot_ra": lk(a_, t), "poot_rv": lk(-a_, t), "poot_la": lk(-a_, t)}
+    a = {"idle": anim(2.0, samen(adem("lijf", 2.0, 1.03), draai("oor_l", 8, 2.0), draai("oor_r", -8, 2.0), draai("staart", 15, 2.0, "y"))),
+         "walk": anim(0.8, samen(lk4(0.8, 25), bob("lijf", 0.8, 0.4), draai("staart", 20, 0.8, "y"))),
+         "eet": anim(1.2, samen({"kop": {"rotation": kf([(0, (30, 0, 0)), (0.6, (38, 0, 0)), (1.2, (30, 0, 0))])}}, draai("staart", 20, 1.2, "y"))),
+         "blij": anim(0.6, samen(hup("root", 0.6, 2.5), draai("oor_l", 30, 0.3), draai("oor_r", -30, 0.3)))}
+    return m, a
+
+
+def _guh_pal(v, b, p, s, o):
+    return {"vacht": (v, "plekjes", tuple(min(255, c + 16) for c in v)), "buik": (b, None, None), "poot": (p, None, None), "snuit": (s, None, None),
+            "oor": (o, None, None)}
+
+
+NL_MODELLEN = {
+    "visje": (b_visje, {"": {"schub": ((150, 200, 240), "glans", None), "buik": ((236, 246, 255), None, None), "vin": ((120, 170, 230), None, None)},
+                        "_roze": {"schub": ((255, 170, 200), "glans", None), "buik": ((255, 236, 244), None, None), "vin": ((240, 130, 180), None, None)},
+                        "_zilver": {"schub": ((210, 216, 226), "glans", None), "buik": ((246, 248, 252), None, None), "vin": ((170, 180, 196), None, None)}}),
+    "otterguh": (b_otterguh, {"": {"vacht": ((150, 104, 72), "plekjes", (176, 128, 92)), "buik": ((236, 210, 180), None, None),
+                                   "poot": ((110, 76, 52), None, None), "schelp": ((255, 186, 210), "strepen", (255, 226, 236))}}),
+    "wilde_guh": (b_wilde_guh, {"": _guh_pal((250, 186, 206), (255, 232, 240), (236, 166, 190), (255, 220, 232), (240, 150, 180)),
+                                "_room": _guh_pal((250, 240, 226), (255, 252, 246), (236, 220, 200), (255, 246, 236), (240, 210, 190)),
+                                "_karamel": _guh_pal((214, 160, 110), (246, 222, 190), (190, 136, 92), (240, 210, 176), (180, 120, 80)),
+                                "_lavendel": _guh_pal((206, 186, 240), (240, 232, 255), (180, 160, 220), (236, 226, 255), (170, 140, 220))}),
+}
+
+
+def nl_assets(a, w=vw._schrijf_json):
+    geo = os.path.join(a, "geckolib", "models", "entity")
+    ani = os.path.join(a, "geckolib", "animations", "entity")
+    tex = os.path.join(a, "textures", *NLSUB.split("/"))
+    for i, (naam, (maak, paletten)) in enumerate(NL_MODELLEN.items()):
+        with z4._v2():
+            m, anims = maak()
+        controleer(naam, m, anims, list(anims))
+        w(os.path.join(geo, *NLSUB.split("/"), naam + ".geo.json"), m.geo())
+        w(os.path.join(ani, *NLSUB.split("/"), naam + ".animation.json"), anim_bestand(anims))
+        for suf, pal in paletten.items():
+            vw._png(os.path.join(tex, naam + suf + ".png"), vw.schilder(m, pal, "blij", 8100 + i, False))
+
+
+# Ronde 19: every pet's always-on bonus (Java: huisdieren/AltijdBonus.TABEL); "vadsrijk.huisdier.<id>.altijd"
+ALTIJD = {
+    "klodderreus": "Vads +40 (hij is lekker stevig)", "koning_klodder": "Heal-kracht +2", "galmwolf": "Kritiek +1,5%%",
+    "zoempje": "Aanvalssnelheid +2%%", "glimhoedje": "een beetje nachtzicht in grotten (hij gloeit)", "tinkeltje": "Kritiekschade +4%%",
+    "knoestje": "Verdediging +5", "zeurtje": "Elementweerstand +2%%", "pluisje": "20%% minder valschade (zacht pluis)",
+    "galmpje": "Cooldownreductie +1,5%%", "kruinroofvogel": "25%% minder valschade (hij vangt je een beetje op)",
+    "piepje": "2%% kans op extra buit", "vahoegje": "Elementschade +2%%", "zeeslurfje": "je zwemt een beetje sneller",
+    "vliegertje": "Loopsnelheid +2%%", "droomwalvisje": "Wijsheid +4", "donderbuikje": "Verdediging +6", "warmpje": "Heal-kracht +3",
+    "lokpopje": "Kritiekschade +5%%", "fennekje": "Behendigheid +4 (hij hoort alles)", "springpiepje": "20%% minder valschade",
+    "sterretje": "een beetje nachtzicht in grotten", "dadelaapje": "3%% kans op extra buit (hij pikt wat)", "bobbeltje": "Vads +50",
+    "wormelientje": "Verdediging +5", "zoutklontje": "Elementweerstand +2%%", "sterrenguhtje": "Wijsheid +4", "sterrenpluisje": "Elementschade +2%%",
+    "tandwielslakje": "Verdediging +5 (een stevig huisje)", "koperen_uiltje": "een beetje nachtzicht in grotten",
+    "opwindmuisje": "Loopsnelheid +3%%", "stoomkikker": "Kracht +4", "dakduif": "25%% minder valschade",
+    "roetkatje": "3%% kans op extra buit", "kanaaleend": "je zwemt een beetje sneller", "schoorsteenrat": "Kritiek +1,5%%",
+}
+
+
+# =====================================================================================================================
 # gear + texts (Dutch only: en_us gets the same)
 # =====================================================================================================================
 # id: (slot kind, name, colour, accent)
@@ -1091,6 +1211,9 @@ def teksten():
         t[f"vadsrijk.huisdier.{h}.naam"] = naam
         t[f"vadsrijk.huisdier.{h}.tekst"] = tekst
         t[f"vadsrijk.huisdier.{h}.bron"] = bron
+    for h, tekst in ALTIJD.items():
+        t[f"vadsrijk.huisdier.{h}.altijd"] = tekst
+    t["vadsrijk.huisdieren.altijd"] = "Eigen bonus (altijd): %s"
     return t
 
 
@@ -1252,6 +1375,7 @@ def assets(a, w=vw._schrijf_json):
         _item(a, w, "vr_z7_baas_trofee_" + b, f"{BSUB}/trofee_{b}", z3.trofee_icoon(((214, 132, 80), (255, 150, 220))[i], 7990 + i))
     _item(a, w, "vr_z7_opwindveertje", f"{SUB}/opwindveertje", _veertje())
     _item(a, w, "tandwielslakje_sleutel", f"{SUB}/tandwielslakje_sleutel", _sleuteltje())
+    nl_assets(a, w)
     return n
 
 

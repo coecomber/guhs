@@ -227,6 +227,7 @@ public final class Z7WezensRegistry {
         Z7Bazen.registreer();
         Z7BazenEffecten.register();
         SlakjeThuis.register();
+        nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus.register();   // ronde 19: every pet's always-on bonus
         haken();
         acties();
         // the silent streets: small non-town areas in the town, in front of the world slice's areas (it adds them at the same event)

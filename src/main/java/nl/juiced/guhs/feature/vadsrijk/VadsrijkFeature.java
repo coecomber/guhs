@@ -47,6 +47,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone5.droom.Z5DroomRegistry.register(modBus);   // T-DROOM: the Grauwe Droom (finale phase DROOM)
         nl.juiced.guhs.feature.vadsrijk.zone6.wezens.Z6WezensRegistry.register(modBus);   // U-Z6WEZENS: zone-6 creatures, bosses, dungeon, loot, Bultguh
         nl.juiced.guhs.feature.vadsrijk.zone7.wezens.Z7WezensRegistry.register(modBus);   // Z7-wezens: zone-7 creatures, field bosses, loot, pets (before ItemsRegistry)
+        nl.juiced.guhs.feature.vadsrijk.beestjes.BeestjesRegistry.register(modBus);   // Z7-beestjes (ronde 19): little animals in the no-man's-land
         nl.juiced.guhs.feature.vadsrijk.vriendjes.DraakVriendjes.register(modBus);   // N-EXTRA: critters around the pink dragon
         nl.juiced.guhs.feature.vadsrijk.indeling.IndelingRegistry.register(modBus);   // T-WERELD: world layout W-3 (barriers, dev tp)
         nl.juiced.guhs.feature.vadsrijk.dialoog.RijkDialoog.register(modBus);   // T-DIALOOG: the Vadsrijk talking screen
