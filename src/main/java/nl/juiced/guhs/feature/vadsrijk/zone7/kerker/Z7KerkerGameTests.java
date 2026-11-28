@@ -119,7 +119,7 @@ public class Z7KerkerGameTests {
         Liftkooi.stap(sl, f, -1, List.of());
         helper.assertTrue(sl.getBlockState(new BlockPos(x, f - 1, z)).is(Blocks.WAXED_CUT_COPPER) && sl.getBlockState(new BlockPos(x, f, z)).isAir(),
                 "one block down: the new floor, the old one gone");
-        helper.assertTrue(sl.getBlockState(new BlockPos(x, f + 4, z)).isAir() && !sl.getBlockState(new BlockPos(x, f + 3, z)).isAir(), "the roof came along");
+        helper.assertTrue(sl.getBlockState(new BlockPos(x + 1, f + 4, z)).isAir() && !sl.getBlockState(new BlockPos(x + 1, f + 3, z)).isAir(), "the roof came along (the chain hangs above the middle)");
         Liftkooi.wisAlles(sl);
         helper.assertTrue(sl.getBlockState(new BlockPos(x, f - 1, z)).isAir(), "a reset clears the cage");
         helper.succeed();
