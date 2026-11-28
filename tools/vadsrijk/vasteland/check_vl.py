@@ -9,6 +9,10 @@
   5. the paradise ring: every column between its cliffs (outside the tunnels/pass) is high rock (>= 112); the Keizer wall:
      closed all round on land (>= 25 above the ground just inside the outline);
   6. the barrier shapes (Python mirror of VastelandVorm): the test spots of VastelandGameTests.
+  2b. [113-land] exposed hollows ("you look into the abyss", test client 3 at 3776,-1152): across every tile edge, where one
+     column's ground is higher than its neighbour's, the higher column must be solid from just above the neighbour's ground up
+     to its own top (the tiles are hollowed inside: a missing side face shows the void); plus columns without any ground along
+     the zone-box edges. Split by kind of edge: zone box <-> mainland, mainland <-> mainland, inside a zone.
 
 Run from the project root:  python tools/vadsrijk/vasteland/check_vl.py   (~2-3 min, ~1.5 GB)
 """
@@ -39,12 +43,28 @@ def zacht(n):
     return any(t in k for t in ZACHT) and k not in ("grass_block",)
 
 
+GROND_NIET = ("leaves", "_log", "_wood", "fence", "_wall", "planks", "lantern", "sign", "bars", "pane", "door",
+              "torch", "carpet", "rail", "chain", "campfire", "barrel", "wool", "lamp", "lantaarn", "hek", "vine", "_bed", "cake",
+              "pot", "cauldron", "nest", "trapdoor", "button", "plate", "rod", "glass")
+
+
+def grondachtig(n):
+    k = n.split(":")[-1]
+    return not any(t in k for t in GROND_NIET)
+
+
+GAT = {}     # [113-land] (top ground y, bottom of the solid run under it) per column, filled by toplaag()
+
+
 def toplaag():
     """Top solid y + id, whether y 62 is water, per column over the check box; missing tile = -9999."""
     W, H = X1 - X0, Z1 - Z0
     top = np.full((W, H), -9999, np.int16)
     w62 = np.zeros((W, H), bool)
     tegel_er = np.zeros((W // T, H // T), bool)
+    gtop = np.full((W, H), -9999, np.int16)
+    vanaf = np.full((W, H), -9999, np.int16)
+    yy = np.arange(320, dtype=np.int16)[None, :, None]
     for tx in range(X0 // T, X1 // T):
         for tz in range(Z0 // T, Z1 // T):
             pad = os.path.join(MAP, f"t_{tx}_{tz}.nbt")
@@ -64,7 +84,56 @@ def toplaag():
             sx, sz = tx * T - X0, tz * T - Z0
             top[sx:sx + T, sz:sz + T] = t
             w62[sx:sx + T, sz:sz + T] = wl
+            # [113-land] the ground column: its top and the bottom of the unbroken solid run under it
+            gr = np.array([v and grondachtig(n) for v, n in zip(vast[:-1], naam)] + [False])
+            g = gr[st]
+            vol = np.zeros((T, 320, T), bool)
+            vol[xs[g], ys[g], zs[g]] = True
+            heeft = vol.any(axis=1)
+            gt = np.where(heeft, 319 - np.argmax(vol[:, ::-1, :], axis=1), -1).astype(np.int16)
+            leeg = ~vol & (yy < gt[:, None, :])
+            va = (np.where(leeg, yy, -1).max(axis=1) + 1).astype(np.int16)
+            gtop[sx:sx + T, sz:sz + T] = gt
+            vanaf[sx:sx + T, sz:sz + T] = np.where(heeft, va, -1)
+            del vol, leeg
+    GAT["top"], GAT["vanaf"] = gtop, vanaf
     return top, w62, tegel_er
+
+
+def holle_naden(w62):
+    """[113-land] Exposed hollows across tile edges (see 2b in the doc string): list of rows for the report."""
+    gt, va = GAT["top"], GAT["vanaf"]
+    W, H = gt.shape
+    uit = {"zone": [], "vasteland": [], "binnen": []}
+    leeg_rand = 0
+    for as_ in (0, 1):
+        if as_ == 0:
+            idx = [i for i in range(1, W) if (i + X0) % T == 0]
+            A = (gt[[i - 1 for i in idx]], va[[i - 1 for i in idx]], w62[[i - 1 for i in idx]])
+            B = (gt[idx], va[idx], w62[idx])
+            xa = np.array([i - 1 + X0 for i in idx])[:, None] + np.zeros((1, H), int)
+            za = Z0 + np.arange(H)[None, :] + np.zeros((len(idx), 1), int)
+            xb, zb = xa + 1, za
+        else:
+            idx = [k for k in range(1, H) if (k + Z0) % T == 0]
+            A = (gt[:, [k - 1 for k in idx]], va[:, [k - 1 for k in idx]], w62[:, [k - 1 for k in idx]])
+            B = (gt[:, idx], va[:, idx], w62[:, idx])
+            xa = X0 + np.arange(W)[:, None] + np.zeros((1, len(idx)), int)
+            za = np.array([k - 1 + Z0 for k in idx])[None, :] + np.zeros((W, 1), int)
+            xb, zb = xa, za + 1
+        ha, vaa, wa = A
+        hb, vab, wb = B
+        er = (ha > -9999) & (hb > -9999)
+        gat_a = np.where(er & (ha > hb + 1), vaa - (hb.astype(np.int32) + 1), 0)
+        gat_b = np.where(er & (hb > ha + 1), vab - (ha.astype(np.int32) + 1), 0)
+        gat = np.maximum(np.maximum(gat_a, gat_b), 0)
+        za_in = PL.in_zonedoos(xa, za)
+        zb_in = PL.in_zonedoos(xb, zb)
+        soort = np.where(za_in != zb_in, 0, np.where(za_in, 2, 1))
+        leeg_rand += int((er & (za_in != zb_in) & (((ha < 0) & ~wa) | ((hb < 0) & ~wb))).sum())
+        for g, s_, x, z, h1, h2 in zip(gat[gat >= 2], soort[gat >= 2], xa[gat >= 2], za[gat >= 2], ha[gat >= 2], hb[gat >= 2]):
+            uit[("zone", "vasteland", "binnen")[int(s_)]].append((int(g), int(x), int(z), int(h1), int(h2)))
+    return uit, leeg_rand
 
 
 def kolom_blokken(cache, x, z):
@@ -99,6 +168,7 @@ def sta(kol, hp):
         if n in NEGEER or "water" in n:
             continue
         boven = [kol.get(y + 1), kol.get(y + 2)]
+        boven = [q for q in boven if q is None or "water" not in q]      # ([113-land] the waterfall curtain: you walk through)
         if any(q is not None and not zacht(q.split("|")[0]) and q.split("|")[0].split(":")[-1] not in NEGEER for q in boven):
             return None
         if "slab" in n or "stairs" in n:
@@ -165,6 +235,14 @@ def main():
     binnen_x = gx[~rx][lx[~rx]]
     r.append(f"- every tile edge (land): steps > 2: {(rand_x > 2).sum() + (rand_z > 2).sum()} of {len(rand_x) + len(rand_z)} "
              f"(inside tiles: {(binnen_x > 2).sum() / max(len(binnen_x), 1) * 100:.2f} % of the x-steps are > 2)")
+    r.append("")
+    holen, leeg_rand = holle_naden(w62)
+    r += ["## 2b. Exposed hollows across tile edges (a hollow column side facing open air: the 'look into the abyss' seam)", "",
+          f"- columns without any ground (and no water) along the zone-box edges: **{leeg_rand}**"]
+    for k, naam in (("zone", "zone box <-> mainland"), ("vasteland", "mainland <-> mainland"), ("binnen", "inside a zone (its own tiles)")):
+        lijst = sorted(holen[k], reverse=True)
+        r.append(f"- {naam}: **{len(lijst)}** edge cells with a hole of >= 2 blocks" + (
+            "; worst: " + ", ".join(f"{g} at ({x}, {z}) tops {a}/{b}" for g, x, z, a, b in lijst[:12]) if lijst else ""))
     r.append("")
     print(f"naden ({time.time() - t0:.0f} s)", flush=True)
     # 3. routes

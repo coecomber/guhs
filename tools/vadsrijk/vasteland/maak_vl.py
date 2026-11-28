@@ -25,6 +25,7 @@ sys.path.insert(0, VR)
 sys.path.insert(0, os.path.join(VR, "wereld"))
 import blokken as B  # noqa: E402
 import nbtsnel  # noqa: E402
+import niemandsland_vl as NL  # noqa: E402
 import plan_vl as PL  # noqa: E402
 import zeenaad as ZN  # noqa: E402
 
@@ -66,9 +67,21 @@ KEI = [P("minecraft:cobblestone"), P("minecraft:mossy_cobblestone")]
 STB = [P("minecraft:stone_bricks"), P("minecraft:stone_bricks"), P("minecraft:mossy_stone_bricks"), P("minecraft:cracked_stone_bricks")]
 SLAB = {0: P("minecraft:mud_brick_slab[type=bottom]"), 1: P("minecraft:stone_brick_slab[type=bottom]"),
         2: P("minecraft:cobblestone_slab[type=bottom]"), "brug": P("minecraft:spruce_slab[type=bottom]"),
-        "hoofd": P("minecraft:stone_brick_slab[type=bottom]")}
+        "hoofd": P("minecraft:stone_brick_slab[type=bottom]"), 3: P("minecraft:mossy_cobblestone_slab[type=bottom]"),
+        4: P("minecraft:smooth_sandstone_slab[type=bottom]")}
 TRAP = {0: "minecraft:mud_brick_stairs", 1: "minecraft:stone_brick_stairs", 2: "minecraft:cobblestone_stairs",
-        "brug": "minecraft:spruce_stairs", "hoofd": "minecraft:stone_brick_stairs"}
+        "brug": "minecraft:spruce_stairs", "hoofd": "minecraft:stone_brick_stairs", 3: "minecraft:mossy_cobblestone_stairs",
+        4: "minecraft:smooth_sandstone_stairs"}
+# [113-land] road surfaces: the Zijdeland stretch in zone 6's style, the hidden paradise trails (faint trail -> stepping stones
+# -> a mossy stone-brick mouth apron), the goat path of the pass
+ZANDVLOER = P("minecraft:smooth_sandstone")
+ZANDRAND = P("guhs:rozenzandsteen")
+STAPSTEEN = [P("minecraft:mossy_cobblestone"), P("minecraft:cobblestone"), P("minecraft:stone"), P("minecraft:mossy_stone_bricks")]
+SCHORT = [P("minecraft:mossy_stone_bricks"), P("minecraft:stone_bricks"), P("minecraft:mossy_stone_bricks"),
+          P("minecraft:cracked_stone_bricks")]
+GEITENPAD = [P("minecraft:coarse_dirt"), P("minecraft:gravel"), P("minecraft:stone"), P("minecraft:andesite")]
+ZIJDE_TOT, ZIJDE_FADE = 110, 60       # the Zijdeland road style up to this many blocks from zone 6's box, then fading out
+STAP_TOT, VAAG_TOT = 68, 200          # outside a paradise mouth: apron (< 8), stepping stones (< 68), faint trail beyond
 DEK = P("minecraft:spruce_planks")
 DEK_HOOFD = P("minecraft:stone_bricks")
 LEUNING = P("minecraft:spruce_fence")
@@ -111,6 +124,7 @@ def bouw(tx, tz, borden):
     zs = np.arange(z0 - 1, z0 + T + 1, dtype=np.float64)
     X, Z = np.meshgrid(xs, zs, indexing="ij")        # [i, k] = (x, z), halo 1
     c = PL.kolom(X, Z)
+    PL.naad_toepassen(X, Z, c)          # [113-land] land next to a zone box eases onto the zone tile's real edge height
     n = T + 2
     h = c["h"]
     w = c["w"]
@@ -140,6 +154,8 @@ def bouw(tx, tz, borden):
         vol = np.where(muur[:, None, :] & (y == H3), MUUR_TOP, vol)
         del mi
     vol = np.where((y > H3) & (y <= w[:, None, :]), WATER, vol)
+    cb = c["cul_bed"][:, None, :]        # [113-land] the culvert under the solid ring: water from its bed up to the sea level
+    vol = np.where((cb >= 0) & (y > cb) & (y <= ZEE), WATER, vol)
     c0, c1 = c["carve0"][:, None, :], c["carve1"][:, None, :]
     vol = np.where((y >= c0) & (y <= c1) & (c0 >= 0), AIR, vol)
     # road surfaces (before hollowing: the block under a path stays)
@@ -158,8 +174,9 @@ def bouw(tx, tz, borden):
     brug = soort == 7
     brugrand = (~weg) & brugs & (d < hw + 1.7) & np.isin(soort, (2, 3)) & ~(c["rid"] == -1)
     dek = brug | brugrand
+    wegtop, wegmat = wegdek(X, Z, c, W, opland)
     I, K = np.nonzero(opland)
-    vol[I, hp[I, K], K] = np.where(kind[I, K] == 2, np.array(KEI)[(ZN.hash01(X[I, K], Z[I, K], 51) * 2).astype(int)], PAD)
+    vol[I, hp[I, K], K] = wegtop[I, K]
     I, K = np.nonzero(tunnel)
     vol[I, hp[I, K], K] = np.array(STB)[(ZN.hash01(X[I, K], Z[I, K], 52) * 4).astype(int)]
     vol[I, hp[I, K] + PL.TUNNEL_HOOG + 1, K] = np.array(STB)[(ZN.hash01(X[I, K], Z[I, K], 53) * 4).astype(int)]
@@ -188,6 +205,9 @@ def bouw(tx, tz, borden):
     nop = np.zeros(len(P.p.lijst) + 64, bool)
     nop[list(niet_opaak_ids())] = True
     op = ~nop[vol]
+    # [113-land] a halo column inside a zone box is that zone's OWN tile (its real ground can be lower than my plan): never
+    # count it as a closed wall, so the mainland edge column keeps its side faces (no look into a hollow, 3776,-1152)
+    op &= ~PL.in_zonedoos(X, Z)[:, None, :]
     binnen = op[1:-1, :, 1:-1].copy()
     binnen &= op[:-2, :, 1:-1] & op[2:, :, 1:-1] & op[1:-1, :, :-2] & op[1:-1, :, 2:]
     binnen[:, 1:, :] &= op[1:-1, :-1, 1:-1]
@@ -235,7 +255,7 @@ def bouw(tx, tz, borden):
             elif tunnel[i, k]:
                 mat = 1
             else:
-                mat = int(kind[i, k]) if kind[i, k] in (0, 2) else 1
+                mat = int(wegmat[i, k])
             s = P(f"{TRAP[mat]}[facing={o[2]},half=bottom,shape=straight]") if trap else SLAB[mat]
             if v[i - 1, r + 1, k - 1] == AIR:
                 v[i - 1, r + 1, k - 1] = s
@@ -256,8 +276,12 @@ def bouw(tx, tz, borden):
     # the Keizer wall: battlements on the outer face, towers, closed gates
     if muur.any():
         verbindt = keizer_details(v, ci, Xi, Zi) or verbindt
-    # plants + trees on open ground
+    # plants + trees on open ground (not on the spot pads: they get their own garden)
+    ci["weg"] = ci["weg"] | NL.vlak_masker(Xi, Zi)
     planten(v, ci, Xi, Zi)
+    spoor_gras(v, ci, Xi, Zi, wegmat[1:-1, 1:-1], opland[1:-1, 1:-1])
+    # [113-land] the no-man's-land: spots, lamp posts, paradise entrances (niemandsland_vl; world-coordinate block map)
+    verbindt = NL.plak(tx, tz, v, extra, P) or verbindt
     # marker signs
     for key, bx, bz, dx, dz in borden:
         i, k = int(math.floor(bx)) - x0, int(math.floor(bz)) - z0
@@ -279,6 +303,63 @@ def bouw(tx, tz, borden):
         leeg = {"messages": [{"text": ""}] * 4, "color": "black", "has_glowing_text": False}
         extra[(i, g + 3, k)] = {"id": "minecraft:sign", "is_waxed": True, "front_text": kant, "back_text": leeg}
     return v, extra, verbindt
+
+
+def wegdek(X, Z, c, W, opland):
+    """[113-land] The top block of every road column on land + its step material (SLAB/TRAP key):
+      * Zijdeland stretch (near zone 6): smooth sandstone with rose-sandstone edges (zone 6's roads), fading into the dirt path;
+      * the paradise trails (tunnel roads outside the rock): a mossy stone-brick apron at both mouths, then (outside) stepping
+        stones in the grass for STAP_TOT blocks, then a faint trail (dirt path patches, coarse dirt, grass);
+      * the pass outside the ring: a goat path (coarse dirt / gravel / rock), cobblestone ledges as steps; KEI in the notch;
+      * everything else: the dirt path (mud-brick steps)."""
+    kind = c["weg_kind"]
+    d, hw = c["weg_d"], c["weg_hw"]
+    s_along = W["s"][c["weg_i"]]
+    hs = ZN.hash01(X, Z, 51)
+    hs2 = ZN.hash01(X, Z, 57)
+    natuur = OPP_ID[c["opp"]]
+    top = np.full(X.shape, PAD, np.uint16)
+    mat = np.zeros(X.shape, np.int8)
+    # Zijdeland
+    x0, z0, x1, z1 = PL.Z6
+    dz6 = np.hypot(np.maximum(np.maximum(x0 - X, X - x1), 0), np.maximum(np.maximum(z0 - Z, Z - z1), 0))
+    zijde = (kind == 0) & (hs2 >= np.clip((dz6 - ZIJDE_TOT) / ZIJDE_FADE, 0, 1))
+    top = np.where(zijde, np.where(d < hw - 0.6, ZANDVLOER, ZANDRAND), top)
+    mat = np.where(zijde, 4, mat)
+    # the pass: KEI in the ring band, a goat path outside
+    rr, ri, ro = c["rr"], c["ri"], c["ro"]
+    band = (rr > ri - 8) & (rr < ro + 8)
+    pas = kind == 2
+    top = np.where(pas & band, np.array(KEI)[(hs * 2).astype(int)], top)
+    top = np.where(pas & ~band, np.array(GEITENPAD)[(hs * len(GEITENPAD)).astype(int)], top)
+    mat = np.where(pas, 2, mat)
+    # the tunnel trails
+    tun = kind == 1
+    u_uit, u_in = rr - ro, ri - rr
+    schort = tun & (((u_uit > -3) & (u_uit <= 8)) | ((u_in > -3) & (u_in <= 8)))
+    stap = tun & ~schort & (u_uit > 8) & (u_uit <= STAP_TOT)
+    vaag = tun & ~schort & ~stap
+    steen = stap & (np.mod(s_along + hs * 0.7, 2.7) < 1.25) & (d < 0.75 + 0.6 * hs2)
+    vaagpad = vaag & (hs < np.where(u_uit > 0, np.clip(0.25 + (u_uit - STAP_TOT) / VAAG_TOT, 0.25, 0.6), 0.6))
+    vaaggrof = vaag & ~vaagpad & (hs < 0.75)
+    top = np.where(tun, natuur, top)
+    top = np.where(schort, np.array(SCHORT)[(hs * len(SCHORT)).astype(int)], top)
+    top = np.where(steen, np.array(STAPSTEEN)[(hs2 * len(STAPSTEEN)).astype(int)], top)
+    top = np.where(vaagpad, PAD, top)
+    top = np.where(vaaggrof, GROF, top)
+    mat = np.where(tun, np.where(schort, 1, 3), mat)
+    return top, mat
+
+
+def spoor_gras(v, c, X, Z, wegmat, opland):
+    """[113-land] A few grass tufts and flowers between the stepping stones / on the faint trail (it should look half
+    forgotten). Only on grass-type tops with air above."""
+    hs = ZN.hash01(X, Z, 58)
+    m = opland & (wegmat == 3) & (c["weg_d"] > 0.9) & (hs < 0.22)
+    for i, k in zip(*np.nonzero(m)):
+        g = int(c["weg_hp"][i, k])
+        if v[i, g, k] in BEPLANTBAAR and v[i, g + 1, k] == AIR:
+            v[i, g + 1, k] = GRAS if hs[i, k] < 0.17 else BLOEMEN[0][int(hs[i, k] * 1000) % 3]
 
 
 def keizer_details(v, c, X, Z):

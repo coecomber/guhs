@@ -63,6 +63,14 @@ public class VastelandGameTests {
                 "the west tunnel chunk: stone bricks " + tunnel[0] + ", lights " + tunnel[1] + ", culvert water " + tunnel[2]);
         int[] poort = tel(helper, 6085, -2670, 60, 200, "iron_bars", "deepslate");
         helper.assertTrue(poort[0] > 10 && poort[1] > 100, "a Keizer gate: bars " + poort[0] + ", deepslate " + poort[1]);
+        // [113-land] the hidden west entrance: a waterfall curtain in front of the mouth (above the walkway); the no-man's-land
+        // spots are built (the caravan rest's campfire + tent, the bridge-keeper's cottage door + chimney)
+        int[] gordijn = tel(helper, 4446, -1400, 66, 76, "water");
+        helper.assertTrue(gordijn[0] > 20, "the west mouth's waterfall curtain: water " + gordijn[0]);
+        int[] rust = tel(helper, 3698, -1236, 60, 75, "campfire", "wool");
+        helper.assertTrue(rust[0] >= 1 && rust[1] > 10, "the caravan rest: campfire " + rust[0] + ", tent wool " + rust[1]);
+        int[] huis = tel(helper, 3896, -1361, 60, 85, "spruce_door", "bricks");
+        helper.assertTrue(huis[0] >= 2 && huis[1] > 4, "the bridge-keeper's cottage: door " + huis[0] + ", chimney " + huis[1]);
         // 2. the barrier: one free mainland, a forbidden ring + Keizerzone
         helper.assertTrue(Barrieres.vrij(3880, 67, -1390), "the Vadsstroom bridge (no-man's-land) is free");
         helper.assertTrue(Barrieres.vrij(4000, 66, -1300), "the no-man's-land between zone 6 and 7 is free");
