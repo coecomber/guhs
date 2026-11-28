@@ -29,7 +29,7 @@ public class ContraGameTests {
                 "anchor block + block entity registered for every state");
         for (ContraSoort s : ContraSoort.values()) {
             Voxels v = Bouwwerken.frame(s, null);
-            helper.assertTrue(!v.leeg() || s == ContraSoort.VADSSCHIP, "a frame for " + s);
+            helper.assertTrue(!v.leeg() || s == ContraSoort.VADSSCHIP || s == ContraSoort.KLOKSPITS || s == ContraSoort.TRAMRING, "a frame for " + s);
             helper.assertTrue(v.get(0, 0, 0) == null, "the frame never overwrites the anchor: " + s);
         }
         // the batteries, turned to the east, far enough from the test plot's neighbours

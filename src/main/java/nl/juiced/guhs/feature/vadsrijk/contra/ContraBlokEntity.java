@@ -35,6 +35,16 @@ public class ContraBlokEntity extends BlockEntity {
     public float kijkYaw, kijkPitch;
     public long kijkTijd = Long.MIN_VALUE;
     public int geluidFase = Integer.MIN_VALUE;
+    /**
+     * Z7-STAD client memory (never saved): which Vadswatt spot this is ("" = none), whether it is silent for this player, the
+     * time its parts were frozen at, since when it runs again (seconds on the world clock; NaN = not known yet), the time the
+     * models draw ({@link #tZicht}) and the battery towers' shown fill (0..4, rising slowly).
+     */
+    public String ankerId;
+    public boolean stil, wasAan, bekend;
+    public float bevroren, tZicht;
+    public double aanSinds = Double.NaN;
+    public final float[] vulZicht = new float[TORENS];
 
     public ContraBlokEntity(BlockPos pos, BlockState state) {
         super(Contrapties.BE.get(), pos, state);

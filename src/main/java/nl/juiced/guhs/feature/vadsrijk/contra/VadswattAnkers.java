@@ -38,7 +38,10 @@ public final class VadswattAnkers {
     public record Anker(String id, ContraSoort soort, BlockPos pos, Direction facing) {
     }
 
-    private record Soort(String id, ContraSoort soort, Direction facing) {
+    private record Soort(String id, ContraSoort soort, Direction facing, int dy, String plek) {
+        Soort(String id, ContraSoort soort, Direction facing) {
+            this(id, soort, facing, 0, id);
+        }
     }
 
     private static final List<Soort> SOORTEN = List.of(
@@ -59,7 +62,11 @@ public final class VadswattAnkers {
             new Soort("windvlieger_2", ContraSoort.WINDVLIEGER, Direction.SOUTH),
             new Soort("windvlieger_3", ContraSoort.WINDVLIEGER, Direction.SOUTH),
             new Soort("guhrad", ContraSoort.GUHRAD, Direction.SOUTH),
-            new Soort("vadsschip", ContraSoort.VADSSCHIP, Direction.NORTH));
+            new Soort("vadsschip", ContraSoort.VADSSCHIP, Direction.NORTH),
+            // Z7-STAD: the hourly automatenparade in the Klokspits, and the tram cabins on the ring (anchor inside the Radertoren, 3
+            // below the perron's stand spot, out of the way)
+            new Soort("klokspits", ContraSoort.KLOKSPITS, Direction.SOUTH, 0, "klokspits_parade"),
+            new Soort("tramring", ContraSoort.TRAMRING, Direction.SOUTH, -3, "tram_perron"));
 
     /** Every machine with its spot (spots the world slice does not have are left out). */
     public static final List<Anker> ALLE = alle();
@@ -68,8 +75,9 @@ public final class VadswattAnkers {
         List<Anker> l = new ArrayList<>();
         for (Soort s : SOORTEN) {
             BlockPos p = s.soort() == ContraSoort.VADSSCHIP ? nl.juiced.guhs.feature.vadsrijk.contra.schip.Schepen.ligplaats()
-                    : Z7WereldPlekken.plek("anker_" + s.id());
+                    : Z7WereldPlekken.plek("anker_" + s.plek());
             if (p != null) {
+                p = p.above(s.dy());
                 l.add(new Anker(s.id(), s.soort(), p, s.facing()));
             }
         }

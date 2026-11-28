@@ -54,6 +54,8 @@ abstract class Model {
         /** The camera in the machine's own (facing south) frame. */
         final Vector3f kijk = new Vector3f();
         ContraBlokEntity be;
+        /** Z7-STAD: in silence for this player (frozen, no glow; zone7.stad.client.StadClient decides). */
+        boolean stil;
 
         float yaw() {
             return -facing.toYRot();

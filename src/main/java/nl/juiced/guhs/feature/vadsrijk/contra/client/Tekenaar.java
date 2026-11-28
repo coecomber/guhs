@@ -55,6 +55,8 @@ final class Tekenaar {
     private final FloatArrayList gloedPos = new FloatArrayList();
     private final IntArrayList gloedKleur = new IntArrayList();
     final int licht;
+    /** Z7-STAD: false = the machine is silent for this player: no glow at all (beams, beads, halos). */
+    boolean gloed = true;
     /** Distance from the camera to the anchor (blocks): the models leave out small things far away. */
     final float afstand;
 
@@ -147,6 +149,9 @@ final class Tekenaar {
     }
 
     void kwad(float[] a, float[] b, float[] c, float[] d, int ka, int kb, int kc, int kd) {
+        if (!gloed) {
+            return;
+        }
         punt(a[0], a[1], a[2], ka);
         punt(b[0], b[1], b[2], kb);
         punt(c[0], c[1], c[2], kc);

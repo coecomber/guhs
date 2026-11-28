@@ -101,10 +101,16 @@ final class PoortwachterModel extends Model {
         float dt = s.be.kijkTijd == Long.MIN_VALUE ? 1f : Math.max(0, Math.min(0.5f, (nu - s.be.kijkTijd) / 1000f));
         s.be.kijkTijd = nu;
         float k = 1 - (float) Math.exp(-dt * 2.2f);
-        s.be.kijkYaw += (doelYaw - s.be.kijkYaw) * k;
-        s.be.kijkPitch += (doelPitch - s.be.kijkPitch) * k;
+        boolean slaapt = s.stil;   // Z7-STAD: asleep for this player until he greets them (step 1): head down, eyes shut, still
+        if (slaapt) {
+            s.be.kijkYaw = 0;
+            s.be.kijkPitch = 24;
+        } else {
+            s.be.kijkYaw += (doelYaw - s.be.kijkYaw) * k;
+            s.be.kijkPitch += (doelPitch - s.be.kijkPitch) * k;
+        }
         float adem = (float) Math.sin(tt * 0.8f) * 0.08f;
-        boolean knipper = (tt % 4.7f) < 0.16f;
+        boolean knipper = slaapt || (tt % 4.7f) < 0.16f;
         t.push().zet(0, NEK_Y + adem, 0).draaiY(s.be.kijkYaw).draaiX(s.be.kijkPitch).zet(0, 0, 0.3f);
         t.deel(hoofd);
         if (knipper) {
@@ -117,6 +123,10 @@ final class PoortwachterModel extends Model {
         float fase = tt % CYCLUS;
         int ronde = (int) Math.floor(tt / CYCLUS);
         float slag = ronde * 720f + 720f * zacht(fase / DRAAIEN);
+        float brug = nl.juiced.guhs.feature.vadsrijk.zone7.stad.client.StadClient.brugStand(0);
+        if (brug >= 0) {
+            slag = tt * 160f;   // Z7-STAD: the arrival scene: he winds the bridge down by hand
+        }
         float c = (float) Math.toRadians(slag);
         float[] hand = {SLINGER[0] + 0.9f, SLINGER[1] + 1.6f * (float) Math.sin(c), SLINGER[2] + 1.6f * (float) Math.cos(c)};
         t.push().zet(SLINGER[0], SLINGER[1], SLINGER[2]).draaiX(-slag).deel(slinger).pop();
@@ -125,7 +135,7 @@ final class PoortwachterModel extends Model {
         lid(t, SCHOUDER_R, elR);
         lid(t, elR, hand);
         // ---- left arm: lantern up, waving when a player is close ----
-        boolean zwaai = hor < 24 && (tt % 14f) < 3.2f;
+        boolean zwaai = !slaapt && hor < 24 && (tt % 14f) < 3.2f;
         float zw = zwaai ? (float) Math.sin((tt % 14f) * 7f) : 0;
         float[] handL = {6.6f + zw * 1.3f, 16.2f + (zwaai ? 1.2f : 0) + adem, 1.4f};
         float[] elL = {6.2f, 12.6f, 1.2f};
@@ -141,6 +151,7 @@ final class PoortwachterModel extends Model {
         float puls = 0.7f + 0.3f * (float) Math.sin(tt * 2.4f);
         t.halo(0, 8.5f, 2.6f, 2.0f * puls, alfa(VADS, 0.7f));
         t.blokje(0, 8.5f, 2.2f, 0.6f * puls, alfa(VADS_WIT, 0.6f));
+        BrugDeel.teken(t, s);   // Z7-STAD: the lowering bridge deck east of him (only during the arrival scene)
     }
 
     @Override

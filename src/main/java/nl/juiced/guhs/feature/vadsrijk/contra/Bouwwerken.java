@@ -131,7 +131,7 @@ public final class Bouwwerken {
             case BUBBELBATTERIJEN -> batterijen(v, be);
             case VADSSCHROEF -> vadsschroef(v);
             case STOOMCARROUSEL -> carrousel(v);
-            case VADSSCHIP -> {
+            case VADSSCHIP, KLOKSPITS, TRAMRING -> {
             }
             case GUHRAD -> v.blok(0, 0, -4, 0, 0, -6, CUB).blok(-1, -1, -6, 1, 1, -6, GOUD);
         }
@@ -361,6 +361,17 @@ public final class Bouwwerken {
                 level.setBlock(w, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
         });
+    }
+
+    /** Z7-STAD: where gauge lamp k (0..3, bottom up) of tower t stands (the client lights them per player). */
+    public static BlockPos meterLamp(BlockPos anker, Direction facing, int toren, int k) {
+        int[] d = TORENS[toren];
+        return anker.offset(new BlockPos(d[0], meterY(toren, k), meterZ(toren)).rotate(draai(facing)));
+    }
+
+    /** Z7-STAD: a gauge lamp's state (lit or not). */
+    public static BlockState lamp(boolean aan) {
+        return aan ? LAMP_AAN : LAMP_UIT;
     }
 
     /** Bubbelbatterijen: switches the gauge lamps of one tower to its fill level. */
