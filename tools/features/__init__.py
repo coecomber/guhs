@@ -368,6 +368,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'erfenis_muziek',   # 1.10.10: the Erfenis Muziekdoosje's dance tune (feature/erfenis/ErfenisMuziek)
             'vadswatt_deco',   # 1.11 Vadswatt: the zone-7 deco blocks guhs:vw_* (feature/vadsrijk/zone7/deco)
             'vadsrijk_piepcape',   # 1.11: the Piepcape, Graaf Piepvel's joke cape (feature/vadsrijk/piepcape)
+            'vadsrijk_z7rijdieren',   # Z7-rijdieren: the four zone-7 mounts (feature/vadsrijk/zone7/rijdieren)
             ]
 
 
