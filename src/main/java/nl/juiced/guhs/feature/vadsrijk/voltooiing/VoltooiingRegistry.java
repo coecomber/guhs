@@ -43,6 +43,7 @@ public final class VoltooiingRegistry {
                 return;
             }
             for (ServerPlayer p : sl.players()) {
+                NiemandslandBoek.stap(p);
                 // spread the players over the 5 s; never during a scene (the title card would be lost behind it)
                 if ((sl.getGameTime() / 20 + p.getId()) % (CHECK / 20) == 0 && !RijkScenes.bezig(p)) {
                     Voltooiing.controleer(p);

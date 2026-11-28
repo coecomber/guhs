@@ -530,6 +530,8 @@ class Bouwer:
         vt = dict(d["vertaal"])
         for z in d["zones"]:
             vt["zone:" + z["id"]] = z["naam"]
+            if z["nr"] in (6, 7):   # (the book's no-man's-land sub-pages, NiemandslandBoek)
+                vt["zone:" + z["id"] + "_niemandsland"] = "Niemandsland bij " + z["naam"]
         for s, (en, nl) in SLOT.items():
             vt["slot:" + s] = nl
         for k in ("kamp", "haven", "zwamzoet", "weide", "woud", "plein", "markt"):

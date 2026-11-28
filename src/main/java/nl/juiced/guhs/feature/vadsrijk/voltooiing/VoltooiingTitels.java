@@ -9,7 +9,7 @@ final class VoltooiingTitels {
     }
 
     static void registreer(Voltooiing.ZoneBoek z) {
-        if (Titels.van(z.titelId()) != null) {
+        if (z.titelId().isEmpty() || Titels.van(z.titelId()) != null) {
             return;
         }
         Titels.registreer(new Titels.Titel(z.titelId(), "gui.guhs.titels.naam." + z.titelId(), ChatFormatting.LIGHT_PURPLE, "minecraft:writable_book",

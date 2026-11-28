@@ -27,6 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtSchermen;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
@@ -140,18 +141,14 @@ public final class Z7VerhaalRegistry {
                 ZoneBoeken.baas("boorkop", "vadsrijk.z7verhaal.baas.boorkop", "z7_kopermijn", false, "z7_s06_kopermijn", "guhs:vr_z7_baas_boorkop"),
                 ZoneBoeken.baas("grote_demper", "vadsrijk.z7verhaal.baas.grote_demper", "z7_vadswatt", false, Z7Haken.HQ04, "guhs:vr_z7_baas_grote_demper"),
                 ZoneBoeken.baas("wijsneus", "vadsrijk.z7verhaal.baas.wijsneus", "z7_vadswatt", true, null, "guhs:vr_z7_baas_wijsneus"))));
-        List<Ding> dieren = ZoneBoeken.huisdieren(7);
-        if (!dieren.isEmpty()) {
-            l.add(new Categorie("huisdier", T + "cat.huisdier", "minecraft:lead", dieren));
-        }
         List<WereldPlekken.Uitkijk> uit = new ArrayList<>();
         for (String id : Z7VerhaalPlekken.UITKIJK_IDS) {
             uit.add(new WereldPlekken.Uitkijk(id, Z7VerhaalPlekken.poi(id)));
         }
         l.add(new Categorie("uitkijk", T + "cat.uitkijk", "minecraft:spyglass", ZoneBoeken.uitkijken(uit, geb)));
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire", ZoneBoeken.kampvuren(Z7VerhaalPlekken.KAMPVUREN, geb)));
+        ZoneBoeken.dieren(l, 7, RijdierSoort.VADSFIETS, RijdierSoort.STOOMSTAPPER, RijdierSoort.STOOMPONY, RijdierSoort.TANDWIELSPIN);
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(geb)));
-        l.add(nl.juiced.guhs.feature.vadsrijk.niemandsland.NlRegistry.categorie());   // round 3: the sights of no-man's-land 6-7
         return l;
     }
 

@@ -34,6 +34,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
 import nl.juiced.guhs.feature.vadsrijk.kern.Gebieden;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
@@ -194,6 +195,7 @@ public final class Z4VerhaalRegistry {
                         "guhs:vr_z4_vliegervanger"))));
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire",
                 ZoneBoeken.kampvuren(List.copyOf(Z4VerhaalPlekken.KAMPVUUR.values()), GEBIEDEN_Z4)));
+        ZoneBoeken.dieren(l, 4, RijdierSoort.ZEILBOOTJE, RijdierSoort.DUINHUPPER);
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(GEBIEDEN_Z4)));
         return l;
     }

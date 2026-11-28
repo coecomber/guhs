@@ -34,6 +34,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes;
  *   mijlpaal   {zone id: 0..4}        the highest 25/50/75/100 % step already celebrated
  *   beloond    {zone id: true}        the 100 % reward was handed out
  *   reis       {zone id: true}        1.10.3: "campfire travel unlocked" was announced (KampvuurReizen)
+ *   plekjes    {spot id: true}        no-man's-land spots walked up to (NiemandslandBoek)
  * </pre>
  * <b>Adding a zone (zone 3+):</b> {@code Voltooiing.registreer(new ZoneBoek("zone3", "vadsrijk.voltooiing.zone.zone3",
  * "vr_kenner_<naam>", 30000, () -> List.of(...categories...)))} from your registry class, with the helpers in {@link ZoneBoeken}
@@ -59,15 +60,20 @@ public final class Voltooiing {
      * @param geheim  while not done, the name is hidden ("???") and only the hint shows
      * @param staat   the live state for a player (server)
      * @param plek    where it is (null = nowhere in particular): areas count as visited when something there is done
+     * @param los     shown in its category, but NOT counted in the zone's percentage (a "later" category, for one row)
      */
     public record Ding(String id, String naamKey, String naamArg, String hintKey, String hintArg, boolean geheim, Function<ServerPlayer, Staat> staat,
-            @Nullable BlockPos plek) {
+            @Nullable BlockPos plek, boolean los) {
+        public Ding(String id, String naamKey, String naamArg, String hintKey, String hintArg, boolean geheim, Function<ServerPlayer, Staat> staat,
+                @Nullable BlockPos plek) {
+            this(id, naamKey, naamArg, hintKey, hintArg, geheim, staat, plek, false);
+        }
     }
 
     /**
      * A category of a zone page: its name, an item id drawn as its icon, its entries.
      *
-     * @param later J-INT: a "later" category (e.g. mounts, which only exist from zone 3 on): shown with its own x/y, but NOT counted
+     * @param later J-INT: a "later" category (mounts; 2026-11-28: also the pets from zone 4 on): shown with its own x/y, but NOT counted
      *              in the zone's percentage, so it never blocks 100 %
      */
     public record Categorie(String id, String naamKey, String icoon, List<Ding> dingen, boolean later) {
@@ -79,7 +85,7 @@ public final class Voltooiing {
     /**
      * A zone page.
      *
-     * @param titelId  the title for 100 % (registered in the titles feature by {@link #registreer})
+     * @param titelId  the title for 100 % (registered in the titles feature by {@link #registreer}); "" = only the Vadsmunten
      * @param beloning Vadsmunten (brons) for 100 %
      * @param bouw     builds the categories (called once, lazily, on the server; may use every registry)
      */
@@ -177,9 +183,12 @@ public final class Voltooiing {
             if (c.later()) {
                 continue;   // (J-INT: shown, never counted)
             }
-            Telling x = tel(p, c);
-            k += x.klaar();
-            t += x.totaal();
+            for (Ding d : c.dingen()) {
+                if (!d.los()) {
+                    t++;
+                    k += staat(p, d) == Staat.KLAAR ? 1 : 0;
+                }
+            }
         }
         return new Telling(k, t);
     }
@@ -336,9 +345,11 @@ public final class Voltooiing {
         if (z.beloning() > 0) {
             Spelers.geefMunten(p, z.beloning());
         }
-        p.sendSystemMessage(Component.translatable("vadsrijk.voltooiing.beloning.chat", Component.translatable(z.naamKey()),
-                Component.translatable("gui.guhs.titels.naam." + z.titelId()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), muntTekst(z.beloning()))
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        p.sendSystemMessage((z.titelId().isEmpty()   // (a no-man's-land page: only Vadsmunten)
+                ? Component.translatable("vadsrijk.voltooiing.beloning.chat_munten", Component.translatable(z.naamKey()), muntTekst(z.beloning()))
+                : Component.translatable("vadsrijk.voltooiing.beloning.chat", Component.translatable(z.naamKey()),
+                        Component.translatable("gui.guhs.titels.naam." + z.titelId()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                        muntTekst(z.beloning()))).withStyle(ChatFormatting.LIGHT_PURPLE));
         Spelers.opgeslagen(p);
     }
 
@@ -378,10 +389,12 @@ public final class Voltooiing {
             zt.putString("titel", z.titelId());
             zt.putLong("beloning", z.beloning());
             zt.putBoolean("beloond", beloond(p, z.id()));
-            zt.putInt("eis", nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.boek());   // 1.10.2: the % the next zone needs (0 = none)
+            int ouder = BoekIndeling.ouder(z.id());   // (a no-man's-land sub-page: closed with its zone, never asked for by the zone gate)
+            zt.putInt("eis", ouder > 0 ? 0 : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.boek());   // 1.10.2: the % the next zone needs (0 = none)
             int nr = BoekIndeling.nr(z.id());   // round 3: the zone list groups by number and greys out the zones still closed
             zt.putInt("nr", nr);
-            if (nr > 1 && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, nr)) {
+            int poort = Math.max(nr, ouder);
+            if (poort > 1 && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, poort)) {
                 zt.putBoolean("dicht", true);
             }
             ListTag cl = new ListTag();
@@ -392,7 +405,7 @@ public final class Voltooiing {
                 ct.putString("naam", c.naamKey());
                 ct.putString("icoon", c.icoon());
                 ListTag dl = new ListTag();
-                int ck = 0;
+                int ck = 0, los = 0, losK = 0;
                 for (Ding d : c.dingen()) {
                     Staat s = staat(p, d);
                     CompoundTag dt = new CompoundTag();
@@ -408,6 +421,11 @@ public final class Voltooiing {
                     }
                     dt.putByte("s", (byte) s.ordinal());
                     dt.putBoolean("g", d.geheim());
+                    if (d.los()) {
+                        dt.putBoolean("l", true);   // (shown, not counted in the zone total)
+                        los++;
+                        losK += s == Staat.KLAAR ? 1 : 0;
+                    }
                     dl.add(dt);
                     if (s == Staat.KLAAR) {
                         ck++;
@@ -422,8 +440,8 @@ public final class Voltooiing {
                 if (c.later()) {
                     ct.putBoolean("later", true);   // (J-INT: shown, not counted in the zone total)
                 } else {
-                    k += ck;
-                    t += c.dingen().size();
+                    k += ck - losK;
+                    t += c.dingen().size() - los;
                 }
                 cl.add(ct);
             }
@@ -431,6 +449,12 @@ public final class Voltooiing {
             zt.putInt("k", k);
             zt.putInt("t", t);
             zl.add(zt);
+        }
+        if (hier.isEmpty() && nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk.in(p)
+                && nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.inGebied(p.getX(), p.getZ())
+                && nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(p.getX(), p.getY(), p.getZ()) == null) {
+            int n = NiemandslandBoek.dichtsteZone(p.getX(), p.getZ());   // (in no-man's-land: its sub-page is preselected)
+            hier = n > 0 ? NiemandslandBoek.id(n) : "";
         }
         uit.put("zones", zl);
         uit.putString("hier", hier);

@@ -71,9 +71,9 @@ public class VadsrijkVoltooiingGameTests {
                     "every lookout and campfire of zone 1");
             helper.assertTrue(totaal(z1, "knuffel") == NpcPlekken.KNUFFEL.size() && totaal(z1, "geheim") == NpcPlekken.AANWIJZING.size() + NpcPlekken.SCHAT.size(),
                     "knuffels; clues + treasures");
-            // J-INT: zone 1 = Wolkenschaapje + Knuffelhert (Hoedhupper/Klodderros are gone), zone 2 = Guhwolf; a "later" category
+            // J-INT: zone 1 = Wolkenschaapje + Knuffelhert + Zwamzwijntje, zone 2 = Guhwolf; a "later" category
             // (mounts start in zone 3): shown, but not in the zone total
-            helper.assertTrue(totaal(z1, "rijdier") == 2 && totaal(z2, "rijdier") == 1, "mounts per zone");
+            helper.assertTrue(totaal(z1, "rijdier") == 3 && totaal(z2, "rijdier") == 1, "mounts per zone");
             int zonderLater = 0;
             for (Categorie c : Voltooiing.categorieen(z1)) {
                 if (c.id().equals("rijdier")) {
@@ -192,13 +192,13 @@ public class VadsrijkVoltooiingGameTests {
 
     /**
      * Round 3 (Ronde 19): the zone list of the book: the islands (1-5) and the mainland (6-12) as groups, a placeholder for every zone
-     * without a book yet (up to 12), a no-man's-land book after zone 6, other books under "Overig"; the book data carries each
+     * without a book yet (up to 12), a no-man's-land book as a sub-row of its zone, other books under "Overig"; the book data carries each
      * zone's number and whether it is still closed for this player.
      */
     @GuhTest(template = "empty", batch = BATCH)
     public static void zoneLijstGegroepeerd(GameTestHelper helper) {
         List<BoekIndeling.Rij> r = BoekIndeling.rijen(List.of("zone1", "zone2", "zone3", "zone4", "zone5", "zone6", "zone7", "zone_ambachten",
-                "zone_niemandsland"));
+                "zone6_niemandsland", "zone7_niemandsland"));
         helper.assertTrue(r.get(0).soort() == BoekIndeling.KOP && r.get(0).groep().equals(BoekIndeling.EILAND), "the islands first");
         int kop = -1, n8 = -1, nl = -1, z6 = -1, overig = -1, ambacht = -1;
         for (int i = 0; i < r.size(); i++) {
@@ -209,7 +209,7 @@ public class VadsrijkVoltooiingGameTests {
                 n8 = i;
             } else if (x.soort() == BoekIndeling.ZONE && x.nr() == 6) {
                 z6 = i;
-            } else if (x.soort() == BoekIndeling.ZONE && x.index() == 8) {
+            } else if (x.soort() == BoekIndeling.SUB && x.index() == 8) {
                 nl = i;
             } else if (x.soort() == BoekIndeling.KOP && x.groep().equals(BoekIndeling.OVERIG)) {
                 overig = i;
@@ -220,6 +220,10 @@ public class VadsrijkVoltooiingGameTests {
         long plaats = r.stream().filter(x -> x.soort() == BoekIndeling.PLAATS).count();
         helper.assertTrue(plaats == 5 && n8 > 0, "placeholders for zones 8-12: " + plaats);
         helper.assertTrue(kop > 0 && z6 == kop + 1 && nl == z6 + 1, "the mainland: zone 6, then no-man's-land: " + kop + "/" + z6 + "/" + nl);
+        helper.assertTrue(r.get(nl).nr() == 6 && r.get(nl + 1).nr() == 7 && r.get(nl + 1).soort() == BoekIndeling.ZONE
+                && r.get(nl + 2).soort() == BoekIndeling.SUB && r.get(nl + 2).index() == 9, "zone 7 with its own no-man's-land under it");
+        helper.assertTrue(BoekIndeling.ouder("zone6_niemandsland") == 6 && BoekIndeling.ouder("zone6") == 0 && BoekIndeling.nr("zone6_niemandsland") == 0
+                && BoekIndeling.ouder("zone_ambachten") == 0, "the zone of a no-man's-land book");
         helper.assertTrue(overig > n8 && ambacht == overig + 1, "the Ambachten under Overig, at the end");
         helper.assertTrue(BoekIndeling.nr("zone12") == 12 && BoekIndeling.nr("zone_ambachten") == 0 && BoekIndeling.nr("zone7") == 7, "zone numbers");
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -233,6 +237,164 @@ public class VadsrijkVoltooiingGameTests {
             }
         }
         helper.assertTrue(nr1, "zone 1 carries its number and is never closed");
+        helper.succeed();
+    }
+
+    private static Categorie categorie(ZoneBoek z, String id) {
+        return Voltooiing.categorieen(z).stream().filter(c -> c.id().equals(id)).findFirst().orElse(null);
+    }
+
+    private static List<String> ids(ZoneBoek z, String cat) {
+        Categorie c = categorie(z, cat);
+        return c == null ? List.of() : c.dingen().stream().map(Ding::id).sorted().toList();
+    }
+
+    /** Every text key this page shows exists in the mod's nl_nl (the gametest server has no client language). */
+    private static void teksten(GameTestHelper helper, ZoneBoek z) {
+        com.google.gson.JsonObject nl = null;
+        try (var in = VadsrijkVoltooiingGameTests.class.getResourceAsStream("/assets/guhs/lang/nl_nl.json")) {
+            nl = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            helper.assertTrue(false, "no nl_nl.json: " + e);
+        }
+        helper.assertTrue(nl.has(z.naamKey()), "text " + z.naamKey());
+        for (Categorie c : Voltooiing.categorieen(z)) {
+            helper.assertTrue(nl.has(c.naamKey()), "text " + c.naamKey());
+            for (Ding d : c.dingen()) {
+                for (String k : List.of(d.naamKey(), d.naamArg(), d.hintKey(), d.hintArg())) {
+                    String kaal = k.contains("#") ? k.substring(0, k.indexOf('#')) : k;
+                    helper.assertTrue(kaal.isEmpty() || nl.has(kaal), z.id() + "/" + c.id() + "/" + d.id() + ": text " + kaal);
+                }
+            }
+        }
+    }
+
+    /**
+     * 2026-11-28: pets and mounts on every zone page. Zones 4-7: shown, never counted; zones 1-3 count what they counted before
+     * (zone 3: the Pluimguh counts, the Wolkwalkalfje is shown only). Every pet is on exactly one page.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void huisdierenEnRijdieren(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        schoon(p);
+        java.util.Map<String, List<String>> rijdieren = java.util.Map.of(
+                "zone1", List.of("rijdier_knuffelhert", "rijdier_wolkenschaapje", "rijdier_zwamzwijntje"),
+                "zone2", List.of("rijdier_guhwolf"), "zone3", List.of("rijdier_pluimguh", "rijdier_wolkwalkalfje"),
+                "zone4", List.of("rijdier_duinhupper", "rijdier_zeilbootje"), "zone5", List.of(),
+                "zone6", List.of("rijdier_bultguh", "rijdier_tapijt"),
+                "zone7", List.of("rijdier_stoompony", "rijdier_stoomstapper", "rijdier_tandwielspin", "rijdier_vadsfiets"));
+        rijdieren.forEach((z, l) -> helper.assertTrue(ids(Voltooiing.zone(z), "rijdier").equals(l), z + " mounts: " + ids(Voltooiing.zone(z), "rijdier")));
+        int som = 0;
+        for (int n = 1; n <= 7; n++) {
+            ZoneBoek z = Voltooiing.zone("zone" + n);
+            Categorie h = categorie(z, "huisdier"), r = categorie(z, "rijdier");
+            helper.assertTrue(h != null && !h.dingen().isEmpty() && h.later() == (n >= 4), "zone " + n + " pets, counted only in 1-3");
+            helper.assertTrue(r == null ? n == 5 : r.later() == (n != 3), "zone " + n + " mounts, counted only in 3");
+            som += h.dingen().size();
+            for (Categorie c : List.of(h, r == null ? h : r)) {
+                teksten(helper, new ZoneBoek(z.id() + "_dieren", z.naamKey(), "", 0, () -> List.of(c)));
+            }
+        }
+        helper.assertTrue(som == nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.alle().size(), "every pet on a page: " + som);
+        helper.assertTrue(ids(Voltooiing.zone("zone4"), "huisdier").containsAll(List.of("huisdier_vliegertje", "huisdier_zeeslurfje")), "zone 4 pets");
+        helper.assertTrue(ids(Voltooiing.zone("zone6"), "huisdier").containsAll(List.of("huisdier_bobbeltje", "huisdier_fennekje", "huisdier_sterrenguhtje",
+                "huisdier_" + nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6RaidLoot.HUISDIER)), "zone 6: creatures + the raid pet");
+        for (var g : java.util.Map.of("koraalgrot", "zone4", "wolkengrot", "zone5", "zoutgrot", "zone6").entrySet()) {
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.alle().stream().filter(x -> x.baas().equals("guhs:grotpet_" + g.getKey()))
+                    .anyMatch(x -> ids(Voltooiing.zone(g.getValue()), "huisdier").contains("huisdier_" + x.id())), "the pet of the " + g.getKey());
+        }
+        helper.assertTrue(totaal(Voltooiing.zone("zone7"), "huisdier") == 8, "zone 7: 8 pets");
+        // zone 3: the loose row is shown, not counted
+        ZoneBoek z3 = Voltooiing.zone("zone3");
+        Categorie r3 = categorie(z3, "rijdier");
+        helper.assertTrue(Voltooiing.tel(p, r3).totaal() == 2 && r3.dingen().stream().filter(Ding::los).map(Ding::id).toList()
+                .equals(List.of("rijdier_wolkwalkalfje")), "the Wolkwalkalfje is the only uncounted row");
+        int geteld = 0;
+        for (Categorie c : Voltooiing.categorieen(z3)) {
+            geteld += c.later() ? 0 : (int) c.dingen().stream().filter(d -> !d.los()).count();
+        }
+        helper.assertTrue(Voltooiing.tel(p, z3).totaal() == geteld, "zone 3 counts every row but the loose one");
+        // the book data agrees with the counting, for every page
+        var zl = Voltooiing.schermData(p).getListOrEmpty("zones");
+        for (int i = 0; i < zl.size(); i++) {
+            CompoundTag zt = zl.getCompoundOrEmpty(i);
+            Voltooiing.Telling t = Voltooiing.tel(p, Voltooiing.zone(zt.getStringOr("id", "")));
+            helper.assertTrue(zt.getIntOr("k", -1) == t.klaar() && zt.getIntOr("t", -1) == t.totaal(), "book data of " + zt.getStringOr("id", ""));
+        }
+        schoon(p);
+        helper.succeed();
+    }
+
+    /**
+     * 2026-11-28: no-man's-land = a sub-page under the nearest main zone, with its own categories and percentage: the split of every
+     * thing, nothing of it left on zone 7's page, nothing lost, unreachable things (in the Grauwe nevel) left out, spots you walk up
+     * to, and the reward without a title.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void niemandslandPerZone(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        schoon(p);
+        double ox = p.getX(), oy = p.getY(), oz = p.getZ();
+        ZoneBoek n6 = Voltooiing.zone("zone6_niemandsland"), n7 = Voltooiing.zone("zone7_niemandsland"), z7 = Voltooiing.zone("zone7");
+        try {
+            helper.assertTrue(NiemandslandBoek.paginas().equals(List.of(6, 7)), "the sub-pages");
+            List<String> orde = Voltooiing.zones().stream().map(ZoneBoek::id).toList();
+            helper.assertTrue(orde.indexOf("zone6_niemandsland") == orde.indexOf("zone6") + 1, "sorted after its zone");
+            java.util.Map<String, List<String>> w6 = java.util.Map.of(
+                    "zij", List.of("z7_nl_geruchten", "z7_nl_kist", "z7_nl_pluim1", "z7_nl_pluim2", "z7_nl_pluim3", "z7_nl_tol", "z7_nl_uitkijk"),
+                    "uitkijk", List.of("z7_nl_uitkijktoren"), "kampvuur", List.of("vuur_3698,65,-1236", "vuur_4566,69,-622"), "knuffel", List.of(),
+                    "grenspaal", List.of("nl_grenspaal_saffraanweg"),
+                    "plekje", List.of("nl_brugwachter", "nl_karavaanrust", "nl_pluimguhstal", "nl_wegwijzer_kruispunt", "nl_wegwijzer_saffraan"));
+            java.util.Map<String, List<String>> w7 = java.util.Map.of(
+                    "zij", List.of("z7_nl_dobber", "z7_nl_picknick"), "uitkijk", List.of(), "kampvuur", List.of("vuur_4572,70,-2706", "vuur_4729,78,-2020"),
+                    "knuffel", List.of("nl_knuffels_knuffel_kar"), "grenspaal", List.of(),
+                    "plekje", List.of("nl_bloemenweide", "nl_omgevallen_kar", "nl_picknickplek", "nl_uitzichtbank", "nl_vissersplek"));
+            w6.forEach((c, l) -> helper.assertTrue(ids(n6, c).equals(l), "zone 6 " + c + ": " + ids(n6, c)));
+            w7.forEach((c, l) -> helper.assertTrue(ids(n7, c).equals(l), "zone 7 " + c + ": " + ids(n7, c)));
+            teksten(helper, n6);
+            teksten(helper, n7);
+            helper.assertTrue(categorie(z7, "niemandsland") == null && ids(z7, "zij").stream().noneMatch(x -> x.startsWith("z7_nl_"))
+                    && !ids(z7, "zij").isEmpty(), "nothing of no-man's-land left on zone 7's page");
+            long quests = nl.juiced.guhs.feature.vadsrijk.npc.Quests.alle().keySet().stream().filter(x -> x.startsWith("z7_nl_")).count();
+            helper.assertTrue(ids(n6, "zij").size() + ids(n7, "zij").size() == quests, "every no-man's-land quest is on a page");
+            // counting: a spot you walk up to, a campfire (snapped), a quest; only its own page moves
+            int z7klaar = Voltooiing.tel(p, z7).klaar();
+            helper.assertTrue(Voltooiing.tel(p, n6).klaar() == 0 && Voltooiing.tel(p, n7).klaar() == 0, "nothing yet");
+            p.setPos(3893, 66, -1361);
+            NiemandslandBoek.stap(p);
+            p.setPos(3760, 80, -1505);   // (far above the flower meadow: not found)
+            NiemandslandBoek.stap(p);
+            helper.assertTrue(cat(p, n6, "plekje") == 1 && cat(p, n7, "plekje") == 0, "the bridge keeper's cottage, walked up to");
+            CompoundTag q = new CompoundTag(), k = new CompoundTag();
+            k.putInt("s", Questlog.KLAAR);
+            q.put("z7_nl_dobber", k);
+            Questlog.data(p).put("q", q);
+            Haken.KAMPVUUR.forEach(h -> h.accept(p, new BlockPos(4566, 69, -623)));
+            helper.assertTrue(cat(p, n6, "kampvuur") == 1 && cat(p, n7, "zij") == 1, "the campfire (snapped) and the quest");
+            helper.assertTrue(Voltooiing.tel(p, n6).klaar() == 2 && Voltooiing.tel(p, n7).klaar() == 1 && Voltooiing.tel(p, z7).klaar() == z7klaar,
+                    "the sub-pages have their own count");
+            // the book data: closed with its zone, never asked for by the zone gate, no title
+            var zl = Voltooiing.schermData(p).getListOrEmpty("zones");
+            for (int i = 0; i < zl.size(); i++) {
+                CompoundTag zt = zl.getCompoundOrEmpty(i);
+                if (zt.getStringOr("id", "").equals("zone7_niemandsland")) {
+                    helper.assertTrue(zt.getIntOr("eis", -1) == 0 && zt.getIntOr("nr", -1) == 0 && zt.getStringOr("titel", "x").isEmpty()
+                            && zt.getBooleanOr("dicht", false) == nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.dicht(p, 7), "the sub-page's data");
+                }
+            }
+            helper.assertTrue(KampvuurReizen.zoneNr(n6) == 0, "not a campfire travel zone");
+            // 100 %: coins, once, no title
+            ZoneBoek vol = new ZoneBoek("test_niemandsland", n6.naamKey(), "", 777,
+                    () -> List.of(new Categorie("a", "a", "minecraft:paper", List.of(new Ding("a", "a", "", "", "", false, x -> Staat.KLAAR, null)))));
+            long munten = Spelers.data(p).munten;
+            Voltooiing.controleer(p, List.of(vol));
+            Voltooiing.controleer(p, List.of(vol));
+            helper.assertTrue(Spelers.data(p).munten == munten + 777 && Voltooiing.beloond(p, vol.id())
+                    && nl.juiced.guhs.feature.titels.Titels.van("") == null, "the reward: coins once, no title");
+        } finally {
+            p.setPos(ox, oy, oz);
+            schoon(p);
+        }
         helper.succeed();
     }
 }
