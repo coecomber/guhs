@@ -1,0 +1,77 @@
+# Het Piep Paradijs, wezens: every creature on a row, the new ones close up, then the basin itself (residents moving, Plonsje).
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/piep_wezens.txt
+section rij
+/gamemode creative
+/time set 6000
+/fill -14 199 -6 14 199 16 minecraft:pink_concrete
+/fill -14 200 -6 14 206 16 minecraft:air
+/tp @s 0 200 0 0 10
+look 0 10
+wait 60
+/guhs vadsrijk piepwezens alle
+wait 60
+waitrender 100
+shot rij_voor
+/tp @s 5 200 9 0 10
+look 0 18
+wait 30
+shot rij_achterste
+/tp @s -4 200 8 0 10
+look 0 16
+wait 30
+shot rij_links
+
+section bekken
+/guhs vadsrijk
+wait 300
+/guhs vadsrijk indeling paradijs open
+/tp @s 4890 75 -1190
+wait 100
+waitrender 400
+/tp @s 4890 72 -1190
+look 0 15
+wait 200
+/guhs vadsrijk piepwezens lijst
+shot bekken_bloemen gui
+/guhs vadsrijk piepwezens hier pluiseenhoorntje
+/guhs vadsrijk piepwezens hier bellendraakje
+/guhs vadsrijk piepwezens hier muisje
+wait 120
+shot bekken_groepje
+wait 100
+shot bekken_groepje2
+/tp @s 4800 72 -1432
+wait 100
+waitrender 300
+wait 120
+shot bekken_plein gui
+
+section meer
+/tp @s 4905 70 -1362
+wait 100
+waitrender 300
+look 0 30
+wait 400
+/guhs vadsrijk piepwezens plonsje
+shot meer_1 gui
+wait 300
+/guhs vadsrijk piepwezens plonsje
+shot meer_2 gui
+
+section nacht
+/time set 15000
+/tp @s 4890 72 -1190
+wait 100
+waitrender 300
+/guhs vadsrijk piepwezens hier glimfeetje
+wait 100
+shot nacht_feetjes gui
+
+section rijdier
+/time set 6000
+/guhs vadsrijk piepwezens huisdieren
+/guhs vadsrijk huisdier kies pp_plonsje
+wait 60
+perspective back
+shot huisdier_plonsje
+perspective first

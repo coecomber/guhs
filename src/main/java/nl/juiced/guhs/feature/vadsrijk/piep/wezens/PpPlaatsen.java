@@ -138,13 +138,13 @@ final class PpPlaatsen {
 
     /** A place of the Paradise: the world slice's {@code PpPlekken} (method {@code plek(String)} or any static map), else the layout. */
     static BlockPos plek(String ids) {
-        for (String id : ids.split("\|")) {   // ("exact|else this one")
+        for (String id : ids.split("\\|")) {   // ("exact|else this one")
             Optional<BlockPos> p = GEVONDEN.computeIfAbsent(id, PpPlaatsen::zoek);
             if (p.isPresent()) {
                 return p.get();
             }
         }
-        for (String id : ids.split("\|")) {
+        for (String id : ids.split("\\|")) {
             if (RENDER.containsKey(id)) {
                 return RENDER.get(id);
             }
