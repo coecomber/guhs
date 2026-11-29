@@ -51,14 +51,14 @@ public final class PpLevenPlekken {
         nood("pp_kraamkamer_binnen", 4912, 65, -1252);
         nood("pp_kraamkamer_speelweide", 4912, 65, -1234);
         nood("pp_wensboom", 4950, 66, -1373);
-        nood("pp_blub_oever", 5045, 65, -1406);
+        nood("pp_blub_oever", 5045, 64, -1406);
         nood("pp_zangkom", 5086, 66, -1400);
         nood("pp_zangkom_podium", 5094, 67, -1400);
         nood("pp_badhuis", 5040, 65, -1323);
         nood("pp_badhuis_bad", 5040, 65, -1319);
         nood("pp_vakantiehoekje", 5080, 66, -1262);
-        nood("pp_hangmat_1", 5072, 66, -1262);
-        nood("pp_hangmat_2", 5088, 66, -1261);
+        nood("pp_hangmat_1", 5065, 66, -1257);
+        nood("pp_hangmat_2", 5093, 66, -1251);
         nood("pp_boomgaard", 5062, 67, -1542);
         nood("pp_bijenkorf_2", 5068, 68, -1552);
         nood("pp_paddenstoelen", 4896, 68, -1572);
@@ -82,7 +82,7 @@ public final class PpLevenPlekken {
         nood("pp_koor_4", 5093, 67, -1396);
         nood("pp_koor_5", 5096, 67, -1400);
         nood("pp_npc_badmeester", 5030, 65, -1320);
-        nood("pp_npc_bloemen", 4920, 67, -1208);
+        nood("pp_npc_bloemen", 4920, 69, -1208);
         nood("pp_npc_boomgaard", 5054, 66, -1538);
         nood("pp_npc_burgemuis", 4803, 66, -1450);
         nood("pp_npc_dirigent", 5083, 66, -1404);
@@ -93,7 +93,7 @@ public final class PpLevenPlekken {
         nood("pp_npc_oma_piep", 4802, 69, -1513);
         nood("pp_npc_paddenstoel", 4890, 68, -1566);
         nood("pp_npc_theepot_2", 4776, 68, -1518);
-        nood("pp_npc_vakantie_1", 5074, 66, -1254);
+        nood("pp_npc_vakantie_1", 5076, 66, -1250);
         nood("pp_npc_visser", 5012, 64, -1358);
         nood("pp_npc_weide", 5148, 69, -1276);
         nood("pp_npc_wensboom", 4943, 66, -1375);
@@ -101,6 +101,21 @@ public final class PpLevenPlekken {
         nood("pp_npc_wortel_5", 4779, 70, -1256);
         nood("pp_npc_wortel_8", 4835, 65, -1298);
         nood("pp_npc_wortel_9", 4790, 69, -1221);
+        nood("pp_npc_wortel_6", 4822, 68, -1235);
+        nood("pp_npc_kaaskraam_4", 4815, 66, -1440);
+        nood("pp_molen_binnen", 4808, 66, -1407);
+        nood("pp_npc_kaaskraam_2", 4785, 66, -1440);
+        nood("pp_npc_kaaskraam_3", 4816, 66, -1425);
+        nood("pp_npc_kopje_1", 4820, 67, -1516);
+        nood("pp_npc_kopje_2", 4780, 69, -1500);
+        nood("pp_npc_kopje_4", 4818, 68, -1564);
+        nood("pp_npc_kopje_5", 4742, 70, -1536);
+        nood("pp_pluk_1", 4906, 69, -1210);
+        nood("pp_pluk_2", 4890, 69, -1194);
+        nood("pp_pluk_3", 4900, 69, -1180);
+        nood("pp_pluk_4", 4874, 69, -1166);
+        nood("pp_wezen_glimfee", 4954, 65, -1370);
+        nood("pp_lelie_eilandje", 4986, 64, -1366);
         WERELD.putAll(lees());
         for (String id : NOOD.keySet()) {
             POI.put(id, wereld(id));
@@ -150,17 +165,18 @@ public final class PpLevenPlekken {
         npc("pp_bloemenguh", "pp_npc_bloemen", 0, 0);
         npc("pp_vakantieguh", "pp_npc_vakantie_1", 0, 0);
         npc("pp_herder", "pp_npc_weide", 0, 0);
-        npc("pp_imker", "pp_bijenkorf_2", -1, 1);
+        npc("pp_imker", "pp_bijenkorf_2", 0, 0);
         // the babies on the play meadow
         npc("pp_babyguh", "pp_kraamkamer_speelweide", -2, 1);
         npc("pp_babyguh2", "pp_kraamkamer_speelweide", 1, -2);
         npc("pp_babymuis", "pp_kraamkamer_speelweide", 0, 2);
 
-        vondst("pp_herinnering", "pp_oma", "pp_wensboom", 0, 1, "pp_npc_wortel_4", 2, 2, "pp_muisjesplein", -8, 2);
-        vondst("pp_spaken", "pp_molen", "pp_molen", 5, -3, "pp_molen", -6, -4, "pp_muisjesplein", 7, 2);
-        vondst("pp_kopjes", "pp_thee", "pp_theewijkje", 12, 4, "pp_theewijkje", -12, 4, "pp_theewijkje", 6, -14, "pp_theewijkje", 2, 12);
-        vondst("pp_bloemspoor", "pp_eenhoorn1", "pp_bloemenvelden", -8, -8, "pp_bloemenvelden", -18, -2, "pp_bloemenvelden", -30, 6, "pp_bloemenvelden", -44, 2);
-        vondst("pp_lampjes", "pp_feetje1", "pp_wensboom", 7, 1, "pp_wensboom", -6, 1, "pp_wensboom", 5, -12, "pp_wensboom", -5, -12, "pp_wensboom", 0, 4);
+        // the finds lie on the world's own reachable stand spots (the blanket: two blocks south of it)
+        vondst("pp_herinnering", "pp_oma", "pp_wensboom", 0, 0, "pp_npc_wortel_6", 0, 0, "pp_npc_kaaskraam_4", 0, 0);
+        vondst("pp_spaken", "pp_molen", "pp_molen_binnen", 0, 0, "pp_npc_kaaskraam_2", 0, 0, "pp_npc_kaaskraam_3", 0, 0);
+        vondst("pp_kopjes", "pp_thee", "pp_npc_kopje_1", 0, 0, "pp_npc_kopje_2", 0, 0, "pp_npc_kopje_4", 0, 0, "pp_npc_kopje_5", 0, 0);
+        vondst("pp_bloemspoor", "pp_eenhoorn1", "pp_pluk_1", 0, 0, "pp_pluk_2", 0, 0, "pp_pluk_3", 0, 0, "pp_pluk_4", 0, 0);
+        vondst("pp_lampjes", "pp_feetje1", "pp_wensboom", 0, 0, "pp_npc_wensboom", 0, 0, "pp_wezen_glimfee", 0, 0, "pp_picknick_3", 0, 2, "pp_lelie_eilandje", 0, 0);
     }
 
     private static void nood(String id, int x, int y, int z) {
