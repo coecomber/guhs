@@ -205,6 +205,10 @@ def main():
     fout += len(hoogwater)
     uit += ["", "## 4. Water", "", f"- water cells with an open side (air beside and under it): **{len(open_water)}** {open_water[:12]}"]
     uit += ["", "## 5. Block entities (blocks with one, whole Paradise)", ""] + [f"- {n}: {c}" for n, c in be.most_common()]
+    import pp_licht
+    R, n_donker, _ = pp_licht.controle(a.map)
+    uit += R
+    fout += n_donker
     pad = os.path.join(HIER, "CHECK_PIEP.md")
     open(pad, "w", encoding="utf-8", newline="\n").write("\n".join(uit) + "\n")
     print("\n".join(uit))

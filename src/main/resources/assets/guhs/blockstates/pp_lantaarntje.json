@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "vorm=0": {
+   "model": "guhs:block/piep/lantaarntje_0"
+  },
+  "vorm=1": {
+   "model": "guhs:block/piep/lantaarntje_1"
+  },
+  "vorm=2": {
+   "model": "guhs:block/piep/lantaarntje_2"
+  },
+  "vorm=3": {
+   "model": "guhs:block/piep/lantaarntje_3"
+  }
+ }
+}

@@ -40,7 +40,7 @@ XMIN, XMAX, ZMIN, ZMAX = -1408, 7360, -4480, 1856
 K = 4
 NOISE_SEED = 2611
 VERSIE = 17         # bump when the plan changes (cache key)
-GROF_VERSIE = 15    # [113-land] the coarse grid's own key (the road/spot changes of VERSIE 16 do not touch it)
+GROF_VERSIE = 16    # [113-land] the coarse grid's own key (the road/spot changes of VERSIE 16 do not touch it)
 
 
 def doos(naam):
@@ -387,8 +387,14 @@ def golf(t, cel, seed, amp):
 def kust6_x(Z):
     """Zone 6's organic west coast: x of the coast line at z (headlands west to ~-70, bays east to ~+38 of x 3290)."""
     w = np.clip(golf(Z, 70, 101, 85), -95, 40)
-    rozen = (np.asarray(Z) > -845) & (np.asarray(Z) < -610)     # (in front of Rozenkloof's cliffs: no headland, its own coast)
-    return 3290 + np.where(rozen, np.maximum(w, 0), w)
+    Z = np.asarray(Z, np.float64)
+    # in front of Rozenkloof's cliffs: no headland, its own coast. [118] its south end fades out (a hard cut at z -610 cut the next
+    # headland into a triangular spit with a straight top edge)
+    rozen = np.where(Z > -845, 1 - sstep((Z + 612) / 40.0), 0.0)
+    w = w * (1 - rozen) + np.maximum(w, 0) * rozen
+    # [118] the bay at z -378..-322 ran along the clip (a dead straight x 3330): a little headland and a cove instead
+    baai = sstep((Z + 384) / 16.0) * sstep((-316 - Z) / 16.0)
+    return 3290 + w - baai * (9 + 7 * np.sin((Z + 350) / 9.0) + golf(Z, 11, 108, 5))
 
 
 def kust6_c(X, Z):

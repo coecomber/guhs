@@ -52575,5 +52575,8 @@
   "vadsrijk.npc.q.pp_feetje2.aanbod.0": "Als de zon achter de bergen zakt, komen ze. Met hun lantaarntjes. Tingelingeling.",
   "vadsrijk.npc.q.pp_feetje2.aanbod.1": "Steek je hand uit. Niet grijpen! Een feetje kies je niet. Een feetje kiest jou.",
   "vadsrijk.npc.q.pp_feetje2.klaar.0": "Ze landde op je hand! Ik zag het! Je hele gezicht was verlicht. Vads mooi.",
-  "vadsrijk.npc.q.pp_feetje2.klaar.1": "Ze wil bij je blijven. Ze heeft haar lampje al ingepakt. Nou ja, dat heeft ze altijd bij zich."
+  "vadsrijk.npc.q.pp_feetje2.klaar.1": "Ze wil bij je blijven. Ze heeft haar lampje al ingepakt. Nou ja, dat heeft ze altijd bij zich.",
+  "block.guhs.pp_lantaarntje": "Muizenlantaarntje",
+  "block.guhs.pp_lampjessnoer": "Lampjessnoer",
+  "block.guhs.pp_lelielampje": "Lelielampje"
 }

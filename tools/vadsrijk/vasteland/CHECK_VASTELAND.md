@@ -6,15 +6,15 @@
 
 ## 2. Seams (land columns, |top step| across an edge)
 
-- zone 6: noord: 1024 land, max 0, >2: 0, mean 0.00; zuid: 987 land, max 0, >2: 0, mean 0.00; west: 219 land, max 0, >2: 0, mean 0.00; oost: 768 land, max 1, >2: 0, mean 0.00
+- zone 6: noord: 1024 land, max 0, >2: 0, mean 0.00; zuid: 988 land, max 0, >2: 0, mean 0.00; west: 198 land, max 0, >2: 0, mean 0.00; oost: 768 land, max 1, >2: 0, mean 0.00
 - zone 7: noord: 425 land, max 0, >2: 0, mean 0.00; zuid: 941 land, max 0, >2: 0, mean 0.00; west: 832 land, max 0, >2: 0, mean 0.00; oost: 896 land, max 1, >2: 0, mean 0.01
-- every tile edge (land): steps > 2: 4309 of 306124 (inside tiles: 2.05 % of the x-steps are > 2)
+- every tile edge (land): steps > 2: 4342 of 306157 (inside tiles: 2.06 % of the x-steps are > 2)
 
 ## 2b. Exposed hollows across tile edges (a hollow column side facing open air: the 'look into the abyss' seam)
 
 - columns without any ground (and no water) along the zone-box edges: **0**
 - zone box <-> mainland: **5** edge cells with a hole of >= 2 blocks; worst: 14 at (3263, -744) tops 49/64, 14 at (3263, -745) tops 49/64, 14 at (3263, -746) tops 49/64, 9 at (3263, -743) tops 49/65, 9 at (3263, -747) tops 49/65
-- mainland <-> mainland: **42** edge cells with a hole of >= 2 blocks; worst: 60 at (5503, -3196) tops 120/59, 60 at (5503, -3197) tops 120/59, 18 at (6015, -2522) tops 79/60, 13 at (4890, -1537) tops 79/64, 12 at (4899, -1537) tops 79/65, 11 at (4927, -1538) tops 78/65, 11 at (4926, -1537) tops 77/65, 10 at (4925, -1537) tops 78/66, 10 at (4924, -1537) tops 78/66, 10 at (4923, -1537) tops 78/66, 10 at (4922, -1537) tops 78/66, 10 at (4921, -1537) tops 77/66
+- mainland <-> mainland: **46** edge cells with a hole of >= 2 blocks; worst: 60 at (5503, -3196) tops 120/59, 60 at (5503, -3197) tops 120/59, 18 at (6015, -2522) tops 79/60, 13 at (4890, -1537) tops 79/64, 12 at (4899, -1537) tops 79/65, 11 at (4927, -1538) tops 78/65, 11 at (4926, -1537) tops 77/65, 10 at (4925, -1537) tops 78/66, 10 at (4924, -1537) tops 78/66, 10 at (4923, -1537) tops 78/66, 10 at (4922, -1537) tops 78/66, 10 at (4921, -1537) tops 77/66
 - inside a zone (its own tiles): **1606** edge cells with a hole of >= 2 blocks; worst: 84 at (3839, -1959) tops 63/148, 81 at (3839, -1890) tops 148/66, 63 at (4031, -1828) tops 128/63, 63 at (4031, -1835) tops 128/63, 63 at (4031, -1836) tops 128/63, 57 at (4172, -2369) tops 63/121, 57 at (4168, -2369) tops 63/121, 54 at (4149, -705) tops 77/132, 54 at (4130, -705) tops 77/133, 47 at (3839, -1813) tops 63/111, 46 at (3967, -1893) tops 63/110, 46 at (3967, -1895) tops 63/110
 
 ## 3. Routes (roads, bridges, tunnels, pass)
