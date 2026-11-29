@@ -90,6 +90,25 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
 
     // ---- numbers (a cave boss: about 14 cave creatures of its level, a bit harder hitting) ---------------------------------------
 
+    /** 1.11.1 balansronde: the cave bosses of zones 2 and 3 x2 max Vads (from zone 4 they have [bazen] leven_vanaf_zone4). */
+    public static final double LEVEN_Z23 = 2.0;
+
+    private double grotLeven() {
+        int z = baasZone();
+        return z == 2 || z == 3 ? LEVEN_Z23 : 1;
+    }
+
+    @Override
+    protected double levenFactor(int level) {
+        return super.levenFactor(level) * grotLeven();
+    }
+
+    /** (the fight's mechanics stay sized as before, like with the zone factor) */
+    @Override
+    public double maxVadsZonderZone() {
+        return super.maxVadsZonderZone() / grotLeven();
+    }
+
     @Override
     protected double basisVads(int level) {
         return 40 * (1 + 0.3 * (level - 1)) * 14;
@@ -114,11 +133,21 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
      * and gives ~1.3 level in total (xp per minute a bit lower than before): zone 2 0.75 (15 x ~0.028 + the elite 0.13 + the boss
      * 0.75 x stap(25) = ~1.32 x stap(24)), zones 3-6 0.86 (15 / 55 + the elite 0.08 + 0.86 x ~1.1 = ~1.30). The Zwamgrot (zone 1,
      * not enlarged) stays at 0.50.
-     * <p>1.11 (user 2026-11-28, "nerf"): zones 5-7 0.50 for the first kill and {@link #HERHAAL_ZWAAR} for every later run (0.86 on
-     * every run was by far the most xp of any boss); zones 1-4 unchanged.
+     * <p>1.11 (user 2026-11-28, "nerf"): zones 5-7 0.50 for the first kill and a quarter for every later run; zones 1-4 unchanged.
+     * 1.11.1 (balansronde): a run takes ~3 minutes, not 15: later runs {@link #herhaalFactor}, so the newest cave always pays best.
      */
     public static double xpFactor(int zone) {
         return zone <= 1 || zone >= 5 ? 0.50 : zone == 2 ? 0.75 : 0.86;
+    }
+
+    /** 1.11.1: the boss's share of a level on a later run (zone 1 unchanged; zone 7's cave is the Kopermijn: {@code Boorkop}). */
+    public static double herhaalFactor(int zone) {
+        return switch (zone) {
+            case 2, 3 -> 0.60;
+            case 4 -> 0.55;
+            case 5 -> 0.45;
+            default -> 0.50;
+        };
     }
 
     @Nullable
@@ -347,17 +376,17 @@ public class GrotBaas extends VadsrijkBaas implements GeoEntity {
     }
 
     /**
-     * 1.10.3 (baas-xp): a dungeon boss keeps its run-designed xp (part of the ~0.8 level per run), first kill or not; 1.11: from zone 5
-     * on a later run gives less.
+     * 1.10.3 (baas-xp): a dungeon boss keeps its run-designed xp (part of the ~0.8 level per run); 1.11.1: a later run gives
+     * {@link #herhaalFactor}.
      */
     @Override
     public long baasXp(boolean eerste) {
         Kerker k = kerker();
-        if (eerste || k == null || k.zone() < 5) {
+        if (eerste || k == null || k.zone() < 2) {
             return xp();
         }
         int l = Math.max(1, Math.min(Levels.MAX - 1, mobLevel()));
-        return Math.max(1, Math.round(Levels.beloningXp(l) * HERHAAL_ZWAAR));
+        return Math.max(1, Math.round(Levels.beloningXp(l) * herhaalFactor(k.zone())));
     }
 
     // ---- GeckoLib ------------------------------------------------------------------------------------------------------------

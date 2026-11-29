@@ -26,8 +26,8 @@ import nl.juiced.guhs.gametest.GuhTest;
  * xp tally log line.
  * <ul>
  *   <li>{@code formule}: 1 up to 3 levels below, then -15 % per level, at least 10 %; the zone tops; quests count as their zone's top,
- *       a job advancement never brakes;</li>
- *   <li>{@code klasse39TegenMob28}: a real kill: class 39 vs a lv-28 Klodder gets 10 % of what a class-25 player gets of the same kill;
+ *       a job advancement never brakes; 1.11.1: creatures and bosses have their own, steeper brake ({@code vijandRem});</li>
+ *   <li>{@code klasse39TegenMob28}: a real kill: class 39 vs a lv-28 Klodder gets 5 % of what a class-25 player gets of the same kill;
  *       the popup shows once, then pauses; the tally counts what the brake held back;</li>
  *   <li>{@code lageKlasseVolleXp}: generic 39 with an active class of 10 vs a zone-1 mob (lv 8): full xp (generic AND class);</li>
  *   <li>{@code grensPlus3}: class 31 vs lv 28 full, 32 -> 85 %;</li>
@@ -63,6 +63,30 @@ public class VadsrijkXpRemGameTests {
         helper.succeed();
     }
 
+    /** 1.11.1: the creatures' brake: full up to 2 levels below you, then 70 / 45 / 25 / 15 / 8 % and 5 % from 8 levels on. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void vijandRem(GameTestHelper helper) {
+        double[] v = {1, 1, 1, 0.70, 0.45, 0.25, 0.15, 0.08, 0.05, 0.05};
+        for (int i = 0; i < v.length; i++) {
+            helper.assertTrue(Math.abs(Spelers.xpRemVijand(48 + i, 48) - v[i]) < 1e-9, "+" + i + ": " + v[i] + ", got " + Spelers.xpRemVijand(48 + i, 48));
+        }
+        helper.assertTrue(Spelers.xpRemVijand(40, 48) == 1 && Spelers.xpRemVijand(100, 1) == 0.05, "higher targets full, never below 5 %");
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        SpelerData d = Spelers.data(p);
+        try {
+            Spelers.zetLevel(p, 53);
+            long g = d.generiekXp;
+            Spelers.geefXpVijand(p, 1000, "test", 48);
+            helper.assertTrue(d.generiekXp - g == 250, "class 53 vs lv 48: a quarter, got " + (d.generiekXp - g));
+            g = d.generiekXp;
+            Spelers.geefXpDoel(p, 1000, "test", 48);
+            helper.assertTrue(d.generiekXp - g == 700, "a quest at the same distance keeps its own brake (70 %), got " + (d.generiekXp - g));
+            helper.succeed();
+        } finally {
+            Spelers.zetLevel(p, 1);
+        }
+    }
+
     static Klodders.Klodder klodder(GameTestHelper helper, int lv) {
         ServerLevel sl = helper.getLevel();
         BlockPos b = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -87,7 +111,7 @@ public class VadsrijkXpRemGameTests {
             klodder(helper, 28).verslagen(q);
             long dP = dp.generiekXp - gp, dK = dp.xp(dp.klasse) - kp, dQ = dq.generiekXp - gq;
             helper.assertTrue(dQ > 20, "class 25 vs lv 28: full xp " + dQ);
-            helper.assertTrue(Math.abs(dP - Math.round(dQ * 0.1)) <= 1, "class 39 vs lv 28: 10 % of " + dQ + ", got " + dP);
+            helper.assertTrue(Math.abs(dP - Math.max(1, Math.round(dQ * 0.05))) <= 1, "class 39 vs lv 28: 5 % of " + dQ + ", got " + dP);
             helper.assertTrue(Math.abs(dK - dP) <= 1, "the class gets the same braked amount: " + dK);
             // the popup: once, then a pause of 30 s
             helper.assertFalse(Spelers.meldRem(p, 5), "the kill already showed the popup: paused now");
@@ -159,7 +183,7 @@ public class VadsrijkXpRemGameTests {
             var ontvangers = Spelers.geefXpGroep(List.of(p, q), 1000, "mob", 18);
             helper.assertTrue(ontvangers.size() == 2, "both got the kill once: " + ontvangers.size());
             long dp = Spelers.data(p).generiekXp - gp, dq = Spelers.data(q).generiekXp - gq;
-            helper.assertTrue(dp == 100, "class 39 vs lv 18: 10 %, got " + dp);
+            helper.assertTrue(dp == 50, "class 39 vs lv 18: 5 %, got " + dp);
             helper.assertTrue(dq == 1000, "class 20 vs lv 18 (party mate at a lower class): full, got " + dq);
             helper.succeed();
         } finally {

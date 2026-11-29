@@ -30,6 +30,11 @@ public final class MobBalans {
         return Balans.mobLeven() * helling(level);
     }
 
+    /** 1.11.1 balansronde: the extra HP factor of zone 3-7 creatures (1 up to lv 30; see {@link Balans#mobLevenHoog}). */
+    public static double hoog(int level) {
+        return 1 + Balans.mobLevenHoog() * Math.max(0, level - Balans.MOB_LEVEN_HOOG_VANAF);
+    }
+
     /** 1102-balans: the real HP factor of bosses and boss helpers = the compensation x {@code [bazen] leven} (x1.25). */
     public static double baas(int level) {
         return compensatie(level) * Balans.bazenLeven();

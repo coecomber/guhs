@@ -424,6 +424,9 @@ public final class GrotKerker {
             }
             VadsrijkMob m = maak(sl, k, r, type, kamer, p.slot(), lv, p.elite(), af, p.elite() ? "grot:" + k.id() + "#elite" : "grot:" + k.id() + "#pak");
             if (m != null) {
+                if (k.zone() >= 2) {
+                    m.zetLevenExtra(LEVEN_PAK);   // 1.11.1: packs + elites (not the boss's helpers)
+                }
                 r.levend.put(p.slot(), m.getUUID());
                 r.gespawnd.put(p.slot(), nu);
             }
@@ -1069,6 +1072,9 @@ public final class GrotKerker {
     }
 
     // ---- 1.10.3: the sluis (a second gate, opened by the levers of the sluis room) --------------------------------------------
+
+    /** 1.11.1 balansronde: max Vads of the pack creatures and the elite of every cave from zone 2 on (zone 7's Kopermijn too). */
+    public static final double LEVEN_PAK = 1.5;
 
     /** Pack sizes of the 4 pack rooms of a big cave (solo). */
     static final int[] PAK_GROOT = {3, 4, 4, 4};

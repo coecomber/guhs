@@ -154,16 +154,16 @@ STAPPEN = {
     "zegenzanger": [
         ("Zegenzanger", "Blessing Singer", "La la la, en pats.", "La la la, and bonk.",
          "Strijdlied: jij doet 15 % meer schade, je groep binnen 10 blokken 8 % meer. In een gevecht raakt elke 2 s een liedpuls alle "
-         "vijanden binnen 6 blokken (50 % wapenschade).",
+         "vijanden binnen 6 blokken (75 % wapenschade).",
          "Battle Song: you do 15 % more damage, your group within 10 blocks 8 % more. In a fight a song pulse hits every foe within "
-         "6 blocks every 2 s (50 % weapon damage).",
+         "6 blocks every 2 s (75 % weapon damage).",
          "Strijdlied: aura + liedpuls", "Battle Song: aura + song pulse"),
         ("Koorvads", "Choir of Vads", "Iedereen zingt mee.", "Everybody sing along.",
          "Zangkring: je Vadsbron zingt mee: 6 s lang krijgt elke vijand erin elke seconde 40 % wapenschade.",
          "Song Circle: your Vads Spring sings along: for 6 s every foe inside takes 40 % weapon damage each second.",
          "Zangkring: Vadsbron doet schade", "Song Circle: Vads Spring hurts foes"),
         ("Vahoege Aartszanger", "Vahoege Archsinger", "Het slotakkoord van het rijk.", "The final chord of the realm.",
-         "Slotakkoord: Meteoorguh doet 30 % meer en geeft je groep 8 s Vahoeg (+20 % schade).",
+         "Slotakkoord: Meteoorguh doet 30 % meer en geeft je groep 12 s Vahoeg (+20 % schade).",
          "Final Chord: Meteor Guh does 30 % more and gives your group 8 s of Vahoeg (+20 % damage).",
          "Ult: Slotakkoord (groep +20 %)", "Ult: Final Chord (group +20 %)"),
     ],

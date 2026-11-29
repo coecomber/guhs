@@ -140,7 +140,7 @@ public abstract class VadsrijkMob extends Monster {
         this.entityData.set(ELITE, elite);
         this.affixen.clear();
         this.affixen.addAll(affixen);
-        double max = vadsOp(level) * (elite ? 2.5 : 1);
+        double max = vadsOp(level) * (elite ? 2.5 : 1) * levenExtra;
         this.entityData.set(MAX_VADS, (float) max);
         this.entityData.set(VADS, (float) max);
         if (affixen.contains(Affix.SNEL) && getAttribute(Attributes.MOVEMENT_SPEED) != null) {
@@ -164,7 +164,29 @@ public abstract class VadsrijkMob extends Monster {
      * compensation for the flatter main stat ({@link MobBalans#compensatie}), so boss fights last as long as in 1.10.0.
      */
     protected double levenFactor(int level) {
-        return lootTabel() != null ? MobBalans.leven(level) : MobBalans.baas(level);   // 1102: bosses/helpers x [bazen] leven, never [mobs] leven
+        return lootTabel() != null ? MobBalans.leven(level) * (hogeZone() ? MobBalans.hoog(level) : 1)
+                : MobBalans.baas(level);   // 1102: bosses/helpers x [bazen] leven, never [mobs] leven; 1.11.1: zones 3-7 x MobBalans.hoog
+    }
+
+    /** 1.11.1: a creature of zones 3-7 (more max Vads above lv 30, {@link MobBalans#hoog}); zones 1-2 are untouched. */
+    protected boolean hogeZone() {
+        return false;
+    }
+
+    /** 1.11.1: an extra max-Vads factor of this one creature (cave packs + elites x1.5); saved with it. */
+    private double levenExtra = 1;
+
+    /** Sets {@link #levenExtra} and fills the Vads (call right after {@link #stelIn}). */
+    public void zetLevenExtra(double f) {
+        double was = levenExtra;
+        levenExtra = Math.max(0.1, f);
+        zetMaxVads(maxVads() / was * levenExtra, false);
+        entityData.set(VADS, entityData.get(MAX_VADS));
+        naamplaatje();
+    }
+
+    public double levenExtra() {
+        return levenExtra;
     }
 
     public int mobLevel() {
@@ -514,6 +536,9 @@ public abstract class VadsrijkMob extends Monster {
         out.putBoolean("vr_ontvadst", ontvadst());
         out.putFloat("vr_vads", (float) vads());
         out.putFloat("vr_max", (float) maxVads());   // balans-bazen: so a balance change keeps the HP fraction on load
+        if (levenExtra != 1) {
+            out.putDouble("vr_extra", levenExtra);   // 1.11.1
+        }
         out.putString("vr_spawner", spawner);
         out.putString("vr_affixen", String.join(",", affixen.stream().map(Enum::name).toList()));
     }
@@ -534,6 +559,7 @@ public abstract class VadsrijkMob extends Monster {
                 }
             }
         }
+        levenExtra = in.getDoubleOr("vr_extra", 1);   // 1.11.1 (before stelIn)
         stelIn(lvl, Element.values()[Math.max(0, Math.min(Element.values().length - 1, el))], el2, af);
         zetOntvadst(in.getBooleanOr("vr_ontvadst", true));
         float max = in.getFloatOr("vr_max", -1f), v = in.getFloatOr("vr_vads", (float) maxVads());

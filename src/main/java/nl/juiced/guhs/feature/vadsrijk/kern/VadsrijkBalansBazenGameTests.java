@@ -43,7 +43,10 @@ public class VadsrijkBalansBazenGameTests {
         return b;
     }
 
-    /** The zone-4 cave boss gets exactly 5x the Vads of the zone-3 one at the same level (same HP formula); the knob is live. */
+    /**
+     * The zone-4 cave boss gets exactly 2.5x the Vads of the zone-3 one at the same level (same HP formula: x5 from zone 4, 1.11.1: x2 in
+     * zones 2 and 3); the knob is live.
+     */
     @GuhTest(template = "empty", batch = BATCH)
     public static void zone4BaasVijfKeerLeven(GameTestHelper helper) {
         KlasseBalans.standaardAlles();
@@ -53,8 +56,8 @@ public class VadsrijkBalansBazenGameTests {
                     "default: x5 from zone 4, x1 below");
             GrotBaas koraal = baas(sl, GrotBazen.KORAALGROT.get(), 50), wortel = baas(sl, GrotBazen.WORTELGROT.get(), 50);
             helper.assertTrue(koraal.baasZone() == 4 && wortel.baasZone() == 3, "cave zones: " + koraal.baasZone() + " / " + wortel.baasZone());
-            helper.assertTrue(Math.abs(koraal.maxVads() / wortel.maxVads() - 5.0) < 1e-4, "zone 4 = 5x zone 3 at lv 50: " + koraal.maxVads() + " vs " + wortel.maxVads());
-            helper.assertTrue(Math.abs(koraal.maxVadsZonderZone() - wortel.maxVads()) < 0.5 && wortel.maxVadsZonderZone() == wortel.maxVads(),
+            helper.assertTrue(Math.abs(koraal.maxVads() / wortel.maxVads() - 2.5) < 1e-4, "zone 4 = 5x, zone 3 = 2x at lv 50: " + koraal.maxVads() + " vs " + wortel.maxVads());
+            helper.assertTrue(Math.abs(koraal.maxVadsZonderZone() - wortel.maxVads() / 2) < 0.5 && Math.abs(wortel.maxVadsZonderZone() - wortel.maxVads() / 2) < 0.5,
                     "maxVadsZonderZone drops only the zone factor");
             // a zone-4 dungeon boss: its own formula x the boss factor x 5
             Vliegervanger v = baas(sl, Z4BazenRegistry.VLIEGERVANGER.get(), 56);
@@ -68,7 +71,7 @@ public class VadsrijkBalansBazenGameTests {
             // live knob
             KlasseBalans.zet(KlasseBalans.BAZEN, "leven_vanaf_zone4", 1.0, false);
             koraal.stelIn(50, null, false, Set.of());
-            helper.assertTrue(Math.abs(koraal.maxVads() - wortel.maxVads()) < 0.5, "leven_vanaf_zone4 1.0: as before: " + koraal.maxVads());
+            helper.assertTrue(Math.abs(koraal.maxVads() - wortel.maxVads() / 2) < 0.5, "leven_vanaf_zone4 1.0: as before: " + koraal.maxVads());
             koraal.discard();
             wortel.discard();
             v.discard();
@@ -117,16 +120,18 @@ public class VadsrijkBalansBazenGameTests {
         }
     }
 
-    /** Config versie 6 (live) -> 7: nothing moves, the new keys get written; versie 7 is left alone. */
+    /** Config versie 6 / 7 (live) -> 8 (1.11.1): nothing moves, the new keys get written; versie 8 is left alone. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void configVersie7(GameTestHelper helper) {
         try {
             String r = KlasseBalans.testMigreer(Map.of("schade", 2.028, "leven", 1.75, "versie", 6.0));
-            helper.assertTrue(r != null && r.contains("leven_vanaf_zone4") && KlasseBalans.get(KlasseBalans.MOBS, "versie") == 7, "6 -> 7: " + r);
+            helper.assertTrue(r != null && r.contains("leven_vanaf_zone4") && r.contains("leven_hoog=0.03") && KlasseBalans.get(KlasseBalans.MOBS, "versie") == 8, "6 -> 8: " + r);
             helper.assertTrue(KlasseBalans.toon().stream().anyMatch(t -> t.equals("[bazen] leven=3.74 schade=1.40 leven_vanaf_zone4=5.00 enrage_vanaf_zone4=2.00"))
                     && KlasseBalans.toon().stream().anyMatch(t -> t.startsWith("[gevecht] ") && t.endsWith("ster_schade=0.25")), "balans toon: " + KlasseBalans.toon());
             r = KlasseBalans.testMigreer(Map.of("schade", 2.028, "leven", 1.75, "versie", 7.0));
-            helper.assertTrue(r == null, "versie 7: nothing to do: " + r);
+            helper.assertTrue(r != null && !r.contains("leven_vanaf_zone4") && Balans.mobLevenHoog() == 0.03, "7 -> 8: only the new key: " + r);
+            r = KlasseBalans.testMigreer(Map.of("schade", 2.028, "leven", 1.75, "leven_hoog", 0.05, "versie", 8.0));
+            helper.assertTrue(r == null && Balans.mobLevenHoog() == 0.05, "versie 8: nothing to do: " + r);
             helper.succeed();
         } finally {
             KlasseBalans.standaardAlles();

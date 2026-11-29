@@ -49,7 +49,7 @@ import nl.juiced.guhs.feature.verhaal.Praat;
  *   <li>the safety net ({@link #tik}): whoever still ends up in a closed zone (walking, swimming, elytra, ender pearl, a story
  *       teleport, a login) is pushed back, or put back on his last open spot (De Haven when there is none);</li>
  *   <li>the soft cap ({@link #plafond}): while the next zone is closed the level stops at that zone's entry level; extra xp is
- *       banked (at most {@link #BANK_LEVELS} levels' worth) and paid out as a +100 % bonus on later xp once the gate is raised.</li>
+ *       banked (at most {@link #BANK_LEVELS} levels' worth) and paid out as a +50 % bonus on later xp once the gate is raised.</li>
  * </ul>
  * Ops (permission 2), creative and spectator bypass everything (testing). Raising the gate needs nothing else: quest states never
  * change while a zone is closed, so players simply continue.
@@ -59,6 +59,8 @@ public final class ZonePoort {
     }
 
     public static final String K = "vadsrijk.zonepoort.";
+    /** 1.11.1 (balansronde): the bank pays this share extra on later xp (was 1.0: +100 %). */
+    public static final double BANK_UIT = 0.5;
     /** The bank holds at most this many levels' worth of xp above the soft cap. */
     public static final int BANK_LEVELS = 3;
     /** The level each zone hands you over at (the next zone's entry level). */
@@ -575,7 +577,7 @@ public final class ZonePoort {
     /**
      * Called from Spelers.geefXp for one gain of {@code n} xp (after the bonuses) to the generic level ({@code klasse} null) or to a
      * class: returns how much really goes on. Under the soft cap the rest is banked; without a cap the bank pays out up to
-     * {@code n} extra (a +100 % bonus until it is empty).
+     * half of {@code n} extra (a +50 % bonus until it is empty).
      */
     public static long knip(ServerPlayer p, SpelerData d, long n, @Nullable String klasse) {
         if (n <= 0) {
@@ -589,7 +591,7 @@ public final class ZonePoort {
             if (pot <= 0) {
                 return n;
             }
-            long extra = Math.min(pot, n);
+            long extra = Math.min(pot, Math.max(1, Math.round(n * BANK_UIT)));
             b.putLong(sleutel, pot - extra);
             return n + extra;
         }

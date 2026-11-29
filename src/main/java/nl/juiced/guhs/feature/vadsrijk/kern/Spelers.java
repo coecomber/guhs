@@ -445,6 +445,30 @@ public final class Spelers {
     }
 
     // ---- 1.10.4: xp brake against much lower targets ----------------------------------------------------------------------------
+    // 1.11.1: two brakes. Quests, exploration, bounties (geefXpDoel): the 1.10.4 one below. Creatures, bosses and caves
+    // (geefXpVijand / geefXpGroep): the steeper REM_VIJAND.
+    /** 1.11.1: the share of the xp of a creature/boss by how many levels it is below you (0..7); 8 or more: {@link #REM_VIJAND_MIN}. */
+    static final double[] REM_VIJAND = {1, 1, 1, 0.70, 0.45, 0.25, 0.15, 0.08};
+    public static final double REM_VIJAND_MIN = 0.05;
+
+    /** 1.11.1: the brake factor for creatures, bosses and caves (pure, tests): full up to 2 levels below you. */
+    public static double xpRemVijand(int jouwLevel, int doelLevel) {
+        int onder = jouwLevel - doelLevel;
+        return onder < 0 ? 1.0 : onder < REM_VIJAND.length ? REM_VIJAND[onder] : REM_VIJAND_MIN;
+    }
+
+    /** The level the brake compares with: the class that gets the xp ({@link #xpKlasse}), NOT the generic level. */
+    private static int remLevelVan(ServerPlayer p) {
+        String k = xpKlasse(p);
+        SpelerData d = data(p);
+        return k != null && Klassen.van(k) != null ? d.level(k) : d.klasseLevel();
+    }
+
+    /** 1.11.1: {@link #geefXpDoel} for a defeated creature or boss ({@link #xpRemVijand}). {@code doelLevel} 0 = no brake. */
+    public static long geefXpVijand(ServerPlayer p, long n, String bron, int doelLevel) {
+        return geefGeremd(p, n, bron, doelLevel <= 0 ? 1.0 : xpRemVijand(remLevelVan(p), doelLevel));
+    }
+
     /** More than this many levels below you: less xp. */
     public static final int REM_MARGE = 3;
     /** Per level beyond {@link #REM_MARGE}: this much less, never below {@link #REM_MIN}. */
@@ -468,18 +492,18 @@ public final class Spelers {
         if (doelLevel <= 0) {
             return 1.0;
         }
-        String k = xpKlasse(p);
-        SpelerData d = data(p);
-        int lv = k != null && Klassen.van(k) != null ? d.level(k) : d.klasseLevel();
-        return xpRem(lv, doelLevel);
+        return xpRem(remLevelVan(p), doelLevel);
     }
 
-    /** Xp from a target of {@code doelLevel} (a mob, a boss, a quest's zone): the brake per receiving player, then {@link #geefXp}. */
+    /** Xp from a target of {@code doelLevel} (a quest's zone, a bounty): the brake per receiving player, then {@link #geefXp}. */
     public static long geefXpDoel(ServerPlayer p, long n, String bron, int doelLevel) {
+        return geefGeremd(p, n, bron, xpRem(p, doelLevel));
+    }
+
+    private static long geefGeremd(ServerPlayer p, long n, String bron, double f) {
         if (n <= 0) {
             return 0;
         }
-        double f = xpRem(p, doelLevel);
         long m = f < 1 ? Math.max(1, Math.round(n * f)) : n;
         long gekregen = geefXp(p, m, bron);
         if (f < 1) {
@@ -606,7 +630,7 @@ public final class Spelers {
             ontvangers.addAll(Partijen.ledenInBuurt(h, 48));
         }
         for (ServerPlayer l : ontvangers) {
-            geefXpDoel(l, n, bron, doelLevel);
+            geefXpVijand(l, n, bron, doelLevel);   // 1.11.1: the creatures' brake
         }
         return ontvangers;
     }

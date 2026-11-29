@@ -5,6 +5,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -36,8 +37,40 @@ public final class Vaardigheden {
     private Vaardigheden() {
     }
 
+    /**
+     * 1.11.1 (balansronde): how often an ultimate may be used at most, on top of its charge (the charge fills in seconds): the pure
+     * damage ults once per 45 s, the Knuffelridder's Vahoege Plof (heal + stun for the group) once per 25 s. Cooldownreductie does
+     * not count for an ult.
+     */
+    public static final int ULT_SCHADE_TICKS = 20 * 45, ULT_STEUN_TICKS = 20 * 25;
+    /** {@code SpelerData.extra} compound: ult id -> epoch ms it is ready (the normal cooldowns are not saved; this one survives a relog). */
+    private static final String ULT_KLAAR = "ult_klaar";
+
+    /** Ticks until this skill is ready for this player (0 = ready). */
+    public static long rest(ServerPlayer p, Vaardigheid v) {
+        SpelerData d = Spelers.data(p);
+        Long klaar = d.klaarOp.get(v.id());
+        if (klaar == null && v.ult()) {   // (after a relog / character switch)
+            CompoundTag t = d.extra.get(ULT_KLAAR);
+            long ms = t == null ? 0 : t.getLongOr(v.id(), 0L) - System.currentTimeMillis();
+            if (ms <= 0 || ms > cooldown(p, v) * 50L + 1000) {
+                return 0;
+            }
+            klaar = p.level().getGameTime() + ms / 50;
+            d.klaarOp.put(v.id(), klaar);
+        }
+        return klaar == null ? 0 : Math.max(0, klaar - p.level().getGameTime());
+    }
+
+    /** Every cooldown away (dev, tests). */
+    public static void wisCooldowns(ServerPlayer p) {
+        SpelerData d = Spelers.data(p);
+        d.klaarOp.clear();
+        d.extra.remove(ULT_KLAAR);
+    }
+
     public static int cooldown(ServerPlayer p, Vaardigheid v) {
-        double cdr = Math.min(50, Spelers.stats(p).get(Stat.COOLDOWNREDUCTIE));
+        double cdr = v.ult() ? 0 : Math.min(Balans.CDR_MAX, Spelers.stats(p).get(Stat.COOLDOWNREDUCTIE));
         double t = v.cooldownTicks() * (1 - cdr / 100.0);
         for (var f : COOLDOWN_MOD) {
             Float m = f.apply(p, v);
@@ -81,7 +114,7 @@ public final class Vaardigheden {
         Vaardigheid v = vs.get(slot);
         SpelerData d = Spelers.data(p);
         long nu = p.level().getGameTime();
-        if (d.klaarOp.getOrDefault(v.id(), 0L) > nu) {
+        if (rest(p, v) > 0) {
             nee(p, "vadsrijk.kern.skill.cooldown");
             return false;
         }
@@ -103,7 +136,11 @@ public final class Vaardigheden {
         } else {
             d.energie = Spelers.energie(p) - energie(p, v);
         }
-        d.klaarOp.put(v.id(), nu + cooldown(p, v));
+        int cd = cooldown(p, v);
+        d.klaarOp.put(v.id(), nu + cd);
+        if (v.ult()) {
+            d.extra(ULT_KLAAR).putLong(v.id(), System.currentTimeMillis() + cd * 50L);
+        }
         NA_GEBRUIK.forEach(f -> f.accept(p, v));   // z3-systemen
         blokInZicht(p);
         Tips.toon(p, "vadsrijk.kern.tip.skill");

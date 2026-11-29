@@ -69,6 +69,28 @@ public final class Balans {
      */
     public static final double STER_SCHADE_STANDAARD = 0.25, STER_SCHADE_OUD = 0.55;
 
+    /**
+     * 1.11.1 balansronde, {@code [mobs] leven_hoog}: creatures of zones 3-7 (field, elites, leaders, cave packs; no bosses or boss
+     * helpers) get x(1 + this x (level - {@link #MOB_LEVEN_HOOG_VANAF})) max Vads above that level: player damage grows much faster
+     * than the creatures' linear Vads (x1.45 at lv 45, x1.9 at 60, x2.2 at 70).
+     */
+    public static final double MOB_LEVEN_HOOG_STANDAARD = 0.03;
+    public static final int MOB_LEVEN_HOOG_VANAF = 30;
+    private static volatile double mobLevenHoog = MOB_LEVEN_HOOG_STANDAARD;
+
+    /** The extra HP per level above {@link #MOB_LEVEN_HOOG_VANAF}. */
+    public static double mobLevenHoog() {
+        return mobLevenHoog;
+    }
+
+    /** From KlasseBalans ([mobs] leven_hoog), clamped to 0..1. */
+    public static void zetMobLevenHoog(double v) {
+        mobLevenHoog = Math.max(0, Math.min(1, v));
+    }
+
+    /** 1.11.1: Cooldownreductie counts up to this (was 50); the ultimate skill never gets any ({@link Vaardigheden#cooldown}). */
+    public static final double CDR_MAX = 35;
+
     private static volatile double hoofdRendement = HOOFD_RENDEMENT_STANDAARD;
     private static volatile double kritiekschadeRendement = PROCENT_RENDEMENT_STANDAARD;
     private static volatile double elementschadeRendement = PROCENT_RENDEMENT_STANDAARD;
@@ -131,6 +153,7 @@ public final class Balans {
         s.zet(Stat.ELEMENTSCHADE, rendement(s.get(Stat.ELEMENTSCHADE), klasseBasis.get(Stat.ELEMENTSCHADE), elementschadeRendement));
         s.zet(Stat.AANVALSSNELHEID, rendement(s.get(Stat.AANVALSSNELHEID), klasseBasis.get(Stat.AANVALSSNELHEID), aanvalssnelheidRendement));
         s.zet(Stat.KRITIEK, Math.min(kritiekMax, s.get(Stat.KRITIEK)));
+        s.zet(Stat.COOLDOWNREDUCTIE, Math.min(CDR_MAX, s.get(Stat.COOLDOWNREDUCTIE)));   // 1.11.1: the character screen shows what counts
     }
 
     private static volatile double mobSchade = MOB_SCHADE_STANDAARD;

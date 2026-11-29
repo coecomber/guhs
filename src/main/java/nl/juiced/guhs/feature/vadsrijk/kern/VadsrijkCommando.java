@@ -86,7 +86,7 @@ public final class VadsrijkCommando {
             d.vads = Spelers.maxVads(p);
             d.energie = Spelers.maxEnergie(p);
             d.ultLading = 100;
-            d.klaarOp.clear();
+            Vaardigheden.wisCooldowns(p);
             Statussen.wisAlles(p);
             Spelers.sync(p);
             return 1;

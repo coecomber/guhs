@@ -431,6 +431,7 @@ public final class Kopermijn implements Dungeon {
             String slot = "s" + s + "_" + i;
             VadsrijkMob m = Z7Mobs.zet(sl, g.naam(), p, g.lv(), g.elite(), af, "grot:" + MIJN + (g.elite() ? "#elite" : "#golf"), RUN_TAG, runTag());
             if (m != null) {
+                m.zetLevenExtra(nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotKerker.LEVEN_PAK);   // 1.11.1: like the other caves
                 Dubbel.merk(m, "z7grot:" + slot);
                 LEVEND.put(slot, m.getUUID());
                 nl.juiced.guhs.feature.vadsrijk.zone6.wezens.Z6Vfx.zand(sl, m.position(), 1.0);

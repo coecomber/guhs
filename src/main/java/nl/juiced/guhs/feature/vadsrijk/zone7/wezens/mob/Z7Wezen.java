@@ -64,6 +64,12 @@ public abstract class Z7Wezen extends RijkWezen {
         }
     }
 
+    /** 1.11.1 balansronde: zones 3-7 get more max Vads above lv 30. */
+    @Override
+    protected boolean hogeZone() {
+        return true;
+    }
+
     public abstract String naam();
 
     protected abstract double hpBasis();

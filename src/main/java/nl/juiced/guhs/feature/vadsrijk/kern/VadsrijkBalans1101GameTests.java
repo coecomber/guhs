@@ -126,7 +126,7 @@ public class VadsrijkBalans1101GameTests {
                     && Math.abs(KlasseBalans.get(KlasseBalans.MOBS, "leven") - 1.75) < 1e-9 && KlasseBalans.get(KlasseBalans.MOBS, "versie") == KlasseBalans.MOBS_VERSIE
                     && Math.abs(KlasseBalans.get(KlasseBalans.BAZEN, "leven") - 3.74) < 1e-9 && Math.abs(KlasseBalans.get(KlasseBalans.BAZEN, "schade") - 1.4) < 1e-9,
                     "1.10.1 defaults -> 2.028 / 1.75 / versie 3 + [bazen] 1.25 / 1.2: " + r);
-            helper.assertTrue(KlasseBalans.toon().stream().anyMatch(t -> t.equals("[mobs] schade=2.03 leven=1.75 versie=7.00"))
+            helper.assertTrue(KlasseBalans.toon().stream().anyMatch(t -> t.equals("[mobs] schade=2.03 leven=1.75 leven_hoog=0.03 versie=8.00"))
                     && KlasseBalans.toon().stream().anyMatch(t -> t.startsWith("[bazen] leven=3.74 schade=1.40")), "balans toon: " + KlasseBalans.toon());
             r = KlasseBalans.testMigreer(Map.of("schade", 1.5, "leven", 1.2, "versie", 2.0));
             helper.assertTrue(r != null && Math.abs(Balans.mobSchade() - 1.5) < 1e-9 && Math.abs(Balans.mobLeven() - 1.2) < 1e-9
@@ -278,18 +278,23 @@ public class VadsrijkBalans1101GameTests {
     }
 
     /**
-     * 1.11 (user 2026-11-28): cave bosses of zones 5-7 and the raid END bosses of zones 6-7 pay half a level first and a quarter later;
-     * the other raid bosses a quarter and a tenth. Zone 4's cave keeps its 0.86 on every run.
+     * 1.11.1 (balansronde): a later cave run pays 0.60 (zones 2-3) / 0.55 / 0.45 / 0.50 of a level and the Kopermijn 0.60 (also the
+     * first time); the raid END bosses of zones 6-7 half a level every time, the other raid bosses a quarter and a fifth.
      */
     @GuhTest(template = "empty", batch = BATCH)
     public static void baasXpGrottenEnRaids(GameTestHelper helper) {
         Object[][] rijen = {
-                {"vr_z7_baas_boorkop", 68, 0.5, 0.25}, {"vr_z7_baas_wijsneus", 70, 0.5, 0.25}, {"vr_z7_baas_omroep", 70, 0.25, 0.10},
-                {"vr_z7_baas_posterwand", 70, 0.25, 0.10}, {"vr_z7_baas_grote_demper", 68, 0.35, 0.10}};
+                {"vr_z7_baas_boorkop", 68, 0.6, 0.6}, {"vr_z7_baas_wijsneus", 70, 0.5, 0.5}, {"vr_z7_baas_omroep", 70, 0.25, 0.20},
+                {"vr_z7_baas_posterwand", 70, 0.25, 0.20}, {"vr_z7_baas_grote_demper", 68, 0.35, 0.10}};
         for (Object[] r : rijen) {
             bossXp(helper, (String) r[0], (int) r[1], (double) r[2], (double) r[3]);
         }
-        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.WOLKENGROT.get(), 60, 0.5, 0.25);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.ZWAMGROT.get(), 14, 0.5, 0.5);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.KRISTALGROT.get(), 25, 0.75, 0.60);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.WORTELGROT.get(), 48, 0.86, 0.60);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.KORAALGROT.get(), 56, 0.86, 0.55);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.WOLKENGROT.get(), 60, 0.5, 0.45);
+        bossXp(helper, nl.juiced.guhs.feature.vadsrijk.grotkerker.GrotBazen.ZOUTGROT.get(), 67, 0.5, 0.50);
         helper.succeed();
     }
 

@@ -55,20 +55,21 @@ public final class SpecBalans {
     /** Schemerwijze (step 3, Advancement4): the fire field (6 x 30 %) after Meteoorguh; +8 % element damage. */
     public static final double VUURVELD = 6 * 0.3, STERREN_ELEMENT3 = 8;
     // ---- Zegenzanger -----------------------------------------------------------------------------------------------------------
-    /** Strijdlied (step 1): you +15 % damage, your party within {@link #LIED_STRAAL} +8 %; a song pulse every 2 s: 50 % in 6 blocks. */
-    public static final double LIED_ZELF = 0.15, LIED_GROEP = 0.08, LIED_STRAAL = 10, PULS = 0.5, PULS_STRAAL = 6;
+    /** Strijdlied (step 1): you +15 % damage, your party within {@link #LIED_STRAAL} +8 %; a song pulse every 2 s: 75 % in 6 blocks
+     * (1.11.1, was 50 %: Drievuur does less to one target). */
+    public static final double LIED_ZELF = 0.15, LIED_GROEP = 0.08, LIED_STRAAL = 10, PULS = 0.75, PULS_STRAAL = 6;
     public static final int PULS_TICKS = 40;
     /** Zangkring (step 2): for 6 s after Vadsbron, foes in it take 40 % a second. */
     public static final double ZANGKRING = 0.4;
     public static final int ZANGKRING_SEC = 6, VADSBRON_CD_SEC = 14;
     /** Slotakkoord (step 3): Meteoorguh +30 % and your party 8 s Vahoeg (+20 %). */
     public static final double SLOTAKKOORD = 0.3, SLOT_VAHOEG = 0.2;
-    public static final int SLOT_TICKS = 160;
+    public static final int SLOT_TICKS = 240;   // 1.11.1: 8 -> 12 s (the ult comes once per 45 s)
     /** The tree keystone Slotlied: the song +5 % and the pulse 2 blocks further. */
     public static final double SLOTLIED = 0.05;
 
-    /** The model: one ult per this many seconds. */
-    static final double ULT_PER = 60;
+    /** The model: one ult per this many seconds (1.11.1: the real limit, {@code Vaardigheden.ULT_SCHADE_TICKS}). */
+    static final double ULT_PER = 45;
 
     private SpecBalans() {
     }
