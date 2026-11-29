@@ -12,9 +12,11 @@ import java.util.List;
  * message, the mist wall, the fog and the tests all read this one list.
  * <p>The nevel only trims the mainland's free area ({@link VastelandVorm#vrij}): the zone areas of {@link Barrieres#VRIJ} stay
  * free whatever this list says (live zone 6 never changes) and the open sea keeps its own barrier.
- * <p>Also here: <b>Het Verborgen Paradijs is closed</b> for survival players ({@link #PARADIJS_OPEN}): {@link #DIEPTE} blocks past
- * the ring's outer cliff (inside the two tunnels and on the north-east pass) the friendly push-back starts, so the entrances
- * themselves (the waterfall curtain, the tunnel mouths, the start of the goat path) stay visitable.
+ * <p>Also here: <b>Het Piep Paradijs</b> (the basin inside the mountain ring) is OPEN since 1.12 ({@link #PARADIJS_OPEN}): whoever
+ * finds the hidden west tunnel may walk in, no level and no quest needed. The closed state stays ({@link #paradijsOpen} = false,
+ * {@code /guhs vadsrijk indeling paradijs dicht}, tests): {@link #DIEPTE} blocks past the ring's outer cliff the friendly push-back
+ * starts, so the entrances themselves stay visitable. The other two entrances (south tunnel, north-east pass) lie in the nevel: from
+ * the inside they end halfway.
  * <p>Exempt (as every barrier): creative/spectator, scenes, airship passengers ({@link Barrieres#vrijgesteld}); here also ops
  * ({@link #opsVrij}, like the zone gate).
  */
@@ -24,8 +26,8 @@ public final class GrauweNevel {
 
     /** The margin (blocks) round a zone's free area before the nevel starts. */
     public static final double MARGE = 48;
-    /** THE switch: Het Verborgen Paradijs open for survival players? (Ronde 19: closed for now. true = open, nothing else.) */
-    public static final boolean PARADIJS_OPEN = false;
+    /** THE switch: Het Piep Paradijs open for survival players? (Piep-leven: open. false = closed again, nothing else.) */
+    public static final boolean PARADIJS_OPEN = true;
     /** How far past the ring's outer cliff edge (blocks) the closed paradise starts pushing back. */
     public static final double DIEPTE = 20;
 
@@ -91,8 +93,8 @@ public final class GrauweNevel {
     }
 
     /**
-     * Het Verborgen Paradijs: the basin up to halfway into the ring (the ring's cliffs are the wall there, not the mist). Part of
-     * the playable world only once it is open ({@link #paradijsOpen}): until then whoever is pushed out goes back west.
+     * Het Piep Paradijs: the basin up to halfway into the ring (the ring's cliffs are the wall there, not the mist). Part of
+     * the playable world only while it is open ({@link #paradijsOpen}): else whoever is pushed out goes back west.
      */
     public record Kom(String id) implements Gebied {
         @Override
@@ -171,7 +173,7 @@ public final class GrauweNevel {
         // meadow, the lookout tower, the overturned cart; east up to the paradise ring's cliffs (the mountains are the wall there)
         l.add(veelhoek("niemandsland_6_7", 3136, -1000, 3136, -1720, 3520, -1720, 4000, -1720, 4470, -1690, 4560, -1560,
                 4560, -1250, 4470, -1150, 4330, -1080, 4330, -800, 3800, -800, 3800, -1000));
-        l.add(new Kom("paradijs"));                                                 // closed for now: PARADIJS_OPEN
+        l.add(new Kom("paradijs"));                                                 // PARADIJS_OPEN
         gang(l, "tunnel_w");                                                        // the west tunnel + its brook into the basin
         gang(l, "tunnel_w_beek");
         // the roads to the closed zones run on up to their first campfire (NIEMANDSLAND.md nl_kampvuur_*, travellers rest there)

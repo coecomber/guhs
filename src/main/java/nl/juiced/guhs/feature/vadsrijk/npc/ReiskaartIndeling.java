@@ -99,6 +99,9 @@ public final class ReiskaartIndeling {
     public record Naam(String gebied, int zone, int x, int z) {
     }
 
+    /** Piep-leven: the label (+ the map's little picture) of Het Piep Paradijs: only sent to players who found it ({@link Reiskaart#namen}). */
+    public static final Naam PARADIJS = new Naam("piep_paradijs", 8, 4950, -1380);
+
     public static final List<Naam> NAMEN = List.of(
             new Naam("klodderweide", 1, 380, 50),
             new Naam("sporenwoud", 1, -380, 120),

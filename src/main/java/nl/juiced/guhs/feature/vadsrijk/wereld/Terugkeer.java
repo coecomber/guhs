@@ -139,6 +139,11 @@ public final class Terugkeer {
                 return d;
             }
         }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.inParadijs(plek.getX() + 0.5, plek.getZ() + 0.5)) {
+            // Piep-leven: left from Het Piep Paradijs, but the spot is no good (or it is closed now): the picnic blanket on the
+            // Muisjesplein, else just outside the west tunnel (never all the way back on the camp's jetty)
+            return new Doel(nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.veilig(sl), 180f, "paradijs");
+        }
         // fallback: the arrival spot of the highest open zone up to the spot's own zone
         int z = Math.min(zone, ZonePoort.open());
         while (z > 0 && ZonePoort.dicht(p, z)) {

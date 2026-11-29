@@ -82,7 +82,7 @@ public final class QuestMotor {
                 return null;
             }
             NpcDef d = Npcs.van(naamKey.substring("vadsrijk.npc.naam.".length()));
-            return d == null ? null : Praat.guhPortret(NpcRegistry.GUH.get(), d.variant(), d.kleren(), d.gedrag() == NpcDef.Gedrag.ZITTEN);
+            return d == null ? null : Praat.guhPortret(Npcs.type(d.id()), d.variant(), d.kleren(), d.gedrag() == NpcDef.Gedrag.ZITTEN);
         });
     }
 

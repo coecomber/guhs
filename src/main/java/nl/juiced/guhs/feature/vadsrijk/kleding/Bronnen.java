@@ -75,7 +75,7 @@ public final class Bronnen {
                         return false;
                     }
                     for (Voltooiing.ZoneBoek z : zones) {
-                        if (!z.titelId().isEmpty() && procent(p, z.id(), boekCache) < 100) {   // (the no-man's-land pages never count, user 2026-11-28)
+                        if (!z.titelId().isEmpty() && !nl.juiced.guhs.feature.vadsrijk.voltooiing.BoekIndeling.ERNA.containsKey(z.id()) && procent(p, z.id(), boekCache) < 100) {   // (the no-man's-land pages and the hidden Piep Paradijs never count)
                             return false;
                         }
                     }

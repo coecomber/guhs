@@ -35,7 +35,8 @@ public class GrauweNevelGameTests {
     public static void nevelVorm(GameTestHelper helper) {
         try {
             herstel();
-            helper.assertTrue(!GrauweNevel.PARADIJS_OPEN, "Ronde 19: the paradise is closed for now");
+            helper.assertTrue(GrauweNevel.PARADIJS_OPEN && GrauweNevel.paradijsOpen, "Het Piep Paradijs is open");
+            GrauweNevel.paradijsOpen = false;   // (first its closed state)
             // free: the zones, the no-man's-land spots (BRIEF_RONDE3 targets), the coasts, the road ends, the tunnel mouth
             int[][] vrij = {{3730, -760}, {3840, -1828}, {3700, -1235}, {3880, -1390}, {3905, -1362}, {4000, -1428}, {3760, -1505},
                     {4150, -1300}, {4300, -1455}, {3800, -330}, {4200, -300}, {3420, -2200}, {4400, -702}, {4560, -1890}, {4500, -2460},
@@ -112,6 +113,7 @@ public class GrauweNevelGameTests {
             herstel();
             p.setGameMode(GameType.SURVIVAL);
             GrauweNevel.opsVrij = false;   // (whatever the mock's permissions)
+            GrauweNevel.paradijsOpen = false;   // (the closed state)
             // 1. near the edge east of the saffraan road end: pushed back west-ish, towards the last free spot
             p.snapTo(4680.5, 70, -588.5);
             helper.assertTrue("nevel".equals(Barrieres.soort(p.getX(), p.getY(), p.getZ(), false)), "in the nevel at the road's end");

@@ -439,6 +439,8 @@ class Bron:
             if not k.startswith("vadsrijk.npc.naam."):
                 continue
             nid = k[len("vadsrijk.npc.naam."):]
+            if nid.startswith("pp_"):   # Het Piep Paradijs: only on its own page (piepparadijs.py), behind spoilers
+                continue
             zone = self.zone_van_gebied(nid)
             if zone == "zone1":   # W-SITE: shared NPC kinds named after a later town (bond_bord_rozenkloof, kk_poort_saffraanpoort, ...)
                 for g in sorted(self._gebied_ids(), key=len, reverse=True):

@@ -126,6 +126,15 @@ public final class Voltooiing {
         }
     }
 
+    /** Piep-leven: pages a player only gets to see once he found the place (book id -> found?). */
+    public static final Map<String, java.util.function.Predicate<ServerPlayer>> VERBORGEN = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Is this page in the book of this player (a hidden place only once it was found)? */
+    public static boolean zichtbaar(ServerPlayer p, ZoneBoek z) {
+        java.util.function.Predicate<ServerPlayer> f = VERBORGEN.get(z.id());
+        return f == null || f.test(p);
+    }
+
     @Nullable
     public static ZoneBoek zone(String id) {
         return ZONES.get(id);
@@ -298,6 +307,9 @@ public final class Voltooiing {
         List<String> nieuw = new ArrayList<>();
         CompoundTag mp = map(p, "mijlpaal");
         for (ZoneBoek z : lijst) {
+            if (!zichtbaar(p, z)) {
+                continue;
+            }
             Telling t = tel(p, z);
             if (t.klaar() == 0) {
                 continue;
@@ -383,6 +395,9 @@ public final class Voltooiing {
         String hier = "";
         SpelerData sd = Spelers.data(p);
         for (ZoneBoek z : zones()) {
+            if (!zichtbaar(p, z)) {
+                continue;
+            }
             CompoundTag zt = new CompoundTag();
             zt.putString("id", z.id());
             zt.putString("naam", z.naamKey());
@@ -390,7 +405,7 @@ public final class Voltooiing {
             zt.putLong("beloning", z.beloning());
             zt.putBoolean("beloond", beloond(p, z.id()));
             int ouder = BoekIndeling.ouder(z.id());   // (a no-man's-land sub-page: closed with its zone, never asked for by the zone gate)
-            zt.putInt("eis", ouder > 0 ? 0 : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.boek());   // 1.10.2: the % the next zone needs (0 = none)
+            zt.putInt("eis", ouder > 0 || BoekIndeling.ERNA.containsKey(z.id()) ? 0 : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.boek());   // 1.10.2: the % the next zone needs (0 = none)
             int nr = BoekIndeling.nr(z.id());   // round 3: the zone list groups by number and greys out the zones still closed
             zt.putInt("nr", nr);
             int poort = Math.max(nr, ouder);
@@ -449,6 +464,9 @@ public final class Voltooiing {
             zt.putInt("k", k);
             zt.putInt("t", t);
             zl.add(zt);
+        }
+        if (hier.isEmpty() && nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.in(p)) {
+            hier = nl.juiced.guhs.feature.vadsrijk.piep.leven.PpBoek.ID;   // Piep-leven
         }
         if (hier.isEmpty() && nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk.in(p)
                 && nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.inGebied(p.getX(), p.getZ())

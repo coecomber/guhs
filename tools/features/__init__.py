@@ -328,6 +328,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_u_z6verhaal',
             'vadsrijk_u_z7verhaal',   # Z7-verhaal: zone 7 Vadswatt, the story (Java: feature/vadsrijk/zone7/verhaal)
             'vadsrijk_nl_leven',   # Z7-leven (round 3): life in no-man's-land between zone 6 and 7 (Java: feature/vadsrijk/niemandsland)
+            'vadsrijk_pp_leven',   # piep-leven: Het Piep Paradijs, residents + little quests + book page (Java: feature/vadsrijk/piep/leven)
             # U-Z6WEZENS: zone-6 creatures, bosses, dungeon, loot, the Bultguh (Java: feature/vadsrijk/zone6/{wezens,bultguh}); after
             # vadsrijk_t_rijdier (tack texture) and BEFORE vadsrijk_t_vfx (it merges the vfx_* anims into our vr_z6_baas_* files)
             'vadsrijk_u_z6wezens',

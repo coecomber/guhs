@@ -180,6 +180,7 @@ public final class QuestRobot {
     private void alles(int totZone) {
         npcTeksten();
         Questlog.wisAlles(p);
+        Questlog.zetVlag(p, nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.GEVONDEN, true);   // (the robot found Het Piep Paradijs: its quests too)
         p.getInventory().clearContent();
         Spelers.zetLevel(p, 1);
         nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, Math.min(6, totZone));   // 1.10.2 (see speel)
@@ -737,7 +738,7 @@ public final class QuestRobot {
         }
         RijkGuh g = invallers.get(id);
         if (g == null) {
-            g = NpcRegistry.GUH.get().create(p.level(), EntitySpawnReason.EVENT);
+            g = Npcs.type(id).create(p.level(), EntitySpawnReason.EVENT);
             if (g == null) {
                 vast(u, u.stap, "kon geen invaller voor NPC " + id + " maken");
                 return null;

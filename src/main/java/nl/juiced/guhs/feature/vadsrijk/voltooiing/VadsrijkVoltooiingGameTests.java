@@ -295,6 +295,8 @@ public class VadsrijkVoltooiingGameTests {
                 teksten(helper, new ZoneBoek(z.id() + "_dieren", z.naamKey(), "", 0, () -> List.of(c)));
             }
         }
+        Categorie piep = categorie(Voltooiing.zone(nl.juiced.guhs.feature.vadsrijk.piep.leven.PpBoek.ID), "huisdier");   // (Het Piep Paradijs' own page)
+        som += piep == null ? 0 : piep.dingen().size();
         helper.assertTrue(som == nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.alle().size(), "every pet on a page: " + som);
         helper.assertTrue(ids(Voltooiing.zone("zone4"), "huisdier").containsAll(List.of("huisdier_vliegertje", "huisdier_zeeslurfje")), "zone 4 pets");
         helper.assertTrue(ids(Voltooiing.zone("zone6"), "huisdier").containsAll(List.of("huisdier_bobbeltje", "huisdier_fennekje", "huisdier_sterrenguhtje",
