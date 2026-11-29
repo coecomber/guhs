@@ -490,7 +490,9 @@ def _bereken():
     schaal = np.clip(breed / 220.0, 0.5, 1)
     groen = np.where(din < 0.5 * breed, np.clip((88 * schaal + rafel * schaal - din) / 14.0, 0, 1), 0)      # (never over the crest)
     pl_hoogte = np.floor(rh + 0.5)
-    richel = ringm & (top < pl_hoogte - 0.5)
+    vol_hoog = ringm & (rwand >= rh - 1e-6)                        # up on the mountain itself: the plan's own (rounded) height
+    top = np.where(vol_hoog, pl_hoogte, top).astype(np.int32)
+    richel = ringm & ~vol_hoog
     bov = np.where(ringm, np.where((hs < groen) | richel, np.where(hs2 < 0.22, B["mos"], B["gras"]), B["plan"]), bov)
     # ---- the surface of the paths
     c1 = np.where(hs < 0.45, B["p1"], np.where(hs < 0.8, B["p2"], B["p3"]))
