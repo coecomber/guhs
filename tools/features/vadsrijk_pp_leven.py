@@ -604,7 +604,7 @@ def quests_json():
 
 def advancements():
     namen = [f"vr_{q['id']}" for q in QUESTS] + ["vr_pp_gevonden", "vr_pp_geheim"]
-    namen += [n for n in ("vr_pp_koortje", "vr_pp_questjes", "vr_pp_vriend") if n not in namen]
+    namen += [n for n in ("vr_pp_koortje", "vr_pp_questjes", "vr_pp_vriend", *FTB_WEZENS) if n not in namen]
     return {f"advancement/quest/{n}.json": {"criteria": {"done": {"trigger": "minecraft:impossible"}}} for n in namen}
 
 
@@ -613,7 +613,14 @@ def advancements():
 # ---------------------------------------------------------------------------------------------------------------------
 FTB_CHAPTER = "guhs_vadsrijk"
 FTB_PORTRAIT = "guh:bloesemguh"
-_FTB = ["vr_ftb_pp_gevonden", "vr_ftb_pp_questjes", "vr_ftb_pp_koortje", "vr_ftb_pp_vriend"]
+# the wezens slice's four (texts: FTB in vadsrijk_pp_wezens.py, predicates: PpWezens.FTB; granted by PpHaken.ftb)
+FTB_WEZENS = {
+    "vr_ftb_pp_album": ("Het Knuffelalbum", "Aai alle vriendjes die achter de bergen wonen (rechtsklik). Je &dVerkenningsboek&r (B) zegt waar ze wonen.", "minecraft:pink_tulip"),
+    "vr_ftb_pp_zeldzaam": ("Een zeldzaam vriendje", "Aai een gouden muisje, een regenboog-Blub of een baby-eenhoorntje. Die lopen er maar heel soms.", "minecraft:gold_nugget"),
+    "vr_ftb_pp_huisdieren": ("Paradijshuisdieren", "Verdien de vier huisdieren met de kleine questlijntjes daar.", "minecraft:lead"),
+    "vr_ftb_pp_rijdier": ("Bloemen achter je aan", "Verdien de Pluiseenhoorn: voor wie het hele Knuffelalbum vol heeft.", "minecraft:saddle"),
+}
+_FTB = ["vr_ftb_pp_gevonden", "vr_ftb_pp_questjes", "vr_ftb_pp_koortje", *FTB_WEZENS, "vr_ftb_pp_vriend"]
 FTB_SECTIES = [("vr_piepparadijs", "Achter de bergen", "guh:bloesemguh", _FTB)]
 FTB_DEPS = {k: ["vr_ftb_poort6"] for k in _FTB}
 FTB_VELDEN = {k: {"hide_dependency_lines": True, "hide_until_deps_complete": True} for k in _FTB}
@@ -632,6 +639,8 @@ def ftb(fq):
     q("vr_ftb_pp_koortje", "De maat van het koortje",
       "Dirigeer het Blub-koortje in de Zangkom. Eén keer is genoeg (maar het mag vaker). " + elk,
       "minecraft:note_block", [met(adv("vr_pp_koortje"), "Het koortje gedirigeerd")], rewards=())
+    for k, (titel, tekst, icoon) in FTB_WEZENS.items():
+        q(k, titel, tekst + " " + elk, icoon, [met(adv(k), titel)], rewards=())
     q("vr_ftb_pp_vriend", "Vriend van het Paradijs",
       "Maak de bladzijde van het Piep Paradijs in je &dVerkenningsboek&r (B) helemaal vol: questjes, vriendjes, plekjes, geheimen en activiteiten. "
       + elk, "minecraft:cherry_sapling", [met(adv("vr_pp_vriend"), "Het Piep Paradijs 100% verkend")], rewards=(), shape="gear")

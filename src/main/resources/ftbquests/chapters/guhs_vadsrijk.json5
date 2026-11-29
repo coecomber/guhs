@@ -61,7 +61,7 @@
       rotation: 0.0,
       width: 10.0,
       x: 4.5,
-      y: 8.74375,
+      y: 10.24375,
       hover: [
         "Komt na: Welkom in de Guhmensie! (De Guhmensie)",
       ],
@@ -73,7 +73,7 @@
       rotation: 0.0,
       width: 10.0,
       x: 16.0,
-      y: 8.74375,
+      y: 10.24375,
       hover: [
         "Komt na: Welkom in de Guhmensie! (De Guhmensie)",
       ],
@@ -180,6 +180,94 @@
       hide_until_deps_complete: true,
     },
     {
+      id: "475548BC5F5FBB43",
+      icon: {
+        id: "minecraft:pink_tulip",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_pp_album",
+          id: "475548BA18C44749",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 4.5,
+      y: 6.5625,
+      dependencies: [
+        "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "47554898D02FCADC",
+      icon: {
+        id: "minecraft:gold_nugget",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_pp_zeldzaam",
+          id: "475548804DB78F9E",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 6.0,
+      y: 6.5625,
+      dependencies: [
+        "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755481A878D1DEA",
+      icon: {
+        id: "minecraft:lead",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_pp_huisdieren",
+          id: "47554839526D002E",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 7.5,
+      y: 6.5625,
+      dependencies: [
+        "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755484C4984031E",
+      icon: {
+        id: "minecraft:saddle",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_pp_rijdier",
+          id: "4755485E0761D71F",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 9.0,
+      y: 6.5625,
+      dependencies: [
+        "4755486CD97DA562",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
       id: "475548B4432BD73B",
       icon: {
         id: "minecraft:cherry_sapling",
@@ -193,8 +281,8 @@
         },
       ],
       rewards: [],
-      x: 4.5,
-      y: 6.5625,
+      x: 9.0,
+      y: 8.0625,
       dependencies: [
         "4755486CD97DA562",
       ],
@@ -388,7 +476,7 @@
         },
       ],
       x: 0.0,
-      y: 10.525,
+      y: 12.025,
       shape: "hexagon",
       hide_dependency_lines: true,
     },
@@ -416,7 +504,7 @@
         },
       ],
       x: 1.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548A9F028ECEC",
       ],
@@ -448,7 +536,7 @@
         },
       ],
       x: 3.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755483950646010",
       ],
@@ -480,7 +568,7 @@
         },
       ],
       x: 4.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755482AD2AC8398",
       ],
@@ -512,7 +600,7 @@
         },
       ],
       x: 6.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548DD852342DF",
       ],
@@ -544,7 +632,7 @@
         },
       ],
       x: 7.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755486CD97DA562",
       ],
@@ -576,7 +664,7 @@
         },
       ],
       x: 9.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -608,7 +696,7 @@
         },
       ],
       x: 9.0,
-      y: 12.025,
+      y: 13.525,
       dependencies: [
         "4755486CD97DA562",
       ],
@@ -640,7 +728,7 @@
         },
       ],
       x: 7.5,
-      y: 12.025,
+      y: 13.525,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -663,7 +751,7 @@
       ],
       rewards: [],
       x: 6.0,
-      y: 12.025,
+      y: 13.525,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -686,7 +774,7 @@
       ],
       rewards: [],
       x: 4.5,
-      y: 12.025,
+      y: 13.525,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -710,7 +798,7 @@
       ],
       rewards: [],
       x: 3.0,
-      y: 12.025,
+      y: 13.525,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -741,7 +829,7 @@
         },
       ],
       x: 11.5,
-      y: 10.525,
+      y: 12.025,
       hide_dependency_lines: true,
     },
     {
@@ -768,7 +856,7 @@
         },
       ],
       x: 13.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548A9F028ECEC",
       ],
@@ -799,7 +887,7 @@
         },
       ],
       x: 14.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755483950646010",
       ],
@@ -830,7 +918,7 @@
         },
       ],
       x: 16.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755482AD2AC8398",
       ],
@@ -861,7 +949,7 @@
         },
       ],
       x: 17.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548DD852342DF",
       ],
@@ -892,7 +980,7 @@
         },
       ],
       x: 19.0,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "4755486CD97DA562",
       ],
@@ -923,7 +1011,7 @@
         },
       ],
       x: 20.5,
-      y: 10.525,
+      y: 12.025,
       dependencies: [
         "475548C63982C5F9",
       ],

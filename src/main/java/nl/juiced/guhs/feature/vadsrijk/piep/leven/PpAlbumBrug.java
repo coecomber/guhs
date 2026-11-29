@@ -2,6 +2,8 @@ package nl.juiced.guhs.feature.vadsrijk.piep.leven;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
 
 import net.minecraft.server.level.ServerPlayer;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.Ding;
@@ -55,6 +57,24 @@ public final class PpAlbumBrug {
         } catch (ReflectiveOperationException | LinkageError e) {
             // (no album in this tree)
         }
+    }
+
+    /** The wezens slice's FTB tasks this player has done ({@code PpWezens.FTB}: advancement -> predicate). */
+    static List<String> ftb(ServerPlayer p) {
+        List<String> l = new ArrayList<>();
+        try {
+            Object m = Class.forName("nl.juiced.guhs.feature.vadsrijk.piep.wezens.PpWezens").getField("FTB").get(null);
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) m).entrySet()) {
+                @SuppressWarnings("unchecked")
+                Predicate<ServerPlayer> klaar = (Predicate<ServerPlayer>) e.getValue();
+                if (klaar.test(p)) {
+                    l.add((String) e.getKey());
+                }
+            }
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+            // (no wezens slice in this tree)
+        }
+        return l;
     }
 
     /** The "Vriendjes" of the book: every species; a rare variant is shown but never counted. */

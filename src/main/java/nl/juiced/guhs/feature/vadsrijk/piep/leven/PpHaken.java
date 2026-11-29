@@ -199,6 +199,7 @@ public final class PpHaken {
         if (Voltooiing.beloond(p, PpBoek.ID)) {
             GuhAdvancements.grant(p, "vr_pp_vriend");
         }
+        PpAlbumBrug.ftb(p).forEach(id -> GuhAdvancements.grant(p, id));
     }
 
     /** You are in the basin: the first time the big moment, later (after a while away) a whispered "sst". */
