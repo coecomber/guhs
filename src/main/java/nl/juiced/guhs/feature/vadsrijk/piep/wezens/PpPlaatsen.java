@@ -56,6 +56,9 @@ final class PpPlaatsen {
         r("pp_plonsjesrots", 4920, 65, -1346);
         r("pp_bellendraaknest", 4920, 68, -1594);
         r("pp_meer", 4950, 64, -1380);
+        r("pp_waterlelie_2", 5000, 63, -1399);
+        r("pp_anker_plonsje", 4904, 62, -1350);
+        r("pp_wezen_eenhoorn", 4850, 70, -1180);
 
         // first tier: the mice, everywhere in their own quarters
         t("pp_muisjesplein", -5, -2, 9, PpSoort.MUISJE, 4, 3);
@@ -66,7 +69,7 @@ final class PpPlaatsen {
         t("pp_wortelholletjes", -10, 0, 14, PpSoort.MUISJE, 3, 2);
         t("pp_wensboom", 4, 6, 8, PpSoort.MUISJE, 3, 1);
         t("pp_theetuin", 0, 0, 7, PpSoort.MUISJE, 3, 1);
-        klein("pp_kraamkamer", 3, 4, 7, PpSoort.MUISJE, 3, 0.62f);
+        klein("pp_kraamkamer_speelweide|pp_kraamkamer", 3, 2, 7, PpSoort.MUISJE, 3, 0.62f);
         t("pp_vakantiehoekje", 8, -6, 8, PpSoort.MUISJE, 2, 1);
         // second tier: Blubs, guhs, baby guhs
         t("pp_blub_oever", -6, 4, 14, PpSoort.BLUB, 4, 3);
@@ -75,21 +78,21 @@ final class PpPlaatsen {
         t("pp_vakantiehoekje", 0, 0, 12, PpSoort.GUH, 3, 2);
         t("pp_wolkenweide", -20, 10, 12, PpSoort.GUH, 2, 1);
         t("pp_boomgaard", 10, 12, 12, PpSoort.GUH, 2, 1);
-        t("pp_kraamkamer", -3, -3, 7, PpSoort.BABYGUH, 3, 2);
+        t("pp_kraamkamer_speelweide|pp_kraamkamer", -2, 0, 7, PpSoort.BABYGUH, 3, 2);
         // third tier: the fluffies
         t("pp_boomgaard", 0, 0, 18, PpSoort.PLUISVINKJE, 3, 2);
         t("pp_boomgaard", -12, 8, 16, PpSoort.PLUISEEKHOORNTJE, 2, 1);
         t("pp_paddenstoelen", 8, -4, 14, PpSoort.PLUISEEKHOORNTJE, 2, 1);
         t("pp_paddenstoelen", -5, 6, 14, PpSoort.PLUISEGELTJE, 3, 2);
-        t("pp_wortelholletjes", 14, 8, 16, PpSoort.GUH_KONIJNTJE, 3, 2);
-        t("pp_wolkenweide", 6, -14, 14, PpSoort.HERTGUHTJE, 3, 1);
+        t("pp_wezen_konijn|pp_wortelholletjes", 4, 4, 16, PpSoort.GUH_KONIJNTJE, 3, 2);
+        t("pp_wezen_wolkenschaap|pp_wolkenweide", 6, -14, 14, PpSoort.HERTGUHTJE, 3, 1);
         t("pp_bloemenvelden", 10, 6, 16, PpSoort.LIEVEHEERSBEESTJE, 3, 2);
         t("pp_bloemenvelden", -14, 0, 16, PpSoort.KNABBELVLINDERTJE, 4, 2);
         t("pp_theetuin", 2, 2, 6, PpSoort.KNABBELVLINDERTJE, 3, 1);
         // water friends
         t("pp_badhuis", -8, -14, 9, PpSoort.SCHILLY, 2, 1);
         t("pp_badhuis", -2, -24, 8, PpSoort.POEPSCHILLY, 2, 1);
-        t("pp_blub_oever", -40, 4, 16, PpSoort.GUHXOLOTL, 3, 2);
+        t("pp_waterlelie_2|pp_blub_oever", 4, 6, 14, PpSoort.GUHXOLOTL, 3, 2);
         t("pp_blub_oever", -30, -16, 18, PpSoort.GUH_EENDJE, 4, 1);
         t("pp_meer", -44, -10, 18, PpSoort.GUH_EENDJE, 4, 1);
         t("pp_meer", 24, 34, 22, PpSoort.KOI, 4, 1);
@@ -98,11 +101,11 @@ final class PpPlaatsen {
         t("pp_meer", 34, -16, 20, PpSoort.STERRENVISJE, 4, 1);
         t("pp_meer", -56, 40, 18, PpSoort.KIKKERGUH, 3, 1);
         t("pp_meer", 10, 66, 18, PpSoort.KIKKERGUH, 3, 1);
-        t("pp_wolkenweide", 0, 0, 20, PpSoort.WOLKENSCHAAPJE, 3, 2);
+        t("pp_wezen_wolkenschaap|pp_wolkenweide", 0, 0, 20, PpSoort.WOLKENSCHAAPJE, 3, 2);
         // the new creatures
-        t("pp_bloemenvelden", 0, 0, 26, PpSoort.PLUISEENHOORNTJE, 3, 1);
+        t("pp_wezen_eenhoorn|pp_bloemenvelden", 0, 0, 24, PpSoort.PLUISEENHOORNTJE, 3, 1);
         t("pp_bellendraaknest", 0, 0, 9, PpSoort.BELLENDRAAKJE, 3, 1);
-        t("pp_plonsjesrots", 0, 0, 34, PpSoort.PLONSJE, 1, 1);
+        t("pp_anker_plonsje|pp_plonsjesrots", 0, 0, 34, PpSoort.PLONSJE, 1, 1);
         t("pp_bloemenvelden", 6, -6, 18, PpSoort.GLIMFEETJE, 3, 1);
         t("pp_wensboom", 0, 0, 16, PpSoort.GLIMFEETJE, 4, 1);
         t("pp_wolkenweide", -8, -4, 16, PpSoort.GLIMFEETJE, 3, 1);
@@ -134,8 +137,19 @@ final class PpPlaatsen {
     }
 
     /** A place of the Paradise: the world slice's {@code PpPlekken} (method {@code plek(String)} or any static map), else the layout. */
-    static BlockPos plek(String id) {
-        return GEVONDEN.computeIfAbsent(id, PpPlaatsen::zoek).orElseGet(() -> RENDER.getOrDefault(id, RENDER.get("pp_wensboom")));
+    static BlockPos plek(String ids) {
+        for (String id : ids.split("\|")) {   // ("exact|else this one")
+            Optional<BlockPos> p = GEVONDEN.computeIfAbsent(id, PpPlaatsen::zoek);
+            if (p.isPresent()) {
+                return p.get();
+            }
+        }
+        for (String id : ids.split("\|")) {
+            if (RENDER.containsKey(id)) {
+                return RENDER.get(id);
+            }
+        }
+        return RENDER.get("pp_wensboom");
     }
 
     private static Optional<BlockPos> zoek(String id) {

@@ -1,0 +1,382 @@
+package nl.juiced.guhs.feature.vadsrijk.piep.wezens;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.feature.vadsrijk.economie.EcoSpul;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
+import nl.juiced.guhs.feature.vadsrijk.economie.Rijdieren;
+import nl.juiced.guhs.feature.vadsrijk.huisdieren.AltijdBonus;
+import nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdier;
+import nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
+import nl.juiced.guhs.feature.vadsrijk.rijdier.Aankleden;
+import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk;
+import nl.juiced.guhs.gametest.GuhMockPlayer;
+import nl.juiced.guhs.gametest.GuhTest;
+
+/**
+ * Het Piep Paradijs (piep-wezens): every creature's files (model, textures, every animation the code plays, sound), the album (texts,
+ * pictures, counting, rare ones, full), pets + mount actions, no damage ever, the residents find their home and move, caps, Plonsje,
+ * the soap bubbles, no hostile creature in the basin. Run: {@code runGameTestServer -Pgt=PpWezensGameTests}.
+ */
+public class PpWezensGameTests {
+    private static final String BATCH = "pp_wezens";
+
+    private static JsonObject json(String pad) {
+        try (InputStream in = PpWezensGameTests.class.getResourceAsStream(pad)) {
+            return in == null ? null : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean bestaat(String pad) {
+        return PpWezensGameTests.class.getResource("/assets/guhs/" + pad) != null;
+    }
+
+    /** Model, textures, glow masks, sounds, and every animation name the code plays (GeckoLib crashes or freezes on a missing one). */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void bestanden(GameTestHelper helper) {
+        JsonObject geluiden = json("/assets/guhs/sounds.json");
+        for (PpSoort s : PpSoort.values()) {
+            helper.assertTrue(bestaat("geckolib/models/entity/" + s.look.model() + ".geo.json"), s + ": model");
+            JsonObject a = json("/assets/guhs/geckolib/animations/entity/" + s.look.anim() + ".animation.json");
+            helper.assertTrue(a != null, s + ": animations");
+            List<String> nodig = new ArrayList<>(s.look.rust());
+            nodig.addAll(List.of(s.look.idle(), s.look.loop(), s.look.blij(), s.look.slaap()));
+            switch (s.gedrag) {
+                case EENHOORN -> nodig.add("ren");
+                case DRAAK -> nodig.addAll(List.of("zit", "blaas", "blaas_nest", "blij_nest", "hop"));
+                case FEE -> nodig.add("vlieg");
+                case PLONS -> nodig.addAll(List.of("op", "duik", "onder", "eet", "verlegen", "zwem"));
+                case VOGEL -> nodig.add("animation.pluisvinkje.fly");
+                default -> {
+                }
+            }
+            for (String n : nodig) {
+                helper.assertTrue(a.getAsJsonObject("animations").has(n), s + ": animation " + n);
+            }
+            for (String t : s.look.tex()) {
+                helper.assertTrue(bestaat(t), s + ": " + t);
+                helper.assertTrue(!s.gloeit() || bestaat(t.replace(".png", "_glowmask.png")), s + ": glow mask of " + t);
+            }
+            helper.assertTrue(s.geluid.contains(":") ? BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.parse(s.geluid)) : geluiden.has(s.geluid), s + ": sound " + s.geluid);
+        }
+        for (Huisdier h : PpWezens.huisdieren()) {
+            helper.assertTrue(bestaat("geckolib/models/entity/" + h.model() + ".geo.json") && bestaat(h.textuur()) && (h.gloed() == null || bestaat(h.gloed())), h.id() + ": files");
+            JsonObject a = json("/assets/guhs/geckolib/animations/entity/" + h.animatie() + ".animation.json");
+            for (String n : List.of("idle", "hop", "sprong")) {
+                helper.assertTrue(a != null && a.getAsJsonObject("animations").has(n), h.id() + ": animation " + n);
+            }
+        }
+        for (int i = 0; i < 5; i++) {
+            helper.assertTrue(bestaat("textures/particle/pp_bloemetje_" + i + ".png"), "flower " + i);
+        }
+        helper.assertTrue(bestaat("particles/pp_bloemetje.json") && bestaat("textures/vadsrijk/piep/zeepbel.png"), "particle + bubble");
+        helper.succeed();
+    }
+
+    /** The album's data, texts (nl + en the same Dutch) and pictures; every species has a kind and every kind a row. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void albumData(GameTestHelper helper) {
+        JsonObject nl = json("/assets/guhs/lang/nl_nl.json"), en = json("/assets/guhs/lang/en_us.json");
+        helper.assertTrue(PpAlbum.TOTAAL == 24 && PpAlbum.rijen().size() == 27, "24 + 3 rare: " + PpAlbum.TOTAAL + "/" + PpAlbum.rijen().size());
+        Set<String> ids = new HashSet<>();
+        for (PpAlbum.Rij r : PpAlbum.rijen()) {
+            PpSoort s = PpSoort.van(r.id());
+            helper.assertTrue(s != null && s.zeldzaam() == r.zeldzaam() && ids.add(r.id()), r.id() + ": a kind");
+            for (String k : List.of(r.naamKey(), r.hintKey(), r.weetjeKey())) {
+                helper.assertTrue(nl.has(k) && en.has(k) && nl.get(k).equals(en.get(k)), "text " + k);
+            }
+            helper.assertTrue(bestaat(r.icoon().getPath()), "picture " + r.icoon());
+        }
+        for (PpSoort s : PpSoort.values()) {
+            helper.assertTrue(ids.contains(s.id()), s + ": a row");
+            helper.assertTrue(s.zeldzaam() || PpPlaatsen.ALLE.stream().anyMatch(t -> t.soort() == s), s + ": lives somewhere");
+        }
+        for (Huisdier h : PpWezens.huisdieren()) {
+            for (String k : List.of(h.naamKey(), h.tekstKey(), h.bronKey(), AltijdBonus.tekstKey(h.id()))) {
+                helper.assertTrue(nl.has(k), "text " + k);
+            }
+            helper.assertTrue(AltijdBonus.van(h.id()) != null, h.id() + ": an always-bonus");
+        }
+        helper.succeed();
+    }
+
+    /** Petting counts once per species; rare ones are a bonus; the mount only with a full album; the pets. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 100)
+    public static void albumEnActies(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        PpAlbum.reset(p);
+        Rijdieren.reset(p);
+        Huisdieren.reset(p);
+        Vec3 c = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1)));
+        List<PpDier> dieren = new ArrayList<>();
+        List<String> nieuw = new ArrayList<>();
+        java.util.function.BiConsumer<ServerPlayer, PpAlbum.Rij> luister = (s, r) -> {
+            if (s == p) {
+                nieuw.add(r.id());
+            }
+        };
+        PpAlbum.NIEUW.add(luister);
+        try {
+            QuestMotor.ACTIES.get("pp_rijdier").accept(p, "eenhoorn");
+            helper.assertFalse(Rijdieren.heeft(p, RijdierSoort.PLUISEENHOORN), "no album: no mount");
+            int n = 0;
+            for (PpSoort s : PpSoort.values()) {
+                PpDier d = PpDier.maak(sl, s, c, 0, 0, 1f);
+                helper.assertTrue(d != null && d.soort() == s && d.getType() == PpWezens.type(s), s + " spawns");
+                dieren.add(d);
+                for (int i = 0; i < 2; i++) {
+                    d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+                }
+                helper.assertTrue(PpAlbum.heeft(p, s.id()), s + " in the album");
+                n += s.zeldzaam() ? 0 : 1;
+                helper.assertTrue(PpAlbum.aantal(p) == n, s + ": counts once, " + PpAlbum.aantal(p) + " of " + n);
+            }
+            helper.assertTrue(nieuw.size() == PpSoort.values().length, "each one new exactly once: " + nieuw.size());
+            helper.assertTrue(PpAlbum.vol(p) && PpAlbum.aantalZeldzaam(p) == 3 && PpAlbum.controleer(p), "the album is full");
+            QuestMotor.ACTIES.get("pp_rijdier").accept(p, "eenhoorn");
+            helper.assertTrue(Rijdieren.heeft(p, RijdierSoort.PLUISEENHOORN), "full album: the mount");
+            for (String a : List.of("baby_pluiseenhoorntje", "baby_bellendraakje", "glimfeetje", "mini_plonsje")) {
+                QuestMotor.ACTIES.get("pp_huisdier").accept(p, a);
+                helper.assertTrue(Huisdieren.heeft(p, PpWezens.HUISDIEREN.get(a)), "pp_huisdier:" + a);
+            }
+            QuestMotor.ACTIES.get("pp_huisdier").accept(p, "njeg");   // (unknown: only a log line)
+            helper.assertTrue(Huisdieren.aantal(p) == 4, "four pets: " + Huisdieren.aantal(p));
+            helper.assertTrue(Huisdieren.kies(p, "pp_draakje") && Huisdieren.actief(p) == PpWezens.PET_DRAAKJE, "a pet can walk along");
+        } finally {
+            PpAlbum.NIEUW.remove(luister);
+            dieren.forEach(Entity::discard);
+            PpAlbum.reset(p);
+            Rijdieren.reset(p);
+            Huisdieren.reset(p);
+            p.discard();
+        }
+        helper.succeed();
+    }
+
+    /** Nothing here can be hurt, saved or looted; a hit only scares it. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void geenSchade(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        Vec3 c = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1)));
+        for (PpSoort s : List.of(PpSoort.MUISJE, PpSoort.PLUISEENHOORNTJE, PpSoort.BELLENDRAAKJE, PpSoort.GLIMFEETJE, PpSoort.PLONSJE)) {
+            PpDier d = PpDier.maak(sl, s, c, 0, 0, 1f);
+            helper.assertFalse(d.hurtServer(sl, sl.damageSources().playerAttack(p), 100), s + ": no player damage");
+            helper.assertFalse(d.hurtServer(sl, sl.damageSources().lava(), 100), s + ": no lava damage");
+            helper.assertTrue(!d.isRemoved() && !d.isAttackable() && d.skipAttackInteraction(p), s + ": no target, a hit does nothing");
+            p.attack(d);
+            helper.assertTrue(!d.isRemoved(), s + ": still there after an attack");
+            helper.assertTrue(!d.getType().canSerialize(), s + ": never saved");
+            d.discard();
+        }
+        p.discard();
+        helper.succeed();
+    }
+
+    /** A meadow with a deep pond: every kind finds its home, moves about, stays near and goes again. */
+    @GuhTest(template = "empty", batch = BATCH + "_thuis", timeoutTicks = 200)
+    public static void thuis(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        PpBewoners.alleWeg();
+        BlockPos c = helper.absolutePos(new BlockPos(1, 3, 1));
+        for (int x = -7; x <= 7; x++) {
+            for (int z = -7; z <= 7; z++) {
+                boolean vijver = Math.abs(x) <= 3 && Math.abs(z) <= 3;
+                for (int y = -4; y <= 0; y++) {
+                    sl.setBlock(c.offset(x, y, z), (vijver && y > -4 ? Blocks.WATER : y == 0 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+                }
+                for (int y = 1; y <= 7; y++) {
+                    sl.setBlock(c.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+        sl.setBlock(c.offset(6, 0, 0), Blocks.STONE_SLAB.defaultBlockState(), 2);   // (a half step)
+        helper.assertTrue(PpBewoners.vloer(sl, c.getX() + 6.5, c.getY() + 1, c.getZ() + 0.5, 1, 2) == c.getY() + 0.5, "half steps are floor");
+        helper.assertTrue(Double.isNaN(PpBewoners.vloer(sl, c.getX(), c.getY() + 1, c.getZ(), 1, 2)), "water is no floor");
+        Vec3 water = Vec3.atBottomCenterOf(c).add(0, 1, 0), wei = Vec3.atBottomCenterOf(c.offset(5, 1, 5)), oever = Vec3.atBottomCenterOf(c.offset(4, 1, 0));
+        int n = 0;
+        for (PpSoort s : PpSoort.values()) {
+            Vec3 bij = s.gedrag.water() ? water : s.gedrag == PpSoort.Gedrag.OEVER ? oever : wei;
+            PpBewoners.Groep g = PpBewoners.maak(sl, "test:" + s.id(), s, bij, 3, 2, 1f, false);
+            helper.assertTrue(g != null && g.aantal() >= 2, s + ": a group");
+            n += g.aantal();
+        }
+        int totaal = n;
+        for (int t = 1; t <= 60; t++) {
+            helper.runAfterDelay(t, () -> PpBewoners.beweegAlles(sl));
+        }
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(PpBewoners.groepen().size() == PpSoort.values().length && PpBewoners.totaal() == totaal, "all there: " + PpBewoners.totaal() + " of " + totaal);
+            for (PpBewoners.Groep g : PpBewoners.groepen()) {
+                for (PpDier d : g.dieren()) {
+                    helper.assertTrue(!d.isRemoved() && d.position().distanceTo(g.thuis()) < 16, g.soort + ": near home");
+                    if (!g.soort.gedrag.water() && g.soort.gedrag != PpSoort.Gedrag.FEE && g.soort.gedrag != PpSoort.Gedrag.VLINDER) {
+                        BlockPos b = BlockPos.containing(d.getX(), d.getY() + 0.55, d.getZ());
+                        helper.assertTrue(sl.getFluidState(b).isEmpty() && sl.getBlockState(b).getCollisionShape(sl, b).isEmpty(), g.soort + ": not in a wall or in water");
+                    }
+                }
+            }
+            PpBewoners.alleWeg();
+            helper.assertTrue(PpBewoners.groepen().isEmpty() && PpBewoners.totaal() == 0, "all gone again");
+            helper.succeed();
+        });
+    }
+
+    /** Plonsje: hides, comes up, eats from your hand, dives when startled; the unicorn flees; bubbles are capped and pop. */
+    @GuhTest(template = "empty", batch = BATCH + "_plons", timeoutTicks = 300)
+    public static void plonsje(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        PpBewoners.alleWeg();
+        BlockPos c = helper.absolutePos(new BlockPos(1, 4, 1));
+        for (int x = -12; x <= 12; x++) {
+            for (int z = -5; z <= 5; z++) {
+                boolean water = Math.abs(z) <= 4 && Math.abs(x) <= 11;
+                for (int y = -5; y <= 0; y++) {
+                    sl.setBlock(c.offset(x, y, z), (water && y > -5 ? Blocks.WATER : Blocks.STONE).defaultBlockState(), 2);
+                }
+                for (int y = 1; y <= 4; y++) {
+                    sl.setBlock(c.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        PpBewoners.Groep g = PpBewoners.maak(sl, "test:plonsje", PpSoort.PLONSJE, Vec3.atBottomCenterOf(c.above()), 8, 1, 1f, false);
+        helper.assertTrue(g != null, "Plonsje lives in deep water");
+        PpBewoners.Lid l = g.leden.get(0);
+        helper.assertTrue(l.d.verstopt() && !l.d.isPickable(), "hidden: no target");
+        p.snapTo(c.getX() - 14.5, c.getY() + 1, c.getZ() + 0.5);   // (on the bank)
+        l.t = 1;
+        l.pos = new Vec3(c.getX() + 8.5, g.waterY, c.getZ() + 0.5);
+        for (int t = 1; t <= 60; t++) {
+            helper.runAfterDelay(t, () -> {
+                PpBewoners.beweegAlles(sl);
+                l.d.tick();   // (the pond reaches into chunks that do not tick entities in a test)
+            });
+        }
+        helper.runAfterDelay(65, () -> {
+            helper.assertTrue(l.toestand != PpPlonsje.ONDER && l.d.isPickable(), "it came up (state " + l.toestand + ")");
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 3));
+            helper.assertTrue(!l.d.bezig() && PpPlonsje.lekkers(p.getMainHandItem()), "ready to eat (" + l.d.anim() + ")");
+            l.d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            helper.assertTrue(p.getMainHandItem().getCount() == 2 && l.d.anim().equals("1:eet"), "one bite");
+            helper.assertFalse(PpAlbum.heeft(p, "plonsje"), "feeding is not petting");
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            l.d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            helper.assertTrue(PpAlbum.heeft(p, "plonsje"), "petted");
+            l.d.skipAttackInteraction(p);
+            helper.assertTrue(l.toestand == PpPlonsje.DUIK && l.d.verstopt(), "startled: it dives");
+            // the unicorn runs away from a startling player, without damage
+            Vec3 land = Vec3.atBottomCenterOf(c.offset(-12, 1, 0));
+            PpBewoners.Groep e = PpBewoners.maak(sl, "test:eenhoorn", PpSoort.PLUISEENHOORNTJE, land, 2, 1, 1f, false);
+            helper.assertTrue(e != null, "a unicorn");
+            PpNieuw.vlucht(e, e.leden.get(0), p);
+            helper.assertTrue(e.leden.get(0).doel.distanceTo(p.position()) > 5, "away from the player");
+            // bubbles: at most MAX, a touch pops them
+            int geblazen = 0;
+            for (int i = 0; i < PpZeepbel.MAX + 8; i++) {
+                geblazen += PpZeepbel.blaas(sl, land.add(0, 3, 0), new Vec3(1, 0, 0)) ? 1 : 0;
+            }
+            helper.assertTrue(geblazen == PpZeepbel.MAX && PpBewoners.bellen(sl) == PpZeepbel.MAX, "capped: " + geblazen);
+            PpZeepbel b = sl.getEntitiesOfClass(PpZeepbel.class, p.getBoundingBox().inflate(30)).get(0);
+            b.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            helper.assertTrue(b.isRemoved() && PpBewoners.bellen(sl) == PpZeepbel.MAX - 1, "popped");
+            PpBewoners.alleWeg();
+            helper.assertTrue(PpBewoners.bellen(sl) == 0, "bubbles gone");
+            PpAlbum.reset(p);
+            p.discard();
+            helper.succeed();
+        });
+    }
+
+    /** Where they live: inside the basin, keys unique, far below the cap for one visitor; nothing hostile appears in the basin. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void bekken(GameTestHelper helper) {
+        helper.assertTrue(PpPlaatsen.inBekken(4950, -1380) && PpPlaatsen.inBekken(4714, -1500) && PpPlaatsen.inBekken(5160, -1270), "inside the basin");
+        helper.assertFalse(PpPlaatsen.inBekken(4950, -960) || PpPlaatsen.inBekken(3840, -1920) || PpPlaatsen.inBekken(0, 0), "not outside");
+        Set<String> sleutels = new HashSet<>();
+        int muisjes = 0, alles = 0;
+        for (PpPlaatsen.Thuis t : PpPlaatsen.ALLE) {
+            helper.assertTrue(sleutels.add(t.sleutel()), "unique: " + t.sleutel());
+            helper.assertTrue(PpPlaatsen.inBekken(t.plek().getX(), t.plek().getZ()), t.sleutel() + ": in the basin");
+            alles += t.aantal();
+            muisjes += t.soort() == PpSoort.MUISJE ? t.aantal() : 0;
+        }
+        helper.assertTrue(PpPlaatsen.ALLE.stream().allMatch(t -> t.soort() == PpSoort.MUISJE || t.aantal() > 0) && muisjes >= 30, "mice are the main residents: " + muisjes);
+        for (PpPlaatsen.Thuis t : PpPlaatsen.ALLE) {   // one visitor at any home sees at most MAX creatures
+            int rond = PpPlaatsen.ALLE.stream().filter(u -> u.plek().distSqr(t.plek()) < (PpBewoners.ZIEN + 8) * (PpBewoners.ZIEN + 8)).mapToInt(PpPlaatsen.Thuis::aantal).sum();
+            helper.assertTrue(rond + 12 <= PpBewoners.MAX, t.sleutel() + ": " + rond + " around");
+        }
+        helper.assertTrue(alles < 230, "in all: " + alles);
+        ServerLevel sl = helper.getLevel();
+        Entity zombie = EntityType.ZOMBIE.create(sl, EntitySpawnReason.EVENT);
+        zombie.setPos(4950, 66, -1380);
+        helper.assertTrue(PpWezens.weiger(zombie), "no hostile creature in the basin");
+        zombie.setPos(4950, 66, -900);
+        helper.assertFalse(PpWezens.weiger(zombie), "outside: not our business");
+        PpDier d = PpWezens.BEWONER.get().create(sl, EntitySpawnReason.EVENT);
+        d.setPos(4950, 66, -1380);
+        helper.assertFalse(PpWezens.weiger(d), "the residents are welcome");
+        JsonObject biome = json("/data/guhs/worldgen/biome/vadsrijk_vl_paradijs.json");
+        helper.assertTrue(biome.getAsJsonObject("spawners").isEmpty(), "no natural spawns in the biome");
+        helper.succeed();
+    }
+
+    /** The Pluiseenhoorn: registered like every mount, and never the best at anything. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void rijdier(GameTestHelper helper) {
+        PpWezens.registreer();
+        RijdierSoort s = RijdierSoort.PLUISEENHOORN;
+        String id = s.id();
+        helper.assertTrue(EcoSpul.soort(EcoSpul.type(s)) == s && BuiltInRegistries.ITEM.getOptional(Guhs.id("vr_item_zadel_" + id)).isPresent(), "entity + saddle");
+        JsonObject a = json("/assets/guhs/geckolib/animations/entity/vr_eco_" + id + ".animation.json");
+        for (String n : List.of("idle", "hop", "ren", "sprong")) {
+            helper.assertTrue(a != null && a.getAsJsonObject("animations").has(n), "animation " + n);
+        }
+        helper.assertTrue(bestaat("geckolib/models/entity/vr_eco_" + id + ".geo.json") && bestaat("textures/entity/vr_eco_" + id + "_glowmask.png")
+                && bestaat("textures/item/vadsrijk/economie/vr_item_zadel_" + id + ".png"), "files");
+        var vachten = Uiterlijk.van(s, Uiterlijk.As.VACHT);
+        helper.assertTrue(vachten.size() == 4, "four coats: " + vachten.size());
+        JsonObject nl = json("/assets/guhs/lang/nl_nl.json");
+        for (var v : vachten) {
+            helper.assertTrue(bestaat("textures/entity/vr_eco_" + id + (v.id().equals(Uiterlijk.NATUREL) ? "" : "_" + v.id()) + ".png") && nl.has("vadsrijk.rijdier.vacht." + id + "." + v.id()),
+                    "coat " + v.id());
+        }
+        helper.assertTrue(Aankleden.SOORT_BRON.containsKey(s) && s.prijs == 0, "a source, not for sale");
+        helper.assertTrue(s.snelheid(1) < RijdierSoort.PLUIMGUH.snelheid(1) && s.snelheid(1) < RijdierSoort.GUHWOLF.snelheid(1) && s.sprong(1) < RijdierSoort.KNUFFELHERT.sprong(1)
+                && s.sprong(1) < RijdierSoort.DUINHUPPER.sprong(1), "not the fastest, not the highest jumper");
+        helper.assertTrue(s.continentBonus() == RijdierSoort.PLUIMGUH.continentBonus(), "the continent bonus as usual");
+        for (RijdierSoort.Eigenschap e : RijdierSoort.Eigenschap.values()) {
+            helper.assertFalse(s.heeft(e), "no special trait: " + e);
+        }
+        helper.succeed();
+    }
+}

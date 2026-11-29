@@ -3,6 +3,7 @@ package nl.juiced.guhs.feature.vadsrijk.piep.wezens;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
@@ -196,6 +197,13 @@ public final class PpWezens {
             EcoUtil.zeg(p, "vadsrijk.pp_wezens.rijdier.al");
         }
     }
+
+    /** FTB coverage (slice leven merges it into its chapter): quest/advancement id -> done. Texts: FTB in vadsrijk_pp_wezens.py. */
+    public static final Map<String, Predicate<ServerPlayer>> FTB = Map.of(
+            "vr_ftb_pp_album", PpAlbum::vol,
+            "vr_ftb_pp_zeldzaam", p -> PpAlbum.aantalZeldzaam(p) > 0,
+            "vr_ftb_pp_huisdieren", p -> huisdieren().stream().allMatch(h -> Huisdieren.heeft(p, h.id())),
+            "vr_ftb_pp_rijdier", p -> Rijdieren.heeft(p, RijdierSoort.PLUISEENHOORN));
 
     /** The four pets (tests, book). */
     public static List<Huisdier> huisdieren() {

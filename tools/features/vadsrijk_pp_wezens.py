@@ -854,6 +854,16 @@ HUISDIEREN = {
 }
 
 
+# FTB coverage for slice leven's chapter (one Vadsrijk chapter, tasks = hidden advancements granted by VrFtb): id -> (title, text, icon
+# item). Done when PpWezens.FTB.get(id) says so.
+FTB = {
+    "vr_ftb_pp_album": ("Het Knuffelalbum", "Aai alle vriendjes van het Piep Paradijs (rechtsklik). Je Verkenningsboek (B) zegt waar ze wonen.", "minecraft:pink_tulip"),
+    "vr_ftb_pp_zeldzaam": ("Een zeldzaam vriendje", "Aai een gouden muisje, een regenboog-Blub of een baby-eenhoorntje. Die lopen er maar heel soms.", "minecraft:gold_nugget"),
+    "vr_ftb_pp_huisdieren": ("Paradijshuisdieren", "Verdien de vier huisdieren van het Piep Paradijs met de kleine questlijntjes daar.", "minecraft:lead"),
+    "vr_ftb_pp_rijdier": ("Bloemen achter je aan", "Verdien de Pluiseenhoorn: voor wie het hele Knuffelalbum vol heeft.", "guhs:vr_item_zadel_pluiseenhoorn"),
+}
+
+
 def teksten():
     t = {}
     for i, (naam, hint, weetje) in ALBUM.items():
