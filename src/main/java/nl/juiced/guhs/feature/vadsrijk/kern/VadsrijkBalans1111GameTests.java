@@ -39,7 +39,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 
 /**
  * 1.11.1 balansronde (XP_BALANS_111.md): the xp curve's one-time conversion of saves ({@link XpCurve}), the main-quest xp per zone,
- * the creatures' HP of zones 3-7, the caves, the pause between two kills of one boss, the ults (45 s / 25 s), the cooldown cap of 35 %
+ * the creatures' HP of zones 3-7, the caves, the pause between two kills of one boss, the ults (45 s / 20 s), the cooldown cap of 35 %
  * and Drievuur. The brake: VadsrijkXpRem; boss xp: VadsrijkBalans1101; the bank: VadsrijkZonePoort. Run:
  * {@code runGameTestServer -Pgt=VadsrijkBalans1111}.
  */
@@ -267,7 +267,7 @@ public class VadsrijkBalans1111GameTests {
         }
     }
 
-    /** Ults: 45 s (Pluisjager, Vadsmagier) / 25 s (Knuffelridder) whatever the cooldown reduction, also after a relog; the cap is 35 %. */
+    /** Ults: 45 s (Pluisjager, Vadsmagier) / 20 s (Knuffelridder) whatever the cooldown reduction, also after a relog; the cap is 35 %. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void ultEnCooldowns(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -284,11 +284,11 @@ public class VadsrijkBalans1111GameTests {
                 for (Vaardigheid v : k.vaardigheden()) {
                     int cd = Vaardigheden.cooldown(p, v);
                     if (v.ult()) {
-                        helper.assertTrue(cd == (kl.equals(Klassen.RIDDER) ? 500 : 900), kl + " ult: " + cd);
+                        helper.assertTrue(cd == (kl.equals(Klassen.RIDDER) ? 400 : 900), kl + " ult: " + cd);
                         d.klaarOp.clear();
-                        d.extra("ult_klaar").putLong(v.id(), System.currentTimeMillis() + 20_000);   // (a relog: klaarOp is not saved)
+                        d.extra("ult_klaar").putLong(v.id(), System.currentTimeMillis() + 15_000);   // (a relog: klaarOp is not saved)
                         long rest = Vaardigheden.rest(p, v);
-                        helper.assertTrue(rest > 380 && rest <= 400, kl + " ult after a relog: " + rest);
+                        helper.assertTrue(rest > 280 && rest <= 300, kl + " ult after a relog: " + rest);
                         Vaardigheden.wisCooldowns(p);
                         helper.assertTrue(Vaardigheden.rest(p, v) == 0, "cooldowns away");
                     } else {
@@ -313,7 +313,7 @@ public class VadsrijkBalans1111GameTests {
         helper.assertTrue(Vadsmagier.drievuurDeel(worp, b) == 1 && Vadsmagier.drievuurDeel(new HashSet<>(), a) == 1 && Vadsmagier.drievuurDeel(null, a) == 1,
                 "another target, the next cast and a plain Vuurbal: in full");
         double enkel = Balans.DRIEVUUR * (1 + 2 * Balans.DRIEVUUR_ZELFDE);
-        helper.assertTrue(enkel > 1.2 && enkel < 1.3, "one target: a little more than Reuzenbal (1.2; was 1.95): " + enkel);
+        helper.assertTrue(enkel > 1.6 && enkel < 1.83, "one target: less than Reuzenbal with its puddle (1.83), was 1.95: " + enkel);
         a.discard();
         b.discard();
         helper.succeed();

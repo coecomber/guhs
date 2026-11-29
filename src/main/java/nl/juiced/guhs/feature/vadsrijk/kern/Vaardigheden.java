@@ -39,10 +39,10 @@ public final class Vaardigheden {
 
     /**
      * 1.11.1 (balansronde): how often an ultimate may be used at most, on top of its charge (the charge fills in seconds): the pure
-     * damage ults once per 45 s, the Knuffelridder's Vahoege Plof (heal + stun for the group) once per 25 s. Cooldownreductie does
+     * damage ults once per 45 s, the Knuffelridder's Vahoege Plof (heal + stun for the group) once per 20 s. Cooldownreductie does
      * not count for an ult.
      */
-    public static final int ULT_SCHADE_TICKS = 20 * 45, ULT_STEUN_TICKS = 20 * 25;
+    public static final int ULT_SCHADE_TICKS = 20 * 45, ULT_STEUN_TICKS = 20 * 20;
     /** {@code SpelerData.extra} compound: ult id -> epoch ms it is ready (the normal cooldowns are not saved; this one survives a relog). */
     private static final String ULT_KLAAR = "ult_klaar";
 

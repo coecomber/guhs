@@ -163,7 +163,7 @@ STAPPEN = {
          "Song Circle: your Vads Spring sings along: for 6 s every foe inside takes 40 % weapon damage each second.",
          "Zangkring: Vadsbron doet schade", "Song Circle: Vads Spring hurts foes"),
         ("Vahoege Aartszanger", "Vahoege Archsinger", "Het slotakkoord van het rijk.", "The final chord of the realm.",
-         "Slotakkoord: Meteoorguh doet 30 % meer en geeft je groep 12 s Vahoeg (+20 % schade).",
+         "Slotakkoord: Meteoorguh doet 30 % meer en geeft je groep 20 s Vahoeg (+20 % schade).",
          "Final Chord: Meteor Guh does 30 % more and gives your group 8 s of Vahoeg (+20 % damage).",
          "Ult: Slotakkoord (groep +20 %)", "Ult: Final Chord (group +20 %)"),
     ],
