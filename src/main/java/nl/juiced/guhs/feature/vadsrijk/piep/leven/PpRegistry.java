@@ -48,6 +48,9 @@ public final class PpRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<PpNpc>> BLUB = ENTITIES.register("vr_pp_blub",
             () -> EntityType.Builder.<PpNpc>of((t, l) -> new PpNpc(t, l, true), MobCategory.MISC).sized(0.8f, 0.85f).eyeHeight(0.5f).clientTrackingRange(10)
                     .noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_pp_blub"))));
+    public static final DeferredHolder<EntityType<?>, EntityType<PpKijker>> KIJKER = ENTITIES.register("vr_pp_kijker",
+            () -> EntityType.Builder.<PpKijker>of(PpKijker::new, MobCategory.MISC).sized(0.9f, 0.8f).eyeHeight(0.55f).clientTrackingRange(10)
+                    .noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_pp_kijker"))));
 
     private PpRegistry() {
     }
@@ -57,6 +60,7 @@ public final class PpRegistry {
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(MUIS.get(), GuhEntity.createAttributes().build());
             e.put(BLUB.get(), GuhEntity.createAttributes().build());
+            e.put(KIJKER.get(), GuhEntity.createAttributes().build());
         });
         PpNpcs.init();
         PpHaken.registreer();

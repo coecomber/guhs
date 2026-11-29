@@ -421,6 +421,68 @@ public class PpLevenGameTests {
         helper.succeed();
     }
 
+    /** The guh with the spyglass: outside the hidden entrance on playable ground, his lines, looking the wrong way, the special line. */
+    @GuhTest(template = "empty", batch = B)
+    public static void verrekijker(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        try {
+            BlockPos b = PpKijker.PLEK;
+            NpcDef d = Npcs.van(PpKijker.ID);
+            helper.assertTrue(d != null && d.plek().equals(b) && Npcs.type(PpKijker.ID) == PpRegistry.KIJKER.get(), "he is there");
+            GrauweNevel.paradijsOpen = false;   // (also while it is closed)
+            helper.assertTrue(Barrieres.vrij(b.getX() + 0.5, b.getY(), b.getZ() + 0.5) && GrauweNevel.diepte(b.getX(), b.getZ()) > 20
+                    && !GrauweNevel.inParadijs(b.getX(), b.getZ()) && ZonePoort.zoneOp(b.getX(), b.getY(), b.getZ()) == 0, "open no-man's-land, not in the nevel");
+            GrauweNevel.paradijsOpen = true;
+            double ver = Math.hypot(b.getX() - 4447, b.getZ() + 1399);
+            helper.assertTrue(ver > 26 && ver < 36, "about 30 blocks in front of the tunnel mouth: " + ver);
+            // the real map tile: grass under him, two free blocks, the path and land round him, the fall ahead
+            var sl = helper.getLevel();
+            var t = nl.juiced.guhs.feature.vadsrijk.kern.wereld.KaartFeature.tegel(sl, Math.floorDiv(b.getX(), 64), Math.floorDiv(b.getZ(), 64)).orElse(null);
+            helper.assertTrue(t != null, "his tile");
+            int cx = 23900 * 16, cz = 23900 * 16;
+            sl.getChunk(23900, 23900);
+            int lx = Math.floorMod(b.getX(), 64) / 16 * 16, lz = Math.floorMod(b.getZ(), 64) / 16 * 16;
+            var hoek = new BlockPos(cx - lx, 0, cz - lz);
+            t.placeInWorld(sl, hoek, hoek, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
+                    .setBoundingBox(new net.minecraft.world.level.levelgen.structure.BoundingBox(cx, sl.getMinY(), cz, cx + 15, sl.getMaxY(), cz + 15)).setIgnoreEntities(true)
+                    .setKnownShape(true), sl.getRandom(), 2 | 16);
+            nl.juiced.guhs.feature.vadsrijk.kern.wereld.KaartFeature.vergeet(sl, Math.floorDiv(b.getX(), 64), Math.floorDiv(b.getZ(), 64));
+            BlockPos hier = new BlockPos(cx + Math.floorMod(b.getX(), 16), b.getY(), cz + Math.floorMod(b.getZ(), 16));
+            helper.assertTrue(sl.getBlockState(hier.below()).isFaceSturdy(sl, hier.below(), net.minecraft.core.Direction.UP) && sl.getBlockState(hier).isAir()
+                    && sl.getBlockState(hier.above()).isAir() && sl.getBlockState(hier.below()).getFluidState().isEmpty(),
+                    "a stand spot: " + sl.getBlockState(hier.below()) + " / " + sl.getBlockState(hier));
+            RijkGuh g = npc(sl, PpKijker.ID);
+            helper.assertTrue(g instanceof PpKijker && g.getMainHandItem().is(net.minecraft.world.item.Items.SPYGLASS), "his spyglass");
+            boolean op = false, af = false, waterval = false;
+            int west = 0;
+            for (int i = 0; i < PpKijker.RONDE; i++) {
+                op |= PpKijker.omhoog(i);
+                af |= !PpKijker.omhoog(i);
+                waterval |= PpKijker.richting(i) == PpKijker.OOST;
+                west += PpKijker.richting(i) > 0 ? 1 : 0;
+            }
+            helper.assertTrue(op && af && waterval && west > PpKijker.RONDE / 2, "up, down, mostly the wrong way, once a round at the waterfall");
+            JsonObject nl = taal("nl_nl"), en = taal("en_us");
+            Set<String> gehad = new HashSet<>();
+            for (int i = 0; i < PpKijker.REGELS; i++) {
+                gehad.add(PpKijker.regel(p));
+            }
+            helper.assertTrue(gehad.size() == PpKijker.REGELS && gehad.stream().allMatch(k -> nl.has(k) && en.has(k)), "his lines in turn: " + gehad);
+            Questlog.zetVlag(p, PpGebied.GEVONDEN, true);
+            gehad.clear();
+            for (int i = 0; i < PpKijker.GEWEEST; i++) {
+                gehad.add(PpKijker.regel(p));
+            }
+            helper.assertTrue(gehad.size() == PpKijker.GEWEEST && gehad.stream().allMatch(k -> k.contains(".geweest.") && nl.has(k) && en.has(k)), "you were there: " + gehad);
+            QuestMotor.klik(p, g);   // (the real click: no crash, no quest)
+            helper.assertTrue(Questlog.actieve(p).isEmpty() && quests().stream().noneMatch(q -> q.gever().equals(PpKijker.ID)), "no quest");
+            g.discard();
+        } finally {
+            schoon(p);
+        }
+        helper.succeed();
+    }
+
     private static int staatIn(ServerPlayer p) {
         var zl = Voltooiing.schermData(p).getListOrEmpty("zones");
         for (int i = 0; i < zl.size(); i++) {
