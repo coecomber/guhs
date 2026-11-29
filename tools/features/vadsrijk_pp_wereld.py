@@ -7,6 +7,8 @@ feature/vadsrijk/piep/wereld/PpBlokken). No items, no loot, no recipes: they onl
   pp_rondraam            a round window on a wall (facing, bak = with a flower box)
   pp_hangmat             hammock pieces (facing, deel eind/midden, kleur 0/1)
   pp_lint                a wish ribbon hanging from a branch (kleur 0..4, eind)
+  pp_lantaarntje         a little lantern (vorm 0 mouse ears, 1 teapot, 2 flower, 3 shell); pp_lampjessnoer a string of lights (axis);
+  pp_lelielampje         a floating water lily with a light (118: the paths at night)
   pp_waterval            a falling-water sheet: see-through, no collision, not a fluid (nobody swims up a waterfall)
 
 Models, textures, blockstates, nl + en_us lang (the same Dutch). Standalone (project root): python tools/features/vadsrijk_pp_wereld.py
@@ -27,7 +29,7 @@ DEUR = {"roze": (236, 120, 150), "blauw": (120, 180, 230), "geel": (246, 200, 10
         "oranje": (242, 156, 112)}
 LINT = [(255, 120, 170), (255, 228, 120), (150, 210, 255), (200, 160, 250), (255, 255, 255)]
 NAMEN = {"pp_muizendeurtje": "Muizendeurtje", "pp_rondraam": "Rond raampje", "pp_hangmat": "Hangmat", "pp_lint": "Wenslint",
-         "pp_waterval": "Waterval"}
+         "pp_waterval": "Waterval", "pp_lantaarntje": "Muizenlantaarntje", "pp_lampjessnoer": "Lampjessnoer", "pp_lelielampje": "Lelielampje"}
 
 
 def _w(path, obj):
@@ -76,6 +78,15 @@ def texturen():
     for k, c in enumerate(LINT):
         _tex(f"lint_{k}", lambda x, y, c=c: _kl(c, 1.0 - 0.10 * (x % 4 == 3) - 0.05 * _rng(x, y // 3, 13)))
 
+    # the night lights
+    _tex("glas_warm", lambda x, y: (255, 244, 200) if (x + y) % 7 == 0 else _kl((255, 222, 150), 0.97 + 0.06 * _rng(x // 2, y // 2, 31)))
+    _tex("glas_roze", lambda x, y: (255, 238, 246) if (x + y) % 7 == 0 else _kl((255, 190, 216), 0.97 + 0.06 * _rng(x // 2, y // 2, 32)))
+    _tex("muisgrijs", lambda x, y: _kl((176, 170, 190), 0.94 + 0.1 * _rng(x, y, 33)))
+    _tex("porselein", lambda x, y: (246, 150, 180) if (x // 2 + y // 2) % 5 == 0 else _kl((252, 244, 244), 0.97 + 0.04 * _rng(x, y, 34)))
+    _tex("blad_roze", lambda x, y: _kl((248, 150, 196), 0.9 + 0.16 * _rng(x // 2, y // 2, 35)))
+    _tex("parel", lambda x, y: _kl((240, 226, 246), 0.95 + 0.07 * _rng(x // 2, y // 3, 36)))
+    for k, c in enumerate(((255, 170, 200), (255, 226, 130), (176, 236, 210), (200, 180, 255))):
+        _tex(f"bolletje_{k}", lambda x, y, c=c: _kl(c, 1.0 + 0.04 * ((x + y) % 2)))
     # the waterfall: 16 frames of streaks that fall 1 px per frame (a seamless loop of 16)
     def waterval(schuim):
         n = 16
@@ -224,6 +235,47 @@ def modellen():
         schrijf(f"lint_{k}", [doos((7, 0, 7.8), (9, 16, 8.2), "lint")], {"lint": f"lint_{k}"})
         schrijf(f"lint_eind_{k}", [doos((7, 6, 7.8), (9, 16, 8.2), "lint"), doos((6, 2, 7.8), (10, 6, 8.2), "lint"), doos((5.5, 0, 7.8), (7.5, 2, 8.2), "lint"),
                                    doos((8.5, 0, 7.8), (10.5, 2, 8.2), "lint")], {"lint": f"lint_{k}"})
+    # ---- the night lights
+    def licht(els):
+        for e in els:
+            e["light_emission"] = 15
+        return els
+    w = {"warm": "glas_warm", "roze": "glas_roze", "muis": "muisgrijs", "lijst": "lijst", "hout": "lijst_hout", "wit": "porselein", "blad": "blad_roze",
+         "parel": "parel", "groen": "bladgroen", "knop": "knop"}
+
+    def kies(*n):
+        return {k: w[k] for k in n}
+    muis = [doos((4, 0, 4), (12, 1, 12), "muis"), doos((4.5, 9, 4.5), (11.5, 10.5, 11.5), "muis")] + licht([doos((5, 1, 5), (11, 9, 11), "warm")])
+    for a in (4, 11):
+        muis += [doos((a, 1, 4.2), (a + 1, 9, 5), "muis"), doos((a, 1, 11), (a + 1, 9, 11.8), "muis")]
+    for a in (2.2, 9.2):
+        muis += [doos((a + 0.6, 10, 7.2), (a + 4, 15, 8.8), "muis"), doos((a, 10.8, 7.2), (a + 4.6, 14.2, 8.8), "muis"),
+                 doos((a + 1.2, 11.2, 7.0), (a + 3.4, 13.8, 9.0), "roze")]
+    schrijf("lantaarntje_0", muis, kies("muis", "warm", "roze"))
+    pot = licht([doos((3.5, 1, 3.5), (12.5, 8, 12.5), "warm")]) + [doos((4.5, 0, 4.5), (11.5, 1, 11.5), "wit"), doos((3.2, 3.4, 3.2), (12.8, 5, 12.8), "wit"),
+           doos((4.5, 8, 4.5), (11.5, 9.5, 11.5), "wit"), doos((7, 9.5, 7), (9, 11.5, 9), "knop"), doos((12.5, 3, 7), (14, 5, 9), "wit"),
+           doos((14, 4.5, 7), (15.5, 8, 9), "wit"), doos((1, 2.6, 7.2), (3.5, 3.8, 8.8), "wit"), doos((1, 3.8, 7.2), (2.2, 6.6, 8.8), "wit"),
+           doos((1, 6.4, 7.2), (3.5, 7.6, 8.8), "wit")]
+    schrijf("lantaarntje_1", pot, kies("wit", "warm", "knop"))
+    bl = licht([doos((5.5, 2, 5.5), (10.5, 8, 10.5), "warm")]) + [doos((7, 0, 7), (9, 2, 9), "groen")]
+    for (x0, z0, x1, z1) in ((2.5, 5, 5.5, 11), (10.5, 5, 13.5, 11), (5, 2.5, 11, 5.5), (5, 10.5, 11, 13.5)):
+        bl += [doos((x0, 2, z0), (x1, 4, z1), "blad")]
+    for (x0, z0, x1, z1) in ((1.5, 6, 3, 10), (13, 6, 14.5, 10), (6, 1.5, 10, 3), (6, 13, 10, 14.5)):
+        bl += [doos((x0, 3.5, z0), (x1, 8.5, z1), "blad")]
+    schrijf("lantaarntje_2", bl, kies("blad", "warm", "groen"))
+    sch = licht([doos((5.5, 2, 5.5), (10.5, 7, 10.5), "roze")]) + [doos((2, 0, 3), (14, 2, 13), "parel"), doos((3, 2, 11), (13, 8, 13), "parel"),
+          doos((4.5, 8, 11.4), (11.5, 11, 13), "parel"), doos((3.5, 2, 10.6), (4.5, 8, 11.2), "roze"), doos((7.5, 2, 10.6), (8.5, 10, 11.4), "roze"),
+          doos((11.5, 2, 10.6), (12.5, 8, 11.2), "roze")]
+    schrijf("lantaarntje_3", sch, kies("parel", "roze"))
+    sn = [doos((0, 13.6, 7.6), (16, 14.2, 8.4), "touw")]
+    for k, x in enumerate((1.2, 5.2, 9.2, 13.2)):
+        y = 9.6 + (k % 2) * 0.8
+        sn += [doos((x + 0.5, y + 2.2, 7.6), (x + 1.1, 13.6, 8.4), "touw")] + licht([doos((x, y, 7.1), (x + 1.8, y + 2.2, 8.9), f"b{k}")])
+    schrijf("lampjessnoer", sn, {"touw": "touw", **{f"b{k}": f"bolletje_{k}" for k in range(4)}})
+    le = [doos((1, 0, 1), (15, 0.4, 15), "groen")] + licht([doos((6, 1, 6), (10, 4.5, 10), "warm")])
+    for (x0, z0, x1, z1) in ((3, 5, 6, 11), (10, 5, 13, 11), (5, 3, 11, 6), (5, 10, 11, 13)):
+        le += [doos((x0, 0.4, z0), (x1, 2.6, z1), "blad")]
+    schrijf("lelielampje", le, kies("groen", "blad", "warm"))
     # ---- the waterfall
     for n in ("waterval", "waterval_voet"):
         _w(os.path.join(MD, n + ".json"), {"parent": "minecraft:block/cube_all",
@@ -272,6 +324,9 @@ def blockstates():
         v[f"eind=false,kleur={k}"] = _v(f"lint_{k}")
         v[f"eind=true,kleur={k}"] = _v(f"lint_eind_{k}")
     _w(os.path.join(BS, "pp_lint.json"), {"variants": v})
+    _w(os.path.join(BS, "pp_lantaarntje.json"), {"variants": {f"vorm={k}": _v(f"lantaarntje_{k}") for k in range(4)}})
+    _w(os.path.join(BS, "pp_lampjessnoer.json"), {"variants": {"axis=x": _v("lampjessnoer"), "axis=z": _v("lampjessnoer", 90)}})
+    _w(os.path.join(BS, "pp_lelielampje.json"), {"variants": {"": _v("lelielampje")}})
     _w(os.path.join(BS, "pp_waterval.json"), {"variants": {"voet=false": _v("waterval"), "voet=true": _v("waterval_voet")}})
 
 

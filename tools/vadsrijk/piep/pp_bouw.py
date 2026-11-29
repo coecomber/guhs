@@ -13,6 +13,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import pp_huizen as H  # noqa: E402
 import pp_indeling as I  # noqa: E402
+import pp_licht as LI  # noqa: E402
 import pp_plan as PP  # noqa: E402
 from pp_plan import B, KIND  # noqa: E402
 from pp_vol import Vol, Y0, rng  # noqa: E402
@@ -158,7 +159,7 @@ def bomen(V):
             din = float(rr[i, k] - ri[i, k])
             y = int(top[i, k]) + 1
             if wand[i, k]:
-                if din > 85 or k1 < 0.22 + max(din - 45, 0) * 0.012 or D["bijpas"][i, k] < 9:
+                if din > 118 or k1 < 0.22 + max(din - 45, 0) * 0.0095 or D["bijpas"][i, k] < 9:
                     continue
                 buurt = top[i - 1:i + 2, k - 1:k + 2]
                 if buurt.max() - buurt.min() > 1 or bov[i, k] == B["plan"]:
@@ -220,7 +221,7 @@ def planten(V):
     vrij2 = vrij & (V.V[I_, yi + 1, K_] == 0)
     grond = D["mag"] & (wl < 0) & (pad2 < 0) & op_plan & vrij & np.isin(bov, [B["gras"], B["mos"], B["veld"]])
     ri_, rr = D["ri"], D["rr"]
-    grond &= rr < ri_ + 94
+    grond &= rr < ri_ + 128
 
     def zet(m, s, dy=0):
         V.V[I_[m], yi[m] + dy, K_[m]] = V.id(s)
@@ -341,13 +342,86 @@ def volume(praat=True):
     watervallen(V)
     H.wensboom(V)
     n = bomen(V)
+    leven(V)
+    licht = LI.plaats(V)
     planten(V)
     poi_vrij(V)
     bekleed(V)
     _V = V
     if praat:
-        print(f"piep: gebouwd in {time.time() - t0:.0f} s, {int((V.V > 0).sum())} cellen, {len(V.pal)} blokken, bomen {n}", flush=True)
+        print(f"piep: gebouwd in {time.time() - t0:.0f} s, {int((V.V > 0).sum())} cellen, {len(V.pal)} blokken, bomen {n}, licht {dict(licht)}", flush=True)
     return V
+
+
+def leven(V):
+    """118: a little more on the Wolkenweide and the holiday corner: stones, stumps, cloud tufts, flower beds, a sand rim, balls."""
+    D = V.D
+
+    def vrij(x, z, r=1):
+        i, k = x - PP.X0, z - PP.Z0
+        if D["pad2"][i - r:i + r + 1, k - r:k + r + 1].max() >= 0 or D["wl"][i - r:i + r + 1, k - r:k + r + 1].max() >= 0:
+            return False
+        t = D["top"][i - r:i + r + 1, k - r:k + r + 1]
+        y = PP.grond(x, z)
+        return t.max() - t.min() <= 1 and V.leeg(x, y, z) and V.leeg(x, y + 1, z) and V.get(x, y - 1, z) == "terrein"
+    poi = {(a[0], a[2]) for a in LI.vrije_plekken()}
+
+    def ver(x, z):
+        return all(max(abs(x - a), abs(z - b)) > 2 for a, b in poi)
+    R = rng(118, 1, 1)
+    wx, wz = I.P(*I.WEIDE)
+    for _ in range(170):
+        a, d = R.rand() * 6.283, math.sqrt(R.rand()) * 50
+        x, z = round(wx + math.cos(a) * d), round(wz + math.sin(a) * d)
+        if not vrij(x, z) or not ver(x, z):
+            continue
+        y, q = PP.grond(x, z), R.randint(6)
+        if q == 0:                                        # a fluffy cloud tuft
+            V.bol((x, y, z), 1.6 + R.rand() * 0.8, G + ("wolkenblok_wit" if R.rand() < 0.6 else "wolkenblok_roze"), ry=1.1, ymin=y, keep=True)
+        elif q == 1:                                      # a mossy stone with petals
+            V.zet(x, y, z, M + "mossy_cobblestone")
+            V.zet(x + 1, PP.grond(x + 1, z), z, M + "moss_carpet", keep=True)
+            if R.rand() < 0.5:
+                V.zet(x, y, z + 1, M + "calcite", keep=True)
+        elif q in (2, 3):                                 # a round bed of one flower
+            st = [M + "oxeye_daisy", M + "azure_bluet", G + "zingbloemetje_geel", G + "zingbloemetje_blauw", M + "allium", M + "white_tulip"][R.randint(6)]
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    if math.hypot(dx, dz) < 2.4 and R.rand() < 0.75 and vrij(x + dx, z + dz, 0):
+                        V.zet(x + dx, PP.grond(x + dx, z + dz), z + dz, st, keep=True)
+        elif q == 4:                                      # a stump to sit on
+            V.zet(x, y, z, M + "stripped_birch_log[axis=y]")
+        else:                                             # tall pink grass
+            V.zet(x, y, z, M + "peony[half=lower]")
+            V.zet(x, y + 1, z, M + "peony[half=upper]")
+    vx, vz = I.P(*I.VAKANTIE)
+    for _ in range(90):
+        a, d = R.rand() * 6.283, math.sqrt(R.rand()) * 22
+        x, z = round(vx + math.cos(a) * d), round(vz + math.sin(a) * d)
+        if not vrij(x, z) or not ver(x, z):
+            continue
+        y, q = PP.grond(x, z), R.randint(7)
+        if q == 0:
+            V.zet(x, y, z, M + "mossy_cobblestone")
+            V.zet(x, y, z + 1, M + "calcite", keep=True)
+        elif q == 1:                                      # a beach towel with a cushion
+            if vrij(x, z + 1, 0) and PP.grond(x, z + 1) == y:
+                kl = ["pink", "light_blue", "yellow", "white"][R.randint(4)]
+                V.zet(x, y, z, M + f"{kl}_carpet")
+                V.zet(x, y, z + 1, M + f"{kl}_carpet")
+                V.zet(x, y, z - 1, G + "pluiskussen", keep=True) if PP.grond(x, z - 1) == y else None
+        elif q in (2, 3):
+            st = [M + "orange_tulip", G + "roze_guhbloem", M + "pink_tulip", M + "dandelion", G + "roze_hibiscus"][R.randint(5)]
+            for dx in range(-1, 2):
+                for dz in range(-1, 2):
+                    if R.rand() < 0.8 and vrij(x + dx, z + dz, 0):
+                        V.zet(x + dx, PP.grond(x + dx, z + dz), z + dz, st, keep=True)
+        elif q == 4:
+            V.zet(x, y, z, G + "schelpje")
+        elif q == 5:
+            V.zet(x, y, z, M + ["potted_pink_tulip", "potted_cornflower"][R.randint(2)])
+        else:
+            V.zet(x, y, z, G + "theepotje[facing=south]") if R.rand() < 0.3 else V.zet(x, y, z, M + "pink_petals[facing=north,flower_amount=4]")
 
 
 def vaste_plekken(V):

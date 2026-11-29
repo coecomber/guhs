@@ -80,7 +80,7 @@ _SPOOK = {"gouden_kaarsenrand", "kroonluchter", "kristallen_hanger", "gouden_wan
           "hoogvads_vaandel_onder", "zijden_luifel", "vr_w_litteken_plant", "mini_luchtballon"}
 # small things without collision you walk through
 _DOOR_LOS = {"torch", "wall_torch", "soul_torch", "redstone_torch", "lever", "rail", "tripwire", "end_rod", "pale_hanging_moss",
-             "brown_mushroom", "red_mushroom", "glimpaddenstoel", "guh_waterlelie", "lily_pad", "cobweb", "hanging_roots", "pp_waterval", "pp_lint", "pp_rondraam",
+             "brown_mushroom", "red_mushroom", "glimpaddenstoel", "guh_waterlelie", "lily_pad", "cobweb", "hanging_roots", "pp_waterval", "pp_lint", "pp_rondraam", "pp_lampjessnoer", "pp_lelielampje",
              "glow_lichen", "sculk_vein", "spore_blossom", "short_grass", "tall_grass", "fern", "large_fern", "dead_bush",
              "sweet_berry_bush", "firefly_bush", "bush", "short_dry_grass", "tall_dry_grass", "leaf_litter", "wildflowers",
              "pink_petals", "sunflower", "lilac", "rose_bush", "peony", "allium", "azure_bluet", "cornflower", "oxeye_daisy",

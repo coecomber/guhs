@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "guhs:block/piep/lampjessnoer"
+  },
+  "axis=z": {
+   "model": "guhs:block/piep/lampjessnoer",
+   "y": 90
+  }
+ }
+}

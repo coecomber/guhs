@@ -61,6 +61,20 @@ public final class PpBlokken {
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WATER).sound(SoundType.EMPTY).strength(100f).noOcclusion().noCollision()
                     .noLootTable().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).pushReaction(PushReaction.BLOCK));
 
+    // ---- 118: sweet light along the paths at night
+    /** A little lantern to stand on a post or stump: {@code vorm} 0 mouse ears, 1 teapot, 2 flower, 3 shell. */
+    public static final DeferredBlock<Lantaarntje> LANTAARNTJE = BLOCKS.registerBlock("pp_lantaarntje", Lantaarntje::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.LANTERN).strength(0.5f).noOcclusion().noLootTable()
+                    .lightLevel(s -> 13).pushReaction(PushReaction.BLOCK));
+    /** A string with little lights (between blossom trees and posts). */
+    public static final DeferredBlock<Lampjessnoer> LAMPJESSNOER = BLOCKS.registerBlock("pp_lampjessnoer", Lampjessnoer::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.WOOL).strength(0.3f).noOcclusion().noCollision()
+                    .noLootTable().lightLevel(s -> 10).pushReaction(PushReaction.BLOCK));
+    /** A water lily with a little light in its heart, floating on the lake (no collision: boats and swimmers pass). */
+    public static final DeferredBlock<Lelielampje> LELIELAMPJE = BLOCKS.registerBlock("pp_lelielampje", Lelielampje::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.LILY_PAD).strength(0.2f).noOcclusion().noCollision()
+                    .noLootTable().lightLevel(s -> 9).pushReaction(PushReaction.BLOCK));
+
     private PpBlokken() {
     }
 
@@ -191,6 +205,59 @@ public final class PpBlokken {
         @Override
         protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
             return VORM;
+        }
+    }
+
+    public static class Lantaarntje extends Block {
+        public static final IntegerProperty VORM = IntegerProperty.create("vorm", 0, 3);
+        private static final VoxelShape DOOS = Block.box(4, 0, 4, 12, 12, 12);
+
+        public Lantaarntje(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(VORM, 0));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(VORM);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+            return DOOS;
+        }
+    }
+
+    public static class Lampjessnoer extends Block {
+        public static final EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+        private static final VoxelShape DOOS_X = Block.box(0, 8, 6, 16, 15, 10), DOOS_Z = Block.box(6, 8, 0, 10, 15, 16);
+
+        public Lampjessnoer(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+            return s.getValue(AXIS) == Direction.Axis.X ? DOOS_X : DOOS_Z;
+        }
+    }
+
+    public static class Lelielampje extends Block {
+        private static final VoxelShape DOOS = Block.box(1, 0, 1, 15, 6, 15);
+
+        public Lelielampje(Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+            return DOOS;
         }
     }
 

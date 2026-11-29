@@ -52592,5 +52592,8 @@
   "entity.guhs.vr_pp_kijker": "Guh",
   "vadsrijk.npc.q.pp_vis.aanbod.2": "Je moet wel een beetje kunnen vissen, hoor, zo rond niveau 48. Onze vissen zijn kieskeurig. Bij een beginner doen ze alsof ze waterplant zijn. Blub.",
   "vadsrijk.npc.q.pp_fruit.aanbod.2": "O ja, Paradijsfruit laat niet zomaar los. Met Verzamelen niveau 50 valt het bijna in je pootjes. Daaronder giechelt het alleen maar, njeg.",
-  "vadsrijk.npc.q.pp_honing.aanbod.2": "Ze vragen wel eerst je niveau. Verzamelen 50, dan mag je erbij. Daaronder leunen ze net zo lang tegen je aan tot je weer weggaat. Zoem."
+  "vadsrijk.npc.q.pp_honing.aanbod.2": "Ze vragen wel eerst je niveau. Verzamelen 50, dan mag je erbij. Daaronder leunen ze net zo lang tegen je aan tot je weer weggaat. Zoem.",
+  "block.guhs.pp_lantaarntje": "Muizenlantaarntje",
+  "block.guhs.pp_lampjessnoer": "Lampjessnoer",
+  "block.guhs.pp_lelielampje": "Lelielampje"
 }

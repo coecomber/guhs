@@ -40,7 +40,7 @@
 - wall columns in the free strip (in front of the barrier): 6214, not in the first ledge row: **0**
 - reached (walk / jump) stand cells on top of the wall: **0**
 - lowest face above any reached floor within 30 blocks: **17** blocks (needs 14; a double C-leap gains ~11, the best mount jump 5.8, the Stoomstapper steps 3); too low: **0**
-- wall columns behind the strip: 344915, standing on top is free (inside a corridor's width and under its ceiling): **31** (the pass's own floor and notch)
+- wall columns behind the strip: 410889, standing on top is free (inside a corridor's width and under its ceiling): **31** (the pass's own floor and notch)
   - of those further than 7 blocks from the pass road: **0** []
 - water (a fluid you could swim up) against the wall above y 77: **0** []
 
@@ -60,3 +60,8 @@
 - minecraft:bee_nest: 3
 - guhs:seizoensbloembak: 2
 - guhs:belletjeskristal: 2
+
+## 6. Light on the paths at night (block light, flooded through the real blocks)
+
+- path cells: 12403; mean block light 7.3; dark (< 4): 10.7 %; cosy (4..11): 82.3 %; bright (>= 12): 7.0 %
+- dark stretches longer than 25 blocks: **0**; the longest: 20 at (4950, -1278), 15 at (5120, -1374), 14 at (5088, -1401), 13 at (4924, -1231), 12 at (4963, -1206), 12 at (4750, -1512)

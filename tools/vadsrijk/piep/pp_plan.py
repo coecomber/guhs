@@ -25,12 +25,12 @@ import pp_indeling as I  # noqa: E402
 import zeenaad as ZN  # noqa: E402
 
 VERSIE = 1
-X0, X1, Z0, Z1 = 4540, 5361, -1776, -984
+X0, X1, Z0, Z1 = 4505, 5396, -1804, -956       # (X0 / Z0 shift only by multiples of 7: the tree grid hangs on them)
 NX, NZ = X1 - X0, Z1 - Z0
 CACHE = os.path.join(VR, "_cache", "piep_plan.npz")
 RICHEL_B = 7.0          # ledge width
 RAND_PLAN = 16          # the mouths: the plan's own road stays for rr > ri - RAND_PLAN
-WAND_TOT = 95           # ledge rows / trees / green up to this far into the ring
+WAND_TOT = 130           # ledge rows / trees / green up to this far into the ring
 
 BOV = ["gras", "zand", "rzand", "meerzand", "klei", "grind", "mosk", "p1", "p2", "p3", "pr", "pg", "pad", "cd", "grindpad", "hout",
        "rots", "mos", "aarde", "parel", "veld", "podzol", "plan"]
@@ -484,9 +484,15 @@ def _bereken():
     ringm = wand & (rr < ro)
     top = np.where(ringm, np.floor(rwand), top).astype(np.int32)
     wl = np.where(ringm, -1, wl)
-    groen = np.clip((95 - din) / 40.0, 0, 1)                      # the ledges are green, fading to the bare crest
+    # the ledges are green, fading raggedly to the bare crest: fingers and patches between ~55 and ~125 blocks behind the edge
+    rafel = (ZN.ruis2(X, Z, 34, 921) - 0.5) * 70 + (ZN.ruis2(X, Z, 13, 922) - 0.5) * 34 + (ZN.ruis2(X, Z, 5, 923) - 0.5) * 12
+    breed = np.maximum(ro - ri, 1)
+    schaal = np.clip(breed / 220.0, 0.5, 1)
+    groen = np.where(din < 0.5 * breed, np.clip((88 * schaal + rafel * schaal - din) / 14.0, 0, 1), 0)      # (never over the crest)
     pl_hoogte = np.floor(rh + 0.5)
-    richel = ringm & (top < pl_hoogte - 0.5)
+    vol_hoog = ringm & (rwand >= rh - 1e-6)                        # up on the mountain itself: the plan's own (rounded) height
+    top = np.where(vol_hoog, pl_hoogte, top).astype(np.int32)
+    richel = ringm & ~vol_hoog
     bov = np.where(ringm, np.where((hs < groen) | richel, np.where(hs2 < 0.22, B["mos"], B["gras"]), B["plan"]), bov)
     # ---- the surface of the paths
     c1 = np.where(hs < 0.45, B["p1"], np.where(hs < 0.8, B["p2"], B["p3"]))
@@ -501,7 +507,7 @@ def _bereken():
     bov = np.where((soortp == KIND["hout"]) & droogpad, B["hout"], bov)
     bov = np.where((veld >= 0) & (soortp == 0), B["veld"], bov)
     mag = binnen & ~houd
-    mag |= ringm & (rr < ri + WAND_TOT)
+    mag |= ringm & (rr < ri + np.minimum(WAND_TOT, 0.5 * (ro - ri)))              # (never over the crest: the outside stays)
     return dict(top=top.astype(np.int16), wl=wl.astype(np.int16), bov=bov.astype(np.uint8), pad2=pad2, soortp=soortp, veld=veld,
                 wand=ringm, rij=rij.astype(np.int8), mag=mag, houd=houd, brug=brug, rr=rr.astype(np.float32), ri=ri.astype(np.float32),
                 ro=ro.astype(np.float32), beekd=np.minimum(beekd, 99).astype(np.float32), richel=richel, bijpas=bijpas.astype(np.float32),

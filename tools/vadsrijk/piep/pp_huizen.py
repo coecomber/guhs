@@ -822,8 +822,7 @@ def zangkom(V):
                 d = math.sqrt(dx * dx + dz * dz + (dy * 1.02) ** 2)
                 if 8.6 <= d <= 9.8:
                     a = math.atan2(dz, 1.0 + dx * 0.0 + abs(dy) * 0.9 + 0.001)
-                    a = math.atan2(dz, math.hypot(9.6 - dx, dy + 0.3))          # ribs fan out from the hinge at the back
-                    rib = int((a + math.pi) / 0.27) % 2
+                    rib = (abs(dz) + 1) // 3 % 2                                # upright fan ribs, 3 wide, mirrored
                     V.zet(x + dx, y + dy, z + dz, pl("roze" if rib else "wolkje"))
                 elif dx == 0 and 9.8 < d <= 10.6:
                     V.zet(x + dx, y + dy, z + dz, G + "parelmoer")
@@ -879,10 +878,12 @@ def kraamkamer(V):
     portaal(V, x, z, y, 0, 1, 6, 5, "roze", pl("vanille"))
     # the bow over the door (south gable side)
     for s in (-1, 1):
-        for u, hh in ((1, 0), (2, 1), (3, 1), (4, 1)):
-            for v in range(-hh, hh + 1):
-                V.zet(x + s * u, y + 7 + v, z1 + 2, pl("framboos") if not (u == 3 and v == 0) else pl("roze"))
-        V.zet(x + s * 3, y + 9, z1 + 2, pl("framboos"))
+        for u, lo, hi in ((1, 0, 0), (2, -1, 1), (3, -1, 2), (4, -1, 2), (5, 0, 1)):
+            for v in range(lo, hi + 1):
+                V.zet(x + s * u, y + 7 + v, z1 + 2, pl("roze") if u in (3, 4) and v in (0, 1) else pl("framboos"))
+        V.zet(x + s * 5, y + 9, z1 + 2, plaat(pl("framboos")))
+        V.zet(x + s * 5, y + 6, z1 + 2, plaat(pl("framboos"), "top"))
+        V.zet(x + s * 2, y + 9, z1 + 2, plaat(pl("framboos")))
         V.zet(x + s * 2, y + 5, z1 + 2, pl("framboos"))
     V.zet(x, y + 7, z1 + 2, pl("roze"))
     V.zet(x - 1, y + 6, z1 + 2, pl("framboos"))
@@ -1057,7 +1058,7 @@ def reuzenpaddenstoel(V, x, z, h, r, kleur, seed, y):
     cx, cz = x + 0.4, z
     V.bol((cx, y + h, cz), r, kl, ry=r * 0.58, ymin=y + h, keep=True)
     V.cil(x, z, r - 0.7, y + h, y + h, M + "white_terracotta")
-    for k in range(4):
+    for k in (seed % 4,):                                    # (one lampion each: the grove stays dark and cosy)
         a = k * math.pi / 2 + 0.5
         V.zet(round(x + math.cos(a) * (r - 1.6)), y + h - 1, round(z + math.sin(a) * (r - 1.6)), LAMP[k % 3], keep=True)
 
@@ -1074,6 +1075,7 @@ def boom(V, x, z, soort, y, h, r, seed):
     """A round little tree: a trunk, one big leaf ball and two smaller ones."""
     R = rng(x, z, seed, 17)
     stam, blad, fruit = BOOMSOORT[soort]
+    V.stammen.append((x, z, y, h))
     for i in range(h):
         V.zet(x, y + i, z, stam)
     V.bol((x, y + h + r * 0.25, z), r, blad, ry=r * 0.8, keep=True)

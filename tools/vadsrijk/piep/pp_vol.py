@@ -20,6 +20,7 @@ class Vol:
         self.pal = ["<plan>", "minecraft:air"]
         self.idx = {"minecraft:air": LUCHT}
         self.be = {}
+        self.stammen = []                                 # (x, z, y, trunk height) of the trees (pp_licht: strings of lights)
         self.vrij = np.zeros((PP.NX, PP.NZ), bool)        # columns without plants
         self.geenblad = {}                                # (x, z) -> lowest leaf y allowed
         XX, ZZ = np.meshgrid(np.arange(PP.X0, PP.X1), np.arange(PP.Z0, PP.Z1), indexing="ij")
