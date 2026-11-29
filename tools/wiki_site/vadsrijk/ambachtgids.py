@@ -258,7 +258,7 @@ class Bron:
             voeg(m[1], 8, m[3], m[2], int(m[7]), int(m[4]), int(m[5]), bron="pp", level=int(m[6]))
             out[-1].update(hoofd=ppm(m[8]), extra=ppm(m[9]), kans=float(m[10]))
         for m in re.finditer(r'new Korf\("(pp_\w+)", "(\w+)", (\d+), (\d+), (\d+), ("\w+"|\w+)\)', pp):
-            voeg(m[1], 8, m[2], "KORF", 3, int(m[3]), int(m[4]), honing=ppm(m[6]), bron="pp", level=int(m[5]))
+            voeg(m[1], 8, m[2], "KORF", 6, int(m[3]), int(m[4]), honing=ppm(m[6]), bron="pp", level=int(m[5]))
         if self.paradijs and not any(g["bron"] == "pp" for g in out):
             self.notes.append("ambachtgids: no Piep Paradijs spots parsed from PiepHaken.java")
         for zone in (6, 7):

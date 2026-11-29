@@ -70,8 +70,8 @@ public final class Brouwsels {
         d("vonkenthee", 7, 3400, 0, false);
         d("koperlimonade", 7, 0, 400, false);
         d("topelixer", 7, 1700, 220, true);
-        // Het Piep Paradijs: the numbers of the grote vadsdrank
-        d("bloesemthee", 2, Drinken.GROOT_VADS, 0, false);
+        // Het Piep Paradijs: the numbers of the stoom-vadsdrank
+        d("bloesemthee", 7, 3400, 0, false);
     }
 
     private Brouwsels() {

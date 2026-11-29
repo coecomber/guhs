@@ -57,7 +57,7 @@ public class VadsrijkAmbachtTachtigGameTests {
         TreeSet<Integer> z7 = new TreeSet<>();
         for (Groep g : AmbachtPlekken.GROEPEN) {
             if (PiepHaken.is(g)) {
-                continue;   // (Het Piep Paradijs: own levels 1-58, VadsrijkAmbachtPiepGameTests)
+                continue;   // (Het Piep Paradijs: own levels 48-75, VadsrijkAmbachtPiepGameTests)
             }
             boolean continent = g.zone() >= 6;
             helper.assertTrue(g.eigenLevel() == continent, g.id() + ": own level only on the continent");

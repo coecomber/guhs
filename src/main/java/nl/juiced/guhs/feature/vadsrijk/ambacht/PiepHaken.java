@@ -20,8 +20,10 @@ import nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepGebied;
 import nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepSfeer;
 
 /**
- * Het Piep Paradijs: its gathering spots (like {@link NiemandslandHaken}). Anyone may enter without a level, so the levels run from 1
- * to 58 and every kind has one at level 1: flower picking, fruit from the orchard, fishing in the lake, blossom honey, a few herbs.
+ * Het Piep Paradijs: its gathering spots (like {@link NiemandslandHaken}). Anyone may enter without a level, but players come
+ * here with a base level of 60 and up (owner, after test client 5): the crafts run from 48 to 75, with a spot at 50 or lower for every
+ * activity (flower picking, fruit from the orchard, fishing in the lake, blossom honey; the cheese mill asks no level). The herbs and
+ * fish are T5-T7; a spot of level 70+ now and then gives a top material, like the rest of the continent.
  * <ul>
  *   <li>The groups are {@link #ZONE} 8 in the ambacht tables only (a page of their own in the Ambachtsboek, own hive limit); nothing else
  *   in the Vadsrijk knows a zone 8. The anchors are wereld's {@code pp_} spots ({@link PiepGebied#plek}).</li>
@@ -38,7 +40,7 @@ public final class PiepHaken {
     public static final String BLOESEM = "paradijsbloesem", KERS = "piepkers", HONING = "paradijshoning", KOI = "parelkoi", KAASJE = "piepkaasje";
 
     /**
-     * One group: id, kind, POI, spots, radius, its own level, the tier it looks like and gathers, its own main material ("" = the
+     * One group: id, kind, POI, spots, radius, its own level, the tier it gathers, its own main material ("" = the
      * tier's), an extra material ("" = none) and the chance on it.
      */
     public record Plek(String id, NodeSoort soort, String poi, int aantal, int straal, int level, int tier, String hoofd, String extra, double kans) {
@@ -49,31 +51,31 @@ public final class PiepHaken {
 
     public static final List<Plek> PLEKKEN = List.of(
             // flowers and herbs
-            new Plek("pp_pluk_bloemenvelden", NodeSoort.KRUID, "pp_bloemenvelden", 8, 40, 1, 1, "", BLOESEM, 0.40),
-            new Plek("pp_pluk_heuvels", NodeSoort.KRUID, "pp_wortelholletjes", 6, 44, 8, 1, "", BLOESEM, 0.30),
-            new Plek("pp_pluk_wolkenweide", NodeSoort.KRUID, "pp_wolkenweide", 6, 40, 16, 2, "", BLOESEM, 0.30),
-            new Plek("pp_pluk_paddenstoelen", NodeSoort.KRUID, "pp_paddenstoelen", 5, 36, 26, 3, "", "", 0),
-            new Plek("pp_pluk_vakantie", NodeSoort.KRUID, "pp_vakantiehoekje", 5, 32, 36, 4, "", BLOESEM, 0.30),
-            new Plek("pp_pluk_theetuin", NodeSoort.KRUID, "pp_theetuin", 3, 16, 46, 5, "", BLOESEM, 0.50),
-            new Plek("pp_pluk_bellendraak", NodeSoort.KRUID, "pp_bellendraaknest", 3, 24, 58, 6, "", "", 0),
-            // fruit (tier 2 = the berry bush look)
-            new Plek("pp_fruit_boomgaard", NodeSoort.KRUID, "pp_boomgaard", 7, 44, 1, 2, KERS, "", 0),
-            new Plek("pp_fruit_bloesem", NodeSoort.KRUID, "pp_boomgaard", 5, 44, 20, 2, KERS, BLOESEM, 0.60),
+            new Plek("pp_pluk_bloemenvelden", NodeSoort.KRUID, "pp_bloemenvelden", 8, 40, 48, 5, "", BLOESEM, 0.40),
+            new Plek("pp_pluk_heuvels", NodeSoort.KRUID, "pp_wortelholletjes", 6, 44, 52, 5, "", BLOESEM, 0.30),
+            new Plek("pp_pluk_wolkenweide", NodeSoort.KRUID, "pp_wolkenweide", 6, 40, 56, 6, "", BLOESEM, 0.30),
+            new Plek("pp_pluk_paddenstoelen", NodeSoort.KRUID, "pp_paddenstoelen", 5, 36, 60, 6, "", "", 0),
+            new Plek("pp_pluk_vakantie", NodeSoort.KRUID, "pp_vakantiehoekje", 5, 32, 64, 7, "", BLOESEM, 0.30),
+            new Plek("pp_pluk_theetuin", NodeSoort.KRUID, "pp_theetuin", 3, 16, 69, 7, "", BLOESEM, 0.50),
+            new Plek("pp_pluk_bellendraak", NodeSoort.KRUID, "pp_bellendraaknest", 3, 24, 75, 7, "", "", 0),
+            // fruit (drawn as the berry bush: Groep.uiterlijk)
+            new Plek("pp_fruit_boomgaard", NodeSoort.KRUID, "pp_boomgaard", 7, 44, 50, 6, KERS, "", 0),
+            new Plek("pp_fruit_bloesem", NodeSoort.KRUID, "pp_boomgaard", 5, 44, 66, 7, KERS, BLOESEM, 0.60),
             // fishing in the lake (and the pool under the Sluierval)
-            new Plek("pp_vis_strandje", NodeSoort.VIS, "pp_anker_vis_1", 5, 34, 1, 1, "", KOI, 0.08),
-            new Plek("pp_vis_oever", NodeSoort.VIS, "pp_anker_vis_5", 5, 40, 12, 2, "", KOI, 0.10),
-            new Plek("pp_vis_wensboom", NodeSoort.VIS, "pp_wensboom", 5, 26, 22, 3, "", KOI, 0.15),
-            new Plek("pp_vis_plonsjesrots", NodeSoort.VIS, "pp_plonsjesrots", 4, 24, 34, 4, "", KOI, 0.25),
-            new Plek("pp_vis_westoever", NodeSoort.VIS, "pp_anker_vis_6", 4, 30, 44, 5, "", KOI, 0.15),
-            new Plek("pp_vis_sluierval", NodeSoort.VIS, "pp_anker_sluierval", 3, 30, 56, 6, "", KOI, 0.20));
+            new Plek("pp_vis_strandje", NodeSoort.VIS, "pp_anker_vis_1", 5, 34, 48, 5, "", KOI, 0.08),
+            new Plek("pp_vis_oever", NodeSoort.VIS, "pp_anker_vis_5", 5, 40, 53, 6, "", KOI, 0.10),
+            new Plek("pp_vis_wensboom", NodeSoort.VIS, "pp_wensboom", 5, 26, 58, 6, "", KOI, 0.15),
+            new Plek("pp_vis_westoever", NodeSoort.VIS, "pp_anker_vis_6", 4, 30, 63, 7, "", KOI, 0.15),
+            new Plek("pp_vis_plonsjesrots", NodeSoort.VIS, "pp_plonsjesrots", 4, 24, 68, 7, "", KOI, 0.25),
+            new Plek("pp_vis_sluierval", NodeSoort.VIS, "pp_anker_sluierval", 3, 30, 74, 7, "", KOI, 0.20));
 
     /** A bee meadow: id, POI, spots, radius, level, honey. */
     public record Korf(String id, String poi, int aantal, int straal, int level, String honing) {
     }
 
     public static final List<Korf> KORVEN = List.of(
-            new Korf("pp_korf_boomgaard", "pp_boomgaard", 4, 40, 1, HONING),
-            new Korf("pp_korf_bloemenvelden", "pp_bloemenvelden", 4, 40, 18, "bloesemhoning"));
+            new Korf("pp_korf_boomgaard", "pp_boomgaard", 4, 40, 50, HONING),
+            new Korf("pp_korf_bloemenvelden", "pp_bloemenvelden", 4, 40, 62, HONING));
 
     private static boolean klaar;
 
@@ -92,7 +94,7 @@ public final class PiepHaken {
             AmbachtPlekken.zetLevel(p.id(), p.level());
         }
         for (Korf k : KORVEN) {
-            AmbachtPlekken.korfGroep(k.id(), ZONE, k.poi(), 3, k.honing(), k.aantal(), k.straal());
+            AmbachtPlekken.korfGroep(k.id(), ZONE, k.poi(), 6, k.honing(), k.aantal(), k.straal());
             AmbachtPlekken.zetLevel(k.id(), k.level());
         }
         nl.juiced.guhs.world.TikWacht.post("PiepHaken.gezien", e -> tik(e.getServer()));
@@ -116,6 +118,9 @@ public final class PiepHaken {
         }
         return null;
     }
+
+    /** The fruit bushes are drawn as tier 2's berry bush, whatever they gather. */
+    static final int FRUIT_UITERLIJK = 2;
 
     // ---- found it? ---------------------------------------------------------------------------------------------------------------
 

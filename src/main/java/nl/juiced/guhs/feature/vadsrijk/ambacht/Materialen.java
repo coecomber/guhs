@@ -185,11 +185,11 @@ public final class Materialen {
         top("tandwielkarper", NodeSoort.VIS, 0xE8B850);
         // ---- Het Piep Paradijs (PiepHaken): sweet extras, a fruit, its own honey, the cheese of the Muisjesmolen. Only found there;
         // the tier is the recipes' -----------------------------------------------------------------------------------------------
-        paradijs("paradijsbloesem", NodeSoort.KRUID, 1, 0xFFB0D8);
-        paradijs("piepkers", NodeSoort.KRUID, 1, 0xFF4A7A);
-        paradijs("piepkaasje", NodeSoort.KRUID, 1, 0xFFD860);
-        paradijs("paradijshoning", NodeSoort.KORF, 1, 0xFFC8A0);
-        paradijs("parelkoi", NodeSoort.VIS, 2, 0xFFF0F4);
+        paradijs("paradijsbloesem", NodeSoort.KRUID, 6, 0xFFB0D8);
+        paradijs("piepkers", NodeSoort.KRUID, 6, 0xFF4A7A);
+        paradijs("piepkaasje", NodeSoort.KRUID, 6, 0xFFD860);
+        paradijs("paradijshoning", NodeSoort.KORF, 6, 0xFFC8A0);
+        paradijs("parelkoi", NodeSoort.VIS, 6, 0xFFF0F4);
     }
 
     /**

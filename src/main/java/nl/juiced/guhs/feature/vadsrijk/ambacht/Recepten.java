@@ -297,12 +297,12 @@ public final class Recepten {
         r("ketelkarper", Ambacht.KOKEN, 76, 7, "eten:ketelkarper", 2, i(1, "tandwielkarper"), i(1, "dakmunt"), i(1, "ketelhout"));
         r("vonkenfeestmaal", Ambacht.KOKEN, 78, 7, "eten:vonkenfeestmaal", 1, i(1, "tandwielkarper"), i(2, "vonkenbloem"), i(2, HONING7), i(1, "dakmunt"));
         r("topelixer", Ambacht.KOKEN, 80, 7, "drank:topelixer", 2, i(1, "vonkenbloem"), i(1, "koninginnengelei"), i(2, HONING7));
-        // ---- Het Piep Paradijs: a few sweet ones for every level (no power: the numbers of an existing dish/drink of that tier) and a pink
+        // ---- Het Piep Paradijs: a few sweet ones, level 50-64 (no power: the numbers of an existing dish/drink of that tier) and a pink
         // ear bow for a guh at home; hidden until you found the Paradise (PiepHaken.recept) ---------------------------------------------
-        r("paradijstaartje", Ambacht.KOKEN, 4, 1, "eten:paradijstaartje", 2, i(2, "piepkers"), i(1, "paradijshoning"));
-        r("bloesemthee", Ambacht.KOKEN, 14, 2, "drank:bloesemthee", 2, i(2, "paradijsbloesem"), i(1, "paradijshoning", "bloesemhoning"));
-        r("piepkaasfondue", Ambacht.KOKEN, 18, 2, "eten:piepkaasfondue", 2, i(2, "piepkaasje"), i(1, "parelkoi"), i(1, "piepkers"));
-        r("post_oorstrikje", Ambacht.SMEDEN, 10, 1, "post:oorstrikje", 1, i(4, "paradijsbloesem"), i(3, "pluiskatoen"));
+        r("paradijstaartje", Ambacht.KOKEN, 50, 6, "eten:paradijstaartje", 2, i(2, "piepkers"), i(1, "paradijshoning"));
+        r("bloesemthee", Ambacht.KOKEN, 58, 7, "drank:bloesemthee", 2, i(2, "paradijsbloesem"), i(1, "paradijshoning"));
+        r("piepkaasfondue", Ambacht.KOKEN, 64, 7, "eten:piepkaasfondue", 2, i(2, "piepkaasje"), i(1, "parelkoi"), i(1, "piepkers"));
+        r("post_oorstrikje", Ambacht.SMEDEN, 53, 6, "post:oorstrikje", 1, i(4, "paradijsbloesem"), i(3, "zijdedraad"));
     }
 
     private Recepten() {

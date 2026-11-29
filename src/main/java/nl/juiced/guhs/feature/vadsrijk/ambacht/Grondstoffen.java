@@ -278,11 +278,11 @@ public final class Grondstoffen extends SavedData {
                     setDirty();
                 } else if (vol && !st.getValue(GrondstofBlok.VOL)) {
                     if (!verhuis(sl, s, n, budget)) {
-                        sl.setBlock(n.pos, staat(soort, g.tier(), true), FLAGS);
+                        sl.setBlock(n.pos, staat(soort, g.uiterlijk(), true), FLAGS);
                     }
                     return;
-                } else if (st.getValue(GrondstofBlok.VOL) != vol || st.getValue(GrondstofBlok.TIER) != Math.max(1, Math.min(AmbachtXp.MAX_TIER, g.tier()))) {
-                    sl.setBlock(n.pos, staat(soort, g.tier(), vol), FLAGS);
+                } else if (st.getValue(GrondstofBlok.VOL) != vol || st.getValue(GrondstofBlok.TIER) != Math.max(1, Math.min(AmbachtXp.MAX_TIER, g.uiterlijk()))) {
+                    sl.setBlock(n.pos, staat(soort, g.uiterlijk(), vol), FLAGS);
                     return;
                 }
             }
@@ -337,7 +337,7 @@ public final class Grondstoffen extends SavedData {
         n.oud = sl.getBlockState(t);
         n.pos = t;
         n.idx = i;
-        sl.setBlock(t, staat(soort, s.groep().tier(), vol), FLAGS);
+        sl.setBlock(t, staat(soort, s.groep().uiterlijk(), vol), FLAGS);
         setDirty();
     }
 

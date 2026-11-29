@@ -58,7 +58,7 @@ public class VadsrijkAmbachtPiepGameTests {
         return MateriaalTas.tel(p, x -> Materialen.van(x) != null && Materialen.van(x).id().equals(id));
     }
 
-    /** Every group: inside the basin, its own level 1-60, its materials exist; every kind has a level-1 spot and no gap above 13. */
+    /** Every group: inside the basin, its own level 48-75, its materials exist (T5-T7); every activity can be done at 50, no gap above 6. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void plekkenEnLevels(GameTestHelper helper) {
         Set<String> ids = new HashSet<>();
@@ -73,25 +73,29 @@ public class VadsrijkAmbachtPiepGameTests {
             ids.add(g.id());
             BlockPos a = g.anker();
             helper.assertTrue(a != null && PiepGebied.in(a.getX(), a.getY(), a.getZ()), g.id() + " in the basin: " + a);
-            helper.assertTrue(g.eigenLevel() && g.level() >= 1 && g.level() <= 60 && Verzamelen.nodig(g) == g.level(), g.id() + ": level " + g.level());
+            helper.assertTrue(g.eigenLevel() && g.level() >= 48 && g.level() <= 75 && g.level() <= AmbachtXp.CAP_ZONE7 && Verzamelen.nodig(g) == g.level(), g.id() + ": level " + g.level());
             if (g.soort() == NodeSoort.KORF) {
                 helper.assertTrue(Materialen.ALLE.get(g.honing()) != null && Materialen.ALLE.get(g.honing()).soort() == NodeSoort.KORF, g.id() + ": a honey");
             } else {
                 helper.assertTrue(PiepHaken.hoofd(g) != null || !Materialen.van(g.soort(), g.tier()).isEmpty(), g.id() + ": something to gather");
+                helper.assertTrue(g.tier() >= 5 && g.tier() <= 7 && g.level() >= AmbachtXp.tierLevel(g.tier()), g.id() + ": T5-T7 that fits its level, T" + g.tier());
                 (g.soort() == NodeSoort.VIS ? vis : pluk).add(g.level());
             }
         }
         helper.assertTrue(ids.size() == PiepHaken.PLEKKEN.size() + PiepHaken.KORVEN.size(), "registered: " + ids);
         for (TreeSet<Integer> l : List.of(pluk, vis)) {
-            helper.assertTrue(l.first() == 1 && l.last() <= 60, "from level 1: " + l);
-            int vorige = 1;
+            helper.assertTrue(l.first() <= 50 && l.last() >= 70, "from 50 or lower to 70+: " + l);
+            int vorige = l.first();
             for (int x : l) {
-                helper.assertTrue(x - vorige <= 13, "no big gap: " + l);
+                helper.assertTrue(x - vorige <= 6, "no big gap: " + l);
                 vorige = x;
             }
         }
-        long laag = PiepHaken.PLEKKEN.stream().filter(p -> p.level() <= 12).count() + PiepHaken.KORVEN.stream().filter(k -> k.level() <= 12).count();
-        helper.assertTrue(laag >= 6, "enough for low-level players: " + laag);
+        for (String soort : List.of("pp_pluk_", PiepHaken.FRUIT, "pp_vis_", PiepHaken.KORF)) {   // (the cheese mill asks no level)
+            helper.assertTrue(ids.stream().anyMatch(id -> id.startsWith(soort) && AmbachtPlekken.groep(id).level() <= 50), soort + ": the book's activity at level 50");
+        }
+        Groep fruit = AmbachtPlekken.groep("pp_fruit_bloesem"), kruid = AmbachtPlekken.groep("pp_pluk_theetuin");
+        helper.assertTrue(fruit.uiterlijk() == 2 && fruit.tier() == 7 && kruid.uiterlijk() == kruid.tier(), "fruit bushes look like berry bushes");
         helper.assertTrue(AmbachtPlekken.groep("pp_fruit_boomgaard").zoek() == AmbachtPlekken.Zoek.BOOM, "fruit by a trunk");
         // the basin itself: the lake is in it, the ring, the mainland and the deep are not; no zone music, its own bed
         helper.assertTrue(PiepGebied.in(4950, 66, -1380) && !PiepGebied.in(4450, 66, -1399) && !PiepGebied.in(4950, 10, -1380) && !PiepGebied.in(4000, 66, -1400),
@@ -111,12 +115,14 @@ public class VadsrijkAmbachtPiepGameTests {
         helper.succeed();
     }
 
-    /** Harvesting at level 1: herbs + blossom, fruit, fish + parelkoi, honey; every one reports its quest event. */
+    /** Harvesting at level 50: herbs + blossom, fruit, fish + parelkoi, honey; every one reports its quest event. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void oogstEnMeld(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         ServerPlayer p = speler(helper);
         int n = 0;
+        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, 50);
+        AmbachtData.zetLevel(p, Ambacht.VISSEN, 50);
         String[][] wat = {{"pp_pluk_bloemenvelden", "geplukt", PiepHaken.BLOESEM}, {"pp_fruit_boomgaard", "fruit", PiepHaken.KERS},
                 {"pp_vis_strandje", "gevist", PiepHaken.KOI}};
         for (String[] w : wat) {
@@ -139,8 +145,10 @@ public class VadsrijkAmbachtPiepGameTests {
         helper.assertTrue(Verzamelen.doeOogst(p, sl, spot(helper, hoog, n++), 1).equals("vadsrijk.ambacht.oogst.te_laag"), "its own level");
         Groep kg = AmbachtPlekken.groep("pp_korf_boomgaard");
         Spot k = spot(helper, kg, n);
-        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, 1);
-        helper.assertTrue(Verzamelen.doeOogst(p, sl, k, 1).isEmpty() && Imkeren.eigen(p, k), "a hive at level 1");
+        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, kg.level() - 1);
+        helper.assertTrue(!Verzamelen.doeOogst(p, sl, k, 1).isEmpty() && !Imkeren.eigen(p, k), "not below its level");
+        AmbachtData.zetLevel(p, Ambacht.VERZAMELEN, kg.level());
+        helper.assertTrue(kg.level() <= 50 && Verzamelen.doeOogst(p, sl, k, 1).isEmpty() && Imkeren.eigen(p, k), "a hive at level 50");
         Imkeren.vul(p, k);
         Verzamelen.doeOogst(p, sl, k, 2);
         helper.assertTrue(tel(p, PiepHaken.HONING) == Imkeren.MAX_RATEN && PiepSfeer.gedaan(p, "honing") == 1, "paradijshoning + pp:honing");
@@ -167,15 +175,15 @@ public class VadsrijkAmbachtPiepGameTests {
                 continue;
             }
             n++;
-            helper.assertTrue(r.level() <= 20 && r.tier() <= 3, r.id() + ": for everyone");
+            helper.assertTrue(r.level() >= 50 && r.level() <= 65 && r.tier() >= 6, r.id() + ": level 50-65");
             helper.assertTrue(!Bestelbord.POOL.containsKey("breng_" + r.id()), r.id() + ": no order");
             if (r.soort().equals("eten")) {
                 Eten.Gerecht g = Eten.GERECHTEN.get(r.doel());
                 helper.assertTrue(Eten.GERECHTEN.values().stream().anyMatch(x -> x != g && x.tier() <= g.tier() && x.stats().equals(g.stats())
                         || x != g && x.tier() <= g.tier() && x.stats().toString().equals(g.stats().toString())), r.id() + ": the numbers of an existing dish");
             } else if (r.soort().equals("drank")) {
-                Brouwsels.Drank d = Brouwsels.DRANKEN.get(r.doel()), gvd = Brouwsels.DRANKEN.get("grote_vadsdrank");
-                helper.assertTrue(d.vads() == gvd.vads() && d.energie() == 0 && !d.wast(), r.id() + ": the grote vadsdrank's numbers");
+                Brouwsels.Drank d = Brouwsels.DRANKEN.get(r.doel()), gvd = Brouwsels.DRANKEN.get("stoom_vadsdrank");
+                helper.assertTrue(d.vads() == gvd.vads() && d.energie() == 0 && !d.wast(), r.id() + ": the stoom-vadsdrank's numbers");
             }
         }
         helper.assertTrue(n == 4, "4 recipes: " + n);

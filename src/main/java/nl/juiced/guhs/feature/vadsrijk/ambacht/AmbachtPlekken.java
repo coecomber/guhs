@@ -54,6 +54,11 @@ public final class AmbachtPlekken {
             return soort.ambacht;
         }
 
+        /** Which tier's look the node blocks have: its own, except the Paradise's fruit bushes. */
+        public int uiterlijk() {
+            return id.startsWith(PiepHaken.FRUIT) ? PiepHaken.FRUIT_UITERLIJK : tier;
+        }
+
         /** 1.11: does this group have its own level (the continent)? Zones 1-5: no, they follow their tier. */
         public boolean eigenLevel() {
             return LEVELS.containsKey(id);
