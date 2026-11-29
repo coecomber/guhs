@@ -3,6 +3,11 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.11.3 — Minecraft 26.1.2
+
+- **Worn jewellery after logging in:** the server now sends the worn pieces at login; before, someone who logged in inside the Vadsrijk saw empty slots until the first creature (nothing was lost).
+- **The ruined lookout tower** (no-man's-land): the spiral stair could not be walked (the ring's corners were wall, the door arch blocked the first step). Now half steps all the way up.
+
 ## 1.11.2 — Minecraft 26.1.2
 
 - **Het Piep Paradijs opens** (`GrauweNevel.PARADIJS_OPEN`): a hidden, non-combat zone in the mountain ring (world, residents, four new creatures, knuffelalbum, 25 small quests, Blub choir, own Verkenningsboek page, craft spots 48-75, ambience, pets and the Pluiseenhoorn mount). Found, not announced: hidden on the travel map, the quest board and the wardrobe until found, and in the mist on the website map.

@@ -557,7 +557,10 @@ def uitkijktoren(B):
     g = y - 1
     VLOER = POI["nl_uitkijktoren_top"][1] - 1          # the top floor (stand y on it = nl_uitkijktoren_top)
     G = Grond(tx - 14, tz - 14, tx + 14, tz + 14)
-    R_UIT, R_IN = 3.6, 2.4
+    R_UIT = 3.6
+    # (2026-11-29, Luc: the top could not be reached.) The old spiral ran over a ring whose four corners were wall (only diagonal
+    # ways through) and its first stair sat under the door arch. Now: a full square ring of 16 cells round the 3x3 pillar, half a
+    # block up per cell (slabs, so also in the corners), the door cell flat, the well over the last steps open.
     steen = ["minecraft:stone_bricks", "minecraft:stone_bricks", "minecraft:mossy_stone_bricks", "minecraft:cracked_stone_bricks",
              "minecraft:andesite"]
 
@@ -567,59 +570,57 @@ def uitkijktoren(B):
     def kapot(x, z):
         a = math.atan2(z - tz, x - tx)
         return -1.9 < a < -0.6
+
+    def soort(x, z):
+        """'pilaar' / 'ring' (the stair) / 'muur' / None (outside): 7 x 7 without the corners."""
+        ax, az = abs(x - tx), abs(z - tz)
+        m = max(ax, az)
+        return "pilaar" if m <= 1 else "ring" if m == 2 else "muur" if m == 3 and min(ax, az) <= 2 else None
     cellen = [(x, z) for x in range(tx - 4, tx + 5) for z in range(tz - 4, tz + 5)]
-    # the inner ring (spiral stair) cells ordered by angle, starting at the door side (south) going clockwise
-    ring = sorted([(x, z) for x, z in cellen if 1.5 <= math.hypot(x - tx, z - tz) < R_IN],
+    # the ring in walking order, from the door cell (south) clockwise
+    ring = sorted([q for q in cellen if soort(*q) == "ring"],
                   key=lambda q: (math.atan2(q[1] - tz, q[0] - tx) - math.pi / 2) % (2 * math.pi))
     n = len(ring)
-    treden = {}
-    hoogte = VLOER - g                           # rises from the ground floor to the top floor
-    for k in range(hoogte):
-        x, z = ring[k % n]
-        treden.setdefault((x, z), []).append(g + 1 + k)
+    stappen = 2 * (VLOER - g)                    # half blocks from the ground floor (g) to the top floor (VLOER)
+    put = {ring[k % n] for k in range(stappen - 7, stappen)}                      # the open well over the last steps
     for x, z in cellen:
-        d = math.hypot(x - tx, z - tz)
-        if d > R_UIT:
+        wat = soort(x, z)
+        if wat is None:
             continue
         for yy in range(g - 3, g + 1):
             B.zet(x, yy, z, "minecraft:cobblestone" if yy < g else "minecraft:mossy_cobblestone" if h01(x, z, 342) < 0.3
                   else "minecraft:cobblestone")
-        if d >= R_IN:                                            # the wall
-            top = VLOER - 1 if not kapot(x, z) else VLOER - 5 - int(h01(x, z, 343) * 4)
+        if wat == "muur":
+            # (the broken side: ragged, but never so low that you step off the stair by accident)
+            top = VLOER - 1 if not kapot(x, z) else VLOER - int(h01(x, z, 343) * 2)
             for yy in range(g + 1, top + 1):
                 B.zet(x, yy, z, mat(x, yy, z))
-        elif d < 1.5:                                            # the central pillar (3 x 3)
+            for yy in range(top + 1, VLOER + 2):
+                B.leeg(x, yy, z)
+        elif wat == "pilaar":
             for yy in range(g + 1, VLOER + 1):
                 B.zet(x, yy, z, "minecraft:stone_bricks")
         else:
-            for yy in range(g + 1, VLOER):
+            for yy in range(g + 1, VLOER + 1):
                 B.leeg(x, yy, z)
-    # the spiral stair: every step a stair block facing the walking direction, the cell under it filled
-    for k in range(hoogte):
+    # the stair: step k (1..) has its top half a block above step k - 1
+    for k in range(1, stappen + 1):
         x, z = ring[k % n]
-        nx_, nz_ = ring[(k + 1) % n]
-        f = kardinaal(nx_ - x, nz_ - z)
-        yy = g + 1 + k
-        B.zet(x, yy, z, f"minecraft:stone_brick_stairs[facing={f},half=bottom,shape=straight,waterlogged=false]")
-        if k >= n:
-            B.zet(x, yy - 1, z, "minecraft:stone_bricks")
-    # the top floor: the whole disc at VLOER except the stairwell under the last steps; battlements on the outer cells
+        B.zet(x, g + (k + 1) // 2, z, f"minecraft:stone_brick_slab[type={'bottom' if k % 2 else 'top'},waterlogged=false]")
+    # the top floor: the whole disc at VLOER except the well; battlements on the outer cells
     for x, z in cellen:
-        d = math.hypot(x - tx, z - tz)
-        if d > R_UIT:
-            continue
-        stappen = treden.get((x, z), [])
-        if any(VLOER - 4 <= s <= VLOER for s in stappen):
-            continue                                             # (the stairwell; the last step at VLOER is part of the floor)
-        if kapot(x, z) and d >= R_IN - 0.5:
+        wat = soort(x, z)
+        if wat is None or (x, z) in put or (x, z) == ring[stappen % n]:
+            continue                                             # (the last step is part of the floor)
+        if wat == "muur" and kapot(x, z):
             continue                                             # the collapsed edge
         if (x, z) == (dx_, dz_) or (x, z) == (tx, tz):
             B.zet(x, VLOER, z, "minecraft:spruce_planks")
-        elif d < R_IN and h01(x, z, 344) < 0.15:
+        elif wat != "muur" and h01(x, z, 344) < 0.15:
             B.zet(x, VLOER, z, "minecraft:spruce_slab[type=top,waterlogged=false]")      # a loose board
         else:
-            B.zet(x, VLOER, z, "minecraft:spruce_planks" if d < R_IN else mat(x, VLOER, z))
-        if d > 3.15 and (x, z) != (dx_, dz_) and not kapot(x, z):
+            B.zet(x, VLOER, z, "minecraft:spruce_planks" if wat != "muur" else mat(x, VLOER, z))
+        if wat == "muur" and (x, z) != (dx_, dz_):
             if int(math.degrees(math.atan2(z - tz, x - tx)) // 30) % 2 == 0:
                 B.zet(x, VLOER + 1, z, mat(x, VLOER + 1, z))
     # the doorway (south): 2 high + an arch

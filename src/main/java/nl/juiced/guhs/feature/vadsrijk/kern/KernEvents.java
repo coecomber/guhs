@@ -47,6 +47,11 @@ final class KernEvents {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 verzoen(p);
+                // the client forgets the worn pieces on logging out, and verzoen sends nothing to a player who was already inside:
+                // without this the slots looked empty until the first creature gave item xp (2026-11-29)
+                if (Vadsrijk.in(p)) {
+                    Sieraden.stuur(p);
+                }
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
