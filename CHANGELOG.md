@@ -8,6 +8,7 @@ All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 - **Worn jewellery after logging in:** the server now sends the worn pieces at login; before, someone who logged in inside the Vadsrijk saw empty slots until the first creature (nothing was lost).
 - **The ruined lookout tower** (no-man's-land): the spiral stair could not be walked (the ring's corners were wall, the door arch blocked the first step). Now half steps all the way up.
 - **De Dadelapenbende** (zone 6): the six date baskets stand at real palms beside the walkways (four of the six hung in the air, partly over the water).
+- **De Zingende Zoutgrot** (zone 6): the crystal wall opens for whoever played the caravan song (nothing opened it, so the chest could not be reached).
 
 ## 1.11.2 — Minecraft 26.1.2
 

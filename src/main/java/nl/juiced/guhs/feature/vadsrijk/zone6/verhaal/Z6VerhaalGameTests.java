@@ -388,4 +388,32 @@ public class Z6VerhaalGameTests {
         helper.assertTrue(buiten.isEmpty(), "spots outside the Zijdeland's tick box: " + buiten);
         helper.succeed();
     }
+
+    /** 2026-11-29 (Luc, live): nothing opened the crystal wall in the Zoutgrot. It may open after the song only, and goes back as it was. */
+    @GuhTest(template = "empty", batch = B)
+    public static void kristalwandNaHetLied(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        schoon(p);
+        Quest q = Quests.van(Z6Kristalwand.QUEST);
+        helper.assertTrue(q != null && !Z6Kristalwand.mag(p), "no quest: closed");
+        Questlog.neemAan(p, q);
+        helper.assertTrue(!Z6Kristalwand.mag(p), "the song is not played yet: closed");
+        NpcApi.meld(p, "z6_puzzel", "lied");
+        helper.assertTrue(Z6Kristalwand.mag(p), "the song is played: open");
+        net.minecraft.server.level.ServerLevel sl = helper.getLevel();
+        BlockPos m = helper.absolutePos(new BlockPos(2, 3, 2));
+        Z6Kristalwand.zet(sl, m, false);
+        int n = 0;
+        for (BlockPos b : Z6Kristalwand.blokken(m)) {
+            helper.assertTrue(sl.getBlockState(b) == Z6Kristalwand.blok(b) && !sl.getBlockState(b).isAir(), "closed: the wall's own blocks");
+            n++;
+        }
+        helper.assertTrue(n == 12 && !Z6Kristalwand.open(sl, m), "3 wide, 4 high: " + n);
+        Z6Kristalwand.zet(sl, m, true);
+        helper.assertTrue(Z6Kristalwand.open(sl, m), "open");
+        BlockPos w = Z6Kristalwand.midden(), kist = Z6VerhaalPlekken.poi("z6_grot_schat");
+        helper.assertTrue(w.equals(new BlockPos(3848, 51, -537)) && kist.getZ() > w.getZ(), "the wall of the map, the chest behind it");
+        schoon(p);
+        helper.succeed();
+    }
 }

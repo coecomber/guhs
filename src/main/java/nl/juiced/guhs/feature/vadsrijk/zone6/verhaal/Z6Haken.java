@@ -365,6 +365,7 @@ public final class Z6Haken {
         if (sl == null) {
             return;
         }
+        Z6Kristalwand.tik(sl, Z6Kristalwand.midden());
         for (ServerPlayer p : sl.players()) {
             if (p.isSpectator()) {
                 continue;
