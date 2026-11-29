@@ -71,9 +71,9 @@ public class VadsrijkVoltooiingGameTests {
                     "every lookout and campfire of zone 1");
             helper.assertTrue(totaal(z1, "knuffel") == NpcPlekken.KNUFFEL.size() && totaal(z1, "geheim") == NpcPlekken.AANWIJZING.size() + NpcPlekken.SCHAT.size(),
                     "knuffels; clues + treasures");
-            // J-INT: zone 1 = Wolkenschaapje + Knuffelhert + Zwamzwijntje, zone 2 = Guhwolf; a "later" category
+            // J-INT: zone 1 = Wolkenschaapje + Knuffelhert + Zwamzwijntje + Slakkie, zone 2 = Guhwolf; a "later" category
             // (mounts start in zone 3): shown, but not in the zone total
-            helper.assertTrue(totaal(z1, "rijdier") == 3 && totaal(z2, "rijdier") == 1, "mounts per zone");
+            helper.assertTrue(totaal(z1, "rijdier") == 4 && totaal(z2, "rijdier") == 1, "mounts per zone");
             int zonderLater = 0;
             for (Categorie c : Voltooiing.categorieen(z1)) {
                 if (c.id().equals("rijdier")) {
@@ -278,9 +278,9 @@ public class VadsrijkVoltooiingGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         schoon(p);
         java.util.Map<String, List<String>> rijdieren = java.util.Map.of(
-                "zone1", List.of("rijdier_knuffelhert", "rijdier_wolkenschaapje", "rijdier_zwamzwijntje"),
-                "zone2", List.of("rijdier_guhwolf"), "zone3", List.of("rijdier_pluimguh", "rijdier_wolkwalkalfje"),
-                "zone4", List.of("rijdier_duinhupper", "rijdier_zeilbootje"), "zone5", List.of(),
+                "zone1", List.of("rijdier_knuffelhert", "rijdier_slakkie", "rijdier_wolkenschaapje", "rijdier_zwamzwijntje"),
+                "zone2", List.of("rijdier_guhwolf"), "zone3", List.of("rijdier_pluimguh"),
+                "zone4", List.of("rijdier_duinhupper", "rijdier_zeilbootje"), "zone5", List.of("rijdier_wolkwalkalfje"),
                 "zone6", List.of("rijdier_bultguh", "rijdier_tapijt"),
                 "zone7", List.of("rijdier_stoompony", "rijdier_stoomstapper", "rijdier_tandwielspin", "rijdier_vadsfiets"));
         rijdieren.forEach((z, l) -> helper.assertTrue(ids(Voltooiing.zone(z), "rijdier").equals(l), z + " mounts: " + ids(Voltooiing.zone(z), "rijdier")));
@@ -289,7 +289,7 @@ public class VadsrijkVoltooiingGameTests {
             ZoneBoek z = Voltooiing.zone("zone" + n);
             Categorie h = categorie(z, "huisdier"), r = categorie(z, "rijdier");
             helper.assertTrue(h != null && !h.dingen().isEmpty() && h.later() == (n >= 4), "zone " + n + " pets, counted only in 1-3");
-            helper.assertTrue(r == null ? n == 5 : r.later() == (n != 3), "zone " + n + " mounts, counted only in 3");
+            helper.assertTrue(r != null && r.later() == (n != 3), "zone " + n + " mounts, counted only in 3");
             som += h.dingen().size();
             for (Categorie c : List.of(h, r == null ? h : r)) {
                 teksten(helper, new ZoneBoek(z.id() + "_dieren", z.naamKey(), "", 0, () -> List.of(c)));
@@ -307,8 +307,8 @@ public class VadsrijkVoltooiingGameTests {
         // zone 3: the loose row is shown, not counted
         ZoneBoek z3 = Voltooiing.zone("zone3");
         Categorie r3 = categorie(z3, "rijdier");
-        helper.assertTrue(Voltooiing.tel(p, r3).totaal() == 2 && r3.dingen().stream().filter(Ding::los).map(Ding::id).toList()
-                .equals(List.of("rijdier_wolkwalkalfje")), "the Wolkwalkalfje is the only uncounted row");
+        helper.assertTrue(Voltooiing.tel(p, r3).totaal() == 1 && r3.dingen().stream().noneMatch(Ding::los),
+                "zone 3: only the Pluimguh (the Wolkwalkalfje is on zone 5's uncounted page)");
         int geteld = 0;
         for (Categorie c : Voltooiing.categorieen(z3)) {
             geteld += c.later() ? 0 : (int) c.dingen().stream().filter(d -> !d.los()).count();

@@ -76,7 +76,7 @@ public final class ZoneBoeken {
         // J-INT: the Hoedhupper/Klodderros are gone (i-mounts); zone 1's mounts are the return quests' Knuffelhert + Wolkenschaapje.
         // Mounts only exist from zone 3 on, so this is a "later" category: shown, never counted (never blocks 100 %).
         l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle",
-                rijdieren(RijdierSoort.WOLKENSCHAAPJE, RijdierSoort.KNUFFELHERT, RijdierSoort.ZWAMZWIJNTJE), true));
+                rijdieren(RijdierSoort.WOLKENSCHAAPJE, RijdierSoort.KNUFFELHERT, RijdierSoort.ZWAMZWIJNTJE, RijdierSoort.SLAKKIE), true));
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", gebieden(GEBIEDEN_Z1)));
         return l;
     }

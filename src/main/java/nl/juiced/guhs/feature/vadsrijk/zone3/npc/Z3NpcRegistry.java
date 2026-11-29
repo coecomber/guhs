@@ -120,9 +120,7 @@ public final class Z3NpcRegistry {
         l.add(new Categorie("kampvuur", T + "cat.kampvuur", "minecraft:campfire",
                 ZoneBoeken.kampvuren(nl.juiced.guhs.feature.vadsrijk.zone3.wereld.Z3WereldPlekken.KAMPVUREN, GEBIEDEN_Z3)));
         l.add(new Categorie("huisdier", T + "cat.huisdier", "minecraft:lead", ZoneBoeken.huisdieren(3)));
-        List<Ding> rijdieren = new ArrayList<>(ZoneBoeken.rijdieren(RijdierSoort.PLUIMGUH));
-        rijdieren.addAll(ZoneBoeken.losseRijdieren(RijdierSoort.WOLKWALKALFJE));   // (2026-11-28: shown, not counted: books at 100 % stay there)
-        l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle", rijdieren));
+        l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle", ZoneBoeken.rijdieren(RijdierSoort.PLUIMGUH)));
         l.add(new Categorie("gebieden", T + "cat.gebieden", "minecraft:map", ZoneBoeken.gebieden(GEBIEDEN_Z3)));
         return l;
     }

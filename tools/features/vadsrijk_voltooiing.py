@@ -101,6 +101,7 @@ def teksten():
         "vadsrijk.voltooiing.beloning.chat_munten": "Je hebt alles gedaan in %s! Je krijgt %s.",
         "vadsrijk.voltooiing.beloning.nog_munten": "Bij 100%%: %s",
         "vadsrijk.voltooiing.beloning.behaald_munten": "Alles gevonden! Je kreeg %s.",
+        "vadsrijk.voltooiing.hint.rijdier.slakkie": "Te koop in de stal van Stalmeester Hoefje, als je al een eigen Pluimguh hebt.",
         "vadsrijk.voltooiing.hint.rijdier.zwamzwijntje": "Versla de Opperzwam in de Zwamtempel voor het eerst.",
         "vadsrijk.voltooiing.hint.rijdier.wolkwalkalfje": "Ruil 20 Gouden Veren in je rijdierscherm (N).",
         "vadsrijk.voltooiing.hint.rijdier.zeilbootje": "Van Botenguh Zeiltje, in het begin van het verhaal van De Lampionkust.",
