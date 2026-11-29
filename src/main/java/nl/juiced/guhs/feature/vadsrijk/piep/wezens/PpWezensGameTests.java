@@ -413,7 +413,7 @@ public class PpWezensGameTests {
         com.mojang.logging.LogUtils.getLogger().info("pp losse pieps: per day {} mouse spots ({} mice), {} Blub spots (1 per {}); planned round a player {}..{}, mean {} ({} places)",
                 muis / dagen, muisjes / dagen, blub / dagen, String.format("%.1f", verhouding), minst, meest, som / Math.max(1, metingen), metingen);
         helper.assertTrue(verhouding > 7.5 && verhouding < 10.8, "mouse spots per Blub spot: " + verhouding);
-        helper.assertTrue(minst >= 5 && meest <= 60, "round a player: " + minst + ".." + meest);
+        helper.assertTrue(minst >= 8 && meest <= 75, "round a player: " + minst + ".." + meest);
         helper.succeed();
     }
 

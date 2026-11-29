@@ -29,7 +29,7 @@ import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
  * pathfinding.
  */
 final class PpLosse {
-    static final int CEL = 28, ZIEN = 66, WEG = 92, MAX = 90, STAP = 2;
+    static final int CEL = 24, ZIEN = 66, WEG = 92, MAX = 120, STAP = 2;
     /** One cell in so many is a Blub's. */
     static final int BLUB_OP = 10;
 
