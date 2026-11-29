@@ -58,7 +58,7 @@ public final class PpWezensClient {
     private static final DataTicket<Float> SCHAAL = DataTicket.create("guhs_pp_schaal", Float.class);
     private static final DataTicket<Float> YAW = DataTicket.create("guhs_pp_yaw", Float.class);
     /** Drawn within this many blocks (Plonsje and the fairies' lights further). */
-    public static final double ZICHT = 56, ZICHT_VER = 88;
+    public static final double ZICHT = 56, ZICHT_VER = 88, ZICHT_KLEIN = 48;
 
     private PpWezensClient() {
     }
@@ -179,7 +179,7 @@ public final class PpWezensClient {
 
         @Override
         public boolean shouldRender(PpDier d, Frustum frustum, double x, double y, double z) {
-            double v = d.soort() == PpSoort.PLONSJE || fee ? ZICHT_VER : ZICHT;
+            double v = d.soort() == PpSoort.PLONSJE || fee ? ZICHT_VER : d.getBbHeight() <= 0.6f ? ZICHT_KLEIN : ZICHT;
             return d.distanceToSqr(x, y, z) < v * v && !"onder".equals(d.anim()) && super.shouldRender(d, frustum, x, y, z);
         }
 

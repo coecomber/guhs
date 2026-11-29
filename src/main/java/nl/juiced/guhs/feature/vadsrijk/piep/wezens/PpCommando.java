@@ -32,7 +32,7 @@ final class PpCommando {
     static void register(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal("piepwezens").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         b.then(Commands.literal("lijst").executes(c -> {
-            StringBuilder sb = new StringBuilder("Paradijsbeestjes: " + PpBewoners.totaal() + " (max " + PpBewoners.MAX + ") in " + PpBewoners.groepen().size()
+            StringBuilder sb = new StringBuilder("Paradijsbeestjes: " + PpBewoners.totaal() + " (vaste plekken " + PpBewoners.vast() + "/" + PpBewoners.MAX + ", losse pieps " + PpLosse.aantal() + "/" + PpLosse.MAX + ") in " + PpBewoners.groepen().size()
                     + " groepjes, gemaakt " + PpBewoners.gemaakt + ", weg " + PpBewoners.weg + ".");
             PpBewoners.telling().forEach((s, n) -> sb.append("\n ").append(s.id()).append(": ").append(n));
             ServerPlayer p = c.getSource().getPlayer();
