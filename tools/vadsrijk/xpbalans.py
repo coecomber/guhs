@@ -1,16 +1,17 @@
 """W-BALANS: xp balance per zone of Het Vadsrijk (zones 1-7).
 
 Reads the quest data (src/main/resources/data/guhs/vadsrijk/npc/quests*.json) and models the rest from the Java formulas:
-  * curve      kern/Levels.java          stap(l) = round(40 + 25 * l^1.6), above lv 66 x (1 + 0.05 * (l - 66)) (1.11 traag)
+  * curve      kern/Levels.java          stap(l) = round(40 + 25 * l^1.6) up to lv 40, from there x2 per 16 levels (1.11.1 curve C)
                (generic level gates quests); every xp SOURCE pays by basis(l) = the plain curve (Levels.beloningXp)
+  * brake      kern/Spelers.java         1.11.1: quests xpRem (+3 full, then -15 %/level, min 10 %), creatures/bosses/caves xpRemVijand
+               (+2 full, then 70/45/25/15/8 %, 5 % from +8)
   * mobs z1    wezens/mob/*.java          ~16 + 3*lv
   * mobs z2    zone2/wezens/mob/*.java    ~34 + 4*lv
   * mobs z3-6  Z3Xp.mob / Z5Wezen.xp5 / Z6Wezen.xp   basis(lv)/55 * gewicht (gewicht ~1)
   * elite      3x a normal mob (kern)
   * bosses     z3-z6 0.35 * basis(lv) (Z3Xp.baas, Z5Baas, Z6Baas); z1/z2 fixed formulas
   * dungeon    grotkerker/GrotKerker + KerkerData: solo run = 3 + 4 pack mobs + 1 elite + GrotBaas
-               (1101-balans: max(150, f*stap(baasLv)), f = 0.50 in zones 1-2 and 0.63 in zones 3-6, so a run ~= 0.8 level of baasLv;
-               was max(150, 0.15*stap(baasLv)))
+               (max(150, f*basis(baasLv)); 1.11.1: first run KERKER_BAAS_F, later runs KERKER_HERHAAL_F)
 Bonuses (rested xp, food, guild bond, streak, party) are NOT counted: this is the plain solo baseline.
 
 Simulation per zone (greedy, like a normal player): before each main quest do every side quest that is unlocked and whose level
@@ -33,7 +34,7 @@ QDIR = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk"
 MAX = 100   # (1.11: Levels.MAX 70 -> 100)
 
 
-TRAAG_VANAF, TRAAG_PER_LEVEL = 66, 0.05   # (1.11: Levels.TRAAG_VANAF / TRAAG_PER_LEVEL)
+KNIK, VERDUBBEL = 40, 16   # (1.11.1: Levels.KNIK / VERDUBBEL)
 
 
 def basis(l):
@@ -43,11 +44,11 @@ def basis(l):
 
 
 def stap(l):
-    """The xp needed from level l to l + 1 (Levels.xpVoor): the plain curve, slower above lv 66."""
+    """The xp needed from level l to l + 1 (Levels.xpVoor): the plain curve, from lv 40 on doubling every 16 levels."""
     l = max(1, min(MAX - 1, l))
-    x = 40 + 25 * l ** 1.6
-    if l > TRAAG_VANAF:
-        x *= 1 + TRAAG_PER_LEVEL * (l - TRAAG_VANAF)
+    x = 40 + 25 * min(l, KNIK) ** 1.6
+    if l > KNIK:
+        x *= 2 ** ((l - KNIK) / VERDUBBEL)
     return max(1, round(x))
 
 
@@ -143,7 +144,7 @@ BAAS_EVENT = {
     "z5_zilverstaart:verslagen": lambda: baas_std(60), "z5_droom:opgevrolijkt": lambda: baas_std(60),
     "z6:zoutkolos": lambda: baas_std(66), "z6_baas:wormelien": lambda: baas_std(63),
     # Z7-verhaal (bosses of the wezens / kerker slices, Z7_IDS): field bosses, the cave run's Boorkop, the dungeon's Grote Demper
-    "z7:stoomwals": lambda: baas_std(66), "z7:vonkenkoningin": lambda: baas_std(69), "z7:grot_klaar": lambda: baas_deel(68, 0.5),
+    "z7:stoomwals": lambda: baas_std(66), "z7:vonkenkoningin": lambda: baas_std(69), "z7:grot_klaar": lambda: baas_deel(68, 0.6),
     "z7:kerker_klaar": lambda: baas_std(68),
 }
 # optional bosses with no quest (first kill only), per zone
@@ -166,7 +167,7 @@ ZIJ = ("zij", "rijdier")
 SCHAAL = {}   # what-if: {zone: (main factor, side factor)} (--schaal 4:1.4:1.2)
 
 
-HOOFD_FACTOR = {2: 0.75, 3: 0.5, 5: 0.5}   # Beloningen.xpFactor (1.11: zone 6 x1)
+HOOFD_FACTOR = {2: 0.75, 3: 0.5, 4: 1.10, 5: 0.65, 6: 0.5, 7: 1.35}   # Beloningen.xpFactor (1.11.1)
 
 
 def zone_van(qid):
@@ -217,16 +218,17 @@ def kill_xp(zone, q):
     return xp
 
 
-# 1101-balans: GrotBaas xp factor per zone, chosen so that pack + elite + boss ~= 0.8 * stap(baasLv) (was 0.15 everywhere)
-KERKER_BAAS_F = {1: 0.50, 2: 0.75, 3: 0.86, 4: 0.86, 5: 0.50, 6: 0.50, 7: 0.50}   # (5-7: first run; later runs 0.25)
+# the cave boss's share of a level: GrotBaas.xpFactor (first run) / herhaalFactor (later runs); zone 7 = the Kopermijn (Boorkop.DEEL)
+KERKER_BAAS_F = {1: 0.50, 2: 0.75, 3: 0.86, 4: 0.86, 5: 0.50, 6: 0.50, 7: 0.60}
+KERKER_HERHAAL_F = {1: 0.50, 2: 0.60, 3: 0.60, 4: 0.55, 5: 0.45, 6: 0.50, 7: 0.60}
 
 
-def kerker_xp(zone):
+def kerker_xp(zone, eerste=True):
     _n, lo, hi, elv, blv = ZONES[zone]["kerker"]
     mid = (lo + hi) / 2
     pack = (7 if zone == 1 else 15) * mob_xp(zone, round(mid))
     elite = 3 * mob_xp(zone, elv)
-    baas = max(150, round(basis(blv) * KERKER_BAAS_F[zone]))
+    baas = max(150, round(basis(blv) * (KERKER_BAAS_F if eerste else KERKER_HERHAAL_F)[zone]))
     return pack + elite + baas
 
 
@@ -250,6 +252,15 @@ def rem(level, doel):
     """Spelers.xpRem: full up to 3 levels above the target, then -15 % per level, at least 10 % (class level = this level here)."""
     over = level - doel - 3
     return 1.0 if over <= 0 else max(0.1, 1 - 0.15 * over)
+
+
+REM_VIJAND = (1, 1, 1, 0.70, 0.45, 0.25, 0.15, 0.08)
+
+
+def rem_vijand(level, doel):
+    """Spelers.xpRemVijand (1.11.1): creatures, bosses, caves."""
+    over = level - doel
+    return 1.0 if over < 0 else REM_VIJAND[over] if over < len(REM_VIJAND) else 0.05
 
 
 def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
@@ -287,7 +298,7 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
             k += onderweg * mob_xp(zone, alv)
         bron["bazen" if any(d["soort"] == "baas" or d["doel"] in BAAS_EVENT for d in q["doelen"]) else "kills"] += k
         top = ZONE_TOP[zone]
-        xp += k * rem(level_van(xp), top)
+        xp += k * rem_vijand(level_van(xp), top)
         xp += q["beloning"]["xp"] * (1.0 if q["soort"] == "klasse" else rem(level_van(xp), top))
         bron[soort] += q["beloning"]["xp"]
         klaar.add(q["id"])
@@ -307,8 +318,8 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
                     doe(q, "zij")
                     bezig = True
         while gedaan_clears < clears and level_van(xp) >= kerker_lo - 1:
-            k = kerker_xp(zone)
-            xp += k * rem(level_van(xp), ZONES[zone]["kerker"][4])
+            k = kerker_xp(zone, gedaan_clears == 0)
+            xp += k * rem_vijand(level_van(xp), ZONES[zone]["kerker"][4])
             bron["kerker"] += k
             gedaan_clears += 1
 
@@ -320,7 +331,7 @@ def simuleer(zone, xp_in, met_zij, clears, kpm, extra_bazen, onderweg=0):
     if extra_bazen:
         for _n, f in EXTRA_BAZEN.get(zone, []):
             k = f()
-            xp += k * rem(level_van(xp), ZONE_TOP[zone])
+            xp += k * rem_vijand(level_van(xp), ZONE_TOP[zone])
             bron["bazen"] += k
     # side quests whose level was never met: grind for them only if close (<= 1 level), else skip
     rest = [q for q in zij if q["id"] not in klaar]
