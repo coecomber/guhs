@@ -41,6 +41,8 @@ public final class PpBewoners {
     public static final int MAX = 150, ZIEN = 72, WEG = 108, LEVEN = 20 * 60 * 8, LOS_PER_SPELER = 3, AFSTAND = 18;
     /** Chance that a group has its rare member. */
     static final double KANS_GOUD = 0.025, KANS_REGENBOOG = 0.06, KANS_BABY = 0.22;
+    /** The golden mouse in a loose group (2026-11-29): the many loose groups would make it far too easy to find at {@link #KANS_GOUD}. */
+    static final double KANS_GOUD_LOS = 0.004;
 
     /** One creature of a group. */
     static final class Lid {
@@ -464,7 +466,7 @@ public final class PpBewoners {
         PpSoort s = g.soort;
         for (int i = 0; i < n; i++) {
             PpSoort dit = s;
-            if (i == 0 && s == PpSoort.MUISJE && schaal == 1f && r.nextDouble() < KANS_GOUD && !bestaat(sl, PpSoort.GOUDEN_MUISJE)) {
+            if (i == 0 && s == PpSoort.MUISJE && schaal == 1f && r.nextDouble() < (g.piep ? KANS_GOUD_LOS : KANS_GOUD) && !bestaat(sl, PpSoort.GOUDEN_MUISJE)) {
                 dit = PpSoort.GOUDEN_MUISJE;
             } else if (i == 0 && s == PpSoort.BLUB && r.nextDouble() < KANS_REGENBOOG && !bestaat(sl, PpSoort.REGENBOOG_BLUB)) {
                 dit = PpSoort.REGENBOOG_BLUB;
