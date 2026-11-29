@@ -30,6 +30,8 @@ public final class KernClient {
             // index 4 = the Knuffelsprong (every class, kern.Knuffelsprong.SLOT)
             new KeyMapping("key.guhs.vr_sprong", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, CATEGORIE)};
 
+    private static final nl.juiced.guhs.feature.vadsrijk.kern.SprongToets SPRONG = new nl.juiced.guhs.feature.vadsrijk.kern.SprongToets();
+
     private KernClient() {
     }
 
@@ -70,10 +72,21 @@ public final class KernClient {
             Minecraft mc = Minecraft.getInstance();
             boolean binnen = mc.player != null && Vadsrijk.in(mc.player);
             for (int i = 0; i < SKILLS.length; i++) {
+                int klikken = 0;
                 while (SKILLS[i].consumeClick()) {
-                    if (binnen && mc.screen == null) {
+                    klikken++;
+                }
+                boolean mag = binnen && mc.screen == null;
+                if (i == nl.juiced.guhs.feature.vadsrijk.kern.Knuffelsprong.SLOT) {   // one press = one jump (key repeats are not presses)
+                    if (!mag) {
+                        SPRONG.los(SKILLS[i].isDown());
+                    } else if (SPRONG.tik(SKILLS[i].isDown(), klikken, mc.level.getGameTime())) {
                         ClientPacketDistributor.sendToServer(new KernPayloads.Skill(i));
                     }
+                    continue;
+                }
+                for (int k = 0; mag && k < klikken; k++) {
+                    ClientPacketDistributor.sendToServer(new KernPayloads.Skill(i));
                 }
             }
         });

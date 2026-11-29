@@ -110,4 +110,31 @@ public class ContinentGameTests {
         SprongLes.vergeet(p.getUUID());
         helper.succeed();
     }
+
+    /** 2026-11-29: one press of the Knuffelsprong key spends one charge, however the key repeats; a long hold or a second tap gives the second. */
+    @GuhTest(template = "empty", batch = BATCH + "_waar")
+    public static void sprongToetsEenDruk(GameTestHelper helper) {
+        SprongToets t = new SprongToets();
+        int n = 0;
+        for (int i = 0; i < 12; i++) {   // held 12 ticks, the keyboard repeats every tick from tick 5 on
+            n += t.tik(true, i == 0 || i >= 5 ? 1 : 0, i) ? 1 : 0;
+        }
+        helper.assertTrue(n == 1, "a held press with key repeats: one jump, got " + n);
+        n += t.tik(false, 0, 12) ? 1 : 0;
+        n += t.tik(true, 1, 16) ? 1 : 0;
+        helper.assertTrue(n == 2, "a second tap: the second jump");
+        t.tik(false, 0, 17);
+        helper.assertTrue(!t.tik(true, 1, 18), "chatter 2 ticks later does not jump");
+        SprongToets u = new SprongToets();
+        n = 0;
+        for (int i = 0; i < 60; i++) {
+            n += u.tik(true, 1, i) ? 1 : 0;
+        }
+        helper.assertTrue(n == 2, "a really long hold: the second jump, and only that: " + n);
+        SprongToets w = new SprongToets();
+        helper.assertTrue(w.tik(false, 1, 5) && w.tik(false, 0, 6) == false, "a tap within one tick counts");
+        w.los(true);
+        helper.assertTrue(!w.tik(true, 1, 20), "a key held over a screen is not a press");
+        helper.succeed();
+    }
 }
