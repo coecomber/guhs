@@ -47,7 +47,7 @@ public class VadsrijkAmbachtZonesGameTests {
         }
         helper.assertTrue(AmbachtPlekken.maxZone() >= 6, "book pages go to zone 6 (1.10.4: T6; Z7-ambacht: 7)");
         helper.assertTrue(AmbachtPlekken.GROEPEN.stream().anyMatch(g -> g.zoek() == Zoek.KORAAL && g.soort() == NodeSoort.DUIK), "coral diving spots");
-        helper.assertTrue(AmbachtPlekken.honingSoorten().size() == 11, "3 + 2 + 2 + zone 6 + the islet's klaverhoning + zone 7's two (Z7-ambacht): "
+        helper.assertTrue(AmbachtPlekken.honingSoorten().size() == 12, "3 + 2 + 2 + zone 6 + the islet's klaverhoning + zone 7's two (Z7-ambacht) + the paradijshoning: "
                 + AmbachtPlekken.honingSoorten());
         ServerPlayer p = GuhMockPlayer.of(helper);
         AmbachtData.reset(p);

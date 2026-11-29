@@ -73,7 +73,7 @@ public class VadsrijkAmbachtT7GameTests {
     /** Every zone-7 group sits at a real zone-7 POI, every kind has T7 materials, the honeys and the core exist. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void groepenT7(GameTestHelper helper) {
-        helper.assertTrue(AmbachtPlekken.maxZone() == 7, "the book pages go to zone 7");
+        helper.assertTrue(AmbachtPlekken.maxZone() == PiepHaken.ZONE, "the book pages go to zone 7 (+ 8 = Het Piep Paradijs)");
         int erts = 0, hout = 0, kruid = 0, vis = 0, korf = 0;
         for (Zone7Haken.Plek z : Zone7Haken.PLEKKEN) {
             Groep g = AmbachtPlekken.groep(z.id());
