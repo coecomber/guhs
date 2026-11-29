@@ -379,7 +379,7 @@ def m_glimfeetje():
 PAL_FEE = {"lijfje": ((255, 242, 206), None, None), "oorroze": ((255, 190, 214), None, None), "vleugel": ((214, 232, 255), "strepen", (236, 246, 255)),
            "vleugel2": ((255, 210, 240), "strepen", (255, 232, 248)), "steel": ((206, 182, 140), None, None), "licht": ((255, 250, 200), "glans", None),
            "blos": (BLOS, None, None)}
-GLOED_FEE = {"licht": (255, 236, 150), "lijfje": (70, 60, 30), "vleugel": (50, 60, 80), "vleugel2": (76, 44, 66)}
+GLOED_FEE = {"licht": (255, 236, 150), "lijfje": (150, 128, 76), "oorroze": (120, 60, 80), "vleugel": (84, 104, 140), "vleugel2": (130, 78, 112)}
 DOORZICHTIG_FEE = {"vleugel": 176, "vleugel2": 176}
 
 
