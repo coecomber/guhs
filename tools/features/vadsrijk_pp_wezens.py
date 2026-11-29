@@ -570,7 +570,7 @@ def pet_van(anims, kop="hoofd", groei=1.18, **hernoem):
 # the soap bubble: one flat plate (the renderer turns it to the camera)
 # =====================================================================================================================
 def geo_zeepbel():
-    f = {"north": {"uv": [0, 0], "uv_size": [16, 16]}, "south": {"uv": [0, 0], "uv_size": [16, 16]}}
+    f = {"north": {"uv": [0, 0], "uv_size": [16, 16]}}   # (one face: the render type does not cull, two would mirror the shine)
     return {"format_version": "1.12.0", "minecraft:geometry": [{
         "description": {"identifier": "geometry.pp_zeepbel", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 1.5,
                         "visible_bounds_height": 1.5, "visible_bounds_offset": [0, 0.5, 0]},
