@@ -28,6 +28,7 @@ import nl.juiced.guhs.entity.GuhEntity;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 import nl.juiced.guhs.feature.vadsrijk.kern.VadsrijkCommando;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
+import nl.juiced.guhs.feature.vadsrijk.kleding.Garderobe;
 import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
@@ -60,8 +61,8 @@ public final class PpRegistry {
         PpNpcs.init();
         PpHaken.registreer();
         PpBoek.registreer();
-        Cosmetica.registreer(new Cosmetica.Ding("accessoire:bloemenkransje", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":50", null, 0, 6));
-        Cosmetica.registreer(new Cosmetica.Ding("accessoire:muisjesoortjes", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":100", null, 0, 6));
+        Cosmetica.registreer(new Cosmetica.Ding("accessoire:bloemenkransje", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":50", null, 0, Garderobe.VERBORGEN));
+        Cosmetica.registreer(new Cosmetica.Ding("accessoire:muisjesoortjes", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":100", null, 0, Garderobe.VERBORGEN));
         nl.juiced.guhs.world.TikWacht.post("PpRegistry:tick", e -> PpHaken.tick(e.getServer()));
         NeoForge.EVENT_BUS.addListener(PpHaken::opKlik);
         NeoForge.EVENT_BUS.addListener(PpHaken::opSpawn);

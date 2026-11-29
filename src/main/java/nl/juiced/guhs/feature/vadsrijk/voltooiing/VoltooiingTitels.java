@@ -9,7 +9,8 @@ final class VoltooiingTitels {
     }
 
     /** User 2026-11-28: the separate title for everything on the continent so far. The book ids; later continent zones join this list. */
-    static final java.util.List<String> CONTINENT = java.util.List.of("zone6", "zone7", "zone6_niemandsland", "zone7_niemandsland");
+    static final java.util.List<String> CONTINENT = java.util.List.of("zone6", "zone7", "zone6_niemandsland", "zone7_niemandsland",
+            "zone_piep");   // (user 2026-11-29: the hidden Piep Paradijs counts for "Nerd" too)
     static final String CONTINENT_TITEL = "vr_kenner_van_het_continent";
 
     static void registreerContinent() {

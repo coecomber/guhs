@@ -33,6 +33,9 @@ public final class Garderobe {
     static final Map<String, Integer> GEHEIM_ZONE = Map.of("zweefvlucht", 3, "kleermakers", 3);
     private static final Pattern ZONE = Pattern.compile("zone(\\d)");
 
+    /** Pieces of a hidden place (user 2026-11-29: the Piep Paradijs' clothes): unseen until that place is found ({@link #poort(ServerPlayer)}). */
+    public static final int VERBORGEN = 90;
+
     private Garderobe() {
     }
 
@@ -64,6 +67,11 @@ public final class Garderobe {
         } catch (RuntimeException | LinkageError e) {
             return 6;
         }
+    }
+
+    /** The gate for this player: whoever found the hidden Paradijs sees its pieces too (the flag of piep.leven.PpGebied). */
+    public static int poort(net.minecraft.server.level.ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.npc.Questlog.vlag(p, "pp_gevonden") ? VERBORGEN : poort();
     }
 
     /** {@code /guhs garderobe}: your wardrobe, anywhere (no permission). */

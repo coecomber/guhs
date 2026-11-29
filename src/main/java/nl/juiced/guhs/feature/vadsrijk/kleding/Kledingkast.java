@@ -399,7 +399,7 @@ public final class Kledingkast {
         t.putBoolean("zweven", zweven(p));
         t.putInt("kills", kills(p));
         t.putBoolean("binnen", Vadsrijk.in(p));
-        t.putInt("poort", Garderobe.poort());   // Y-COSMETICA: locked pieces of closed zones are not listed
+        t.putInt("poort", Garderobe.poort(p));   // Y-COSMETICA: locked pieces of closed zones are not listed
         return t;
     }
 
