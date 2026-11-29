@@ -76,7 +76,13 @@ public enum RijdierSoort {
      * and it FLIES ({@link Eigenschap#VLIEGT}) in every Vadsrijk zone (zones 1 to the Keizerrijk); the barriers and the zone gate
      * still push it back like any rider. 360 % on the ground and in the air.
      */
-    VAHOEGJE(0.36, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT);
+    VAHOEGJE(0.36, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT),
+    /**
+     * Het Piep Paradijs (piep-wezens): the grown Pluiseenhoorn, for who petted every friend of the Knuffelalbum
+     * ({@code piep.wezens.PpWezens}, action {@code pp_rijdier:eenhoorn}). A neat all-rounder between the Pluimguh and the Knuffelhert
+     * (340 %, ~3.8-block jump; not the best at anything) with a cosmetic trail of flowers.
+     */
+    PLUISEENHOORN(0.34, 0.78, 0, 1.34, "quest", 1.4f, 1.9f);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).

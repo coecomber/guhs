@@ -1,0 +1,112 @@
+{
+  "soorten": [
+    {
+      "id": "muisje",
+      "zeldzaam": false
+    },
+    {
+      "id": "blub",
+      "zeldzaam": false
+    },
+    {
+      "id": "guh",
+      "zeldzaam": false
+    },
+    {
+      "id": "babyguh",
+      "zeldzaam": false
+    },
+    {
+      "id": "pluisvinkje",
+      "zeldzaam": false
+    },
+    {
+      "id": "pluisegeltje",
+      "zeldzaam": false
+    },
+    {
+      "id": "pluiseekhoorntje",
+      "zeldzaam": false
+    },
+    {
+      "id": "guh_konijntje",
+      "zeldzaam": false
+    },
+    {
+      "id": "hertguhtje",
+      "zeldzaam": false
+    },
+    {
+      "id": "lieveheersbeestje",
+      "zeldzaam": false
+    },
+    {
+      "id": "knabbelvlindertje",
+      "zeldzaam": false
+    },
+    {
+      "id": "kikkerguh",
+      "zeldzaam": false
+    },
+    {
+      "id": "schilly",
+      "zeldzaam": false
+    },
+    {
+      "id": "poepschilly",
+      "zeldzaam": false
+    },
+    {
+      "id": "guhxolotl",
+      "zeldzaam": false
+    },
+    {
+      "id": "guh_eendje",
+      "zeldzaam": false
+    },
+    {
+      "id": "koi",
+      "zeldzaam": false
+    },
+    {
+      "id": "knabbelkoi",
+      "zeldzaam": false
+    },
+    {
+      "id": "sterrenvisje",
+      "zeldzaam": false
+    },
+    {
+      "id": "wolkenschaapje",
+      "zeldzaam": false
+    },
+    {
+      "id": "pluiseenhoorntje",
+      "zeldzaam": false
+    },
+    {
+      "id": "bellendraakje",
+      "zeldzaam": false
+    },
+    {
+      "id": "glimfeetje",
+      "zeldzaam": false
+    },
+    {
+      "id": "plonsje",
+      "zeldzaam": false
+    },
+    {
+      "id": "gouden_muisje",
+      "zeldzaam": true
+    },
+    {
+      "id": "regenboog_blub",
+      "zeldzaam": true
+    },
+    {
+      "id": "baby_eenhoorntje",
+      "zeldzaam": true
+    }
+  ]
+}

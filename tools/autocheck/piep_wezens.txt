@@ -1,0 +1,110 @@
+# Het Piep Paradijs, wezens: every creature on a row, the new ones close up, then a little meadow + pond in the air above the basin
+# (dragon + bubbles, unicorns, Plonsje, fairies at night).   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/piep_wezens.txt
+section weide
+/gamemode creative
+/time set 6000
+/guhs vadsrijk
+wait 300
+/guhs vadsrijk indeling paradijs open
+/fly
+/tp @s 4950 202 -1380
+wait 5
+/fill 4930 199 -1400 4970 199 -1360 minecraft:moss_block
+/fill 4930 195 -1400 4970 198 -1360 minecraft:dirt
+/fill 4956 196 -1396 4968 199 -1364 minecraft:water
+/fill 4930 200 -1400 4970 206 -1360 minecraft:air
+/tp @s 4946 200 -1380
+wait 100
+waitrender 200
+/tp @s 4946 200 -1380
+wait 20
+/guhs vadsrijk piepwezens hier bellendraakje
+wait 100
+/tp @s 4946 200 -1386
+look 0 8
+wait 60
+shot d1
+wait 60
+shot d2
+wait 40
+shot d3
+wait 40
+shot d4
+wait 60
+shot d5
+/guhs vadsrijk piepwezens weg
+/tp @s 4946 200 -1380
+/guhs vadsrijk piepwezens hier pluiseenhoorntje
+wait 100
+/tp @s 4952 200 -1386
+wait 30
+look 45 12
+shot e1
+wait 200
+shot e2
+look 90 12
+shot e3
+/guhs vadsrijk piepwezens weg
+/tp @s 4962 203 -1380
+/guhs vadsrijk piepwezens hier plonsje
+/tp @s 4954 200 -1380
+look 270 12
+wait 250
+/guhs vadsrijk piepwezens plonsje
+shot p1
+wait 120
+shot p2
+wait 200
+/guhs vadsrijk piepwezens plonsje
+shot p3
+look 300 10
+shot p4
+look 240 10
+shot p5
+/guhs vadsrijk piepwezens weg
+/time set 16000
+/tp @s 4946 200 -1380
+/guhs vadsrijk piepwezens hier glimfeetje
+wait 200
+look 0 0
+shot n1
+look 90 0
+wait 20
+shot n2
+look 180 0
+wait 20
+shot n3
+look 270 0
+wait 20
+shot n4
+/time set 6000
+/guhs vadsrijk piepwezens weg
+/guhs vadsrijk piepwezens rijdier
+/guhs vadsrijk mount rijd pluiseenhoorn
+wait 40
+/guhs vadsrijk huisdier geef pp_draakje
+/guhs vadsrijk huisdier kies pp_draakje
+wait 160
+look 200 20
+perspective front
+wait 20
+shot rijdier
+perspective first
+/ride @s dismount
+/tp @s 4940 200 -1370
+wait 40
+perspective front
+wait 100
+shot h1
+/guhs vadsrijk huisdier geef pp_glimfeetje
+/guhs vadsrijk huisdier kies pp_glimfeetje
+wait 100
+shot h2
+/guhs vadsrijk huisdier geef pp_eenhoorntje
+/guhs vadsrijk huisdier kies pp_eenhoorntje
+wait 100
+shot h3
+/guhs vadsrijk huisdier kies pp_plonsje
+wait 100
+shot h4
+perspective first
