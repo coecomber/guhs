@@ -35,7 +35,7 @@ TEKSTEN = {
     K + "verken.waar": ('Daarna mag je met het schip naar %s!', 'Then the ship takes you to %s!'),
     K + "dungeon.eis": ('%s: %s', '%s: %s'),
     K + "weg_open": ('De weg naar %s is open! Het schip wacht op je.', 'The way to %s is open! The ship is waiting for you.'),
-    K + "plafond": ('Level %s: je hoogste level tot je %s betreedt! Extra xp spaar je op (tot %s levels) en die krijg je er straks dubbel bij.', 'Level %s: your highest level until you enter %s! Extra xp is saved up (up to %s levels) and you get it as a double bonus later.'),
+    K + "plafond": ('Level %s: je hoogste level tot je %s betreedt! Extra xp spaar je op (tot %s levels): die krijg je er straks bij, telkens de helft bovenop wat je verdient.', 'Level %s: your highest level until you enter %s! Extra xp is saved up (up to %s levels): you get it later, half on top of whatever you earn.'),
     K + "menu.max": ('Hoogste level voor nu: %s (betreed %s voor meer). Gespaarde xp: %s', 'Highest level for now: %s (enter %s for more). Saved xp: %s'),
 }
 for _z, (_nl, _en) in ZONES.items():

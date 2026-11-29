@@ -12,6 +12,9 @@ def teksten():
     return {
         # the popup when the brake cut a gain (at most once per 30 s): the xp you really got
         "vadsrijk.kern.xp_rem": ("+%s xp (te laag level)", "+%s xp (level too low)"),
+        # 1.11.1: a later kill of the same boss within 10 min (VadsrijkBaas.geefBaasXp)
+        "vadsrijk.kern.baas_xp_wacht": ("Van %s krijg je pas over %s weer xp, njeg. Je buit krijg je gewoon!",
+                                       "%s gives you xp again in %s, njeg. You still get your loot!"),
         # the quest tracker line in a running cave with 3 or fewer creatures left (the client adds the arrow + distance)
         "vadsrijk.grotkerker.volg.over": ("Nog %s over", "%s left"),
         "vadsrijk.grotkerker.volg.waar": ("De laatste wezens lichten op, ook door muren heen.", "The last creatures glow, even through walls."),
