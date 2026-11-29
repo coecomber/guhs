@@ -166,7 +166,7 @@ def theepot(V, naam, seed):
     V.cil(x, z, r * 0.72, ytop - 2, ytop - 2, pl("vanille"), hol=1.6)
     V.bol((x, ytop + 2, z), 1.2, lijf, ry=1.2)
     # inside
-    V.bol((x, cy, z), r - 1.0, LUCHT, ry=ry - 1.1, ymin=N)
+    V.bol((x, cy, z), r - 1.2, LUCHT, ry=ry - 1.3, ymin=N)
     V.cil(x, z, r - 0.6, N - 1, N - 1, lambda dx, y, dz: pb("perzik") if (dx + dz) % 2 else pb("vanille"))
     V.cil(x, z, r * 0.66, ytop - 2, ytop - 2, LUCHT, hol=None)
     V.cil(x, z, r * 0.45, ytop - 1, ytop - 1, pl("vanille"))
@@ -439,11 +439,11 @@ def raadhuisje(V):
         for u in range(-4, 5):
             for v in range(-4, 5):
                 d = math.hypot(u, v)
-                if d <= 4.35:
+                if d <= 4.2:
                     for q in (0, 1):
                         V.zet(x + dx + u, y + 18 + v, z + q, pl("muisgrijs"))
-                if d <= 3.0:
-                    V.zet(x + dx + u, y + 18 + v, z + 1, pl("framboos") if d > 2.0 else pl("roze"))
+                if d <= 2.5:
+                    V.zet(x + dx + u, y + 18 + v, z + 1, pl("framboos"))
                     V.zet(x + dx + u, y + 18 + v, z, pl("muisgrijs"))
     # windows
     glas = M + "pink_stained_glass"
@@ -822,8 +822,8 @@ def zangkom(V):
                 d = math.sqrt(dx * dx + dz * dz + (dy * 1.02) ** 2)
                 if 8.6 <= d <= 9.8:
                     a = math.atan2(dz, 1.0 + dx * 0.0 + abs(dy) * 0.9 + 0.001)
-                    a = math.atan2(dz, dy + 0.5)
-                    rib = int((a + math.pi) / 0.34) % 2
+                    a = math.atan2(dz, math.hypot(9.6 - dx, dy + 0.3))          # ribs fan out from the hinge at the back
+                    rib = int((a + math.pi) / 0.27) % 2
                     V.zet(x + dx, y + dy, z + dz, pl("roze" if rib else "wolkje"))
                 elif dx == 0 and 9.8 < d <= 10.6:
                     V.zet(x + dx, y + dy, z + dz, G + "parelmoer")
@@ -1171,7 +1171,7 @@ def sluierval_grot(V):
         for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
             q = (x + dx, yy + dy, z + dz)
             if q not in cellen and V.get(*q) == "terrein":
-                st = rots[(q[0] * 7 + q[1] * 3 + q[2] * 5) % 5]
+                st = rots[rng(q[0], q[1] // 2, q[2], 5).randint(5)]
                 if dy == -1:
                     st = M + "moss_block" if (q[0] + q[2]) % 3 else G + "parelmoer_tegels"
                 V.zet(*q, st)
