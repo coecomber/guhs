@@ -70,7 +70,7 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
         kaart = json.load(open(os.path.join(kaart_bron, "kaart.json"), encoding="utf-8"))
         # X-SITE: only the tiles of the open zones (later zones transparent); the map frame shrinks to them
         raam = poort.tegels(os.path.join(kaart_bron, "tegels"), os.path.join(out, "kaart", "tegels"), kaart, volledig, n_open)
-        if raam:
+        if raam:   # (115-kaart: also without the mist, the first view and the outlines of closed zones)
             kaart = dict(kaart, **raam)
             kaart.pop("grenzen", None)
     else:

@@ -8,6 +8,13 @@ and markers itself (sharp at every zoom, NL/EN).
 Re-runnable: when the world layout moves (guhs1100-avontuur/wereldindeling), regenerate the map (maak_kaart.py) and run this
 again; the page reads the bounds from kaart.json. The tiles are committed (like docs/wiki/img): CI has no Minecraft jar.
 
+Spoilers (115-kaart): what lies behind the Grauwe nevel (the closed zones, the Keizerzone) and the basin of Het Verborgen Paradijs
+is never drawn: nevel.py (the game's own GrauweNevel, read from the Java) says how deep a column lies in the playable part, the
+tiles fade out over the last blocks and all-hidden tiles are not even read. Behind them lies mist.webp: a blurred grey-white
+cloud over the mainland (1 px = MIST blocks). kaart.json also gets `zicht` (the visible part: the page's first view), `mist`
+and `omtrek` (the outlines of zone 6, zone 7, no-man's-land and the areas of zones 6/7). Needs scipy + matplotlib (local only).
+Open the paradise: GrauweNevel.PARADIJS_OPEN, then nevel.py --java, then this.
+
 Leaflet frame: CRS.Simple, 1 map unit = 1 block, lat = -z, lng = x. Zoom 0 = 1 px per block (native), -1..-4 halve it; the page
 zooms in to +3 with pixelated upscaling. Tile {z}/{x}/{y}.webp covers pixels [x*256, (x+1)*256) at that zoom.
 """
@@ -26,7 +33,9 @@ from PIL import Image
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HIER, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "vadsrijk", "audit"))
+sys.path.insert(0, HIER)
 import tegellezer as TL  # noqa: E402
+import nevel as NV  # noqa: E402
 
 TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
 CACHE = os.path.join(ROOT, "tools", "vadsrijk", "_cache")
@@ -34,6 +43,9 @@ MC_JAR = os.path.join(os.environ.get("APPDATA", ""), "PrismLauncher", "libraries
                       "minecraft-26.1.2-client.jar")
 T = 256
 ZOOMS = (0, -1, -2, -3, -4)
+MIST = 8             # blocks per pixel of mist.webp
+ZEERAND = 40         # water fades into the page's sea colour over this many blocks where the map tiles end
+ZEE = (31, 72, 142)  # that sea colour (stijl.py: #kaart background)
 
 DOORZICHTIG = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:barrier", "minecraft:light",
                "minecraft:structure_void", "minecraft:structure_block", "minecraft:jigsaw"}
@@ -199,8 +211,15 @@ def lees_tegel(pad, bron):
     return rgb, hoog, diep, vol
 
 
-def tegel_lijst(map_):
-    return sorted(TL.tegels(map_))
+def tegel_lijst(map_, nv):
+    """The tiles the map may show at all (some column not fully behind the nevel)."""
+    uit = []
+    g = np.arange(0, 64 + 1, 8.0)
+    for tx, tz, p in sorted(TL.tegels(map_)):
+        X, Z = np.meshgrid(tx * 64 + g, tz * 64 + g)
+        if nv.kaartdiepte(X, Z).max() > -NV.FADE - 8:
+            uit.append((tx, tz, p))
+    return uit
 
 
 def sleutel(lijst):
@@ -211,8 +230,9 @@ def sleutel(lijst):
     return h.hexdigest()[:16]
 
 
-def bovenaanzicht(map_, opnieuw=False):
-    lijst = tegel_lijst(map_)
+def bovenaanzicht(map_, nv, opnieuw=False):
+    """-> (rgb uint8, height int16, water depth uint8, filled, x0, z0, the tile list)."""
+    lijst = tegel_lijst(map_, nv)
     if not lijst:
         raise SystemExit(f"no tiles in {map_}")
     key = sleutel(lijst)
@@ -220,53 +240,230 @@ def bovenaanzicht(map_, opnieuw=False):
     npz = os.path.join(CACHE, f"site_kaart_{key}.npz")
     if os.path.exists(npz) and not opnieuw:
         d = np.load(npz)
-        return d["rgb"], d["hoog"], d["diep"], d["vol"], int(d["x0"]), int(d["z0"])
+        return d["rgb"], d["hoog"], d["diep"], d["vol"], int(d["x0"]), int(d["z0"]), lijst
     t0 = time.time()
     bron = Bronnen()
     txs = [t[0] for t in lijst]
     tzs = [t[1] for t in lijst]
     tx0, tz0 = min(txs), min(tzs)
     W, H = (max(txs) - tx0 + 1) * 64, (max(tzs) - tz0 + 1) * 64
-    rgb = np.zeros((H, W, 3), np.float32)
-    hoog = np.zeros((H, W), np.float32)
-    diep = np.zeros((H, W), np.float32)
+    rgb = np.zeros((H, W, 3), np.uint8)
+    hoog = np.zeros((H, W), np.int16)
+    diep = np.zeros((H, W), np.uint8)
     vol = np.zeros((H, W), bool)
     for n, (tx, tz, p) in enumerate(lijst):
         r, h, d, v = lees_tegel(p, bron)
         j, i = (tz - tz0) * 64, (tx - tx0) * 64
-        rgb[j:j + 64, i:i + 64], hoog[j:j + 64, i:i + 64], diep[j:j + 64, i:i + 64], vol[j:j + 64, i:i + 64] = r, h, d, v
+        rgb[j:j + 64, i:i + 64], hoog[j:j + 64, i:i + 64], vol[j:j + 64, i:i + 64] = np.clip(r, 0, 255), h, v
+        diep[j:j + 64, i:i + 64] = d
         if n % 200 == 0:
-            print(f"  tiles {n}/{len(lijst)} ({time.time() - t0:.0f} s)")
+            print(f"  tiles {n}/{len(lijst)} ({time.time() - t0:.0f} s)", flush=True)
     for f in os.listdir(CACHE):
         if f.startswith("site_kaart_") and f.endswith(".npz"):
             os.remove(os.path.join(CACHE, f))
     np.savez_compressed(npz, rgb=rgb, hoog=hoog, diep=diep, vol=vol, x0=tx0 * 64, z0=tz0 * 64)
     print(f"  top-down {W}x{H} from {len(lijst)} tiles ({time.time() - t0:.0f} s)")
-    return rgb, hoog, diep, vol, tx0 * 64, tz0 * 64
+    return rgb, hoog, diep, vol, tx0 * 64, tz0 * 64, lijst
 
 
 def kleuren(rgb, hoog, diep, vol):
     """The technical look: texture colours, soft hill shading, water by depth, a thin dark edge round every height step."""
-    gz, gx = np.gradient(hoog)
-    licht = np.clip(1 + (-gx * 0.55 - gz * 0.75) * 0.09, 0.62, 1.32)
-    stap = np.maximum(np.abs(gx), np.abs(gz))
-    rand = np.where(stap > 2.5, 0.86, 1.0)
-    out = rgb * licht[..., None] * rand[..., None]
-    nat = diep > 0
-    if nat.any():
-        f = np.clip(diep / 14.0, 0, 1)[..., None]
-        ondiep = np.array((86, 160, 214), np.float32)
-        diepe = np.array((30, 72, 150), np.float32)
-        out[nat] = (ondiep * (1 - f) + diepe * f)[nat]
-    # a gentle lift in height: higher = a little lighter (reads as relief on a flat colour field)
-    hn = np.clip((hoog - 60) / 220.0, -0.2, 1)
-    out = out * (0.92 + 0.16 * hn[..., None])
-    out = np.clip(out, 0, 255).astype(np.uint8)
-    a = np.where(vol, 255, 0).astype(np.uint8)
-    return np.dstack([out, a])
+    uit = np.zeros(rgb.shape[:2] + (4,), np.uint8)
+    H = rgb.shape[0]
+    for a in range(0, H, 1024):   # (in strips: the whole continent as floats is gigabytes)
+        b = min(H, a + 1024)
+        a1, b1 = max(0, a - 1), min(H, b + 1)
+        h = hoog[a1:b1].astype(np.float32)
+        gz, gx = np.gradient(h)
+        sn = slice(a - a1, a - a1 + (b - a))
+        gz, gx, h = gz[sn], gx[sn], h[sn]
+        licht = np.clip(1 + (-gx * 0.55 - gz * 0.75) * 0.09, 0.62, 1.32)
+        stap = np.maximum(np.abs(gx), np.abs(gz))
+        rand = np.where(stap > 2.5, 0.86, 1.0)
+        out = rgb[a:b].astype(np.float32) * (licht * rand)[..., None]
+        d = diep[a:b].astype(np.float32)
+        nat = d > 0
+        if nat.any():
+            f = np.clip(d / 14.0, 0, 1)[..., None]
+            ondiep = np.array((86, 160, 214), np.float32)
+            diepe = np.array((30, 72, 150), np.float32)
+            out[nat] = (ondiep * (1 - f) + diepe * f)[nat]
+        # a gentle lift in height: higher = a little lighter (reads as relief on a flat colour field)
+        hn = np.clip((h - 60) / 220.0, -0.2, 1)
+        out = out * (0.92 + 0.16 * hn[..., None])
+        uit[a:b, :, :3] = np.clip(out, 0, 255)
+    uit[..., 3] = np.where(vol, 255, 0)
+    return uit
 
 
-def knip(img, x0, z0, uit, kwaliteit=82):
+def dieptekaart(nv, x0, z0, W, H, stap=4):
+    """nv.kaartdiepte per column (on a 4-block grid, interpolated)."""
+    from scipy import ndimage
+    gx, gz = np.arange(0, W + stap, stap), np.arange(0, H + stap, stap)
+    G = np.zeros((len(gz), len(gx)), np.float32)
+    for a in range(0, len(gz), 64):
+        X, Z = np.meshgrid(x0 + gx, z0 + gz[a:a + 64])
+        G[a:a + 64] = np.clip(nv.kaartdiepte(X, Z), -2000, 2000)
+    uit = np.zeros((H, W), np.float32)
+    xx = np.arange(W) / stap
+    for a in range(0, H, 1024):
+        zz = np.arange(a, min(H, a + 1024)) / stap
+        uit[a:a + 1024] = ndimage.map_coordinates(G, np.meshgrid(zz, xx, indexing="ij"), order=1)
+    return uit
+
+
+def maskeer(img, diep, vol, D, x0, z0):
+    """The nevel (fading out past the playable part, with a little wisp noise; the noise only ever hides MORE) and the soft end
+    of the sea where the map tiles stop. Hidden pixels lose their colour too."""
+    from scipy import ndimage
+    # distance to the nearest column without any block (= the end of the tiles, or a hole)
+    af = ndimage.distance_transform_cdt(np.pad(vol, 1), metric="chessboard")[1:-1, 1:-1]
+    a = img[..., 3].astype(np.float32)
+    zee = np.clip(af / ZEERAND, 0, 1)
+    zee = zee * zee * (3 - 2 * zee)
+    a *= np.where(diep >= 9, zee, 1)
+    H = vol.shape[0]
+    for k in range(0, H, 1024):
+        s = slice(k, min(H, k + 1024))
+        rand = (D[s] < 40) & (D[s] > -NV.FADE - 2)
+        f = np.where(D[s] >= 40, 1.0, 0.0)
+        if rand.any():
+            zi, xi = np.nonzero(rand)
+            X, Z = x0 + xi + 0.5, z0 + k + zi + 0.5
+            wisp = NV.ruis2(X, Z, 70, 81) * 0.6 + NV.ruis2(X, Z, 23, 82) * 0.4
+            f[zi, xi] = NV.fade(D[s][zi, xi] - 22 * wisp)
+        a[s] *= f
+    img[..., 3] = np.clip(a, 0, 255)
+    img[img[..., 3] == 0] = 0
+    return img
+
+
+def mistlaag(nv):
+    """mist.webp: a grey-white cloud over the mainland that lies behind the nevel (blurred: at most a hint of land).
+    -> (RGBA image, [x0, z0, x1, z1])."""
+    from scipy import ndimage
+    bx0, bz0, bx1, bz1 = (int(v) for v in nv.doos)
+    bx0 -= 128
+    X, Z = np.meshgrid(np.arange(bx0, bx1, MIST) + MIST / 2, np.arange(bz0, bz1, MIST) + MIST / 2)
+    d = np.zeros(X.shape)
+    for k in range(0, len(X), 64):
+        d[k:k + 64] = nv.kaartdiepte(X[k:k + 64], Z[k:k + 64])
+    land = nv.land(X, Z).astype(np.float32)
+    wolk = np.clip(ndimage.gaussian_filter(land, 14) * 1.35, 0, 1)                     # ~110 blocks of blur: no coast, no zones
+    # the wall itself (like the game: only at the mainland, not out on the open sea)
+    rand = np.exp(-np.clip(-d, 0, None) / 130.0) * np.clip(ndimage.gaussian_filter(land, 4) * 2.5 - 0.25, 0, 1)
+    n1 = ndimage.gaussian_filter(NV.ruis2(X, Z, 420, 91) * 0.5 + NV.ruis2(X + Z * 0.4, Z - X * 0.4, 190, 92) * 0.35 + NV.ruis2(X - Z, Z + X, 90, 93) * 0.15, 3)
+    a = np.clip(np.maximum(wolk, rand) * (0.80 + 0.30 * n1), 0, 0.97)
+    # only the one big closed part: no loose pockets of mist out on the sea along the west coast
+    lab, _ = ndimage.label((d < -8) & (wolk > 0.12))
+    groot = lab == (np.bincount(lab.ravel())[1:].argmax() + 1)
+    a *= np.clip(ndimage.gaussian_filter(ndimage.binary_dilation(groot, iterations=10).astype(np.float32), 4) * 1.8 - 0.4, 0, 1)
+    a *= 1 - NV.fade(d - 40)                                                           # nothing over the clear part
+    # fades out before its own frame ends
+    rx = np.minimum(X - bx0, bx1 - X) / 200.0
+    rz = np.minimum(Z - bz0, bz1 - Z) / 200.0
+    a *= np.clip(np.minimum(rx, rz), 0, 1)
+    toon = 178 + 52 * n1
+    img = np.dstack([toon, toon + 3, toon + 9, a * 255])
+    return np.clip(ndimage.gaussian_filter(img, (1, 1, 0)), 0, 255).astype(np.uint8), [bx0, bz0, bx1, bz1]
+
+
+# ---- outlines -------------------------------------------------------------------------------------------------------------
+CEL = 8
+
+
+def dun(pts, tol):
+    """Douglas-Peucker on a closed ring."""
+    pts = np.asarray(pts, float)
+    if len(pts) < 8:
+        return pts
+    m = len(pts) // 2
+
+    def dp(a):
+        if len(a) < 3:
+            return a
+        v = a[-1] - a[0]
+        lengte = np.hypot(*v)
+        d = np.abs(v[0] * (a[:, 1] - a[0, 1]) - v[1] * (a[:, 0] - a[0, 0])) / lengte if lengte > 1e-6 else np.hypot(*(a - a[0]).T)
+        k = int(d.argmax())
+        if d[k] <= tol:
+            return a[[0, -1]]
+        return np.vstack([dp(a[:k + 1])[:-1], dp(a[k:])])
+    return np.vstack([dp(pts[:m + 1])[:-1], dp(np.vstack([pts[m:], pts[:1]]))[:-1]])
+
+
+def ringen(masker, x0, z0, minimaal=60, glad=1.2):
+    """The outer rings of a cell mask (CEL blocks per cell) in world blocks, largest first."""
+    import contourpy
+    from scipy import ndimage
+    f = ndimage.gaussian_filter(np.pad(masker.astype(np.float32), 3), glad)
+    uit = []
+    for lijn in contourpy.contour_generator(z=f).lines(0.5):
+        if len(lijn) < 8:
+            continue
+        p = (lijn[:-1] - 3 + 0.5) * CEL + [x0, z0]
+        opp = 0.5 * abs(np.dot(p[:, 0], np.roll(p[:, 1], -1)) - np.dot(p[:, 1], np.roll(p[:, 0], -1)))
+        if opp >= minimaal * CEL * CEL:
+            uit.append((opp, [[int(round(a)), int(round(b))] for a, b in dun(p, 4.0)]))
+    return [r for _, r in sorted(uit, key=lambda t: -t[0])]
+
+
+def omtrekken(nv, root, diep, vol, D, x0, z0):
+    """The real outlines on the mainland, from the land that is really there: zone 6 and 7 (their sketch outline of plan_vl.ZONES
+    plus their own areas), no-man's-land (the rest of the visible mainland) and the areas of zones 6/7 (the first matching area
+    of the game, cut to its zone's land). -> {id: [ring, ...]} (a ring = [[x, z], ...])."""
+    from scipy import ndimage
+    sys.path.insert(0, os.path.join(root, "tools"))
+    sys.path.insert(0, os.path.join(root, "tools", "vadsrijk", "vasteland"))
+    import plan_vl as PV
+    from wiki_site.vadsrijk.bron import Bron
+    bx0 = 3136
+    i0 = bx0 - x0
+    H = vol.shape[0] // CEL * CEL
+    W = (vol.shape[1] - i0) // CEL * CEL
+
+    def cellen(a):
+        return a[:H, i0:i0 + W].reshape(H // CEL, CEL, W // CEL, CEL).mean((1, 3))
+    grond = cellen((vol & (diep == 0)).astype(np.float32)) > 0.5
+    grond = ndimage.binary_closing(np.pad(grond, 8), iterations=5)[8:-8, 8:-8] | grond   # rivers, canals, ponds belong to their land
+    zicht = cellen(D) > 0
+    X, Z = np.meshgrid(bx0 + (np.arange(W // CEL) + 0.5) * CEL, z0 + (np.arange(H // CEL) + 0.5) * CEL)
+    land = grond & zicht
+    gb = Bron(root).gebieden()
+    ring_ids = ("z6_zijdeland", "z7_land")
+    zone = np.zeros(land.shape, np.int8)
+    for nr in (6, 7):
+        pol = np.array(PV.vorm(str(nr)))
+        m = NV.in_veelhoek(X, Z, pol[:, 0], pol[:, 1])
+        for g in gb:
+            if g["id"].startswith(f"z{nr}_") and not g.get("laag") and g["id"] not in ring_ids:
+                b = g["doos"]
+                m |= (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1)
+        zone[m & land & (zone == 0)] = nr
+    # the coast strips that can only belong to one zone (no slivers of no-man's-land along the sea side of zone 6 and 7)
+    over = land & (zone == 0)
+    zone[over & (Z > -1000) & (X < 4330)] = 6
+    zone[over & (Z < -1601) & (X < 4480)] = 7
+    uit = {}
+    for nr, naam in ((6, "zone6"), (7, "zone7"), (0, "niemandsland")):
+        m = land & (zone == nr)
+        if nr == 0:
+            m = ndimage.binary_opening(m, iterations=4)   # (no outline round the road strips into the nevel)
+        uit[naam] = ringen(m, bx0, z0, 250)[:2]
+    # areas: the first match wins, like the game
+    bezet = np.zeros(land.shape, bool)
+    for g in gb:
+        nr = 6 if g["id"].startswith("z6_") else 7 if g["id"].startswith("z7_") else 0
+        if not nr or g.get("laag") or g["id"] in ring_ids:
+            continue
+        b = g["doos"]
+        m = (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1) & land & (zone == nr) & ~bezet
+        bezet |= m
+        uit[g["id"]] = ringen(m, bx0, z0, 20, 0.7)[:2]
+    return {k: v for k, v in uit.items() if v}
+
+
+def knip(img, x0, z0, uit, kwaliteit=84):
     """Leaflet tiles for every zoom in ZOOMS: tile (ix, iy) at zoom z = pixels [ix*256..) of the world scaled by 2^z."""
     n = 0
     H, W = img.shape[:2]
@@ -274,7 +471,7 @@ def knip(img, x0, z0, uit, kwaliteit=82):
     grenzen = {}
     for z in ZOOMS:
         s = 2.0 ** z
-        # world pixel bounds at this zoom
+        # world pixel bounds at this zoom (x0/z0/W/H are whole tiles of 64: whole pixels down to zoom -4)
         px0, pz0 = int(np.floor(x0 * s)), int(np.floor(z0 * s))
         bw, bh = max(1, int(round(W * s))), max(1, int(round(H * s)))
         im = basis if z == 0 else basis.resize((bw, bh), Image.LANCZOS if z < 0 else Image.NEAREST)
@@ -286,7 +483,7 @@ def knip(img, x0, z0, uit, kwaliteit=82):
                 tegel = Image.new("RGBA", (T, T), (0, 0, 0, 0))
                 ox, oy = ix * T - px0, iy * T - pz0
                 tegel.paste(im.crop((ox, oy, ox + T, oy + T)), (0, 0))
-                if tegel.getextrema()[3][1] == 0:
+                if tegel.getextrema()[3][1] < 8:
                     continue
                 d = os.path.join(uit, str(z), str(ix))
                 os.makedirs(d, exist_ok=True)
@@ -300,24 +497,41 @@ def main(argv=None):
     ap.add_argument("--tegels", default=TEGELS)
     ap.add_argument("--uit", default=os.path.join(ROOT, "docs", "wiki", "vadsrijk_kaart"))
     ap.add_argument("--opnieuw", action="store_true", help="ignore the top-down cache")
+    ap.add_argument("--paradijs-open", action="store_true", help="a try-out map as if GrauweNevel.PARADIJS_OPEN were true (use another --uit)")
     a = ap.parse_args(argv)
     t0 = time.time()
-    rgb, hoog, diep, vol, x0, z0 = bovenaanzicht(a.tegels, a.opnieuw)
-    img = kleuren(rgb, hoog, diep, vol)
+    if NV.controle(ROOT):
+        raise SystemExit("nevel.py differs from the Java reference: compile, then nevel.py --java")
+    nv = NV.Nevel(ROOT, True if a.paradijs_open else None)
+    rgb, hoog, diep, vol, x0, z0, lijst = bovenaanzicht(a.tegels, nv, a.opnieuw)
+    H, W = vol.shape
+    D = dieptekaart(nv, x0, z0, W, H)
+    img = maskeer(kleuren(rgb, hoog, diep, vol), diep, vol, D, x0, z0)
+    mist, mv = mistlaag(nv)
+    omtrek = omtrekken(nv, ROOT, diep, vol, D, x0, z0)
     if os.path.isdir(a.uit):
         import shutil
         shutil.rmtree(a.uit)
     os.makedirs(a.uit)
     n, grenzen = knip(img, x0, z0, os.path.join(a.uit, "tegels"))
-    H, W = img.shape[:2]
+    Image.fromarray(mist, "RGBA").save(os.path.join(a.uit, "mist.webp"), "WEBP", quality=70, method=6)
+    # the overview: sea, mist, map (1 px = 8 blocks), the whole frame
+    fx0, fz0, fx1, fz1 = min(x0, mv[0]), min(z0, mv[1]), max(x0 + W, mv[2]), max(z0 + H, mv[3])
+    ov = Image.new("RGBA", ((fx1 - fx0) // 8, (fz1 - fz0) // 8), ZEE + (255,))
+    ov.alpha_composite(Image.fromarray(mist, "RGBA"), ((mv[0] - fx0) // 8, (mv[1] - fz0) // 8))
     klein = Image.fromarray(img, "RGBA").resize((max(1, W // 8), max(1, H // 8)), Image.LANCZOS)
-    klein.save(os.path.join(a.uit, "overzicht.webp"), "WEBP", quality=80)
-    info = dict(x0=x0, z0=z0, x1=x0 + W, z1=z0 + H, zooms=list(ZOOMS), tegel=T, grenzen=grenzen,
-                tegels=len(tegel_lijst(a.tegels)), gemaakt=time.strftime("%Y-%m-%d %H:%M"))
-    with open(os.path.join(a.uit, "kaart.json"), "w", encoding="utf-8") as f:
-        json.dump(info, f, indent=1)
+    ov.alpha_composite(klein, ((x0 - fx0) // 8, (z0 - fz0) // 8))
+    ov.convert("RGB").save(os.path.join(a.uit, "overzicht.webp"), "WEBP", quality=80)
+    zi = np.nonzero((img[..., 3] > 128).any(1))[0]
+    xi = np.nonzero((img[..., 3] > 128).any(0))[0]
+    info = dict(x0=fx0, z0=fz0, x1=fx1, z1=fz1, zicht=[int(x0 + xi[0]), int(z0 + zi[0]), int(x0 + xi[-1] + 1), int(z0 + zi[-1] + 1)],
+                zooms=list(ZOOMS), tegel=T, grenzen=grenzen, mist=mv, paradijs_open=bool(nv.paradijs_open),
+                omtrek=omtrek, tegels=len(lijst), gemaakt=time.strftime("%Y-%m-%d %H:%M"))
+    with open(os.path.join(a.uit, "kaart.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(info, f, separators=(",", ":"))
     size = sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(a.uit) for x in fs)
-    print(f"map tiles -> {a.uit}: {n} tiles, {size / 1e6:.1f} MB, world x {x0}..{x0 + W}, z {z0}..{z0 + H} ({time.time() - t0:.0f} s)")
+    print(f"map tiles -> {a.uit}: {n} tiles, {size / 1e6:.1f} MB, world x {fx0}..{fx1}, z {fz0}..{fz1}, visible {info['zicht']}, "
+          f"outlines {sorted(info['omtrek'])} ({time.time() - t0:.0f} s)")
 
 
 if __name__ == "__main__":

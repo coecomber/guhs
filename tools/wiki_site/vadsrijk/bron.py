@@ -79,6 +79,13 @@ BAZEN = [
     ("zone6", "vr_z6_baas_astrolabiumwachter", "astrolabiumwachter", "vadsrijk.z6wezens.tip.baas_astrolabiumwachter", None),
     ("zone6", "vr_z6_baas_glimmertje", "glimmertje", "vadsrijk.z6wezens.tip.baas_glimmertje", None),
     ("zone6", "vr_z6_baas_sterrenguh", "sterrenguh", "vadsrijk.z6wezens.tip.baas_sterrenguh", None),
+    # 115-kaart: zone 7 (two field bosses, the three of Het Hart van de Centrale, the Kopermijn run)
+    ("zone7", "vr_z7_baas_stoomwals", "stoomwals", "vadsrijk.z7wezens.tip.baas_stoomwals", None),
+    ("zone7", "vr_z7_baas_vonkenkoningin", "vonkenkoningin", "vadsrijk.z7wezens.tip.baas_vonkenkoningin", None),
+    ("zone7", "vr_z7_baas_ketelsmoor", "ketelsmoor", "vadsrijk.z7kerker.tip.ketelsmoor", None),
+    ("zone7", "vr_z7_baas_opperdemper", "opperdemper", "vadsrijk.z7kerker.tip.opperdemper", None),
+    ("zone7", "vr_z7_baas_grote_demper", "grote_demper", "vadsrijk.z7kerker.tip.grote_demper", None),
+    ("zone7", "vr_z7_baas_boorkop", "boorkop", "vadsrijk.z7kerker.tip.boorkop", None),
 ]
 VERHAAL_BAZEN = {"vahoegnir", "mika_spion", "zilverstaart", "grauwe_droom"}     # story twists: behind the spoiler button
 SOORT_BAAS = {"klodderreus": "verhaal", "koning_klodder": "wereldbaas", "mika_spion": "verhaal", "opperzwam": "kerker",
@@ -87,7 +94,9 @@ SOORT_BAAS = {"klodderreus": "verhaal", "koning_klodder": "wereldbaas", "mika_sp
               "nestwachter": "kerker", "bleu": "kerker", "vahoegnir": "verhaal",
               "zeeslurf": "wereldbaas", "vliegervanger": "kerker", "gorgonzola": "kerker", "donderbuik": "wereldbaas",
               "zilverstaart": "verhaal", "grauwe_droom": "verhaal",
-              "wormelien": "wereldbaas", "zoutkolos": "wereldbaas", "astrolabiumwachter": "kerker", "glimmertje": "kerker", "sterrenguh": "kerker"}
+              "wormelien": "wereldbaas", "zoutkolos": "wereldbaas", "astrolabiumwachter": "kerker", "glimmertje": "kerker", "sterrenguh": "kerker",
+              "stoomwals": "wereldbaas", "vonkenkoningin": "wereldbaas", "ketelsmoor": "kerker", "opperdemper": "kerker", "grote_demper": "kerker",
+              "boorkop": "arena"}
 # airship lines (the in-game travel map): stop -> (npc id of the captain, zone)
 LUCHTSCHIP = {"knuffelkamp": ("kapitein", "zone1"), "dehaven": ("luchtschipper", "zone1"), "kandijkom": ("z2_kapitein", "zone2"),
               "honingtak": ("z3_kapitein", "zone3"),
@@ -114,6 +123,9 @@ PUBLIEK = [  # (regex on the POI id, kind)
     (re.compile(r"^gondel_(berg|dal)$"), "gondel"),
     (re.compile(r"^(honinglift_boven|honinglift_onder)$"), "lift"),
 ]
+# 115-kaart: public POIs of one zone whose id says nothing on its own -> (kind, lang key of the name, what follows it)
+PUBLIEK_ZONE = {("zone7", "kerker_ingang"): ("kerker", "vadsrijk.kern.gebied.z7_hart", ""),
+                ("zone7", "wijstoren"): ("raid", "vadsrijk.kern.gebied.z7_wijstoren", " (raid)")}
 
 
 def _lees_json(pad, standaard=None):
@@ -352,6 +364,12 @@ class Bron:
                     punten.append(dict(id=f"{zone}:{pid}", soort=soort, zone=zone, pos=[x, y, z], naam=naam,
                                        gebied=g["id"] if g else None))
                     break
+        for (zone, pid), (soort, key, na) in PUBLIEK_ZONE.items():
+            if (zone, pid) in pois:
+                x, y, z = pois[(zone, pid)][2]
+                g = self.gebied_op(gebieden, x, y, z)
+                punten.append(dict(id=f"{zone}:{pid}", soort=soort, zone=zone, pos=[x, y, z], naam=self.t(key, pid) + na, gebied=g["id"] if g else None))
+        punten += self._niemandsland()
         data["punten"] = punten
 
         # zones
@@ -405,6 +423,30 @@ class Bron:
             self.notes.append("docs/wiki/vadsrijk_runtime.json missing: no levels/stats/drops/positions from the game "
                               "(run `gradlew runGameTestServer -Pgt=VadsrijkWeb` and copy run/vadsrijk_runtime.json)")
         return data
+
+    def _niemandsland(self):
+        """115-kaart: the campfires and sights of no-man's-land (NlPlekken.java), in the zone of their Verkenningsboek page (the nearest
+        zone box, like NiemandslandBoek.dichtsteZone), without everything that lies in the Grauwe nevel."""
+        from . import nevel
+        nv = nevel.Nevel(self.root)
+        j = self._java(os.path.join("niemandsland", "NlPlekken.java"))
+        out, gezien = [], set()
+        for groep, soort, pre in (("KAMPVUREN", "kampvuur", "nl.vuur."), ("PLEKJES", "plek", "nl."), ("GRENSPALEN", "plek", "nl.")):
+            for m in re.finditer(groep + r'\.put\("(\w+)", (?:new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)|KAMPVUUR)\)', j):
+                k = m if m[2] else re.search(r"()KAMPVUUR = new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)", j)
+                pos = [int(k[2]), int(k[3]), int(k[4])]
+                if nv.verborgen(pos):
+                    continue
+                def ver(b):
+                    return max(b[0] - pos[0], pos[0] - b[2], 0) ** 2 + max(b[1] - pos[2], pos[2] - b[3], 0) ** 2
+                zone = min((6, 7), key=lambda n: ver(nv.zones[f"Z{n}"]))
+                if nv.verborgen(pos, zone):   # (on zone 6's book page, but it only lies open with zone 7)
+                    zone = 7
+                pid = m[1] if m[1] not in gezien else m[1] + "_" + soort
+                gezien.add(m[1])
+                out.append(dict(id=f"zone{zone}:{pid}", soort=soort, zone=f"zone{zone}", pos=pos, gebied=None,
+                                naam=self.t("vadsrijk.voltooiing." + pre + m[1], m[1])))
+        return out
 
     def _poi_naam(self, pid, soort, g):
         gnaam = self.gebied_naam(g["id"])[0] if g else ""

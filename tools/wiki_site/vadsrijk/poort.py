@@ -48,10 +48,8 @@ RIJDIER_ZONE = 3   # the first mount is chosen in the Pluimstal (zone 3)   # gui
 
 
 def znr(z):
-    try:
-        return int(str(z or "zone1").replace("zone", "") or 1)
-    except ValueError:
-        return 1
+    m = re.match(r"(?:zone)?(\d+)", str(z or ""))   # (115-kaart: "zone6_niemandsland" = 6; it used to count as zone 1)
+    return int(m[1]) if m else 1
 
 
 def gids_zone(g):
@@ -343,9 +341,14 @@ def tegels(src, dst, kaart, full, n):
     (transparent). Returns the map frame {x0, z0, x1, z1} for the page (the open zones' bounding box when n < 6)."""
     if n >= MAX_ZONE:
         shutil.copytree(src, dst, dirs_exist_ok=True)
+        mist = os.path.join(os.path.dirname(src), "mist.webp")
+        if os.path.exists(mist):   # 115-kaart: the cloud over the closed part of the mainland
+            shutil.copy(mist, os.path.join(os.path.dirname(dst), "mist.webp"))
         return None
     import numpy as np
     from PIL import Image
+    from . import nevel
+    nv = nevel.Nevel()
     open_, dicht = kaart_vlakken(dict(full, _kaart=kaart), n)
     if not open_:
         return None
@@ -372,15 +375,19 @@ def tegels(src, dst, kaart, full, n):
                 laat = (X >= bx0) & (X < bx1) & (Z >= bz0) & (Z < bz1)
                 for b in dicht:
                     laat &= ~((X >= b[0]) & (X <= b[2]) & (Z >= b[1]) & (Z <= b[3]))
+                if X.max() >= nv.doos[0]:   # 115-kaart: the mainland only shows what is playable with zones 1..n
+                    laat &= nv.kaartdiepte(X, Z, n) >= 0
                 if not laat.any():
                     continue
-                a[..., 3] = np.where(laat, a[..., 3], 0)
+                a = np.where(laat[..., None], a, 0).astype(np.uint8)   # (the colour goes too)
                 if a[..., 3].max() == 0:
                     continue
                 d = os.path.join(dst, zs, xs)
                 os.makedirs(d, exist_ok=True)
                 Image.fromarray(a, "RGBA").save(os.path.join(d, f), "WEBP", quality=82, method=5)
-    return dict(x0=int(bx0), z0=int(bz0), x1=int(bx1), z1=int(bz1))
+    omtrek = {k: v for k, v in (kaart.get("omtrek") or {}).items()
+              if (znr(k) if k.startswith("zone") else int(k[1]) if re.match(r"z\d", k) else MAX_ZONE) <= n}
+    return dict(x0=int(bx0), z0=int(bz0), x1=int(bx1), z1=int(bz1), zicht=None, mist=None, omtrek=omtrek)
 
 
 # ---- pictures ---------------------------------------------------------------------------------------------------------------

@@ -13,7 +13,8 @@ Without --dir it first builds the section with --open-zones N (real settings: --
 checked too) into site_build/vadsrijk-release. Then it greps EVERY published file (html incl. attributes and the English half,
 js, json, css, xml, txt) for the names of zone N+1..6 things (zones NL+EN, areas, bosses, creatures, items, NPCs, quests, lore,
 secrets, map points, puzzles, guide topics, sets, the raid), checks every file NAME (pages, pictures, tiles) for their slugs,
-and lists the pictures. The names come from the FULL data (Bron), not from the published JSON. Exit 1 on any leak.
+and lists the pictures. 115-kaart: every map tile must be empty, and every position in the data absent, where nevel.kaartdiepte
+says the map hides the world (behind the Grauwe nevel, in the closed paradise, in a zone > N). The names come from the FULL data (Bron), not from the published JSON. Exit 1 on any leak.
 """
 import json
 import os
@@ -141,8 +142,56 @@ def release(argv):
         print("  LEAK", rel, "|", ", ".join(f"{x} ({namen[x]})" for x in g[:8]) + (" ..." if len(g) > 8 else ""))
     for rel, x in sorted(lek_naam)[:60]:
         print("  NAME", rel, "|", x, slugs[x][1])
-    # the visible-text check on the same build, too
-    return 1 if (lek_tekst or lek_naam) else 0
+    lek_kaart = kaartlek(site, a.root, a.open_zones)
+    return 1 if (lek_tekst or lek_naam or lek_kaart) else 0
+
+
+def kaartlek(site, root, n):
+    """115-kaart: the map gate on the published files. Returns the number of leaks (printed)."""
+    import numpy as np
+    from PIL import Image
+    from wiki_site.vadsrijk import nevel
+    nv = nevel.Nevel(root)
+    lek, tegels = 0, 0
+    basis = os.path.join(site, "kaart", "tegels")
+    for dp, _, fs in os.walk(basis):
+        for f in fs:
+            zs, xs = os.path.relpath(dp, basis).replace("\\", "/").split("/")
+            s, ix, iy = 2.0 ** int(zs), int(xs), int(f.split(".")[0])
+            g = (np.arange(256) + 0.5) / s
+            X, Z = np.meshgrid(ix * 256 / s + g, iy * 256 / s + g)
+            if X.max() < nv.doos[0]:
+                continue
+            tegels += 1
+            d = nv.kaartdiepte(X[::4, ::4], Z[::4, ::4], n)
+            d = d.repeat(4, 0).repeat(4, 1)
+            alfa = np.array(Image.open(os.path.join(dp, f)).convert("RGBA"))[..., 3]
+            k = int(((alfa > 12) & (d < -nevel.FADE - 8 - 3 / s)).sum())
+            if k:
+                lek += 1
+                print(f"  MAP LEAK tile {zs}/{xs}/{f}: {k} pixels of hidden world")
+    punten = 0
+    for f in ("kaart.js", "vadsrijk.json"):
+        t = open(os.path.join(site, "data", f), encoding="utf-8").read()
+        d = json.loads(t[t.index("{"):].rstrip().rstrip(";"))
+
+        def loop(x, pad):
+            nonlocal lek, punten
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k in ("pos", "a", "b", "gever_pos", "plek", "coord") and isinstance(v, list) and len(v) in (2, 3) and all(isinstance(c, (int, float)) for c in v):
+                        punten += 1
+                        if nv.verborgen(v, n):
+                            lek += 1
+                            print(f"  MAP LEAK {f} {pad}: {x.get('naam') or x.get('id') or ''} at {v}")
+                    else:
+                        loop(v, f"{pad}.{k}" if len(pad) < 60 else pad)
+            elif isinstance(x, list):
+                for v in x:
+                    loop(v, pad)
+        loop(d, "")
+    print(f"  map: {tegels} tiles + {punten} positions checked against the nevel (zones 1..{n}) -> {lek} leaks")
+    return lek
 
 
 def main(argv=None):
@@ -151,7 +200,7 @@ def main(argv=None):
         return release(argv)
     root = argv[0] if argv else os.path.join(os.path.dirname(__file__), "..", "..", "..", "site_build", "vadsrijk")
     d = json.load(open(os.path.join(root, "data", "vadsrijk.json"), encoding="utf-8"))
-    nr = lambda z: int(str(z or "zone1").replace("zone", "") or 1)  # noqa: E731
+    nr = lambda z: int((re.match(r"(?:zone)?(\d+)", str(z or "")) or [0, 1])[1])  # noqa: E731
     z1, hoger = set(), {}
     for k, veld in (("zones", "naam"), ("gebieden", "naam"), ("bazen", "naam"), ("wezens", "naam"), ("items", "naam"), ("npcs", "naam"), ("quests", "titel")):
         for x in d.get(k, []):
