@@ -140,7 +140,7 @@ public final class NpcCommando {
                 if (d.id().startsWith("kampwacht_") && !d.id().equals("kampwacht_weide_1")) {
                     continue;
                 }
-                RijkGuh g = NpcRegistry.GUH.get().create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                RijkGuh g = Npcs.type(d.id()).create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 if (g == null) {
                     continue;
                 }

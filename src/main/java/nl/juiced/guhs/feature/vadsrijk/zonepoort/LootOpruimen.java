@@ -115,7 +115,7 @@ public final class LootOpruimen {
         CompoundTag q = npc.getCompoundOrEmpty("q");
         for (String id : q.keySet()) {
             if (q.getCompoundOrEmpty(id).getIntOr("s", 0) != 0) {
-                z = Math.max(z, ZoneBoeken.zoneVan(id));
+                z = Math.max(z, ZoneBoeken.paradijs(id) ? 1 : ZoneBoeken.zoneVan(id));   // (Het Piep Paradijs is no zone)
             }
         }
         for (int n = 1; n < ZonePools.ZONES; n++) {

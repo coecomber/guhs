@@ -123,6 +123,10 @@ public final class Reiskaart {
                 l.add(new NpcPayloads.ReisNaam(n.gebied(), n.zone(), n.x(), n.z()));
             }
         }
+        if (nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.gevonden(p)) {   // Piep-leven: hidden until you found it
+            ReiskaartIndeling.Naam n = ReiskaartIndeling.PARADIJS;
+            l.add(new NpcPayloads.ReisNaam(n.gebied(), n.zone(), n.x(), n.z()));
+        }
         return l;
     }
 

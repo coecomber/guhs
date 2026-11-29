@@ -112,7 +112,7 @@ public final class ZoneBoeken {
      * quests are called "z01_..".."z20_..".)
      */
     public static int zoneVan(String id) {
-        if (NL_ZONE6.contains(id)) {
+        if (NL_ZONE6.contains(id) || paradijs(id)) {   // Piep-leven: "pp_" = zone 6's xp brake; never its gate or its page (ZonePoort, PpBoek)
             return 6;
         }
         if (id.length() > 3 && id.charAt(0) == 'z' && id.charAt(1) >= '2' && id.charAt(1) <= '9' && id.charAt(2) == '_') {
@@ -124,11 +124,16 @@ public final class ZoneBoeken {
         return 1;
     }
 
+    /** Piep-leven: a quest (or pet) of Het Piep Paradijs: its own page (PpBoek), open for whoever found the way in. */
+    public static boolean paradijs(String id) {
+        return id.startsWith("pp_");
+    }
+
     /** The quests of one kind of a zone, in questlog order. Main quests are secret until started; side quests show once available. */
     public static List<Ding> quests(int zone, Quest.Soort soort) {
         List<Ding> l = new ArrayList<>();
         for (Quest q : Quests.alle().values()) {
-            if (q.soort() != soort || zoneVan(q.id()) != zone || NiemandslandBoek.isQuest(q.id()) || nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.isStap(q.id())) {
+            if (q.soort() != soort || zoneVan(q.id()) != zone || NiemandslandBoek.isQuest(q.id()) || paradijs(q.id()) || nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.isStap(q.id())) {
                 continue;   // (1.10.4: the craft steps are not book rows: books already at 100 % stay there; the zone gate asks for them itself)
             }
             l.add(quest(q));
@@ -218,9 +223,24 @@ public final class ZoneBoeken {
     public static List<Ding> huisdieren(int zone) {
         List<Ding> l = new ArrayList<>();
         for (Huisdier h : Huisdieren.alle()) {
+            if (paradijs(h.id())) {
+                continue;   // Piep-leven: Het Piep Paradijs' own page
+            }
             String pad = h.baas().contains(":") ? h.baas().substring(h.baas().indexOf(':') + 1) : h.baas();
             int z = pad.startsWith("vr_") ? zoneVan(pad.substring(3)) : pad.startsWith("grotpet_") ? grotZone(pad.substring(8)) : 1;
             if (z == zone) {
+                l.add(new Ding("huisdier_" + h.id(), h.naamKey(), "", h.bronKey(), "", false, p -> Huisdieren.heeft(p, h.id()) ? Staat.KLAAR : Staat.NIETS,
+                        null));
+            }
+        }
+        return l;
+    }
+
+    /** Piep-leven: the pets of Het Piep Paradijs (ids pp_*). */
+    public static List<Ding> paradijsHuisdieren() {
+        List<Ding> l = new ArrayList<>();
+        for (Huisdier h : Huisdieren.alle()) {
+            if (paradijs(h.id())) {
                 l.add(new Ding("huisdier_" + h.id(), h.naamKey(), "", h.bronKey(), "", false, p -> Huisdieren.heeft(p, h.id()) ? Staat.KLAAR : Staat.NIETS,
                         null));
             }

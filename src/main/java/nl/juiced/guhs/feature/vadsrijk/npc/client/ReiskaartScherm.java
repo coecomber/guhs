@@ -178,6 +178,9 @@ public final class ReiskaartScherm extends Screen implements nl.juiced.guhs.feat
         }
         // 1.10.3: the area names (small, ink), only for zones open for you (the server sends only those)
         for (NpcPayloads.ReisNaam n : kaart.namen()) {
+            if (n.gebied().equals(ReiskaartIndeling.PARADIJS.gebied())) {
+                paradijs(g);   // Piep-leven: found, so the basin is drawn without the nevel
+            }
             Component c = Component.translatable("vadsrijk.kern.gebied." + n.gebied());
             int x = sx(ReiskaartIndeling.px(n.x())), y = sy(ReiskaartIndeling.py(n.z(), n.zone()));
             int w = font.width(c);
@@ -190,6 +193,16 @@ public final class ReiskaartScherm extends Screen implements nl.juiced.guhs.feat
         }
         g.disableScissor();
     }
+
+    /** Piep-leven: the basin of Het Piep Paradijs (tools/features/vadsrijk_pp_leven.py), over the nevel of the map. */
+    private void paradijs(GuiGraphicsExtractor g) {
+        int half = PARADIJS_PX / 2;
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, PARADIJS, sx(ReiskaartIndeling.px(ReiskaartIndeling.PARADIJS.x())) - half,
+                sy(ReiskaartIndeling.py(ReiskaartIndeling.PARADIJS.z())) - half, 0f, 0f, PARADIJS_PX, PARADIJS_PX, PARADIJS_PX, PARADIJS_PX);
+    }
+
+    private static final net.minecraft.resources.Identifier PARADIJS = nl.juiced.guhs.Guhs.id("textures/gui/vadsrijk/reiskaart_paradijs.png");
+    private static final int PARADIJS_PX = 168;
 
     /** The grey mist over a place's land box (two soft ellipses; zone 5's land is drawn floating). */
     private void mist(GuiGraphicsExtractor g, ReiskaartIndeling.Plek d, boolean dicht) {

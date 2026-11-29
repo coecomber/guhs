@@ -30,6 +30,22 @@ public final class Kampvuren {
     private Kampvuren() {
     }
 
+    /** Piep-leven: rest spots that are not a campfire block (the picnic blankets of Het Piep Paradijs): they work like a lit campfire. */
+    public static final java.util.Set<BlockPos> KLEEDJES = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** The rest spot within {@link #ZOEK} blocks of b, or null. */
+    @Nullable
+    public static BlockPos kleedje(BlockPos b) {
+        BlockPos beste = null;
+        for (BlockPos k : KLEEDJES) {
+            if (Math.abs(k.getX() - b.getX()) <= ZOEK && Math.abs(k.getY() - b.getY()) <= ZOEK && Math.abs(k.getZ() - b.getZ()) <= ZOEK
+                    && (beste == null || k.distSqr(b) < beste.distSqr(b))) {
+                beste = k;
+            }
+        }
+        return beste;
+    }
+
     static void opKlik(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !Vadsrijk.in(p) || !(p.level() instanceof ServerLevel sl)) {
             return;
@@ -111,6 +127,10 @@ public final class Kampvuren {
     /** The campfire block at or within {@link #ZOEK} blocks of this remembered spot (the closest), or null. */
     @Nullable
     public static BlockPos zoekVuur(ServerLevel sl, BlockPos b) {
+        BlockPos kleed = kleedje(b);
+        if (kleed != null) {
+            return kleed;
+        }
         if (sl.getBlockState(b).getBlock() instanceof CampfireBlock) {
             return b;
         }

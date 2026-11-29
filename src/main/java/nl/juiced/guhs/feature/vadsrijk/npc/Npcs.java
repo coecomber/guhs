@@ -101,6 +101,20 @@ public final class Npcs {
         }
     }
 
+    /** Piep-leven: NPCs that are not a guh (a muisje, a Blub): id -> their own RijkGuh entity type. */
+    private static final Map<String, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends RijkGuh>>> SOORTEN =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void soort(String id, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends RijkGuh>> type) {
+        SOORTEN.put(id, type);
+    }
+
+    /** The entity type that stands for this NPC (the NPC guh, unless it has its own). */
+    public static net.minecraft.world.entity.EntityType<? extends RijkGuh> type(String id) {
+        var s = SOORTEN.get(id);
+        return s == null ? NpcRegistry.GUH.get() : s.get();
+    }
+
     /** Zone 2 (and later zones): add an NPC of your own (its spot in your own Plekken class); kept like zone 1's. */
     public static void voegToe(NpcDef d) {
         ALLE.put(d.id(), d);
@@ -178,7 +192,7 @@ public final class Npcs {
         if (oud != null) {
             oud.discard();
         }
-        RijkGuh g = NpcRegistry.GUH.get().create(sl, EntitySpawnReason.EVENT);
+        RijkGuh g = type(d.id()).create(sl, EntitySpawnReason.EVENT);
         if (g == null) {
             return null;
         }

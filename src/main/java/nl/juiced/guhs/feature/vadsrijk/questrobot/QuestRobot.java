@@ -737,7 +737,7 @@ public final class QuestRobot {
         }
         RijkGuh g = invallers.get(id);
         if (g == null) {
-            g = NpcRegistry.GUH.get().create(p.level(), EntitySpawnReason.EVENT);
+            g = Npcs.type(id).create(p.level(), EntitySpawnReason.EVENT);
             if (g == null) {
                 vast(u, u.stap, "kon geen invaller voor NPC " + id + " maken");
                 return null;

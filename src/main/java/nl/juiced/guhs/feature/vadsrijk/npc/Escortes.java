@@ -118,7 +118,7 @@ public final class Escortes {
         if (def == null || naar == null) {
             return null;
         }
-        RijkGuh g = NpcRegistry.GUH.get().create(sl, EntitySpawnReason.EVENT);
+        RijkGuh g = Npcs.type(def.id()).create(sl, EntitySpawnReason.EVENT);
         if (g == null) {
             return null;
         }

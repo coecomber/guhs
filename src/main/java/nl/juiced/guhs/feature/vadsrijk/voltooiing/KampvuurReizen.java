@@ -45,6 +45,7 @@ import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
  * {@link #lijst} (lit, its zone at 100 % and open for him: the zone gate), not in combat ({@link Gevecht}), not riding, not in a
  * dungeon/raid, a boss arena, an escort or a scene, and the target has a safe floor next to the campfire ({@link #veiligePlek}).
  * The first time a zone reaches 100 % (also for saves that were already there): one chat line + a toast ({@link #meldVrij}).
+ * Piep-leven: a picnic blanket of Het Piep Paradijs ({@link #PARADIJS}) works the same without the 100 %.
  * Zones are the book pages with id "zone&lt;N&gt;" and a "kampvuur" category (zone 1..6); other pages (the crafts book) never count.
  */
 public final class KampvuurReizen {
@@ -67,6 +68,9 @@ public final class KampvuurReizen {
     /** One destination: the book entry's id ("vuur_x,y,z"), zone number + page, its name (book key + arg) and spot. */
     public record Vuur(String id, int zone, ZoneBoek boek, String naamKey, String naamArg, BlockPos plek) {
     }
+
+    /** Piep-leven: the picnic blankets of Het Piep Paradijs are campfires of their own "zone" (never behind a gate, no 100 % needed). */
+    public static final int PARADIJS = 99;
 
     private record Open(BlockPos vuur, long tijd) {
     }
@@ -91,6 +95,9 @@ public final class KampvuurReizen {
         String id = z.id();
         if (TEST_ZONES != null && id.startsWith(TEST_PREFIX)) {
             id = id.substring(TEST_PREFIX.length());
+        }
+        if (id.equals(nl.juiced.guhs.feature.vadsrijk.piep.leven.PpBoek.ID)) {
+            return PARADIJS;
         }
         if (id.length() == 5 && id.startsWith("zone") && id.charAt(4) >= '1' && id.charAt(4) <= '9') {
             return id.charAt(4) - '0';
@@ -118,6 +125,9 @@ public final class KampvuurReizen {
         if (zoneNr(z) <= 0 || vuren(z).isEmpty()) {
             return false;
         }
+        if (zoneNr(z) == PARADIJS) {   // (every blanket you rested at is a travel spot at once)
+            return nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.paradijsOpen && Voltooiing.zichtbaar(p, z);
+        }
         Voltooiing.Telling t = Voltooiing.tel(p, z);
         return t.totaal() > 0 && t.vol();
     }
@@ -127,7 +137,7 @@ public final class KampvuurReizen {
         List<Vuur> l = new ArrayList<>();
         for (ZoneBoek z : zones()) {
             int n = zoneNr(z);
-            if (n <= 0 || ZonePoort.dicht(p, n) || !vrij(p, z)) {
+            if (n <= 0 || n != PARADIJS && ZonePoort.dicht(p, n) || !vrij(p, z)) {
                 continue;
             }
             for (Ding d : vuren(z)) {
@@ -385,7 +395,7 @@ public final class KampvuurReizen {
 
     /** Voltooiing.controleer: the first time zone {@code z} is at 100 %: a chat line + a toast (once per zone, also for old saves). */
     static void meldVrij(ServerPlayer p, ZoneBoek z) {
-        if (zoneNr(z) <= 0 || vuren(z).isEmpty()) {
+        if (zoneNr(z) <= 0 || zoneNr(z) == PARADIJS || vuren(z).isEmpty()) {
             return;
         }
         CompoundTag m = Voltooiing.map(p, "reis");

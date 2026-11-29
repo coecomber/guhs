@@ -218,7 +218,7 @@ public final class ZonePoort {
     /** Did this player start (or finish) any quest of that zone? (grandfathering) */
     static boolean begonnen(ServerPlayer p, int zone) {
         for (Quest q : Quests.alle().values()) {
-            if (ZoneBoeken.zoneVan(q.id()) == zone && Questlog.status(p, q.id()) != 0) {
+            if (ZoneBoeken.zoneVan(q.id()) == zone && !ZoneBoeken.paradijs(q.id()) && Questlog.status(p, q.id()) != 0) {
                 return true;
             }
         }
@@ -234,7 +234,7 @@ public final class ZonePoort {
         int h = Math.max(1, b.getIntOr("hoogste", 0));
         if (h < 6 && !b.getBooleanOr("hoogste_quests", false)) {
             for (Quest q : Quests.alle().values()) {
-                int z = ZoneBoeken.zoneVan(q.id());
+                int z = ZoneBoeken.paradijs(q.id()) ? 0 : ZoneBoeken.zoneVan(q.id());   // (Het Piep Paradijs never counts as a zone)
                 if (z > h && Questlog.klaar(p, q.id())) {
                     h = z;
                 }
@@ -259,7 +259,7 @@ public final class ZonePoort {
         int h = Math.max(1, b.getIntOr("hoogste", 0));
         if (h < 6 && !b.getBooleanOr("hoogste_quests", false)) {
             for (Quest q : Quests.alle().values()) {
-                int z = ZoneBoeken.zoneVan(q.id());
+                int z = ZoneBoeken.paradijs(q.id()) ? 0 : ZoneBoeken.zoneVan(q.id());
                 if (z > h && Questlog.klaarLees(p, q.id())) {
                     h = z;
                 }
@@ -296,7 +296,7 @@ public final class ZonePoort {
 
     private static boolean begonnenLees(ServerPlayer p, int zone) {
         for (Quest q : Quests.alle().values()) {
-            if (ZoneBoeken.zoneVan(q.id()) == zone && Questlog.statusLees(p, q.id()) != 0) {
+            if (ZoneBoeken.zoneVan(q.id()) == zone && !ZoneBoeken.paradijs(q.id()) && Questlog.statusLees(p, q.id()) != 0) {
                 return true;
             }
         }
@@ -306,7 +306,9 @@ public final class ZonePoort {
     /** A finished quest of zone z counts as having been there (only raises; Questlog.voltooi). */
     public static void questKlaar(ServerPlayer p, String quest) {
         hoogste(p);   // (the one-time credit for older saves first)
-        betreden(p, ZoneBoeken.zoneVan(quest));
+        if (!ZoneBoeken.paradijs(quest)) {   // (Het Piep Paradijs: no level cap, no zone access from being sweet)
+            betreden(p, ZoneBoeken.zoneVan(quest));
+        }
     }
 
     /** Remembers that this player stands in zone z now (only raises). */
@@ -461,6 +463,9 @@ public final class ZonePoort {
 
     /** A quest of a closed zone: never offered, never shown as the next step. */
     public static boolean questDicht(ServerPlayer p, Quest q) {
+        if (ZoneBoeken.paradijs(q.id())) {   // Piep-leven: whoever found the way in may do everything there (no level, no zone progress)
+            return !nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.paradijsOpen && !vrij(p);
+        }
         return dicht(p, ZoneBoeken.zoneVan(q.id()));
     }
 

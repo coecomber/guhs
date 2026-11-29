@@ -22,6 +22,14 @@ public final class NpcApi {
     public static final List<Consumer<ServerPlayer>> ZONE1_KLAAR = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<ServerPlayer, String>> QUEST_KLAAR = new CopyOnWriteArrayList<>();
 
+    /** Piep-leven: (player, kind, value) after every reported event, whatever quest waits for it. */
+    @FunctionalInterface
+    public interface MeldHaak {
+        void meld(ServerPlayer p, String soort, String waarde);
+    }
+
+    public static final List<MeldHaak> MELD = new CopyOnWriteArrayList<>();
+
     private NpcApi() {
     }
 
@@ -31,6 +39,7 @@ public final class NpcApi {
         }
         String sleutel = soort + ":" + waarde;
         Questlog.tel(p, Quest.Doel.Type.MELD, d -> d.doel().equals(sleutel) || d.doel().equals(soort + ":*"), 1);
+        MELD.forEach(h -> h.meld(p, soort, waarde));
     }
 
     /** Is the zone-1 story finished for this player? ({@code SpelerData.extra("npc").zone1_klaar}) */

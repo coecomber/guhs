@@ -307,6 +307,9 @@ public final class WebExport {
         CompoundTag boek = new CompoundTag();
         int som = 0, n = 0;
         for (Voltooiing.ZoneBoek z : Voltooiing.zones()) {
+            if (!Voltooiing.zichtbaar(p, z)) {
+                continue;   // (a hidden place nobody found yet stays hidden on the site too)
+            }
             Voltooiing.Telling tel = Voltooiing.tel(p, z);
             boek.putInt(z.id(), tel.procent());
             som += tel.klaar();

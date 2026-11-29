@@ -7,13 +7,15 @@ import java.util.List;
  * Round 3 (Ronde 19, "Verkenningsboek"): the left-hand zone list of the book, side-neutral so a gametest can check it. The zones go
  * in two groups, "De eilanden" (1-5) and "Het vasteland" (6-{@value #MAX_ZONE}); a zone without a book yet is a grey placeholder
  * ("???"), so the list already shows how it scales. A no-man's-land book ({@code zone6_niemandsland}, see NiemandslandBoek) is an
- * indented sub-row right under its zone; every other book without a zone number (e.g. the Ambachten) goes under "Overig".
+ * indented sub-row right under its zone; Het Piep Paradijs ({@link #ERNA}) is a row of its own after zone 7; every other book without a zone number (e.g. the Ambachten) goes under "Overig".
  */
 public final class BoekIndeling {
     public static final int EILANDEN = 5, MAX_ZONE = 12;
     public static final int KOP = 0, ZONE = 1, PLAATS = 2, SUB = 3;
     /** The end of a no-man's-land book's id. */
     public static final String NIEMANDSLAND = "_niemandsland";
+    /** Piep-leven: books that are places of their own, not zones: shown as a row without a number right after this zone's rows. */
+    public static final java.util.Map<String, Integer> ERNA = java.util.Map.of("zone_piep", 7);
     public static final String EILAND = "eilanden", VASTELAND = "vasteland", OVERIG = "overig";
 
     /**
@@ -64,10 +66,15 @@ public final class BoekIndeling {
                     l.add(new Rij(SUB, n <= EILANDEN ? EILAND : VASTELAND, j, n));
                 }
             }
+            for (int j = 0; j < ids.size(); j++) {
+                if (ERNA.getOrDefault(ids.get(j), 0) == n) {
+                    l.add(new Rij(ZONE, n <= EILANDEN ? EILAND : VASTELAND, j, 0));
+                }
+            }
         }
         boolean kop = false;
         for (int j = 0; j < ids.size(); j++) {
-            if (nr(ids.get(j)) == 0 && ouder(ids.get(j)) == 0) {
+            if (nr(ids.get(j)) == 0 && ouder(ids.get(j)) == 0 && !ERNA.containsKey(ids.get(j))) {
                 if (!kop) {
                     l.add(new Rij(KOP, OVERIG, -1, 0));
                     kop = true;
