@@ -47,8 +47,8 @@ import nl.juiced.guhs.storage.Nbt;
  *   <li>R Kussenklap: a swing in a cone in front (110 degrees, 4.5 blocks), 1.6x weapon damage, big knockback.</li>
  *   <li>V Stormsprong: a leap to the target under the crosshair (or 8 blocks forward); the landing is a shockwave (3.5 blocks, 1.3x).</li>
  *   <li>G Knuffelschild: 3 s: hits on you do 20 %, half of each hit bounces back, every mob within 10 blocks turns to you.</li>
- *   <li>Z Vahoege Plof (ult, charges by dealing damage, at most once per 25 s): a giant pillow falls from the sky on the target:
- *   3x damage + stunned 4 s within 6 blocks, and the party within 8 blocks heals 25 % of their Vads.</li>
+ *   <li>Z Vahoege Plof (ult, charges by dealing damage, at most once per 20 s): a giant pillow falls from the sky on the target:
+ *   3x damage + stunned 4 s within 6 blocks, and the party within 8 blocks heals 27 % of their Vads.</li>
  * </ul>
  * Placeholder FX: particles, vanilla sounds and a falling pink wool block display.
  */
