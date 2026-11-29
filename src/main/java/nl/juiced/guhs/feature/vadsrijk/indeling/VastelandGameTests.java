@@ -88,9 +88,9 @@ public class VastelandGameTests {
             GrauweNevel.aan = true;
             GrauweNevel.paradijsOpen = GrauweNevel.PARADIJS_OPEN;
         }
-        // Ronde 19: the Grauwe nevel keeps kieszone A/B out, the paradise is closed past its entrances (GrauweNevelGameTests)
+        // Ronde 19: the Grauwe nevel keeps kieszone A/B out, Het Piep Paradijs is open (its closed state: GrauweNevelGameTests)
         helper.assertTrue(!Barrieres.vrij(5200, 70, -480) && !Barrieres.vrij(5480, 76, -2280), "kieszone A and B lie behind the nevel");
-        helper.assertTrue(!Barrieres.vrij(4950, 66, -1250) && Barrieres.vrij(4405, 66, -1399), "the paradise is closed, its west entrance not");
+        helper.assertTrue(Barrieres.vrij(4950, 66, -1250) && Barrieres.vrij(4405, 66, -1399), "the paradise and its west entrance are open");
         helper.assertTrue(!Barrieres.vrij(4950, 224, -1774), "the ring's crest is forbidden");
         helper.assertTrue(!Barrieres.vrij(4550, 217, -1399), "the ring above the west tunnel is forbidden");
         helper.assertTrue(!Barrieres.vrij(6250, 146, -3150), "the Keizerzone is forbidden");

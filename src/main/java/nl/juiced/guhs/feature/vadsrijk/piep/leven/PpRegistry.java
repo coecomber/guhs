@@ -60,8 +60,8 @@ public final class PpRegistry {
         PpNpcs.init();
         PpHaken.registreer();
         PpBoek.registreer();
-        Cosmetica.registreer(new Cosmetica.Ding("accessoire:bloemenkransje", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":50", null, 0, 8));
-        Cosmetica.registreer(new Cosmetica.Ding("accessoire:muisjesoortjes", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":100", null, 0, 8));
+        Cosmetica.registreer(new Cosmetica.Ding("accessoire:bloemenkransje", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":50", null, 0, 6));
+        Cosmetica.registreer(new Cosmetica.Ding("accessoire:muisjesoortjes", Cosmetica.Soort.ACCESSOIRE, "boek:" + PpBoek.ID + ":100", null, 0, 6));
         nl.juiced.guhs.world.TikWacht.post("PpRegistry:tick", e -> PpHaken.tick(e.getServer()));
         NeoForge.EVENT_BUS.addListener(PpHaken::opKlik);
         NeoForge.EVENT_BUS.addListener(PpHaken::opSpawn);

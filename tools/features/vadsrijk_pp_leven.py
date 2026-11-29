@@ -722,7 +722,7 @@ def _tint(im, vacht):
     if vacht == "normal":
         return im
     kleur = {"snow": (236, 232, 236), "choco": (226, 194, 164), "mint": (206, 236, 220), "golden": (250, 232, 178)}[vacht]
-    jas = {"snow": (150, 146, 160), "choco": (104, 70, 52), "mint": (74, 104, 96), "golden": (150, 108, 58)}[vacht]
+    jas = {"snow": (150, 146, 160), "choco": (104, 70, 52), "mint": (112, 146, 134), "golden": (150, 108, 58)}[vacht]
     uit = im.copy()
     px = uit.load()
     for y in range(uit.height):
@@ -733,7 +733,7 @@ def _tint(im, vacht):
                 f = 0.72 + 0.28 * l / 42
                 px[x, y] = tuple(max(0, min(255, int(c * f))) for c in jas) + (a,)
                 continue
-            if a == 0 or l < 80:
+            if a == 0 or l < 80 or r - g > 40:   # (the pink nose stays pink)
                 continue
             f = min(1.18, l / 190)
             px[x, y] = tuple(max(0, min(255, int(c * f))) for c in kleur) + (a,)
