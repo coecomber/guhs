@@ -298,7 +298,7 @@ def muisjesmolen(V):
     h = I.HUIZEN["molen"]
     x, z = I.P(h["dx"], h["dz"])
     N, (nx, nz) = PP.niveau("molen"), richting(h)
-    V.vrijmaak(x, z, 10)
+    V.vrijmaak(x, z, 15)
     r = 5.6
     V.cil(x, z, r + 0.9, N - 5, N - 1, pb("muisgrijs"))
     for i in range(16):
@@ -372,7 +372,7 @@ def muisjesmolen(V):
     V.zet(x - 3, N, z + 1, G + "gatenkaas")
     V.zet(x - 3, N, z, G + "belegen_kaas_stenen")
     V.zet(x - 3, N + 1, z + 1, G + "gatenkaas")
-    V.zet(x + 3, N, z + 1, G + "kaaskas[facing=west,snoet=werkt]")
+    V.zet(x + 3, N, z + 1, G + "belegen_kaas_stenen")
     V.zet(x + 3, N, z, M + "barrel[facing=up,open=false]")
     V.zet(x, N + 4, z, LAMP[1])
     V.zet(x - 2, N + 4, z - 2, LAMP[0])
@@ -394,7 +394,7 @@ def raadhuisje(V):
     x, z = I.P(h["dx"], h["dz"])
     F = PP.niveau("raadhuisje")                # the pad
     y = F + 1                                  # the hall's floor is one higher (two half steps)
-    V.vrijmaak(x, z, 13)
+    V.vrijmaak(x, z, 16)
     x0, x1, z0, z1 = x - 7, x + 7, z - 5, z + 5
     V.fill(x0 - 1, F - 2, z0 - 1, x1 + 1, F - 1, z1 + 1, pb("muisgrijs"))
     V.fill(x0, F, z0, x1, F, z1, pb("muisgrijs"))
@@ -433,7 +433,7 @@ def raadhuisje(V):
         for v in range(-2, 3):
             if u * u + v * v <= 5:
                 V.zet(kx + u, ky + v, z1 + 1, pl("boter") if u * u + v * v > 2 else pl("wolkje"))
-    V.zet(kx, ky, kz, G + "guhklok[facing=south,signaal=false,snoet=werkt]")
+    V.zet(kx, ky, kz, G + "vw_vadsklok[aan=true,facing=south,maat=3]")
     # the BIG grey mouse ears on the ridge
     for dx in (-5, 5):
         for u in range(-4, 5):
@@ -540,12 +540,11 @@ def kaaskraam(V, dx, dz, seed):
 def plein(V):
     px, pz = I.P(*I.PLEIN)
     y = PP.niveau("raadhuisje")
-    V.vrijmaak(px, pz, 20)
+    V.vrijmaak(px, pz, 27)
     # the cheese fountain
     V.cil(px, pz, 3.6, y - 2, y - 2, pb("roze"))
     V.cil(px, pz, 3.6, y - 1, y - 1, pb("roze"))
     V.cil(px, pz, 2.6, y - 1, y - 1, WATER)
-    V.cil(px, pz, 3.6, y, y, plaat(pb("roze")), hol=1.1)
     V.cil(px, pz, 1.2, y - 1, y + 1, G + "gatenkaas")
     V.zet(px, y + 2, pz, G + "belegen_kaas_stenen")
     V.zet(px, y + 3, pz, G + "gouden_kaasje[facing=south]")
@@ -580,7 +579,7 @@ def theewijkje(V):
         x, z = I.P(h["dx"], h["dz"])
         kopje(V, x, z, PP.niveau(f"kopje_{i + 1}"), h["r"], h["kleur"], *richting(h), seed=i)
     y = PP.loop(tx, tz)
-    V.vrijmaak(tx, tz, 9)
+    V.vrijmaak(tx, tz, 14)
     for k in range(-2, 3):
         V.zet(tx + k, y, tz - 1, G + "theetafel[gedekt=true]")
         V.zet(tx + k, y, tz - 3, G + "paddenstoelkrukje[facing=south]")
@@ -656,7 +655,7 @@ def bubbelkoepel(V, naam, seed):
     V.zet(x - nx * 2, N, z - nz * 2, f"{G}schelpbedje[facing={FACE[(nx, nz)]}]")
     V.zet(x + tx * (r - 3), N, z + tz * (r - 3), f"{G}reuzenschelp[facing={FACE[(-tx, -tz)]},parel=true]")
     V.zet(x - tx * (r - 3), N, z - tz * (r - 3), G + "pluiskussen")
-    V.zet(x - tx * (r - 3) - nx, N, z - tz * (r - 3) - nz, G + "bellenblaas[facing=north]")
+    V.zet(x - tx * (r - 3) - nx, N, z - tz * (r - 3) - nz, G + "schelpje")
     V.zet(x, N + int(r * 0.95) - 1, z, LAMP[2 if seed % 2 else 0])
     V.zet(x + nx * (r + 1) + tx * 3, N, z + nz * (r + 1) + tz * 3, G + "schelpje", keep=True)
 
@@ -880,13 +879,14 @@ def kraamkamer(V):
     portaal(V, x, z, y, 0, 1, 6, 5, "roze", pl("vanille"))
     # the bow over the door (south gable side)
     for s in (-1, 1):
-        for u in range(1, 4):
-            for v in range(-2, 3):
-                if abs(v) <= u * 0.75:
-                    V.zet(x + s * u, y + 6 + v, z1 + 2, pl("framboos"))
-    V.zet(x, y + 6, z1 + 2, pl("roze"))
-    V.zet(x - 1, y + 4, z1 + 2, pl("framboos"))
-    V.zet(x + 1, y + 4, z1 + 2, pl("framboos"))
+        for u, hh in ((1, 0), (2, 1), (3, 1), (4, 1)):
+            for v in range(-hh, hh + 1):
+                V.zet(x + s * u, y + 7 + v, z1 + 2, pl("framboos") if not (u == 3 and v == 0) else pl("roze"))
+        V.zet(x + s * 3, y + 9, z1 + 2, pl("framboos"))
+        V.zet(x + s * 2, y + 5, z1 + 2, pl("framboos"))
+    V.zet(x, y + 7, z1 + 2, pl("roze"))
+    V.zet(x - 1, y + 6, z1 + 2, pl("framboos"))
+    V.zet(x + 1, y + 6, z1 + 2, pl("framboos"))
     V.fill(x - 3, y + 5, z1 + 1, x + 3, y + 8, z1 + 1, G + "dakpan_lavendel", keep=True)
     # inside: cribs, play rug, soft toys
     for dx in (-5, -3, 3, 5):
@@ -945,16 +945,18 @@ def hangmatten(V):
             f = "east" if s <= 0 else "west"
             V.zet(x + s, y + 1, z, f"{G}pp_hangmat[deel={deel},facing={f},kleur={kl}]")
         V.vrijmaak(x, z, 4)
-    for k in range(5):
-        a = k * 2 * math.pi / 5 + 0.75
-        x, z = round(vx + math.cos(a) * 14), round(vz + math.sin(a) * 12)
+    for k in range(7):
+        a = k * 2 * math.pi / 7 + 0.75
+        x, z = round(vx + math.cos(a) * 12), round(vz + math.sin(a) * 13)
         if V.D["pad2"][x - PP.X0 - 1:x - PP.X0 + 3, z - PP.Z0 - 1:z - PP.Z0 + 2].max() >= 0:
+            continue
+        if any(math.hypot(x - I.P(a, b)[0], z - I.P(a, b)[1]) < 8 for a, b in ((115, 122), (143, 128))):
             continue
         y = PP.grond(x, z)
         V.vrijmaak(x, z, 3)
         for i in (0, 1):
             V.zet(x, y + i, z, M + "cherry_fence")
-        kl = M + ["pink_wool", "white_wool", "light_blue_wool", "yellow_wool", "magenta_wool"][k]
+        kl = M + ["pink_wool", "white_wool", "light_blue_wool", "yellow_wool", "magenta_wool", "lime_wool", "pink_wool"][k]
         V.bol((x, y + 2, z), 2.4, lambda dx, dy, dz, kl=kl: kl if (int(dx) + int(dz)) % 2 == 0 else M + "white_wool", ry=0.7, ymin=y + 2)
         V.zet(x, y + 3, z, M + "white_wool")
         for dx, dz in ((1, 0), (1, 1), (-1, 0), (-1, 1)):
@@ -1079,10 +1081,11 @@ def boom(V, x, z, soort, y, h, r, seed):
         a = R.rand() * 6.28
         V.bol((x + math.cos(a) * r * 0.75, y + h - 0.3 + R.rand() * 1.6, z + math.sin(a) * r * 0.75), r * 0.62, blad, ry=r * 0.5, keep=True)
     if fruit:
-        for _ in range(7):
+        for _ in range(26):
             a = R.rand() * 6.28
-            fx, fz, fy = round(x + math.cos(a) * r * 0.8), round(z + math.sin(a) * r * 0.8), y + h - 1 + R.randint(0, 3)
-            if "leaves" in V.get(fx, fy + 1, fz) and V.leeg(fx, fy, fz):
+            q = r * R.uniform(0.3, 1.0)
+            fx, fz, fy = round(x + math.cos(a) * q), round(z + math.sin(a) * q), y + h - 2 + R.randint(0, 4)
+            if "leaves" in V.get(fx, fy, fz) and V.leeg(fx, fy - 1, fz):      # (an apple in the bottom of the crown)
                 V.zet(fx, fy, fz, fruit[R.randint(2)])
 
 
@@ -1145,7 +1148,7 @@ def kaasnest(V):
         V.zet(x + dx, y, z + 4, plaat(G + "roze_lakhout") if False else LUCHT)
         V.zet(x + dx, y, z + 3, LUCHT)
     V.zet(x + 2, y, z + 1, G + "gouden_kaasje[facing=south]")
-    V.zet(x - 2, y, z + 1, G + "bellenblaas[facing=south]")
+    V.zet(x - 2, y, z + 1, M + "pink_candle[candles=3,lit=true,waterlogged=false]")
     V.zet(x - 3, y + 1, z - 2, G + "lampion_geel[hanging=false]")
     V.zet(x + 3, y + 1, z - 2, G + "lampion_mint[hanging=false]")
 

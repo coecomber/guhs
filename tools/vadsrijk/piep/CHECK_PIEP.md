@@ -8,17 +8,17 @@
 
 ## 1. Half steps on the paths
 
-- path cells: 12403, walkable: 12263, furnished / built over: 139, low headroom: 1, steps > half a block: **1**
-  - step (4741, 70.0, -1533, 69.0)
-  - headroom (4774, 68.0, -1506)
+- path cells: 12403, walkable: 12263, furnished / built over: 140, low headroom: 0, steps > half a block: **0**
   - built over (4740, 70.0, -1537)
   - built over (4740, 70.0, -1535)
-  - built over (4743, 69.5, -1533)
-  - built over (4744, 69.5, -1535)
+  - built over (4742, 70.0, -1533)
+  - built over (4743, 70.0, -1534)
+  - built over (4743, 70.0, -1533)
+  - built over (4744, 70.0, -1536)
+  - built over (4744, 70.0, -1535)
   - built over (4745, 69.0, -1511)
   - built over (4745, 69.0, -1509)
-  - built over (4750, 67.5, -1522)
-  - built over (4753, 68.0, -1532)
+  - built over (4753, 70.0, -1532)
   - built over (4757, 74.0, -1238)
   - built over (4763, 71.0, -1576)
   - built over (4764, 70.0, -1553)
@@ -34,21 +34,19 @@
   - built over (4781, 68.0, -1533)
   - built over (4781, 68.0, -1531)
   - built over (4781, 68.0, -1529)
-  - built over (4781, 69.0, -1498)
-  - built over (4782, 68.0, -1533)
 
 ## 3. The ledge wall
 
 - wall columns in the free strip (in front of the barrier): 6214, not in the first ledge row: **0**
 - reached (walk / jump) stand cells on top of the wall: **0**
-- lowest face above any reached floor within 30 blocks: **16** blocks (needs 14; a double C-leap gains ~11, the best mount jump 5.8, the Stoomstapper steps 3); too low: **0**
+- lowest face above any reached floor within 30 blocks: **17** blocks (needs 14; a double C-leap gains ~11, the best mount jump 5.8, the Stoomstapper steps 3); too low: **0**
 - wall columns behind the strip: 344915, standing on top is free (inside a corridor's width and under its ceiling): **31** (the pass's own floor and notch)
   - of those further than 7 blocks from the pass road: **0** []
 - water (a fluid you could swim up) against the wall above y 77: **0** []
 
 ## 4. Water
 
-- water cells with an open side (air beside and under it): **9** [(4681, 72, -1475), (4681, 72, -1474), (4681, 72, -1473), (4920, 73, -1635), (4920, 73, -1634), (4920, 73, -1633), (4920, 73, -1632), (4921, 73, -1631), (4922, 73, -1629)]
+- water cells with an open side (air beside and under it): **0** []
 
 ## 5. Block entities (blocks with one, whole Paradise)
 
@@ -56,12 +54,9 @@
 - guhs:theetafel: 20
 - guhs:schelpbedje: 13
 - guhs:picknickeilandje_mand: 8
-- guhs:bellenblaas: 6
 - minecraft:barrel: 5
 - guhs:molenwieken: 5
 - guhs:gouden_kaasje: 3
 - minecraft:bee_nest: 3
 - guhs:seizoensbloembak: 2
 - guhs:belletjeskristal: 2
-- guhs:guhklok: 1
-- guhs:kaaskas: 1

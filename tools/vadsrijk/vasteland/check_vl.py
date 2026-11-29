@@ -50,6 +50,8 @@ GROND_NIET = ("leaves", "_log", "_wood", "fence", "_wall", "planks", "lantern", 
 
 def grondachtig(n):
     k = n.split(":")[-1]
+    if k == "flowering_azalea_leaves":         # [116-piep] the green patches IN the ledge wall's face
+        return True
     return not any(t in k for t in GROND_NIET)
 
 
@@ -266,7 +268,7 @@ def main():
         ergst = (0, None)
         for j in m:
             x, z = int(np.floor(Wg["xz"][j][0])), int(np.floor(Wg["xz"][j][1]))
-            if PL.in_zonevak(x // T, z // T):
+            if PL.in_zonevak(x // T, z // T) or in_paradijs(x, z):      # [116-piep] inside the basin: pp_check.py checks the paths
                 prev = None
                 continue
             kol = kolom_blokken(cache, x, z)
@@ -304,7 +306,7 @@ def main():
         k = np.floor(p[:, 1]).astype(int) - Z0
         binnen = (i >= 0) & (i < W) & (k >= 0) & (k < H)
         i, k = i[binnen], k[binnen]
-        vrij = np.array([not PL.in_zonevak((a + X0) // T, (b + Z0) // T) for a, b in zip(i, k)], bool)
+        vrij = np.array([not PL.in_zonevak((a + X0) // T, (b + Z0) // T) and not in_paradijs(a + X0, b + Z0) for a, b in zip(i, k)], bool)
         i, k = i[vrij], k[vrij]
         r.append(f"| {naam} | {len(i)} | {w62[i, k].sum()} | {open_zee[i, k].sum()} |")
     dicht = [(int((lab == q).sum()), q) for q in range(1, nlab + 1) if q not in rand]
@@ -352,10 +354,13 @@ def main():
     gang = gangen_python()
     px, pz = XX[sel][band], ZZ[sel][band]
     in_gang = np.array([any(g(x, 0, z) for g in gang) for x, z in zip(px, pz)], bool)
-    laag = (hx < 112) & ~in_gang
+    # [116-piep] the inside of the ring is stepped with ledges: the first face ends at y >= 88, every next ledge is higher (the whole
+    # wall and the barrier: tools/vadsrijk/piep/pp_check.py)
+    richel = (rr - ri)[band] < 16
+    laag = (hx < np.where(richel, 88, 112)) & ~in_gang
     r += ["## 5. The paradise ring + the Keizer wall", "",
           f"- ring columns between the cliffs (every 2nd block): {band.sum()}, in a tunnel/pass corridor: {in_gang.sum()}, "
-          f"LOW (< 112) outside the corridors: **{laag.sum()}**" + (f" e.g. {list(zip(px[laag][:5].astype(int), pz[laag][:5].astype(int)))}"
+          f"LOW (< 112, ledges < 88) outside the corridors: **{laag.sum()}**" + (f" e.g. {list(zip(px[laag][:5].astype(int), pz[laag][:5].astype(int)))}"
                                                                     if laag.any() else ""),
           f"- ring lowest top outside corridors: {hx[~in_gang].min() if (~in_gang).any() else '-'}"]
     dichtp, pad, boom, poly = PL.keizer()
@@ -388,6 +393,12 @@ def main():
         f.write("\n".join(r))
     print("\n".join(r))
     print(f"check_vl klaar ({time.time() - t0:.0f} s)")
+
+
+def in_paradijs(x, z):
+    """[116-piep] Inside the basin (its own path network replaces the plan's roads and the old Paradijsbeek line)."""
+    rr, ri, _ = PL.ring_maat(np.array([float(x)]), np.array([float(z)]))
+    return bool(rr[0] < ri[0] - 15)
 
 
 def gangen_python():

@@ -19,10 +19,13 @@ from pp_vol import Vol, Y0, rng  # noqa: E402
 import zeenaad as ZN  # noqa: E402
 
 M, G = "minecraft:", "guhs:"
-VELD_BLOEM = {"roze": [M + "pink_tulip", G + "roze_guhbloem", M + "peony"], "wit": [M + "white_tulip", M + "lily_of_the_valley", M + "oxeye_daisy"],
-              "blauw": [M + "cornflower", M + "blue_orchid", G + "zingbloemetje_blauw"],
-              "geel": [M + "dandelion", G + "zingbloemetje_geel", M + "dandelion"], "lila": [M + "allium", M + "lilac", M + "allium"],
-              "oranje": [M + "orange_tulip", M + "torchflower", M + "orange_tulip"]}
+PETAL = M + "pink_petals[facing=north,flower_amount=4]"
+WILD = M + "wildflowers[facing=north,flower_amount=4]"
+VELD_BLOEM = {"roze": [PETAL, G + "roze_guhbloem", PETAL, M + "pink_tulip"],
+              "wit": [M + "oxeye_daisy", M + "white_tulip", M + "azure_bluet", M + "lily_of_the_valley"],
+              "blauw": [M + "cornflower", M + "blue_orchid", G + "zingbloemetje_blauw", M + "cornflower"],
+              "geel": [WILD, M + "dandelion", WILD, G + "zingbloemetje_geel"], "lila": [M + "allium", M + "lilac", M + "allium", M + "allium"],
+              "oranje": [M + "orange_tulip", M + "torchflower", M + "orange_tulip", M + "orange_tulip"]}
 
 
 # ------------------------------------------------------------------------------------------------ paths: slabs + bridges
@@ -187,10 +190,10 @@ def bomen(V):
                     H.boom(V, x, z, "kers" if k2 < 0.6 else "berk", y, 4 + int(k3 * 3), 2.4 + k3, n[1])
                 continue
             if bij(dx, dz, "bloemenvelden", 1.0) or bij(dx, dz, "wolkenweide", 0.75) or bij(dx, dz, "bubbelstrandje", 1.3):
-                if k1 > 0.05:
+                if k1 > 0.03:
                     continue
             rand_ = din > -42
-            kans = 0.72 if rand_ else 0.20 if (bij(dx, dz, "muisjesheuvels") or bij(dx, dz, "theewijkje", 1.2)) else 0.34
+            kans = 0.72 if rand_ else 0.20 if (bij(dx, dz, "muisjesheuvels") or bij(dx, dz, "theewijkje", 1.2)) else 0.25
             if k1 >= kans:
                 continue
             if rand_:
@@ -225,9 +228,9 @@ def planten(V):
     veld = D["veld"]
     for vi, v in enumerate(I.VELDEN):
         sb = VELD_BLOEM[v[5]]
-        k3 = (h2 * 3).astype(int).clip(0, 2)
-        for q in range(3):
-            m = grond & (veld == vi) & (h < 0.93) & (k3 == q) & (wand == 0)
+        k3 = (h2 * 4).astype(int).clip(0, 3)
+        for q in range(4):
+            m = grond & (veld == vi) & (h < 0.97) & (k3 == q) & (wand == 0)
             if sb[q] in (M + "peony", M + "lilac"):
                 m &= vrij2
                 zet(m, sb[q] + "[half=lower]")

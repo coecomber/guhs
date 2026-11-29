@@ -96,7 +96,7 @@ class Lijn:
 PADR = {"theepot": 3, "kopje": 4, "wortel": 2, "koepel": 3, "schelp": 3, "raadhuis": 4, "molen": 3, "kraamkamer": 6, "badhuis": 2}
 FLAT = [   # (dx, dz, radius, shoulder)
     (I.PLEIN[0], I.PLEIN[1], 22, 12), (*I.WIJKEN["theewijkje"][:2], 12, 12), (*I.KRAAMKAMER, 13, 6), (I.KRAAMKAMER[0], I.KRAAMKAMER[1] + 12, 12, 6),
-    (*I.VAKANTIE, 20, 10), (*I.ZANGKOM, 25, 8), (*I.THEETUIN, 10, 6), (*I.NEST, 5, 5), (*I.WEIDE, 8, 10),
+    (*I.VAKANTIE, 20, 10), (*I.ZANGKOM, 25, 8), (*I.THEETUIN, 10, 6), (*I.NEST, 5, 5), (*I.WEIDE, 8, 10), (-62, 196, 40, 16),
 ]
 
 
@@ -241,7 +241,7 @@ def _bereken():
         x, z = I.P(hu["dx"], hu["dz"])
         d = np.hypot(X - x, Z - z)
         r = hu["r"] + PADR[hu["soort"]]
-        hy = math.floor(max(op(h, hu["dx"], hu["dz"]), 64)) + 0.02
+        hy = math.floor(max(op(h, hu["dx"], hu["dz"]), 64)) + {"wortel_3": 2}.get(naam, 0) + 0.02      # (wortel_3: level with kopje_5's door)
         h = np.where(d < r + 6, hy + (h - hy) * sstep((d - r) / 6), h)
         niveau[naam] = int(math.floor(hy)) + 1
     for pid, dx, dz in I.PICKNICK:
@@ -487,14 +487,15 @@ def _bereken():
     bov = np.where(ringm, np.where((hs < groen) | richel, np.where(hs2 < 0.22, B["mos"], B["gras"]), B["plan"]), bov)
     # ---- the surface of the paths
     c1 = np.where(hs < 0.45, B["p1"], np.where(hs < 0.8, B["p2"], B["p3"]))
-    bov = np.where(soortp == KIND["steen"], c1, bov)
-    bov = np.where(soortp == KIND["aarde"], np.where(hs < 0.75, B["pad"], B["cd"]), bov)
+    droogpad = ~(brug & (wl >= 0))                  # (under a bridge: the brook bed stays)
+    bov = np.where((soortp == KIND["steen"]) & droogpad, c1, bov)
+    bov = np.where((soortp == KIND["aarde"]) & droogpad, np.where(hs < 0.75, B["pad"], B["cd"]), bov)
     px, pz = I.P(*I.PLEIN)
     dpl = np.hypot(X - px, Z - pz)
     ringetje = ((np.floor(dpl) % 4 == 0) & (dpl > 3)) | ((np.abs(np.sin(4 * np.arctan2(Z - pz, X - px))) < 0.08) & (dpl > 4))
     bov = np.where(soortp == KIND["plein"], np.where(dpl < 3, B["pg"], np.where(ringetje, B["pr"], np.where(hs < 0.5, B["p1"], np.where(
         hs < 0.8, B["p2"], B["pg"])))), bov)
-    bov = np.where(soortp == KIND["hout"], B["hout"], bov)
+    bov = np.where((soortp == KIND["hout"]) & droogpad, B["hout"], bov)
     bov = np.where((veld >= 0) & (soortp == 0), B["veld"], bov)
     mag = binnen & ~houd
     mag |= ringm & (rr < ri + WAND_TOT)
@@ -621,12 +622,15 @@ def kleur(vol, X, Z, c, P):
     if rots.any():
         rids = np.array([P(q) for q in ROTS], np.uint16)
         cum = np.cumsum(ROTS_W) / sum(ROTS_W)
+        rotsid = [P(q) for q in ("minecraft:stone", "minecraft:andesite", "minecraft:tuff", "minecraft:calcite", "minecraft:grass_block",
+                                 "minecraft:snow_block", "minecraft:dirt", "minecraft:sand", "minecraft:gravel", "minecraft:sandstone")] + list(rids)
         strat = 9 * ZN.ruis2(X, Z, 17, 41) + 3 * ZN.ruis2(X, Z, 5, 42)
         slinger = ZN.ruis2(X, Z, 4, 43)
+        gordijn = ZN.ruis2(X, Z, 7, 44) * 0.7 + ZN.ruis2(X, Z, 3, 45) * 0.3
         h1, h2 = ZN.hash01(X, Z, 911), ZN.hash01(X, Z, 912)
         I_, K_ = np.nonzero(rots)
         hh = h[I_, K_]
-        st, sl = strat[I_, K_], slinger[I_, K_]
+        st, sl, go = strat[I_, K_], slinger[I_, K_], gordijn[I_, K_]
         green = bov[I_, K_] != B["plan"]
         h1_, h2_ = h1[I_, K_], h2[I_, K_]
         for d in range(1, 130):
@@ -640,9 +644,10 @@ def kleur(vol, X, Z, c, P):
             if d <= 2:
                 b = np.where(green & (d < 2), AARDE, b)
             b = np.where(green & (d >= 1) & (d < 1 + 9 * (sl - 0.45)), rids[5], b)
-            b = np.where(green & (d >= 1) & (d < 1 + 12 * (sl - 0.72)), azalea, b)
+            b = np.where(green & (d < 2 + 34 * (go - 0.56)), rids[5], b)                     # long mossy curtains
+            b = np.where(green & (d >= 1) & (d < 2 + 16 * (sl - 0.66)), azalea, b)
             cur = vol[I_[ok], y[ok], K_[ok]]
-            vast = cur != 0
+            vast = np.isin(cur, rotsid)            # only plain rock: never the culvert's water, the tunnels' floors, walls and lights
             a, yy, kk, bb = I_[ok][vast], y[ok][vast], K_[ok][vast], b[ok][vast]
             vol[a, yy, kk] = bb
     del STEEN
