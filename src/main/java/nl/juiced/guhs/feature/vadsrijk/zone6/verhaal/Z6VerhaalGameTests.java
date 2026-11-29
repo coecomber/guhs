@@ -360,4 +360,31 @@ public class Z6VerhaalGameTests {
         g.stelIn(Npcs.van(id));
         return g;
     }
+
+    /** 2026-11-29 (Luc, live): a spot outside the box the story ticker looks at can never fire (the Zeemond pier, exam puzzle 4). */
+    @GuhTest(template = "empty", batch = B)
+    public static void elkePlekInHetTikgebied(GameTestHelper helper) {
+        List<String> buiten = new ArrayList<>();
+        for (Z6Haken.PuzzelPlek pp : Z6Haken.PUZZEL_PLEKKEN) {
+            BlockPos b = Z6VerhaalPlekken.poi(pp.poi());
+            if (b == null || !Z6VerhaalPlekken.zone6(b.getX() + 0.5, b.getY(), b.getZ() + 0.5)) {
+                buiten.add(pp.poi() + " " + b);
+            }
+        }
+        for (Quest q : Quests.alle().values()) {
+            if (!q.id().startsWith("z6_")) {
+                continue;
+            }
+            for (Quest.Doel d : q.doelen()) {
+                if (d.plek() != null && d.plek().startsWith("poi:z6_")) {
+                    BlockPos b = Z6VerhaalPlekken.poi(d.plek().substring(4));
+                    if (b != null && b.getX() >= 3200 && !Z6VerhaalPlekken.zone6(b.getX() + 0.5, b.getY(), b.getZ() + 0.5)) {
+                        buiten.add(q.id() + " " + d.plek() + " " + b);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(buiten.isEmpty(), "spots outside the Zijdeland's tick box: " + buiten);
+        helper.succeed();
+    }
 }
