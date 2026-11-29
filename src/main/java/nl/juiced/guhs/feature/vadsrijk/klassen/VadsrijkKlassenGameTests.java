@@ -364,14 +364,14 @@ public class VadsrijkKlassenGameTests {
         }
     }
 
-    /** The DPS ratio melee 100 / ranged 70 / magic 85, and no basic hit one-shots a normal zone mob of the same level. */
+    /** The DPS ratio melee 100 / ranged ~75 / magic ~87 (1.11.1: the skills a little up, the ults once per 45 s), and no basic hit one-shots a normal zone mob of the same level. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void dpsTabelKlopt(GameTestHelper helper) {
         for (int lv : new int[] {1, 5, 10, 15, 20}) {
             double r = Balans.dps(Klassen.RIDDER, "kussenzwaard", lv);
             double j = Balans.dps(Klassen.JAGER, Wapens.PLUISBOOG, lv);
             double m = Balans.dps(Klassen.MAGIER, Wapens.ROZENSTAF, lv);
-            helper.assertTrue(j / r > 0.65 && j / r < 0.75, "lv " + lv + ": ranged/melee = " + j / r);
+            helper.assertTrue(j / r > 0.65 && j / r < 0.78, "lv " + lv + ": ranged/melee = " + j / r);
             // U-SPECS: the two specs of a class stay within 10 % of each other at every advancement step
             for (var kl : new String[] {Klassen.RIDDER, Klassen.JAGER, Klassen.MAGIER}) {
                 var specs = nl.juiced.guhs.feature.vadsrijk.klassen.spec.Spec.vanKlasse(kl);

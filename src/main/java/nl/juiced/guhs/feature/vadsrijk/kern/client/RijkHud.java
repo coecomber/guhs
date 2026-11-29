@@ -419,7 +419,7 @@ public final class RijkHud {
 
     private static void slot(GuiGraphicsExtractor g, Font f, int x, int y, int i, KernPayloads.Hud h) {
         boolean ult = i == 3;
-        int rand = ult ? (h.ult() >= 100 ? 0xFFFFD24A : 0xFF8A5A2A) : 0xFF6A3A5A;
+        int rand = ult ? (h.ult() >= 100 && h.cd()[i] <= 0 ? 0xFFFFD24A : 0xFF8A5A2A) : 0xFF6A3A5A;
         g.fill(x - 1, y - 1, x + 21, y + 21, rand);
         g.fill(x, y, x + 20, y + 20, 0xE0281A24);
         Identifier icoon = skillIcoon(skillId(i));

@@ -38,10 +38,10 @@ import nl.juiced.guhs.feature.vadsrijk.klassen.schot.Schoten;
 /**
  * De Pluisjager (ronde 8): the mobile archer. Bows, catapults and crossbows; the basic attack is {@link Basisaanval}.
  * <ul>
- *   <li>R Pluizenregen: 3 waves of arrows on the aimed spot (radius 4), 0.6x weapon damage per wave.</li>
+ *   <li>R Pluizenregen: 3 waves of arrows on the aimed spot (radius 4), 0.72x weapon damage per wave.</li>
  *   <li>V Rolsalto: a backflip away from where you look; your next shot (within 5 s) is a guaranteed crit.</li>
- *   <li>G Knuffelpijl: a heart arrow; a teammate it hits heals 12 % of their Vads + 0.5x weapon damage, an enemy takes 1.8x (Roze).</li>
- *   <li>Z Sterrenschot (ult): 1 s charging, then a huge laser arrow 40 blocks through everything: 4x weapon damage.</li>
+ *   <li>G Knuffelpijl: a heart arrow; a teammate it hits heals 12 % of their Vads + 0.5x weapon damage, an enemy takes 2.4x (Roze).</li>
+ *   <li>Z Sterrenschot (ult): 1 s charging, then a huge laser arrow 40 blocks through everything: 11x weapon damage (at most once per 45 s).</li>
  * </ul>
  */
 public final class Pluisjager implements Klasse {
@@ -294,7 +294,7 @@ public final class Pluisjager implements Klasse {
 
     static final class Sterrenschot extends Skill {
         Sterrenschot() {
-            super("sterrenschot", 3, 0, 200);
+            super("sterrenschot", 3, 0, nl.juiced.guhs.feature.vadsrijk.kern.Vaardigheden.ULT_SCHADE_TICKS);
         }
 
         @Override

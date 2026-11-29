@@ -283,7 +283,7 @@ public final class KernPayloads {
             Vaardigheid v = i < k.vaardigheden().size() ? k.vaardigheden().get(i) : null;
             skills.add(v == null ? "" : v.naamKey());
             if (v != null) {
-                cd[i] = (int) Math.max(0, d.klaarOp.getOrDefault(v.id(), 0L) - nu);
+                cd[i] = (int) Vaardigheden.rest(p, v);
                 cdMax[i] = Vaardigheden.cooldown(p, v);
             }
         }

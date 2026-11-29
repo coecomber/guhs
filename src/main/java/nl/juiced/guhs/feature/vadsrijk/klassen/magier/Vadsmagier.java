@@ -48,7 +48,7 @@ import nl.juiced.guhs.storage.Nbt;
  *   element's status (Vuur: Brandend, Natuur: Gesporen, Water: Plakkerig; Roze/none: Roze, x1.5 on ontvadst creatures).</li>
  *   <li>V Blink: a short teleport (up to 10 blocks where you look, stops before walls).</li>
  *   <li>G Vadsbron: a heal circle at your feet (radius 4, 6 s): everyone inside heals 4 % of their Vads + 0.25x weapon damage each second.</li>
- *   <li>Z Meteoorguh (ult): a giant guh-meteor falls on the aimed spot (5x, radius 6) and leaves pink fire for 6 s.</li>
+ *   <li>Z Meteoorguh (ult): a giant guh-meteor falls on the aimed spot (14x, radius 6; at most once per 45 s) and leaves pink fire for 6 s.</li>
  * </ul>
  */
 public final class Vadsmagier implements Klasse {
@@ -182,6 +182,11 @@ public final class Vadsmagier implements Klasse {
         return Basisaanval.treffer(p, e, schade, Element.ROZE, Schade.Soort.MAGIE, false, "meteoorguh");
     }
 
+    /** 1.11.1: Drievuur: the first ball of a cast that hits a target counts in full, the 2nd and 3rd 35 % (null = a plain Vuurbal). */
+    public static double drievuurDeel(@javax.annotation.Nullable Set<UUID> geraakt, LivingEntity e) {
+        return geraakt == null || geraakt.add(e.getUUID()) ? 1 : Balans.DRIEVUUR_ZELFDE;
+    }
+
     static final class RozeVuurbal extends Skill {
         RozeVuurbal() {
             super("roze_vuurbal", 0, 25, Balans.VUURBAL_CD);
@@ -195,18 +200,20 @@ public final class Vadsmagier implements Klasse {
             boolean groot = Boom.heeft(p, "m_reuzenbal"), drie = Boom.heeft(p, "m_drievuur");
             Vec3 kijk = p.getLookAngle();
             if (drie) {
+                Set<UUID> geraakt = new HashSet<>();   // 1.11.1: the targets this cast already hit
                 for (int z = -1; z <= 1; z++) {
-                    bal(p, kijk.yRot((float) Math.toRadians(14 * z)), c.wapenSchade() * Balans.VUURBAL * 0.65, 2.6, el);
+                    bal(p, kijk.yRot((float) Math.toRadians(14 * z)), c.wapenSchade() * Balans.VUURBAL * Balans.DRIEVUUR, 2.6, el, geraakt);
                 }
             } else {
-                bal(p, kijk, c.wapenSchade() * Balans.VUURBAL * (groot ? 1.2 : 1), groot ? 5.25 : 3.5, el);
+                bal(p, kijk, c.wapenSchade() * Balans.VUURBAL * (groot ? 1.2 : 1), groot ? 5.25 : 3.5, el, null);
             }
             Fx.geluid(sl, p.position(), SoundEvents.FIRECHARGE_USE, 0.9f, el == Element.VUUR ? 0.9f : 1.4f);
             Fx.geluid(sl, p.position(), SoundEvents.EVOKER_CAST_SPELL, 0.5f, 1.5f);
             return true;
         }
 
-        private static void bal(ServerPlayer p, Vec3 richting, double schade, double straal, Element el) {
+        private static void bal(ServerPlayer p, Vec3 richting, double schade, double straal, Element el,
+                @javax.annotation.Nullable Set<UUID> geraakt) {
             Schoten.Schot s = Schoten.vuur(p, p.getEyePosition().add(richting.scale(0.8)).add(0, -0.2, 0), richting.normalize().scale(1.15));
             s.straal = 0.6;
             s.maxLeeftijd = 30;
@@ -218,13 +225,14 @@ public final class Vadsmagier implements Klasse {
                 l.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 1, 0.15, 0.15, 0.15, 0.01);
             };
             s.opRaak = (x, e) -> false;
-            s.opEinde = (x, waar, blok) -> ontplof(p, waar, straal, schade, el);
+            s.opEinde = (x, waar, blok) -> ontplof(p, waar, straal, schade, el, geraakt);
         }
 
-        private static void ontplof(ServerPlayer p, Vec3 waar, double straal, double schade, Element el) {
+        private static void ontplof(ServerPlayer p, Vec3 waar, double straal, double schade, Element el,
+                @javax.annotation.Nullable Set<UUID> geraakt) {
             ServerLevel sl = (ServerLevel) p.level();
             for (LivingEntity e : Fx.mobsBij(sl, waar, straal)) {
-                vuurbalTreffer(p, e, schade, el);
+                vuurbalTreffer(p, e, schade * drievuurDeel(geraakt, e), el);
                 status(p, e, el, schade);
             }
             Fx.plof(sl, waar, straal * 0.7, el);
@@ -379,7 +387,7 @@ public final class Vadsmagier implements Klasse {
 
     static final class Meteoorguh extends Skill {
         Meteoorguh() {
-            super("meteoorguh", 3, 0, 200);
+            super("meteoorguh", 3, 0, nl.juiced.guhs.feature.vadsrijk.kern.Vaardigheden.ULT_SCHADE_TICKS);
         }
 
         @Override
