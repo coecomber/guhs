@@ -214,7 +214,7 @@ def modellen():
     # ---- the hammock (authored facing east: an end's rope at x = 0, the middle at +x)
     for k in range(2):
         mid = [doos((0, 2, 2), (16, 3, 14), "doek"), doos((0, 3, 1), (16, 4.2, 2), "doek"), doos((0, 3, 14), (16, 4.2, 15), "doek")]
-        eind = [doos((x, 2 + (3 - j) * 2.0, 2 + (3 - j) * 0.8), (x + 4, 3.2 + (3 - j) * 2.0, 14 - (3 - j) * 0.8), "doek")
+        eind = [doos((x, 1.1 + (3 - j) * 2.0, 2 + (3 - j) * 0.8), (x + 4, 3.2 + (3 - j) * 2.0, 14 - (3 - j) * 0.8), "doek")
                 for j, x in enumerate((0, 4, 8, 12))]
         eind += [doos((0, 8.4 + 1.2, 6), (3, 10.6, 10), "touw"), doos((-16, 10.6, 7.2), (0, 11.8, 8.8), "touw")]
         schrijf(f"hangmat_midden_{k}", mid, {"doek": f"hangmat_{k}"})
