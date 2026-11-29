@@ -305,7 +305,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:pp_blub_oever"
+          "plek": "npc:pp_visblub"
         }
       ],
       "beloning": {
@@ -316,6 +316,7 @@
         "loot": ""
       },
       "aanbod": [
+        "npc",
         "npc",
         "npc"
       ],
@@ -355,6 +356,7 @@
       },
       "aanbod": [
         "npc",
+        "npc",
         "npc"
       ],
       "klaar": [
@@ -392,6 +394,7 @@
         "loot": ""
       },
       "aanbod": [
+        "npc",
         "npc",
         "npc"
       ],
