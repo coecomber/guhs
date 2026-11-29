@@ -378,6 +378,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vk_survival',   # Z7-survival 1.11: survival vadskracht T1-T3 (feature/vksurvival)
             'vadsrijk_z7rijdieren',   # Z7-rijdieren: the four zone-7 mounts (feature/vadsrijk/zone7/rijdieren)
             'vadsrijk_vahoegje_rijdier',   # Vahoegje groeit: the grown Vahoegje as a flying mount (reads the pet model)
+            'vadsrijk_pp_ambacht',   # piep-ambacht: the crafts, sounds and cheese mill of Het Piep Paradijs (after vadsrijk_ambacht_80)
             'vadsrijk_z7kerker',   # Z7-kerker: Het Hart van de Centrale + De Kopermijn (feature/vadsrijk/zone7/kerker)
             'vadsrijk_pp_wereld',   # piep-wereld: the Paradise's zone-only deco blocks guhs:pp_* (feature/vadsrijk/piep/wereld)
             'vadsrijk_pp_wezens',   # piep-wezens: Het Piep Paradijs, creatures + Knuffelalbum + pets + Pluiseenhoorn (feature/vadsrijk/piep/wezens)

@@ -54,7 +54,8 @@ public final class AmbachtBoek {
             for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
                 if (g.zone() == zone) {
                     String id = g.id();
-                    d.add(new Ding(id, "vadsrijk.ambacht.groep." + id, "", T + "hint.plek", g.soort().naamKey(), id.contains("druipmeer") || id.contains("ijsgrot"),
+                    d.add(new Ding(id, "vadsrijk.ambacht.groep." + id, "", T + "hint.plek", g.soort().naamKey(), id.contains("druipmeer") || id.contains("ijsgrot")
+                            || PiepHaken.is(g),
                             p -> AmbachtData.heeft(p, "plekken", id) ? Staat.KLAAR : Staat.NIETS, null));
                 }
             }
@@ -64,25 +65,28 @@ public final class AmbachtBoek {
                 case 3 -> "minecraft:honeycomb";
                 case 4 -> "minecraft:brain_coral";
                 case 5 -> "minecraft:feather";
+                case PiepHaken.ZONE -> "minecraft:pink_petals";
                 default -> "minecraft:string";   // 1.10.4: zone 6 (Het Zijdeland)
-            }, d));
+            }, d, zone == PiepHaken.ZONE));   // (the secret Paradise is shown, but never counts for the 100 %)
         }
         List<Ding> vissen = new ArrayList<>(), honing = new ArrayList<>(), recepten = new ArrayList<>();
         for (Materialen.Materiaal m : Materialen.ALLE.values()) {
             if (m.vis()) {
                 String id = m.id();
                 vissen.add(new Ding(id, m.naamKey(), "", T + "hint.vis." + (m.wanneer().isEmpty() ? "altijd" : m.wanneer()), "vadsrijk.ambacht.tier." + m.tier(),
-                        false, p -> AmbachtData.heeft(p, "vissen", id) ? Staat.KLAAR : Staat.NIETS, null));
+                        m.paradijs(), p -> AmbachtData.heeft(p, "vissen", id) ? Staat.KLAAR : Staat.NIETS, null, m.paradijs()));
             }
         }
         for (String h : AmbachtPlekken.honingSoorten()) {
-            honing.add(new Ding(h, "item.guhs.vr_amb_" + h, "", T + "hint.honing", "", false,
-                    p -> AmbachtData.heeft(p, "honing", h) ? Staat.KLAAR : Staat.NIETS, null));
+            boolean pp = Materialen.ALLE.get(h).paradijs();
+            honing.add(new Ding(h, "item.guhs.vr_amb_" + h, "", T + "hint.honing", "", pp,
+                    p -> AmbachtData.heeft(p, "honing", h) ? Staat.KLAAR : Staat.NIETS, null, pp));
         }
         for (Recepten.Recept r : Recepten.ALLE.values()) {
             String id = r.id();
-            recepten.add(new Ding(id, r.naamKey(), "", T + "hint.recept", r.ambacht().naamKey(), false,
-                    p -> AmbachtData.heeft(p, "gemaakt", id) ? Staat.KLAAR : AmbachtData.level(p, r.ambacht()) >= r.level() ? Staat.BEZIG : Staat.NIETS, null));
+            recepten.add(new Ding(id, r.naamKey(), "", T + "hint.recept", r.ambacht().naamKey(), PiepHaken.recept(r),
+                    p -> AmbachtData.heeft(p, "gemaakt", id) ? Staat.KLAAR : PiepHaken.recept(r) && !PiepHaken.kent(p) ? Staat.NIETS
+                            : AmbachtData.level(p, r.ambacht()) >= r.level() ? Staat.BEZIG : Staat.NIETS, null, PiepHaken.recept(r)));
         }
         l.add(new Categorie("vissen", T + "cat.vissen", "minecraft:cod", vissen));
         l.add(new Categorie("honing", T + "cat.honing", "minecraft:honey_bottle", honing));

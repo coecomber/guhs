@@ -53,12 +53,12 @@ public final class Ontgrendel {
         int zone = ZonePoort.hoogste(p);
         List<Component> namen = new ArrayList<>();
         for (Recepten.Recept r : recepten(a, voor, na)) {
-            if (r.tier() < 6 || r.tier() <= zone) {
+            if ((r.tier() < 6 || r.tier() <= zone) && (!PiepHaken.recept(r) || PiepHaken.kent(p))) {
                 namen.add(Component.translatable(r.naamKey()));
             }
         }
         for (AmbachtPlekken.Groep g : plekken(a, voor, na)) {
-            if (g.zone() <= zone) {
+            if (PiepHaken.is(g) ? PiepHaken.kent(p) : g.zone() <= zone) {
                 namen.add(Component.translatable("vadsrijk.ambacht.groep." + g.id()));
             }
         }

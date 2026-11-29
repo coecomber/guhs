@@ -36,7 +36,7 @@ import nl.juiced.guhs.Guhs;
  * ({@code vr_amb_kern_<zone>} + the kernsplinter) and the weekly Ambachtskist. Tiers follow the zones (T1 zone 1 ... T6 zone 6,
  * 1.10.4: {@link Zone6Haken}); tier 0 = a rare one from a glittering spot. 1.10.4: every material has a spot kind
  * ({@link NodeSoort}); its ambacht follows from that. Fish "wanneer": "" always, "nacht", "regen",
- * "duik" (coral diving spots only, not a fish). Names/flavour: {@code item.guhs.vr_amb_<id>(.uitleg)}.
+ * "duik" (coral diving spots only, not a fish), "paradijs" (Het Piep Paradijs only, any kind). Names/flavour: {@code item.guhs.vr_amb_<id>(.uitleg)}.
  */
 public final class Materialen {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Guhs.MODID);
@@ -77,6 +77,11 @@ public final class Materialen {
             return TOP.equals(wanneer);
         }
 
+        /** Grows only in Het Piep Paradijs ({@link PiepHaken}): never from another spot, never ordered. */
+        public boolean paradijs() {
+            return PARADIJS.equals(wanneer);
+        }
+
         /** A real fish (the fish collection). */
         public boolean vis() {
             return soort == NodeSoort.VIS && tier > 0;
@@ -85,6 +90,8 @@ public final class Materialen {
 
     /** 1.11: {@link Materiaal#wanneer} of the top materials. */
     public static final String TOP = "top";
+    /** {@link Materiaal#wanneer} of the materials of Het Piep Paradijs. */
+    public static final String PARADIJS = "paradijs";
     public static final Map<String, Materiaal> ALLE = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<MateriaalItem>> ITEM = new LinkedHashMap<>();
 
@@ -176,6 +183,13 @@ public final class Materialen {
         top("ketelhout", NodeSoort.HOUT, 0x6A3A2A);
         top("vonkenbloem", NodeSoort.KRUID, 0xFFB84A);
         top("tandwielkarper", NodeSoort.VIS, 0xE8B850);
+        // ---- Het Piep Paradijs (PiepHaken): sweet extras, a fruit, its own honey, the cheese of the Muisjesmolen. Only found there;
+        // the tier is the recipes' -----------------------------------------------------------------------------------------------
+        paradijs("paradijsbloesem", NodeSoort.KRUID, 1, 0xFFB0D8);
+        paradijs("piepkers", NodeSoort.KRUID, 1, 0xFF4A7A);
+        paradijs("piepkaasje", NodeSoort.KRUID, 1, 0xFFD860);
+        paradijs("paradijshoning", NodeSoort.KORF, 1, 0xFFC8A0);
+        paradijs("parelkoi", NodeSoort.VIS, 2, 0xFFF0F4);
     }
 
     /**
@@ -208,6 +222,10 @@ public final class Materialen {
 
     private static void top(String id, NodeSoort s, int kleur) {
         voeg(new Materiaal(id, s, 7, kleur, TOP));
+    }
+
+    private static void paradijs(String id, NodeSoort s, int tier, int kleur) {
+        voeg(new Materiaal(id, s, tier, kleur, PARADIJS));
     }
 
     private static void v(String id, int tier, int kleur, String wanneer) {
@@ -260,7 +278,7 @@ public final class Materialen {
     public static List<Materiaal> van(NodeSoort s, int tier) {
         List<Materiaal> l = new ArrayList<>();
         for (Materiaal m : ALLE.values()) {
-            if (m.soort() == s && m.tier() == tier && !m.top()) {
+            if (m.soort() == s && m.tier() == tier && !m.top() && !m.paradijs()) {
                 l.add(m);
             }
         }
@@ -271,7 +289,7 @@ public final class Materialen {
     public static List<Materiaal> van(Ambacht a, int tier) {
         List<Materiaal> l = new ArrayList<>();
         for (Materiaal m : ALLE.values()) {
-            if (m.ambacht() == a && m.tier() == tier && !m.top()) {
+            if (m.ambacht() == a && m.tier() == tier && !m.top() && !m.paradijs()) {
                 l.add(m);
             }
         }

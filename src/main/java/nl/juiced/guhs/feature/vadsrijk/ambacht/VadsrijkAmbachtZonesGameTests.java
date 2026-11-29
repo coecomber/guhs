@@ -47,7 +47,7 @@ public class VadsrijkAmbachtZonesGameTests {
         }
         helper.assertTrue(AmbachtPlekken.maxZone() >= 6, "book pages go to zone 6 (1.10.4: T6; Z7-ambacht: 7)");
         helper.assertTrue(AmbachtPlekken.GROEPEN.stream().anyMatch(g -> g.zoek() == Zoek.KORAAL && g.soort() == NodeSoort.DUIK), "coral diving spots");
-        helper.assertTrue(AmbachtPlekken.honingSoorten().size() == 11, "3 + 2 + 2 + zone 6 + the islet's klaverhoning + zone 7's two (Z7-ambacht): "
+        helper.assertTrue(AmbachtPlekken.honingSoorten().size() == 12, "3 + 2 + 2 + zone 6 + the islet's klaverhoning + zone 7's two (Z7-ambacht) + the paradijshoning: "
                 + AmbachtPlekken.honingSoorten());
         ServerPlayer p = GuhMockPlayer.of(helper);
         AmbachtData.reset(p);
@@ -68,7 +68,7 @@ public class VadsrijkAmbachtZonesGameTests {
                 .anyMatch(c -> c.id().equals("plekken_5")), "Verkenningsboek pages for zones 4 + 5");
         // the fish collection: 15 fish (T1-T5 x 3), the coral finds are not fish
         long vissen = Materialen.ALLE.values().stream().filter(Materialen.Materiaal::vis).count();
-        helper.assertTrue(vissen == 22 && !Materialen.ALLE.get("roze_koraal").vis(), "22 fish (1.10.4: + 3 zone-6 fish; Z7-ambacht: + 3 zone-7 fish; 1.11: + the tandwielkarper), coral is a dive find: " + vissen);
+        helper.assertTrue(vissen == 23 && !Materialen.ALLE.get("roze_koraal").vis(), "23 fish (1.10.4: + 3 zone-6 fish; Z7-ambacht: + 3 zone-7 fish; 1.11: + the tandwielkarper; + the parelkoi of Het Piep Paradijs), coral is a dive find: " + vissen);
         // T4/T5 Maatwerk at the zone-4/5 set levels, Meesterwerk above the zone drops
         helper.assertTrue(Maatwerk.GEAR_LEVEL[4] == 50 && Maatwerk.GEAR_LEVEL[5] == 56, "gear levels");
         BasisType z5borst = BasisTypes.van("mw_t5_borstplaat"), z3ring = BasisTypes.van("mw_t3_ring"), z5ring = BasisTypes.van("mw_t5_ring");

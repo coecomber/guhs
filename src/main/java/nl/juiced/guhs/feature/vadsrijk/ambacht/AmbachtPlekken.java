@@ -80,7 +80,7 @@ public final class AmbachtPlekken {
     public static final int POSITIES = 4;
     /** The default empty time of a harvested spot (seconds). */
     public static final int LEEG_MIN = 60, LEEG_MAX = 120;
-    /** 1.11: group id -> its own level (the groups of zones 6 and 7 and their no-man's-land; every other group follows its tier). */
+    /** 1.11: group id -> its own level (the groups of zones 6 and 7 and their no-man's-land, and of Het Piep Paradijs; every other group follows its tier). */
     private static final Map<String, Integer> LEVELS = new java.util.concurrent.ConcurrentHashMap<>();
     public static final List<Groep> GROEPEN = new ArrayList<>();
     public static final List<Werkplaats> WERKPLAATSEN = new ArrayList<>();
@@ -324,6 +324,9 @@ public final class AmbachtPlekken {
         }
         if (id.startsWith("nl_")) {
             return NiemandslandHaken.plek(id);   // Ronde 19: the no-man's-land spots between zones 6 and 7 (counting for zone 6 or 7)
+        }
+        if (id.startsWith(PiepHaken.PRE)) {
+            return PiepHaken.plek(id);   // Het Piep Paradijs (wereld's spots, looked up by name)
         }
         return switch (zone) {
             case 1 -> WereldPlekken.plek(id);

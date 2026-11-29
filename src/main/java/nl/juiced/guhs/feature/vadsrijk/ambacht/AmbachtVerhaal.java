@@ -124,6 +124,7 @@ public final class AmbachtVerhaal {
         Zone6Haken.registreer();   // 1.10.4: the T6 gathering groups of zone 6
         Zone7Haken.registreer();   // Z7-ambacht: the T7 gathering groups of zone 7 + the Vadswatt teachers' workshops
         NiemandslandHaken.registreer();   // Ronde 19: the no-man's-land spots between zones 6 and 7
+        PiepHaken.registreer();   // Het Piep Paradijs (zone 8 in these tables only)
         plekken();
         MateriaalTas.GEGEVEN.add(AmbachtVerhaal::verzameld);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
