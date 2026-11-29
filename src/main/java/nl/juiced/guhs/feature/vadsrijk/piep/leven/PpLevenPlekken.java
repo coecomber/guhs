@@ -12,18 +12,18 @@ import net.minecraft.core.BlockPos;
 /**
  * Het Piep Paradijs, slice leven: every spot this slice uses. The world is the wereld slice's: its spots
  * ({@code piep.wereld.PpPlekken}, ids {@code pp_*}) are read by name (reflection, null-safe) and win over the fallback coordinates
- * below (renders-paradijs/RENDERS_PARADIJS.md). An NPC / find / little spot of our own hangs on one of those spots (anchor + offset),
- * unless the world has a spot with exactly our id ({@code pp_npc_<naam>}, {@code pp_vondst_<kind>_<n>}, or the poi id itself).
+ * below (guhs_vw_tools/PIEP_IDS.md). A resident stands on one of the world's standing spots; a find / little spot of our own hangs on one
+ * of its places (anchor + offset), unless the world has a spot with exactly our id ({@code pp_vondst_<kind>_<n>} or the poi id itself).
  * NPCs snap to the floor of their own column at runtime (Npcs.zet).
  */
 public final class PpLevenPlekken {
     private PpLevenPlekken() {
     }
 
-    /** The wereld slice's spots (empty while it is not in the tree). */
-    static final Map<String, BlockPos> WERELD = lees();
-    /** Placeholders: RENDERS_PARADIJS.md + _bron/pindeling.py. */
+    /** The published spots (PIEP_IDS.md), for when the class is not in the tree. */
     static final Map<String, BlockPos> NOOD = new LinkedHashMap<>();
+    /** The wereld slice's spots (empty while it is not in the tree). */
+    static final Map<String, BlockPos> WERELD = new LinkedHashMap<>();
 
     /** Every poi of this slice (quests, the book, rest spots). */
     public static final Map<String, BlockPos> POI = new LinkedHashMap<>();
@@ -40,47 +40,80 @@ public final class PpLevenPlekken {
     public static final double POI_STRAAL = 6, POI_HOOGTE = 9, VIND_STRAAL = 2.6, VIND_HOOGTE = 6;
 
     static {
-        nood("pp_muisjesplein", 4800, 66, -1432);
-        nood("pp_raadhuisje", 4800, 66, -1452);
-        nood("pp_molen", 4812, 66, -1410);
-        nood("pp_kaasmarkt", 4788, 66, -1440);
-        nood("pp_theewijkje", 4782, 68, -1530);
-        nood("pp_theetuin", 4714, 69, -1500);
-        nood("pp_wortelholletjes", 4800, 68, -1260);
-        nood("pp_kraamkamer", 4912, 65, -1252);
-        nood("pp_wensboom", 4950, 66, -1372);
-        nood("pp_blub_oever", 5046, 65, -1394);
-        nood("pp_zangkom", 5088, 64, -1400);
-        nood("pp_badhuis", 5038, 64, -1322);
-        nood("pp_vakantiehoekje", 5080, 66, -1258);
-        nood("pp_boomgaard", 5060, 67, -1530);
-        nood("pp_paddenstoelen", 4906, 68, -1566);
-        nood("pp_bloemenvelden", 4890, 68, -1190);
-        nood("pp_wolkenweide", 5160, 69, -1270);
+        nood("pp_muisjesplein", 4800, 66, -1426);
+        nood("pp_raadhuisje", 4800, 66, -1450);
+        nood("pp_molen", 4808, 66, -1413);
+        nood("pp_kaasmarkt", 4794, 66, -1432);
+        nood("pp_theewijkje", 4782, 68, -1526);
+        nood("pp_theetuin", 4714, 71, -1497);
+        nood("pp_wortelholletjes", 4810, 67, -1268);
+        nood("pp_kraamkamer", 4912, 65, -1243);
+        nood("pp_kraamkamer_binnen", 4912, 65, -1252);
+        nood("pp_kraamkamer_speelweide", 4912, 65, -1234);
+        nood("pp_wensboom", 4950, 66, -1373);
+        nood("pp_blub_oever", 5045, 65, -1406);
+        nood("pp_zangkom", 5086, 66, -1400);
+        nood("pp_zangkom_podium", 5094, 67, -1400);
+        nood("pp_badhuis", 5040, 65, -1323);
+        nood("pp_badhuis_bad", 5040, 65, -1319);
+        nood("pp_vakantiehoekje", 5080, 66, -1262);
+        nood("pp_hangmat_1", 5072, 66, -1262);
+        nood("pp_hangmat_2", 5088, 66, -1261);
+        nood("pp_boomgaard", 5062, 67, -1542);
+        nood("pp_bijenkorf_2", 5068, 68, -1552);
+        nood("pp_paddenstoelen", 4896, 68, -1572);
+        nood("pp_bloemenvelden", 4924, 68, -1174);
+        nood("pp_wolkenweide", 5156, 69, -1272);
         nood("pp_plonsjesrots", 4920, 65, -1346);
-        nood("pp_bellendraaknest", 4920, 68, -1594);
-        nood("pp_sluierval_grotje", 4929, 68, -1654);
-        nood("pp_picknick_1", 4688, 66, -1374);
-        nood("pp_picknick_2", 4812, 66, -1446);
-        nood("pp_picknick_3", 4958, 66, -1370);
-        nood("pp_picknick_4", 4786, 68, -1530);
-        nood("pp_picknick_5", 5046, 67, -1548);
-        nood("pp_picknick_6", 5024, 64, -1342);
-        nood("pp_picknick_7", 4966, 66, -1136);
-        nood("pp_picknick_8", 4784, 70, -1276);
+        nood("pp_bellendraaknest", 4920, 68, -1589);
+        nood("pp_sluierval_grotje", 4929, 74, -1647);
+        nood("pp_picknick_1", 4688, 69, -1374);
+        nood("pp_picknick_2", 4814, 66, -1448);
+        nood("pp_picknick_3", 4959, 64, -1367);
+        nood("pp_picknick_4", 4784, 68, -1519);
+        nood("pp_picknick_5", 5046, 69, -1556);
+        nood("pp_picknick_6", 5022, 64, -1336);
+        nood("pp_picknick_7", 4966, 69, -1140);
+        nood("pp_picknick_8", 4782, 70, -1274);
+        // the world's standing spots our residents and little spots use
+        nood("pp_koor_1", 5093, 67, -1404);
+        nood("pp_koor_2", 5092, 67, -1402);
+        nood("pp_koor_3", 5092, 67, -1398);
+        nood("pp_koor_4", 5093, 67, -1396);
+        nood("pp_koor_5", 5096, 67, -1400);
+        nood("pp_npc_badmeester", 5030, 65, -1320);
+        nood("pp_npc_bloemen", 4920, 67, -1208);
+        nood("pp_npc_boomgaard", 5054, 66, -1538);
+        nood("pp_npc_burgemuis", 4803, 66, -1450);
+        nood("pp_npc_dirigent", 5083, 66, -1404);
+        nood("pp_npc_ingang_west", 4676, 67, -1394);
+        nood("pp_npc_kaaskraam_1", 4784, 66, -1425);
+        nood("pp_npc_kraamzuster", 4908, 65, -1241);
+        nood("pp_npc_molenaar", 4805, 66, -1414);
+        nood("pp_npc_oma_piep", 4802, 69, -1513);
+        nood("pp_npc_paddenstoel", 4890, 68, -1566);
+        nood("pp_npc_theepot_2", 4776, 68, -1518);
+        nood("pp_npc_vakantie_1", 5074, 66, -1254);
+        nood("pp_npc_visser", 5012, 64, -1358);
+        nood("pp_npc_weide", 5148, 69, -1276);
+        nood("pp_npc_wensboom", 4943, 66, -1375);
+        nood("pp_npc_wortel_4", 4800, 67, -1283);
+        nood("pp_npc_wortel_5", 4779, 70, -1256);
+        nood("pp_npc_wortel_8", 4835, 65, -1298);
+        nood("pp_npc_wortel_9", 4790, 69, -1221);
+        WERELD.putAll(lees());
         for (String id : NOOD.keySet()) {
             POI.put(id, wereld(id));
         }
         // little spots of our own, on an anchor
-        poi("pp_kaasfontein", "pp_muisjesplein", 3, 0, 0);
-        poi("pp_wiegje", "pp_kraamkamer", 4, 0, 5);
-        poi("pp_bubbelei", "pp_kraamkamer", -5, 0, 5);
-        poi("pp_hangmat", "pp_vakantiehoekje", 3, 0, 3);
-        poi("pp_bad", "pp_badhuis", 0, 0, 6);
-        poi("pp_deurtje_1", "pp_wortelholletjes", -24, 2, 4);
-        poi("pp_deurtje_2", "pp_wortelholletjes", 20, 1, 30);
-        poi("pp_deurtje_3", "pp_wortelholletjes", 40, 0, -38);
-        poi("pp_westpoort", "pp_picknick_1", -24, 0, -18);
+        poi("pp_kaasfontein", "pp_muisjesplein", 0, 0, 0);
+        poi("pp_wiegje", "pp_kraamkamer_binnen", 0, 0, 0);
+        poi("pp_bubbelei", "pp_kraamkamer_speelweide", 3, 0, 0);
+        poi("pp_hangmat", "pp_hangmat_1", 0, 0, 0);
+        poi("pp_bad", "pp_badhuis_bad", 0, 0, 0);
+        poi("pp_deurtje_1", "pp_npc_wortel_5", 0, 0, 0);
+        poi("pp_deurtje_2", "pp_npc_wortel_9", 0, 0, 0);
+        poi("pp_deurtje_3", "pp_npc_wortel_8", 0, 0, 0);
 
         for (String id : new String[] {"pp_muisjesplein", "pp_raadhuisje", "pp_molen", "pp_kaasmarkt", "pp_theewijkje", "pp_wortelholletjes",
                 "pp_kraamkamer", "pp_wensboom", "pp_plonsjesrots", "pp_blub_oever", "pp_zangkom", "pp_badhuis", "pp_vakantiehoekje", "pp_boomgaard",
@@ -94,41 +127,40 @@ public final class PpLevenPlekken {
             GEHEIMEN.put(id, POI.get(id));
         }
 
-        // the mice
-        npc("pp_oma_piep", "pp_theewijkje", 3, 2);
-        npc("pp_kaasje", "pp_raadhuisje", 0, 1);
-        npc("pp_poortmuis", "pp_westpoort", 4, 0);
-        npc("pp_molenaar", "pp_molen", 2, 3);
-        npc("pp_kaasboer", "pp_kaasmarkt", 1, 2);
-        npc("pp_theemuis", "pp_theewijkje", -3, -2);
-        npc("pp_wortelmuis", "pp_wortelholletjes", 2, 2);
-        npc("pp_paddenmuis", "pp_paddenstoelen", 2, 2);
-        npc("pp_lampenmuis", "pp_wensboom", -3, 2);
-        // the Blubs
-        npc("pp_zangmeester", "pp_zangkom", 0, 3);
-        npc("pp_koor_do", "pp_zangkom", -5, -3);
-        npc("pp_koor_re", "pp_zangkom", -3, -5);
-        npc("pp_koor_mi", "pp_zangkom", 0, -6);
-        npc("pp_koor_fa", "pp_zangkom", 3, -5);
-        npc("pp_koor_sol", "pp_zangkom", 5, -3);
-        npc("pp_badmeester", "pp_badhuis", 3, 2);
-        npc("pp_visblub", "pp_blub_oever", -2, 2);
-        // the guhs and the babies
-        npc("pp_kraamzuster", "pp_kraamkamer", 1, 3);
-        npc("pp_babyguh", "pp_kraamkamer", 4, 6);
-        npc("pp_babyguh2", "pp_kraamkamer", -2, 7);
-        npc("pp_babymuis", "pp_kraamkamer", 1, 8);
-        npc("pp_fruitguh", "pp_boomgaard", 2, 1);
-        npc("pp_imker", "pp_boomgaard", -8, 6);
-        npc("pp_bloemenguh", "pp_bloemenvelden", 2, 2);
-        npc("pp_vakantieguh", "pp_vakantiehoekje", -2, 1);
-        npc("pp_herder", "pp_wolkenweide", 0, 2);
+        // the mice, the Blubs, the guhs: the world's own standing spots
+        npc("pp_oma_piep", "pp_npc_oma_piep", 0, 0);
+        npc("pp_kaasje", "pp_npc_burgemuis", 0, 0);
+        npc("pp_poortmuis", "pp_npc_ingang_west", 0, 0);
+        npc("pp_molenaar", "pp_npc_molenaar", 0, 0);
+        npc("pp_kaasboer", "pp_npc_kaaskraam_1", 0, 0);
+        npc("pp_theemuis", "pp_npc_theepot_2", 0, 0);
+        npc("pp_wortelmuis", "pp_npc_wortel_4", 0, 0);
+        npc("pp_paddenmuis", "pp_npc_paddenstoel", 0, 0);
+        npc("pp_lampenmuis", "pp_npc_wensboom", 0, 0);
+        npc("pp_zangmeester", "pp_npc_dirigent", 0, 0);
+        npc("pp_koor_do", "pp_koor_1", 0, 0);
+        npc("pp_koor_re", "pp_koor_2", 0, 0);
+        npc("pp_koor_mi", "pp_koor_5", 0, 0);
+        npc("pp_koor_fa", "pp_koor_3", 0, 0);
+        npc("pp_koor_sol", "pp_koor_4", 0, 0);
+        npc("pp_badmeester", "pp_npc_badmeester", 0, 0);
+        npc("pp_visblub", "pp_npc_visser", 0, 0);
+        npc("pp_kraamzuster", "pp_npc_kraamzuster", 0, 0);
+        npc("pp_fruitguh", "pp_npc_boomgaard", 0, 0);
+        npc("pp_bloemenguh", "pp_npc_bloemen", 0, 0);
+        npc("pp_vakantieguh", "pp_npc_vakantie_1", 0, 0);
+        npc("pp_herder", "pp_npc_weide", 0, 0);
+        npc("pp_imker", "pp_bijenkorf_2", -1, 1);
+        // the babies on the play meadow
+        npc("pp_babyguh", "pp_kraamkamer_speelweide", -2, 1);
+        npc("pp_babyguh2", "pp_kraamkamer_speelweide", 1, -2);
+        npc("pp_babymuis", "pp_kraamkamer_speelweide", 0, 2);
 
-        vondst("pp_herinnering", "pp_oma", "pp_wensboom", 8, -7, "pp_wortelholletjes", -16, -8, "pp_muisjesplein", -9, 6);
-        vondst("pp_spaken", "pp_molen", "pp_molen", 8, 4, "pp_molen", -7, 9, "pp_muisjesplein", 6, 12);
-        vondst("pp_kopjes", "pp_thee", "pp_theewijkje", 12, 8, "pp_theewijkje", -14, 10, "pp_theewijkje", 6, -18, "pp_theewijkje", -10, -14);
-        vondst("pp_bloemspoor", "pp_eenhoorn1", "pp_bloemenvelden", 10, -8, "pp_bloemenvelden", 18, 2, "pp_bloemenvelden", 8, 14, "pp_bloemenvelden", -12, 12);
-        vondst("pp_lampjes", "pp_feetje1", "pp_wensboom", 7, 3, "pp_wensboom", -8, 1, "pp_wensboom", 3, -10, "pp_wensboom", -5, -9, "pp_wensboom", 0, 5);
+        vondst("pp_herinnering", "pp_oma", "pp_wensboom", 0, 1, "pp_npc_wortel_4", 2, 2, "pp_muisjesplein", -8, 2);
+        vondst("pp_spaken", "pp_molen", "pp_molen", 5, -3, "pp_molen", -6, -4, "pp_muisjesplein", 7, 2);
+        vondst("pp_kopjes", "pp_thee", "pp_theewijkje", 12, 4, "pp_theewijkje", -12, 4, "pp_theewijkje", 6, -14, "pp_theewijkje", 2, 12);
+        vondst("pp_bloemspoor", "pp_eenhoorn1", "pp_bloemenvelden", -8, -8, "pp_bloemenvelden", -18, -2, "pp_bloemenvelden", -30, 6, "pp_bloemenvelden", -44, 2);
+        vondst("pp_lampjes", "pp_feetje1", "pp_wensboom", 7, 1, "pp_wensboom", -6, 1, "pp_wensboom", 5, -12, "pp_wensboom", -5, -12, "pp_wensboom", 0, 4);
     }
 
     private static void nood(String id, int x, int y, int z) {
@@ -147,8 +179,7 @@ public final class PpLevenPlekken {
     }
 
     private static void npc(String id, String anker, int dx, int dz) {
-        BlockPos b = WERELD.get("pp_npc_" + id.substring(3));
-        NPC.put(id, b != null ? b : POI.get(anker).offset(dx, 0, dz));
+        NPC.put(id, POI.get(anker).offset(dx, 0, dz));
     }
 
     private static void vondst(String soort, String quest, Object... plekken) {
@@ -184,6 +215,12 @@ public final class PpLevenPlekken {
                             m.putIfAbsent(s, b);
                         }
                     });
+                }
+            }
+            java.lang.reflect.Method plek = c.getMethod("plek", String.class);
+            for (String id : NOOD.keySet()) {
+                if (!m.containsKey(id) && plek.invoke(null, id) instanceof BlockPos b) {
+                    m.put(id, b);
                 }
             }
         } catch (ReflectiveOperationException | LinkageError e) {

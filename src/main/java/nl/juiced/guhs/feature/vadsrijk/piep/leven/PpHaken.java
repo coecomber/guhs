@@ -325,12 +325,18 @@ public final class PpHaken {
     /** Keeping the bubble egg warm: every second you stay close to it. The last second it hatches. */
     static void warm(ServerPlayer p, ServerLevel sl) {
         BlockPos b = PpLevenPlekken.poi("pp_bubbelei");
-        if (!wachtOp(p, "pp:warm") || !NpcHaken.bij(p, b, 3.5, 6)) {
+        if (!wachtOp(p, "pp:warm") || !NpcHaken.bij(p, b, 24, 12)) {
+            return;
+        }
+        // (the bubble egg itself: a little cloud of bubbles on its spot, only you see it)
+        double vloer = sl.isLoaded(b) ? Npcs.vloer(sl, b) : b.getY();
+        sl.sendParticles(p, ParticleTypes.BUBBLE_POP, false, false, b.getX() + 0.5, vloer + 0.3, b.getZ() + 0.5, 5, 0.15, 0.15, 0.15, 0.005);
+        sl.sendParticles(p, new DustParticleOptions(0x9FE0FF, 1.5f), false, false, b.getX() + 0.5, vloer + 0.35, b.getZ() + 0.5, 8, 0.16, 0.18, 0.16, 0);
+        if (!NpcHaken.bij(p, b, 3.5, 6)) {
             return;
         }
         NpcApi.meld(p, "pp", "warm");
         sl.sendParticles(p, ParticleTypes.HEART, false, false, p.getX(), p.getY() + 1.8, p.getZ(), 1, 0.2, 0.1, 0.2, 0);
-        sl.sendParticles(p, ParticleTypes.BUBBLE_POP, false, false, b.getX() + 0.5, p.getY() + 0.4, b.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.01);
         sl.playSound(null, b, SoundEvents.TURTLE_EGG_CRACK, SoundSource.NEUTRAL, 0.5f, 1.4f);
         if (!wachtOp(p, "pp:warm")) {   // (that was the last second)
             sl.playSound(null, b, SoundEvents.TURTLE_EGG_HATCH, SoundSource.NEUTRAL, 0.9f, 1.3f);
@@ -345,16 +351,11 @@ public final class PpHaken {
     /** Where a hammock / the bath is, null = not at one. */
     @Nullable
     static String rustplek(ServerPlayer p) {
-        BlockPos bad = PpLevenPlekken.poi("pp_bad"), huis = PpLevenPlekken.poi("pp_badhuis");
-        if (p.isInWater() && (NpcHaken.bij(p, bad, 8, 8) || NpcHaken.bij(p, huis, 9, 8))) {
+        if (p.isInWater() && NpcHaken.bij(p, PpLevenPlekken.poi("pp_bad"), 9, 6)) {
             return "bad";
         }
-        if (NpcHaken.bij(p, PpLevenPlekken.poi("pp_hangmat"), 3, 6)) {
-            return "hangmat";
-        }
-        for (int i = 1; i <= 4; i++) {   // (the world's own hammock spots)
-            BlockPos b = PpLevenPlekken.WERELD.get("pp_hangmat_" + i);
-            if (b != null && NpcHaken.bij(p, b, 2.5, 5)) {
+        for (int i = 1; i <= 2; i++) {
+            if (NpcHaken.bij(p, PpLevenPlekken.poi("pp_hangmat_" + i), 3, 5)) {
                 return "hangmat";
             }
         }
@@ -455,7 +456,7 @@ public final class PpHaken {
     /** Sitting down on a picnic blanket: the checkpoint (you wake up here), and the travel screen to the other blankets. */
     public static void kleedRust(ServerPlayer p, BlockPos kleed) {
         Kampvuren.steekAan(p, kleed);
-        Haken.KAMPVUUR.forEach(h -> h.accept(p, kleed));   // (also when it already was the checkpoint: the book keeps it)
+        Voltooiing.kampvuur(p, kleed);   // (also when it already was the checkpoint: the book keeps it)
         p.sendOverlayMessage(Component.translatable(Z + "kleedje").withStyle(ChatFormatting.GOLD));
         Haken.KAMPVUUR_KLIK.forEach(h -> h.accept(p, kleed));
     }

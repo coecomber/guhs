@@ -180,6 +180,7 @@ public final class QuestRobot {
     private void alles(int totZone) {
         npcTeksten();
         Questlog.wisAlles(p);
+        Questlog.zetVlag(p, nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.GEVONDEN, true);   // (the robot found Het Piep Paradijs: its quests too)
         p.getInventory().clearContent();
         Spelers.zetLevel(p, 1);
         nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, Math.min(6, totZone));   // 1.10.2 (see speel)

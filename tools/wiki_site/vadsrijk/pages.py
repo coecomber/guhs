@@ -532,6 +532,7 @@ class Bouwer:
             vt["zone:" + z["id"]] = z["naam"]
             if z["nr"] in (6, 7):   # (the book's no-man's-land sub-pages, NiemandslandBoek)
                 vt["zone:" + z["id"] + "_niemandsland"] = "Niemandsland bij " + z["naam"]
+        vt["zone:zone_piep"] = "Het Piep Paradijs"   # (a player's profile only lists it once he found it: WebExport)
         for s, (en, nl) in SLOT.items():
             vt["slot:" + s] = nl
         for k in ("kamp", "haven", "zwamzoet", "weide", "woud", "plein", "markt"):
@@ -697,6 +698,8 @@ class Bouwer:
         self.schrijf("zones/index.html", "Zones", "Zones", f'<h1>{t("Zones", "Zones")}</h1><div class="grid">{kaarten}</div>', "zones/index.html")
         for z in self.d["zones"]:
             self.zonehub(z)
+        from . import piepparadijs   # Het Piep Paradijs: hidden, its own page behind spoilers
+        piepparadijs.pagina(self)
 
     def hubmenu(self, actief):
         """113-wiki: the side menu of the zone hubs: the islands, the continent as a group, then grey "komt later" lines
@@ -709,6 +712,9 @@ class Bouwer:
             h += f'<a href="{z["id"]}.html"{cur}{dzone(z["nr"])}>{ESC(z["naam"])} <small>lv {z["lv"][0]}-{z["lv"][1]}</small></a>'
         if not any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]):
             return h + "</nav>"
+        if self.open_zones >= 7:   # Het Piep Paradijs (hidden in the game): its own page, every part behind a spoiler click
+            cur = ' aria-current="page"' if actief == "piepparadijs" else ""
+            h += f'<a href="piepparadijs.html"{cur} data-zone="{stijl.CONTINENT}">{t("Behind the mountains", "Achter de bergen")} <small>spoiler</small></a>'
         later = [f"Zone {n}" for n in range(max(z["nr"] for z in self.d["zones"]) + 1, stijl.ZONE_MAX + 1)] + ["Het Keizerrijk"]
         h += "".join(f'<span class="later" data-zone="{stijl.CONTINENT}">{ESC(n)} <small>{t("coming later", "komt later")}</small></span>' for n in later)
         return h + "</nav>"

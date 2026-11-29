@@ -463,8 +463,11 @@ public final class ZonePoort {
 
     /** A quest of a closed zone: never offered, never shown as the next step. */
     public static boolean questDicht(ServerPlayer p, Quest q) {
-        if (ZoneBoeken.paradijs(q.id())) {   // Piep-leven: whoever found the way in may do everything there (no level, no zone progress)
-            return !nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.paradijsOpen && !vrij(p);
+        if (ZoneBoeken.paradijs(q.id())) {
+            // Piep-leven: whoever found the way in may do everything there (no level, no zone progress); before that nothing shows it
+            // exists (the quest board lists every available side quest)
+            return !nl.juiced.guhs.feature.vadsrijk.piep.leven.PpGebied.gevonden(p)
+                    || !nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.paradijsOpen && !vrij(p);
         }
         return dicht(p, ZoneBoeken.zoneVan(q.id()));
     }

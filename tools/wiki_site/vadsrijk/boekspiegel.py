@@ -83,6 +83,8 @@ def data(bron, oud):
     later_en = "%s (not counted)"
     out = []
     for z in rt:
+        if z["id"] == "zone_piep":   # Het Piep Paradijs is hidden: its own page (piepparadijs.py), never on the map layer
+            continue
         cats = []
         for c in z.get("categorieen", []):
             cn, ce = _tekst(bron, c["naam"], "")

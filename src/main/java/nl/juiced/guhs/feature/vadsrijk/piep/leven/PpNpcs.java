@@ -67,7 +67,7 @@ public final class PpNpcs {
             blub(KOOR.get(i), 0, kleur[i], Gedrag.STAAN, 0.85f);
         }
         blub("pp_badmeester", 180, GuhVariant.SNOW, Gedrag.STAAN, 1.05f);
-        blub("pp_visblub", 90, GuhVariant.CHOCO, Gedrag.SLENTER, 1f);
+        blub("pp_visblub", 90, GuhVariant.CHOCO, Gedrag.STAAN, 1f);
         guh("pp_kraamzuster", 180, GuhVariant.SNOW, Gedrag.SLENTER, 1f, DOCTOR_COAT, OORSTRIKJE_ROZE);
         guh("pp_babyguh", 180, GuhVariant.NORMAL, Gedrag.ZITTEN, 0.42f, ROMPERTJE);
         guh("pp_babyguh2", 180, GuhVariant.CHOCO, Gedrag.SLENTER, 0.42f, ROMPERTJE, OORSTRIKJE_GEEL);

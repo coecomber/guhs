@@ -25,6 +25,7 @@ import nl.juiced.guhs.feature.vadsrijk.indeling.Barrieres;
 import nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel;
 import nl.juiced.guhs.feature.vadsrijk.kern.Flauwvallen;
 import nl.juiced.guhs.feature.vadsrijk.kern.Kampvuren;
+import nl.juiced.guhs.feature.vadsrijk.kern.Levels;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
@@ -72,7 +73,7 @@ public class PpLevenGameTests {
         Voltooiing.reset(p);
         QuestStap.TEST_IN_RIJK.remove(p.getUUID());
         GrauweNevel.paradijsOpen = GrauweNevel.PARADIJS_OPEN;
-        Barrieres.vergeet(p.getUUID());
+        Barrieres.zetLaatstVrij(p, null);
     }
 
     private static JsonObject taal(String t) {
@@ -152,10 +153,10 @@ public class PpLevenGameTests {
         helper.assertTrue(quests().size() >= 22, "quests: " + quests().size());
         helper.assertTrue(xp < 25000, "being sweet is no levelling: " + xp + " xp");
         // (no player at the top of the islands gains a level of the mainland from all of it together)
-        helper.assertTrue(xp < nl.juiced.guhs.feature.vadsrijk.kern.Levels.xpVoor(62) * 3L, xp + " xp against " + nl.juiced.guhs.feature.vadsrijk.kern.Levels.xpVoor(62)
+        helper.assertTrue(xp < Levels.xpVoor(62), xp + " xp against " + Levels.xpVoor(62)
                 + " for level 62");
         com.mojang.logging.LogUtils.getLogger().info("PP-LEVEN: {} quests, {} xp; level 62 -> 63 asks {} class xp, {} generic xp", quests().size(), xp,
-                nl.juiced.guhs.feature.vadsrijk.kern.Levels.xpVoor(62), nl.juiced.guhs.feature.vadsrijk.kern.Levels.xpVoorGeneriek(62));
+                Levels.xpVoor(62), Levels.xpVoorGeneriek(62));
         for (Categorie c : Voltooiing.categorieen(Voltooiing.zone(PpBoek.ID))) {
             keys.add(c.naamKey());
             for (Ding d : c.dingen()) {
@@ -269,6 +270,7 @@ public class PpLevenGameTests {
         try {
             p.setGameMode(GameType.SURVIVAL);
             ZonePoort.zetHoogste(p, 1);
+            Questlog.zetVlag(p, PpGebied.GEVONDEN, true);
             ServerLevel sl = helper.getLevel();
             for (Quest q : quests()) {
                 for (String na : q.na()) {
@@ -277,6 +279,9 @@ public class PpLevenGameTests {
                 GrauweNevel.paradijsOpen = false;
                 helper.assertTrue(!Questlog.beschikbaar(p, q), q.id() + ": closed Paradijs, no quest");
                 GrauweNevel.paradijsOpen = true;
+                Questlog.zetVlag(p, PpGebied.GEVONDEN, false);
+                helper.assertTrue(!Questlog.beschikbaar(p, q), q.id() + ": unknown before you found the Paradijs (the quest board)");
+                Questlog.zetVlag(p, PpGebied.GEVONDEN, true);
                 helper.assertTrue(Questlog.beschikbaar(p, q), q.id() + ": open for everybody who found it");
                 RijkGuh gever = npc(sl, q.gever());
                 QuestMotor.klik(p, gever);

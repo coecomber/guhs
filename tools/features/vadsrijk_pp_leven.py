@@ -39,6 +39,7 @@ _HOL = "bij de wortelholletjes op de Muisjesheuvels (zuidwest)" + _PP
 _KRAAM = "bij de Kraamkamer, ten zuiden van het meertje" + _PP
 _WENS = "bij de Wensboom op het eilandje midden in het meertje" + _PP
 _OEVER = "aan de Blub-oever, aan de oostkant van het meertje" + _PP
+_PIER = "op de vlonder bij het lelie-eilandje, aan de oostkant van het meertje" + _PP
 _ZANG = "in de Zangkom, achter de Blub-oever (oost)" + _PP
 _BAD = "bij het bubbelbadhuis aan het Bubbelstrandje (zuidoost)" + _PP
 _VAK = "in het vakantiehoekje met de hangmatten (zuidoost)" + _PP
@@ -87,7 +88,7 @@ NPCS = {
         "Ik steek elke avond de lampjes aan bij de Wensboom. Dan komen de glimfeetjes kijken of ik het goed doe.",
         "Hang maar een wens in de boom. Het lintje mag je zelf kiezen. Roze doet het het snelst.",
         "Overdag slaap ik. Dus eigenlijk slaap ik nu. Piep. Zzz."], _WENS),
-    "pp_babymuis": ("Piepje", ["Piep!", "Piep piep? Piep.", "...piep. (Het geeuwt.)"], _KRAAM + ", in het speelweitje"),
+    "pp_babymuis": ("Piepje", ["Piep!", "Piep piep? Piep.", "...piep. (Het geeuwt.)"], _KRAAM + ", op de speelweide"),
     "pp_zangmeester": ("Zangmeester Bubbelbas", [
         "Blub! Do, re, mi, blub, sol. De fa is er vandaag niet. O jawel, daar zit hij.",
         "Vroeger zongen we alleen onder water. Mooi, maar niemand verstond de tekst. Blub blub blub, dat wel.",
@@ -104,14 +105,14 @@ NPCS = {
     "pp_visblub": ("Plopje", [
         "Ik vis niet om te vangen. Ik vis om te praten. Vissen luisteren zo goed.",
         "Soms komt er een heel lange hals boven het water uit. Dan zwaai ik. Dan duikt hij. Blub.",
-        "In het meertje drijven vijf huisjes van waterlelies. In een ervan ligt mijn andere sok."], _OEVER),
+        "In het meertje drijven vijf huisjes van waterlelies. In een ervan ligt mijn andere sok."], _PIER),
     "pp_kraamzuster": ("Zuster Wiegje", [
         "Sst, de kleintjes slapen. Behalve die drie. Die slapen nooit, piep.",
         "Een babyguhtje heeft drie dingen nodig: melk, een knuffel en nog een knuffel.",
         "Elke guh in het Vadsrijk is ooit klein geweest. Zelfs Vahoegnir. Die paste in een emmer."], _KRAAM),
-    "pp_babyguh": ("Njegje", ["Njeg.", "Njeg? Njeeeg!", "(Njegje kijkt naar je oor. Zijn eigen oor. Weer jouw oor.)"], _KRAAM + ", op het kleedje"),
+    "pp_babyguh": ("Njegje", ["Njeg.", "Njeg? Njeeeg!", "(Njegje kijkt naar je oor. Zijn eigen oor. Weer jouw oor.)"], _KRAAM + ", op de speelweide"),
     "pp_babyguh2": ("Vadsebolletje", ["Vads!", "Vahoe... vahoe... (Het lukt nog niet helemaal.)", "Njeg! (Vadsebolletje rent een rondje en valt om.)"],
-                    _KRAAM + ", in het speelweitje"),
+                    _KRAAM + ", op de speelweide"),
     "pp_fruitguh": ("Fruitguh Appelwang", [
         "Een appeltje per dag. Of zes. Wie telt er nou appeltjes?",
         "De bloesem valt hier het hele jaar. En toch is er altijd fruit. Ik vraag niks, ik pluk gewoon.",
@@ -142,7 +143,7 @@ PLEK_POI = {
     "pp_zangkom": _ZANG, "pp_boomgaard": _BOOM, "pp_wolkenweide": _WEI, "pp_kraamkamer": _KRAAM,
     "pp_deurtje_1": _HOL + ", bij het westelijke deurtje", "pp_deurtje_2": _HOL + ", bij het zuidelijke deurtje",
     "pp_deurtje_3": _HOL + ", bij het noordoostelijke deurtje",
-    "pp_wiegje": _KRAAM + ", bij het wiegje", "pp_bubbelei": _KRAAM + ", bij het nestje met het bubbeleitje",
+    "pp_wiegje": _KRAAM + ", binnen bij de wiegjes", "pp_bubbelei": _KRAAM + ", op de speelweide bij het bubbeleitje",
     "pp_bad": "in het warme water van het bubbelbadhuis (zuidoost)" + _PP, "pp_hangmat": "in een hangmat in het vakantiehoekje (zuidoost)" + _PP,
     "pp_bellendraaknest": "ergens achter in het paddenstoelenbosje" + _PP,
 }
@@ -212,7 +213,7 @@ Q("pp_welkom", "pp_kaasje", "Sst... welkom!",
   "Even dag zeggen tegen Oma Piep, en een wens doen bij de Wensboom.",
   ["En? Wat heb je gewenst? Nee! Niet zeggen! Dan komt het niet uit. Was het kaas? Niet zeggen!",
    "Dan ben je nu officieel op bezoek. Ik heb er een lint voor doorgeknipt. Vahoeg!"],
-  500, 3000,
+  350, 3000,
   praat={"pp_oma_piep": ["Ach, kijk nou toch. Wat een vads gezichtje. Kom jij ook uitrusten, lieverd?",
                          "Hier hoef je niks te vechten en niks te winnen. Je hoeft alleen maar even te zijn."]})
 Q("pp_oma", "pp_oma_piep", "Het verhaal van Oma Piep",
@@ -227,7 +228,7 @@ Q("pp_oma", "pp_oma_piep", "Het verhaal van Oma Piep",
   ["Je hebt ze gevonden. En je hebt ze laten liggen. Dat is precies goed.",
    "De Mika's hebben ons nooit gevonden. Weet je waarom? Ze keken altijd omhoog, naar hoe groot ze konden worden.",
    "Wie hier binnen wil, moet bukken. Dat kunnen alleen lieve vadsjes. Neem een koekje, lieverd. Neem er twee."],
-  900, 5000)
+  650, 5000)
 Q("pp_molen", "pp_molenaar", "De molen kraakt",
   "Het waterrad van de Muisjesmolen mist drie spaken. Ze zijn weggespat bij de molen en een is over het plein gerold.",
   [D("geheim", "teller:pp_spaken", 3, "Zoek 3 houten spaken rond de Muisjesmolen en op het Muisjesplein (bruine glinsters)", "poi:pp_molen")],
@@ -236,7 +237,7 @@ Q("pp_molen", "pp_molenaar", "De molen kraakt",
   "Drie spaken, rond de molen en op het plein.",
   ["Daar zijn ze! Even vastkloppen. Tik, tik, piep.",
    "Het rad zingt weer. Hoor je? Dat is vads mooi."],
-  700, 4000)
+  500, 4000)
 Q("pp_kaas", "pp_kaasboer", "Kaasjes rondbrengen",
   "Kaasmuis Gaatje heeft drie bestellingen, maar haar karretje is te klein voor de kazen. Of de kazen zijn te groot voor het karretje.",
   [D("praat", "pp_theemuis", 1, "Breng een kruidenkaasje naar Theemuisje Kamille in het Theewijkje", "npc:pp_theemuis"),
@@ -247,7 +248,7 @@ Q("pp_kaas", "pp_kaasboer", "Kaasjes rondbrengen",
   "De kazen moeten naar Kamille, Schuimbaard en Slofje.",
   ["Allemaal bezorgd? En niet eentje aangeknabbeld? Ik zie wel een hapje, maar dat kan ook een gaatje zijn.",
    "Dank je, vadsje. Hier, voor de moeite. Piep!"],
-  800, 5000,
+  550, 5000,
   praat={"pp_theemuis": ["O, het kruidenkaasje! Dat gaat op een toastje. En het toastje gaat in mij.", "Dank je wel, piep! Zet maar naast het kopje waar niemand in slaapt."],
          "pp_badmeester": ["Zeepkaas! Niet om te eten, hoor. Nou ja, één hapje. Blub. Nee. Zeep.", "Dank je. Nu ruikt het hele badhuis naar maandagochtend, maar dan lief."],
          "pp_vakantieguh": ["Njeg, is die voor mij? Helemaal? Vahoeg!", "Leg hem maar op mijn buik. Daar blijft hij warm."]})
@@ -259,7 +260,7 @@ Q("pp_thee", "pp_theemuis", "Weggerolde kopjes",
   "Vier kopjes, ergens om het Theewijkje heen.",
   ["Vier kopjes! En in eentje zat een slapend muisje. Dat tel ik als bonus.",
    "Nu is er thee voor iedereen. Ook voor jou. Blazen, hij is heet."],
-  700, 4000)
+  500, 4000)
 Q("pp_wortel", "pp_wortelmuis", "Wie woont waar?",
   "Graafje is de postbode van de Muisjesheuvels, maar hij is vergeten wie achter welk deurtje woont. Kijk eens op de naambordjes.",
   [D("gebied", "poi:pp_deurtje_1", 1, "Lees het naambordje van het westelijke deurtje", "poi:pp_deurtje_1"),
@@ -270,7 +271,7 @@ Q("pp_wortel", "pp_wortelmuis", "Wie woont waar?",
   "Drie deurtjes, drie naambordjes.",
   ["Familie Knaagtand, een guh, en een deurtje met koekjeslucht. Aha! Dat laatste is van mij!",
    "Dus die brief is voor mezelf. 'Beste Graafje, vergeet je bril niet.' Wat attent van me."],
-  600, 3000)
+  400, 3000)
 Q("pp_vis", "pp_visblub", "Een visje om mee te praten",
   "Plopje praat graag met vissen, maar vandaag zijn ze allemaal aan de andere kant van het meertje.",
   [D("meld", "pp:gevist", 1, "Vis iets op uit het water van het Piep Paradijs", "poi:pp_blub_oever")],
@@ -279,7 +280,7 @@ Q("pp_vis", "pp_visblub", "Een visje om mee te praten",
   "Een vis uit het meertje of een van de beekjes.",
   ["Dag, visje! Heb ik je al verteld van mijn andere sok? Nee?",
    "Hij luistert. Kijk dan, hij luistert echt. Dank je, blub."],
-  700, 4000)
+  500, 4000)
 Q("pp_fruit", "pp_fruitguh", "Fruit voor de theetafel",
   "Oma Piep wil vruchtentaart. Fruitguh Appelwang kan niet bij de hoogste takken, want hij zit net lekker.",
   [D("meld", "pp:fruit", 1, "Pluk fruit in de bloesemboomgaard", "poi:pp_boomgaard")],
@@ -288,7 +289,7 @@ Q("pp_fruit", "pp_fruitguh", "Fruit voor de theetafel",
   "Fruit uit de bloesemboomgaard.",
   ["Wat een appeltjes! Wat een kersjes! Wat een... dat is een steen. Geeft niks.",
    "De taart komt eraan. Je ruikt hem straks tot in de tunnel. Njeg van geluk."],
-  700, 4000)
+  500, 4000)
 Q("pp_honing", "pp_imker", "Zoem zoem, honing",
   "De bloesembijtjes hebben te veel honing gemaakt. Als niemand wat haalt, druipt het zo het bloemenveld in.",
   [D("meld", "pp:honing", 1, "Haal honing uit een bijenkorf in het Piep Paradijs", "poi:pp_boomgaard")],
@@ -297,7 +298,7 @@ Q("pp_honing", "pp_imker", "Zoem zoem, honing",
   "Honing uit een bijenkorf.",
   ["Bloesemhoning! Zo zoet dat je oren ervan krullen. Kijk, die van jou ook.",
    "Zoem. Dat betekent dank je. En bloem. En opzij."],
-  700, 4000)
+  500, 4000)
 Q("pp_bad", "pp_badmeester", "Even weken",
   "Badmeester Schuimbaard vindt dat je er moe uitziet. Moe is hier geen schande, maar wel een reden voor een bad.",
   [D("meld", "pp:rust_bad", 1, "Ga even stil liggen in het warme water van het bubbelbadhuis (of vraag het Schuimbaard)", "poi:pp_bad")],
@@ -306,7 +307,7 @@ Q("pp_bad", "pp_badmeester", "Even weken",
   "Even stil liggen in het warme water.",
   ["Kijk eens aan. Roze als een babyguhtje.",
    "Je pootjes zijn nu een poosje lichter. Dat doet het schuim. Kom gerust vaker."],
-  500, 3000)
+  350, 3000)
 Q("pp_hangmat", "pp_vakantieguh", "Leren luieren",
   "Vakantieguh Slofje geeft les in luieren. De les bestaat uit een hangmat.",
   [D("meld", "pp:rust_hangmat", 1, "Lig een poosje stil bij de hangmatten (of vraag het Slofje)", "poi:pp_hangmat")],
@@ -315,7 +316,7 @@ Q("pp_hangmat", "pp_vakantieguh", "Leren luieren",
   "Een poosje stil bij de hangmatten.",
   ["Geslaagd! Met lof. Het mooiste nietsdoen dat ik dit jaar heb gezien.",
    "Je diploma ligt onder mijn rug. Ik pak het zo. Of morgen."],
-  500, 3000)
+  350, 3000)
 Q("pp_schaapjes", "pp_herder", "Schaapjes tellen",
   "Wolkenherder Dommel moet zijn schaapjes tellen, maar hij valt steeds in slaap bij drie.",
   [D("meld", "pp:geaaid_wolkenschaapje", 3, "Aai 3 keer een wolkenschaapje op de Wolkenweide (dan telt het)", "poi:pp_wolkenweide")],
@@ -324,7 +325,7 @@ Q("pp_schaapjes", "pp_herder", "Schaapjes tellen",
   "Drie keer een wolkenschaapje aaien.",
   ["Een, twee... en drie! Ik ben nog wakker! Vahoeg, voor het eerst in jaren!",
    "Nu weet ik eindelijk wat er na drie komt. Een dutje. Zzz."],
-  600, 4000)
+  400, 4000)
 Q("pp_koortje", "pp_zangmeester", "Het Blub-koortje",
   "In de Zangkom oefent het Blub-koortje, maar Zangmeester Bubbelbas heeft iemand nodig die de maat aangeeft. Jij, dus.",
   [D("meld", "pp:koortje_klaar", 1, "Dirigeer het Blub-koortje in de Zangkom (praat met Bubbelbas en kies 'Zullen we zingen?')", "npc:pp_zangmeester")],
@@ -333,7 +334,7 @@ Q("pp_koortje", "pp_zangmeester", "Het Blub-koortje",
   "Het koortje wacht. Vraag me maar: zullen we zingen?",
   ["Heb je dat gehoord? De Fa was op tijd! Voor het eerst! Ik moet even. Blub. Er zit schuim in mijn oog.",
    "Je mag zo vaak dirigeren als je wilt. Het koortje vindt jou vads."],
-  900, 5000)
+  650, 5000)
 Q("pp_album", "pp_kaasje", "Iedereen geaaid",
   "Burgemuis Kaasje houdt een knuffelalbum bij van iedereen die hier woont. Wie alle vriendjes heeft geaaid, krijgt iets heel bijzonders.",
   [D("meld", "pp:album_vol", 1, "Maak je knuffelalbum vol: aai elk soort beestje van het Piep Paradijs (kijk bij Vriendjes in je Verkenningsboek, B)",
@@ -343,7 +344,7 @@ Q("pp_album", "pp_kaasje", "Iedereen geaaid",
   "Nog niet iedereen geaaid, piep. Kijk bij Vriendjes in je boek.",
   ["Allemaal! Elk oortje, elk buikje, elk staartje! Het hele Paradijs praat erover. Nou ja, piept.",
    "Er staat iemand op je te wachten. Ze heeft bloemetjes onder haar hoefjes. Lief voor haar zijn, hoor. Sst."],
-  1200, 8000, actie_aanname="pp_album", actie_klaar="pp_rijdier:eenhoorn")
+  850, 8000, actie_aanname="pp_album", actie_klaar="pp_rijdier:eenhoorn")
 
 # ===== de Kraamkamer =======================================================================================================
 Q("pp_kraam1", "pp_kraamzuster", "Flesjestijd",
@@ -357,7 +358,7 @@ Q("pp_kraam1", "pp_kraamzuster", "Flesjestijd",
   "Melk bij Kamille halen, en dan Njegje, Vadsebolletje en Piepje voeren.",
   ["Drie ronde buikjes. Kijk ze eens glimmen. Net kleine kaasjes.",
    "Jij hebt een zachte hand, vadsje. Kom nog eens terug. Er is altijd wel een luier."],
-  600, 3500,
+  400, 3500,
   praat={"pp_theemuis": ["Melk voor de kleintjes? Drie flesjes, precies op oortemperatuur. Voel maar. Aan je oor, ja."],
          "pp_babyguh": ["Njeg njeg njeg... (klok klok klok) ...njeg. Boer."],
          "pp_babyguh2": ["Vads! (Vadsebolletje drinkt het flesje leeg, gaat zitten, en valt tevreden om.)"],
@@ -370,16 +371,16 @@ Q("pp_kraam2", "pp_kraamzuster", "Wiegeliedje",
   "Bukken naast het wiegje. Op en neer, zachtjes.",
   ["Sst... ze slapen. Alle drie. Ik durf niet te bewegen.",
    "Dat is het mooiste geluid van het Paradijs, weet je. Drie kleine snurkjes."],
-  600, 3500, na=["pp_kraam1"])
+  400, 3500, na=["pp_kraam1"])
 Q("pp_kraam3", "pp_kraamzuster", "Het bubbeleitje",
-  "In het nestje ligt een eitje van zeepbel. Het beweegt! Maar het is te koud. Iemand moet er een poosje dicht bij blijven.",
+  "Op de speelweide ligt een eitje van zeepbel. Het beweegt! Maar het is te koud. Iemand moet er een poosje dicht bij blijven.",
   [D("meld", "pp:warm", 15, "Houd het bubbeleitje warm: blijf er vlak naast (tot het uitkomt)", "poi:pp_bubbelei")],
-  ["Kom eens kijken. Het eitje in het nestje. Het wiebelt! Dat is een baby-Blub, zeker weten.",
+  ["Kom eens kijken, daar op de speelweide. Dat eitje. Het wiebelt! Dat is een baby-Blub, zeker weten.",
    "Maar het is zo koud. Blijf jij er even vlak naast zitten? Warmer dan jij wordt het niet. Vads is het allerwarmst."],
   "Vlak naast het eitje blijven tot het uitkomt.",
   ["Plop! Daar is ze! Kijk, ze blaast al een bel. Een hele kleine.",
    "Haar naam? Die mag jij kiezen. Nee, 'Blub' is al vergeven. Alle Blubs heten Blub."],
-  800, 4500, na=["pp_kraam2"])
+  550, 4500, na=["pp_kraam2"])
 
 # ===== de vier nieuwe wezens ===============================================================================================
 Q("pp_plonsje1", "pp_visblub", "Iets in het meertje",
@@ -390,7 +391,7 @@ Q("pp_plonsje1", "pp_visblub", "Iets in het meertje",
   "Kijken bij het rotsje in het meertje.",
   ["Je hebt hem gezien! Dan ben ik niet gek. Nou ja, niet daardoor.",
    "Ik noem hem Plonsje. Omdat dat het enige is wat ik ooit van hem hoor."],
-  600, 4000)
+  400, 4000)
 Q("pp_plonsje2", "pp_visblub", "Een hapje voor Plonsje",
   "Wie verlegen is, komt niet voor een praatje. Maar wel voor een hapje. Blijf rustig en voer Plonsje iets lekkers.",
   [D("meld", "pp:plonsje_gevoerd", 1, "Voer Plonsje bij de Plonsjesrots", "poi:pp_plonsjesrots"),
@@ -400,7 +401,7 @@ Q("pp_plonsje2", "pp_visblub", "Een hapje voor Plonsje",
   "Plonsje voeren, en dan aaien.",
   ["Hij liet zich aaien?! Vahoeg! Ik heb tranen. Je ziet ze niet, want ik ben een Blub.",
    "Kijk eens wat er in je zak kruipt. Een mini-Plonsje! Hij wil met jou mee. Geef hem af en toe een badje."],
-  900, 6000, na=["pp_plonsje1"], actie_klaar="pp_huisdier:mini_plonsje")
+  650, 6000, na=["pp_plonsje1"], actie_klaar="pp_huisdier:mini_plonsje")
 Q("pp_eenhoorn1", "pp_bloemenguh", "Hoefjes van bloemen",
   "In de bloemenvelden groeien opeens bloemetjes in de vorm van hoefjes. Madelief wil weten wie daar loopt.",
   [D("geheim", "teller:pp_bloemspoor", 4, "Volg 4 hoefjes van bloemetjes door de bloemenvelden (roze glinsters)", "poi:pp_bloemenvelden")],
@@ -409,7 +410,7 @@ Q("pp_eenhoorn1", "pp_bloemenguh", "Hoefjes van bloemen",
   "Vier hoefjes van bloemetjes, in de bloemenvelden.",
   ["Vier hoefjes, en een roze haartje. Een manenhaartje! Dat is geen konijntje, vadsje.",
    "Dat is een Pluiseenhoorntje. Ze bestaan! Mijn oma zei het al, en die had altijd gelijk. Behalve over regen."],
-  600, 4000)
+  400, 4000)
 Q("pp_eenhoorn2", "pp_bloemenguh", "Een verlegen vriendje",
   "Een Pluiseenhoorntje is heel verlegen. Wie rent, ziet alleen een staartje. Wie rustig loopt, mag aaien.",
   [D("meld", "pp:geaaid_pluiseenhoorntje", 1, "Aai een Pluiseenhoorntje (loop rustig naar haar toe; ze zijn vaak bij de bloemenvelden)", "poi:pp_bloemenvelden")],
@@ -418,7 +419,7 @@ Q("pp_eenhoorn2", "pp_bloemenguh", "Een verlegen vriendje",
   "Heel rustig een Pluiseenhoorntje aaien.",
   ["Je hebt roze pluisjes op je pootjes! Het is gelukt! Vahoeg! Nu mag het wel.",
    "En kijk achter je. Een heel klein eenhoorntje. Ze is je de hele weg gevolgd. Er groeit een madeliefje waar ze staat."],
-  900, 6000, na=["pp_eenhoorn1"], actie_klaar="pp_huisdier:baby_pluiseenhoorntje")
+  650, 6000, na=["pp_eenhoorn1"], actie_klaar="pp_huisdier:baby_pluiseenhoorntje")
 Q("pp_draakje1", "pp_paddenmuis", "Wie blaast er bellen?",
   "Elke avond drijven er zeepbellen door het paddenstoelenbosje. Stipje vindt ze prachtig, maar ze knappen op haar neus.",
   [D("meld", "pp:bel_geplopt", 3, "Plop 3 zeepbellen in het paddenstoelenbosje", "poi:pp_paddenstoelen")],
@@ -427,7 +428,7 @@ Q("pp_draakje1", "pp_paddenmuis", "Wie blaast er bellen?",
   "Drie zeepbellen ploppen.",
   ["Snuf... kaasknabbels. Deze bel ruikt naar kaasknabbels!",
    "Dan weet ik het. Er slaapt ergens een Bellendraakje, op een bergje knabbels. Draakjes slapen altijd op iets kostbaars."],
-  600, 4000)
+  400, 4000)
 Q("pp_draakje2", "pp_paddenmuis", "Het kaasknabbelbergje",
   "Ergens achter in het paddenstoelenbosje slaapt een Bellendraakje op zijn schat. Maak hem niet wakker. Nou ja, een beetje.",
   [D("gebied", "poi:pp_bellendraaknest", 1, "Zoek het nest van het Bellendraakje, ergens achter in het paddenstoelenbosje", "poi:pp_paddenstoelen"),
@@ -437,7 +438,7 @@ Q("pp_draakje2", "pp_paddenmuis", "Het kaasknabbelbergje",
   "Het nest zoeken en een Bellendraakje aaien.",
   ["Hij liet zich aaien? En hij blies een bel met een hartje erin? O, piep. O, piep piep piep.",
    "Er is er een wakker geworden. Een kleintje. Hij heeft één knabbel bij zich en die wil hij met jou delen. Neem hem maar mee."],
-  900, 6000, na=["pp_draakje1"], actie_klaar="pp_huisdier:baby_bellendraakje")
+  650, 6000, na=["pp_draakje1"], actie_klaar="pp_huisdier:baby_bellendraakje")
 Q("pp_feetje1", "pp_lampenmuis", "Vijf kapotte lampjes",
   "Op het Wensboomeiland zijn vijf lampjes uitgegaan. Zonder licht durven de glimfeetjes niet te komen.",
   [D("geheim", "teller:pp_lampjes", 5, "Steek 5 lampjes aan rond de Wensboom (gele glinsters)", "poi:pp_wensboom")],
@@ -446,7 +447,7 @@ Q("pp_feetje1", "pp_lampenmuis", "Vijf kapotte lampjes",
   "Vijf lampjes rond de Wensboom.",
   ["Vijf lichtjes! Kijk eens hoe de linten glimmen. Net een verjaardag.",
    "Nu wachten op de avond. Dat kan ik heel goed. Ik doe het liggend."],
-  600, 4000)
+  400, 4000)
 Q("pp_feetje2", "pp_lampenmuis", "Als het donker wordt",
   "Glimfeetjes komen pas als het schemert. Wacht op de avond en houd je hand stil. Misschien landt er eentje.",
   [D("meld", "pp:geaaid_glimfeetje", 1, "Aai een Glimfeetje ('s avonds en 's nachts, bij de Wensboom en het meertje)", "poi:pp_wensboom")],
@@ -455,7 +456,7 @@ Q("pp_feetje2", "pp_lampenmuis", "Als het donker wordt",
   "Wachten tot het avond is, en dan een Glimfeetje aaien.",
   ["Ze landde op je hand! Ik zag het! Je hele gezicht was verlicht. Vads mooi.",
    "Ze wil bij je blijven. Ze heeft haar lampje al ingepakt. Nou ja, dat heeft ze altijd bij zich."],
-  900, 6000, na=["pp_feetje1"], actie_klaar="pp_huisdier:glimfeetje")
+  650, 6000, na=["pp_feetje1"], actie_klaar="pp_huisdier:glimfeetje")
 
 
 def xp_totaal():
