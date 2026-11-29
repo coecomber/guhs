@@ -264,4 +264,24 @@ public class VadsrijkAmbachtTachtigGameTests {
         }
         helper.succeed();
     }
+
+    /** User 2026-11-29: an action of zones 1-5 (craft level below 48) gives 20 % more; the continent does not; nothing else changes. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void boostZones1tot5(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        AmbachtData.reset(p);
+        for (int lv : new int[] {1, 20, 46, 48, 55}) {
+            AmbachtData.zetLevel(p, Ambacht.VISSEN, lv);
+            long voor = AmbachtData.xp(p, Ambacht.VISSEN);
+            long n = AmbachtData.geefXp(p, Ambacht.VISSEN, 100, false);
+            helper.assertTrue(n == 100 && AmbachtData.xp(p, Ambacht.VISSEN) - voor == 100, "lv " + lv + ": orders and story stay " + n);
+            AmbachtData.zetLevel(p, Ambacht.VISSEN, lv);
+            long voor2 = AmbachtData.xp(p, Ambacht.VISSEN);
+            long m = AmbachtData.geefXp(p, Ambacht.VISSEN, 100, true);
+            long kreeg = AmbachtData.xp(p, Ambacht.VISSEN) - voor2;
+            helper.assertTrue(m == kreeg && kreeg == (lv < 48 ? 120 : 100), "lv " + lv + " action: " + kreeg);
+        }
+        helper.assertTrue(AmbachtXp.boost(47) == 1.2 && AmbachtXp.boost(48) == 1.0, "the boost ends at the first continent tier");
+        helper.succeed();
+    }
 }
