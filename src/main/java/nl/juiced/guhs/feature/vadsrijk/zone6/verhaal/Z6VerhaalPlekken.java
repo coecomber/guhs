@@ -355,8 +355,9 @@ public final class Z6VerhaalPlekken {
                 {3770, 76, -880}});
         vondst("z6_eendjes", "z6_s07_eendjes", "kanaalwijk_eend_", new int[][] {{3690, 66, -790}, {3694, 66, -800}, {3702, 66, -806}, {3710, 66, -794},
                 {3684, 66, -784}, {3676, 66, -796}, {3698, 66, -778}, {3716, 66, -802}, {3688, 66, -812}, {3706, 66, -786}});
-        vondst("z6_dadels", "z6_s09_dadelapen", "z6_dadels_", new int[][] {{3440, 74, -970}, {3452, 76, -980}, {3462, 72, -990}, {3434, 70, -962},
-                {3470, 78, -976}, {3446, 72, -994}});
+        // (2026-11-29, Luc: the guessed spots hung in the air over the water) at real palms beside the walkways, 3 up the trunk
+        vondst("z6_dadels", "z6_s09_dadelapen", "z6_dadels_", new int[][] {{3424, 71, -967}, {3480, 70, -956}, {3467, 70, -997}, {3434, 70, -962},
+                {3466, 70, -959}, {3445, 71, -1003}});
         vondst("z6_zoutkreeft", "z6_s11_zoutkreeft", "z6_zoutkreeft_", new int[][] {{3910, 69, -580}, {3936, 69, -566}, {3958, 69, -600}, {3896, 69, -610},
                 {3920, 69, -540}});
         vondst("z6_tabletten", "z6_s14_tabletten", "tablet_", new int[][] {{3950, 90, -960}, {3972, 92, -984}, {4000, 96, -950}, {4020, 100, -990},
