@@ -371,6 +371,7 @@ public final class Verzamelen {
         AmbachtData.tag(p).putLong("oogsten", AmbachtData.tag(p).getLongOr("oogsten", 0L) + 1);
         nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Premies.meld(p, "ambacht", 1);   // ("event:ambacht" bounties, if any)
         Bestelbord.verzameld(p, g.ambacht(), n);
+        PiepHaken.oogst(p, g, q, zeld);   // Het Piep Paradijs: the sweet extra + the quest event
         Meesterproeven.oogst(p, g, nodig, q, zeld, m);   // 1.11: the mastery trials
         // the spot empties for EVERYONE (1.10.4: a real block) for the group's time (1.10.4: per group), then it comes back full,
         // usually elsewhere (Grondstoffen.bijwerk moves it), sometimes rare
@@ -413,6 +414,10 @@ public final class Verzamelen {
     /** Which material a harvest gives (fish: by time of day and weather; a dive spot gives the diving finds). */
     @Nullable
     static Materiaal kies(ServerPlayer p, ServerLevel sl, Groep g) {
+        Materiaal eigen = PiepHaken.hoofd(g);   // Het Piep Paradijs: the orchard
+        if (eigen != null) {
+            return eigen;
+        }
         List<Materiaal> l = Materialen.van(g.soort(), g.tier());
         if (g.soort() == NodeSoort.HOUT && g.tier() >= 6) {   // (1.11: was a coin flip between wood and resin; the resin is an extra)
             l.remove(hars(g.tier()));

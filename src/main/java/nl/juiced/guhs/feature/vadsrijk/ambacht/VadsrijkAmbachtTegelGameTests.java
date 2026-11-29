@@ -130,6 +130,19 @@ public class VadsrijkAmbachtTegelGameTests {
         helper.succeed();
     }
 
+    /** Every group of Het Piep Paradijs finds its spots on the real tiles (nothing to check before wereld's tiles are there). */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 2400)
+    public static void piepPlekkenOpEchteTegels(GameTestHelper helper) {
+        BlockPos plein = nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepGebied.wereldPlek("pp_muisjesplein");
+        if (plein == null || !new TegelBlokken(helper.getLevel()).heeftTegel(plein)) {
+            org.slf4j.LoggerFactory.getLogger("guhs").info("[ambacht-tegel] piep paradijs: no tiles/PpPlekken yet, skipped");
+            helper.succeed();
+            return;
+        }
+        controleer(helper, PiepHaken::is, 80, "piep paradijs");
+        helper.succeed();
+    }
+
     /** The Vadswatt teachers exist, stand on real floor in the town tiles, and each has exactly one workshop/book option. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void vadswattLeermeesters(GameTestHelper helper) {

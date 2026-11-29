@@ -61,7 +61,8 @@ public final class GeluidPlan {
     public static final List<String> BEDDEN = List.of("weide", "bos", "sporen", "grot", "tempel", "meer", "berg", "kloof", "wortel", "kruin",
             "honing", "kust", "krekels",
             "duinen", "oase", "bazaar", "sterren", "toren",   // U-Z6MUZIEK (soft: the dunes have only a sand hiss, no wind)
-            "stoomstil", "stoomstad", "kopermijn", "proefveld");   // Z7-ambacht: Vadswatt silent / lit, the copper mine, the test field
+            "stoomstil", "stoomstad", "kopermijn", "proefveld",   // Z7-ambacht: Vadswatt silent / lit, the copper mine, the test field
+            "paradijs", "feetjes");   // Het Piep Paradijs: birds and leaves by day, crickets and fairy chimes at night (no music there)
 
     /** An area "streek": which theme(s) play there and which ambience bed it has. */
     public record Streek(String id, List<String> themas, String bed) {
@@ -244,7 +245,7 @@ public final class GeluidPlan {
     /** Is this bed one with birds (at night it gives way to the crickets)? */
     public static boolean vogelBed(String bed) {
         return switch (bed) {
-            case "weide", "bos", "sporen", "kruin", "berg", "honing", "duinen" -> true;   // (U-Z6MUZIEK: the dunes' day bed too)
+            case "weide", "bos", "sporen", "kruin", "berg", "honing", "duinen", "paradijs" -> true;   // (U-Z6MUZIEK: the dunes' day bed too)
             default -> false;
         };
     }
@@ -259,6 +260,9 @@ public final class GeluidPlan {
 
     /** U-Z6MUZIEK: the night bed for this bed: the Zijdeland gets crickets + star twinkles + singing salt, the rest crickets. */
     public static String nachtBed(@Nullable String bed) {
+        if ("paradijs".equals(bed)) {
+            return "feetjes";   // Het Piep Paradijs
+        }
         return bed != null && switch (bed) {
             case "duinen", "oase", "sterren" -> true;
             default -> false;

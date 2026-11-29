@@ -70,6 +70,7 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.zone7.kerker.client.Z7KerkerClient.init(modBus);   // Z7-kerker: boss renderers + the Gedempt muffle
         nl.juiced.guhs.feature.vadsrijk.contra.client.ContraClient.init(modBus);   // VW-CONTRA: the moving machines' renderer
         nl.juiced.guhs.feature.vadsrijk.zone7.stad.client.StadClient.init(modBus);   // Z7-stad: per-player city light, clock, parade, bridge
+        nl.juiced.guhs.feature.vadsrijk.piep.sfeer.client.PiepSfeerClient.init(modBus);   // piep-ambacht: the Paradise's rainbow + sparkles
         nl.juiced.guhs.feature.vadsrijk.party.client.PartyClient.init(modBus);   // W-PARTY: Party tab, invite toast, nep-speler renderer + setting
         nl.juiced.guhs.feature.vadsrijk.menu.client.MenuClient.init(modBus);   // U-TABS: the Vadsrijk-menu (key H, all tabs in one frame; keep last)
         nl.juiced.guhs.feature.vadsrijk.vint.client.VIntClient.init(modBus);   // V-INT: key H contexts (menu in the Vadsrijk, einde2 power elsewhere), bond/house/hud/spec tabs

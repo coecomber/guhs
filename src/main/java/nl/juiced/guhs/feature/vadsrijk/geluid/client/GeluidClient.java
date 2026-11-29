@@ -26,6 +26,7 @@ public final class GeluidClient {
         WereldGeluiden.init();   // U-AUDIO2
         StemSpeler.init();   // U-AUDIO2
         GeroezemoesSpeler.init();   // U-GEROEZEMOES
+        PiepGeluiden.init();   // piep-ambacht: the places of Het Piep Paradijs
         GeluidPayloads.speel = s -> Minecraft.getInstance().execute(() -> ontvang(s.soort(), s.naam()));
         var oud = KernPayloads.titelOntvanger;
         KernPayloads.titelOntvanger = t -> {
@@ -75,6 +76,14 @@ public final class GeluidClient {
             case "stem" -> StemSpeler.voorbeeld(naam);
             case "wereld" -> WereldGeluiden.voorbeeld(naam);
             case "wereldinfo" -> WereldGeluiden.info();
+            case "piep" -> {   // piep-ambacht: the dev command of Het Piep Paradijs
+                if (naam.startsWith("geluid:")) {
+                    PiepGeluiden.voorbeeld(naam.substring(7));
+                } else {
+                    nl.juiced.guhs.feature.vadsrijk.piep.sfeer.client.PiepSfeerClient.dev(naam);
+                    PiepGeluiden.info();
+                }
+            }
             case "geroezemoes" -> GeroezemoesSpeler.dev(naam);   // U-GEROEZEMOES
             default -> {
             }

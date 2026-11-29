@@ -171,6 +171,7 @@ public final class Imkeren {
                     .withStyle(ChatFormatting.AQUA));
         }
         zet(p, s, 0);
+        PiepHaken.korf(p, s.groep());   // Het Piep Paradijs: the quest event
         Meesterproeven.korf(p, s.groep(), raten);   // 1.11: the mastery trials
         double xp = AmbachtXp.verzamel(AmbachtXp.tierVoor(lv), lv) * raten * (1 + 0.1 * q);
         AmbachtData.geefXp(p, Ambacht.VERZAMELEN, Math.round(xp), true);

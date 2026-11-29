@@ -161,6 +161,9 @@ public final class AmbachtSchermen {
             if (r.soort().equals("verhaal") && !AmbachtVerhaal.magMaken(p, r.id())) {
                 continue;   // 1.10.4: a story item only shows (and can only be made) while its story step asks for it
             }
+            if (PiepHaken.recept(r) && !PiepHaken.kent(p)) {
+                continue;   // Het Piep Paradijs: its recipes show once you found it
+            }
             CompoundTag e = new CompoundTag();
             e.putString("id", r.id());
             e.putString("naam", r.naamKey());
@@ -276,6 +279,9 @@ public final class AmbachtSchermen {
     static void plekken(ServerPlayer p, CompoundTag d) {
         ListTag l = new ListTag();
         for (int zone = 1; zone <= AmbachtPlekken.maxZone(); zone++) {   // U-AMBACHT2: zones 4 and 5 too (the zone-4 fishing spots were missing)
+            if (zone == PiepHaken.ZONE && !PiepHaken.kent(p)) {
+                continue;   // (the Paradise only once you found it)
+            }
             for (NodeSoort a : NodeSoort.values()) {   // 1.10.4: per spot kind (dives count with the fishing spots)
                 if (a == NodeSoort.DUIK) {
                     continue;
@@ -303,7 +309,7 @@ public final class AmbachtSchermen {
         d.put("plekken", l);
         int vis = 0, visTot = 0;
         for (Materialen.Materiaal m : Materialen.ALLE.values()) {
-            if (m.vis()) {
+            if (m.vis() && (!m.paradijs() || AmbachtData.heeft(p, "vissen", m.id()))) {   // (a Paradise fish counts once you caught it)
                 visTot++;
                 if (AmbachtData.heeft(p, "vissen", m.id())) {
                     vis++;
@@ -313,9 +319,11 @@ public final class AmbachtSchermen {
         d.putInt("vissen", vis);
         d.putInt("vissenTot", visTot);
         d.putInt("honing", AmbachtData.lijst(p, "honing").size());
-        d.putInt("honingTot", AmbachtPlekken.honingSoorten().size());
+        d.putInt("honingTot", (int) AmbachtPlekken.honingSoorten().stream()
+                .filter(h -> !Materialen.ALLE.get(h).paradijs() || AmbachtData.heeft(p, "honing", h)).count());
         d.putInt("recepten", AmbachtData.lijst(p, "gemaakt").size());
-        d.putInt("receptenTot", Recepten.ALLE.size());
+        d.putInt("receptenTot", (int) Recepten.ALLE.values().stream()
+                .filter(r -> !PiepHaken.recept(r) || AmbachtData.heeft(p, "gemaakt", r.id())).count());
     }
 
     // ---- a workshop ---------------------------------------------------------------------------------------------------------------

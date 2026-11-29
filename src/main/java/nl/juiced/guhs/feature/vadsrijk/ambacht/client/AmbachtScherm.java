@@ -260,18 +260,20 @@ public class AmbachtScherm extends EcoScherm {
     }
 
     private void plekken(GuiGraphicsExtractor g) {
-        // (U-AMBACHT2: every zone, 3 columns x 2 rows; the zone-4 fishing spots were missing here)
+        // (U-AMBACHT2: every zone; the zone-4 fishing spots were missing here. 1.11: 4 columns x 2 rows, zone 7 ran into the lines below;
+        // the 8th block = Het Piep Paradijs, once found)
         ListTag l = data.getListOrEmpty("plekken");
-        int kolom = (w - 16) / 3, rijH = 64;
+        int kolommen = 4, kolom = (w - 16) / kolommen, rijH = 64;
         int zone = 0, x = left + 8, y = top + 42;
         for (int i = 0; i < l.size(); i++) {
             CompoundTag e = l.getCompoundOrEmpty(i);
             int z = e.getIntOr("zone", 1);
             if (z != zone) {
                 zone = z;
-                x = left + 8 + ((z - 1) % 3) * kolom;
-                y = top + 42 + ((z - 1) / 3) * rijH;
-                g.text(font, Component.translatable("vadsrijk.ambacht.boek.zone", z).withStyle(ChatFormatting.BOLD), x, y, TEKST, false);
+                x = left + 8 + ((z - 1) % kolommen) * kolom;
+                y = top + 42 + ((z - 1) / kolommen) * rijH;
+                g.text(font, (z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")
+                        : Component.translatable("vadsrijk.ambacht.boek.zone", z)).withStyle(ChatFormatting.BOLD), x, y, TEKST, false);
                 y += 12;
             }
             int gev = e.getIntOr("gevonden", 0), tot = e.getIntOr("totaal", 1);
