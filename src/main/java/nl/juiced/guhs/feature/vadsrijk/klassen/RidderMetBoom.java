@@ -202,8 +202,8 @@ public final class RidderMetBoom implements Klasse {
                         Later.na(16, () -> {
                             for (ServerPlayer l : Fx.party(p, 64)) {
                                 if (l == p || l.position().distanceTo(doel) <= 8) {
-                                    Schade.heal(p, l, Spelers.maxVads(l) * 0.15);
-                                    Statussen.geef(l, Status.VAHOEG, 120, 0.2, p);
+                                    Schade.heal(p, l, Spelers.maxVads(l) * Balans.PLOF_HEAL_EXTRA);
+                                    Statussen.geef(l, Status.VAHOEG, Balans.PLOF_VAHOEG, 0.2, p);
                                 }
                             }
                             sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, doel.x, doel.y + 1, doel.z, 40, 3, 0.8, 3, 0.2);

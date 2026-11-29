@@ -67,13 +67,22 @@ public final class Beloningen {
      * Side quests are unchanged.
      */
     public static final double HOOFD_XP_ZONE2 = 0.75, HOOFD_XP_LAAT = 0.5;
+    /** 1.11.1 (balansronde): with the steeper curve zone 4 x1.10, zone 5 x0.65, zone 7 x1.35; zone 6 back to half (user 2026-11-29). */
+    public static final double HOOFD_XP_ZONE4 = 1.10, HOOFD_XP_ZONE5 = 0.65, HOOFD_XP_ZONE7 = 1.35;
 
     public static double xpFactor(Quest q) {
         if (!q.hoofd()) {
             return 1.0;
         }
         int z = nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(q.id());
-        return z == 2 ? HOOFD_XP_ZONE2 : z == 3 || z == 5 ? HOOFD_XP_LAAT : 1.0;
+        return switch (z) {
+            case 2 -> HOOFD_XP_ZONE2;
+            case 3, 6 -> HOOFD_XP_LAAT;
+            case 4 -> HOOFD_XP_ZONE4;
+            case 5 -> HOOFD_XP_ZONE5;
+            case 7 -> HOOFD_XP_ZONE7;
+            default -> 1.0;
+        };
     }
 
     /**

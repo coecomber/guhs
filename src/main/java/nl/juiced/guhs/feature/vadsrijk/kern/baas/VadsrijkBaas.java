@@ -617,8 +617,12 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
 
     /** 1.10.3 (baas-xp): at most this share of a level (of the boss level) for a first kill, and this share for every later kill. */
     public static final double EERSTE_DEEL = 0.5, HERHAAL_DEEL = 0.10;
-    /** 1.11 (user 2026-11-28): the later-kill share of the cave bosses of zones 5-7 and the raid END bosses of zones 6-7. */
-    public static final double HERHAAL_ZWAAR = 0.25;
+    /** 1.11.1 (balansronde): the later-kill share of the raid bosses before the end boss (the end boss: {@link #EERSTE_DEEL}). */
+    public static final double HERHAAL_RAID = 0.20;
+    /** 1.11.1: a LATER kill of the same boss within this time gives no xp (loot and cores as usual); per character, kept on a relog. */
+    public static final long XP_WACHT_MS = 10L * 60 * 1000;
+    /** {@code SpelerData.extra} compound: kill key -> epoch ms of the last kill that gave xp. */
+    public static final String XP_WACHT = "baas_xp";
 
     /** The share of a level a later kill gives. */
     protected double herhaalDeel() {
@@ -635,6 +639,29 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
         long stap = nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l);
         long eersteXp = Math.max(1, Math.min(xp(), Math.round(stap * EERSTE_DEEL)));
         return eerste ? eersteXp : Math.min(eersteXp, Math.max(1, Math.round(stap * herhaalDeel())));
+    }
+
+    /**
+     * 1.11.1 (balansronde; Grauwe Droom had no pause at all): the xp of this kill for one player. A first kill always pays; a later
+     * kill of the SAME boss only when {@link #XP_WACHT_MS} passed since its last kill that paid, else a line says when. Every boss:
+     * field, story, dungeon and raid bosses (the caves' door already waits as long, so it never shows there). Returns the xp given.
+     */
+    public long geefBaasXp(ServerPlayer p, boolean eerste) {
+        long n = baasXp(eerste);
+        if (n <= 0) {
+            return 0;
+        }
+        net.minecraft.nbt.CompoundTag t = Spelers.data(p).extra(XP_WACHT);
+        long nu = System.currentTimeMillis(), rest = t.getLongOr(killSleutel(), 0L) + XP_WACHT_MS - nu;
+        if (!eerste && rest > 0 && rest <= XP_WACHT_MS) {
+            long s = (rest + 999) / 1000;
+            p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("vadsrijk.kern.baas_xp_wacht",
+                    net.minecraft.network.chat.Component.translatable(titelKey()), String.format(java.util.Locale.ROOT, "%d:%02d", s / 60, s % 60))
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+            return 0;
+        }
+        t.putLong(killSleutel(), nu);
+        return Spelers.geefXpVijand(p, n, "baas", mobLevel());
     }
 
     /** T-VFX: the boss's base hit (the bouwdoos multiplies it per attack step). */
@@ -659,7 +686,7 @@ public abstract class VadsrijkBaas extends VadsrijkMob {
                 ontvangers.putIfAbsent(l, false);
             }
         }
-        ontvangers.forEach((p, eerste) -> Spelers.geefXpDoel(p, baasXp(eerste), "baas", mobLevel()));   // 1.10.4: xp brake (also dungeon bosses)
+        ontvangers.forEach(this::geefBaasXp);   // 1.10.4: xp brake (also dungeon bosses); 1.11.1: 10 min between later kills
         gevechtslog(sl);
         for (java.util.UUID id : bijdragen.spelers()) {
             if (!(sl.getEntity(id) instanceof ServerPlayer p) || p.distanceTo(this) > 64) {

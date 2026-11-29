@@ -71,16 +71,19 @@ public class Boorkop extends Z7Baas {
         return true;
     }
 
-    /** 1.11 (user 2026-11-28): the Kopermijn pays like the other cave runs of zones 5-7: half a level, later a quarter. */
+    /** 1.11.1 (balansronde): the Kopermijn run takes twice as long as the other caves: 0.60 of a level, also on later runs. */
+    public static final double DEEL = 0.60;
+
     @Override
     public int xp() {
         int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
-        return (int) Math.max(1, Math.round(nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l) * EERSTE_DEEL));
+        return (int) Math.max(1, Math.round(nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l) * DEEL));
     }
 
+    /** (not capped at half a level: the xp is part of the run) */
     @Override
-    protected double herhaalDeel() {
-        return HERHAAL_ZWAAR;
+    public long baasXp(boolean eerste) {
+        return xp();
     }
 
     @Override

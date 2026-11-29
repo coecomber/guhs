@@ -58,6 +58,17 @@ public final class AmbachtXp {
     public static final long UITGERUST_MAX = 7200, UITGERUST_PER_ACTIE = 7;
     public static final int OFFLINE_FACTOR = 6;
 
+    /**
+     * User 2026-11-29: players had to linger in a zone to get their crafts up; every gathering / crafting action of zones 1-5 gives
+     * 20 % more (a gain factor, not a cheaper curve, so nobody's stored level moves). The bands of zones 1-5 end at {@link #TIER_MIN}[6].
+     */
+    public static final double BOOST_Z15 = 1.2;
+
+    /** The gain factor for an action by someone of this craft level. */
+    public static double boost(int level) {
+        return level < TIER_MIN[6] ? BOOST_Z15 : 1.0;
+    }
+
     private AmbachtXp() {
     }
 

@@ -16,11 +16,20 @@ import nl.juiced.guhs.feature.vadsrijk.kern.loot.BasisTypes;
  */
 public final class Balans {
     // Knuffelridder
+    // 1.11.1 balansronde (XP_BALANS_111.md "klassen"): an ult comes back once per 45 s (Vahoege Plof 20 s) instead of every ~8 s. The
+    // classes lived off their ult for 10 % (Ridder) to 40 % (Jager) of their damage, so the damage ults hit harder (Sterrenschot 4 -> 11,
+    // Meteoorguh 5 -> 14) and Pluizenregen (x1.2), Knuffelpijl (x1.2), Vuurbal (2.8 -> 3) and Drievuur's ball (0.65 -> 1) give a little back: every
+    // spec loses about the same (6-18 %) and the Pluisjager, the lowest, loses no more than the others.
     public static final double KUSSENKLAP = 1.5, STORMSPRONG = 1.3, VAHOEGE_PLOF = 3;
+    /** Vahoege Plof: the group's heal (share of max Vads; with Reuzenkussen twice) and the stun in ticks. */
+    public static final double PLOF_HEAL = 0.27, PLOF_HEAL_EXTRA = 0.25;
+    public static final int PLOF_VERDOOFD = 80, PLOF_VAHOEG = 160;
     // Pluisjager
-    public static final double PLUIZENREGEN = 0.6, KNUFFELPIJL = 2.0, STERRENSCHOT = 4, SALVO = 0.7, PLAKBOM = 0.8;
+    public static final double PLUIZENREGEN = 0.72, KNUFFELPIJL = 2.4, STERRENSCHOT = 11, SALVO = 0.7, PLAKBOM = 0.8;
     // Vadsmagier
-    public static final double VUURBAL = 2.8, GLITTERBLINK = 1.2, METEOOR = 5;
+    public static final double VUURBAL = 3.0, GLITTERBLINK = 1.2, METEOOR = 14;
+    /** Drievuur: a ball's share of the Vuurbal, and (1.11.1) what the 2nd and 3rd ball of one cast still do to the SAME target. */
+    public static final double DRIEVUUR = 1.0, DRIEVUUR_ZELFDE = 0.35;
     public static final int VUURBAL_CD = 90;
 
     private Balans() {

@@ -103,10 +103,10 @@ public class VadsrijkAmbachtGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         AmbachtData.reset(p);
         long g = AmbachtData.geefXp(p, Ambacht.VERZAMELEN, 100, true);
-        helper.assertTrue(g == 100 && AmbachtData.xp(p, Ambacht.VERZAMELEN) == 100, "plain xp " + g);
+        helper.assertTrue(g == 120 && AmbachtData.xp(p, Ambacht.VERZAMELEN) == 120, "xp with the zone 1-5 boost " + g);
         AmbachtData.zetUitgerust(p, 70);
         g = AmbachtData.geefXp(p, Ambacht.VERZAMELEN, 100, true);
-        helper.assertTrue(g == 200 && AmbachtData.uitgerust(p) == 63, "rested doubles and uses 7 s: " + g + " / " + AmbachtData.uitgerust(p));
+        helper.assertTrue(g == 240 && AmbachtData.uitgerust(p) == 63, "rested doubles and uses 7 s: " + g + " / " + AmbachtData.uitgerust(p));
         // offline: 1 s rest per 6 s away, capped at 2 h
         var oud = AmbachtData.KLOK;
         try {

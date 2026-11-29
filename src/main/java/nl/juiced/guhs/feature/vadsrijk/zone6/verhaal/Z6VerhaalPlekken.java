@@ -59,7 +59,9 @@ public final class Z6VerhaalPlekken {
     }
 
     // ---- the zone box (ZONE6_PLAN 1.1; u-z6wereld may add VadsrijkZones.Zone.Z6 with the same box) -------------------------------
-    public static final int MIN_X = 3280, MAX_X = 4180, MIN_Z = -1060, MAX_Z = -460;
+    // (2026-11-29, live: the Zeemond pier (x 3272) lay outside, so Sterrenkijkersexamen's fourth star puzzle never opened: 3280 -> 3264,
+    // the west edge of the map tiles (VadsrijkZones.Z6))
+    public static final int MIN_X = 3264, MAX_X = 4180, MIN_Z = -1060, MAX_Z = -460;
 
     /** Is this point in the Zijdeland (zone 6)? Any height (the land is on the ground; Hoogvads is west of x 3200). */
     public static boolean zone6(double x, double y, double z) {

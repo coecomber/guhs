@@ -37,10 +37,23 @@ GIDS_ZONE = {"rijdieren": 3}   # W-SITE: guide topics without a zN_ prefix that 
 
 def znr(z):
     """W-SITE: 'zone4' -> 4 (None -> 1)."""
-    try:
-        return int(str(z or "zone1").replace("zone", "") or 1)
-    except ValueError:
-        return 1
+    m = re.match(r"(?:zone)?(\d+)", str(z or ""))   # (115-kaart: "zone6_niemandsland" = 6; it used to count as zone 1)
+    return int(m[1]) if m else 1
+
+
+def zwaartepunt(ring):
+    """The middle of an outline ring ([[x, z], ...]), kept inside its own land: the widest stretch near the centroid's row."""
+    n, a, cx, cz = len(ring), 0.0, 0.0, 0.0
+    for i in range(n):
+        (x0, z0), (x1, z1) = ring[i], ring[(i + 1) % n]
+        k = x0 * z1 - x1 * z0
+        a, cx, cz = a + k, cx + (x0 + x1) * k, cz + (z0 + z1) * k
+    cx, cz = cx / (3 * a), cz / (3 * a)
+    xs = sorted(x0 + (cz - z0) * (x1 - x0) / (z1 - z0) for (x0, z0), (x1, z1) in zip(ring, ring[1:] + ring[:1]) if (z0 > cz) != (z1 > cz))
+    if len(xs) > 1 and not any(p <= cx <= q for p, q in zip(xs[::2], xs[1::2])):
+        p, q = max(zip(xs[::2], xs[1::2]), key=lambda t: t[1] - t[0])
+        cx = (p + q) / 2
+    return [round(cx), round(cz)]
 
 
 def komma(delen):
@@ -500,7 +513,13 @@ class Bouwer:
             if ring:
                 b = ring["doos"]
                 mid = [(b[0] + b[2]) / 2, b[1] - 90]
-            zones.append(dict(id=z["id"], nr=z["nr"], naam=z["naam"], lv=z["lv"], mid=mid))
+            omtrek = (self.kaart or {}).get("omtrek", {}).get(z["id"])   # 115-kaart: the real outline (zone 6/7)
+            if omtrek:
+                mid = zwaartepunt(omtrek[0])
+            zones.append(dict(id=z["id"], nr=z["nr"], naam=z["naam"], lv=z["lv"], mid=mid, omtrek=omtrek))
+        nl_ = (self.kaart or {}).get("omtrek", {}).get("niemandsland")
+        if nl_:   # 115-kaart: no-man's-land is not a zone, but it has its own outline and name on the map (spoiler step: the continent)
+            zones.append(dict(id="niemandsland", nr=6, naam="Het Niemandsland", lv=None, mid=zwaartepunt(nl_[0]), omtrek=nl_))
         steden = []
         for g in d["gebieden"]:
             if g["stad"] and not g["id"].endswith("_dok"):
@@ -519,7 +538,18 @@ class Bouwer:
             e["quests"].append(dict(titel=q["titel"], url=f"quests/{slug(q['id'])}.html"))
         routes = d["routes"]   # U-SITE: bron.py gives each stop's zone (za/zb)
         ringen = {z["ring"] for z in d["zones"]}
-        kaart = dict(kaart=self.kaart or dict(x0=-700, z0=-3100, x1=3000, z1=1200), gebieden=[dict(g, laag=g.get("laag"), ring=g["id"] in ringen) for g in d["gebieden"]],
+        omtrek = (self.kaart or {}).get("omtrek", {})
+        frame = {k: v for k, v in (self.kaart or dict(x0=-700, z0=-3100, x1=3000, z1=1200)).items() if k in ("x0", "z0", "x1", "z1", "zicht", "mist")}
+        # 115-kaart: never a marker in what the map hides (the nevel, the closed paradise)
+        from . import nevel
+        nv = nevel.Nevel(self.root)
+        d = dict(d, punten=[p for p in d["punten"] if not nv.verborgen(p["pos"], self.open_zones)],
+                 geheimen_lijst=[g for g in d.get("geheimen_lijst", []) if not nv.verborgen(g["pos"], self.open_zones)])
+        bazen = [b for b in bazen if not nv.verborgen(b["pos"], self.open_zones)]
+        steden = [s for s in steden if not nv.verborgen(s["pos"], self.open_zones)]
+        qg = {k: q for k, q in qg.items() if not nv.verborgen(q["pos"], self.open_zones)}
+        kaart = dict(kaart=frame, gebieden=[dict(g, laag=g.get("laag"), ring=g["id"] in ringen, **({"omtrek": omtrek[g["id"]], "mid": zwaartepunt(omtrek[g["id"]][0])} if g["id"] in omtrek else {}))
+                                            for g in d["gebieden"]],
                      zones=zones, zonekleur={z["id"]: z["kleur"] for z in d["zones"]}, steden=steden, punten=d["punten"], bazen=bazen,
                      questgevers=list(qg.values()), routes=routes, geheimen=d["geheimen"],
                      # U-SITE round 3: the secrets layer (off by default, not searchable)
@@ -585,6 +615,7 @@ class Bouwer:
         if self.open_zones < 6:   # X-SITE: one card for every zone that is not published yet
             from .poort import teaser
             zk += teaser(t)
+        zeven_en, zeven_nl = ("seven", "zeven") if self.open_zones >= 7 else ("six", "zes")
         snel = [("gids.html", "New here? The guide", "Nieuw? De gids", "Your first hour, step by step.", "Je eerste uur, stap voor stap."),
                 ("kaart.html", "The world map", "De wereldkaart", "Zones, levels, campfires, bosses, airships.", "Zones, levels, kampvuren, bazen, luchtschepen."),
                 ("quests/index.html", "Quests", "Quests", "Every quest with a walkthrough (spoiler button).", "Elke quest met een walkthrough (spoilerknop)."),
@@ -597,8 +628,8 @@ class Bouwer:
 <section class="vr-hero">
 <img class="kop" src="img/titel.webp" alt="Het Vadsrijk" width="1024" height="256">
 <h1>{t("The Vadsrijk", "Het Vadsrijk")}</h1>
-{p("The RPG dimension of Guhs: six zones, three classes, a raid, coloured loot, bosses with real mechanics, an airship and a whole lot of grumpy creatures that only need a cuddle. Everything below comes straight from the game.",
-   "De RPG-dimensie van Guhs: zes zones, drie klassen, een raid, buit met kleurtjes, bazen met echte mechanics, een luchtschip en heel veel chagrijnige wezens die alleen een knuffel nodig hebben. Alles hieronder komt rechtstreeks uit het spel.") if self.open_zones >= 6 else
+{p("The RPG dimension of Guhs: " + zeven_en + " zones, three classes, a raid, coloured loot, bosses with real mechanics, an airship and a whole lot of grumpy creatures that only need a cuddle. Everything below comes straight from the game.",
+   "De RPG-dimensie van Guhs: " + zeven_nl + " zones, drie klassen, een raid, buit met kleurtjes, bazen met echte mechanics, een luchtschip en heel veel chagrijnige wezens die alleen een knuffel nodig hebben. Alles hieronder komt rechtstreeks uit het spel.") if self.open_zones >= 6 else
   p("The RPG dimension of Guhs: three classes, coloured loot, bosses with real mechanics and a whole lot of grumpy creatures that only need a cuddle. Everything below comes straight from the game.",
     "De RPG-dimensie van Guhs: drie klassen, buit met kleurtjes, bazen met echte mechanics en heel veel chagrijnige wezens die alleen een knuffel nodig hebben. Alles hieronder komt rechtstreeks uit het spel.")}
 <div class="knoppen"><a class="knop" href="gids.html">{t("Start here", "Begin hier")}</a><a class="knop licht" href="kaart.html">{t("World map", "Wereldkaart")}</a><a class="knop licht" href="https://guhs.nl/">{t("Play on the server", "Speel op de server")}</a></div>

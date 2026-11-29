@@ -124,6 +124,7 @@ public final class SpelerData implements ValueIOSerializable {
         xp.forEach(x::putLong);
         out.store("xp", CompoundTag.CODEC, x);
         out.putLong("gxp", generiekXp);
+        out.putInt("xpcurve", XpCurve.VERSIE);   // 1.11.1: these totals are on the new curve
         out.putDouble("vads", vads);
         out.putDouble("energie", energie);
         out.putDouble("ult", ultLading);
@@ -199,5 +200,6 @@ public final class SpelerData implements ValueIOSerializable {
         for (String k : e.keySet()) {
             e.getCompound(k).ifPresent(t -> extra.put(k, t));
         }
+        XpCurve.migreer(this, in.getIntOr("xpcurve", 0));   // 1.11.1: an older save: the same level and bar on the new curve
     }
 }

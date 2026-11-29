@@ -185,9 +185,10 @@ tr.kan-niet td{color:var(--muted)}
 /* map */
 .kaart-pagina .vr-shell{max-width:none;padding:0}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#kaart{height:calc(100vh - 112px);min-height:420px;background:#0d1620}
+#kaart{height:calc(100vh - 112px);min-height:420px;background:#1f488e}
 .leaflet-container{font:14px var(--body)}
 .leaflet-tile{image-rendering:pixelated}
+.leaflet-container img.leaflet-tile{mix-blend-mode:normal!important}
 .kaart-paneel{position:absolute;z-index:500;top:10px;left:56px;right:10px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
 .kaart-paneel>*{pointer-events:auto}
 .kaart-zoek{position:relative;flex:0 1 320px}
@@ -203,6 +204,7 @@ tr.kan-niet td{color:var(--muted)}
 .vr-label{background:transparent;border:0;box-shadow:none;color:#fff;font:700 13px var(--body);text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap}
 .vr-label.zone{font:700 20px var(--display);letter-spacing:.05em;text-transform:uppercase;opacity:.92}
 .vr-label.gebied{font:600 14px var(--body);opacity:.95}
+.vr-label .mid{display:inline-block;transform:translate(-50%,-50%)}
 .vr-label .lvr{display:block;font:700 11px var(--mono);color:#ffd98a;text-align:center}
 .vr-pin{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff;color:#fff;
   font:800 12px/1 var(--body);box-shadow:0 1px 4px rgba(0,0,0,.6)}
@@ -216,6 +218,7 @@ table.data td.num{white-space:nowrap}
 .vr-pin.kerker{background:#3d3d3d}.raidfotos{display:flex;flex-wrap:wrap;gap:8px}.raidfotos img{flex:1 1 160px;max-width:100%}
 .vr-pin.geheim{background:#e0559a;border:2px dashed #fff}.vr-pin.raid{background:#6b2fa8;width:28px;height:28px}.vr-pin.baas{background:#b0182c;width:26px;height:26px}.vr-pin.quest{background:#e0a800;color:#2a1a00}
 .vr-pin.questzij{background:#f2d36b;color:#2a1a00}.vr-pin.stad{background:#fff;color:#2a1830;border-color:#2a1830}.vr-pin.gondel,.vr-pin.lift{background:#55708a}
+.vr-pin.plek{background:#6f8f3a}
 .vr-pin.karavaan{background:#8a5a2b;width:28px;height:28px}
 .leaflet-popup-content{font:14px/1.45 var(--body)}
 .leaflet-popup-content h4{margin:0 0 4px;font:600 16px var(--display)}
@@ -451,18 +454,24 @@ LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
 KAART_JS = r"""
 (function(){
   var D=window.VR_KAART, K=D.kaart, el=document.getElementById('kaart');
-  var map=L.map(el,{crs:L.CRS.Simple,minZoom:-4,maxZoom:3,zoomSnap:0.5,attributionControl:false,preferCanvas:false});
+  var map=L.map(el,{crs:L.CRS.Simple,minZoom:-4.5,maxZoom:3,zoomSnap:0.5,attributionControl:false,preferCanvas:false});
   function ll(x,z){return L.latLng(-z,x);}
   var b=L.latLngBounds(ll(K.x0,K.z1),ll(K.x1,K.z0));
-  map.fitBounds(b);map.setMaxBounds(b.pad(0.35));
-  L.tileLayer(VR.root+'kaart/tegels/{z}/{x}/{y}.webp',{minZoom:-4,maxZoom:3,minNativeZoom:-4,maxNativeZoom:0,tileSize:256,noWrap:true,bounds:b,
-    errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}).addTo(map);
+  // 115-kaart: the first view is the part you can see; the frame also holds the mist over the closed part of the mainland
+  var zt=K.zicht?L.latLngBounds(ll(K.zicht[0],K.zicht[3]),ll(K.zicht[2],K.zicht[1])):b;
+  map.fitBounds(zt);map.setMaxBounds(b.pad(0.35));
+  if(K.mist){map.createPane('mist').style.zIndex=150;map.getPane('mist').style.pointerEvents='none';
+    L.imageOverlay(VR.root+'kaart/mist.webp',L.latLngBounds(ll(K.mist[0],K.mist[3]),ll(K.mist[2],K.mist[1])),{pane:'mist',interactive:false}).addTo(map);}
+  L.tileLayer(VR.root+'kaart/tegels/{z}/{x}/{y}.webp',{minZoom:-5,maxZoom:3,minNativeZoom:-4,maxNativeZoom:0,tileSize:256,noWrap:true,bounds:b,
+    errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='})
+    .on('tileloadstart',function(e){e.tile.style.width=e.tile.style.height='256.6px';}).addTo(map);   // (no hairlines between the tiles at half zooms)
   function T(en,nl){return VR.t(en,nl);}
-  function zoneNr(z){return +String(z||'zone1').replace('zone','');}
+  function zoneNr(z){return parseInt(String(z||'zone1').replace('zone',''),10)||1;}   // ("zone6_niemandsland" = 6)
+  function veelhoek(ringen,stijl){return L.polygon(ringen.map(function(r){return [r.map(function(p){return ll(p[0],p[1]);})];}),stijl);}
   var lagen={},alle=[];
   function laag(id,en,nl,aan){var g=L.layerGroup();lagen[id]={g:g,en:en,nl:nl};if(aan)g.addTo(map);return g;}
   var Lzones=laag('zones','Zones and areas','Zones en gebieden',true),Lst=laag('steden','Towns','Steden',true),Lvuur=laag('kampvuur','Campfires','Kampvuren',true),
-    Luit=laag('uitkijk','Viewpoints','Uitkijkpunten',true),Lreis=laag('reizen','Airships, portals, lifts','Luchtschepen, portalen, liften',true),
+    Luit=laag('uitkijk','Viewpoints','Uitkijkpunten',true),Lplek=laag('plekjes','Sights','Plekjes',true),Lreis=laag('reizen','Airships, portals, lifts','Luchtschepen, portalen, liften',true),
     Lbaas=laag('bazen','Bosses','Bazen',true),Lquest=laag('quests','Quest givers','Questgevers',false),Lkar=laag('karavaan','Caravan (live)','Karavaan (live)',true),
     Lspel=laag('spelers','Show players (live)','Spelers tonen (live)',true),
     Lgeheim=laag('geheimen','Show secrets (spoilers!)','Geheimen tonen (spoilers!)',false);
@@ -474,21 +483,24 @@ KAART_JS = r"""
   function pin(soort,teken,x,z,titel,html,zone,id){var m=L.marker(ll(x,z),{icon:L.divIcon({className:'',html:'<span class="vr-pin '+soort+'">'+teken+'</span>',iconSize:[22,22],iconAnchor:[11,11]}),title:titel,keyboard:true});
     m.bindPopup('<h4>'+VR.esc(titel)+'</h4>'+(html||'')+'<div class="muted" style="font:12px var(--mono)">x '+x+' &middot; z '+z+'</div>');m._vrZone=zoneNr(zone);m._vrId=id;alle.push({id:id,naam:titel,m:m,zone:m._vrZone,soort:soort});return m;}
   // areas: outlines + level labels
+  D.zones.forEach(function(z){if(!z.omtrek)return;var v=veelhoek(z.omtrek,{color:D.zonekleur[z.id]||'#efe6cf',weight:z.lv?3:2,opacity:z.lv?.95:.8,fill:false,dashArray:z.lv?null:'3 7',interactive:false});v._vrZone=z.nr;v.addTo(Lzones);});
   var rond={};
   D.gebieden.forEach(function(g){if(g.id==='ring'||/_ring$/.test(g.id)||g.ring)return;var zn=zoneNr(g.zone),kleur=D.zonekleur[g.zone]||'#fff',vorm;
     if(g.laag&&g.laag.r_max){if(g.laag.r_max>500)return;vorm=L.circle(ll(g.laag.cx,g.laag.cz),{radius:g.laag.r_max,color:kleur,weight:1,opacity:.7,fill:false,dashArray:'4 8'});}
+    else if(g.omtrek){vorm=veelhoek(g.omtrek,{color:kleur,weight:1.5,fillOpacity:0.04,dashArray:g.stad?null:'6 6'});}
     else{vorm=L.rectangle(L.latLngBounds(ll(g.doos[0],g.doos[3]),ll(g.doos[2],g.doos[1])),{color:kleur,weight:1.5,fillOpacity:0.04,dashArray:g.stad?null:'6 6'});}
     vorm._vrZone=zn;vorm.addTo(Lzones);
     var c;if(g.laag&&g.laag.r_max){var key=g.laag.cx+','+g.laag.cz;rond[key]=(rond[key]||0)+1;var a=(-120+rond[key]*47)*Math.PI/180,rr=g.laag.r_min?(g.laag.r_min+g.laag.r_max)/2:g.laag.r_max*(rond[key]>1?0.75:0.35);
-      c=[g.laag.cx+rr*Math.cos(a),g.laag.cz+rr*Math.sin(a)];}else{c=[(g.doos[0]+g.doos[2])/2,(g.doos[1]+g.doos[3])/2];}
-    var lab=L.marker(ll(c[0],c[1]),{icon:L.divIcon({className:'vr-label gebied',html:VR.esc(g.naam)+'<span class="lvr">lv '+g.lv[0]+'-'+g.lv[1]+'</span>',iconSize:null}),interactive:false});lab._vrZone=zn;lab._vrMin=-1.5;lab.addTo(Lzones);
+      c=[g.laag.cx+rr*Math.cos(a),g.laag.cz+rr*Math.sin(a)];}else if(g.mid){c=g.mid;}else{c=[(g.doos[0]+g.doos[2])/2,(g.doos[1]+g.doos[3])/2];}
+    var lab=L.marker(ll(c[0],c[1]),{icon:L.divIcon({className:'vr-label gebied',html:'<span class="mid">'+VR.esc(g.naam)+'<span class="lvr">lv '+g.lv[0]+'-'+g.lv[1]+'</span></span>',iconSize:null}),interactive:false});lab._vrZone=zn;lab._vrMin=-1.5;lab.addTo(Lzones);
     var n=D.geheimen[g.id];if(n){vorm.bindTooltip(VR.esc(g.naam)+': '+T('there are '+n+' secrets here','er liggen hier '+n+' geheimen'),{sticky:true});}
     alle.push({id:g.id,naam:g.naam,m:lab,zone:zn,soort:'gebied',ll:ll(c[0],c[1])});});
-  D.zones.forEach(function(z){if(!z.mid)return;var lab=L.marker(ll(z.mid[0],z.mid[1]),{icon:L.divIcon({className:'vr-label zone',html:VR.esc(z.naam)+'<span class="lvr">lv '+z.lv[0]+'-'+z.lv[1]+'</span>',iconSize:null}),interactive:false});lab._vrZone=z.nr;lab._vrMax=-2;lab.addTo(Lzones);});
+  D.zones.forEach(function(z){if(!z.mid)return;var lab=L.marker(ll(z.mid[0],z.mid[1]),{icon:L.divIcon({className:'vr-label zone',html:'<span class="mid">'+VR.esc(z.naam)+(z.lv?'<span class="lvr">lv '+z.lv[0]+'-'+z.lv[1]+'</span>':'')+'</span>',iconSize:null}),interactive:false});lab._vrZone=z.nr;lab._vrMax=-2;lab.addTo(Lzones);
+    if(z.omtrek)alle.push({id:z.id,naam:z.naam,m:lab,zone:z.nr,soort:'zone',ll:ll(z.mid[0],z.mid[1])});});
   D.steden.forEach(function(s){pin('stad','&#9873;',s.pos[0],s.pos[2],s.naam,'<a href="'+VR.root+s.url+'">'+T('Zone page','Zonepagina')+'</a>',s.zone,s.id).addTo(Lst);});
-  var tekens={kampvuur:'&#128293;',uitkijk:'&#128065;',luchtschip:'&#9992;',portaal:'&#10022;',kerker:'&#9876;',raid:'&#9733;',gondel:'&#8597;',lift:'&#8597;'};
-  D.punten.forEach(function(p){var L2=p.soort==='kampvuur'?Lvuur:p.soort==='uitkijk'?Luit:(p.soort==='kerker'||p.soort==='raid')?Lbaas:Lreis;
-    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,'',p.zone,p.id);m._vrMin=(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid')m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
+  var tekens={kampvuur:'&#128293;',uitkijk:'&#128065;',luchtschip:'&#9992;',portaal:'&#10022;',kerker:'&#9876;',raid:'&#9733;',gondel:'&#8597;',lift:'&#8597;',plek:'&#10047;'};
+  D.punten.forEach(function(p){var L2=p.soort==='kampvuur'?Lvuur:p.soort==='uitkijk'?Luit:p.soort==='plek'?Lplek:(p.soort==='kerker'||p.soort==='raid')?Lbaas:Lreis;
+    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,'',p.zone,p.id);m._vrMin=(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid'&&zoneNr(p.zone)===6)m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
   D.bazen.forEach(function(b){if(!b.pos)return;var m=pin('baas','&#9760;',b.pos[0],b.pos[2],b.naam,'<span class="badge lv">'+VR.esc(b.soort)+'</span> '+T('Respawn ','Komt terug na ')+VR.duur(b.respawn_s)+
     '<div data-baas="'+b.arena+'"></div><a href="'+VR.root+b.url+'">'+T('Boss page','Bazenpagina')+'</a>',b.zone,'baas-'+b.id);m._vrMin=-2;m.addTo(Lbaas);});
   D.questgevers.forEach(function(q){var m=pin(q.hoofd?'quest':'questzij',q.hoofd?'!':'?',q.pos[0],q.pos[2],q.naam,q.quests.map(function(x){return '<a href="'+VR.root+x.url+'">'+VR.esc(x.titel)+'</a>';}).join('<br>'),q.zone,'npc-'+q.id);m._vrMin=-0.5;m.addTo(Lquest);});
@@ -499,13 +511,13 @@ KAART_JS = r"""
   // spoiler switch: hide everything of zones > X
   function zoneFilter(){var z=VR.zone(),zm=map.getZoom();Object.keys(lagen).forEach(function(k){lagen[k].g.eachLayer(function(l){var e=l.getElement&&l.getElement();
     var weg=(l._vrZone||1)>z||(l._vrMin!=null&&zm<l._vrMin)||(l._vrMax!=null&&zm>l._vrMax);
-    if(l.setStyle){l.setStyle({opacity:weg?0:1,fillOpacity:weg?0:(l.options.fillOpacity||0)});} if(e)e.style.display=weg?'none':'';});});}
+    if(l.setStyle){if(!l._vrO)l._vrO=[l.options.opacity,l.options.fillOpacity];l.setStyle({opacity:weg?0:l._vrO[0],fillOpacity:weg?0:l._vrO[1]});} if(e)e.style.display=weg?'none':'';});});}
   map.on('zoomend overlayadd',zoneFilter);document.addEventListener('vr-zone',zoneFilter);setTimeout(zoneFilter,50);
   // coordinates
   var co=document.getElementById('coords');map.on('mousemove',function(e){co.textContent='x '+Math.round(e.latlng.lng)+'  z '+Math.round(-e.latlng.lat);});
   // search + deep link
   var inp=document.getElementById('kzoek'),res=document.getElementById('kres'),sel=-1,hits=[];
-  function ga(h){var p=h.m.getLatLng?h.m.getLatLng():h.ll;map.setView(p,Math.max(map.getZoom(),0));if(h.m.openPopup&&h.soort!=='gebied')h.m.openPopup();history.replaceState(null,'','#'+h.id);res.classList.remove('open');}
+  function ga(h){var p=h.m.getLatLng?h.m.getLatLng():h.ll;map.setView(p,Math.max(map.getZoom(),h.soort==='zone'?-1.5:0));if(h.m.openPopup&&h.soort!=='gebied'&&h.soort!=='zone')h.m.openPopup();history.replaceState(null,'','#'+h.id);res.classList.remove('open');}
   function zoek(){var q=inp.value.toLowerCase().trim();sel=-1;if(!q){res.classList.remove('open');return;}
     hits=alle.filter(function(h){return h.zone<=VR.zone()&&h.naam.toLowerCase().indexOf(q)>=0;}).slice(0,20);
     res.innerHTML=hits.map(function(h,i){return '<a href="#'+h.id+'" data-i="'+i+'">'+VR.esc(h.naam)+' <small>'+h.soort+'</small></a>';}).join('')||'<a>'+T('Nothing found','Niks gevonden')+'</a>';res.classList.add('open');}

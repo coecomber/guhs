@@ -3,6 +3,15 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.11.1 — Minecraft 26.1.2
+
+- **Balance round (owner, XP_BALANS_111.md):** new xp curve from lv 40 (doubles every 16 levels) with a one-time conversion of every stored total (`XpCurve`, level and bar stay, old totals kept in `extra.xp_oud`; an older jar reads inflated levels, so keep a players/data backup); steeper xp brake for creatures, bosses and caves (`Spelers.xpRemVijand`); cave and raid repeat shares; a defeated boss gives xp at most once per 10 minutes; xp bank +50 % (was +100 %); main-quest xp z4 1.10 / z5 .65 / z6 .5 / z7 1.35.
+- **Creatures:** HP of zones 3-7 +3 % per level above 30; cave packs and elites x1.5, cave bosses of zones 2-3 x2.
+- **Classes:** ult at most once per 45 s (Vahoege Plof 20 s) and stronger, cooldown reduction cap 50 -> 35 %, Drievuur 100/35/35 on one target, per-class compensation.
+- **Ambacht:** 20 % more xp per action below craft level 48.
+- **Zone 6:** the fourth star puzzle of Sterrenkijkersexamen (Zeemond pier) can open again (it lay outside the story box).
+- Title "Nerd" for 100 % of the continent; Slakkie and Wolkwalkalfje in the Verkenningsboek; zone 7 bosses on the wiki; a new world map with the Grauwe nevel as mask.
+
 ## 1.11.0 — Minecraft 26.1.2
 
 - **Het Vadsrijk grows a continent:** zone 6 Het Zijdeland (main line shortened) and zone 7 Vadswatt (town, quests, 14 enemy kinds, field bosses, the Kopermijn run, Het Hart van de Centrale, the raid De Wijstoren, 4 mounts, 8 pets), no-man's-land between them, the Grauwe nevel around the open part; the Piep Paradijs stays closed (`GrauweNevel.PARADIJS_OPEN`).

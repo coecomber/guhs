@@ -50,7 +50,7 @@ public final class KlasseBalans {
     public static final List<String> ALGEMEEN_SLEUTELS = List.of("xp_schaal_generiek", "xp_schaal_klasse");
     /** g-int: g-balans' kern {@code Balans} section in the same file ({@code [mobs] schade}, default 1.3). */
     public static final String MOBS = "mobs";
-    public static final List<String> MOBS_SLEUTELS = List.of("schade", "leven", "versie");
+    public static final List<String> MOBS_SLEUTELS = List.of("schade", "leven", "leven_hoog", "versie");
     /**
      * 1101-balans: the version of the defaults in {@code [mobs]}. A file without {@code versie} (or a lower one) was written by an
      * older release: on load, every key still at that release's default moves to the new default (a value an op changed by hand
@@ -59,9 +59,9 @@ public final class KlasseBalans {
      * 4 = 1.10.3 ({@code [bazen] leven} 1.25 -> 1.9), 5 = 1.10.3 schade-audit ({@code [bazen] leven} 1.9 -> 3.4; the new
      * section {@code [gevecht]} needs no migration: it starts at its defaults), 6 = 1.10.18 ({@code [bazen] leven} 3.4 -> 3.74,
      * {@code [bazen] schade} 1.2 -> 1.4), 7 = balans-bazen (new keys {@code [bazen] leven_vanaf_zone4} 5.0 / {@code enrage_vanaf_zone4}
-     * 2.0 and {@code [gevecht] ster_schade} 0.25: nothing to move, the bump only writes the new keys into the file).
+     * 2.0 and {@code [gevecht] ster_schade} 0.25: nothing to move, the bump only writes the new keys into the file), 8 = 1.11.1 (the new key {@code [mobs] leven_hoog} 0.03).
      */
-    public static final int MOBS_VERSIE = 7;
+    public static final int MOBS_VERSIE = 8;
     /** 1102-balans: bosses + boss helpers ({@code [bazen] leven} x1.25 max Vads, {@code [bazen] schade} x1.2 final damage of bosses). */
     public static final String BAZEN = "bazen";
     public static final List<String> BAZEN_SLEUTELS = List.of("leven", "schade", "leven_vanaf_zone4", "enrage_vanaf_zone4");
@@ -122,6 +122,7 @@ public final class KlasseBalans {
             case "groei_sprong" -> nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort.GROEI_SPRONG;
             case "schade" -> MOBS.equals(klasse) ? nl.juiced.guhs.feature.vadsrijk.kern.Balans.MOB_SCHADE_STANDAARD : 1.0;
             case "leven" -> nl.juiced.guhs.feature.vadsrijk.kern.Balans.MOB_LEVEN_STANDAARD;   // 1101-balans
+            case "leven_hoog" -> nl.juiced.guhs.feature.vadsrijk.kern.Balans.MOB_LEVEN_HOOG_STANDAARD;   // 1.11.1
             case "versie" -> MOBS_VERSIE;
             default -> 1.0;
         };
@@ -187,6 +188,7 @@ public final class KlasseBalans {
         Levels.SCHAAL_KLASSE = Math.max(0.05, get(ALGEMEEN, "xp_schaal_klasse"));
         nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetMobSchade(get(MOBS, "schade"));
         nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetMobLeven(get(MOBS, "leven"));   // 1101-balans
+        nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetMobLevenHoog(get(MOBS, "leven_hoog"));   // 1.11.1
         nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetBazenLeven(get(BAZEN, "leven"));   // 1102-balans
         nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetBazenSchade(get(BAZEN, "schade"));
         nl.juiced.guhs.feature.vadsrijk.kern.Balans.zetGevecht(get(GEVECHT, "hoofd_rendement"), get(GEVECHT, "kritiekschade_rendement"),
@@ -348,6 +350,9 @@ public final class KlasseBalans {
             l.add("[bazen] leven_vanaf_zone4=" + get(BAZEN, "leven_vanaf_zone4") + " enrage_vanaf_zone4=" + get(BAZEN, "enrage_vanaf_zone4")
                     + ", [gevecht] ster_schade=" + get(GEVECHT, "ster_schade"));
         }
+        if (versie < 8) {   // 1.11.1: only a new key
+            l.add("[mobs] leven_hoog=" + get(MOBS, "leven_hoog"));
+        }
         m.put("versie", (double) MOBS_VERSIE);
         return "migratie [mobs] versie " + versie + " -> " + MOBS_VERSIE + ": " + String.join(", ", l);
     }
@@ -374,6 +379,7 @@ public final class KlasseBalans {
         b.append("# vads_per_klasselevel = extra max Vads per klasseniveau boven 1.\n");
         b.append("# [mobs] schade = vermenigvuldiger op de klappen van gewone wezens en elites (geen bazen); 2.028 = +102,8 %.\n");
         b.append("# [mobs] leven = vermenigvuldiger op de max Vads van gewone wezens en elites (geen bazen); 1.75 = +75 %.\n");
+        b.append("# [mobs] leven_hoog = extra max Vads van wezens en elites in zone 3-7 per level boven 30 (0.03 = +3 % per level; geen bazen).\n");   // 1.11.1
         b.append("# [mobs] versie = niet aanpassen (de mod zet hiermee oude standaardwaarden om bij een update).\n");
         b.append("# [bazen] leven = vermenigvuldiger op de max Vads van alle bazen en baas-hulpjes (kerker-, zone- en raidbazen); 3.4 = +240 %.\n");   // 1102-balans
         b.append("# [bazen] schade = vermenigvuldiger op de eindschade van bazen (na Verdediging); 1.2 = +20 %. Hulpjes slaan via [mobs] schade.\n");

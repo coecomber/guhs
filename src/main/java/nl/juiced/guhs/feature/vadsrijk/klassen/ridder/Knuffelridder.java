@@ -47,8 +47,8 @@ import nl.juiced.guhs.storage.Nbt;
  *   <li>R Kussenklap: a swing in a cone in front (110 degrees, 4.5 blocks), 1.6x weapon damage, big knockback.</li>
  *   <li>V Stormsprong: a leap to the target under the crosshair (or 8 blocks forward); the landing is a shockwave (3.5 blocks, 1.3x).</li>
  *   <li>G Knuffelschild: 3 s: hits on you do 20 %, half of each hit bounces back, every mob within 10 blocks turns to you.</li>
- *   <li>Z Vahoege Plof (ult, charges by dealing damage): a giant pillow falls from the sky on the target: 3x damage + stunned
- *   3 s within 6 blocks, and the party within 8 blocks heals 15 % of their Vads.</li>
+ *   <li>Z Vahoege Plof (ult, charges by dealing damage, at most once per 20 s): a giant pillow falls from the sky on the target:
+ *   3x damage + stunned 4 s within 6 blocks, and the party within 8 blocks heals 27 % of their Vads.</li>
  * </ul>
  * Placeholder FX: particles, vanilla sounds and a falling pink wool block display.
  */
@@ -282,7 +282,7 @@ public final class Knuffelridder implements Klasse {
 
         @Override
         public int cooldownTicks() {
-            return 200;
+            return nl.juiced.guhs.feature.vadsrijk.kern.Vaardigheden.ULT_STEUN_TICKS;
         }
 
         @Override
@@ -402,13 +402,13 @@ public final class Knuffelridder implements Klasse {
                 Schade.doe(new Schade.Klap(p, e, k.schade(), Element.ROZE, Schade.Soort.MELEE, true, "vahoege_plof"));
             }
             if (!(e instanceof VadsrijkMob m) || !m.geplofd()) {
-                Statussen.geef(e, Status.VERDOOFD, 60, 1, p);
+                Statussen.geef(e, Status.VERDOOFD, nl.juiced.guhs.feature.vadsrijk.klassen.Balans.PLOF_VERDOOFD, 1, p);
             }
         }
         if (p != null) {
             for (ServerPlayer l : Partijen.ledenInBuurt(p, 64)) {
                 if (l.position().distanceTo(c) <= 8 || l == p) {
-                    Schade.heal(p, l, Spelers.maxVads(l) * 0.15);
+                    Schade.heal(p, l, Spelers.maxVads(l) * nl.juiced.guhs.feature.vadsrijk.klassen.Balans.PLOF_HEAL);
                 }
             }
         }

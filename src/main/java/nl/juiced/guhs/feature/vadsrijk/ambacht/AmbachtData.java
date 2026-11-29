@@ -213,6 +213,7 @@ public final class AmbachtData {
         boolean rust = false;
         CompoundTag t = tag(p);
         if (actie) {
+            n = Math.max(1, Math.round(n * AmbachtXp.boost(level(p, a))));
             long u = t.getLongOr("uitgerust", 0L);
             if (u > 0) {
                 rust = true;

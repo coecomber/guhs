@@ -551,13 +551,13 @@ public class VadsrijkZonePoortGameTests {
             helper.assertTrue(ZonePoort.opPlafond(p, d), "at the soft cap (HUD full, menu 'hoogste level voor nu')");
             Spelers.geefXp(p, 10_000_000, "test", k);
             helper.assertTrue(ZonePoort.gespaard(d, null) == max, "the bank is full at " + max);
-            // the cap rises (1.10.2: he entered zone 6): the next gains get a +100 % bonus from the bank
+            // the cap rises (1.10.2: he entered zone 6): the next gains get a +50 % bonus from the bank (1.11.1)
             ZonePoort.zetHoogste(p, 6);
             long voor = d.generiekXp, pot0 = ZonePoort.gespaard(d, null);
             Spelers.geefXp(p, 100, "test", k);
             long erbij = d.generiekXp - voor, uitPot = pot0 - ZonePoort.gespaard(d, null);
-            helper.assertTrue(uitPot > 0 && erbij - uitPot >= 100 && uitPot == Math.min(pot0, erbij - uitPot),
-                    "cap up: the gain doubles from the bank (gain " + erbij + ", from the bank " + uitPot + ")");
+            helper.assertTrue(uitPot > 0 && erbij - uitPot >= 100 && uitPot == Math.min(pot0, Math.round((erbij - uitPot) * ZonePoort.BANK_UIT)),
+                    "cap up: half the gain on top from the bank (gain " + erbij + ", from the bank " + uitPot + ")");
             helper.assertTrue(!ZonePoort.opPlafond(p, d), "zone 6 entered: no cap");
         } finally {
             herstel();
