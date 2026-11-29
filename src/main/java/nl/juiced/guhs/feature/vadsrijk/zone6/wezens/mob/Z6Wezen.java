@@ -69,6 +69,12 @@ public abstract class Z6Wezen extends RijkWezen {
         }
     }
 
+    /** 1.11.1 balansronde: zones 3-7 get more max Vads above lv 30. */
+    @Override
+    protected boolean hogeZone() {
+        return true;
+    }
+
     /** The name used for loot tables, tips and textures. */
     public abstract String naam();
 

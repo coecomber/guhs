@@ -74,6 +74,12 @@ public abstract class Z3Wezen extends Z2Wezen {
         super(type, level);
     }
 
+    /** 1.11.1 balansronde: zones 3-7 get more max Vads above lv 30. */
+    @Override
+    protected boolean hogeZone() {
+        return true;
+    }
+
     public abstract WezenAard wezenAard();
 
     @Override
