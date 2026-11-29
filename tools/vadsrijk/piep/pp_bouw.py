@@ -173,7 +173,7 @@ def bomen(V):
                 continue
             if rr[i, k] < 84 or din > -9:
                 if din > -9 and din <= 0 and k1 < 0.25 and D["bijpas"][i, k] > 8:
-                    H.boom(V, x, z, "azalea" if k2 < 0.5 else "kers", y, 2 + R.randint(0, 2), 2.0 + k3, n[1])
+                    H.boom(V, x, z, "azalea" if k2 < 0.5 else "kers", y, 5 + R.randint(0, 2), 2.0 + k3, n[1])     # (crowns above head height: no nook to get stuck in)
                 continue
             if bij(dx, dz, "boomgaard"):
                 if k1 < 0.85:

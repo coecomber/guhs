@@ -458,6 +458,9 @@ def _bereken():
     h = np.where(m, h * (1 - blend) + planh * blend, h)
     # ---- integer ground + water that is always contained
     top = np.floor(h).astype(np.int32)
+    schort = ndimage.maximum_filter(np.where(houd, np.floor(planh), 0), 3).astype(np.int32)          # beside a mouth's apron: one step down
+    naast = (schort > 0) & ~houd & ~mask & (wl < 0) & binnen
+    top = np.where(naast, np.maximum(top, schort - 1), top)
     wl = np.where(wl >= top + 1, wl, -1).astype(np.int32)
     wbuur = ndimage.maximum_filter(wl, 3)
     droog = (wl < 0) & binnen & ~houd

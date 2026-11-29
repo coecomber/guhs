@@ -8,7 +8,7 @@
 
 - zone 6: noord: 1024 land, max 0, >2: 0, mean 0.00; zuid: 987 land, max 0, >2: 0, mean 0.00; west: 219 land, max 0, >2: 0, mean 0.00; oost: 768 land, max 1, >2: 0, mean 0.00
 - zone 7: noord: 425 land, max 0, >2: 0, mean 0.00; zuid: 941 land, max 0, >2: 0, mean 0.00; west: 832 land, max 0, >2: 0, mean 0.00; oost: 896 land, max 1, >2: 0, mean 0.01
-- every tile edge (land): steps > 2: 4310 of 306124 (inside tiles: 2.05 % of the x-steps are > 2)
+- every tile edge (land): steps > 2: 4309 of 306124 (inside tiles: 2.05 % of the x-steps are > 2)
 
 ## 2b. Exposed hollows across tile edges (a hollow column side facing open air: the 'look into the abyss' seam)
 
