@@ -246,6 +246,12 @@ public final class PpBlokken {
         protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
             return s.getValue(AXIS) == Direction.Axis.X ? DOOS_X : DOOS_Z;
         }
+
+        @Override
+        protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+            return r == net.minecraft.world.level.block.Rotation.CLOCKWISE_90 || r == net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90
+                    ? s.setValue(AXIS, s.getValue(AXIS) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X) : s;
+        }
     }
 
     public static class Lelielampje extends Block {

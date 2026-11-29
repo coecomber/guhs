@@ -3,6 +3,13 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.11.2 — Minecraft 26.1.2
+
+- **Het Piep Paradijs opens** (`GrauweNevel.PARADIJS_OPEN`): a hidden, non-combat zone in the mountain ring (world, residents, four new creatures, knuffelalbum, 25 small quests, Blub choir, own Verkenningsboek page, craft spots 48-75, ambience, pets and the Pluiseenhoorn mount). Found, not announced: hidden on the travel map, the quest board and the wardrobe until found, and in the mist on the website map.
+- **Knuffelsprong key:** one press is one jump (key repeats no longer spend the second charge); a long hold or a second tap does.
+- Title "Nerd" also asks for the Paradise page. The spyglass guh Vergeetje near the hidden entrance.
+- Zijdeland coast: two unnatural shapes made natural.
+
 ## 1.11.1 — Minecraft 26.1.2
 
 - **Balance round (owner, XP_BALANS_111.md):** new xp curve from lv 40 (doubles every 16 levels) with a one-time conversion of every stored total (`XpCurve`, level and bar stay, old totals kept in `extra.xp_oud`; an older jar reads inflated levels, so keep a players/data backup); steeper xp brake for creatures, bosses and caves (`Spelers.xpRemVijand`); cave and raid repeat shares; a defeated boss gives xp at most once per 10 minutes; xp bank +50 % (was +100 %); main-quest xp z4 1.10 / z5 .65 / z6 .5 / z7 1.35.

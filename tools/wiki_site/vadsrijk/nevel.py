@@ -13,7 +13,7 @@ When the nevel moves (GrauweNevel.java changes):
   1. compile the mod once (gradle compileJava), then  python tools/wiki_site/vadsrijk/nevel.py --java
      (runs NevelDump.java against build/classes: the real GrauweNevel writes nevel_java.json) and it must say "OK";
   2. python tools/wiki_site/vadsrijk/kaart.py  (the tiles, the mist and the outlines are baked with it).
-Opening the paradise: GrauweNevel.PARADIJS_OPEN = true (the game's own switch) + step 1-2. Nothing else.
+The paradise: hidden on the site on purpose (SITE_TOONT_PARADIJS), whatever GrauweNevel.PARADIJS_OPEN says.
 """
 import json
 import math
@@ -118,11 +118,17 @@ def _bits(s):
     return np.array([[c == "1" for ch in r for c in format(int(ch, 16), "04b")] for r in re.findall(r'"([0-9a-fA-F]+)"', s)])
 
 
+# True = the website's map and marker checks show the Piep Paradijs too (then: nevel.py, kaart.py again)
+SITE_TOONT_PARADIJS = False
+
+
 class Nevel:
     def __init__(self, root=ROOT, paradijs_open=None):
         g, v, b, z = (_java(root, n) for n in ("GrauweNevel", "VastelandVorm", "Barrieres", "VadsrijkZones"))
         self.marge = _const(g, "MARGE")
-        self.paradijs_open = (re.search(r"PARADIJS_OPEN\s*=\s*(true|false)", g)[1] == "true") if paradijs_open is None else paradijs_open
+        # (user 2026-11-29: the hidden Paradise stays in the mist on the site, also while it is open in game)
+        self.spel_open = re.search(r"PARADIJS_OPEN\s*=\s*(true|false)", g)[1] == "true"
+        self.paradijs_open = self.spel_open and SITE_TOONT_PARADIJS if paradijs_open is None else paradijs_open
         self.doos = [_const(v, "X0"), _const(v, "Z0"), _const(v, "X1"), _const(v, "Z1")]
         self.ringmaat = {k: _const(v, k) for k in ("RING_X", "RING_Z", "RING_RI", "RING_RO", "RING_SQ", "RING_WOB",
                                                    "INDENT_ANG", "INDENT", "INDENT_W")}
