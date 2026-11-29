@@ -130,6 +130,9 @@ public final class PpHaken {
     }
 
     static boolean klikVoor(ServerPlayer p, RijkGuh g) {
+        if (PpKijker.klik(p, g)) {
+            return true;
+        }
         if (PpNpcs.KOOR.contains(g.npcId())) {
             return PpKoortje.klik(p, g);
         }
@@ -432,6 +435,7 @@ public final class PpHaken {
         STOND.remove(id);
         BUKTE.remove(id);
         PpKoortje.vergeet(id);
+        PpKijker.vergeet(id);
     }
 
     // ---- the picnic blankets -------------------------------------------------------------------------------------------------------------

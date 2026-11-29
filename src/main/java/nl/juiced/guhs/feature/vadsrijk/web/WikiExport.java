@@ -293,8 +293,8 @@ public final class WikiExport {
     private static JsonObject npcs() {
         JsonObject o = new JsonObject();
         JsonObject plek = new JsonObject();
-        Npcs.alle().forEach(d -> plek.add(d.id(), pos(d.plek())));
-        NpcPlekken.NPC.forEach((k, v) -> { if (!plek.has(k)) plek.add(k, pos(v)); });
+        Npcs.alle().stream().filter(d -> !d.id().startsWith("pp_")).forEach(d -> plek.add(d.id(), pos(d.plek())));   // (Het Piep Paradijs is hidden: no spots)
+        NpcPlekken.NPC.forEach((k, v) -> { if (!plek.has(k) && !k.startsWith("pp_")) plek.add(k, pos(v)); });
         Z2NpcPlekken.NPC.forEach((k, v) -> { if (!plek.has(k)) plek.add(k, pos(v)); });
         Z3NpcPlekken.NPC.forEach((k, v) -> { if (!plek.has(k)) plek.add(k, pos(v)); });
         o.add("plek", plek);

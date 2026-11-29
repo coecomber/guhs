@@ -52575,5 +52575,19 @@
   "vadsrijk.npc.q.pp_feetje2.aanbod.0": "Als de zon achter de bergen zakt, komen ze. Met hun lantaarntjes. Tingelingeling.",
   "vadsrijk.npc.q.pp_feetje2.aanbod.1": "Steek je hand uit. Niet grijpen! Een feetje kies je niet. Een feetje kiest jou.",
   "vadsrijk.npc.q.pp_feetje2.klaar.0": "Ze landde op je hand! Ik zag het! Je hele gezicht was verlicht. Vads mooi.",
-  "vadsrijk.npc.q.pp_feetje2.klaar.1": "Ze wil bij je blijven. Ze heeft haar lampje al ingepakt. Nou ja, dat heeft ze altijd bij zich."
+  "vadsrijk.npc.q.pp_feetje2.klaar.1": "Ze wil bij je blijven. Ze heeft haar lampje al ingepakt. Nou ja, dat heeft ze altijd bij zich.",
+  "vadsrijk.npc.naam.pp_verrekijker": "Speurguh Vergeetje",
+  "vadsrijk.npc.plek.npc.pp_verrekijker": "ergens langs het water ten oosten van de grote brug",
+  "vadsrijk.pp_leven.kijker.1": "Volgens de legendes van mijzelf, die er vorige week nog was maar het alweer vergeten is, zou ergens hier de ingang moeten zijn van het Pieppiep Paradijs... Maar het is zo goed verstopt!",
+  "vadsrijk.npc.praat.pp_verrekijker.1": "Volgens de legendes van mijzelf, die er vorige week nog was maar het alweer vergeten is, zou ergens hier de ingang moeten zijn van het Pieppiep Paradijs... Maar het is zo goed verstopt!",
+  "vadsrijk.pp_leven.kijker.2": "Ik heb overal gekeken. Links. Rechts. Nog een keer links. Onder die steen daar. Onder mezelf. Niks, njeg.",
+  "vadsrijk.npc.praat.pp_verrekijker.2": "Ik heb overal gekeken. Links. Rechts. Nog een keer links. Onder die steen daar. Onder mezelf. Niks, njeg.",
+  "vadsrijk.pp_leven.kijker.3": "Mooie waterval hè? Vads mooi. Ik kijk er elke dag een uurtje naar. Daarna ga ik weer verder met zoeken.",
+  "vadsrijk.npc.praat.pp_verrekijker.3": "Mooie waterval hè? Vads mooi. Ik kijk er elke dag een uurtje naar. Daarna ga ik weer verder met zoeken.",
+  "vadsrijk.pp_leven.kijker.4": "Hoor je dat? Iets piepte! O nee, dat was mijn verrekijker. Of mijn knie. Vahoeg, wat spannend!",
+  "vadsrijk.pp_leven.kijker.5": "Vorige week had ik nog een kaart, met een heel groot kruis erop. Daar heb ik een vliegertje van gevouwen. Hij vloog vads goed. Weg, ook.",
+  "vadsrijk.pp_leven.kijker.6": "Iemand heeft hier stapstenen neergelegd. Heel netjes achter elkaar. Waar ze heen gaan? Tja, dat staat er niet bij, njeg.",
+  "vadsrijk.pp_leven.kijker.geweest.1": "Wat? Je bent er GEWEEST?! Waar dan?!... Ah, weer vergeten, njeg.",
+  "vadsrijk.pp_leven.kijker.geweest.2": "Wacht, jij ruikt naar thee en kaas. Was jij in het Paradijs?! Wijs eens! ... Sorry, ik keek net even de andere kant op. Vahoeg.",
+  "entity.guhs.vr_pp_kijker": "Guh"
 }

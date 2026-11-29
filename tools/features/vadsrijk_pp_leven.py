@@ -135,6 +135,20 @@ NPCS = {
         "Aai ze tegen de haren in en het gaat zachtjes sneeuwen. Echt. Nou ja, pluizen."], _WEI),
 }
 
+# the guh with the spyglass, OUTSIDE in front of the hidden entrance (PpKijker): his lines in turn (the first is the owner's own), and the
+# ones for who found the Paradijs. Never on the site: his spot would give it away.
+KIJKER = ("Speurguh Vergeetje", [
+    "Volgens de legendes van mijzelf, die er vorige week nog was maar het alweer vergeten is, zou ergens hier de ingang moeten zijn van het "
+    "Pieppiep Paradijs... Maar het is zo goed verstopt!",
+    "Ik heb overal gekeken. Links. Rechts. Nog een keer links. Onder die steen daar. Onder mezelf. Niks, njeg.",
+    "Mooie waterval hè? Vads mooi. Ik kijk er elke dag een uurtje naar. Daarna ga ik weer verder met zoeken.",
+    "Hoor je dat? Iets piepte! O nee, dat was mijn verrekijker. Of mijn knie. Vahoeg, wat spannend!",
+    "Vorige week had ik nog een kaart, met een heel groot kruis erop. Daar heb ik een vliegertje van gevouwen. Hij vloog vads goed. Weg, ook.",
+    "Iemand heeft hier stapstenen neergelegd. Heel netjes achter elkaar. Waar ze heen gaan? Tja, dat staat er niet bij, njeg."],
+    ["Wat? Je bent er GEWEEST?! Waar dan?!... Ah, weer vergeten, njeg.",
+     "Wacht, jij ruikt naar thee en kaas. Was jij in het Paradijs?! Wijs eens! ... Sorry, ik keek net even de andere kant op. Vahoeg."],
+    "ergens langs het water ten oosten van de grote brug")
+
 # every poi a quest (or a moment) uses: where it is
 PLEK_POI = {
     "pp_ingang": "door de verborgen westtunnel in de bergring (achter het watergordijn, ten oosten van De Vadsstroom), het Piep Paradijs in",
@@ -549,6 +563,15 @@ def teksten():
         t[P + "plek.npc." + id] = waar
         for i, r in enumerate(regels, 1):
             t[P + f"praat.{id}.{i}"] = r
+    naam, regels, geweest, waar = KIJKER
+    t[P + "naam.pp_verrekijker"], t[P + "plek.npc.pp_verrekijker"] = naam, waar
+    for i, r in enumerate(regels, 1):
+        t[Z + f"kijker.{i}"] = r
+        if i <= 3:
+            t[P + f"praat.pp_verrekijker.{i}"] = r   # (the general NPC checks; a click shows kijker.*)
+    for i, r in enumerate(geweest, 1):
+        t[Z + f"kijker.geweest.{i}"] = r
+    t["entity.guhs.vr_pp_kijker"] = "Guh"
     for id, x in PLEK_POI.items():
         t[P + "plek.poi." + id] = x
     for id, x in VONDST_TEKST.items():
@@ -924,7 +947,7 @@ def build(h):
     assets()
 
 
-_EIGEN = set(NPCS) | {q["id"] for q in QUESTS} | set(PLEK_POI)
+_EIGEN = {"pp_verrekijker"} | set(NPCS) | {q["id"] for q in QUESTS} | set(PLEK_POI)
 
 
 def _mijn_sleutel(k):

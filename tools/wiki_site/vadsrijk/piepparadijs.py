@@ -54,7 +54,7 @@ def pagina(b):
                 f'<p><b>{t("Where", "Waar")}:</b> {tekst("vadsrijk.npc.plek.npc." + q["gever"])}</p>'
                 + (f'<p><b>{t("After", "Na")}:</b> {na}</p>' if na else "")
                 + f'<p><b>{t("Reward", "Beloning")}:</b> {bel["xp"]} xp, {munt}' + (f", {extra}" if extra else "") + "</p></details>")
-    npcs = sorted((k[len("vadsrijk.npc.naam."):] for k in nl if k.startswith("vadsrijk.npc.naam.pp_")))
+    npcs = sorted((k[len("vadsrijk.npc.naam."):] for k in nl if k.startswith("vadsrijk.npc.naam.pp_") and not k.endswith(".pp_verrekijker")))   # (he stands outside, by the entrance: nowhere on the site)
     bew = "".join(f'<li><b>{naam(n)}</b>: {tekst("vadsrijk.npc.plek.npc." + n)}</li>' for n in npcs)
     Z = "vadsrijk.pp_leven."
     geh = "".join(f'<li>{tekst(Z + "plek." + i)} <span class="muted">({tekst(Z + "hint." + i)})</span></li>'

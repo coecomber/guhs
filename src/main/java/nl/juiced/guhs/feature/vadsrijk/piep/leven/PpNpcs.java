@@ -51,6 +51,9 @@ public final class PpNpcs {
         klaar = true;
         NpcPlekken.NPC.putAll(PpLevenPlekken.NPC);
         QuestPlek.POI.putAll(PpLevenPlekken.POI);
+        // outside, in front of the hidden entrance: not one of the residents (no quest, no published spot)
+        Npcs.voegToe(new NpcDef(PpKijker.ID, PpKijker.PLEK, PpKijker.WEST, GuhVariant.NORMAL, List.of(SAFARI_HOEDJE, CAMPINGMARKT_RUGZAK), Gedrag.STAAN, null, 1.05f));
+        Npcs.soort(PpKijker.ID, PpRegistry.KIJKER);
         muis("pp_oma_piep", 180, GuhVariant.SNOW, Gedrag.ZITTEN, 1.15f, THEEMUTSJE, BIEB_LEESBRIL, KNUS_SJAALTJE);
         muis("pp_kaasje", 180, GuhVariant.NORMAL, Gedrag.STAAN, 1.2f, MONOCLE, BURGEMEESTERSSJERP);
         muis("pp_poortmuis", 270, GuhVariant.CHOCO, Gedrag.STAAN, 1f, STRAW_HAT);
