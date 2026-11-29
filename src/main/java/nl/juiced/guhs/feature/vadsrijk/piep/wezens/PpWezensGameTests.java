@@ -379,4 +379,102 @@ public class PpWezensGameTests {
         }
         helper.succeed();
     }
+
+    /** Test client 5: loose mice through the whole basin (moderate, even, clustered a little), about one Blub per 8-10 mouse spots. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void lossePieps(GameTestHelper helper) {
+        int muis = 0, muisjes = 0, blub = 0, meest = 0, minst = 999, metingen = 0, som = 0, dagen = 8;
+        for (long dag = 0; dag < dagen; dag++) {
+            for (int cx = Math.floorDiv(4600, PpLosse.CEL); cx <= 5300 / PpLosse.CEL; cx++) {
+                for (int cz = Math.floorDiv(-1720, PpLosse.CEL); cz <= Math.floorDiv(-1040, PpLosse.CEL); cz++) {
+                    PpLosse.Cel c = PpLosse.cel(cx, cz, dag);
+                    if (c == null) {
+                        continue;
+                    }
+                    helper.assertTrue(PpPlaatsen.inBekken(c.x(), c.z()) && !PpLosse.druk(c.x(), c.z()) && c.aantal() >= 1 && c.aantal() <= 4, c + ": in the basin, not in a busy quarter");
+                    muis += c.soort() == PpSoort.MUISJE ? 1 : 0;
+                    muisjes += c.soort() == PpSoort.MUISJE ? c.aantal() : 0;
+                    blub += c.soort() == PpSoort.BLUB ? 1 : 0;
+                }
+            }
+        }
+        double verhouding = muis / (double) Math.max(1, blub);
+        for (int x = 4760; x <= 5140; x += 20) {   // everywhere something is alive, nowhere crowded
+            for (int z = -1560; z <= -1180; z += 20) {
+                if (PpPlaatsen.inBekken(x, z)) {
+                    int n = PpLosse.rond(x, z, PpLosse.ZIEN, 1).stream().mapToInt(PpLosse.Cel::aantal).sum();
+                    meest = Math.max(meest, n);
+                    minst = Math.min(minst, n);
+                    som += n;
+                    metingen++;
+                }
+            }
+        }
+        com.mojang.logging.LogUtils.getLogger().info("pp losse pieps: per day {} mouse spots ({} mice), {} Blub spots (1 per {}); planned round a player {}..{}, mean {} ({} places)",
+                muis / dagen, muisjes / dagen, blub / dagen, String.format("%.1f", verhouding), minst, meest, som / Math.max(1, metingen), metingen);
+        helper.assertTrue(verhouding > 7.5 && verhouding < 10.8, "mouse spots per Blub spot: " + verhouding);
+        helper.assertTrue(minst >= 8 && meest <= 75, "round a player: " + minst + ".." + meest);
+        helper.succeed();
+    }
+
+    /** They live on soft ground and stay near; timing: what a full load (the cap) costs the server per tick. */
+    @GuhTest(template = "empty", batch = BATCH + "_los", timeoutTicks = 100)
+    public static void lossePiepsKosten(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        PpBewoners.alleWeg();
+        BlockPos c = helper.absolutePos(new BlockPos(1, 3, 1));
+        for (int x = -32; x <= 32; x++) {
+            for (int z = -32; z <= 32; z++) {
+                sl.setBlock(c.offset(x, -1, z), Blocks.DIRT.defaultBlockState(), 2);
+                sl.setBlock(c.offset(x, 0, z), (x == 0 ? Blocks.DIRT_PATH : Blocks.GRASS_BLOCK).defaultBlockState(), 2);
+                boolean bloem = Math.floorMod(x * 7 + z * 3, 11) == 0 && x != 0;
+                sl.setBlock(c.offset(x, 1, z), (bloem ? Blocks.PINK_TULIP : Blocks.AIR).defaultBlockState(), 2);
+                sl.setBlock(c.offset(x, 2, z), Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        helper.assertTrue(PpLosse.zacht(sl, c.getX() + 3.5, c.getY() + 1, c.getZ() + 0.5) && !PpLosse.zacht(sl, c.getX() + 0.5, c.getY() + 0.94, c.getZ() + 0.5), "grass yes, road no");
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        p.snapTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5);
+        for (int i = 0; PpLosse.aantal() < PpLosse.MAX - 3; i++) {
+            Vec3 v = new Vec3(c.getX() + 1.5 + (i * 13 % 25 - 12), c.getY() + 1, c.getZ() + 0.5 + (i * 29 % 25 - 12));
+            PpBewoners.Groep g = PpBewoners.maakPiep(sl, "test:piep" + i, i % 10 == 0 ? PpSoort.BLUB : PpSoort.MUISJE, v, 8, 1 + i % 4);
+            helper.assertTrue(g != null, "a little family");
+        }
+        int n = PpLosse.aantal();
+        helper.assertTrue(PpBewoners.vast() == 0 && PpBewoners.totaal() == n && PpBewoners.telling().values().stream().mapToInt(Integer::intValue).sum() == n,
+                "counted, apart from the homes: " + n);
+        List<PpDier> dieren = PpBewoners.groepen().stream().flatMap(g -> g.dieren().stream()).toList();
+        for (int warm = 0; warm < 300; warm++) {
+            PpBewoners.beweegAlles(sl);
+            dieren.forEach(PpDier::tick);
+        }
+        long t0 = System.nanoTime();
+        for (int t = 0; t < 400; t++) {
+            PpBewoners.beweegAlles(sl);
+        }
+        long t1 = System.nanoTime();
+        for (int t = 0; t < 400; t++) {
+            dieren.forEach(PpDier::tick);
+        }
+        long t2 = System.nanoTime();
+        for (int t = 0; t < 400; t++) {
+            PpLosse.rond(4950 + t, -1380, PpLosse.ZIEN, 1);
+        }
+        double denk = (t1 - t0) / 400e6, entiteit = (t2 - t1) / 400e6, zoek = (System.nanoTime() - t2) / 400e6;
+        com.mojang.logging.LogUtils.getLogger().info("pp losse pieps timing: {} creatures in {} groups: thinking {} ms/tick, entity tick {} ms/tick, cell search {} ms per player per 40 ticks",
+                n, PpBewoners.groepen().size(), String.format("%.4f", denk), String.format("%.4f", entiteit), String.format("%.4f", zoek));
+        helper.assertTrue(denk + entiteit < 4, "cheap: " + denk + " + " + entiteit + " ms a tick");
+        int op = 0;
+        for (PpBewoners.Groep g : PpBewoners.groepen()) {
+            for (PpDier d : g.dieren()) {
+                helper.assertTrue(d.position().distanceTo(g.thuis()) < 20 && Math.abs(d.getY() - c.getY() - 1) < 0.2, "near home, on the ground: " + d.position() + " home " + g.thuis());
+                op += d.position().distanceToSqr(g.thuis()) > 0.04 ? 1 : 0;
+            }
+        }
+        helper.assertTrue(op > n / 3, "they wander: " + op + " of " + n);
+        PpBewoners.alleWeg();
+        helper.assertTrue(PpLosse.aantal() == 0 && dieren.stream().allMatch(PpDier::isRemoved), "cleanup");
+        p.discard();
+        helper.succeed();
+    }
 }

@@ -32,7 +32,8 @@ import nl.juiced.guhs.feature.vadsrijk.ritme.Rooster;
  *   <li>the fixed homes ({@link PpPlaatsen#ALLE}): each has one group at a time while a player is within {@link #ZIEN} blocks;</li>
  *   <li>a few loose groups round every player (mice most, then Blubs and guhs, then the fluffies);</li>
  *   <li>at most {@link #MAX} creatures in all; a group goes when nobody is within {@link #WEG} blocks, or after {@link #LEVEN} ticks
- *       once nobody is close (so the rare variants get a new chance).</li>
+ *       once nobody is close (so the rare variants get a new chance);</li>
+ *   <li>besides these: the loose pieps and Blubs through the whole basin, with their own cap ({@link PpLosse}).</li>
  * </ul>
  * Nothing is saved, nothing breeds, nothing can be hurt, nothing changes a block. The four new creatures: {@link PpNieuw}, {@link PpPlonsje}.
  */
@@ -70,6 +71,10 @@ public final class PpBewoners {
         final long sinds;
         final List<Lid> leden = new ArrayList<>();
         int t;
+        /** A loose group of {@link PpLosse} (here and there in the basin). */
+        boolean piep;
+        /** Distance to the nearest player (refreshed every 10 ticks). */
+        double dichtst;
 
         Groep(ServerLevel level, String sleutel, PpSoort soort, Vec3 thuis, int straal, double waterY, boolean los) {
             this.level = level;
@@ -116,6 +121,33 @@ public final class PpBewoners {
             n += g.leden.size();
         }
         return n;
+    }
+
+    /** The homes' and random groups' creatures (the cap {@link #MAX}); the loose pieps have their own cap. */
+    static int vast() {
+        return totaal() - PpLosse.aantal();
+    }
+
+    static boolean wacht(String sleutel, long nu) {
+        return OPNIEUW.getOrDefault(sleutel, 0L) > nu;
+    }
+
+    static void wachtTot(String sleutel, long tot) {
+        OPNIEUW.put(sleutel, tot);
+    }
+
+    /** One loose group of {@link PpLosse}: exactly here. */
+    @Nullable
+    static Groep maakPiep(ServerLevel sl, String sleutel, PpSoort s, Vec3 v, int straal, int aantal) {
+        Groep g = new Groep(sl, sleutel, s, v, straal, Double.NaN, false);
+        g.piep = true;
+        vul(sl, g, aantal, 1f, sl.getRandom());
+        if (g.leden.isEmpty()) {
+            return null;
+        }
+        GROEPEN.add(g);
+        gemaakt++;
+        return g;
     }
 
     // ---- players: how fast they move (walking 0.22 a tick, sneaking 0.07, sprinting 0.28, a mount more), how long they are calm ------
@@ -259,7 +291,16 @@ public final class PpBewoners {
                 continue;
             }
             g.t++;
-            if (g.t % 4 == 0 || dichtbij(sl, g.thuis, 64 + g.straal) != null) {
+            if (g.t % 10 == 1) {
+                g.dichtst = afstand(sl.players(), g.thuis);
+            }
+            if (g.piep) {
+                int n = g.dichtst < 40 ? PpLosse.STAP : 4;
+                if ((g.t + (g.sleutel.hashCode() & 3)) % n == 0) {
+                    PpLosse.beweeg(sl, g, sl.getRandom(), n);
+                }
+                piepje(sl, g, sl.getRandom());
+            } else if (g.t % 4 == 0 || g.dichtst < 64 + g.straal) {
                 beweeg(sl, g, sl.getRandom());
             }
         }
@@ -284,7 +325,7 @@ public final class PpBewoners {
                 continue;
             }
             double best = afstand(spelers, g.thuis);
-            if (best > WEG || nu - g.sinds > LEVEN && best > 48 || g.soort.gedrag == PpSoort.Gedrag.FEE && !nacht) {
+            if (best > (g.piep ? PpLosse.WEG : WEG) || nu - g.sinds > LEVEN && best > 48 || g.soort.gedrag == PpSoort.Gedrag.FEE && !nacht) {
                 if (g.soort.gedrag == PpSoort.Gedrag.FEE) {
                     for (Lid l : g.leden) {
                         sl.sendParticles(ParticleTypes.END_ROD, l.pos.x, l.pos.y + 0.4, l.pos.z, 4, 0.1, 0.2, 0.1, 0.03);
@@ -300,7 +341,7 @@ public final class PpBewoners {
         }
         int nieuw = 0;
         for (PpPlaatsen.Thuis h : PpPlaatsen.ALLE) {
-            if (nieuw >= 5 || totaal() + h.aantal() > MAX) {
+            if (nieuw >= 5 || vast() + h.aantal() > MAX) {
                 break;
             }
             if (h.soort().gedrag == PpSoort.Gedrag.FEE && !nacht || OPNIEUW.getOrDefault(h.sleutel(), 0L) > nu || heeft(sl, h.sleutel())) {
@@ -318,9 +359,13 @@ public final class PpBewoners {
         }
         for (ServerPlayer p : spelers) {
             long rond = GROEPEN.stream().filter(g -> g.los && g.level == sl && g.thuis.distanceToSqr(p.position()) < 64 * 64).count();
-            if (rond < LOS_PER_SPELER && totaal() + 4 <= MAX && sl.getRandom().nextInt(3) == 0) {
+            if (rond < LOS_PER_SPELER && vast() + 4 <= MAX && sl.getRandom().nextInt(3) == 0) {
                 probeerLos(sl, p, sl.getRandom());
             }
+        }
+        PpLosse.beheer(sl, spelers, nu);
+        if (OPNIEUW.size() > 400) {
+            OPNIEUW.values().removeIf(t -> t < nu);
         }
     }
 
@@ -336,9 +381,11 @@ public final class PpBewoners {
     static double afstand(List<ServerPlayer> spelers, Vec3 v) {
         double best = Double.MAX_VALUE;
         for (ServerPlayer p : spelers) {
-            best = Math.min(best, Math.sqrt(p.distanceToSqr(v)));
+            if (!p.isSpectator()) {
+                best = Math.min(best, p.distanceToSqr(v));
+            }
         }
-        return best;
+        return Math.sqrt(best);
     }
 
     /** The loose groups' kinds (weight): the tiers of the design. */
@@ -589,7 +636,12 @@ public final class PpBewoners {
             case FEE -> PpNieuw.fee(sl, g, r);
             case PLONS -> PpPlonsje.tik(sl, g, r);
         }
-        if (g.t % 120 == (g.sleutel.hashCode() & 63) && r.nextInt(3) == 0 && !g.leden.isEmpty() && dichtbij(sl, g.thuis, 24) != null && g.soort.gedrag != PpSoort.Gedrag.PLONS
+        piepje(sl, g, r);
+    }
+
+    /** Its sound now and then, for a player nearby. */
+    private static void piepje(ServerLevel sl, Groep g, RandomSource r) {
+        if (g.t % 120 == (g.sleutel.hashCode() & 63) && r.nextInt(3) == 0 && !g.leden.isEmpty() && g.dichtst < 24 && g.soort.gedrag != PpSoort.Gedrag.PLONS
                 && !(nacht(sl) && g.soort.gedrag != PpSoort.Gedrag.FEE)) {
             PpAlbum.geluid(sl, g.leden.get(r.nextInt(g.leden.size())).d, 0.35f);
         }
