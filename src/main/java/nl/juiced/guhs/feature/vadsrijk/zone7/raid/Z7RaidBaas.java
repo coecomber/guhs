@@ -98,7 +98,7 @@ public abstract class Z7RaidBaas extends Z3Baas {
         if (!echteBaas()) {
             return 0;
         }
-        // 1.11 (user 2026-11-28): the end boss weighs most (half a level, later a quarter), the others a quarter (later a tenth)
+        // 1.11.1 (balansronde): the end boss half a level, also later; the others a quarter (later a fifth)
         int l = Math.max(1, Math.min(nl.juiced.guhs.feature.vadsrijk.kern.Levels.MAX - 1, mobLevel()));
         return (int) Math.max(1, Math.round(nl.juiced.guhs.feature.vadsrijk.kern.Levels.beloningXp(l) * (raidEindbaas() ? EERSTE_DEEL : 0.25)));
     }
@@ -110,7 +110,7 @@ public abstract class Z7RaidBaas extends Z3Baas {
 
     @Override
     protected double herhaalDeel() {
-        return raidEindbaas() ? HERHAAL_ZWAAR : HERHAAL_DEEL;
+        return raidEindbaas() ? EERSTE_DEEL : HERHAAL_RAID;
     }
 
     @Override
