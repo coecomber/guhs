@@ -54,6 +54,9 @@ public final class AltijdBonus {
     }
 
     public static final Map<String, Bonus> TABEL = new LinkedHashMap<>();
+    /** piep-wezens: the Paradise pets with something extra. */
+    public static final String FEETJE = "pp_glimfeetje", PLONSJE = "pp_plonsje";
+    private static final Identifier ADEM_ID = Guhs.id("huisdier_altijd_adem");
     private static final Identifier ZWEM_ID = Guhs.id("huisdier_altijd_zwem");
     private static boolean geregistreerd;
 
@@ -108,6 +111,11 @@ public final class AltijdBonus {
         zet("roetkatje", Soort.DROP, 0.03);
         zet("kanaaleend", Soort.ZWEM, 0.08);
         stat("schoorsteenrat", Stat.KRITIEK, 1.5);
+        // Het Piep Paradijs (piep-wezens): small support bonuses; the fairy also lights a little outside at night, Plonsje holds your breath
+        stat("pp_eenhoorntje", Stat.HEALKRACHT, 2);
+        stat("pp_draakje", Stat.ELEMENTWEERSTAND, 3);
+        zet(FEETJE, Soort.NACHT, 1);
+        zet(PLONSJE, Soort.ZWEM, 0.08);
     }
 
     private AltijdBonus() {
@@ -193,7 +201,18 @@ public final class AltijdBonus {
                 a.removeModifier(ZWEM_ID);
             }
         }
-        if (b != null && b.soort() == Soort.NACHT && inGrot(p)) {
+        Huisdier h = b == null ? null : Huisdieren.actief(p);
+        AttributeInstance adem = p.getAttribute(Attributes.OXYGEN_BONUS);
+        boolean langer = h != null && h.id().equals(PLONSJE);
+        if (adem != null && langer != (adem.getModifier(ADEM_ID) != null)) {
+            if (langer) {
+                adem.addTransientModifier(new AttributeModifier(ADEM_ID, 1, AttributeModifier.Operation.ADD_VALUE));
+            } else {
+                adem.removeModifier(ADEM_ID);
+            }
+        }
+        boolean buiten = h != null && h.id().equals(FEETJE) && nl.juiced.guhs.feature.vadsrijk.ritme.Rooster.nacht(p.level());
+        if (b != null && b.soort() == Soort.NACHT && (inGrot(p) || buiten)) {
             p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
         }
     }
