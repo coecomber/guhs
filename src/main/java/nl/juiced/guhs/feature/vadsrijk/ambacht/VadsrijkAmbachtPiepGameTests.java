@@ -100,7 +100,7 @@ public class VadsrijkAmbachtPiepGameTests {
         helper.assertTrue(s == PiepSfeer.STREEK && GeluidPlan.themas(s).isEmpty() && s.bed().equals("paradijs") && GeluidPlan.vogelBed("paradijs")
                 && GeluidPlan.nachtBed("paradijs").equals("feetjes"), "no music, birds by day, fairies at night: " + s);
         helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.ritme.Steden.zone(4950, 66, -1380) < 0, "no other zone's weather here");
-        for (String id : List.of("pp_zangkom", "pp_theewijkje", "pp_molen", "pp_waterval_sluier", "pp_molentje_1", "pp_regenboog")) {
+        for (String id : List.of("pp_zangkom", "pp_theewijkje", "pp_molen", "pp_anker_sluierval", "pp_anker_molentje_1", "pp_anker_regenboog")) {
             helper.assertTrue(PiepGebied.plek(id) != null, id + " has a place");
         }
         for (int[][] b : PiepGebied.BEEKJES) {

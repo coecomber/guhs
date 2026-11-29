@@ -38,7 +38,10 @@ MINI = {"ERTS": ("tap three times on the pink", "drie keer tikken op het roze"),
         "KRUID": ("hold, let go in the green", "vasthouden, loslaten in het groen"), "VIS": ("wait for BITE! and click", "wacht op BEET! en klik"),
         "DUIK": ("dive down to the coral", "duik naar het koraal"), "KORF": ("smoke, then harvest the combs", "rook, dan de raten oogsten")}
 WANNEER = {"": ("always", "altijd"), "nacht": ("at night", "'s nachts"), "regen": ("in the rain", "bij regen"), "duik": ("diving", "duiken"),
-           "top": ("rare, hardest spots only", "zeldzaam, alleen de moeilijkste plekken")}   # 1.11
+           "top": ("rare, hardest spots only", "zeldzaam, alleen de moeilijkste plekken"),   # 1.11
+           "paradijs": ("Piep Paradijs only", "alleen in het Piep Paradijs")}
+PP_NAAM = ("Het Piep Paradijs", "Het Piep Paradijs")
+PP_ZONE = 7   # Het Piep Paradijs (zone 8 of the ambacht tables) counts for the last zone's spoiler step, like the no-man's-land
 UIT = {"eten": ("Dish", "Gerecht"), "drank": ("Potion", "Drankje"), "item": ("Potion", "Drankje"), "sieraad": ("Maatwerk jewellery", "Maatwerk-sieraad"),
        "meester": ("Masterwork jewellery", "Meesterwerk"), "verhaal": ("Story item", "Verhaalvoorwerp"), "slijp": ("Cut crystals", "Kristal slijpen"),
        "kern": ("Boss core", "Bazenkern"), "post": ("Decoration (sent home)", "Versiering (naar huis)")}
@@ -159,6 +162,8 @@ class Bron:
             return self.poi.get(0, {}).get(pid)
         if pid.startswith("nl_"):   # the no-man's-land anchors (NiemandslandHaken)
             return self.poi.get("nl", {}).get(pid)
+        if pid.startswith("pp_"):   # Het Piep Paradijs (PiepHaken)
+            return self.poi.get("pp", {}).get(pid)
         return self.poi.get(zone, {}).get(pid)
 
     def _pois(self):
@@ -168,6 +173,12 @@ class Bron:
                       for m in re.finditer(r'Map\.entry\("([\w.]+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, rel))}
         out["nl"] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
                      for m in re.finditer(r'PLEKKEN\.put\("(\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, "ambacht/NiemandslandHaken.java"))}
+        # Het Piep Paradijs: the layout's fallback, then wereld's own spots on top (PiepGebied.plek)
+        out["pp"] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
+                     for m in re.finditer(r'\bp\("(pp_\w+)", (-?\d+), (-?\d+), (-?\d+)\)', _java(self.root, "piep/sfeer/PiepGebied.java"))}
+        if os.path.exists(os.path.join(self.root, JAVA, "piep", "wereld", "PpPlekken.java")):
+            out["pp"].update({m[1]: [int(m[2]), int(m[3]), int(m[4])] for m in re.finditer(
+                r'"(pp_\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)', _java(self.root, "piep/wereld/PpPlekken.java"))})
         grot = _java(self.root, "grotten/GrotData.java")
         out[0] = {}
         self.grotten = {}
@@ -189,6 +200,8 @@ class Bron:
             out[m[1]] = dict(id=m[1], soort="DUIK" if m[3] == "duik" else "VIS", tier=int(m[2]), wanneer=m[3])
         for m in re.finditer(r'\btop\("(\w+)", NodeSoort\.(\w+), 0x', tekst):   # 1.11: the top materials (T7, level 70+ spots)
             out[m[1]] = dict(id=m[1], soort=m[2], tier=7, wanneer="top")
+        for m in re.finditer(r'\bparadijs\("(\w+)", NodeSoort\.(\w+), (\d+), 0x', tekst):   # Het Piep Paradijs
+            out[m[1]] = dict(id=m[1], soort=m[2], tier=int(m[3]), wanneer="paradijs")
         if not out:
             self.notes.append("ambachtgids: no materials parsed from Materialen.java")
         return out
@@ -234,6 +247,20 @@ class Bron:
             voeg(m[1], int(m[6]), m[3], m[2], int(m[6]), int(m[4]), int(m[5]), bron="nl", level=int(m[7]))
         for m in re.finditer(r'"(nl_korf_\w+)", new String\[\] \{"(\w+)", "(\d)", "(\d+)"\}', nls):
             voeg(m[1], int(m[3]), m[2], "KORF", int(m[3]), 4, 32, honing="molenhoning" if m[3] == "7" else h6, bron="nl", level=int(m[4]))
+        # Het Piep Paradijs (PiepHaken), only once it is open (GrauweNevel.PARADIJS_OPEN)
+        self.paradijs = bool(re.search(r"PARADIJS_OPEN\s*=\s*true", _java(self.root, "indeling/GrauweNevel.java")))
+        pp = _java(self.root, "ambacht/PiepHaken.java") if self.paradijs else ""
+        ppc = dict(re.findall(r'\b([A-Z]+) = "(\w+)"', pp))
+
+        def ppm(x):
+            return x[1:-1] if x.startswith('"') else ppc.get(x, "")
+        for m in re.finditer(r'new Plek\("(pp_\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d+), (\d+), ("\w*"|\w+), ("\w*"|\w+), ([\d.]+)\)', pp):
+            voeg(m[1], 8, m[3], m[2], int(m[7]), int(m[4]), int(m[5]), bron="pp", level=int(m[6]))
+            out[-1].update(hoofd=ppm(m[8]), extra=ppm(m[9]), kans=float(m[10]))
+        for m in re.finditer(r'new Korf\("(pp_\w+)", "(\w+)", (\d+), (\d+), (\d+), ("\w+"|\w+)\)', pp):
+            voeg(m[1], 8, m[2], "KORF", 3, int(m[3]), int(m[4]), honing=ppm(m[6]), bron="pp", level=int(m[5]))
+        if self.paradijs and not any(g["bron"] == "pp" for g in out):
+            self.notes.append("ambachtgids: no Piep Paradijs spots parsed from PiepHaken.java")
         for zone in (6, 7):
             if not any(g["zone"] == zone and g["level"] for g in out):
                 self.notes.append(f"ambachtgids: no spot levels parsed for zone {zone}")
@@ -313,7 +340,7 @@ class Gids:
         return t(en[:1].upper() + en[1:], nl[:1].upper() + nl[1:])
 
     def zone_van(self, g):
-        return max(g["zone"], g["tier"])
+        return PP_ZONE if g["bron"] == "pp" else max(g["zone"], g["tier"])
 
     def gebied(self, g):
         """The smallest area of the group's zone round its anchor (cave areas count their y range)."""
@@ -367,7 +394,11 @@ class Gids:
             ids = [g["honing"], "bijenwas"]
         else:
             ids = [m["id"] for m in self.br.materialen.values() if m["soort"] == g["soort"] and m["tier"] == g["tier"]
-                   and (m["wanneer"] != "top" or self.nodig(g) >= self.br.top_niveau)]
+                   and (m["wanneer"] != "top" or self.nodig(g) >= self.br.top_niveau) and m["wanneer"] != "paradijs"]
+            if g.get("hoofd"):   # Het Piep Paradijs: the orchard's own fruit
+                ids = [g["hoofd"]]
+            if g.get("extra"):
+                ids.append(g["extra"])
             if g["soort"] == "HOUT" and g["tier"] == 3 and "roze_hars" not in ids:
                 ids.append("roze_hars")
         delen = []
@@ -379,6 +410,8 @@ class Gids:
 
     def waar(self, g, met_gebied=True):
         """Zone badge + area + the anchor with a map link (a secret group: behind a spoiler click)."""
+        if g["bron"] == "pp":   # (the secret Paradise: the spot only behind a click)
+            return f'{zbadge(f"zone{PP_ZONE}", PP_NAAM[1])}<br>{spoiler(self.kaart(g["anker"]), "Sst... click to show", "Sst... klik om te kijken")}'
         z = self.b.z.get(f"zone{g['zone']}")
         zb = zbadge(f"zone{g['zone']}", z["naam"]) if z else ""
         geb = self.l_gebied(g) if met_gebied else ""
@@ -460,7 +493,7 @@ class Gids:
     def verzamel_band(self, aid, tier):
         br = self.br
         soorten = ("ERTS", "HOUT", "KRUID") if aid == "verzamelen" else ("VIS", "DUIK")
-        mats = [m for m in br.materialen.values() if m["tier"] == tier and m["soort"] in soorten]
+        mats = [m for m in br.materialen.values() if m["tier"] == tier and m["soort"] in soorten and m["wanneer"] != "paradijs"]
         hout_hars = aid == "verzamelen" and tier == 3
         inner = f'<p><span class="badge lv">{self.xp_regel(tier)}</span></p>'
         tip = BAND_TIP.get((aid, tier))
@@ -517,6 +550,10 @@ class Gids:
             delen.insert(0, t("3 crystals of one kind", "3 kristallen van één soort"))
         return ", ".join(delen) or "-"
 
+    def pp_recept(self, r):
+        """Needs something that only grows in Het Piep Paradijs (PiepHaken.recept)."""
+        return any(opties and all((self.br.materialen.get(i) or {}).get("wanneer") == "paradijs" for i in opties) for _n, opties in r["in_id"])
+
     def recepten(self, aid):
         out = [dict(r) for r in self.b.d.get("ambachten", {}).get("recepten", []) if r["ambacht"] == aid]
         out += [dict(r) for r in self.br.verhaal_recepten.values() if r["ambacht"] == aid]
@@ -524,7 +561,7 @@ class Gids:
             out.append(dict(self.br.klein))
         for r in out:
             r.setdefault("in_id", [])
-        out = [r for r in out if self.toon(r["tier"])]
+        out = [r for r in out if self.toon(r["tier"]) and (self.br.paradijs or not self.pp_recept(r))]
         out.sort(key=lambda r: (r["level"], r["tier"], r["soort"] == "verhaal", r["id"]))
         return out
 
@@ -596,7 +633,7 @@ class Gids:
         uit = []
         for z in self.b.d["zones"]:
             zn = z["nr"]
-            gs = [g for g in br.groepen if g["zone"] == zn and self.toon(self.zone_van(g))]
+            gs = [g for g in br.groepen if (g["zone"] == zn or g["bron"] == "pp" and zn == PP_ZONE) and self.toon(self.zone_van(g))]
             if not gs:
                 continue
             gs.sort(key=lambda g: ({"eiland": 0, "ap": 1, "grot": 2}.get(g["bron"], 3), ["ERTS", "HOUT", "KRUID", "KORF", "VIS", "DUIK"].index(g["soort"]), g["id"]))
@@ -612,7 +649,7 @@ class Gids:
                     blok = f'<details><summary>{bron}</summary><p class="posities">{lijst}</p></details>'
                 else:
                     blok = f'<small class="muted">{t("not scanned on the live server yet: only the anchor (spots lie within " + str(g["straal"]) + " blocks)", "nog niet gescand op de live server: alleen het anker (de plekken liggen binnen " + str(g["straal"]) + " blokken)")}</small>'
-                if g["id"] in GEHEIM_GROEPEN:
+                if g["id"] in GEHEIM_GROEPEN or g["bron"] == "pp":
                     blok = spoiler(blok, "Secret spot: click to show the positions", "Geheime plek: klik voor de posities")
                 tier = f'T{g["tier"]}' + (f' <small class="muted">({t("level", "niveau")} {self.nodig(g)})</small>')
                 rijen.append(f'<tr{self.dz(self.zone_van(g))}><td><b>{self.groepnaam(g)}</b><br><small class="muted">{t(*SOORT[g["soort"]])}'
@@ -846,7 +883,7 @@ class Gids:
                 blok = f'<details><summary>{t(f"{len(pos)} positions ({spots} of {na} spots found)", f"{len(pos)} posities ({spots} van {na} plekken gevonden)")}</summary><p class="posities">{lijst}</p></details>'
             else:
                 blok = f'<small class="muted">{t("only the anchor (not scanned yet; the spots lie within " + str(g["straal"]) + " blocks)", "alleen het anker (nog niet gescand; de plekken liggen binnen " + str(g["straal"]) + " blokken)")}</small>'
-            if g["id"] in GEHEIM_GROEPEN:
+            if g["id"] in GEHEIM_GROEPEN or g["bron"] == "pp":
                 blok = spoiler(blok, "Secret spot: click to show the positions", "Geheime plek: klik voor de posities")
             nl = is_nl(g["id"]) or is_nl(g["poi"])
             rijen.append(f'<tr id="p-{g["id"]}"{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}">'

@@ -60,12 +60,12 @@ public final class PiepHaken {
             new Plek("pp_fruit_boomgaard", NodeSoort.KRUID, "pp_boomgaard", 7, 44, 1, 2, KERS, "", 0),
             new Plek("pp_fruit_bloesem", NodeSoort.KRUID, "pp_boomgaard", 5, 44, 20, 2, KERS, BLOESEM, 0.60),
             // fishing in the lake (and the pool under the Sluierval)
-            new Plek("pp_vis_strandje", NodeSoort.VIS, "pp_badhuis", 5, 34, 1, 1, "", KOI, 0.08),
-            new Plek("pp_vis_oever", NodeSoort.VIS, "pp_blub_oever", 5, 40, 12, 2, "", KOI, 0.10),
+            new Plek("pp_vis_strandje", NodeSoort.VIS, "pp_anker_vis_1", 5, 34, 1, 1, "", KOI, 0.08),
+            new Plek("pp_vis_oever", NodeSoort.VIS, "pp_anker_vis_5", 5, 40, 12, 2, "", KOI, 0.10),
             new Plek("pp_vis_wensboom", NodeSoort.VIS, "pp_wensboom", 5, 26, 22, 3, "", KOI, 0.15),
             new Plek("pp_vis_plonsjesrots", NodeSoort.VIS, "pp_plonsjesrots", 4, 24, 34, 4, "", KOI, 0.25),
-            new Plek("pp_vis_westoever", NodeSoort.VIS, "pp_amb_westoever", 4, 28, 44, 5, "", KOI, 0.15),
-            new Plek("pp_vis_sluierval", NodeSoort.VIS, "pp_sluierval_grotje", 3, 28, 56, 6, "", KOI, 0.20));
+            new Plek("pp_vis_westoever", NodeSoort.VIS, "pp_anker_vis_6", 4, 30, 44, 5, "", KOI, 0.15),
+            new Plek("pp_vis_sluierval", NodeSoort.VIS, "pp_anker_sluierval", 3, 30, 56, 6, "", KOI, 0.20));
 
     /** A bee meadow: id, POI, spots, radius, level, honey. */
     public record Korf(String id, String poi, int aantal, int straal, int level, String honing) {

@@ -48,8 +48,8 @@ public final class PiepGeluiden {
 
     private static final List<Soort> SOORTEN = List.of(
             new Soort("blubkoor", 44, 0.50f, "pp_zangkom"),
-            new Soort("waterval", 64, 0.34f, "pp_waterval_sluier,pp_waterval_bloesem,pp_waterval_oost,pp_waterval_heuvel,pp_waterval_fluister"),
-            new Soort("molentje", 18, 0.30f, "pp_molen,pp_molentje_1,pp_molentje_2,pp_molentje_3,pp_molentje_4"),
+            new Soort("waterval", 64, 0.34f, "pp_anker_sluierval,pp_anker_bloesemval,pp_anker_oostval,pp_anker_heuvelval,pp_anker_fluisterval"),
+            new Soort("molentje", 18, 0.30f, "pp_molen,pp_anker_molentje_1,pp_anker_molentje_2,pp_anker_molentje_3,pp_anker_molentje_4"),
             new Soort("beek", 13, 0.26f, ""));
 
     /** A place with little sounds: the spot, its radius, what, when (0 day, 1 night, 2 always until bedtime), the pause (ticks). */

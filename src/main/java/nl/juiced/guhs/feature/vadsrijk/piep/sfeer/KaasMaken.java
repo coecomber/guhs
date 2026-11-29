@@ -25,8 +25,9 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 /**
  * Making cheese at the Muisjesmolen: turn the {@link KaasmolentjeBlok}'s crank {@link #DRAAIEN} times and a Piepkaasje rolls out
  * ({@code pp:kaasgemaakt}); then the vat rests {@link #RUST} for you. Everyone has their own turns, no data is saved.
- * <p>The block belongs in wereld's tiles at {@code pp_kaasmolentje}; a server whose chunk was made without it gets it at that spot, or
- * (no such spot) on free floor near {@code pp_molen} ({@link #zorgVoorMolentje}: only in loaded chunks near a player).
+ * <p>The block may stand in wereld's tiles; a server whose mill was made without it gets it at {@code pp_kaasmolentje}, or (no such
+ * spot) on free floor beside {@code pp_molen_binnen}, the cheese vat's corner ({@link #zorgVoorMolentje}: only in loaded chunks near a
+ * player).
  */
 public final class KaasMaken {
     public static final int DRAAIEN = 6, RUST = 20 * 60, VERGEET = 20 * 30;
@@ -88,7 +89,7 @@ public final class KaasMaken {
             return;
         }
         ServerLevel sl = Vadsrijk.level(server);
-        BlockPos bij = PiepGebied.wereldPlek("pp_molen");   // (only once the Paradise is really built)
+        BlockPos bij = PiepGebied.wereldPlek("pp_molen_binnen");   // (only once the Paradise is really built)
         if (sl == null || bij == null) {
             return;
         }
@@ -101,7 +102,7 @@ public final class KaasMaken {
     }
 
     /**
-     * Makes sure one mill stands: at {@code plek} (wereld's spot), else within 6 blocks of {@code molen}. Returns where it stands now
+     * Makes sure one mill stands: at {@code plek} (wereld's spot), else 2-4 blocks from {@code molen} (that spot itself stays free to stand on). Returns where it stands now
      * (null: nothing loaded or free). Never replaces anything but air and plants.
      */
     @Nullable
@@ -111,14 +112,14 @@ public final class KaasMaken {
                 || !sl.isLoaded(midden.offset(8, 0, -8))) {
             return null;
         }
-        int r = plek != null ? 2 : 6;
+        int r = plek != null ? 2 : 4;
         for (BlockPos q : BlockPos.betweenClosed(midden.offset(-r, -3, -r), midden.offset(r, 4, r))) {
             if (sl.getBlockState(q).is(PiepSfeer.KAASMOLENTJE.get())) {
                 return q.immutable();
             }
         }
-        for (int d = 0; d <= r; d++) {
-            for (int dy : new int[] {0, 1, -1, 2}) {
+        for (int d = plek != null ? 0 : 2; d <= r; d++) {
+            for (int dy : plek != null ? new int[] {0, 1, -1, 2} : new int[] {0}) {
                 for (int dx = -d; dx <= d; dx++) {
                     for (int dz = -d; dz <= d; dz++) {
                         BlockPos q = midden.offset(dx, dy, dz);

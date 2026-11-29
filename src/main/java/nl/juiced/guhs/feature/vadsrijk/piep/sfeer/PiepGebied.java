@@ -31,20 +31,21 @@ public final class PiepGebied {
             p("pp_blub_oever", 5046, 65, -1394), p("pp_zangkom", 5088, 65, -1400), p("pp_badhuis", 5038, 64, -1316),
             p("pp_vakantiehoekje", 5080, 66, -1258), p("pp_boomgaard", 5060, 67, -1530), p("pp_paddenstoelen", 4906, 68, -1566),
             p("pp_bloemenvelden", 4890, 68, -1190), p("pp_wolkenweide", 5160, 69, -1270), p("pp_plonsjesrots", 4920, 65, -1346),
-            p("pp_bellendraaknest", 4920, 68, -1594), p("pp_sluierval_grotje", 4929, 66, -1652),
-            p("pp_waterval_sluier", 4929, 66, -1650), p("pp_waterval_bloesem", 5146, 67, -1593), p("pp_waterval_oost", 5231, 68, -1347),
-            p("pp_waterval_heuvel", 4760, 68, -1163), p("pp_waterval_fluister", 4676, 68, -1472),
-            p("pp_molentje_1", 4940, 66, -1530), p("pp_molentje_2", 5060, 66, -1520), p("pp_molentje_3", 4830, 67, -1247),
-            p("pp_molentje_4", 5130, 67, -1346), p("pp_regenboog", 4928, 66, -1642),
-            // our own anchor: the west shore of the lake, between the stepping stones and the Paradijsbeek
-            p("pp_amb_westoever", 4886, 64, -1400));
+            p("pp_bellendraaknest", 4920, 68, -1594), p("pp_sluierval_grotje", 4929, 74, -1647),
+            // the anchors (points in water / air)
+            p("pp_anker_sluierval", 4930, 74, -1638), p("pp_anker_bloesemval", 5148, 74, -1595), p("pp_anker_oostval", 5235, 74, -1347),
+            p("pp_anker_heuvelval", 4758, 74, -1161), p("pp_anker_fluisterval", 4672, 74, -1473),
+            p("pp_anker_molentje_1", 4932, 76, -1530), p("pp_anker_molentje_2", 5068, 77, -1524), p("pp_anker_molentje_3", 4834, 78, -1236),
+            p("pp_anker_molentje_4", 5132, 77, -1334), p("pp_anker_molen", 4808, 82, -1405), p("pp_anker_regenboog", 4931, 74, -1630),
+            p("pp_anker_vis_1", 5012, 62, -1350), p("pp_anker_vis_5", 4980, 62, -1438), p("pp_anker_vis_6", 4898, 62, -1400));
 
-    /** The brooks of the layout (x, z), from the falls to the lake; the last one runs out of it, to the west tunnel. */
+    /** The brooks of the layout (x, z): the falls' five, then the Paradijsbeek from the lake to the west tunnel. */
     public static final List<int[][]> BEEKJES = List.of(
             new int[][] {{4929, -1650}, {4920, -1630}, {4938, -1602}, {4922, -1570}, {4942, -1540}, {4928, -1508}, {4946, -1478}, {4944, -1450}},
             new int[][] {{5146, -1593}, {5126, -1576}, {5100, -1566}, {5078, -1530}, {5046, -1512}, {5020, -1480}, {4994, -1442}},
-            new int[][] {{5231, -1347}, {5202, -1338}, {5174, -1354}, {5146, -1340}, {5114, -1350}, {5080, -1344}, {5056, -1364}, {5020, -1368}},
+            new int[][] {{5231, -1347}, {5202, -1338}, {5174, -1354}, {5146, -1340}, {5114, -1350}, {5080, -1344}, {5056, -1364}, {5014, -1368}},
             new int[][] {{4760, -1163}, {4774, -1190}, {4800, -1204}, {4820, -1240}, {4846, -1254}, {4864, -1284}, {4888, -1316}},
+            new int[][] {{4676, -1472}, {4688, -1472}, {4706, -1454}, {4724, -1442}, {4736, -1414}},
             new int[][] {{4890, -1410}, {4880, -1414}, {4810, -1392}, {4745, -1412}, {4700, -1406}, {4660, -1406}});
 
     private static volatile Method methode;

@@ -134,7 +134,7 @@ public final class PiepSfeerClient {
             }
         }
         if (klok % 3 == 0 && kracht > 0.15f) {   // coloured glints in the spray where the rainbow stands
-            BlockPos b = PiepGebied.plek("pp_regenboog");
+            BlockPos b = PiepGebied.plek("pp_anker_regenboog");
             if (b != null && p.distanceToSqr(Vec3.atCenterOf(b)) < 56 * 56) {
                 int k = KLEUREN[1 + R.nextInt(6)];
                 l.addParticle(new DustParticleOptions(k, 0.9f), b.getX() + R.nextGaussian() * 7, b.getY() + 1 + R.nextDouble() * 9, b.getZ() + R.nextGaussian() * 4,
@@ -155,7 +155,7 @@ public final class PiepSfeerClient {
         if (dx * dx + dz * dz > 700.0 * 700) {
             return;
         }
-        BlockPos b = PiepGebied.plek("pp_regenboog");
+        BlockPos b = PiepGebied.plek("pp_anker_regenboog");
         if (b == null) {
             return;
         }
@@ -215,7 +215,7 @@ public final class PiepSfeerClient {
             }
         }
         mc.player.sendSystemMessage(Component.literal("Regenboog: " + (vast >= 0 ? "vast op " + Math.round(vast * 100) + "%" : "auto, nu " + Math.round(doel * 100) + "%")
-                + "  |  naglans " + Math.max(0, naRegen) / 20 + " s  |  plek " + PiepGebied.plek("pp_regenboog")
+                + "  |  naglans " + Math.max(0, naRegen) / 20 + " s  |  plek " + PiepGebied.plek("pp_anker_regenboog")
                 + (PiepGebied.wereldPlek("pp_muisjesplein") == null ? "  |  (PpPlekken niet gevonden: plekken uit de indeling)" : "")).withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 }

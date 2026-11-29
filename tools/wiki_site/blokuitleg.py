@@ -2851,3 +2851,14 @@ UITLEG["vw_postzuil"] = dict(
        "In Vadswatt there is one at every stop of the Zweeftram (Raderstation, Zuidpoort, Binnenhaven, Messinggieterij, Academy "
        "and market square). Right-click it: while the city is silent the tram hangs still, but once the Raderstation turns again "
        "you first take a round trip over the roofs and after that you travel to any other stop in a few seconds.")
+
+# piep-ambacht: the cheese mill of the Muisjesmolen (Het Piep Paradijs)
+UITLEG["pp_kaasmolentje"] = dict(
+    nl="Het handmolentje van de muisjes, op een vat met melk. Je vindt het alleen in de Muisjesmolen van Het Piep Paradijs.\n"
+       "\n"
+       "Rechtsklik erop om te draaien. Na zes keer rolt er een Piepkaasje uit; daarna moet de melk voor jou even stremmen (een "
+       "minuut). Van Piepkaasjes maak je bij de kok een Piepkaasfondue.",
+    en="The mice's hand mill, on a vat of milk. You only find it in the Muisjesmolen of Het Piep Paradijs.\n"
+       "\n"
+       "Right-click it to turn. After six turns a Piepkaasje rolls out; then the milk has to curdle for you for a minute. The cook "
+       "turns Piepkaasjes into a Piepkaasfondue.")
