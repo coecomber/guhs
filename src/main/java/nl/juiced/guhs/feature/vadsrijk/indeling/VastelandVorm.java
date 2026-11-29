@@ -654,7 +654,7 @@ public final class VastelandVorm {
         }
         if (Math.abs(x - RING_X) < RING_RO + 30 && Math.abs(z - RING_Z) < RING_RO + 30) {
             double[] r = ring(x + 0.5, z + 0.5);
-            if (r[0] <= r[1]) {
+            if (r[0] <= r[1] + 60) {          // [116-piep] the blossoming ledges belong to the Paradise (colours)
                 return "vl_paradijs";
             }
             if (r[0] < r[2]) {

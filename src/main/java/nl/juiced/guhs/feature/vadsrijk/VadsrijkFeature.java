@@ -26,6 +26,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalRegistry.register(modBus);   // U-Z6VERHAAL (zone 6 Het Zijdeland: the story)
         nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalRegistry.register(modBus);   // Z7-verhaal (zone 7 Vadswatt: the story)
         nl.juiced.guhs.feature.vadsrijk.niemandsland.NlRegistry.register(modBus);   // Z7-leven (round 3: life in no-man's-land 6-7)
+        nl.juiced.guhs.feature.vadsrijk.piep.wereld.PpBlokken.register(modBus);   // piep-wereld: the Paradise's zone-only deco blocks
         nl.juiced.guhs.feature.vadsrijk.zone4.verhaal.Z4VerhaalRegistry.register(modBus);   // T-Z4VERHAAL (zone 4 De Lampionkust, story)
         nl.juiced.guhs.feature.vadsrijk.economie.EconomieRegistry.register(modBus);
         nl.juiced.guhs.feature.vadsrijk.zone2.systemen.Z2SystemenRegistry.register(modBus);

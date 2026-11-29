@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "eind=false,kleur=0": {
+   "model": "guhs:block/piep/lint_0"
+  },
+  "eind=true,kleur=0": {
+   "model": "guhs:block/piep/lint_eind_0"
+  },
+  "eind=false,kleur=1": {
+   "model": "guhs:block/piep/lint_1"
+  },
+  "eind=true,kleur=1": {
+   "model": "guhs:block/piep/lint_eind_1"
+  },
+  "eind=false,kleur=2": {
+   "model": "guhs:block/piep/lint_2"
+  },
+  "eind=true,kleur=2": {
+   "model": "guhs:block/piep/lint_eind_2"
+  },
+  "eind=false,kleur=3": {
+   "model": "guhs:block/piep/lint_3"
+  },
+  "eind=true,kleur=3": {
+   "model": "guhs:block/piep/lint_eind_3"
+  },
+  "eind=false,kleur=4": {
+   "model": "guhs:block/piep/lint_4"
+  },
+  "eind=true,kleur=4": {
+   "model": "guhs:block/piep/lint_eind_4"
+  }
+ }
+}

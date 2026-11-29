@@ -28,6 +28,8 @@ import nbtsnel  # noqa: E402
 import niemandsland_vl as NL  # noqa: E402
 import plan_vl as PL  # noqa: E402
 import zeenaad as ZN  # noqa: E402
+PP = PL.piep_plan()                                         # [116-piep] Het Piep Paradijs (tools/vadsrijk/piep)
+import pp_bouw as PB  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(VR, "..", ".."))
 UIT = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
@@ -201,9 +203,10 @@ def bouw(tx, tz, borden):
         ref = hp[i, k]
         for yy in range(ref + 1, min(ref + PL.TUNNEL_HOOG + 2, h[i, k] + 1)):
             vol[i, yy, k] = STB[int(ZN.hash01(X[i, k] + yy, Z[i, k], 54) * 4)]
+    azalea = PP.kleur(vol, X, Z, c, P)          # [116-piep] Het Piep Paradijs: surface + the mossy ledge rock
     # ---- hollowing (6-neighbour, with the halo; air/water/paths/slabs are not opaque) -----------------------------------
     nop = np.zeros(len(P.p.lijst) + 64, bool)
-    nop[list(niet_opaak_ids())] = True
+    nop[list(niet_opaak_ids()) + list(azalea)] = True
     op = ~nop[vol]
     # [113-land] a halo column inside a zone box is that zone's OWN tile (its real ground can be lower than my plan): never
     # count it as a closed wall, so the mainland edge column keeps its side faces (no look into a hollow, 3776,-1152)
@@ -301,10 +304,13 @@ def bouw(tx, tz, borden):
         verbindt = keizer_details(v, ci, Xi, Zi) or verbindt
     # plants + trees on open ground (not on the spot pads: they get their own garden)
     ci["weg"] = ci["weg"] | NL.vlak_masker(Xi, Zi)
+    if "piep" in ci:                            # [116-piep] the Paradise has its own trees and plants (pp_bouw)
+        ci["weg"] = ci["weg"] | (ci["piep"] > 0)
     planten(v, ci, Xi, Zi)
     spoor_gras(v, ci, Xi, Zi, wegmat[1:-1, 1:-1], opland[1:-1, 1:-1])
     # [113-land] the no-man's-land: spots, lamp posts, paradise entrances (niemandsland_vl; world-coordinate block map)
     verbindt = NL.plak(tx, tz, v, extra, P) or verbindt
+    verbindt = PB.plak(tx, tz, v, extra, P) or verbindt      # [116-piep] the Paradise: path slabs, bridges, houses, trees, plants
     # marker signs
     for key, bx, bz, dx, dz in borden:
         i, k = int(math.floor(bx)) - x0, int(math.floor(bz)) - z0

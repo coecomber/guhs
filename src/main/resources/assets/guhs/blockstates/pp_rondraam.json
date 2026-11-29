@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "bak=false,facing=north": {
+   "model": "guhs:block/piep/rondraam"
+  },
+  "bak=true,facing=north": {
+   "model": "guhs:block/piep/rondraam_bak"
+  },
+  "bak=false,facing=east": {
+   "model": "guhs:block/piep/rondraam",
+   "y": 90
+  },
+  "bak=true,facing=east": {
+   "model": "guhs:block/piep/rondraam_bak",
+   "y": 90
+  },
+  "bak=false,facing=south": {
+   "model": "guhs:block/piep/rondraam",
+   "y": 180
+  },
+  "bak=true,facing=south": {
+   "model": "guhs:block/piep/rondraam_bak",
+   "y": 180
+  },
+  "bak=false,facing=west": {
+   "model": "guhs:block/piep/rondraam",
+   "y": 270
+  },
+  "bak=true,facing=west": {
+   "model": "guhs:block/piep/rondraam_bak",
+   "y": 270
+  }
+ }
+}

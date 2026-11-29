@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "voet=false": {
+   "model": "guhs:block/piep/waterval"
+  },
+  "voet=true": {
+   "model": "guhs:block/piep/waterval_voet"
+  }
+ }
+}

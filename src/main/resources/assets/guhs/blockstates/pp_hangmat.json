@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "deel=eind,facing=east,kleur=0": {
+   "model": "guhs:block/piep/hangmat_eind_0"
+  },
+  "deel=eind,facing=east,kleur=1": {
+   "model": "guhs:block/piep/hangmat_eind_1"
+  },
+  "deel=midden,facing=east,kleur=0": {
+   "model": "guhs:block/piep/hangmat_midden_0"
+  },
+  "deel=midden,facing=east,kleur=1": {
+   "model": "guhs:block/piep/hangmat_midden_1"
+  },
+  "deel=eind,facing=south,kleur=0": {
+   "model": "guhs:block/piep/hangmat_eind_0",
+   "y": 90
+  },
+  "deel=eind,facing=south,kleur=1": {
+   "model": "guhs:block/piep/hangmat_eind_1",
+   "y": 90
+  },
+  "deel=midden,facing=south,kleur=0": {
+   "model": "guhs:block/piep/hangmat_midden_0",
+   "y": 90
+  },
+  "deel=midden,facing=south,kleur=1": {
+   "model": "guhs:block/piep/hangmat_midden_1",
+   "y": 90
+  },
+  "deel=eind,facing=west,kleur=0": {
+   "model": "guhs:block/piep/hangmat_eind_0",
+   "y": 180
+  },
+  "deel=eind,facing=west,kleur=1": {
+   "model": "guhs:block/piep/hangmat_eind_1",
+   "y": 180
+  },
+  "deel=midden,facing=west,kleur=0": {
+   "model": "guhs:block/piep/hangmat_midden_0",
+   "y": 180
+  },
+  "deel=midden,facing=west,kleur=1": {
+   "model": "guhs:block/piep/hangmat_midden_1",
+   "y": 180
+  },
+  "deel=eind,facing=north,kleur=0": {
+   "model": "guhs:block/piep/hangmat_eind_0",
+   "y": 270
+  },
+  "deel=eind,facing=north,kleur=1": {
+   "model": "guhs:block/piep/hangmat_eind_1",
+   "y": 270
+  },
+  "deel=midden,facing=north,kleur=0": {
+   "model": "guhs:block/piep/hangmat_midden_0",
+   "y": 270
+  },
+  "deel=midden,facing=north,kleur=1": {
+   "model": "guhs:block/piep/hangmat_midden_1",
+   "y": 270
+  }
+ }
+}

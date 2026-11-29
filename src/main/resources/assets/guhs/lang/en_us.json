@@ -49407,7 +49407,7 @@
   "vadsrijk.vasteland.bord.pas.3": "kijk uit je",
   "vadsrijk.vasteland.bord.pas.4": "vadsjes!",
   "biome.guhs.vadsrijk_vl_niemandsland": "Het Vadsrijk - Het Niemandsland",
-  "biome.guhs.vadsrijk_vl_paradijs": "Het Vadsrijk - Het Verborgen Paradijs",
+  "biome.guhs.vadsrijk_vl_paradijs": "Het Vadsrijk - Het Piep Paradijs",
   "biome.guhs.vadsrijk_vl_paradijsbergen": "Het Vadsrijk - De Paradijsbergen",
   "biome.guhs.vadsrijk_vl_kieszone_a": "Het Vadsrijk - Kieszone A (Lange Vinger)",
   "biome.guhs.vadsrijk_vl_kieszone_b": "Het Vadsrijk - Kieszone B (Duim)",
@@ -51902,5 +51902,16 @@
   "vadsrijk.ambacht.recept.post_ballonbril": "Ballonbril (naar huis)",
   "vadsrijk.ambacht.recept.post_ballonpet": "Ballonpet (naar huis)",
   "vadsrijk.ambacht.recept.post_duikbril": "Duikbril (naar huis)",
-  "vadsrijk.ambacht.recept.post_sterrencape": "Sterrencape (naar huis)"
+  "vadsrijk.ambacht.recept.post_sterrencape": "Sterrencape (naar huis)",
+  "block.guhs.pp_muizendeurtje": "Muizendeurtje",
+  "block.guhs.pp_rondraam": "Rond raampje",
+  "block.guhs.pp_hangmat": "Hangmat",
+  "block.guhs.pp_lint": "Wenslint",
+  "block.guhs.pp_waterval": "Waterval",
+  "block.guhs.pp_roze_muizen_deur": "Muizendeur",
+  "block.guhs.pp_blauw_muizen_deur": "Muizendeur",
+  "block.guhs.pp_geel_muizen_deur": "Muizendeur",
+  "block.guhs.pp_groen_muizen_deur": "Muizendeur",
+  "block.guhs.pp_paars_muizen_deur": "Muizendeur",
+  "block.guhs.pp_oranje_muizen_deur": "Muizendeur"
 }

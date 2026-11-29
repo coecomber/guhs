@@ -630,7 +630,7 @@ def poorten():
 # =====================================================================================================================
 # the ground (everything except the roads)
 # =====================================================================================================================
-def kolom(X, Z, met_wegen=True):
+def kolom(X, Z, met_wegen=True, piep=True):
     """All column data at block coords X, Z (2D float arrays, same shape). Returns a dict of arrays:
       h      top solid block y (ground, river/sea/lake bed, ring rock, wall top)
       w      water surface y (62) or -1
@@ -722,7 +722,18 @@ def kolom(X, Z, met_wegen=True):
            "carve0": np.full(sh, -1, np.int32), "carve1": np.full(sh, -1, np.int32), "rbed": bed, "h_grond": h_grond}
     if met_wegen:
         wegen_toepassen(X, Z, uit)
+        if piep:                     # [116-piep] Het Piep Paradijs: the basin + the inside of the ring (after the roads: outside stays)
+            piep_plan().toepassen(X, Z, uit)
     return uit
+
+
+def piep_plan():
+    """[116-piep] tools/vadsrijk/piep/pp_plan.py (imported late: it imports this module)."""
+    d = os.path.join(VR, "piep")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import pp_plan
+    return pp_plan
 
 
 def oppervlak(X, Z, h, soort, zone, woest, grauw, oever, C, rt, rd, rhw):

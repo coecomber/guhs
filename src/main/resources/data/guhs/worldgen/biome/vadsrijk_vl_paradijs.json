@@ -1,16 +1,16 @@
 {
   "attributes": {
-    "minecraft:visual/fog_color": "#ffe4f2",
-    "minecraft:visual/sky_color": "#d4c8f8",
-    "minecraft:visual/water_fog_color": "#3aa8b0"
+    "minecraft:visual/fog_color": "#ffe6f3",
+    "minecraft:visual/sky_color": "#cfd0fb",
+    "minecraft:visual/water_fog_color": "#9fe6f2"
   },
   "has_precipitation": false,
   "temperature": 0.7,
   "downfall": 0.0,
   "effects": {
-    "water_color": "#5aa8c8",
-    "foliage_color": "#88d070",
-    "grass_color": "#a8e47c"
+    "water_color": "#86d6ee",
+    "foliage_color": "#9cdc86",
+    "grass_color": "#aee88a"
   },
   "spawners": {},
   "spawn_costs": {},

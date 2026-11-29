@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,kleur=0": {
+   "model": "guhs:block/piep/muizendeurtje_roze"
+  },
+  "facing=north,kleur=1": {
+   "model": "guhs:block/piep/muizendeurtje_blauw"
+  },
+  "facing=north,kleur=2": {
+   "model": "guhs:block/piep/muizendeurtje_geel"
+  },
+  "facing=north,kleur=3": {
+   "model": "guhs:block/piep/muizendeurtje_groen"
+  },
+  "facing=north,kleur=4": {
+   "model": "guhs:block/piep/muizendeurtje_paars"
+  },
+  "facing=north,kleur=5": {
+   "model": "guhs:block/piep/muizendeurtje_oranje"
+  },
+  "facing=east,kleur=0": {
+   "model": "guhs:block/piep/muizendeurtje_roze",
+   "y": 90
+  },
+  "facing=east,kleur=1": {
+   "model": "guhs:block/piep/muizendeurtje_blauw",
+   "y": 90
+  },
+  "facing=east,kleur=2": {
+   "model": "guhs:block/piep/muizendeurtje_geel",
+   "y": 90
+  },
+  "facing=east,kleur=3": {
+   "model": "guhs:block/piep/muizendeurtje_groen",
+   "y": 90
+  },
+  "facing=east,kleur=4": {
+   "model": "guhs:block/piep/muizendeurtje_paars",
+   "y": 90
+  },
+  "facing=east,kleur=5": {
+   "model": "guhs:block/piep/muizendeurtje_oranje",
+   "y": 90
+  },
+  "facing=south,kleur=0": {
+   "model": "guhs:block/piep/muizendeurtje_roze",
+   "y": 180
+  },
+  "facing=south,kleur=1": {
+   "model": "guhs:block/piep/muizendeurtje_blauw",
+   "y": 180
+  },
+  "facing=south,kleur=2": {
+   "model": "guhs:block/piep/muizendeurtje_geel",
+   "y": 180
+  },
+  "facing=south,kleur=3": {
+   "model": "guhs:block/piep/muizendeurtje_groen",
+   "y": 180
+  },
+  "facing=south,kleur=4": {
+   "model": "guhs:block/piep/muizendeurtje_paars",
+   "y": 180
+  },
+  "facing=south,kleur=5": {
+   "model": "guhs:block/piep/muizendeurtje_oranje",
+   "y": 180
+  },
+  "facing=west,kleur=0": {
+   "model": "guhs:block/piep/muizendeurtje_roze",
+   "y": 270
+  },
+  "facing=west,kleur=1": {
+   "model": "guhs:block/piep/muizendeurtje_blauw",
+   "y": 270
+  },
+  "facing=west,kleur=2": {
+   "model": "guhs:block/piep/muizendeurtje_geel",
+   "y": 270
+  },
+  "facing=west,kleur=3": {
+   "model": "guhs:block/piep/muizendeurtje_groen",
+   "y": 270
+  },
+  "facing=west,kleur=4": {
+   "model": "guhs:block/piep/muizendeurtje_paars",
+   "y": 270
+  },
+  "facing=west,kleur=5": {
+   "model": "guhs:block/piep/muizendeurtje_oranje",
+   "y": 270
+  }
+ }
+}

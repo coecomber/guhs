@@ -1,0 +1,112 @@
+{
+ "variants": {
+  "facing=east,half=lower,hinge=left,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=east,half=upper,hinge=left,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht"
+  },
+  "facing=east,half=lower,hinge=left,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=east,half=upper,hinge=left,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open"
+  },
+  "facing=east,half=lower,hinge=right,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=east,half=upper,hinge=right,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht"
+  },
+  "facing=east,half=lower,hinge=right,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=east,half=upper,hinge=right,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open"
+  },
+  "facing=south,half=lower,hinge=left,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=south,half=upper,hinge=left,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 90
+  },
+  "facing=south,half=lower,hinge=left,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=south,half=upper,hinge=left,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 90
+  },
+  "facing=south,half=lower,hinge=right,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=south,half=upper,hinge=right,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 90
+  },
+  "facing=south,half=lower,hinge=right,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=south,half=upper,hinge=right,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 90
+  },
+  "facing=west,half=lower,hinge=left,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=west,half=upper,hinge=left,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 180
+  },
+  "facing=west,half=lower,hinge=left,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=west,half=upper,hinge=left,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 180
+  },
+  "facing=west,half=lower,hinge=right,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=west,half=upper,hinge=right,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 180
+  },
+  "facing=west,half=lower,hinge=right,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=west,half=upper,hinge=right,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 180
+  },
+  "facing=north,half=lower,hinge=left,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=north,half=upper,hinge=left,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 270
+  },
+  "facing=north,half=lower,hinge=left,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=north,half=upper,hinge=left,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 270
+  },
+  "facing=north,half=lower,hinge=right,open=false": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=north,half=upper,hinge=right,open=false": {
+   "model": "guhs:block/piep/muizendeur_oranje_dicht",
+   "y": 270
+  },
+  "facing=north,half=lower,hinge=right,open=true": {
+   "model": "guhs:block/piep/leeg"
+  },
+  "facing=north,half=upper,hinge=right,open=true": {
+   "model": "guhs:block/piep/muizendeur_oranje_open",
+   "y": 270
+  }
+ }
+}
