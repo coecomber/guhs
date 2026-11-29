@@ -8,13 +8,13 @@
 
 - zone 6: noord: 1024 land, max 0, >2: 0, mean 0.00; zuid: 987 land, max 0, >2: 0, mean 0.00; west: 219 land, max 0, >2: 0, mean 0.00; oost: 768 land, max 1, >2: 0, mean 0.00
 - zone 7: noord: 425 land, max 0, >2: 0, mean 0.00; zuid: 941 land, max 0, >2: 0, mean 0.00; west: 832 land, max 0, >2: 0, mean 0.00; oost: 896 land, max 1, >2: 0, mean 0.01
-- every tile edge (land): steps > 2: 4310 of 306168 (inside tiles: 2.05 % of the x-steps are > 2)
+- every tile edge (land): steps > 2: 4310 of 306124 (inside tiles: 2.05 % of the x-steps are > 2)
 
 ## 2b. Exposed hollows across tile edges (a hollow column side facing open air: the 'look into the abyss' seam)
 
 - columns without any ground (and no water) along the zone-box edges: **0**
 - zone box <-> mainland: **5** edge cells with a hole of >= 2 blocks; worst: 14 at (3263, -744) tops 49/64, 14 at (3263, -745) tops 49/64, 14 at (3263, -746) tops 49/64, 9 at (3263, -743) tops 49/65, 9 at (3263, -747) tops 49/65
-- mainland <-> mainland: **110** edge cells with a hole of >= 2 blocks; worst: 89 at (5132, -1665) tops 105/195, 60 at (5503, -3196) tops 120/59, 60 at (5503, -3197) tops 120/59, 26 at (5137, -1153) tops 126/153, 26 at (5136, -1153) tops 126/153, 25 at (4857, -1089) tops 97/123, 25 at (4749, -1601) tops 150/124, 24 at (5058, -1089) tops 121/146, 24 at (5057, -1089) tops 121/146, 24 at (5056, -1089) tops 121/146, 24 at (5055, -1088) tops 121/146, 24 at (4856, -1089) tops 98/123
+- mainland <-> mainland: **42** edge cells with a hole of >= 2 blocks; worst: 60 at (5503, -3196) tops 120/59, 60 at (5503, -3197) tops 120/59, 18 at (6015, -2522) tops 79/60, 13 at (4890, -1537) tops 79/64, 12 at (4899, -1537) tops 79/65, 11 at (4927, -1538) tops 78/65, 11 at (4926, -1537) tops 77/65, 10 at (4925, -1537) tops 78/66, 10 at (4924, -1537) tops 78/66, 10 at (4923, -1537) tops 78/66, 10 at (4922, -1537) tops 78/66, 10 at (4921, -1537) tops 77/66
 - inside a zone (its own tiles): **1606** edge cells with a hole of >= 2 blocks; worst: 84 at (3839, -1959) tops 63/148, 81 at (3839, -1890) tops 148/66, 63 at (4031, -1828) tops 128/63, 63 at (4031, -1835) tops 128/63, 63 at (4031, -1836) tops 128/63, 57 at (4172, -2369) tops 63/121, 57 at (4168, -2369) tops 63/121, 54 at (4149, -705) tops 77/132, 54 at (4130, -705) tops 77/133, 47 at (3839, -1813) tops 63/111, 46 at (3967, -1893) tops 63/110, 46 at (3967, -1895) tops 63/110
 
 ## 3. Routes (roads, bridges, tunnels, pass)
@@ -42,12 +42,12 @@
 |---|---|---|---|
 | De Vadsstroom | 1984 | 1940 | 1983 |
 | Vadswattbeek | 64 | 64 | 64 |
-| Paradijsbeek | 222 | 199 | 191 |
+| Paradijsbeek | 222 | 222 | 222 |
 | Oostbeek | 654 | 653 | 653 |
 | De Zijdebeek | 1160 | 1103 | 1149 |
 | Saffraanmonding | 37 | 0 | 37 |
 
-- closed water bodies >= 300 columns (lakes/ponds, not rivers): 17986 at ~(3612, -1860), 16000 at ~(4931, -1387), 12305 at ~(3999, -805), 2380 at ~(3779, -1671), 1218 at ~(3326, -1124), 1099 at ~(4721, -3527), 646 at ~(3452, -1703), 543 at ~(6028, -3919)
+- closed water bodies >= 300 columns (lakes/ponds, not rivers): 17986 at ~(3612, -1860), 12305 at ~(3999, -805), 2380 at ~(3779, -1671), 1218 at ~(3326, -1124), 1099 at ~(4721, -3527), 646 at ~(3452, -1703), 543 at ~(6028, -3919)
 - straight water edges > 40 blocks (coast/river/canal, land side + water side): **7**
   - 134 blocks, water noord, (3894, -1658) .. (4028, -1658)
   - 88 blocks, water noord, (3850, -2466) .. (3938, -2466)

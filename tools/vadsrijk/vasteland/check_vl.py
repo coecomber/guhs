@@ -50,8 +50,6 @@ GROND_NIET = ("leaves", "_log", "_wood", "fence", "_wall", "planks", "lantern", 
 
 def grondachtig(n):
     k = n.split(":")[-1]
-    if k == "flowering_azalea_leaves":         # [116-piep] the green patches IN the ledge wall's face
-        return True
     return not any(t in k for t in GROND_NIET)
 
 
@@ -93,6 +91,8 @@ def toplaag():
             vol[xs[g], ys[g], zs[g]] = True
             heeft = vol.any(axis=1)
             gt = np.where(heeft, 319 - np.argmax(vol[:, ::-1, :], axis=1), -1).astype(np.int16)
+            az = np.array(["flowering_azalea_leaves" in n for n in naam] + [False])[st]    # [116-piep] green patches IN the ledge wall's face
+            vol[xs[az], ys[az], zs[az]] = True
             leeg = ~vol & (yy < gt[:, None, :])
             va = (np.where(leeg, yy, -1).max(axis=1) + 1).astype(np.int16)
             gtop[sx:sx + T, sz:sz + T] = gt
