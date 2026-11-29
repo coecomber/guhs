@@ -227,7 +227,8 @@ public class VadsrijkZ7RaidGameTests {
             a.snapTo(zelf.getX() + 1, zelf.getY(), zelf.getZ());
         });
         helper.runAfterDelay(Omroep.ZELF_TICKS + 60, () -> {
-            helper.assertTrue(zelf.stand() == 0 && !Z7Raid.gedempt(a), "solo: switched off himself after 3 s next to it (stand " + zelf.stand()
+            // (not "!gedempt": his Volume Nul may mute everybody again by then, a normal attack)
+            helper.assertTrue(zelf.stand() == 0 && o.uitgezet == 2, "solo: switched off himself after 3 s next to it (stand " + zelf.stand()
                     + ", muted " + Z7Raid.gedempt(a) + ", off " + o.uitgezet + ", moved to " + ver[0] + ", alive " + a.isAlive() + "/" + zelf.isAlive() + "/" + o.isAlive() + ")");
             Z7Raid.wisAlles();
             o.discard();
