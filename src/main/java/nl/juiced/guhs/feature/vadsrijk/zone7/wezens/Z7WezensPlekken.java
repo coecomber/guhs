@@ -86,7 +86,7 @@ public final class Z7WezensPlekken {
     }
 
     public static final List<Straat> STRATEN = new ArrayList<>();
-    public static final int STRAAT_STRAAL = 16;
+    public static final int STRAAT_STRAAL = 16, STRAAT_SPAWN = 11;
 
     /** Leaders: name -> spot. */
     public static final Map<String, BlockPos> LEIDERS = new LinkedHashMap<>();
@@ -121,7 +121,7 @@ public final class Z7WezensPlekken {
     private static void straat(String naam, String wereld, int x, int z) {
         BlockPos c = w("z7w_straat_" + naam, wereld, 0, 0, x, 64, z);
         STRATEN.add(new Straat(naam, c, STRAAT_STRAAL));
-        r("straten", STRATEN.size(), c, 11);
+        r("straten", STRATEN.size(), c, STRAAT_SPAWN);
     }
 
     static {
@@ -139,10 +139,10 @@ public final class Z7WezensPlekken {
         r("zuidoever", 3, w("z7w_oever_3", 4185, 64, -1636), 10);
         r("zuidoever", 4, w("z7w_oever_4", 4380, 64, -1640), 10);
         // De Vadshoeves (the fields between the farms)
-        r("hoeves", 1, w("z7w_hoeves_1", 4040, 64, -2190), 11);
+        r("hoeves", 1, w("z7w_hoeves_1", 4040, 64, -2200), 11);
         r("hoeves", 2, w("z7w_hoeves_2", 4205, 64, -2212), 11);
         r("hoeves", 3, w("z7w_hoeves_3", 4340, 64, -2100), 11);
-        r("hoeves", 4, w("z7w_hoeves_4", 4085, 64, -2160), 10);
+        r("hoeves", 4, w("z7w_hoeves_4", 4135, 64, -2165), 10);   // (1.11.4: was 4085, inside the town box: nothing ever spawned)
         // the eastern meadows along the Stoomwals' lap
         r("weiden", 1, w("z7w_weiden_1", 4250, 66, -1960), 12);
         r("weiden", 2, w("z7w_weiden_2", 4300, 66, -1800), 12);

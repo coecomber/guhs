@@ -314,7 +314,7 @@ def teksten():
         K + "tip.boorkop": "Een rode strook = hij stormt. Ramt hij de muur, dan zit hij even vast: sla dan hard! Verdwijnt hij in de vloer, loop weg van de cirkel onder je.",
         # access + hatch
         K + "toegang.open": "Hoofdingenieur Tandje fluistert: \"Het luik in de Asput is open voor jou. Njeg... wees stil daarbeneden.\"",
-        K + "luik.dicht": "Het koperen luik zit potdicht. Hoofdingenieur Tandje heeft de sleutel, njeg.",
+        K + "luik.dicht": "Het koperen luik zit potdicht. Hoofdingenieur Tandje doet het pas open in hoofdstap 4 van Vadswatt (Het Hart van de Centrale), njeg.",
         K + "luik.neer": "Je klimt door het luik omlaag, het Hart van de Centrale in...",
         K + "luik.op": "Je klimt door het luik terug naar boven, de Asput in.",
         K + "luik.eruit": "Dit is nog niet jouw plek. Je staat weer in de Asput.",

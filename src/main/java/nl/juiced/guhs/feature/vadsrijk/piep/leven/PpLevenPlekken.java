@@ -167,9 +167,9 @@ public final class PpLevenPlekken {
         npc("pp_herder", "pp_npc_weide", 0, 0);
         npc("pp_imker", "pp_bijenkorf_2", 0, 0);
         // the babies on the play meadow
-        npc("pp_babyguh", "pp_kraamkamer_speelweide", -2, 1);
+        npc("pp_babyguh", "pp_kraamkamer_speelweide", -1, 1);   // (1.11.4: was (-2, 1), in the grass: nobody could click it)
         npc("pp_babyguh2", "pp_kraamkamer_speelweide", 1, -2);
-        npc("pp_babymuis", "pp_kraamkamer_speelweide", 0, 2);
+        npc("pp_babymuis", "pp_kraamkamer_speelweide", 2, 1);   // (1.11.4: was (0, 2), in a flower)
 
         // the finds lie on the world's own reachable stand spots (the blanket: two blocks south of it)
         vondst("pp_herinnering", "pp_oma", "pp_wensboom", 0, 0, "pp_npc_wortel_6", 0, 0, "pp_npc_kaaskraam_4", 0, 0);

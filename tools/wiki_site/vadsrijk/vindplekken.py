@@ -126,6 +126,18 @@ class Gids:
         self.training = _lijst(st.get("TRAINING")) if isinstance(st.get("TRAINING"), tuple) else None
         self.mika_kraam = _lijst(st.get("MIKA_KRAAM")) if isinstance(st.get("MIKA_KRAAM"), tuple) else None
         self._spawners = rt.get("spawners", [])
+        # 1.11.4: Vadswatt's silent streets (Z7VerhaalPlekken.GEBIED_KEUZE): the groups the quests point at, read from the street spawners
+        self.keuze = {"z7_dempers": [], "z7_automaten": [], "z7_poetsers": [], "z7_bezorgers": []}
+        for s in self._spawners:
+            m = re.match(r"z7wezens:z7w_straat_([a-z_]+)#(.+)", s["id"])
+            if not m:
+                continue
+            g = "z7_stil_" + m[1]
+            self.gebied.setdefault(g, list(s["centrum"]))
+            soort = m[2]
+            for groep in (["z7_dempers"] if soort.startswith("demper") else ["z7_automaten", "z7_poetsers" if soort.endswith("poetser") else "z7_bezorgers"]):
+                if g not in self.keuze[groep]:
+                    self.keuze[groep].append(g)
         self._gebieden = None
 
     # ---- the finds -------------------------------------------------------------------------------------------------------------
@@ -153,7 +165,8 @@ class Gids:
         g = self._gebieden.get(gid)
         if not g:
             return None
-        pts = [s["centrum"] for s in self._spawners if self.bron.in_gebied(g, s["centrum"][0], s["centrum"][1] if s.get("grot") else None, s["centrum"][2])
+        # (1.11.4: not the trash of the locked dungeon under the town: "the middle of the creatures" pointed behind its closed hatch)
+        pts = [s["centrum"] for s in self._spawners if not s["id"].startswith("z7kerker:") and self.bron.in_gebied(g, s["centrum"][0], s["centrum"][1] if s.get("grot") else None, s["centrum"][2])
                and not s["type"].endswith(("proefklodder", "proefkloddertje"))]
         if not pts:
             return None
@@ -191,7 +204,13 @@ class Gids:
             if pos:
                 keys.append(P + k + "." + v)
                 zet(pos)
-            if k == "gebied":
+            if k == "gebied" and v in self.keuze:   # (1.11.4: several streets: the tracker picks the nearest one)
+                punten.clear()
+                for g in self.keuze[v]:
+                    nl, en = self.tekst("vadsrijk.kern.gebied." + g)
+                    zet(self.gebied.get(g), nl, en)
+                    gebieden.append(g)
+            elif k == "gebied":
                 gebieden.append(v)
         # per goal kind (QuestStap.doel), always: it adds what an explicit target leaves out
         if soort == "praat":

@@ -121,11 +121,11 @@
         },
         {
           "soort": "opvrolijk",
-          "doel": "guhs:vr_z7_mob_demper",
+          "doel": "guhs:vr_z7_mob_demper|guhs:vr_z7_mob_demper_toeteraar|guhs:vr_z7_mob_demper_rookguh|guhs:vr_z7_mob_demper_posterplakker",
           "n": 4,
           "bron": "",
           "kans": 0.0,
-          "plek": "gebied:z7_vadswatt"
+          "plek": "gebied:z7_dempers"
         },
         {
           "soort": "praat",
@@ -204,9 +204,9 @@
           "soort": "verzamel",
           "doel": "guhs:vr_z7_npc_tandwielveer",
           "n": 3,
-          "bron": "gebied:z7_vadswatt",
-          "kans": 0.35,
-          "plek": "gebied:z7_vadswatt"
+          "bron": "guhs:vr_z7_mob_automaat_poetser|guhs:vr_z7_mob_automaat_bezorger",
+          "kans": 0.6,
+          "plek": "gebied:z7_automaten"
         },
         {
           "soort": "gebied",
@@ -456,7 +456,7 @@
           "n": 5,
           "bron": "",
           "kans": 0.0,
-          "plek": "gebied:z7_vadswatt"
+          "plek": "gebied:z7_poetsers"
         },
         {
           "soort": "praat",
@@ -1396,7 +1396,7 @@
           "n": 4,
           "bron": "",
           "kans": 0.0,
-          "plek": "gebied:z7_vadswatt"
+          "plek": "gebied:z7_bezorgers"
         },
         {
           "soort": "praat",

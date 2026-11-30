@@ -782,7 +782,8 @@ public final class QuestRobot {
             }
             e = baas ? baasType().create(p.level(), EntitySpawnReason.EVENT) : KernRegistry.PROEFKLODDER.get().create(p.level(), EntitySpawnReason.EVENT);
         } else {
-            Identifier id = Identifier.tryParse(doel.contains(":") ? doel : "guhs:" + doel);
+            String eerste = doel.split("\\|")[0];   // (1.11.4: "type|type" = any of these kinds)
+            Identifier id = Identifier.tryParse(eerste.contains(":") ? eerste : "guhs:" + eerste);
             if (id == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
                 vast(u, u.stap, "wezen '" + doel + "' bestaat niet (entity registry)");
                 return null;

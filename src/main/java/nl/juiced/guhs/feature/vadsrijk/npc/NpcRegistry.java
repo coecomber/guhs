@@ -90,6 +90,7 @@ public final class NpcRegistry {
             NpcRollen.koppelAlles();
         });
         NeoForge.EVENT_BUS.addListener(NpcHaken::klikBlok);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, NpcKlik::klik);   // 1.11.4: an NPC in the grass
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Werver.wis());
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
             // (fix round 2) the view distance tip on arrival; a first visit gets it at the end of the opening scene instead

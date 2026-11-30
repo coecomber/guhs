@@ -395,6 +395,18 @@ PLEK_GEBIED = {
     "z7_kopermijn": "bij De Kopermijn in het noordwesten, buiten de Mijnpoort",
     "z7_proefveld": "op Het Proefveld in het noordoosten, achter De Vadshoeves",
     "z7_zijdeoever": "op De Zuidoever, aan het kanaal voor de stad",
+    # 1.11.4: the silent streets (Z7VerhaalPlekken.GEBIED_KEUZE: the tracker picks the nearest one of a group)
+    "z7_stil_pijpensteeg": "in De Pijpensteeg, een stille straat in het zuiden van Vadswatt",
+    "z7_stil_glazen_passage": "in De Glazen Passage, een stille straat in het noorden van Vadswatt",
+    "z7_stil_tweelinghof": "op Het Tweelinghof, een stil plein in het westen van Vadswatt",
+    "z7_stil_spoelplein": "op Het Spoelplein, een stil plein in het noordoosten van Vadswatt",
+    "z7_stil_ertsplein": "op Het Ertsplein, een stil plein in het noorden van Vadswatt",
+    "z7_stil_spiraalplein": "op Het Spiraalplein, een stil plein in het oosten van Vadswatt",
+    "z7_stil_kraanplein": "op Het Kraanplein, een stil plein bij de haven van Vadswatt",
+    "z7_dempers": "in de zeven stille straten van Vadswatt",
+    "z7_automaten": "in de zeven stille straten van Vadswatt",
+    "z7_poetsers": "in stille straten van Vadswatt: De Pijpensteeg, De Glazen Passage, Het Ertsplein en Het Spiraalplein",
+    "z7_bezorgers": "in stille straten van Vadswatt: Het Tweelinghof, Het Spoelplein, Het Kraanplein en De Glazen Passage",
 }
 PLEK_KAMPVUUR = {
     "z7_vadswatt": "op het Poortplein, net binnen de Zuidpoort, bij Stadswacht Grendel",
@@ -497,8 +509,9 @@ Q(HQ[1], "hoofd", "z7_tandje", "Het Stille Bevel",
    D("gebied", "poi:z7_bevelposter", 1, "Lees de grote poster aan de voet van De Wijstoren, de grauwe achtkantige toren in het Hoedenkwartier",
      plek="poi:z7_bevelposter"),
    D("meld", "z7:bevel", 1, "Lees Het Stiltebevel van Kanselier Wijsneus helemaal", plek="poi:z7_bevelposter"),
-   D("opvrolijk", mob("demper"), 4, "Jaag 4 Dempers weg, de Mika's met oorwarmers en dempers op stokken (ze patrouilleren door de stad)",
-     plek="gebied:z7_vadswatt"),
+   D("opvrolijk", "|".join(mob(m) for m in ("demper", "demper_toeteraar", "demper_rookguh", "demper_posterplakker")), 4,
+     "Jaag 4 Dempers weg, de Mika's met oorwarmers en dempers op stokken (alle soorten tellen; ze patrouilleren in de zeven stille straten)",
+     plek="gebied:z7_dempers"),
    D("praat", "z7_fluisterpoot", 1, "Spreek Stiltedirecteur Fluisterpoot op het Hoedenplein aan", plek="npc:z7_fluisterpoot"),
    D("praat", "z7_tandje", 1, "Vertel Hoofdingenieur Tandje op het Centraleplein wat je ontdekt hebt", plek="npc:z7_tandje")],
   [("npc", "(fluistert) Het begon op een dinsdag. Iemand wees. Zo. Met een lange grauwe vinger. En toen was het stil."),
@@ -527,8 +540,9 @@ Q(HQ[2], "hoofd", "z7_tandje", "Het Raderstation",
   "aan hun kabels, en Radguh Ren wil zo graag weer rondjes rennen in het aandrijfwiel van de Radertoren.",
   [D("praat", "z7_ren", 1, "Overtuig Radguh Ren bij de deur van de Centrale om het aandrijfwiel van de tram weer te laten draaien",
      plek="npc:z7_ren"),
-   D("verzamel", item("tandwielveer"), 3, "Haal 3 tandwielveertjes uit ontregelde automaten in de stad (stel ze af, dan laten ze er soms eentje vallen)",
-     bron="gebied:z7_vadswatt", kans=0.35, plek="gebied:z7_vadswatt"),
+   # (1.11.4: by kind, not by area: the streets are areas of their own, so "gebied:z7_vadswatt" never dropped one)
+   D("verzamel", item("tandwielveer"), 3, "Haal 3 tandwielveertjes uit ontregelde Poetsers en Bezorgers in de stille straten (stel ze af, dan "
+     "laten ze er vaak eentje vallen)", bron=mob("automaat_poetser") + "|" + mob("automaat_bezorger"), kans=0.6, plek="gebied:z7_automaten"),
    D("gebied", "poi:z7_raderstation", 1, "Breng de veertjes naar Het Raderstation, de gebogen glazen hal in het zuidoosten",
      plek="poi:z7_raderstation"),
    D("meld", "z7:tramrit", 1, "Maak de eerste tramrit: rechtsklik de buispostzuil bij Het Raderstation en kies 'Rondrit over de daken'",
@@ -602,8 +616,8 @@ Q("z7_amb1_koude_oven", "zij", "z7_gietmeester", "De Messinggieterij: de koude o
   "Gietmeester Klokje wil nog één klok gieten, haar laatste en haar mooiste. Maar haar oven is koud, en de poetsautomaten van de "
   "Ambachtswijk poetsen elk kooltje weg dat ze vinden.",
   [D("gebied", "poi:z7_oven", 1, "Kijk in de koude gietoven achter de Messinggieterij (Ambachtswijk)", plek="poi:z7_oven"),
-   D("opvrolijk", mob("automaat_poetser"), 5, "Stel 5 ontregelde poetsautomaten af in de stad (ze poetsen de kolen weg)",
-     plek="gebied:z7_vadswatt"),
+   D("opvrolijk", mob("automaat_poetser"), 5, "Stel 5 ontregelde Poetsers af in de stille straten van de stad (ze poetsen de kolen weg)",
+     plek="gebied:z7_poetsers"),
    D("praat", "z7_klinknagel", 1, "Vraag Smid Klinknagel op het Gietersplein om een zak vadskolen", plek="npc:z7_klinknagel")],
   [("npc", "(fluistert) Een ridder! Kun jij een oven aansteken? Nee? Kun je een poetsautomaat afstellen? Dat is bijna hetzelfde."),
    ("npc", "(fluistert) Ze poetsen alles. Mijn kolen, mijn vormen, mijn wenkbrauwen. Zet ze stil, dan haal ik kolen bij Klinknagel.")],
@@ -697,7 +711,7 @@ Q("z7_uit1_vonken", "zij", "z7_piepklep", "Professor Piepklep: vonken in de proe
   "In de proeftuin van de Uitvindersacademie springen vonken rond: losgeslagen vads uit Piepklep's kapotte proefopstelling. Ze kriebelen, "
   "ze knetteren en ze zetten wenkbrauwen in brand.",
   [D("gebied", "poi:z7_proeftuin", 1, "Ga naar de proeftuin achter de Uitvindersacademie", plek="poi:z7_proeftuin"),
-   D("opvrolijk", mob("vonkje"), 6, "Vang 6 vonkjes, losgeslagen vads rond de Academie en op het platteland", plek="gebied:z7_hoeves"),
+   D("opvrolijk", mob("vonkje"), 6, "Vang 6 vonkjes, losgeslagen vads op de akkers van De Vadshoeves en op Het Proefveld", plek="gebied:z7_hoeves"),
    D("praat", "z7_spoeltje", 1, "Breng het verslag naar Assistent Spoeltje in de proeftuin", plek="npc:z7_spoeltje")],
   [("npc", "(fluistert) Mijn proefopstelling is ontploft. Een beetje. Een klein beetje heel erg."),
    ("npc", "(fluistert) De vonken zijn los. Zes stuks, minstens. Vang ze! Spoeltje houdt de brandblusser vast.")],
@@ -861,8 +875,8 @@ Q("z7_pla4_draden", "zij", "z7_bougie", "Boer Bougie: draden over de masten",
 Q("z7_rq_stoomstapper", "rijdier", "z7_moer", "Een stoomstapper",
   "Monteur Moer bouwt stoomstappers: grote koperen loopbenen met een zadeltje, die over alles heen stappen. Ze heeft alleen veren en "
   "een moersleutel nodig. De grootste moersleutel van de stad.",
-  [D("opvrolijk", mob("automaat_bezorger"), 4, "Stel 4 ontregelde bezorgautomaten af in de stad (ze hebben Moers veren gestolen)",
-     plek="gebied:z7_vadswatt"),
+  [D("opvrolijk", mob("automaat_bezorger"), 4, "Stel 4 ontregelde Bezorgers af in de stille straten van de stad (ze hebben Moers veren gestolen)",
+     plek="gebied:z7_bezorgers"),
    D("praat", "z7_bout", 1, "Leen de grote moersleutel Henk van Monteur Bout op het Ertsplein", plek="npc:z7_bout"),
    D("meld", "z7:stoomstapper", 1, "Breng Henk naar Monteur Moer bij het Ertsstation: zij bouwt je stoomstapper", plek="npc:z7_moer"),
    D("gebied", "poi:z7_centrale_plein", 1, "Proefrit! Stap met je stoomstapper naar het Centraleplein", plek="poi:z7_centrale_plein"),
@@ -1408,7 +1422,7 @@ _EIGEN_IDS = set(NPCS) | {q["id"] for q in QUESTS} | set(PLEK_POI) | set(PLEK_GE
 
 def _mijn_sleutel(k):
     """The lang keys this generator owns (so a standalone run can drop the ones it no longer writes)."""
-    if k.startswith(Z) or k.startswith("item.guhs.vr_z7_npc_") or k.startswith("vadsrijk.wereld.uitkijk.z7_"):
+    if k.startswith(Z) or k.startswith("item.guhs.vr_z7_npc_") or (k.startswith("vadsrijk.wereld.uitkijk.z7_") and not k.startswith("vadsrijk.wereld.uitkijk.z7_nl_")):
         return True
     if not k.startswith(P):
         return False

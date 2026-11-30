@@ -99,6 +99,26 @@ public final class Z7Haken {
         QuestMotor.ACTIES.put("z7_zeppelin", (p, a) -> Z7Verhaal.zeppelin(p, !a.equals("stad")));
         QuestMotor.ACTIES.put("z7_scene", (p, a) -> Z7Verhaal.speel(p, a, null));
         QuestStap.ROUTES.add(Z7Haken::route);
+        QuestStap.PLEK_KIEZER.add(Z7Haken::straat);
+    }
+
+    /** 1.11.4: "gebied:z7_automaten" and the like: the silent street nearest to the player (outside the zone: the group itself). */
+    static String straat(ServerPlayer p, String plek) {
+        List<String> l = plek.startsWith("gebied:") ? Z7VerhaalPlekken.GEBIED_KEUZE.get(plek.substring(7)) : null;
+        if (l == null || !Z7VerhaalPlekken.zone7(p.getX(), p.getY(), p.getZ())) {
+            return plek;
+        }
+        String best = null;
+        double bd = Double.MAX_VALUE;
+        for (String g : l) {
+            BlockPos b = Z7VerhaalPlekken.GEBIED_DOEL.get(g);
+            double dx = b.getX() + 0.5 - p.getX(), dz = b.getZ() + 0.5 - p.getZ(), d = dx * dx + dz * dz;
+            if (d < bd) {
+                bd = d;
+                best = g;
+            }
+        }
+        return "gebied:" + best;
     }
 
     // ---- quest helpers -------------------------------------------------------------------------------------------------------------

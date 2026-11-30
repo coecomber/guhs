@@ -12464,7 +12464,7 @@
       "grot": false
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_1#demper",
+      "id": "z7wezens:z7w_straat_pijpensteeg#demper",
       "type": "guhs:vr_z7_mob_demper",
       "centrum": [
         3872,
@@ -12478,10 +12478,10 @@
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_1#demper_toeteraar",
+      "id": "z7wezens:z7w_straat_pijpensteeg#demper_toeteraar",
       "type": "guhs:vr_z7_mob_demper_toeteraar",
       "centrum": [
         3872,
@@ -12490,15 +12490,49 @@
       ],
       "straal": 11,
       "max": 1,
-      "respawn_s": 50,
+      "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_2#automaat_poetser",
+      "id": "z7wezens:z7w_straat_pijpensteeg#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        3872,
+        64,
+        -1740
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_glazen_passage#demper_rookguh",
+      "type": "guhs:vr_z7_mob_demper_rookguh",
+      "centrum": [
+        3840,
+        64,
+        -1986
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_glazen_passage#automaat_poetser",
       "type": "guhs:vr_z7_mob_automaat_poetser",
       "centrum": [
         3840,
@@ -12512,11 +12546,11 @@
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_2#demper_rookguh",
-      "type": "guhs:vr_z7_mob_demper_rookguh",
+      "id": "z7wezens:z7w_straat_glazen_passage#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
       "centrum": [
         3840,
         64,
@@ -12524,15 +12558,15 @@
       ],
       "straal": 11,
       "max": 1,
-      "respawn_s": 50,
+      "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_3#demper",
+      "id": "z7wezens:z7w_straat_tweelinghof#demper",
       "type": "guhs:vr_z7_mob_demper",
       "centrum": [
         3675,
@@ -12546,10 +12580,10 @@
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_3#demper_posterplakker",
+      "id": "z7wezens:z7w_straat_tweelinghof#demper_posterplakker",
       "type": "guhs:vr_z7_mob_demper_posterplakker",
       "centrum": [
         3675,
@@ -12558,15 +12592,66 @@
       ],
       "straal": 11,
       "max": 1,
-      "respawn_s": 50,
+      "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_4#automaat_bezorger",
+      "id": "z7wezens:z7w_straat_tweelinghof#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3675,
+        64,
+        -1898
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_spoelplein#demper",
+      "type": "guhs:vr_z7_mob_demper",
+      "centrum": [
+        3930,
+        64,
+        -2046
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_spoelplein#demper_toeteraar",
+      "type": "guhs:vr_z7_mob_demper_toeteraar",
+      "centrum": [
+        3930,
+        64,
+        -2046
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_spoelplein#automaat_bezorger",
       "type": "guhs:vr_z7_mob_automaat_bezorger",
       "centrum": [
         3930,
@@ -12580,27 +12665,10 @@
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_4#demper",
-      "type": "guhs:vr_z7_mob_demper",
-      "centrum": [
-        3930,
-        64,
-        -2046
-      ],
-      "straal": 11,
-      "max": 1,
-      "respawn_s": 45,
-      "min_lv": 62,
-      "max_lv": 64,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z7wezens:z7w_mobs_straten_5#demper_toeteraar",
+      "id": "z7wezens:z7w_straat_ertsplein#demper_toeteraar",
       "type": "guhs:vr_z7_mob_demper_toeteraar",
       "centrum": [
         3819,
@@ -12608,16 +12676,16 @@
         -2137
       ],
       "straal": 11,
-      "max": 2,
-      "respawn_s": 50,
+      "max": 1,
+      "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_5#automaat_poetser",
+      "id": "z7wezens:z7w_straat_ertsplein#automaat_poetser",
       "type": "guhs:vr_z7_mob_automaat_poetser",
       "centrum": [
         3819,
@@ -12625,33 +12693,16 @@
         -2137
       ],
       "straal": 11,
-      "max": 1,
+      "max": 2,
       "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_6#demper_rookguh",
-      "type": "guhs:vr_z7_mob_demper_rookguh",
-      "centrum": [
-        4000,
-        64,
-        -1951
-      ],
-      "straal": 11,
-      "max": 2,
-      "respawn_s": 50,
-      "min_lv": 62,
-      "max_lv": 64,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z7wezens:z7w_mobs_straten_6#demper",
+      "id": "z7wezens:z7w_straat_spiraalplein#demper",
       "type": "guhs:vr_z7_mob_demper",
       "centrum": [
         4000,
@@ -12659,16 +12710,50 @@
         -1951
       ],
       "straal": 11,
+      "max": 2,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_spiraalplein#demper_rookguh",
+      "type": "guhs:vr_z7_mob_demper_rookguh",
+      "centrum": [
+        4000,
+        64,
+        -1951
+      ],
+      "straal": 11,
       "max": 1,
       "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_7#demper_posterplakker",
+      "id": "z7wezens:z7w_straat_spiraalplein#automaat_poetser",
+      "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        4000,
+        64,
+        -1951
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_kraanplein#demper_posterplakker",
       "type": "guhs:vr_z7_mob_demper_posterplakker",
       "centrum": [
         3689,
@@ -12677,15 +12762,15 @@
       ],
       "straal": 11,
       "max": 2,
-      "respawn_s": 50,
+      "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
-      "id": "z7wezens:z7w_mobs_straten_7#automaat_bezorger",
+      "id": "z7wezens:z7w_straat_kraanplein#automaat_bezorger",
       "type": "guhs:vr_z7_mob_automaat_bezorger",
       "centrum": [
         3689,
@@ -12693,13 +12778,13 @@
         -1789
       ],
       "straal": 11,
-      "max": 1,
+      "max": 2,
       "respawn_s": 45,
       "min_lv": 62,
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 0.05,
-      "grot": false
+      "grot": true
     },
     {
       "id": "z7wezens:z7w_mobs_zuidoever_1#stoomkever",
@@ -12843,7 +12928,7 @@
       "centrum": [
         4040,
         64,
-        -2190
+        -2200
       ],
       "straal": 11,
       "max": 2,
@@ -12860,7 +12945,7 @@
       "centrum": [
         4040,
         64,
-        -2190
+        -2200
       ],
       "straal": 11,
       "max": 2,
@@ -12943,9 +13028,9 @@
       "id": "z7wezens:z7w_mobs_hoeves_4#automaat_poetser",
       "type": "guhs:vr_z7_mob_automaat_poetser",
       "centrum": [
-        4085,
+        4135,
         64,
-        -2160
+        -2165
       ],
       "straal": 10,
       "max": 2,
@@ -12960,9 +13045,9 @@
       "id": "z7wezens:z7w_mobs_hoeves_4#automaat_wachter",
       "type": "guhs:vr_z7_mob_automaat_wachter",
       "centrum": [
-        4085,
+        4135,
         64,
-        -2160
+        -2165
       ],
       "straal": 10,
       "max": 1,
@@ -13416,6 +13501,74 @@
       "grot": false
     },
     {
+      "id": "z7wezens:z7w_mobs_hoeves_1#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        4040,
+        64,
+        -2200
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 35,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_4#vonkje",
+      "type": "guhs:vr_z7_mob_vonkje",
+      "centrum": [
+        4135,
+        64,
+        -2165
+      ],
+      "straal": 10,
+      "max": 3,
+      "respawn_s": 35,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_2#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4205,
+        64,
+        -2212
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z7wezens:z7w_mobs_hoeves_3#vonkwezen",
+      "type": "guhs:vr_z7_mob_vonkwezen",
+      "centrum": [
+        4340,
+        64,
+        -2100
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 50,
+      "min_lv": 64,
+      "max_lv": 66,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
       "id": "z7wezens:z7w_proef_nacht#vonkwezen",
       "type": "guhs:vr_z7_mob_vonkwezen",
       "centrum": [
@@ -13447,7 +13600,7 @@
       "max_lv": 64,
       "element": "geen",
       "elite_kans": 1.0,
-      "grot": false
+      "grot": true
     },
     {
       "id": "z7wezens:leider_kever_ketel",
@@ -33893,9 +34046,9 @@
       "id": "pluisjager",
       "naam_key": "vadsrijk.klassen.klasse.pluisjager",
       "wapens": [
-        "kruisboog",
         "boog",
-        "katapult"
+        "katapult",
+        "kruisboog"
       ],
       "per_level": {
         "1": {
@@ -33964,9 +34117,9 @@
       "id": "vadsmagier",
       "naam_key": "vadsrijk.klassen.klasse.vadsmagier",
       "wapens": [
-        "toverstok",
         "staf",
-        "boek"
+        "boek",
+        "toverstok"
       ],
       "per_level": {
         "1": {

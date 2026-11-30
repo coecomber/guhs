@@ -260,6 +260,8 @@ public final class Z7VerhaalPlekken {
     public static final List<String> STEDEN = List.of("z7_vadswatt");
     /** Area id -> where the tracker points for "in area x". */
     public static final Map<String, BlockPos> GEBIED_DOEL = new LinkedHashMap<>();
+    /** 1.11.4: a target that is several streets ("gebied:z7_automaten"): the tracker shows the street nearest to you. */
+    public static final Map<String, List<String>> GEBIED_KEUZE = new LinkedHashMap<>();
     /** Area id -> its main campfire (the tracker). */
     public static final Map<String, BlockPos> KAMPVUUR = new LinkedHashMap<>();
     /** The five campfires (the world slice places the blocks; the Verkenningsboek lists them). */
@@ -276,6 +278,21 @@ public final class Z7VerhaalPlekken {
         GEBIED_DOEL.put("z7_land", CENTRALE_PLEIN);
         GEBIED_DOEL.put("z7_vadswatt", CENTRALE_PLEIN);
         GEBIED_DOEL.put("z7_zijdeoever", BRUGHOOFD);
+        // 1.11.4: the silent streets (the only places in town with creatures) and the groups of them the quests point at
+        Map<String, String> straat = new LinkedHashMap<>();
+        straat.put("pijpensteeg", "pijpensteeg");
+        straat.put("glazen_passage", "glazen_passage");
+        for (String p : new String[] {"tweelinghof", "spoelplein", "ertsplein", "spiraalplein", "kraanplein"}) {
+            straat.put(p, "plein_" + p);
+        }
+        straat.forEach((n, w) -> GEBIED_DOEL.put("z7_stil_" + n, wereld(w, CENTRALE_PLEIN.getX(), CENTRALE_PLEIN.getY(), CENTRALE_PLEIN.getZ())));
+        List<String> alle = List.of("z7_stil_pijpensteeg", "z7_stil_glazen_passage", "z7_stil_tweelinghof", "z7_stil_spoelplein",
+                "z7_stil_ertsplein", "z7_stil_kraanplein", "z7_stil_spiraalplein");
+        GEBIED_KEUZE.put("z7_dempers", alle);
+        GEBIED_KEUZE.put("z7_automaten", alle);
+        GEBIED_KEUZE.put("z7_poetsers", List.of("z7_stil_pijpensteeg", "z7_stil_glazen_passage", "z7_stil_ertsplein", "z7_stil_spiraalplein"));
+        GEBIED_KEUZE.put("z7_bezorgers", List.of("z7_stil_tweelinghof", "z7_stil_spoelplein", "z7_stil_kraanplein", "z7_stil_glazen_passage"));
+        GEBIED_KEUZE.forEach((g, l) -> GEBIED_DOEL.put(g, GEBIED_DOEL.get(l.get(0))));
         GEBIED_DOEL.put("z7_hoeves", HOEVES);
         GEBIED_DOEL.put("z7_kopermijn", KOPERMIJN);
         GEBIED_DOEL.put("z7_proefveld", TESLATOREN);

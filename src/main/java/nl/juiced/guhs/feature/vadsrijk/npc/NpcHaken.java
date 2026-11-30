@@ -102,7 +102,7 @@ public final class NpcHaken {
         }
     }
 
-    /** "*", "gebied:&lt;area&gt;" or an entity type id (with or without "guhs:"). */
+    /** "*", "gebied:&lt;area&gt;" or an entity type id (with or without "guhs:"); 1.11.4: "a|b" = any of these types. */
     public static boolean pastMob(String doel, String type, String gebied) {
         if (doel.equals("*")) {
             return true;
@@ -110,7 +110,12 @@ public final class NpcHaken {
         if (doel.startsWith("gebied:")) {
             return List.of(doel.substring(7).split("\\|")).contains(gebied);   // U-QUESTROBOT: "gebied:a|b" = any of these areas
         }
-        return doel.equals(type) || ("guhs:" + doel).equals(type);
+        for (String t : doel.split("\\|")) {
+            if (t.equals(type) || ("guhs:" + t).equals(type)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Quest items drop for you (only while you still need them). */
