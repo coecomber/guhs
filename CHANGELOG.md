@@ -8,7 +8,7 @@ All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 - **Het Raderstation** (zone 7, main quest): the gear springs drop from Poetsers and Bezorgers wherever they are (60 %). They asked for a creature beaten in `z7_vadswatt`, but nothing spawns in the safe town: the silent streets are areas of their own, so the quest could not be done (only in the dungeon behind it).
 - **Silent streets:** creatures spawn on street level only (the search from the top put 20-70 % of them on roofs and towers), every street has Dempers and automatons, and the tracker points at the nearest street. All four kinds of Dempers count for Het Stille Bevel.
 - **De Vadshoeves:** Vonkjes and Vonkwezens on the fields (two side quests send you there for them); a spawner inside the town border that never worked is moved.
-- **NPCs in plants:** a right-click on grass, a flower or a bush with an NPC behind it clicks the NPC. Njegje and Piepje (Het Piep Paradijs) stand beside the plants.
+- **NPCs in plants:** a right-click on grass, a flower or a bush with an NPC behind it clicks the NPC.
 - The hatch of Het Hart van de Centrale says that it opens in main step 4. A game test checks that every creature quest can be done.
 
 ## 1.11.3 — Minecraft 26.1.2
