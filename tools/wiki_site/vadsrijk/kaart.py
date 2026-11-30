@@ -13,7 +13,8 @@ is never drawn: nevel.py (the game's own GrauweNevel, read from the Java) says h
 tiles fade out over the last blocks and all-hidden tiles are not even read. Behind them lies mist.webp: a blurred grey-white
 cloud over the mainland (1 px = MIST blocks). kaart.json also gets `zicht` (the visible part: the page's first view), `mist`
 and `omtrek` (the outlines of zone 6, zone 7, no-man's-land and the areas of zones 6/7). Needs scipy + matplotlib (local only).
-Open the paradise: GrauweNevel.PARADIJS_OPEN, then nevel.py --java, then this.
+The paradise has its own tile layer (docs/wiki/vadsrijk_paradijs/kaart), which the page only loads with the spoiler step "Continent
+met geheimen":    python tools/wiki_site/vadsrijk/kaart.py --paradijs    (only that layer; the default tiles stay as they are)
 
 Leaflet frame: CRS.Simple, 1 map unit = 1 block, lat = -z, lng = x. Zoom 0 = 1 px per block (native), -1..-4 halve it; the page
 zooms in to +3 with pixelated upscaling. Tile {z}/{x}/{y}.webp covers pixels [x*256, (x+1)*256) at that zoom.
@@ -492,14 +493,55 @@ def knip(img, x0, z0, uit, kwaliteit=84):
     return n, grenzen
 
 
+def paradijslaag(map_, uit):
+    """The map layer of Het Piep Paradijs (the spoiler step "Continent met geheimen"): what the map would show extra if the basin
+    were open, nothing of what the default tiles show already. -> <uit>/tegels + <uit>/kaart.json (bounds, outline, middle)."""
+    import shutil
+    dicht, nv = NV.Nevel(ROOT, False), NV.Nevel(ROOT, True)
+    m = nv.ringmaat
+    r = m["RING_RO"] + 64
+    lijst = [(tx, tz, p) for tx, tz, p in sorted(TL.tegels(map_))
+             if abs(tx * 64 + 32 - m["RING_X"]) < r + 32 and abs(tz * 64 + 32 - m["RING_Z"]) < r * m["RING_SQ"] + 32]
+    bron = Bronnen()
+    tx0, tz0 = min(t[0] for t in lijst), min(t[1] for t in lijst)
+    W, H = (max(t[0] for t in lijst) - tx0 + 1) * 64, (max(t[1] for t in lijst) - tz0 + 1) * 64
+    x0, z0 = tx0 * 64, tz0 * 64
+    rgb, hoog = np.zeros((H, W, 3), np.uint8), np.zeros((H, W), np.int16)
+    diep, vol = np.zeros((H, W), np.uint8), np.zeros((H, W), bool)
+    for tx, tz, p in lijst:
+        a, h, d, v = lees_tegel(p, bron)
+        s = (slice((tz - tz0) * 64, (tz - tz0) * 64 + 64), slice((tx - tx0) * 64, (tx - tx0) * 64 + 64))
+        rgb[s], hoog[s], diep[s], vol[s] = np.clip(a, 0, 255), h, d, v
+    D, Dd = dieptekaart(nv, x0, z0, W, H), dieptekaart(dicht, x0, z0, W, H)
+    img = maskeer(kleuren(rgb, hoog, diep, vol), diep, vol, D, x0, z0)
+    X, Z = np.meshgrid(x0 + np.arange(W) + 0.5, z0 + np.arange(H) + 0.5)
+    rr, ri, _ = nv.ring(X, Z)
+    img[(Dd >= 40) | (rr > m["RING_RO"] + 30)] = 0          # (the default tiles show this already / not the ring)
+    if os.path.isdir(uit):
+        shutil.rmtree(uit)
+    os.makedirs(uit)
+    n, _ = knip(img, x0, z0, os.path.join(uit, "tegels"))
+    cel = (rr < ri)[:H // CEL * CEL, :W // CEL * CEL].reshape(H // CEL, CEL, W // CEL, CEL).mean((1, 3)) > 0.5
+    omtrek = ringen(cel, x0, z0, 250)[:1]
+    zi, xi = np.nonzero(img[..., 3] > 0)
+    info = dict(x0=int(x0 + xi.min()), z0=int(z0 + zi.min()), x1=int(x0 + xi.max() + 1), z1=int(z0 + zi.max() + 1), omtrek=omtrek,
+                mid=[int(m["RING_X"]), int(m["RING_Z"])], straal=int(m["RING_RO"]), tegels=n, gemaakt=time.strftime("%Y-%m-%d %H:%M"))
+    with open(os.path.join(uit, "kaart.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(info, f, separators=(",", ":"))
+    print(f"paradise layer -> {uit}: {n} tiles from {len(lijst)} map tiles, {info['x0']}..{info['x1']}, {info['z0']}..{info['z1']}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tegels", default=TEGELS)
     ap.add_argument("--uit", default=os.path.join(ROOT, "docs", "wiki", "vadsrijk_kaart"))
     ap.add_argument("--opnieuw", action="store_true", help="ignore the top-down cache")
     ap.add_argument("--paradijs-open", action="store_true", help="a try-out map as if GrauweNevel.PARADIJS_OPEN were true (use another --uit)")
+    ap.add_argument("--paradijs", action="store_true", help="only the extra layer of Het Piep Paradijs (docs/wiki/vadsrijk_paradijs/kaart)")
     a = ap.parse_args(argv)
     t0 = time.time()
+    if a.paradijs:
+        return paradijslaag(a.tegels, os.path.join(ROOT, "docs", "wiki", "vadsrijk_paradijs", "kaart"))
     if NV.controle(ROOT):
         raise SystemExit("nevel.py differs from the Java reference: compile, then nevel.py --java")
     nv = NV.Nevel(ROOT, True if a.paradijs_open else None)
