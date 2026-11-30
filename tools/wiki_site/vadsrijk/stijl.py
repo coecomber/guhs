@@ -67,14 +67,13 @@ a.kaartje:hover{border-color:var(--vr)}
 .badge.z7{background:color-mix(in srgb,var(--zone7) 22%,transparent);color:#9a4f2a}
 .badge.z99{background:color-mix(in srgb,#f0a6c8 34%,transparent);color:#b02c74}
 :root[data-theme="dark"] .badge.z99{color:#ffb3d6}
-/* Het Piep Paradijs: its places, the knuffelalbum */
+/* the hidden place (paradijs.py): its places, the album */
 .pp-foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 8px;background:var(--stage)}
 .pp-foto.groot{aspect-ratio:16/7;border-radius:16px;margin:0 0 14px}
-.pp-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pp-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .pp-album .kaartje{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-items:center}
 .pp-album .kaartje img{width:84px;height:84px;object-fit:contain}
-.pp-album .kaartje h3{font-size:17px}.pp-album .kaartje p{font-size:14px}
-.pp-album .breed{grid-column:1/-1}
+.pp-album .kaartje h3{font-size:17px;overflow-wrap:anywhere}.pp-album .kaartje p{font-size:14px;overflow-wrap:anywhere}
 .pp-vachten{display:flex;flex-wrap:wrap;gap:10px}.pp-vachten figure{margin:0;flex:0 1 130px;text-align:center;font-size:14px}.pp-vachten img{width:100%;max-width:130px}
 .pp-ico{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;margin-right:6px}
 .voorbeeldbalk{background:#fff3c4;color:#5a4300;border-bottom:2px dashed #e0b400;font:600 14px/1.4 var(--body);padding:8px 16px;text-align:center}
@@ -522,7 +521,7 @@ KAART_JS = r"""
   // areas: outlines + level labels (tekenKaart: again for the secret place's own data, see below)
   var rond={};
   function tekenKaart(D){
-  D.zones.forEach(function(z){if(!z.omtrek)return;var v=veelhoek(z.omtrek,{color:D.zonekleur[z.id]||'#efe6cf',weight:z.lv?3:2,opacity:z.lv?.95:.8,fill:false,dashArray:z.lv?null:'3 7',interactive:false});v._vrZone=z.nr;v.addTo(Lzones);});
+  D.zones.forEach(function(z){if(!z.omtrek)return;var v=veelhoek(z.omtrek,{color:D.zonekleur[z.id]||'#efe6cf',weight:z.lv||z.nr===99?3:2,opacity:z.lv||z.nr===99?.95:.8,fill:false,dashArray:z.lv||z.nr===99?null:'3 7',interactive:false});v._vrZone=z.nr;v.addTo(Lzones);});
   D.gebieden.forEach(function(g){if(g.id==='ring'||/_ring$/.test(g.id)||g.ring)return;var zn=zoneNr(g.zone),kleur=D.zonekleur[g.zone]||'#fff',vorm;
     if(g.laag&&g.laag.r_max){if(g.laag.r_max>500)return;vorm=L.circle(ll(g.laag.cx,g.laag.cz),{radius:g.laag.r_max,color:kleur,weight:1,opacity:.7,fill:false,dashArray:'4 8'});}
     else if(g.omtrek){vorm=veelhoek(g.omtrek,{color:kleur,weight:1.5,fillOpacity:0.04,dashArray:g.stad?null:'6 6'});}
@@ -533,12 +532,12 @@ KAART_JS = r"""
     var lab=L.marker(ll(c[0],c[1]),{icon:L.divIcon({className:'vr-label gebied',html:'<span class="mid">'+VR.esc(g.naam)+'<span class="lvr">lv '+g.lv[0]+'-'+g.lv[1]+'</span></span>',iconSize:null}),interactive:false});lab._vrZone=zn;lab._vrMin=-1.5;lab.addTo(Lzones);
     var n=D.geheimen[g.id];if(n){vorm.bindTooltip(VR.esc(g.naam)+': '+T('there are '+n+' secrets here','er liggen hier '+n+' geheimen'),{sticky:true});}
     alle.push({id:g.id,naam:g.naam,m:lab,zone:zn,soort:'gebied',ll:ll(c[0],c[1])});});
-  D.zones.forEach(function(z){if(!z.mid)return;var lab=L.marker(ll(z.mid[0],z.mid[1]),{icon:L.divIcon({className:'vr-label zone',html:'<span class="mid">'+VR.esc(z.naam)+(z.lv?'<span class="lvr">lv '+z.lv[0]+'-'+z.lv[1]+'</span>':'')+'</span>',iconSize:null}),interactive:false});lab._vrZone=z.nr;lab._vrMax=-2;lab.addTo(Lzones);
+  D.zones.forEach(function(z){if(!z.mid)return;var lab=L.marker(ll(z.mid[0],z.mid[1]),{icon:L.divIcon({className:'vr-label zone',html:'<span class="mid">'+VR.esc(z.naam)+(z.lv?'<span class="lvr">lv '+z.lv[0]+'-'+z.lv[1]+'</span>':'')+'</span>',iconSize:null}),interactive:false});lab._vrZone=z.nr;lab._vrMax=z.nr===99?-1:-2;lab.addTo(Lzones);
     if(z.omtrek)alle.push({id:z.id,naam:z.naam,m:lab,zone:z.nr,soort:'zone',ll:ll(z.mid[0],z.mid[1])});});
   D.steden.forEach(function(s){pin('stad','&#9873;',s.pos[0],s.pos[2],s.naam,'<a href="'+VR.root+s.url+'">'+T('Zone page','Zonepagina')+'</a>',s.zone,s.id).addTo(Lst);});
   var tekens={kampvuur:'&#128293;',uitkijk:'&#128065;',luchtschip:'&#9992;',portaal:'&#10022;',kerker:'&#9876;',raid:'&#9733;',gondel:'&#8597;',lift:'&#8597;',plek:'&#10047;',wijk:'&#10047;',kleedje:'&#9749;'};
   D.punten.forEach(function(p){var L2=p.soort==='kampvuur'||p.soort==='kleedje'?Lvuur:p.soort==='uitkijk'?Luit:p.soort==='plek'||p.soort==='wijk'?Lplek:(p.soort==='kerker'||p.soort==='raid')?Lbaas:Lreis;
-    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,p.url?'<a href="'+VR.root+p.url+'">'+T('Zone page','Zonepagina')+'</a>':'',p.zone,p.id);m._vrMin=p.soort==='wijk'?-2:(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid'&&zoneNr(p.zone)===6)m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
+    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,p.url?'<a href="'+VR.root+p.url+'">'+T('Zone page','Zonepagina')+'</a>':'',p.zone,p.id);m._vrMin=p.soort==='wijk'?-1:(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid'&&zoneNr(p.zone)===6)m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
   D.bazen.forEach(function(b){if(!b.pos)return;var m=pin('baas','&#9760;',b.pos[0],b.pos[2],b.naam,'<span class="badge lv">'+VR.esc(b.soort)+'</span> '+T('Respawn ','Komt terug na ')+VR.duur(b.respawn_s)+
     '<div data-baas="'+b.arena+'"></div><a href="'+VR.root+b.url+'">'+T('Boss page','Bazenpagina')+'</a>',b.zone,'baas-'+b.id);m._vrMin=-2;m.addTo(Lbaas);});
   D.questgevers.forEach(function(q){var m=pin(q.hoofd?'quest':'questzij',q.hoofd?'!':'?',q.pos[0],q.pos[2],q.naam,q.quests.map(function(x){return '<a href="'+VR.root+x.url+'">'+VR.esc(x.titel)+'</a>';}).join('<br>'),q.zone,'npc-'+q.id);m._vrMin=-0.5;m.addTo(Lquest);});
@@ -560,9 +559,9 @@ KAART_JS = r"""
     ppTegels=L.tileLayer(VR.root+'kaart/paradijs/{z}/{x}/{y}.webp',{minZoom:-5,maxZoom:3,minNativeZoom:-4,maxNativeZoom:0,tileSize:256,noWrap:true,
       bounds:L.latLngBounds(ll(D2.kaart.x0,D2.kaart.z1),ll(D2.kaart.x1,D2.kaart.z0)),errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='})
       .on('tileloadstart',function(e){e.tile.style.width=e.tile.style.height='256.6px';});
-    var Lv=laag('vrienden','Friends (knuffelalbum)','Vriendjes (knuffelalbum)',true),n0=alle.length;lagen.vrienden.zone=99;
+    var Lv=laag('vrienden',D2.laag[0],D2.laag[1],true),n0=alle.length;lagen.vrienden.zone=99;
     geheimen(D2);tekenKaart(D2);
-    D2.vrienden.forEach(function(v){var m=pin('vriend','&#9829;',v.pos[0],v.pos[2],v.naam,'<p>'+VR.esc(v.tekst)+'</p><a href="'+VR.root+v.url+'">'+T('In the knuffelalbum','In het knuffelalbum')+'</a>',v.zone,v.id);m._vrMin=0;m.addTo(Lv);});
+    D2.vrienden.forEach(function(v){var m=pin('vriend','&#9829;',v.pos[0],v.pos[2],v.naam,'<p>'+VR.esc(v.tekst)+'</p><a href="'+VR.root+v.url+'">'+T(D2.link[0],D2.link[1])+'</a>',v.zone,v.id);m._vrMin=0;m.addTo(Lv);});
     var id=decodeURIComponent(location.hash.slice(1))||new URLSearchParams(location.search).get('plek')||'';
     if(id&&alle.slice(n0).some(function(x){return x.id===id||x.id.split(':').pop()===id;}))hash();
     ppStap();}

@@ -26,6 +26,21 @@ FOTO = {"overzicht": "overzicht", "muisjesplein": "muisjesplein", "raadhuisje": 
         "bubbelkoepels": "bubbelkoepels", "sluierval": "sluierval", "ingang_west": "ingang_west", "nacht_wensboom": "nacht_rondje_meertje",
         "sluierval_grotje": "sluierval_grotje", "bellendraaknest": "bellendraaknest"}
 
+UITSNEDE = {"molen": ("muisjesplein", (1000, 150, 1800, 600)), "kaasmarkt": ("muisjesplein", (280, 500, 1080, 950))}   # cut out of a photo
+VANBOVEN = ("wortelholletjes", "plonsjesrots")   # no photo: a piece of the map (kaart.py --paradijs first)
+
+
+def vanboven(root, pos, br=128, ho=72, px=6):
+    """A pixelated piece of the map's zoom-0 tiles round a spot."""
+    x0, z0 = pos[0] - br // 2, pos[2] - ho // 2
+    im = Image.new("RGB", (br, ho))
+    for tx in range(x0 // 256, (x0 + br) // 256 + 1):
+        for tz in range(z0 // 256, (z0 + ho) // 256 + 1):
+            f = os.path.join(root, "docs", "wiki", "vadsrijk_paradijs", "kaart", "tegels", "0", str(tx), f"{tz}.webp")
+            if os.path.exists(f):
+                im.paste(Image.open(f).convert("RGB"), (tx * 256 - x0, tz * 256 - z0))
+    return im.resize((br * px, ho * px), Image.NEAREST)
+
 
 def main():
     sys.path[:0] = [os.path.join(ROOT, "tools"), os.path.join(ROOT, "tools", "features")]
@@ -61,6 +76,15 @@ def main():
         im.thumbnail((1000, 1000), Image.LANCZOS)
         im.save(os.path.join(UIT, f"foto_{naam}.webp"), "WEBP", quality=80)
         n += 1
+    for naam, (bron, vak) in UITSNEDE.items():
+        f = os.path.join(FOTOS, bron + ".png")
+        if os.path.exists(f):
+            Image.open(f).convert("RGB").crop(vak).save(os.path.join(UIT, f"foto_{naam}.webp"), "WEBP", quality=80)
+    from wiki_site.vadsrijk.bron import Bron
+    from wiki_site.vadsrijk.paradijs import Paradijs
+    P = Paradijs(Bron(ROOT))
+    for naam in VANBOVEN:
+        vanboven(ROOT, P.poi["pp_" + naam]).save(os.path.join(UIT, f"foto_{naam}.webp"), "WEBP", quality=85)
     print(f"paradise pictures -> {UIT}: {len(W.PLAATJES)} friends, 4 pets, {1 + len(W.VACHTEN)} coats, {n} photos")
 
 

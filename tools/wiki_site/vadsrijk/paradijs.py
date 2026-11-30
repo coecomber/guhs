@@ -23,7 +23,7 @@ from . import stijl
 
 ZONE, NR = stijl.PARADIJS_ZONE, stijl.PARADIJS
 GEBIED = "piep_paradijs"        # the id of the place in the game's travel map (vadsrijk.kern.gebied.piep_paradijs)
-KLEUR = "#e583b3"
+KLEUR = "#d6458f"
 JAVA = ("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
 NIET = {"pp_verrekijker"}
 BEELDEN = ("docs", "wiki", "vadsrijk_paradijs")
@@ -314,13 +314,18 @@ def beelden(b):
         else:
             shutil.copyfile(os.path.join(bron, f), os.path.join(img, f))
             b.pp_beeld.add(f[:-5])
-    for soort, iid in [("item", "vr_amb_" + m) for m in b.d["paradijs"]["materialen"]] + [("item", x) for x in (
-            "vr_amb_eten_paradijstaartje", "vr_amb_eten_piepkaasfondue", "vr_amb_drank_bloesemthee", "oorstrikje_roze", "vr_item_zadel_pluiseenhoorn",
-            "vr_t_kleding_accessoire_bloemenkransje", "vr_t_kleding_accessoire_muisjesoortjes")]:
+    for iid in ["vr_amb_" + m for m in b.d["paradijs"]["materialen"]] + ["vr_amb_eten_paradijstaartje", "vr_amb_eten_piepkaasfondue", "vr_amb_drank_bloesemthee",
+                                                                        "oorstrikje_roze", "vr_item_zadel_pluiseenhoorn"]:
         png = b._item_textuur(iid)
         if png:
             shutil.copyfile(png, os.path.join(img, iid + ".png"))
             b.pp_beeld.add(iid)
+    for k in (b.d.get("kleding") or {}).get("dingen", []):
+        png = os.path.join(b.root, "src", "main", "resources", "assets", "guhs", "textures", "item", "vr_t_kleding", f"{k['soort']}_{k['id']}.png")
+        if is_pp(k) and os.path.exists(png):
+            n = f"vr_t_kleding_{k['soort']}_{k['id']}"
+            shutil.copyfile(png, os.path.join(img, n + ".png"))
+            b.pp_beeld.add(n)
     kt = os.path.join(bron, "kaart", "tegels")
     if os.path.isdir(kt):
         shutil.copytree(kt, os.path.join(b.out, "kaart", "paradijs"), dirs_exist_ok=True)
@@ -356,7 +361,7 @@ def kaart_js(b, dmap):
         if v and not v["zeldzaam"]:
             for i, t_ in enumerate(v["thuis"], 1):
                 vr.append(dict(id=f"vriend-{w['kort']}-{i}", naam=w["naam"], zone=ZONE, pos=t_["pos"], tekst=v["hint"], url=f"wezens/{slug(w['kort'])}.html"))
-    js = dict(kaart={k: info[k] for k in ("x0", "z0", "x1", "z1")}, zonekleur={ZONE: z["kleur"], GEBIED: z["kleur"]},
+    js = dict(laag=["Friends (knuffelalbum)", "Vriendjes (knuffelalbum)"], link=["In the knuffelalbum", "In het knuffelalbum"], kaart={k: info[k] for k in ("x0", "z0", "x1", "z1")}, zonekleur={ZONE: z["kleur"], GEBIED: z["kleur"]},
               zones=[dict(id=GEBIED, nr=NR, naam=z["naam"], lv=None, mid=info["mid"], omtrek=info["omtrek"])], gebieden=[], steden=[], bazen=[], routes=[],
               geheimen={}, punten=[p for p in d["punten"] if p["zone"] == ZONE], questgevers=list(qg.values()), vrienden=vr,
               geheimpunten=[dict(id=g["id"].replace(":", "-"), soort=g["soort"], naam=g["naam"], pos=g["pos"], zone=ZONE, beloning=g["beloning"])
@@ -481,9 +486,9 @@ def hub(b, z):
     tabs.append(("vriendjes", "Friends", "Vriendjes", len(vr), fr))
     # ---- secrets and findables
     vs = [s for s in (b.d.get("vindplekken") or []) if s["zone"] == ZONE]
-    gh = p(ESC("What the quests send you looking for, with coordinates. The three secrets (and everything else of the Verkenningsboek, each behind a click) are on the Secrets page."),
-           ESC("Waar de questjes je naar laten zoeken, met coördinaten. De drie geheimen (en de rest van het Verkenningsboek, elk achter een klik) staan op de Geheimen-pagina."))
-    gh += f'<p><a class="knop" href="../geheimen/index.html#{ZONE}">{t("Secrets of this place", "Geheimen van deze plek")}</a></p>'
+    gh = p(ESC("What the quests send you looking for, with coordinates. Above them the three secrets, each behind a click; the rest of the Verkenningsboek is on the Secrets page."),
+           ESC("Waar de questjes je naar laten zoeken, met coördinaten. Daarboven de drie geheimen, elk achter een klik; de rest van het Verkenningsboek staat op de Geheimen-pagina."))
+    gh += f'<p><a class="knop" href="../geheimen/index.html#{ZONE}">{t("The Verkenningsboek of this place", "Het Verkenningsboek van deze plek")}</a></p>'
     for g in D["geheimen"]:
         e = next(x for x in b.d["geheimen_lijst"] if x["id"] == f"{ZONE}:geheim:{g}")
         gh += (f'<details class="spoiler geheim"><summary>??? <span class="muted">{tx("vadsrijk.pp_leven.hint." + g)}</span></summary>{foto(g, e["naam"])}<p><b>{t(e["naam_en"], e["naam"])}</b></p>'

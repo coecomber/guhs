@@ -782,7 +782,7 @@ class Bouwer:
     # zones
     def zones(self):
         kaarten = "".join(f'<a class="kaartje zonekaart" data-zone="{z["nr"]}" style="--zk:{z["kleur"]}" href="{z["id"]}.html"><img src="../img/kop_{z["id"]}.webp" alt="" style="width:100%;border-radius:10px" loading="lazy">'
-                          f'<h3>{ESC(z["naam"])}</h3><p>{lv(z["lv"])}</p></a>' for z in self.d["zones"])
+                          f'<h3>{ESC(z["naam"])}</h3><p>{lv(z["lv"]) or t("zone ?", "zone ?")}</p></a>' for z in self.d["zones"])
         if self.open_zones < 6:   # X-SITE
             from .poort import teaser
             kaarten += teaser(t)

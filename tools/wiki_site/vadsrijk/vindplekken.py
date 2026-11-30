@@ -356,6 +356,8 @@ def data(bron, quests, gebieden):
                 naam = naam_en = ""
             tekst, tekst_en = G.vind_tekst(s, fid)
             gid, gnaam = gebied(pos)
+            if zone == paradijs.ZONE:   # (one big area: the nearest quarter says more)
+                gid, gnaam = None, bron.paradijs.plek(bron.paradijs.dichtst(pos))[0]
             dingen.append(dict(nr=i, id=fid, naam=naam, naam_en=naam_en, tekst=tekst, tekst_en=tekst_en, pos=pos, gebied=gid, gebied_naam=gnaam))
         out.append(dict(zone=zone, soort=sid, id=f"{zone}-{sid}", en=en, nl=nl, geheimen=geh, hint=hint, hint_en=hint_en, quests=qs, dingen=dingen))
     # the secret quest steps that are one spot each (the scars, Dobber's hat, the tuba, ...): per zone one list
