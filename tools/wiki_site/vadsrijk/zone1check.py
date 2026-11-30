@@ -15,6 +15,11 @@ js, json, css, xml, txt) for the names of zone N+1..6 things (zones NL+EN, areas
 secrets, map points, puzzles, guide topics, sets, the raid), checks every file NAME (pages, pictures, tiles) for their slugs,
 and lists the pictures. 115-kaart: every map tile must be empty, and every position in the data absent, where nevel.kaartdiepte
 says the map hides the world (behind the Grauwe nevel, in the closed paradise, in a zone > N). The names come from the FULL data (Bron), not from the published JSON. Exit 1 on any leak.
+
+Het Piep Paradijs (zone "?", the spoiler step "Continent met geheimen", data-zone 99): part of --release. Published (--open-zones 7, open
+in the game): no page may show one of its names below that step (every step, NL and EN, the whole page with titles, alt texts and
+placeholders), the default map + vadsrijk.json + vertaal.js know nothing of it, its tiles and data are never named by a page, and with
+the step its own pages do show it. Not published: no file says anything about it at all.
 """
 import json
 import os
@@ -35,25 +40,32 @@ VOID = {"img", "br", "input", "meta", "link", "hr", "source", "wbr", "area", "co
 
 
 class Zicht(HTMLParser):
-    def __init__(self):
+    """The visible text at spoiler step `tot`: of <main>, or (heel) of the whole page with its title, description and attributes."""
+
+    def __init__(self, tot=1, taal="nl", heel=False):
         super().__init__(convert_charrefs=True)
-        self.stack, self.inmain, self.tekst = [], 0, []
+        self.stack, self.inmain, self.tekst = [], int(heel), []
+        self.tot, self.anders, self.heel = tot, "en" if taal == "nl" else "nl", heel
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.heel and not any(w for _, w in self.stack):
+            z = a.get("data-zone")
+            if not (z and z.isdigit() and int(z) > self.tot) and a.get("lang") != self.anders:
+                self.tekst += [a[k] for k in ("title", "alt", "placeholder", "aria-label", "content", "label") if a.get(k)]
         if tag in VOID:
             if tag == "img" and self.inmain and not any(self.stack) and a.get("alt"):
                 self.tekst.append(a["alt"])
             return
         kl = (a.get("class") or "").split()
         z = a.get("data-zone")
-        weg = False
+        weg = "zonder-pp" in kl and self.tot >= 99
         if z and z.isdigit():
             if "verstopt-zone" in kl:
-                weg = int(z) <= 1
+                weg = int(z) <= self.tot
             else:
-                weg = int(z) > 1
-        if "hidden" in a or tag in ("script", "style", "template", "noscript") or a.get("lang") == "en":
+                weg = int(z) > self.tot
+        if "hidden" in a and not self.heel or tag in ("script", "style", "template", "noscript") or a.get("lang") == self.anders and tag != "html":
             weg = True
         if tag == "main":
             self.inmain += 1
@@ -101,6 +113,9 @@ def release(argv):
         make_vadsrijk_site.bouw(a.root, site, echt=False, open_zones=a.open_zones, stil=True)
     full = Bron(a.root).build()
     namen = poort.later_namen(full, a.open_zones)
+    vol = a.open_zones >= poort.MAX_ZONE
+    if vol:   # (Het Piep Paradijs is published behind its own spoiler step: paradijslek checks that)
+        namen = {x: w for x, w in namen.items() if w != "zone99"}
     pat = poort.patroon(namen)
     slugs = {}
     for x, w in namen.items():
@@ -110,7 +125,7 @@ def release(argv):
     # ids of later things whose page/picture file names would give them away
     for k in ("bazen", "wezens", "items", "npcs", "quests"):
         for x in full.get(k, []):
-            if poort.znr(x.get("zone")) > a.open_zones:
+            if poort.znr(x.get("zone")) > a.open_zones and not (vol and x.get("zone") == poort.stijl.PARADIJS_ZONE):
                 for i in (x.get("id"), x.get("kort")):
                     if i and len(i) >= 6:
                         vroeg = any(i == (y.get("id") or "") or i == (y.get("kort") or "") for kk in ("bazen", "wezens", "items", "npcs", "quests")
@@ -143,7 +158,116 @@ def release(argv):
     for rel, x in sorted(lek_naam)[:60]:
         print("  NAME", rel, "|", x, slugs[x][1])
     lek_kaart = kaartlek(site, a.root, a.open_zones)
-    return 1 if (lek_tekst or lek_naam or lek_kaart) else 0
+    lek_pp = paradijslek(site, a.root, full)
+    return 1 if (lek_tekst or lek_naam or lek_kaart or lek_pp) else 0
+
+
+# ---- Het Piep Paradijs -------------------------------------------------------------------------------------------------------
+# the rumours: game texts of the continent that name the place on purpose (nobody knows where it is)
+GERUCHTEN = re.compile(r"^(npcs/nl-|quests/z7-nl-)")
+PP_NIET = {"Bloesemthee"}   # also the name of something elsewhere (zone 3's potion)
+
+
+def paradijs_namen(full, root):
+    """Every name that only belongs to Het Piep Paradijs: {name: what}."""
+    from wiki_site.vadsrijk import paradijs
+    lang = json.load(open(os.path.join(root, "src", "main", "resources", "assets", "guhs", "lang", "nl_nl.json"), encoding="utf-8"))
+    uit, elders = {}, set()
+    for k, veld in (("zones", "naam"), ("gebieden", "naam"), ("bazen", "naam"), ("wezens", "naam"), ("items", "naam"), ("npcs", "naam"), ("quests", "titel"), ("punten", "naam"),
+                    ("huisdieren", "naam"), ("rijdieren", "naam"), ("geheimen_lijst", "naam")):
+        for x in full.get(k, []):
+            n = (x.get(veld) or "").strip()
+            if paradijs.is_pp(x) or x.get("zone") == paradijs.ZONE:
+                if len(n) >= 5 and not x.get("gewoon"):
+                    uit.setdefault(n, k)
+            else:
+                elders.add(n)
+    for k, v in lang.items():
+        if re.match(r"vadsrijk\.pp_leven\.(plek\.|doen\.\w+$|koor\.titel$|cat\.(kleedje|vriendjes)$)", k) or re.match(r"vadsrijk\.ambacht\.groep\.pp_", k):
+            uit.setdefault(v, "plek")
+        elif re.match(r"item\.guhs\.vr_amb_(paradijsbloesem|piepkers|piepkaasje|paradijshoning|parelkoi|eten_paradijstaartje|eten_piepkaasfondue)$", k):
+            uit.setdefault(v, "item")
+    for x in ("Piep Paradijs", "Pieppiep Paradijs", "Pluiseenhoorn", "Knuffelalbum", "knuffelalbum", "Bloemenkransje", "Muisjesoortjes", "Roze oorstrikje", "Vriend van het Paradijs"):
+        uit.setdefault(x, "vast")
+    return {n: w for n, w in uit.items() if n not in PP_NIET and n.strip() and w != "npcs" or w == "npcs" and n not in elders and not any(n in e for e in elders)}
+
+
+def paradijslek(site, root, full):
+    from wiki_site.vadsrijk import paradijs
+    namen = paradijs_namen(full, root) if any(z["nr"] == 99 for z in full["zones"]) else {x: "vast" for x in ("Piep Paradijs", "Pluiseenhoorn", "Knuffelalbum", "Bloemenkransje", "Muisjesoortjes")}
+    pat = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in sorted(namen, key=len, reverse=True)) + r")(?!\w)")
+    uit = os.path.exists(os.path.join(site, "zones", paradijs.ZONE + ".html"))
+    lek = []
+
+    def gevonden(rel, tekst):
+        g = sorted(set(pat.findall(tekst)))
+        if GERUCHTEN.match(rel):
+            g = [x for x in g if not x.endswith("Piep Paradijs")]
+        return g
+    paginas = [os.path.relpath(os.path.join(dp, f), site).replace("\\", "/") for dp, _, fs in os.walk(site) for f in fs if f.endswith(".html")]
+    eigen, met = 0, 0
+    for rel in paginas:
+        t = open(os.path.join(site, rel), encoding="utf-8").read()
+        if not uit:
+            import html as _h
+            if gevonden(rel, _h.unescape(t)) or 'value="g"' in t:
+                lek.append((rel, "not published, but", gevonden(rel, _h.unescape(t))[:6]))
+            continue
+        if re.search(r"kaart/paradijs|kaart_paradijs|paradijs\.json", t):
+            lek.append((rel, "names the map layer", []))
+        zicht = {}
+        for tot in (1, 2, 3, 4, 5, 98, 99):
+            for taal in ("nl", "en"):
+                p = Zicht(tot, taal, heel=True)
+                p.feed(t)
+                zicht[tot] = re.sub(r"\s+", " ", " ".join(p.tekst))
+                g = gevonden(rel, zicht[tot])
+                if g and tot < 99:
+                    lek.append((rel, f"step {tot} {taal}", g[:6]))
+        is_eigen = re.search(r'data-titel="', t) is not None
+        if is_eigen:
+            eigen += 1
+            if len(zicht[99]) <= len(zicht[98]) + 40 and "http-equiv" not in t:
+                lek.append((rel, "shows nothing with the step", []))
+            if 'name="robots"' not in t:
+                lek.append((rel, "no noindex", []))
+        elif len(zicht[99]) > len(zicht[98]) + 3:
+            met += 1
+    for f in ("kaart.js", "vadsrijk.json", "vertaal.js"):
+        t = open(os.path.join(site, "data", f), encoding="utf-8").read()
+        g = [x for x in gevonden("data/" + f, t) if not x.endswith("Piep Paradijs")]
+        n = len(re.findall("Piep Paradijs", t))
+        mag = {"kaart.js": 0, "vertaal.js": 1 if uit else 0}.get(f, None)   # (vertaal.js: "zone:zone_piep", the profile of a player who found it; vadsrijk.json: the rumours)
+        if f == "vadsrijk.json":
+            d = json.loads(t)
+            n = sum(len(re.findall("Piep Paradijs", json.dumps(x, ensure_ascii=False))) for k, v in d.items() if isinstance(v, list) for x in v
+                    if not (isinstance(x, dict) and re.match(r"(z7_)?nl_|zone[67]_?", str(x.get("id") or x.get("zone") or ""))))
+            mag = 0
+        if g or n > mag:
+            lek.append(("data/" + f, "names", g[:8] or [f"Piep Paradijs x{n}"]))
+        if re.search(r'"(?:zone|id)":\s*"(?:zone_piep|pp_)', t):
+            lek.append(("data/" + f, "has its ids", []))
+    tegels = [f for dp, _, fs in os.walk(os.path.join(site, "kaart", "paradijs")) for f in fs]
+    for rel in ("data/kaart_paradijs.js", "data/paradijs.json"):
+        if os.path.exists(os.path.join(site, rel)) != uit:
+            lek.append((rel, "missing" if uit else "published", []))
+    if bool(tegels) != uit:
+        lek.append(("kaart/paradijs", f"{len(tegels)} tiles", []))
+    if uit:
+        if eigen < 60 or met < 8:
+            lek.append(("the site", f"only {eigen} own pages + {met} shared pages show the Paradise with the step", []))
+        kj = open(os.path.join(site, "data", "kaart_paradijs.js"), encoding="utf-8").read()
+        d = json.loads(kj[kj.index("{"):].rstrip().rstrip(";"))
+        if not (d["zones"] and d["zones"][0]["omtrek"] and d["punten"] and d["questgevers"] and d["geheimpunten"]):
+            lek.append(("data/kaart_paradijs.js", "incomplete", []))
+        from wiki_site.vadsrijk import nevel
+        if nevel.SITE_TOONT_PARADIJS:
+            lek.append(("nevel.py", "SITE_TOONT_PARADIJS must stay False: the default map hides the basin", []))
+    for x in lek[:80]:
+        print("  PARADISE LEAK", *x)
+    print(f"  paradise ({'published' if uit else 'not published'}): {len(namen)} names, {len(paginas)} pages x 6 steps x 2 languages, {eigen} own + {met} shared pages with the step, "
+          f"{len(tegels)} extra map tiles -> {len(lek)} leaks")
+    return len(lek)
 
 
 def kaartlek(site, root, n):

@@ -316,8 +316,10 @@ class Bron:
         return beste
 
     def build(self):
+        from . import paradijs
         gebieden = self.gebieden()
         pois = self.poi_bestanden()
+        self.paradijs = paradijs.lees(self)   # Het Piep Paradijs (None while it is closed in the game)
         self._pois = pois
         rt = self.rt or {}
         npc_plek = {k: v for k, v in (rt.get("npcs", {}).get("plek", {}) or {}).items()}
@@ -340,6 +342,8 @@ class Bron:
                 om = [h for h in gb_out if not h["id"].startswith("grot_") and h["doos"][0] <= cx <= h["doos"][2] and h["doos"][1] <= cz <= h["doos"][3]]
                 if om:
                     g["zone"] = min(om, key=lambda h: (h["doos"][2] - h["doos"][0]) * (h["doos"][3] - h["doos"][1]))["zone"]
+        if self.paradijs:
+            gb_out.append(paradijs.gebied(self))
         data["gebieden"] = gb_out
 
         # secrets: count per area, never a position
@@ -348,6 +352,8 @@ class Bron:
             if GEHEIM.match(pid):
                 g = self.gebied_op(gebieden, x, y, z)
                 geheimen[g["id"] if g else zone] += 1
+        if self.paradijs:
+            geheimen[paradijs.GEBIED] = len(self.paradijs.geheimen)
         data["geheimen"] = dict(geheimen)
 
         # public POIs (allowlist)
@@ -370,6 +376,8 @@ class Bron:
                 g = self.gebied_op(gebieden, x, y, z)
                 punten.append(dict(id=f"{zone}:{pid}", soort=soort, zone=zone, pos=[x, y, z], naam=self.t(key, pid) + na, gebied=g["id"] if g else None))
         punten += self._niemandsland()
+        if self.paradijs:
+            punten += paradijs.punten(self.paradijs)
         data["punten"] = punten
 
         # zones
@@ -379,13 +387,15 @@ class Bron:
             gs = [g for g in gb_out if g["zone"] == z["id"]]
             zones.append(dict(id=z["id"], nr=z["nr"], naam=nl, naam_en=en, lv=list(z["lv"]), kleur=z["kleur"], hub=z["hub"],
                               ring=z["ring"], gebieden=[g["id"] for g in gs if g["id"] != z["ring"]]))
+        if self.paradijs:
+            zones.append(paradijs.zone(self))
         data["zones"] = zones
 
         data["npcs"], npc_zone = self._npcs(npc_plek, rt)
         data["quests"] = self._quests(npc_plek, poi_plek, npc_zone)
         for n in data["npcs"]:
             n["quests"] = [q["id"] for q in data["quests"] if n["id"] in (q["gever"], q["inleveren"])]
-        data["wezens"] = self._wezens(rt, gebieden)
+        data["wezens"] = self._wezens(rt, gebieden) + (paradijs.wezens(self.paradijs) if self.paradijs else [])
         data["items"], data["sets"] = self._items(rt, data["wezens"])
         data["bazen"] = self._bazen(rt, gebieden)
         # boss loot: named boss items by prefix
@@ -409,7 +419,7 @@ class Bron:
         data["ambachten"] = self._ambachten()
         data["puzzels"] = self._puzzels()
         from . import geheimen   # U-SITE round 3: every secret WITH its location (behind spoiler clicks on the page + an off-by-default map layer)
-        data["geheimen_lijst"] = geheimen.data(self, pois, gebieden, punten, data["puzzels"]["lijst"])
+        data["geheimen_lijst"] = geheimen.data(self, pois, gebieden, punten, data["puzzels"]["lijst"]) + (paradijs.geheimen_lijst(self.paradijs) if self.paradijs else [])
         from . import boekspiegel   # 1.10.3: the secrets page mirrors the Verkenningsboek
         data["boek"] = boekspiegel.data(self, data["geheimen_lijst"])
         from . import vindplekken   # wiki-gids: every findable WITH its coordinates (vindplekken/index.html)
@@ -417,6 +427,9 @@ class Bron:
         data["kleding"] = self._kleding()
         data["rij_uiterlijk"] = self._rij_uiterlijk()
         data["krachten"] = self._krachten()
+        paradijs.merk(self, data)   # (the pets, mount, clothes and recipes of the Paradise: their zone)
+        if self.paradijs:
+            data["paradijs"] = paradijs.voeg_data(self)
         data["lore"] = self._lore()
         data["vertaal"] = self._vertaal(data)
         if not self.rt:
@@ -475,13 +488,19 @@ class Bron:
         return pid
 
     def _npcs(self, plek, rt):
+        from . import paradijs
         out, zone_van = [], {}
         rol = (rt.get("npcs", {}) or {}).get("rol", {})
         for k, v in self.nl.items():
             if not k.startswith("vadsrijk.npc.naam."):
                 continue
             nid = k[len("vadsrijk.npc.naam."):]
-            if nid.startswith("pp_"):   # Het Piep Paradijs: only on its own page (piepparadijs.py), behind spoilers
+            if paradijs.is_pp(nid):   # Het Piep Paradijs: its own zone, behind the last spoiler step (paradijs.py)
+                if self.paradijs is None or nid in paradijs.NIET:
+                    continue
+                zone_van[nid] = paradijs.ZONE
+                out.append(dict(id=nid, naam=v, zone=paradijs.ZONE, waar=self.t("vadsrijk.npc.plek.npc." + nid, ""), pos=self.paradijs.npc.get(nid), rol=None,
+                                praat=[self.nl[f"vadsrijk.npc.praat.{nid}.{i}"] for i in range(1, 9) if f"vadsrijk.npc.praat.{nid}.{i}" in self.nl]))
                 continue
             zone = self.zone_van_gebied(nid)
             if zone == "zone1":   # W-SITE: shared NPC kinds named after a later town (bond_bord_rozenkloof, kk_poort_saffraanpoort, ...)
@@ -502,11 +521,12 @@ class Bron:
         """wiki-gids (2026-11-25, spoilers allowed): EVERY goal gets its places, secret ones too (the pages keep those behind a
         spoiler): vindplekken.Gids follows the in-game tracker's rules on the evaluated *Plekken.java and adds all spots of a
         counted find, both ends of an escort and the middle of the creatures for kill goals. pos = the first point (old users)."""
-        from . import vindplekken
+        from . import vindplekken, paradijs
         G = vindplekken.gids(self)
         out = []
         base = os.path.join(self.root, "src", "main", "resources", "data", "guhs", "vadsrijk", "npc")
-        for z in ZONES + [dict(id="zone7", quests="quests_nl.json")]:   # 113-wiki: + no-man's-land (z7_nl_*, counts for zone 7)
+        pp = [dict(id=paradijs.ZONE, quests="quests_pp.json")] if self.paradijs else []
+        for z in ZONES + [dict(id="zone7", quests="quests_nl.json")] + pp:   # 113-wiki: + no-man's-land (z7_nl_*, counts for zone 7)
             q = _lees_json(os.path.join(base, z["quests"]), {}).get("quests", [])
             for i, qd in enumerate(q):
                 qid = qd["id"]
@@ -530,14 +550,27 @@ class Bron:
                         regels.append([spreker if spreker in ("jij", "verteller") else "npc", naam, tekst])
                     return regels
                 bel = qd["beloning"]
+                pp = z["id"] == paradijs.ZONE
                 out.append(dict(id=qid, zone=z["id"], volgorde=i, soort=qd["soort"], titel=self.t(p + "titel", qid),
                                 tekst=self.t(p + "tekst", ""), bezig=self.t(p + "bezig", ""), lv=qd["lv"], na=qd["na"],
                                 gever=qd["gever"], inleveren=qd["inleveren"], doelen=doelen,
                                 beloning=dict(xp=bel["xp"], munten=bel["munten"], wapen=bel["wapen"], loot=bel["loot"],
-                                              items=[[self._itemnaam(i[0]), i[1]] for i in bel["items"]]),
+                                              items=[[self._itemnaam(i[0]), i[1]] for i in bel["items"]],
+                                              **({"extra": paradijs.actie_beloning(self.paradijs, qd)} if pp else {})),
+                                **({"onderweg": [r for wie in qd.get("praat") or {} for r in self._praat(p, wie, qd["praat"][wie])]} if pp else {}),
                                 aanbod=dialoog("aanbod", qd["gever"]), klaar=dialoog("klaar", qd["inleveren"]),
-                                gever_pos=npc_plek.get(qd["gever"])))
+                                gever_pos=(self.paradijs.npc if pp else npc_plek).get(qd["gever"])))
         return out
+
+    def _praat(self, p, wie, sprekers):
+        """The lines of one conversation half-way a quest (its "praat" block)."""
+        uit = []
+        for j, spreker in enumerate(sprekers):
+            tekst = self.t(p + f"praat.{wie}.{j}")
+            if tekst is not None:
+                uit.append([spreker if spreker in ("jij", "verteller") else "npc", "Jij" if spreker == "jij" else "Verteller" if spreker == "verteller"
+                            else self.t("vadsrijk.npc.naam." + (wie if spreker == "npc" else spreker), spreker), tekst])
+        return uit
 
     def _itemnaam(self, iid):
         ns, _, p = iid.partition(":")
@@ -935,6 +968,8 @@ class Bron:
         """The lang keys the live JSON uses (boss titles, titles, week seals, contracts): the browser translates them."""
         keys = {}
         for k, v in self.nl.items():
+            if re.search(r"[._]pp_", k):   # (Het Piep Paradijs: the live JSON never names these)
+                continue
             if k.startswith(("vadsrijk.z3bazen.zegel.", "vadsrijk.z3wezens.contract.", "vadsrijk.z3.systemen.contract.", "vadsrijk.kern.baas.", "vadsrijk.npc.titel.",
                              "vadsrijk.klassen.titel.", "vadsrijk.economie.titel", "vadsrijk.z3.systemen.titel", "vadsrijk.kern.titel")) \
                     or (k.endswith(".titel") and ".titel." not in k and k.startswith("vadsrijk.") and len(v) < 60):

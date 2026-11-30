@@ -17,13 +17,13 @@ The runtime dump's NPC spots fill in NPCs these classes do not own (teachers, re
 import collections
 import re
 
-from . import javaplek
+from . import javaplek, paradijs
 from .pages import ESC, t, p, slug, zl, ztok, is_nl, nlbadge, filterbalk, zbadge, ZONE_NR
 
 KLASSE = {"zone1": "NpcPlekken", "zone2": "Z2NpcPlekken", "zone3": "Z3NpcPlekken", "zone4": "Z4VerhaalPlekken", "zone5": "Z5VerhaalPlekken",
           "zone6": "Z6VerhaalPlekken"}
 NS = {"zone1": "vadsrijk.npc", "zone2": "vadsrijk.z2npc", "zone3": "vadsrijk.z3npc", "zone4": "vadsrijk.z4verhaal", "zone5": "vadsrijk.z5verhaal",
-      "zone6": "vadsrijk.z6verhaal"}
+      "zone6": "vadsrijk.z6verhaal", paradijs.ZONE: "vadsrijk.pp_leven"}
 
 # (zone, kind id, Java map ("VONDST:<soort>" = Z6VerhaalPlekken.VONDST[soort]; "POI:<prefix>" = a numbered POI series), the quest counter
 #  ("teller:<x>" / zone 1's bare "knuffel"/"aanwijzing"), lang sub-namespace for names/texts, also on the Geheimen page?, en, nl)
@@ -70,7 +70,7 @@ SOORTEN = [
     ("zone6", "zoutkreeft", "VONDST:z6_zoutkreeft", "teller:z6_zoutkreeft", None, False, "Salt crayfish", "Zoutkreeftjes"),
     ("zone6", "tabletten", "VONDST:z6_tabletten", "teller:z6_tabletten", "tablet", True, "Stone tablets", "Stenen tabletten"),
     ("zone6", "cocons", "VONDST:z6_cocons", "teller:z6_cocons", None, False, "Silk cocoons", "Zijdecocons"),
-]
+] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
 # a counted event that happens at a series of places: event -> ("poi"|"npc", id prefix)
 MELD_REEKS = {"z3_lantaarn:ring": ("poi", "z3_ring_"), "z3_grotlantaarn:aan": ("poi", "z3_grotlantaarn_"),
               "z5_soep:kom": ("npc", "z5_vluchteling_"), "z6_soep:kom": ("npc", "z6_vluchteling_")}
@@ -99,9 +99,11 @@ class Gids:
             else:
                 self.k[z] = {}
                 bron.notes.append(f"vindplekken: {naam}.java missing")
+        if bron.paradijs:
+            self.k[paradijs.ZONE] = bron.paradijs.statics()
         rt = bron.rt or {}
         self.npc, self.poi, self.gebied, self.vuur, self.baas = {}, {}, {}, {}, {}
-        for z in KLASSE:
+        for z in self.k:
             st = self.k[z]
             for naam, doel in (("NPC", self.npc), ("POI", self.poi), ("GEBIED_DOEL", self.gebied), ("KAMPVUUR", self.vuur), ("BAAS", self.baas)):
                 for a, b in (st.get(naam) or {}).items():
@@ -333,6 +335,8 @@ def data(bron, quests, gebieden):
     out = []
     for s in SOORTEN:
         zone, sid, mapnaam, teller, sub, geh, en, nl = s
+        if zone == paradijs.ZONE and not bron.paradijs:
+            continue
         lijst = G.vind_map(zone, mapnaam)
         if not lijst:
             bron.notes.append(f"vindplekken: {zone} {sid}: no spots found ({mapnaam})")
@@ -369,7 +373,7 @@ def data(bron, quests, gebieden):
         if dingen:
             out.append(dict(zone=z, soort="questgeheim", id=f"{z}-questgeheim", en="Secret quest spots", nl="Geheime questplekjes", geheimen=False,
                             hint="", hint_en="", quests=sorted({x["quest"] for x in dingen}, key=[q["id"] for q in quests].index), dingen=dingen))
-    volg = {z: i for i, z in enumerate(KLASSE)}
+    volg = {z: i for i, z in enumerate([*KLASSE, paradijs.ZONE])}
     out.sort(key=lambda s: volg[s["zone"]])
     return out
 
@@ -419,7 +423,7 @@ def doel_select(sets, tid):
     for z in sorted({s["zone"] for s in sets}, key=lambda z: ZONE_NR.get(z, 1)):
         n = ZONE_NR.get(z, 1)
         dz = f' data-zone="{n}"' if n > 1 else ""
-        opties += f'<optgroup label="Zone {n}"{dz}>' + "".join(f'<option value="{s["id"]}"{dz}>{ESC(s["nl"])} ({len(s["dingen"])})</option>'
+        opties += f'<optgroup label="{"Zone ?" if z == paradijs.ZONE else f"Zone {n}"}"{dz}>' + "".join(f'<option value="{s["id"]}"{dz}>{ESC(s["nl"])} ({len(s["dingen"])})</option>'
                                                              for s in sets if s["zone"] == z) + "</optgroup>"
     return (f'<select data-filter="#{tid}" data-filter-attr="doel" aria-label="Doel" id="{tid}-doel"><option value="">Elk doel</option>'
             + opties + "</select>")

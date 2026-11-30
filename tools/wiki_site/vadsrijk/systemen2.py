@@ -3,7 +3,7 @@ U-SITE: the systems of the night round (1.10.0) on guhs.nl/vadsrijk: Ambachten (
 (t-kleding), Karakters + spelmodi (t-karakter) and Uitrusting 2.0 (t-items). Data where the game has it (bron.py: recipes, puzzles,
 cosmetics), otherwise short player-facing prose from the slices' cheat sheets. Never a puzzle solution or a secret's spot.
 """
-from .pages import ESC, t, p, feiten, spoiler, zbadge
+from .pages import ESC, t, p, feiten, spoiler, tel_rijen, zbadge, znr
 
 KAARTEN = [
     ("../ambachten/index.html", "Crafts", "Ambachten", "Gathering, fishing, smithing and cooking: spots, recipes and advice for your levels.",
@@ -126,8 +126,8 @@ def kledingkast(b):
     for s, (en, nl) in SOORT_KLEDING.items():
         if s not in per:
             continue
-        rijen = [f'<tr data-zone="{b.tekst_zone(d["naam"], d["bron"] or "")}"><td>{ESC(d["naam"])}</td><td>{spoiler("<p>" + ESC(d["bron"]) + "</p>", "How to get it", "Hoe krijg je het") if d["bron"] else ""}</td></tr>' for d in per[s]]
-        blok += f'<h3 id="{s}">{t(en, nl)} <small class="muted">({len(rijen)})</small></h3>' + tabel([(t("Name", "Naam"), 0), (t("How", "Hoe"), 0)], rijen)
+        rijen = [f'<tr data-zone="{max(znr(d.get("zone")), b.tekst_zone(d["naam"], d["bron"] or ""))}"><td>{ESC(d["naam"])}</td><td>{spoiler("<p>" + ESC(d["bron"]) + "</p>", "How to get it", "Hoe krijg je het") if d["bron"] else ""}</td></tr>' for d in per[s]]
+        blok += f'<h3 id="{s}">{t(en, nl)} <small class="muted">({tel_rijen(rijen)})</small></h3>' + tabel([(t("Name", "Naam"), 0), (t("How", "Hoe"), 0)], rijen)
     kr = "".join(f"<li>{ESC(v)}</li>" for kk, v in k.get("krachten", {}).items() if kk != "alleen_rijk")
     main = f"""<h1>{t("Wardrobe", "Kledingkast")}</h1>
 <p class="lead">{t("Key O (everywhere, also at home), or a tailor. Everything is per ACCOUNT: what you unlock stays for all your knights. Looks only: no combat stats.",

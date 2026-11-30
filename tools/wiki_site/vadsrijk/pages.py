@@ -16,7 +16,7 @@ from . import stijl
 
 ESC = lambda s: html.escape(str(s if s is not None else ""), quote=True)  # noqa: E731
 
-ZONE_NR = {f"zone{i}": i for i in range(1, 13)}   # U-SITE: + zones 4, 5, 6; 113-wiki: the whole continent (zone 7 Vadswatt, later 8-12)
+ZONE_NR = {**{f"zone{i}": i for i in range(1, 13)}, stijl.PARADIJS_ZONE: stijl.PARADIJS}   # U-SITE: + zones 4, 5, 6; 113-wiki: the whole continent (zone 7 Vadswatt, later 8-12)
 SLOT = {"wapen": ("Weapon", "Wapen"), "hoofd": ("Head", "Hoofd"), "borst": ("Chest", "Borst"), "benen": ("Legs", "Benen"),
         "voeten": ("Feet", "Voeten"), "ring": ("Ring", "Ring"), "ketting": ("Necklace", "Ketting"), "oorbel": ("Earring", "Oorbel")}
 STAT = {"vads": ("Vads", "Vads"), "kracht": ("Strength", "Kracht"), "behendigheid": ("Agility", "Behendigheid"),
@@ -37,6 +37,8 @@ GIDS_ZONE = {"rijdieren": 3}   # W-SITE: guide topics without a zN_ prefix that 
 
 def znr(z):
     """W-SITE: 'zone4' -> 4 (None -> 1)."""
+    if z == stijl.PARADIJS_ZONE:   # Het Piep Paradijs (zone "?")
+        return stijl.PARADIJS
     m = re.match(r"(?:zone)?(\d+)", str(z or ""))   # (115-kaart: "zone6_niemandsland" = 6; it used to count as zone 1)
     return int(m[1]) if m else 1
 
@@ -54,6 +56,11 @@ def zwaartepunt(ring):
         p, q = max(zip(xs[::2], xs[1::2]), key=lambda t: t[1] - t[0])
         cx = (p + q) / 2
     return [round(cx), round(cz)]
+
+
+def znaam(z):
+    """"zone 4", or "zone ?" for the place that has no number."""
+    return "?" if z["nr"] == stijl.PARADIJS else str(z["nr"])
 
 
 def komma(delen):
@@ -98,6 +105,21 @@ def lv(r):
     return f'<span class="badge lv">lv {r[0]}{"-" + str(r[1]) if r[1] != r[0] else ""}</span>'
 
 
+def tel(zonder, met):
+    """A count that gets bigger with the secrets step (paradijs.py): the number without and with the Paradise."""
+    return str(zonder) if zonder == met else f'<span class="zonder-pp">{zonder}</span><span data-zone="{stijl.PARADIJS}">{met}</span>'
+
+
+def tel_lijst(lijst):
+    """tel() of a list of things (zone = the Paradise or not)."""
+    return tel(sum(1 for x in lijst if znr(x.get("zone")) != stijl.PARADIJS), len(lijst))
+
+
+def tel_rijen(rijen):
+    """tel() of a list of html rows."""
+    return tel(sum(1 for r in rijen if f'data-zone="{stijl.PARADIJS}"' not in r.split(">", 1)[0]), len(rijen))
+
+
 def zbadge(zone, naam):
     n = ZONE_NR.get(zone, 1)
     return f'<span class="badge z{n}">{ESC(naam)}</span>'
@@ -127,7 +149,8 @@ def zone_chips(zones, sel, met_nl=False):
     """113-wiki: the zone filter chips of a list (filters data-z): every island zone, "Het continent" as a group with its zones, and
     Niemandsland. Chips of a zone carry data-zone, so the spoiler switch hides them like everything else of that zone."""
     eil = [z for z in zones if z["nr"] < stijl.CONTINENT]
-    con = [z for z in zones if z["nr"] >= stijl.CONTINENT]
+    con = [z for z in zones if z["nr"] >= stijl.CONTINENT and z["nr"] != stijl.PARADIJS]
+    pp = [z for z in zones if z["nr"] == stijl.PARADIJS]
 
     def chip(v, label, nr=None, kleur=None):
         return (f'<button type="button" data-v="{v}" aria-pressed="false"' + (f' data-zone="{nr}"' if nr and nr > 1 else "")
@@ -141,6 +164,7 @@ def zone_chips(zones, sel, met_nl=False):
         h += "".join(chip(f"z{z['nr']}", ESC(z["naam"]), z["nr"], z["kleur"]) for z in con)
         if met_nl and any(z["nr"] >= 7 for z in con):
             h += chip("nl", t("No-man's-land", "Niemandsland"), 7, "#8a7a5a")
+        h += "".join(chip(f"z{z['nr']}", ESC(z["naam"]), z["nr"], z["kleur"]) for z in pp)
     return h + "</div>"
 
 
@@ -212,14 +236,35 @@ class Bouwer:
         self.renders = {}   # U-SITE: render id -> file in img/renders
         self.kaart = None
         self.notities = []
+        self.pp_beeld = set()   # the pictures of Het Piep Paradijs (paradijs.beelden)
+
+    def _lang(self):
+        if not hasattr(self, "_taal"):
+            m = os.path.join(self.root, "src", "main", "resources", "assets", "guhs", "lang")
+            self._taal = [json.load(open(os.path.join(m, f), encoding="utf-8")) for f in ("nl_nl.json", "en_us.json")]
+        return self._taal
+
+    def heeft(self, key):
+        return key in self._lang()[0]
+
+    def bron_tx(self, key):
+        """(nl, en) of a lang key."""
+        nl, en = self._lang()
+        return nl.get(key, key), en.get(key, nl.get(key, key))
 
     # ---- frame -------------------------------------------------------------------------------------------------------------
-    def schrijf(self, path, titel_nl, titel_en, main, actief="", head="", body_attr="", script="", beschrijving="", body_klasse=""):
+    def schrijf(self, path, titel_nl, titel_en, main, actief="", head="", body_attr="", script="", beschrijving="", body_klasse="", geheim=False):
+        """geheim = the page of something of Het Piep Paradijs: the title and description say nothing until the spoiler step is on,
+        and search engines stay away."""
+        if geheim:
+            body_attr += f' data-titel="{ESC(titel_nl)} - Het Vadsrijk"'
+            titel_nl, beschrijving = "Achter de bergen", "Een verborgen plek (spoilers)."
         r = "../" * path.count("/")
         nav = "".join(f'<a href="{r}{u}"{" aria-current=page" if u == actief else ""}>{t(en, nl)}</a>' for u, en, nl in self.NAV)
         zonesel = ('<label class="zoneslot" title="Spoilers"><span>' + t("Show up to", "Toon tot") + '</span><select id="zonetot" aria-label="Spoilers">'
                    + "".join(f'<option value="{z["nr"]}">{t("tutorial + zone 1", "tutorial + zone 1") if z["nr"] == 1 else t("zone", "zone") + " " + str(z["nr"])}</option>' for z in self.d["zones"] if z["nr"] < stijl.CONTINENT)   # X-SITE: option 1 names the tutorial
-                   + (f'<option value="{stijl.CONTINENT_WAARDE}">Het continent</option>' if any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]) else "")   # 113-wiki: one step for the mainland
+                   + (f'<option value="{stijl.CONTINENT_WAARDE}" data-nl="Het continent" data-en="The continent">Het continent</option>' if any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]) else "")   # 113-wiki: one step for the mainland
+                   + (f'<option value="{stijl.PARADIJS_WAARDE}" data-nl="Continent met geheimen" data-en="Continent with secrets">Continent met geheimen</option>' if self.met_pp() else "")   # 1.11.4: the hidden place
                    + "</select></label>")
         tools = ('<div class="tools">' + zonesel + '<span class="seg" role="group" aria-label="Taal / Language"><button type="button" data-setlang="nl" '
                  'aria-pressed="true">NL</button><button type="button" data-setlang="en" aria-pressed="false">EN</button></span>'
@@ -239,10 +284,10 @@ class Bouwer:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{ESC(titel_nl)} - Het Vadsrijk</title>
 <meta name="description" content="{ESC(beschrijving or titel_nl)}">
-{'<meta name="robots" content="noindex, nofollow">' if self.noindex else ''}
+{'<meta name="robots" content="noindex, nofollow">' if self.noindex or geheim else ''}
 <meta name="theme-color" content="#c2577f">
 <script>{EARLY_JS}</script>
-<script>try{{var z=sessionStorage.getItem('guhs-vr-zonetot');if(z&&/^[0-9]+$/.test(z)&&+z>={stijl.CONTINENT})z='{stijl.CONTINENT_WAARDE}';if(z&&/^([1-{stijl.CONTINENT - 1}]|{stijl.CONTINENT_WAARDE})$/.test(z))document.documentElement.setAttribute('data-zonetot',z);}}catch(e){{}}</script>
+<script>try{{var z=sessionStorage.getItem('guhs-vr-zonetot');if(z&&/^[0-9]+$/.test(z)&&+z>={stijl.CONTINENT})z='{stijl.CONTINENT_WAARDE}';if(z&&/^([1-{stijl.CONTINENT - 1}]|{stijl.CONTINENT_WAARDE}{"|" + stijl.PARADIJS_WAARDE if self.met_pp() else ""})$/.test(z))document.documentElement.setAttribute('data-zonetot',z);}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="{r}img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito+Sans:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
@@ -268,6 +313,10 @@ class Bouwer:
             fh.write(doc)
         self.geschreven.append(path)
 
+    def met_pp(self):
+        """Is Het Piep Paradijs published (open in the game, and the whole site)?"""
+        return any(z["nr"] == stijl.PARADIJS for z in self.d["zones"])
+
     def r(self, path):
         return "../" * path.count("/")
 
@@ -282,7 +331,7 @@ class Bouwer:
         """U-SITE: one zone as a closed <details> (opens per zone)."""
         return (f'<details class="zonevak" data-zone="{z["nr"]}" id="{z["id"]}" style="--zk:{z["kleur"]}"><summary><span class="zv-titel">{ESC(z["naam"])}</span> '
                 f'{lv(z["lv"])} <small class="muted">{extra}</small></summary><div class="zv-in">{inner}</div></details>'
-                f'<div class="verstopt-zone" data-zone="{z["nr"]}">{t("Hidden by your spoiler setting.", "Verborgen door je spoilerinstelling.")}</div>')
+                + ("" if z["nr"] == stijl.PARADIJS else f'<div class="verstopt-zone" data-zone="{z["nr"]}">{t("Hidden by your spoiler setting.", "Verborgen door je spoilerinstelling.")}</div>'))   # (no note for the hidden place)
 
     def _voorbeeldbalk(self):
         """U-SITE: the preview banner (not released yet; live parts start once the server runs the update). W-SITE: no sample data any more."""
@@ -467,6 +516,9 @@ class Bouwer:
                     self.renders[f[:-5]] = f
         else:
             self.notities.append("no renders (docs/wiki/vadsrijk_renders): run python tools/wiki_site/vadsrijk/renders.py")
+        if self.met_pp():
+            from . import paradijs
+            paradijs.beelden(self)
         if len(self.iconen) < len(self.d["items"]) * 0.6:
             self.notities.append(f"item icons: {len(self.iconen)}/{len(self.d['items'])} found")
 
@@ -501,10 +553,14 @@ class Bouwer:
         return None
 
     def data_js(self):
-        """data/kaart.js (the map) + data/vertaal.js (lang keys the live JSON uses) + data/vadsrijk.json (everything, for tools)."""
-        d = self.d
+        """data/kaart.js (the map) + data/vertaal.js (lang keys the live JSON uses) + data/vadsrijk.json (everything, for tools).
+        Het Piep Paradijs is in none of these: data/kaart_paradijs.js + data/paradijs.json (paradijs.py)."""
+        from . import paradijs
         dmap = os.path.join(self.out, "data")
         os.makedirs(dmap, exist_ok=True)
+        d = paradijs.zonder(self.d)
+        if self.met_pp():
+            paradijs.kaart_js(self, dmap)
         zones = []
         for z in d["zones"]:
             gs = [g for g in d["gebieden"] if g["zone"] == z["id"] and not g["id"].endswith("ring")]
@@ -552,6 +608,7 @@ class Bouwer:
                                             for g in d["gebieden"]],
                      zones=zones, zonekleur={z["id"]: z["kleur"] for z in d["zones"]}, steden=steden, punten=d["punten"], bazen=bazen,
                      questgevers=list(qg.values()), routes=routes, geheimen=d["geheimen"],
+                     bekken=[int(nv.ringmaat["RING_X"]), int(nv.ringmaat["RING_Z"]), int((nv.ringmaat["RING_RI"] + nv.ringmaat["RING_RO"]) / 2)] if self.met_pp() else None,   # (a player in there: no marker)
                      # U-SITE round 3: the secrets layer (off by default, not searchable)
                      geheimpunten=[dict(id=g["id"].replace(":", "-"), soort=g["soort"], naam=g["naam"], pos=g["pos"], zone=g["zone"], beloning=g["beloning"])
                                    for g in d.get("geheimen_lijst", [])])
@@ -562,7 +619,8 @@ class Bouwer:
             vt["zone:" + z["id"]] = z["naam"]
             if z["nr"] in (6, 7):   # (the book's no-man's-land sub-pages, NiemandslandBoek)
                 vt["zone:" + z["id"] + "_niemandsland"] = "Niemandsland bij " + z["naam"]
-        vt["zone:zone_piep"] = "Het Piep Paradijs"   # (a player's profile only lists it once he found it: WebExport)
+        if self.met_pp():   # (a player's profile only lists it once he found it: WebExport; the row itself waits for the spoiler step)
+            vt["zone:" + paradijs.ZONE] = self.zone_naam(paradijs.ZONE)
         for s, (en, nl) in SLOT.items():
             vt["slot:" + s] = nl
         for k in ("kamp", "haven", "zwamzoet", "weide", "woud", "plein", "markt"):
@@ -608,10 +666,10 @@ class Bouwer:
         zk = "".join(
             f'<a class="kaartje zonekaart" data-zone="{z["nr"]}" style="--zk:{z["kleur"]}" href="zones/{z["id"]}.html">'
             f'<img src="img/kop_{z["id"]}.webp" alt="" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy">'
-            f'<h3>{ESC(z["naam"])}</h3><p>{lv(z["lv"])} {t("Zone", "Zone")} {z["nr"]} &middot; {ESC(self.gebied.get(z["hub"], {}).get("naam", ""))}</p></a>'
+            f'<h3>{ESC(z["naam"])}</h3><p>{lv(z["lv"])} {t("Zone", "Zone")} {znaam(z)} &middot; {ESC(self.gebied.get(z["hub"], {}).get("naam", "")) if z["lv"] else t("sst...", "sst...")}</p></a>'
             for z in self.d["zones"]) + "".join(
             f'<div class="verstopt-zone" data-zone="{z["nr"]}">{t("Zone " + str(z["nr"]) + " is hidden by your spoiler setting.", "Zone " + str(z["nr"]) + " is verborgen door je spoilerinstelling.")}</div>'
-            for z in self.d["zones"] if z["nr"] > 1)
+            for z in self.d["zones"] if 1 < z["nr"] < stijl.PARADIJS)
         if self.open_zones < 6:   # X-SITE: one card for every zone that is not published yet
             from .poort import teaser
             zk += teaser(t)
@@ -623,7 +681,8 @@ class Bouwer:
                 ("highscores.html", "Highscores", "Highscores", "Who is the most vahoeg?", "Wie is het meest vahoeg?"),
                 ("live.html", "Live", "Live", "Boss timers, the caravan, the week seal.", "Baastimers, de karavaan, het weekzegel.")]
         snelh = "".join(f'<a class="kaartje" href="{u}"><h3>{t(a, b)}</h3><p>{t(c, d)}</p></a>' for u, a, b, c, d in snel)
-        n_q = len([q for q in self.d["quests"] if q["soort"] != "geheim"])
+        n_q = tel_lijst([q for q in self.d["quests"] if q["soort"] != "geheim"])
+        n_w, n_b, n_i, n_n = (tel_lijst(self.d[k]) for k in ("wezens", "bazen", "items", "npcs"))
         main = f"""
 <section class="vr-hero">
 <img class="kop" src="img/titel.webp" alt="Het Vadsrijk" width="1024" height="256">
@@ -640,8 +699,8 @@ class Bouwer:
 <div class="grid">{zk}</div>
 <h2>{t("Find your way", "Zoek je weg")}</h2>
 <div class="grid">{snelh}</div>
-<p class="muted">{t(f"{n_q} quests, {len(self.d['wezens'])} creatures, {len(self.d['bazen'])} bosses, {len(self.d['items'])} items, {len(self.d['npcs'])} characters.",
-                    f"{n_q} quests, {len(self.d['wezens'])} wezens, {len(self.d['bazen'])} bazen, {len(self.d['items'])} items, {len(self.d['npcs'])} personages.")}</p>
+<p class="muted">{th(f"{n_q} quests, {n_w} creatures, {n_b} bosses, {n_i} items, {n_n} characters.",
+                     f"{n_q} quests, {n_w} wezens, {n_b} bazen, {n_i} items, {n_n} personages.")}</p>
 """
         self.schrijf(P, "Het Vadsrijk", "The Vadsrijk", main, "index.html", beschrijving="Het Vadsrijk: wiki, wereldkaart, highscores en live info van de RPG-dimensie van Guhs.")
 
@@ -694,8 +753,8 @@ class Bouwer:
         toets_h = '<div class="tscroll"><table class="data"><thead><tr><th>' + t("Key", "Toets") + "</th><th>" + t("What", "Wat") + "</th></tr></thead><tbody>" + "".join(
             f"<tr><td><kbd>{ESC(k)}</kbd></td><td>{t(en, nl)}</td></tr>" for k, en, nl in toetsen) + "</tbody></table></div>"
         rijen = []
-        for g in sorted(self.d["gebieden"], key=lambda g: (g["lv"][0], g["lv"][1])):
-            if g["id"].endswith("ring") or g["id"].endswith("_dok") or g["id"] in {z["ring"] for z in self.d["zones"]}:
+        for g in sorted(self.d["gebieden"], key=lambda g: g["lv"] or [99, 99]):
+            if g["id"].endswith("ring") or g["id"].endswith("_dok") or g["id"] in {z["ring"] for z in self.d["zones"]} or not g["lv"]:
                 continue
             n = ZONE_NR[g["zone"]]
             rijen.append(f'<tr data-zone="{n}"><td class="num" data-s="{g["lv"][0]}">{g["lv"][0]}-{g["lv"][1]}</td><td>{zbadge(g["zone"], self.zone_naam(g["zone"]))}</td>'
@@ -706,7 +765,8 @@ class Bouwer:
         topics = "".join(f'<div class="kaartje" data-zone="{GIDS_ZONE.get(g["id"], 1)}"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
                          for g in self.d["gids"] if not re.match(r"z[2-9]_", g["id"]))   # 113-wiki: the zone topics live on the zone hubs now
         topics += (f'<div class="kaartje"><h3>{t("Per zone", "Per zone")}</h3><p>{t("What the guide tells about one zone (its town, travel, its own systems) is on that zone page, tab Overview.", "Wat de gids over één zone vertelt (de stad, reizen, de eigen systemen) staat op die zonepagina, tab Overzicht.")}</p>'
-                   + "<p>" + " &middot; ".join(f'<a href="zones/{z["id"]}.html"{dzone(z["nr"])}>{ESC(z["naam"])}</a>' for z in self.d["zones"]) + "</p></div>")
+                   + "<p>" + " &middot; ".join(f'<a href="zones/{z["id"]}.html"{dzone(z["nr"])}>{ESC(z["naam"])}</a>' for z in self.d["zones"] if z["nr"] != stijl.PARADIJS)
+                   + "".join(f'<span data-zone="{z["nr"]}"> &middot; <a href="zones/{z["id"]}.html">{ESC(z["naam"])}</a></span>' for z in self.d["zones"] if z["nr"] == stijl.PARADIJS) + "</p></div>")
         elem = (f'<p>{t("Fire beats Mushroom beats Slime beats Fire: x1.5 on a weakness, x0.7 the other way round. Pink (vads) is extra strong against everything that lost its vads.", "Vuur wint van Zwam, Zwam van Slijm, Slijm van Vuur: x1,5 op een zwakte en x0,7 andersom. Roze (vads) is extra sterk tegen alles wat ontvadst is.")}</p>')
         main = f"""<h1>{t("Guide for new adventurers", "Gids voor nieuwe avonturiers")}</h1>
 <p class="lead">{t("Your first hour in the Vadsrijk, the keys, where to go at which level, and everything the in-game guide (J > Gids) tells you.", "Je eerste uur in het Vadsrijk, de toetsen, waar je op welk level heen gaat, en alles wat de gids in het spel (J > Gids) je vertelt.")}</p>
@@ -727,10 +787,9 @@ class Bouwer:
             from .poort import teaser
             kaarten += teaser(t)
         self.schrijf("zones/index.html", "Zones", "Zones", f'<h1>{t("Zones", "Zones")}</h1><div class="grid">{kaarten}</div>', "zones/index.html")
+        from . import paradijs   # Het Piep Paradijs: hidden, zone "?", its own kind of hub
         for z in self.d["zones"]:
-            self.zonehub(z)
-        from . import piepparadijs   # Het Piep Paradijs: hidden, its own page behind spoilers
-        piepparadijs.pagina(self)
+            paradijs.hub(self, z) if z["nr"] == stijl.PARADIJS else self.zonehub(z)
 
     def hubmenu(self, actief):
         """113-wiki: the side menu of the zone hubs: the islands, the continent as a group, then grey "komt later" lines
@@ -740,13 +799,10 @@ class Bouwer:
             if z["nr"] == stijl.CONTINENT:
                 h += f'<div class="kop" data-zone="{stijl.CONTINENT}">{t("The continent", "Het continent")}</div>'
             cur = ' aria-current="page"' if z["id"] == actief else ""
-            h += f'<a href="{z["id"]}.html"{cur}{dzone(z["nr"])}>{ESC(z["naam"])} <small>lv {z["lv"][0]}-{z["lv"][1]}</small></a>'
+            h += f'<a href="{z["id"]}.html"{cur}{dzone(z["nr"])}>{ESC(z["naam"])} <small>' + (f'lv {z["lv"][0]}-{z["lv"][1]}' if z["lv"] else f'{t("zone", "zone")} ?') + "</small></a>"
         if not any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]):
             return h + "</nav>"
-        if self.open_zones >= 7:   # Het Piep Paradijs (hidden in the game): its own page, every part behind a spoiler click
-            cur = ' aria-current="page"' if actief == "piepparadijs" else ""
-            h += f'<a href="piepparadijs.html"{cur} data-zone="{stijl.CONTINENT}">{t("Behind the mountains", "Achter de bergen")} <small>spoiler</small></a>'
-        later = [f"Zone {n}" for n in range(max(z["nr"] for z in self.d["zones"]) + 1, stijl.ZONE_MAX + 1)] + ["Het Keizerrijk"]
+        later = [f"Zone {n}" for n in range(max(z["nr"] for z in self.d["zones"] if z["nr"] != stijl.PARADIJS) + 1, stijl.ZONE_MAX + 1)] + ["Het Keizerrijk"]
         h += "".join(f'<span class="later" data-zone="{stijl.CONTINENT}">{ESC(n)} <small>{t("coming later", "komt later")}</small></span>' for n in later)
         return h + "</nav>"
 
@@ -899,7 +955,7 @@ class Bouwer:
             if q["soort"] == "geheim":
                 naam = spoiler(naam, "Secret quest: click to show", "Geheime quest: klik om te kijken")
             zc = (f'<td data-s="{n}">{zbadge(q["zone"], self.zone_naam(q["zone"]))}{" " + nlbadge() if nl else ""}</td>' if met_zone else "")
-            rijen.append(f'<tr{dz} data-z="{ztok(n, nl)}" data-soort="{q["soort"]}" data-lv="{q["lv"]}"><td class="num">{q["lv"]}</td><td>{naam}</td>'
+            rijen.append(f'<tr{dz} data-z="{ztok(n, nl)}" data-soort="{q["soort"]}" data-lv="{q["lv"]}"><td class="num" data-s="{q["lv"]}">{"-" if n == stijl.PARADIJS else q["lv"]}</td><td>{naam}</td>'
                          f'<td data-s="{volg.get(q["soort"], 5)}">{t(*SOORT_Q[q["soort"]])}</td>{zc}<td>{self.l_npc(q["gever"], P)}</td>'
                          f'<td class="num">{q["beloning"]["xp"]}</td></tr>')
         return (f'<div class="tscroll"><table class="data sort" id="{tid}" data-pagina="{per}"><thead><tr><th class="num">Lv</th><th>Quest</th><th>'
@@ -945,8 +1001,9 @@ class Bouwer:
             belh = ", ".join([f"{bel['xp']} xp"] + ([f"{bel['munten']} {t('bronze', 'brons')}"] if bel["munten"] else [])
                              + ([t("a weapon for your class", "een wapen voor je klasse")] if bel["wapen"] else [])
                              + ([t(f"{bel['loot']} loot", f"{bel['loot']} buit")] if bel["loot"] else [])
-                             + [f"{ESC(nm)} x{c}" for nm, c in bel["items"]])
-            info = feiten([("Zone", zbadge(q["zone"], self.zone_naam(q["zone"]))), (t("Kind", "Soort"), t(*SOORT_Q[q["soort"]])), ("Level", str(q["lv"])),
+                             + [f"{ESC(nm)} x{c}" for nm, c in bel["items"]]
+                             + [f'{t("the pet", "het huisdier") if k == "huisdier" else t("the mount", "het rijdier")} <a href="../systemen/rijdieren.html#{k}-{i}">{ESC(self.bron_tx(f"vadsrijk.huisdier.{i}.naam" if k == "huisdier" else "vadsrijk.economie.rijdier." + i)[0])}</a>' for k, i in bel.get("extra", [])])
+            info = feiten([("Zone", zbadge(q["zone"], self.zone_naam(q["zone"]))), (t("Kind", "Soort"), t(*SOORT_Q[q["soort"]])), ("Level", t("any", "maakt niet uit") if n == stijl.PARADIJS else str(q["lv"])),
                            (t("Given by", "Gever"), self.l_npc(q["gever"], P)), (t("Hand in", "Inleveren"), self.l_npc(q["inleveren"], P)),
                            (t("Reward", "Beloning"), belh), (t("Before", "Daarvoor"), ", ".join(self.l_quest(x, P) for x in q["na"])),
                            (t("Previous", "Vorige"), vorige), (t("Next", "Volgende"), volgende)])
@@ -957,6 +1014,7 @@ class Bouwer:
             if q["aanbod"] or q["klaar"]:
                 body += f'<h2>{t("Dialogue", "Dialoog")}</h2>' + spoiler(
                     (f'<h3>{t("When you take it", "Bij het aannemen")}</h3>' + dial(q["aanbod"]) if q["aanbod"] else "")
+                    + (f'<h3>{t("On the way", "Onderweg")}</h3>' + dial(q["onderweg"]) if q.get("onderweg") else "")
                     + (f'<h3>{t("When you finish", "Bij het inleveren")}</h3>' + dial(q["klaar"]) if q["klaar"] else ""), "Show the dialogue", "Laat de dialoog zien")
             if q["soort"] == "geheim":
                 body = spoiler(body, "A secret quest: click to show", "Een geheime quest: klik om te kijken")
@@ -965,7 +1023,7 @@ class Bouwer:
                     f'<aside class="zij"><div class="kaartje">{info}</div></aside></div></div>'
                     f'<div class="verstopt-zone" data-zone="{n}">{t("This quest is in a zone hidden by your spoiler setting.", "Deze quest zit in een zone die je spoilerinstelling verbergt.")}</div>')
             titel = q["titel"] if q["soort"] != "geheim" else "Geheime quest"
-            self.schrijf(P, titel, titel, main, "quests/index.html", beschrijving=f"Quest {titel} ({self.zone_naam(q['zone'])}).")
+            self.schrijf(P, titel, titel, main, "quests/index.html", beschrijving=f"Quest {titel} ({self.zone_naam(q['zone'])}).", geheim=n == stijl.PARADIJS)
 
     # npcs
     # 113-wiki: the kind filter of the characters list
@@ -1020,7 +1078,7 @@ class Bouwer:
                     + (f'<h2>Quests</h2><ul>{qs}</ul>' if qs else "")
                     + (f'<h2>{t("Says", "Zegt")}</h2><ul class="dialoog">{praat}</ul>' if praat else "")
                     + f'</div><aside class="zij"><div class="kaartje">{info}</div></aside></div></div><div class="verstopt-zone" data-zone="{n}">{t("Hidden by your spoiler setting.", "Verborgen door je spoilerinstelling.")}</div>')
-            self.schrijf(P, x["naam"], x["naam"], main, "zones/index.html")
+            self.schrijf(P, x["naam"], x["naam"], main, "zones/index.html", geheim=n == stijl.PARADIJS)
 
     # creatures
     def wezens(self):
@@ -1030,12 +1088,12 @@ class Bouwer:
             return (f'<tr data-zone="{n}"><td><a class="metfoto" href="{slug(w["kort"])}.html">{self.render("wezen_" + w["kort"], P, "render mini")}{ESC(w["naam"])}</a></td><td data-v="{w["zone"]}">{zbadge(w["zone"], self.zone_naam(w["zone"]))}</td>'
                     f'<td class="num" data-s="{(w["lv"] or [0])[0]}">{(str(w["lv"][0]) + "-" + str(w["lv"][1])) if w["lv"] else ""}</td>'
                     f'<td>{elems(w["elementen"])}</td>'
-                    f'<td>{", ".join(ESC(self.gebied.get(g, {}).get("naam", g)) for g in w["gebieden"][:3])}</td><td class="tipcel">{ESC(w["tip"])}</td></tr>')
+                    f'<td>{", ".join(ESC(self.gebied.get(g, {}).get("naam", g)) for g in w["gebieden"][:3])}</td><td class="tipcel">{t(w["vriend"]["hint_en"], w["vriend"]["hint"]) if w.get("vriend") else ESC(w["tip"])}</td></tr>')
         vecht = [w for w in self.d["wezens"] if not w["critter"]]
         crit = [w for w in self.d["wezens"] if w["critter"]]
         filt = (f'<div class="filters"><input type="search" data-filter="#wz" placeholder="Zoek / search..." aria-label="Zoek">'
                 f'<select data-filter="#wz" data-filter-col="1" aria-label="Zone"><option value="">Alle zones / all zones</option>'
-                + "".join(f'<option value="{z["id"]}" data-zone="{z["nr"]}">{ESC(z["naam"])}</option>' for z in self.d["zones"]) + '</select><span class="muted"><span id="wz-n">'
+                + "".join(f'<option value="{z["id"]}" data-zone="{z["nr"]}">{ESC(z["naam"])}</option>' for z in self.d["zones"] if z["nr"] != stijl.PARADIJS) + '</select><span class="muted"><span id="wz-n">'
                 + str(len(vecht)) + "</span> " + t("creatures", "wezens") + "</span></div>")
         kop = ("<thead><tr><th>" + t("Name", "Naam") + "</th><th>Zone</th><th class='num'>Level</th><th>" + t("Element", "Element") + "</th><th>"
                + t("Where", "Waar") + "</th><th>" + t("Tip", "Tip") + "</th></tr></thead>")
@@ -1065,15 +1123,32 @@ class Bouwer:
             main = (f'<div data-zone="{n}"><nav class="crumbs"><a href="index.html">{t("Creatures", "Wezens")}</a></nav><h1>{ESC(w["naam"])}</h1><div class="tw"><div>'
                     + self.render("wezen_" + w["kort"], P, "render groot", w["naam"])
                     + (f'<h2>{t("How to beat it", "Zo versla je hem")}</h2><p class="note">{ESC(w["tip"])}</p>' if w["tip"] else "")
-                    + (f'<p>{t("A peaceful critter: it never attacks.", "Een vredig diertje: het valt nooit aan.")}</p>' if w["critter"] else "")
+                    + (self._vriend(w, P) if w.get("vriend") else f'<p>{t("A peaceful critter: it never attacks.", "Een vredig diertje: het valt nooit aan.")}</p>' if w["critter"] else "")
                     + loot + f'</div><aside class="zij"><div class="kaartje">{info}</div></aside></div></div><div class="verstopt-zone" data-zone="{n}">{t("Hidden by your spoiler setting.", "Verborgen door je spoilerinstelling.")}</div>')
-            self.schrijf(P, w["naam"], w["naam"], main, "wezens/index.html")
+            self.schrijf(P, w["naam"], w["naam"], main, "wezens/index.html", geheim=n == stijl.PARADIJS)
+
+    def _vriend(self, w, P):
+        """A friend of the knuffelalbum (Het Piep Paradijs): where, the rare chance, the funny fact, the homes."""
+        v = w["vriend"]
+        h = f'<h2>{t("Where to find it", "Waar je het vindt")}</h2><p class="game-text">{t(v["hint_en"], v["hint"])}</p>'
+        if v["kans"]:
+            pr = f"{v['kans'] * 100:g}".replace(".", ",")
+            h += (f'<p><span class="badge lv">{t("rare", "zeldzaam")}</span> '
+                  + t(f"a {v['kans'] * 100:g}% chance every time such a group comes out. It does not count for a full album.", f"{pr}% kans, telkens als er zo'n groepje tevoorschijn komt. Hij telt niet mee voor een vol album.") + "</p>")
+        h += f'<p>{t("Pet it with a right-click: it goes into your knuffelalbum. It never attacks and cannot be hurt.", "Aai het met rechtsklik: dan staat het in je knuffelalbum. Het valt nooit aan en kan geen pijn hebben.")}</p>'
+        h += f'<h2>{t("Did you know?", "Wist je dat?")}</h2><p class="note">{t(v["weetje_en"], v["weetje"])}</p>'
+        if v["thuis"]:
+            h += (f'<h2>{t("Its homes", "Waar het woont")}</h2><ul>' + "".join(f'<li>{t(self.bron_tx("vadsrijk.pp_leven.plek." + x["poi"])[1], self.bron_tx("vadsrijk.pp_leven.plek." + x["poi"])[0])}: '
+                  f'{self.l_kaart(x["pos"], P)}</li>' if self.heeft("vadsrijk.pp_leven.plek." + x["poi"]) else f'<li>{self.l_kaart(x["pos"], P)}</li>' for x in v["thuis"]) + "</ul>")
+        return h
 
     def bazen(self):
         P = "bazen/index.html"
         delen = []
         for z in self.d["zones"]:
             bz = [b for b in self.d["bazen"] if b["zone"] == z["id"]]
+            if z["nr"] == stijl.PARADIJS:   # (no bosses there)
+                continue
             from . import raid
             rk = raid.kaartje(self, P) if z["id"] == "zone6" else ""   # U-SITE round 3: the raid card
             delen.append(self.zonevak(z, '<div class="grid">' + "".join(self._baas_kaartje(b, P) for b in bz) + rk + "</div>", f'{len(bz)} {t("bosses", "bazen")}' + (" + raid" if rk else "")))
@@ -1163,7 +1238,7 @@ class Bouwer:
                          f'<td data-v="{i["klasse"] or "alle"}">{ESC(kl)}</td><td data-v="{i["zone"]}">{zbadge(i["zone"], self.zone_naam(i["zone"]))}</td>'
                          f'<td data-v="{i.get("vaste_zeldzaamheid") or "willekeurig"}">{self._zz(i)}</td>'
                          f'<td>{ESC(next((s["naam"] for s in self.d["sets"] if s["id"] == i["set"]), ""))}</td><td>{self._stats(i["per_level"], 10)}</td></tr>')
-        zone_opties = "".join(f'<option value="{z["id"]}" data-zone="{z["nr"]}">{ESC(z["naam"])}</option>' for z in self.d["zones"])   # W-SITE
+        zone_opties = "".join(f'<option value="{z["id"]}" data-zone="{z["nr"]}">{ESC(z["naam"])}</option>' for z in self.d["zones"] if z["nr"] != stijl.PARADIJS)   # W-SITE
         opties = lambda pairs: "".join(f'<option value="{v}">{l}</option>' for v, l in pairs)  # noqa: E731
         filt = (f'<div class="filters"><input type="search" data-filter="#it" placeholder="Zoek / search..." aria-label="Zoek">'
                 f'<select data-filter="#it" data-filter-col="1" aria-label="Slot"><option value="">Alle slots / all slots</option>{opties((k, v[1]) for k, v in SLOT.items())}</select>'
@@ -1294,8 +1369,8 @@ class Bouwer:
                 "stal": ("Bought at a stable.", "Te koop bij een stal."),
                 "geheim": ("Secret: find hidden cuddly toys in every zone.", "Geheim: vind verstopte knuffels in alle zones."),
                 "veren": ("Trade Golden Feathers (N screen).", "Ruil Gouden Veren (N-scherm)."), "baas": ("Beat a boss for the first time.", "Versla een baas voor het eerst.")}
-        rt = "".join(f'<tr data-zone="{self.tekst_zone(r["naam"], r["tekst"], r.get("bron") or "")}"><td>{ESC(r["naam"])}</td><td>{ESC(r["tekst"])}</td><td>{t(*bron.get(r["bron"] or "", ("", "")))}{(" (" + str(r["prijs"]) + " " + t("bronze", "brons") + ")") if r.get("prijs") else ""}</td></tr>' for r in self.d["rijdieren"])
-        ht = "".join(f'<tr data-zone="{self.tekst_zone(h["naam"], h["tekst"], h["bron"])}"><td>{ESC(h["naam"])}</td><td>{ESC(h["tekst"])}</td><td>{spoiler("<p>" + ESC(h["bron"]) + "</p>", "How to get it", "Hoe krijg je hem")}</td></tr>' for h in self.d["huisdieren"])
+        rt = "".join(f'<tr id="rijdier-{r["id"]}" data-zone="{max(znr(r.get("zone")), self.tekst_zone(r["naam"], r["tekst"], r.get("bron") or ""))}"><td>{ESC(r["naam"])}</td><td>{ESC(r["tekst"])}</td><td>{t(*bron.get(r["bron"] or "", ("", "")))}{(" (" + str(r["prijs"]) + " " + t("bronze", "brons") + ")") if r.get("prijs") else ""}</td></tr>' for r in self.d["rijdieren"])
+        ht = "".join(f'<tr id="huisdier-{h["id"]}" data-zone="{max(znr(h.get("zone")), self.tekst_zone(h["naam"], h["tekst"], h["bron"]))}"><td>{ESC(h["naam"])}</td><td>{ESC(h["tekst"])}</td><td>{spoiler("<p>" + ESC(h["bron"]) + "</p>", "How to get it", "Hoe krijg je hem")}</td></tr>' for h in self.d["huisdieren"])
         main = (f'<h1>{t("Mounts and pets", "Rijdieren en huisdieren")}</h1>' + ((f'<h2>{t("Mounts", "Rijdieren")}</h2><div class="tscroll"><table class="data"><thead><tr><th>'
                 + t("Mount", "Rijdier") + "</th><th>" + t("What", "Wat") + "</th><th>" + t("How", "Hoe") + "</th></tr></thead><tbody>" + rt + "</tbody></table></div>") if rt else "")   # X-SITE: no mounts before zone 3
                 + f'<h2>{t("Pets", "Huisdieren")}</h2><div class="tscroll"><table class="data"><thead><tr><th>' + t("Pet", "Huisdier") + "</th><th>" + t("What", "Wat") + "</th><th>"

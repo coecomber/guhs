@@ -24,6 +24,8 @@ import re
 import shutil
 from html.parser import HTMLParser
 
+from . import stijl
+
 MAX_ZONE = 7   # 113-wiki: the highest zone the site knows (bron.ZONES); --open-zones 6 no longer publishes zone 7
 TEASER_NL = "Binnenkort: nieuwe zones"
 TEASER_EN = "Coming soon: new zones"
@@ -48,6 +50,8 @@ RIJDIER_ZONE = 3   # the first mount is chosen in the Pluimstal (zone 3)   # gui
 
 
 def znr(z):
+    if z == stijl.PARADIJS_ZONE:   # Het Piep Paradijs: zone "?", beyond every real zone
+        return stijl.PARADIJS
     m = re.match(r"(?:zone)?(\d+)", str(z or ""))   # (115-kaart: "zone6_niemandsland" = 6; it used to count as zone 1)
     return int(m[1]) if m else 1
 
@@ -74,7 +78,13 @@ def _namen(full):
     for k, veld in (("zones", "naam"), ("zones", "naam_en"), ("gebieden", "naam"), ("bazen", "naam"), ("wezens", "naam"), ("items", "naam"),
                     ("npcs", "naam"), ("quests", "titel"), ("lore", "titel"), ("geheimen_lijst", "naam"), ("punten", "naam")):
         for x in full.get(k, []):
+            if x.get("zone") == stijl.PARADIJS_ZONE and (k != "wezens" or x.get("gewoon")):
+                continue   # (the Paradise: only its own name, creatures, pets and mount tag a text; "Piepje" or "Schilly" also live elsewhere)
             zet(x.get(veld), x["nr"] if k == "zones" else znr(x.get("zone")))
+    for k in ("huisdieren", "rijdieren"):   # (the Paradise's pets and mount: marked with their zone)
+        for x in full.get(k, []):
+            if x.get("zone"):
+                zet(x.get("naam"), znr(x["zone"]))
     for x in (full.get("puzzels") or {}).get("lijst", []):
         zet(x.get("naam"), znr(x.get("zone")))
     for g in full.get("gids", []):
@@ -232,6 +242,7 @@ def filter_data(full, n):
             continue
         vt[k] = v
     d["vertaal"] = vt
+    d.pop("paradijs", None)
     d["meta"] = dict(d.get("meta") or {}, open_zones=n)
     return d
 

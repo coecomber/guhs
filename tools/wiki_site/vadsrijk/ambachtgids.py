@@ -19,8 +19,8 @@ import math
 import os
 import re
 
-from .pages import ESC, t, p, spoiler, zbadge, is_nl, ztok, filterbalk
-from . import stijl
+from .pages import ESC, t, p, spoiler, zbadge, is_nl, ztok, filterbalk, tel_rijen
+from . import stijl, paradijs
 
 P = "ambachten/index.html"
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
@@ -41,12 +41,12 @@ WANNEER = {"": ("always", "altijd"), "nacht": ("at night", "'s nachts"), "regen"
            "top": ("rare, hardest spots only", "zeldzaam, alleen de moeilijkste plekken"),   # 1.11
            "paradijs": ("Piep Paradijs only", "alleen in het Piep Paradijs")}
 PP_NAAM = ("Het Piep Paradijs", "Het Piep Paradijs")
-PP_ZONE = 7   # Het Piep Paradijs (zone 8 of the ambacht tables) counts for the last zone's spoiler step, like the no-man's-land
+PP_ZONE = stijl.PARADIJS   # Het Piep Paradijs: zone "?" (its "zone 8" in the mod's ambacht tables is never shown)
 UIT = {"eten": ("Dish", "Gerecht"), "drank": ("Potion", "Drankje"), "item": ("Potion", "Drankje"), "sieraad": ("Maatwerk jewellery", "Maatwerk-sieraad"),
        "meester": ("Masterwork jewellery", "Meesterwerk"), "verhaal": ("Story item", "Verhaalvoorwerp"), "slijp": ("Cut crystals", "Kristal slijpen"),
        "kern": ("Boss core", "Bazenkern"), "post": ("Decoration (sent home)", "Versiering (naar huis)")}
 # secret spots (the Java says so): their positions sit behind a spoiler click, like the secrets page
-GEHEIM_GROEPEN = {"z1_vis_druipmeer", "z2_mijn_ijsgrot"}
+GEHEIM_GROEPEN = {"z1_vis_druipmeer", "z2_mijn_ijsgrot"} | paradijs.GEHEIME_GROEPEN
 BAND_TIP = {   # short route tips per (ambacht, tier); the data rows follow
     ("verzamelen", 1): ("Start on the Ambachtseiland, right next to Knuffelkamp: every kind has 10 spots there and a harvested spot is full again after 20-30 seconds (elsewhere 1-2 minutes). Do the islet's lesson first: the master's first story step gives 3 of every tier-1 material.",
                         "Begin op het Ambachtseiland, vlak naast Knuffelkamp: elke soort heeft daar 10 plekken en een geoogste plek is na 20-30 seconden weer vol (elders 1-2 minuten). Doe eerst de les op het eiland: de eerste verhaalstap van de leermeester geeft 3 van elk tier-1-materiaal."),
@@ -322,7 +322,7 @@ class Gids:
         return f' data-zone="{zone}"' if zone > 1 else ""
 
     def toon(self, zone):
-        return zone <= self.open
+        return self.b.met_pp() and self.br.paradijs if zone == PP_ZONE else zone <= self.open
 
     def mat(self, mid):
         """(en, nl) name of a material / core / story item."""
@@ -349,6 +349,8 @@ class Gids:
             return None
         beste = None
         for ge in self.b.alle["gebieden"]:
+            if g["bron"] == "pp" and ge["id"] == paradijs.GEBIED:
+                return ge
             if ge["zone"] != f"zone{g['zone']}" or ge["id"].endswith("ring") or ge["id"] in ("z4_zee", "z5_moeder_wolkwal", "z6_zijdeland"):
                 continue
             x0, z0, x1, z1 = ge["doos"]
@@ -410,11 +412,10 @@ class Gids:
 
     def waar(self, g, met_gebied=True):
         """Zone badge + area + the anchor with a map link (a secret group: behind a spoiler click)."""
-        if g["bron"] == "pp":   # (the secret Paradise: the spot only behind a click)
-            return f'{zbadge(f"zone{PP_ZONE}", PP_NAAM[1])}<br>{spoiler(self.kaart(g["anker"]), "Sst... click to show", "Sst... klik om te kijken")}'
-        z = self.b.z.get(f"zone{g['zone']}")
-        zb = zbadge(f"zone{g['zone']}", z["naam"]) if z else ""
-        geb = self.l_gebied(g) if met_gebied else ""
+        zid = paradijs.ZONE if g["bron"] == "pp" else f"zone{g['zone']}"
+        z = self.b.z.get(zid)
+        zb = zbadge(zid, z["naam"]) if z else ""
+        geb = self.l_gebied(g) if met_gebied and g["bron"] != "pp" else ""
         k = self.kaart(g["anker"])
         if g["id"] in GEHEIM_GROEPEN:
             k = spoiler(k, "Secret spot: click to show", "Geheime plek: klik om te kijken")
@@ -633,7 +634,7 @@ class Gids:
         uit = []
         for z in self.b.d["zones"]:
             zn = z["nr"]
-            gs = [g for g in br.groepen if (g["zone"] == zn or g["bron"] == "pp" and zn == PP_ZONE) and self.toon(self.zone_van(g))]
+            gs = [g for g in br.groepen if (zn == PP_ZONE if g["bron"] == "pp" else g["zone"] == zn) and self.toon(self.zone_van(g))]
             if not gs:
                 continue
             gs.sort(key=lambda g: ({"eiland": 0, "ap": 1, "grot": 2}.get(g["bron"], 3), ["ERTS", "HOUT", "KRUID", "KORF", "VIS", "DUIK"].index(g["soort"]), g["id"]))
@@ -649,7 +650,7 @@ class Gids:
                     blok = f'<details><summary>{bron}</summary><p class="posities">{lijst}</p></details>'
                 else:
                     blok = f'<small class="muted">{t("not scanned on the live server yet: only the anchor (spots lie within " + str(g["straal"]) + " blocks)", "nog niet gescand op de live server: alleen het anker (de plekken liggen binnen " + str(g["straal"]) + " blokken)")}</small>'
-                if g["id"] in GEHEIM_GROEPEN or g["bron"] == "pp":
+                if g["id"] in GEHEIM_GROEPEN:
                     blok = spoiler(blok, "Secret spot: click to show the positions", "Geheime plek: klik voor de posities")
                 tier = f'T{g["tier"]}' + (f' <small class="muted">({t("level", "niveau")} {self.nodig(g)})</small>')
                 rijen.append(f'<tr{self.dz(self.zone_van(g))}><td><b>{self.groepnaam(g)}</b><br><small class="muted">{t(*SOORT[g["soort"]])}'
@@ -794,15 +795,20 @@ class Gids:
             if mw:
                 s_txt.append(t(f"Masterwork from level {min(r['level'] for r in mw)}", f"Meesterwerk vanaf niveau {min(r['level'] for r in mw)}"))
             for r in post:
-                s_txt.append(f"{self.recept_naam(r)} ({r['level']})")
+                s_txt.append(self._pp(r, f"{self.recept_naam(r)} ({r['level']})"))
             eten = [r for r in ko if r["soort"] == "eten"]
             drank = [r for r in ko if r["soort"] in ("drank", "item")]
             ander = [r for r in ko if r["soort"] not in ("eten", "drank", "item")]
-            k_txt = ([t("Food", "Eten") + ": " + ", ".join(f"{self.recept_naam(r)} ({r['level']})" for r in eten)] if eten else []) \
-                + ([t("Potions", "Drankjes") + ": " + ", ".join(f"{self.recept_naam(r)} ({r['level']})" for r in drank)] if drank else []) \
+            rij_ = lambda rs: "".join(self._pp(r, (", " if k else "") + f"{self.recept_naam(r)} ({r['level']})") for k, r in enumerate(sorted(rs, key=self.pp_recept)))  # noqa: E731
+            k_txt = ([t("Food", "Eten") + ": " + rij_(eten)] if eten else []) + ([t("Potions", "Drankjes") + ": " + rij_(drank)] if drank else []) \
                 + [f"{self.recept_naam(r)} ({r['level']})" for r in ander]
-            rijen.append(f'<tr{self.dz(tier)}><td class="num">{tier}</td><td>{br.tier_min[tier]}+</td><td>{"<br>".join(s_txt) or "-"}</td><td>{"<br>".join(k_txt) or "-"}</td></tr>')
+            s_html = "".join(x if x.startswith('<span data-zone="99">') else ("<br>" if k else "") + x for k, x in enumerate(s_txt))
+            rijen.append(f'<tr{self.dz(tier)}><td class="num">{tier}</td><td>{br.tier_min[tier]}+</td><td>{s_html or "-"}</td><td>{"<br>".join(k_txt) or "-"}</td></tr>')
         return self.tabel([("Tier", 1), (t("From level", "Vanaf niveau"), 0), (t("Smithing", "Smeden"), 0), (t("Cooking", "Koken"), 0)], rijen)
+
+    def _pp(self, r, html):
+        """A recipe of Het Piep Paradijs inside a list: only with its spoiler step."""
+        return f'<span data-zone="{PP_ZONE}">{html}</span>' if self.pp_recept(r) else html
 
     # -- 113-wiki: one table per tab ------------------------------------------------------------------------------------------------
     def naam_nl(self, g):
@@ -839,7 +845,7 @@ class Gids:
             naam = self.groepnaam(g)
             if not rij_id:
                 naam = f'<a href="../ambachten/index.html#g-{g["id"]}">{naam}</a>'
-            zc = f'<td data-s="{z}">{self.waar(g)}</td>' if met_zone else f'<td>{self.l_gebied(g)}<br>{self.kaart(g["anker"])}</td>'
+            zc = f'<td data-s="{z}">{self.waar(g)}</td>' if met_zone else f'<td>{"" if g["bron"] == "pp" else self.l_gebied(g) + "<br>"}{self.kaart(g["anker"]) if g["id"] not in paradijs.GEHEIME_GROEPEN else spoiler(self.kaart(g["anker"]), "Secret spot: click to show", "Geheime plek: klik om te kijken")}</td>'
             rijen.append(f'<tr{rid}{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}"'
                          f' data-xp="{xp}" data-half="{self.spot_half(g)}" data-naam="{ESC(self.naam_nl(g))}">'
                          f'<td class="num">{self.nodig(g)}</td><td><b>{naam}</b><br><small class="muted">{t(*SOORT[g["soort"]])}</small></td>'
@@ -856,7 +862,7 @@ class Gids:
         for r in self.recepten(aid):
             z = max(r["tier"], self.b.tekst_zone(self.br.nl_("vadsrijk.ambacht.recept." + r["id"], "")))
             waar, wz = self.waar_maken(aid, r["tier"])
-            zz = max(z, wz)
+            zz = max(z, wz, PP_ZONE if self.pp_recept(r) else 1)
             extra = (f'<br><small class="muted">{t("only while its story step asks for it", "alleen tijdens de verhaalstap die erom vraagt")}</small>' if r["soort"] == "verhaal" else "")
             aantal = f' x{r["aantal"]}' if r.get("aantal", 1) > 1 else ""
             nl_naam = self.br.nl_("vadsrijk.ambacht.recept." + r["id"], r["id"])
@@ -883,7 +889,7 @@ class Gids:
                 blok = f'<details><summary>{t(f"{len(pos)} positions ({spots} of {na} spots found)", f"{len(pos)} posities ({spots} van {na} plekken gevonden)")}</summary><p class="posities">{lijst}</p></details>'
             else:
                 blok = f'<small class="muted">{t("only the anchor (not scanned yet; the spots lie within " + str(g["straal"]) + " blocks)", "alleen het anker (nog niet gescand; de plekken liggen binnen " + str(g["straal"]) + " blokken)")}</small>'
-            if g["id"] in GEHEIM_GROEPEN or g["bron"] == "pp":
+            if g["id"] in GEHEIM_GROEPEN:
                 blok = spoiler(blok, "Secret spot: click to show the positions", "Geheime plek: klik voor de posities")
             nl = is_nl(g["id"]) or is_nl(g["poi"])
             rijen.append(f'<tr id="p-{g["id"]}"{self.dz(z)} data-z="{ztok(z, nl)}" data-niveau="{self.nodig(g)}" data-tier="{g["tier"]}" data-soort="{g["soort"].lower()}">'
@@ -1011,14 +1017,14 @@ class Gids:
                          f'<th>{t("Made at", "Maken bij")}</th></tr></thead><tbody>' + "".join(rijen) + "</tbody></table></div>")
             ab = (f'<div class="aanbevolen" id="ab-{aid}" data-amb="{aid}" data-tabel="#{tid}" aria-live="polite"><h3>{t("Recommended for you", "Aanbevolen voor jou")}</h3>'
                   f'<p class="muted">{t("Pick your player or fill in your level above.", "Kies je speler of vul hierboven je niveau in.")}</p></div>')
-            tabs.append((aid, en, nl, len(rijen), self.uitleg_blok(aid) + ab + self.filters(tid, aid, soorten, rijen) + tabel))
+            tabs.append((aid, en, nl, tel_rijen(rijen), self.uitleg_blok(aid) + ab + self.filters(tid, aid, soorten, rijen) + tabel))
         pr = self.plek_rijen()
         plekken = (p(ESC(f"Every gathering group with all the positions its spots move between (a spot comes back full at another of its positions). Positions from a scan of the live server ({datum}); a group the server has not scanned yet shows its anchor. Click a position to see it on the map."),
                      ESC(f"Elke verzamelgroep met alle posities waartussen zijn plekken verschuiven (een plek komt vol terug op een andere van zijn posities). Posities uit een scan van de live server ({datum}); een groep die de server nog niet gescand heeft, toont zijn anker. Klik op een positie om hem op de kaart te zien."))
                    + self.filters("amb-plekken", None, [(k, SOORT[k]) for k in ("ERTS", "HOUT", "KRUID", "KORF", "VIS", "DUIK")], pr)
                    + f'<div class="tscroll"><table class="data sort" id="amb-plekken" data-pagina="25"><thead><tr><th>{t("Spot group", "Plekgroep")}</th><th>Tier</th>'
                    f'<th>{t("Gives", "Geeft")}</th><th>{t("Where + positions", "Waar + posities")}</th></tr></thead><tbody>' + "".join(pr) + "</tbody></table></div>")
-        tabs.append(("plekken", "Spots", "Plekken", len(pr), plekken))
+        tabs.append(("plekken", "Spots", "Plekken", tel_rijen(pr), plekken))
         tabs.append(("verhaalstappen", "Story steps", "Verhaalstappen", None, self.verhaal_sectie()))
         knop = "".join(f'<button type="button" role="tab" aria-controls="{i}" aria-selected="{"true" if k == 0 else "false"}">{t(en, nl)}'
                        + (f' <span class="n">{c}</span>' if c else "") + "</button>" for k, (i, en, nl, c, _) in enumerate(tabs))
@@ -1042,7 +1048,8 @@ def zone_tab(b, z, P_):
     """113-wiki: the Ambacht tab of a zone hub: the zone's spot groups (gathering + fishing), each linking to its row on the Ambachten
     page. Returns (count, html) or None."""
     g = gids_van(b)
-    groepen = [x for x in g.br.groepen if x["zone"] == z["nr"]]
+    pp = z["nr"] == PP_ZONE
+    groepen = [x for x in g.br.groepen if (x["bron"] == "pp" if pp else x["zone"] == z["nr"] and x["bron"] != "pp")]
     rijen = g.spot_rijen("verzamelen", groepen, rij_id=False, met_zone=False) + g.spot_rijen("vissen", groepen, rij_id=False, met_zone=False)
     if not rijen:
         return None
@@ -1092,16 +1099,17 @@ AMB_JS = r"""
   // ---- the advice per craft ----
   function rijen(sel_){var t=document.querySelector(sel_);return t?[].slice.call(t.tBodies[0].rows):[];}
   function zoneVan(r){return +(r.getAttribute('data-zone')||1);}
+  function toegang(r){var z=zoneVan(r);return z===99?7:z;}   // (the hidden place is open to whoever may enter the last zone)
   function link(r){var n=esc(r.getAttribute('data-naam'));return r.id?'<a href="#'+r.id+'">'+n+'</a>':n;}
-  function alles(){var zt=speler&&speler.p&&speler.p.zone_toegang?speler.p.zone_toegang:99,spoil=VR.zone(),zmax=Math.min(spoil,zt);
+  function alles(){var zt=speler&&speler.p&&speler.p.zone_toegang?speler.p.zone_toegang:99,spoil=VR.zone();function mag(r){return zoneVan(r)<=spoil&&toegang(r)<=zt;}
     document.querySelectorAll('.aanbevolen[data-amb]').forEach(function(box){var a=box.getAttribute('data-amb'),lv=niv(a),R=rijen(box.getAttribute('data-tabel'));
       R.forEach(function(r){var n=+r.getAttribute('data-niveau');r.classList.toggle('kan-bijna',n>lv&&n<=lv+5);r.classList.toggle('kan-niet',n>lv+5);});
-      var kan=R.filter(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)<=zmax;});
+      var kan=R.filter(function(r){return +r.getAttribute('data-niveau')<=lv&&mag(r);});
       function eff(r){var x=+r.getAttribute('data-xp')||0;return lv>=+r.getAttribute('data-half')?x/2:x;}
       var best=kan.filter(function(r){return eff(r)>0;}).sort(function(x,y){return eff(y)-eff(x)||(+y.getAttribute('data-niveau'))-(+x.getAttribute('data-niveau'))||zoneVan(y)-zoneVan(x);}).slice(0,4);
       var later=R.filter(function(r){return +r.getAttribute('data-niveau')>lv&&zoneVan(r)<=spoil;});
       var volgende=later.length?Math.min.apply(null,later.map(function(r){return +r.getAttribute('data-niveau');})):null;
-      var verstopt=R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>spoil&&zoneVan(r)<=zt&&eff(r)>(best[0]?eff(best[0]):0);});
+      var verstopt=R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>spoil&&zoneVan(r)!==99&&zoneVan(r)<=zt&&eff(r)>(best[0]?eff(best[0]):0);});
       var h='<h3>'+VR.t('Recommended for you','Aanbevolen voor jou')+' <small class="muted">('+NAAM[a]+' '+lv+(speler?', '+esc(speler.naam):'')+')</small></h3>';
       if(lv>=CAP)h+='<p><b>'+VR.t('Master! You reached the top level.','Meester! Je hebt het hoogste niveau.')+'</b></p>';
       h+='<div class="ab-grid"><div><h4>'+VR.t('Most xp now','Meeste xp nu')+'</h4>'+(best.length?'<ul>'+best.map(function(r){var x=eff(r);return '<li>'+link(r)+' <small class="muted">('+VR.t('level','niveau')+' '+r.getAttribute('data-niveau')+', '+Math.round(x)+' xp'+(x<+r.getAttribute('data-xp')?', '+VR.t('half','half'):'')+')</small></li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Nothing yet at this level.','Nog niets op dit niveau.')+'</p>')+'</div>';
@@ -1109,7 +1117,7 @@ AMB_JS = r"""
       var top=best[0],half=top?+top.getAttribute('data-half'):0,tip=[];
       if(top&&lv<half&&half-lv<=3)tip.push(VR.t('From level '+half+' '+top.getAttribute('data-naam')+' gives half xp: move on to a higher one.','Vanaf niveau '+half+' geeft '+top.getAttribute('data-naam')+' nog maar de halve xp: schuif door naar iets hogers.'));
       if(verstopt)tip.push(VR.t('There are better options in zones your spoiler setting hides.','Er zijn betere opties in zones die je spoilerinstelling nu verbergt.'));
-      if(zt<99&&R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&zoneVan(r)>zt&&zoneVan(r)<=spoil;}))tip.push(VR.t('Some of what your level allows is in zones you cannot enter yet (up to zone '+zt+').','Een deel van wat je niveau toelaat ligt in zones waar je nog niet in mag (je mag tot zone '+zt+').'));
+      if(zt<99&&R.some(function(r){return +r.getAttribute('data-niveau')<=lv&&toegang(r)>zt&&zoneVan(r)<=spoil;}))tip.push(VR.t('Some of what your level allows is in zones you cannot enter yet (up to zone '+zt+').','Een deel van wat je niveau toelaat ligt in zones waar je nog niet in mag (je mag tot zone '+zt+').'));
       var s=speler&&speler.p&&speler.p.ambacht_stappen;
       if(s&&s.alle>s.klaar)tip.push(VR.t('For the gate to the next zone you still need '+(s.alle-s.klaar)+' of '+s.alle+' craft story steps','Voor de poort naar de volgende zone heb je nog '+(s.alle-s.klaar)+' van de '+s.alle+' ambachtsverhaalstappen nodig')+(s.open&&document.getElementById('vq-'+s.open)?': <a href="#vq-'+esc(s.open)+'">'+VR.t('the next one','de eerstvolgende')+'</a>':'')+'.');
       h+='<div><h4>'+VR.t('Good to know','Goed om te weten')+'</h4>'+(tip.length?'<ul>'+tip.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'<p class="muted">'+VR.t('Nothing special.','Niets bijzonders.')+'</p>')+'</div></div>';

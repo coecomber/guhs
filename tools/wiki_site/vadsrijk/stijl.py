@@ -7,16 +7,25 @@
 CONTINENT = 6            # the first zone on the mainland
 ZONE_MAX = 12            # the highest zone number the switch knows (future continent zones)
 CONTINENT_WAARDE = "c"   # data-zonetot / the <option> value / the sessionStorage value of the continent step
+# 1.11.4 (user 2026-11-30): one step below the continent, "Continent met geheimen": Het Piep Paradijs, the hidden place. It is zone "?"
+# everywhere (zone id = the game's book page zone_piep); its elements carry data-zone=PARADIJS, a number no real zone ever gets.
+PARADIJS = 99
+PARADIJS_ZONE = "zone_piep"
+PARADIJS_WAARDE = "g"    # data-zonetot / the <option> value / the sessionStorage value of the secrets step
 
 
 def _zone_regels():
     """The CSS of the switch: at step N (1..5) every element of a later zone is hidden and its "hidden" note shown; at the
-    continent step nothing is hidden."""
+    continent step only the Paradise is hidden, at the secrets step nothing. ".zonder-pp" = the other way round: a number without
+    the Paradise, shown until that step (pages.tel)."""
     verberg, notitie = [], []
     for tot in range(1, CONTINENT):
         for z in range(tot + 1, ZONE_MAX + 1):
             verberg.append(f'html[data-zonetot="{tot}"] [data-zone="{z}"]:not(.verstopt-zone)')
             notitie.append(f'html[data-zonetot="{tot}"] .verstopt-zone[data-zone="{z}"]')
+    verberg.append(f'html:not([data-zonetot="{PARADIJS_WAARDE}"]) [data-zone="{PARADIJS}"]:not(.verstopt-zone)')
+    verberg.append(f'html[data-zonetot="{PARADIJS_WAARDE}"] .zonder-pp')
+    notitie.append(f'html:not([data-zonetot="{PARADIJS_WAARDE}"]) .verstopt-zone[data-zone="{PARADIJS}"]')
     return ",".join(verberg) + "{display:none!important}", ",".join(notitie) + "{display:block}"
 
 CSS = r"""
@@ -56,6 +65,18 @@ a.kaartje:hover{border-color:var(--vr)}
 .badge.z5{background:color-mix(in srgb,var(--zone5) 22%,transparent);color:#6a4fc0}
 .badge.z6{background:color-mix(in srgb,var(--zone6) 22%,transparent);color:#b0472c}
 .badge.z7{background:color-mix(in srgb,var(--zone7) 22%,transparent);color:#9a4f2a}
+.badge.z99{background:color-mix(in srgb,#f0a6c8 34%,transparent);color:#b02c74}
+:root[data-theme="dark"] .badge.z99{color:#ffb3d6}
+/* Het Piep Paradijs: its places, the knuffelalbum */
+.pp-foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 8px;background:var(--stage)}
+.pp-foto.groot{aspect-ratio:16/7;border-radius:16px;margin:0 0 14px}
+.pp-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pp-album .kaartje{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-items:center}
+.pp-album .kaartje img{width:84px;height:84px;object-fit:contain}
+.pp-album .kaartje h3{font-size:17px}.pp-album .kaartje p{font-size:14px}
+.pp-album .breed{grid-column:1/-1}
+.pp-vachten{display:flex;flex-wrap:wrap;gap:10px}.pp-vachten figure{margin:0;flex:0 1 130px;text-align:center;font-size:14px}.pp-vachten img{width:100%;max-width:130px}
+.pp-ico{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;margin-right:6px}
 .voorbeeldbalk{background:#fff3c4;color:#5a4300;border-bottom:2px dashed #e0b400;font:600 14px/1.4 var(--body);padding:8px 16px;text-align:center}
 :root[data-theme="dark"] .voorbeeldbalk{background:#3a3214;color:#ffe9a6}
 .el{display:inline-block;font:700 12px/1.6 var(--body);padding:0 8px;border-radius:999px;color:#fff}
@@ -219,6 +240,7 @@ table.data td.num{white-space:nowrap}
 .vr-pin.geheim{background:#e0559a;border:2px dashed #fff}.vr-pin.raid{background:#6b2fa8;width:28px;height:28px}.vr-pin.baas{background:#b0182c;width:26px;height:26px}.vr-pin.quest{background:#e0a800;color:#2a1a00}
 .vr-pin.questzij{background:#f2d36b;color:#2a1a00}.vr-pin.stad{background:#fff;color:#2a1830;border-color:#2a1830}.vr-pin.gondel,.vr-pin.lift{background:#55708a}
 .vr-pin.plek{background:#6f8f3a}
+.vr-pin.kleedje{background:#e0559a}.vr-pin.vriend{background:#fff;border-color:#e0559a;color:#e0559a}.vr-pin.wijk{background:#c77bd0}
 .vr-pin.karavaan{background:#8a5a2b;width:28px;height:28px}
 .leaflet-popup-content{font:14px/1.45 var(--body)}
 .leaflet-popup-content h4{margin:0 0 4px;font:600 16px var(--display)}
@@ -246,17 +268,31 @@ JS = r"""
   function showTheme(){if(tb)tb.innerHTML=isDark()?'&#9788;':'&#9790;';}
   if(tb){tb.addEventListener('click',function(){var t=isDark()?'light':'dark';html.setAttribute('data-theme',t);store('guhs-wiki-theme',t);showTheme();});}
   showTheme();
-  // spoiler switch: show everything up to zone X (1..5), or "c" = the whole continent (113-wiki: zone 6 and later are one step)
+  // spoiler switch: show everything up to zone X (1..5), "c" = the whole continent (113-wiki: zone 6 and later are one step), or
+  // "g" = the continent with its secret place (zone "?", data-zone 99)
   var zs=document.getElementById('zonetot');
   function zoneStap(z){z=String(z||'');return (/^\d+$/.test(z)&&+z>=6)?'c':z;}   // (an old "6"/"7" choice = the continent)
   // W-SITE: a new visit starts at zone 1 (tutorial + zone 1). 1.10.18 (user): the choice holds while you click through the site
   // in this tab (sessionStorage), so another page no longer jumps back to zone 1; a new tab/visit starts at zone 1 again.
   function sread(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
   function sstore(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
-  function setZone(z,bewaar){html.setAttribute('data-zonetot',z);if(zs)zs.value=z;if(bewaar)sstore('guhs-vr-zonetot',z);document.dispatchEvent(new Event('vr-zone'));}
+  function zoneMax(){var z=html.getAttribute('data-zonetot')||'1';return z==='g'?99:z==='c'?98:+z;}
+  // options of a hidden zone really leave their <select> (iOS shows options that CSS hides); a chosen one that leaves = the first option
+  var optZ=[].slice.call(document.querySelectorAll('select option[data-zone],select optgroup[data-zone]')).filter(function(o){return !(o.parentNode&&o.parentNode.closest&&o.parentNode.closest('optgroup[data-zone]'));})
+    .map(function(o){return {o:o,z:+o.getAttribute('data-zone'),s:o.closest('select'),m:document.createComment('')};});
+  function zoneOpties(){var max=zoneMax();optZ.forEach(function(x){var weg=x.z>max,in_=!!x.o.parentNode,was=x.s.value;
+    if(weg&&in_){x.o.parentNode.replaceChild(x.m,x.o);if(x.s.value!==was){x.s.selectedIndex=0;x.s.dispatchEvent(new Event('change',{bubbles:true}));}}
+    else if(!weg&&!in_&&x.m.parentNode){x.m.parentNode.replaceChild(x.o,x.m);x.s.value=was;}});}
+  // the page of a secret thing only says its name once its step is on (the tab title)
+  var titelDicht=document.title,titelOpen=body.getAttribute('data-titel');
+  function paginaTitel(){if(titelOpen)document.title=(zoneMax()>=99?titelOpen:titelDicht);}
+  function setZone(z,bewaar){html.setAttribute('data-zonetot',z);if(zs)zs.value=z;if(bewaar)sstore('guhs-vr-zonetot',z);zoneOpties();paginaTitel();document.dispatchEvent(new Event('vr-zone'));}
+  function stapTaal(){if(zs)[].forEach.call(zs.options,function(o){var tx=o.getAttribute('data-'+(html.getAttribute('data-lang')||'nl'));if(tx)o.textContent=tx;});}
+  document.addEventListener('vr-lang',stapTaal);stapTaal();
   try{localStorage.removeItem('guhs-vr-zonetot');}catch(e){}
   var gekozen=sread('guhs-vr-zonetot');
   if(gekozen&&zoneStap(gekozen)!==gekozen){gekozen=zoneStap(gekozen);sstore('guhs-vr-zonetot',gekozen);}
+  if(gekozen==='g'&&zs&&!zs.querySelector('option[value="g"]')&&zs.querySelector('option[value="c"]'))gekozen='c';
   if(gekozen&&(!zs||!Array.prototype.some.call(zs.options,function(o){return o.value===gekozen;})))gekozen=null;   // (a zone not on this site)
   setZone(gekozen||'1');
   // W-SITE: a friendly note on load; "niet meer tonen" only hides the NOTE next time (the switch still starts at zone 1)
@@ -264,16 +300,16 @@ JS = r"""
   function sluitUitleg(){if(uitleg){uitleg.remove();uitleg=null;}}
   if(zs){zs.addEventListener('change',function(){setZone(zs.value,true);sluitUitleg();});}
   if(!gekozen&&read('guhs-vr-spoileruitleg-weg')!=='1'&&zs&&zs.options.length>1){   // (not again once a zone was chosen this visit)   // X-SITE: only one open zone = nothing to explain
-    var mc=!!zs.querySelector('option[value="c"]');   // (113-wiki: the continent step, only when the mainland is published)
+    var mc=!!zs.querySelector('option[value="c"]'),mg=!!zs.querySelector('option[value="g"]');   // (113-wiki: the continent step, only when the mainland is published)
     uitleg=document.createElement('div');uitleg.className='spoileruitleg';uitleg.setAttribute('role','dialog');uitleg.setAttribute('aria-live','polite');
     uitleg.setAttribute('aria-label','Spoilers');
-    uitleg.innerHTML='<p><span lang="nl">Alle informatie toont alleen de tutorial en de eerste zone. Spoilers of meer informatie? Kies rechtsboven bij <b>Toon tot</b> tot welke zone je alles wilt zien'+(mc?', of kies <b>Het continent</b> voor alles':'')+'.</span>'+
-      '<span lang="en">Everything shows only the tutorial and the first zone. Want spoilers or more information? Pick up to which zone you want to see everything at <b>Show up to</b> (top right)'+(mc?', or pick <b>Het continent</b> for everything':'')+'.</span></p>'+
+    uitleg.innerHTML='<p><span lang="nl">Alle informatie toont alleen de tutorial en de eerste zone. Spoilers of meer informatie? Kies rechtsboven bij <b>Toon tot</b> tot welke zone je alles wilt zien'+(mc?', of kies <b>Het continent</b> voor alles'+(mg?' (en <b>Continent met geheimen</b> voor écht alles, sst)':''):'')+'.</span>'+
+      '<span lang="en">Everything shows only the tutorial and the first zone. Want spoilers or more information? Pick up to which zone you want to see everything at <b>Show up to</b> (top right)'+(mc?', or pick <b>The continent</b> for everything'+(mg?' (and <b>Continent with secrets</b> for really everything, shh)':''):'')+'.</span></p>'+
       '<div class="su-knoppen"><label><input type="checkbox" id="su-weg"> <span lang="nl">Niet meer tonen</span><span lang="en">Don&#39;t show again</span></label>'+
       '<button type="button" class="knop" id="su-ok">OK</button></div>';
     body.appendChild(uitleg);
     uitleg.querySelector('#su-ok').addEventListener('click',function(){if(uitleg.querySelector('#su-weg').checked)store('guhs-vr-spoileruitleg-weg','1');sluitUitleg();});}
-  window.VR={lang:function(){return html.getAttribute('data-lang')||'nl';},zone:function(){var z=html.getAttribute('data-zonetot')||'1';return z==='c'?99:+z;},
+  window.VR={lang:function(){return html.getAttribute('data-lang')||'nl';},zone:zoneMax,
     t:function(en,nl){return (html.getAttribute('data-lang')==='en')?en:nl;},root:body.getAttribute('data-root')||'',
     live:body.getAttribute('data-live')||''};
   VR.read=read;VR.store=store;
@@ -432,11 +468,11 @@ JS = r"""
       if(!naam){haal('spelers/index.json').then(function(d){if(!d.spelers||!d.spelers.length){uit.innerHTML='<p class="leeg">'+esc(VR.leeg())+'.</p>';return;}uit.innerHTML='<h2>'+VR.t('All players','Alle spelers')+'</h2><p>'+d.spelers.map(function(s){return '<a href="#'+encodeURIComponent(s.naam)+'">'+esc(s.naam)+'</a> <span class="badge lv">lv '+s.lv+'</span>';}).join(' &middot; ')+'</p>';},function(){uit.innerHTML='<p class="leeg">'+esc(VR.leeg())+'. '+esc(VR.nietLive())+'.</p>';});return;}
       haal('spelers/'+naam.toLowerCase()+'.json').then(function(p){
         var kl=Object.keys(p.klassen).map(function(k){return '<div><dt>'+esc(vt('klasse:'+k))+'</dt><dd>lv '+p.klassen[k]+'</dd></div>';}).join('');
-        var boek=Object.keys(p.boek).filter(function(z){return z.indexOf('_niemandsland')<0||vt('zone:'+z)!=='zone:'+z;}).map(function(z){return '<div><dt>'+esc(vt('zone:'+z))+'</dt><dd><div class="balk"><i style="width:'+p.boek[z]+'%"></i></div>'+p.boek[z]+'%</dd></div>';}).join('');
+        var boek=Object.keys(p.boek).filter(function(z){return z.indexOf('_niemandsland')<0||vt('zone:'+z)!=='zone:'+z;}).map(function(z){return '<div'+(z==='zone_piep'?' data-zone="99"':'')+'><dt>'+esc(vt('zone:'+z))+'</dt><dd><div class="balk"><i style="width:'+p.boek[z]+'%"></i></div>'+p.boek[z]+'%</dd></div>';}).join('');
         var kleuren={gewoon:'#9a9a9a',ongewoon:'#2fae2f',zeldzaam:'#2f7fe0',episch:'#9a3fe6',legendarisch:'#e07d00',guhddelijk:'#e0409f'};
         var gear=Object.keys(p.gear).map(function(s){var g=p.gear[s];return '<div style="--rk:'+(kleuren[g.zeldzaamheid]||'#999')+'"><b class="zz '+g.zeldzaamheid+'">'+esc(vt('loot:'+g.type))+'</b><br><small>'+esc(vt('slot:'+s))+' &middot; lv '+g.lv+(g.sterren?' &middot; '+'&#9733;'.repeat(g.sterren):'')+(g.sokjes?' &middot; '+g.sokjes+' '+VR.t('sockets','sokjes'):'')+'</small></div>';}).join('')||'<p class="leeg">-</p>';
         uit.innerHTML='<div class="tw"><div><h1><img class="hoofd groot" alt="" src="https://mc-heads.net/head/'+encodeURIComponent(p.naam)+'/96"> '+esc(p.naam)+'</h1>'+
-          '<p><span class="badge lv">lv '+p.lv+'</span> '+esc(vt(p.titel))+' &middot; '+esc(vt('klasse:'+p.klasse))+'</p>'+
+          '<p><span class="badge lv">lv '+p.lv+'</span> '+(/paradijs/.test(p.titel||'')?'<span data-zone="99">'+esc(vt(p.titel))+'</span>':esc(vt(p.titel)))+' &middot; '+esc(vt('klasse:'+p.klasse))+'</p>'+
           '<h2>'+VR.t('Gear','Uitrusting')+'</h2><div class="gear">'+gear+'</div>'+
           '<h2>'+VR.t('Exploration book','Verkenningsboek')+'</h2><dl class="feiten">'+boek+'</dl></div>'+
           '<aside class="zij"><div class="kaartje"><dl class="feiten">'+kl+'<div><dt>'+VR.t('Cheered up','Opgevrolijkt')+'</dt><dd>'+p.opgevrolijkt+'</dd></div><div><dt>'+VR.t('Bosses','Bazen')+'</dt><dd>'+p.bazen_totaal+'</dd></div>'+
@@ -466,7 +502,7 @@ KAART_JS = r"""
     errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='})
     .on('tileloadstart',function(e){e.tile.style.width=e.tile.style.height='256.6px';}).addTo(map);   // (no hairlines between the tiles at half zooms)
   function T(en,nl){return VR.t(en,nl);}
-  function zoneNr(z){return parseInt(String(z||'zone1').replace('zone',''),10)||1;}   // ("zone6_niemandsland" = 6)
+  function zoneNr(z){return z==='zone_piep'?99:parseInt(String(z||'zone1').replace('zone',''),10)||1;}   // ("zone6_niemandsland" = 6)
   function veelhoek(ringen,stijl){return L.polygon(ringen.map(function(r){return [r.map(function(p){return ll(p[0],p[1]);})];}),stijl);}
   var lagen={},alle=[];
   function laag(id,en,nl,aan){var g=L.layerGroup();lagen[id]={g:g,en:en,nl:nl};if(aan)g.addTo(map);return g;}
@@ -476,15 +512,17 @@ KAART_JS = r"""
     Lspel=laag('spelers','Show players (live)','Spelers tonen (live)',true),
     Lgeheim=laag('geheimen','Show secrets (spoilers!)','Geheimen tonen (spoilers!)',false);
   // U-SITE round 3: every secret with its spot, OFF by default and never in the search (pin() would add it to the search list)
-  (D.geheimpunten||[]).forEach(function(g){var m=L.marker(ll(g.pos[0],g.pos[2]),{icon:L.divIcon({className:'',html:'<span class="vr-pin geheim">?</span>',iconSize:[20,20],iconAnchor:[10,10]})});
+  function geheimen(D){(D.geheimpunten||[]).forEach(function(g){var m=L.marker(ll(g.pos[0],g.pos[2]),{icon:L.divIcon({className:'',html:'<span class="vr-pin geheim">?</span>',iconSize:[20,20],iconAnchor:[10,10]})});
     m.bindPopup('<h4>'+VR.esc(g.naam)+'</h4><div>'+VR.esc(g.beloning||'')+'</div><div class="muted" style="font:12px var(--mono)">x '+g.pos[0]+' &middot; y '+g.pos[1]+' &middot; z '+g.pos[2]+'</div><a href="'+VR.root+'geheimen/index.html#'+g.id+'">'+VR.t('On the secrets page','Op de geheimenpagina')+'</a>');
-    m._vrZone=zoneNr(g.zone);m.addTo(Lgeheim);});
+    m._vrZone=zoneNr(g.zone);m.addTo(Lgeheim);});}
+  geheimen(D);
   if(new URLSearchParams(location.search).get('geheim')==='1')Lgeheim.addTo(map);
   function pin(soort,teken,x,z,titel,html,zone,id){var m=L.marker(ll(x,z),{icon:L.divIcon({className:'',html:'<span class="vr-pin '+soort+'">'+teken+'</span>',iconSize:[22,22],iconAnchor:[11,11]}),title:titel,keyboard:true});
     m.bindPopup('<h4>'+VR.esc(titel)+'</h4>'+(html||'')+'<div class="muted" style="font:12px var(--mono)">x '+x+' &middot; z '+z+'</div>');m._vrZone=zoneNr(zone);m._vrId=id;alle.push({id:id,naam:titel,m:m,zone:m._vrZone,soort:soort});return m;}
-  // areas: outlines + level labels
-  D.zones.forEach(function(z){if(!z.omtrek)return;var v=veelhoek(z.omtrek,{color:D.zonekleur[z.id]||'#efe6cf',weight:z.lv?3:2,opacity:z.lv?.95:.8,fill:false,dashArray:z.lv?null:'3 7',interactive:false});v._vrZone=z.nr;v.addTo(Lzones);});
+  // areas: outlines + level labels (tekenKaart: again for the secret place's own data, see below)
   var rond={};
+  function tekenKaart(D){
+  D.zones.forEach(function(z){if(!z.omtrek)return;var v=veelhoek(z.omtrek,{color:D.zonekleur[z.id]||'#efe6cf',weight:z.lv?3:2,opacity:z.lv?.95:.8,fill:false,dashArray:z.lv?null:'3 7',interactive:false});v._vrZone=z.nr;v.addTo(Lzones);});
   D.gebieden.forEach(function(g){if(g.id==='ring'||/_ring$/.test(g.id)||g.ring)return;var zn=zoneNr(g.zone),kleur=D.zonekleur[g.zone]||'#fff',vorm;
     if(g.laag&&g.laag.r_max){if(g.laag.r_max>500)return;vorm=L.circle(ll(g.laag.cx,g.laag.cz),{radius:g.laag.r_max,color:kleur,weight:1,opacity:.7,fill:false,dashArray:'4 8'});}
     else if(g.omtrek){vorm=veelhoek(g.omtrek,{color:kleur,weight:1.5,fillOpacity:0.04,dashArray:g.stad?null:'6 6'});}
@@ -498,21 +536,43 @@ KAART_JS = r"""
   D.zones.forEach(function(z){if(!z.mid)return;var lab=L.marker(ll(z.mid[0],z.mid[1]),{icon:L.divIcon({className:'vr-label zone',html:'<span class="mid">'+VR.esc(z.naam)+(z.lv?'<span class="lvr">lv '+z.lv[0]+'-'+z.lv[1]+'</span>':'')+'</span>',iconSize:null}),interactive:false});lab._vrZone=z.nr;lab._vrMax=-2;lab.addTo(Lzones);
     if(z.omtrek)alle.push({id:z.id,naam:z.naam,m:lab,zone:z.nr,soort:'zone',ll:ll(z.mid[0],z.mid[1])});});
   D.steden.forEach(function(s){pin('stad','&#9873;',s.pos[0],s.pos[2],s.naam,'<a href="'+VR.root+s.url+'">'+T('Zone page','Zonepagina')+'</a>',s.zone,s.id).addTo(Lst);});
-  var tekens={kampvuur:'&#128293;',uitkijk:'&#128065;',luchtschip:'&#9992;',portaal:'&#10022;',kerker:'&#9876;',raid:'&#9733;',gondel:'&#8597;',lift:'&#8597;',plek:'&#10047;'};
-  D.punten.forEach(function(p){var L2=p.soort==='kampvuur'?Lvuur:p.soort==='uitkijk'?Luit:p.soort==='plek'?Lplek:(p.soort==='kerker'||p.soort==='raid')?Lbaas:Lreis;
-    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,'',p.zone,p.id);m._vrMin=(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid'&&zoneNr(p.zone)===6)m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
+  var tekens={kampvuur:'&#128293;',uitkijk:'&#128065;',luchtschip:'&#9992;',portaal:'&#10022;',kerker:'&#9876;',raid:'&#9733;',gondel:'&#8597;',lift:'&#8597;',plek:'&#10047;',wijk:'&#10047;',kleedje:'&#9749;'};
+  D.punten.forEach(function(p){var L2=p.soort==='kampvuur'||p.soort==='kleedje'?Lvuur:p.soort==='uitkijk'?Luit:p.soort==='plek'||p.soort==='wijk'?Lplek:(p.soort==='kerker'||p.soort==='raid')?Lbaas:Lreis;
+    var m=pin(p.soort,tekens[p.soort]||'&#8226;',p.pos[0],p.pos[2],p.naam,p.url?'<a href="'+VR.root+p.url+'">'+T('Zone page','Zonepagina')+'</a>':'',p.zone,p.id);m._vrMin=p.soort==='wijk'?-2:(p.soort==='kerker'||p.soort==='raid')?-2:-0.5;if(p.soort==='raid'&&zoneNr(p.zone)===6)m.bindPopup('<h4>'+VR.esc(p.naam)+'</h4><a href="'+VR.root+'raid/index.html">'+VR.t('Raid page','Raidpagina')+'</a>');m.addTo(L2);});
   D.bazen.forEach(function(b){if(!b.pos)return;var m=pin('baas','&#9760;',b.pos[0],b.pos[2],b.naam,'<span class="badge lv">'+VR.esc(b.soort)+'</span> '+T('Respawn ','Komt terug na ')+VR.duur(b.respawn_s)+
     '<div data-baas="'+b.arena+'"></div><a href="'+VR.root+b.url+'">'+T('Boss page','Bazenpagina')+'</a>',b.zone,'baas-'+b.id);m._vrMin=-2;m.addTo(Lbaas);});
   D.questgevers.forEach(function(q){var m=pin(q.hoofd?'quest':'questzij',q.hoofd?'!':'?',q.pos[0],q.pos[2],q.naam,q.quests.map(function(x){return '<a href="'+VR.root+x.url+'">'+VR.esc(x.titel)+'</a>';}).join('<br>'),q.zone,'npc-'+q.id);m._vrMin=-0.5;m.addTo(Lquest);});
   D.routes.forEach(function(r){var l=L.polyline([ll(r.a[0],r.a[2]),ll(r.b[0],r.b[2])],{color:'#b9a7ff',weight:2.5,dashArray:'2 8',opacity:.9});l._vrZone=Math.max(zoneNr(r.za),zoneNr(r.zb));l.addTo(Lreis);});
+  }
+  tekenKaart(D);
   var lc=L.control.layers(null,{},{collapsed:window.innerWidth<900}).addTo(map);
-  function lcNamen(){lc.remove();lc=L.control.layers(null,{},{collapsed:window.innerWidth<900});Object.keys(lagen).forEach(function(k){lc.addOverlay(lagen[k].g,T(lagen[k].en,lagen[k].nl));});lc.addTo(map);}
+  function lcNamen(){lc.remove();lc=L.control.layers(null,{},{collapsed:window.innerWidth<900});Object.keys(lagen).forEach(function(k){if((lagen[k].zone||1)<=VR.zone())lc.addOverlay(lagen[k].g,T(lagen[k].en,lagen[k].nl));});lc.addTo(map);}
   lcNamen();document.addEventListener('vr-lang',lcNamen);
   // spoiler switch: hide everything of zones > X
   function zoneFilter(){var z=VR.zone(),zm=map.getZoom();Object.keys(lagen).forEach(function(k){lagen[k].g.eachLayer(function(l){var e=l.getElement&&l.getElement();
     var weg=(l._vrZone||1)>z||(l._vrMin!=null&&zm<l._vrMin)||(l._vrMax!=null&&zm>l._vrMax);
     if(l.setStyle){if(!l._vrO)l._vrO=[l.options.opacity,l.options.fillOpacity];l.setStyle({opacity:weg?0:l._vrO[0],fillOpacity:weg?0:l._vrO[1]});} if(e)e.style.display=weg?'none':'';});});}
   map.on('zoomend overlayadd',zoneFilter);document.addEventListener('vr-zone',zoneFilter);setTimeout(zoneFilter,50);
+  // the secret place (the last spoiler step): its tiles, outline, name and markers are only fetched once that step is on, and the
+  // tiles leave the map again with a lower step (the markers: zoneFilter)
+  var pp=null,ppTegels=null;
+  function ppBouw(){var D2=window.VR_KAART_PP;if(!D2)return;pp='klaar';Object.keys(D2.zonekleur).forEach(function(k){D.zonekleur[k]=D2.zonekleur[k];});
+    ppTegels=L.tileLayer(VR.root+'kaart/paradijs/{z}/{x}/{y}.webp',{minZoom:-5,maxZoom:3,minNativeZoom:-4,maxNativeZoom:0,tileSize:256,noWrap:true,
+      bounds:L.latLngBounds(ll(D2.kaart.x0,D2.kaart.z1),ll(D2.kaart.x1,D2.kaart.z0)),errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='})
+      .on('tileloadstart',function(e){e.tile.style.width=e.tile.style.height='256.6px';});
+    var Lv=laag('vrienden','Friends (knuffelalbum)','Vriendjes (knuffelalbum)',true),n0=alle.length;lagen.vrienden.zone=99;
+    geheimen(D2);tekenKaart(D2);
+    D2.vrienden.forEach(function(v){var m=pin('vriend','&#9829;',v.pos[0],v.pos[2],v.naam,'<p>'+VR.esc(v.tekst)+'</p><a href="'+VR.root+v.url+'">'+T('In the knuffelalbum','In het knuffelalbum')+'</a>',v.zone,v.id);m._vrMin=0;m.addTo(Lv);});
+    var id=decodeURIComponent(location.hash.slice(1))||new URLSearchParams(location.search).get('plek')||'';
+    if(id&&alle.slice(n0).some(function(x){return x.id===id||x.id.split(':').pop()===id;}))hash();
+    ppStap();}
+  function ppStap(){var aan=VR.zone()>=99;
+    if(aan&&!pp){pp='laadt';var s=document.createElement('script');s.src=VR.root+'data/kaart_paradijs.js';s.onload=ppBouw;s.onerror=function(){pp=null;};document.head.appendChild(s);return;}
+    if(!ppTegels)return;
+    if(aan)ppTegels.addTo(map);else{map.removeLayer(ppTegels);map.closePopup();if(res.classList.contains('open'))zoek();}
+    lcNamen();zoneFilter();}
+  // a player inside the closed basin: only a marker once the step is on (posities.json knows his x/z)
+  function inBekken(x,z){var b=D.bekken;return !!b&&(x-b[0])*(x-b[0])+(z-b[1])*(z-b[1])<b[2]*b[2];}
   // coordinates
   var co=document.getElementById('coords');map.on('mousemove',function(e){co.textContent='x '+Math.round(e.latlng.lng)+'  z '+Math.round(-e.latlng.lat);});
   // search + deep link
@@ -528,6 +588,7 @@ KAART_JS = r"""
     if(q.get('x')&&q.get('z')){var x=+q.get('x'),z=+q.get('z');if(stip)stip.remove();stip=L.circleMarker(ll(x,z),{radius:9,color:'#fff',weight:3,fillColor:'#c2577f',fillOpacity:1}).addTo(map);map.setView(ll(x,z),1);return;}
     var id=decodeURIComponent(location.hash.slice(1))||q.get('plek')||'';if(!id)return;var h=alle.filter(function(x){return x.id===id||x.id.split(':').pop()===id;})[0];if(h)ga(h);}
   window.addEventListener('hashchange',hash);setTimeout(hash,100);
+  document.addEventListener('vr-zone',ppStap);if(VR.zone()>=99)ppStap();
   // live: caravan + boss timers
   var kar=null;
   function live(){VR.haal('wereld.json').then(function(w){if(w.karavaan){var kv=w.karavaan;if(!kar){kar=pin('karavaan','&#128012;',kv.x,kv.z,T('The caravan','De karavaan'),'',1,'karavaan');kar.addTo(Lkar);}
@@ -544,7 +605,8 @@ KAART_JS = r"""
         var html='<span class="vr-speler"><img src="https://mc-heads.net/avatar/'+encodeURIComponent(s.naam)+'/20" alt="" width="20" height="20"><b>'+VR.esc(s.naam)+'</b><i>'+(KI[s.klasse]||'')+' '+(s.level||'')+'</i></span>';
         if(!m){m=L.marker(to,{icon:L.divIcon({className:'',html:html,iconSize:null,iconAnchor:[10,10]}),title:s.naam,zIndexOffset:1000});
           m.bindPopup('<h4>'+VR.esc(s.naam)+'</h4>'+VR.t('Level ','Level ')+(s.level||'?')+(s.klasse?' &middot; '+VR.esc(VR.vt?VR.vt('klasse:'+s.klasse):s.klasse):'')+'<br><a href="'+VR.root+'speler.html#'+encodeURIComponent(s.naam)+'">'+VR.t('Profile','Profiel')+'</a>');
-          m._vrZone=+String(s.zone||'zone1').replace('zone','')||1;m.addTo(Lspel);spelersM[id]=m;}else{glij(m,to);}});
+          m.addTo(Lspel);spelersM[id]=m;}else{glij(m,to);}
+        m._vrZone=inBekken(s.x,s.z)?99:zoneNr(s.zone);});
       Object.keys(spelersM).forEach(function(id){if(!zien[id]){Lspel.removeLayer(spelersM[id]);delete spelersM[id];}});
       (P.schepen||[]).forEach(function(s){sz[s.id]=1;var to=ll(s.x,s.z),m=schipM[s.id];
         if(!m){m=L.marker(to,{icon:L.divIcon({className:'',html:'<span class="vr-pin luchtschip vliegt">&#9992;</span>',iconSize:[24,24],iconAnchor:[12,12]}),title:VR.t('Airship','Luchtschip')});

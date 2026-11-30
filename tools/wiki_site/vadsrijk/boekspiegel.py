@@ -8,6 +8,7 @@ same name/hint lang keys), numbered 1..n per category. The book shows the same n
 """
 import re
 
+from . import stijl
 from .pages import ESC, t, p
 
 
@@ -83,7 +84,7 @@ def data(bron, oud):
     later_en = "%s (not counted)"
     out = []
     for z in rt:
-        if z["id"] == "zone_piep":   # Het Piep Paradijs is hidden: its own page (piepparadijs.py), never on the map layer
+        if z["id"] == stijl.PARADIJS_ZONE and not bron.paradijs:   # Het Piep Paradijs: zone "?" (paradijs.py), only while it is open in the game
             continue
         cats = []
         for c in z.get("categorieen", []):
@@ -107,7 +108,7 @@ def data(bron, oud):
                             g["pos"] = list(e["pos"])
                         e.update(tekst=g["tekst"], beloning=g["beloning"], gebied_naam=g["gebied_naam"], lijst=g["id"])
                     elif e["geheim"]:   # a secret only the book knows (e.g. the Grauwe brief): on the map layer too
-                        g = dict(zone=_site_zone(z["id"]), soort="brief" if "brieven" in d["id"] else "uitkijk" if "uitzicht" in c["id"] or "uitkijk" in c["id"] else "schat",
+                        g = dict(zone=_site_zone(z["id"]), soort="geheim" if z["id"] == stijl.PARADIJS_ZONE else "brief" if "brieven" in d["id"] else "uitkijk" if "uitzicht" in c["id"] or "uitkijk" in c["id"] else "schat",
                                  id=f'{z["id"]}:boek:{d["id"]}', naam=nn, tekst="", pos=list(e["pos"]), gebied=None, gebied_naam="",
                                  beloning="Een vinkje in je Verkenningsboek.")
                         oud.append(g)
@@ -154,6 +155,8 @@ def _rij(b, P, zone, c, e, vnr=None):
         body += f'<p><a class="knop licht" href="../kaart.html?x={x}&amp;z={zz}&amp;geheim=1">{t("Show on map", "Toon op kaart")}</a></p>'
     rid = ESC(f'{zone}-{c["id"]}-{e["nr"]}')
     anker = f'<span id="{ESC(e["lijst"].replace(":", "-"))}"></span>' if e.get("lijst") else ""   # (the map layer links to the list id)
+    if c["id"] == "vriendjes" and "pp_" + e["id"].partition("_")[2] in b.wezen:   # (the knuffelalbum of Het Piep Paradijs)
+        body += f'<p>{b.l_wezen("pp_" + e["id"].partition("_")[2], P)}</p>'
     if not body:
         return f'{anker}<div class="boekrij" id="{rid}">{nr}{zicht}</div>'
     return f'{anker}<details class="spoiler geheim boekrij" id="{rid}"><summary>{nr}{zicht}</summary>{body}</details>'

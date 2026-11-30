@@ -9,7 +9,8 @@ not there), into <root>/site_build/vadsrijk:
 The real site (what tools/make_wiki_site.py --vadsrijk does): live data from live.guhs.nl, no drafts:
     python tools/make_vadsrijk_site.py --out docs/site/vadsrijk --live-url https://live.guhs.nl/ --echt
 X-SITE: --open-zones N (default 1) publishes only the tutorial + zones 1..N (the server's zone gate); --open-zones 6 = everything.
-113-wiki: zone 7 (Vadswatt) exists in the data now: --open-zones 6 leaves it out, --open-zones 7 = everything.
+113-wiki: zone 7 (Vadswatt) exists in the data now: --open-zones 6 leaves it out, --open-zones 7 = everything (Het Piep Paradijs, zone
+"?" behind the spoiler step "Continent met geheimen", included while it is open in the game: GrauweNevel.PARADIJS_OPEN, see paradijs.py).
 
 Inputs (all in the repo): quests*.json, lang, POI_*.md, tools/features/vadsrijk*_npc_wiki.py, docs/patchnotes/*.md,
 docs/wiki/vadsrijk_runtime.json (the mod's WikiExport dump) and docs/wiki/vadsrijk_kaart/ (the map tiles of

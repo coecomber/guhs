@@ -13,7 +13,8 @@ When the nevel moves (GrauweNevel.java changes):
   1. compile the mod once (gradle compileJava), then  python tools/wiki_site/vadsrijk/nevel.py --java
      (runs NevelDump.java against build/classes: the real GrauweNevel writes nevel_java.json) and it must say "OK";
   2. python tools/wiki_site/vadsrijk/kaart.py  (the tiles, the mist and the outlines are baked with it).
-The paradise: hidden on the site on purpose (SITE_TOONT_PARADIJS), whatever GrauweNevel.PARADIJS_OPEN says.
+The paradise: hidden on the DEFAULT map on purpose (SITE_TOONT_PARADIJS), whatever GrauweNevel.PARADIJS_OPEN says. Its own layer
+(kaart.py --paradijs, docs/wiki/vadsrijk_paradijs) is only fetched with the spoiler step "Continent met geheimen" (paradijs.py).
 """
 import json
 import math

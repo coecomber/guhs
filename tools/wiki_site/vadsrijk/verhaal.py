@@ -249,6 +249,19 @@ def verhaal(b):
                           "De toren bij de Moederoase waar de sterren zijn gedoofd: vier verdiepingen voor 2 tot 10 spelers, met de Zandwachter, de Spiegelvizier, de Gedoofde Sterrenbeelden en op het dak Hertogin Ringeling.")
                       + f'<p><a href="raid/index.html">{t("The raid page", "De raidpagina")}</a></p></div></article>' + verstopt(6))
         delen += "</section>" + verstopt(zones[0])
+    if b.met_pp():   # Het Piep Paradijs: only with the last spoiler step (no "hidden" note: below it nothing says it is there)
+        from . import stijl
+        z = b.z[stijl.PARADIJS_ZONE]
+        foto = (f'<figure class="vh-beeld"><img src="img/paradijs/foto_wensboom.webp" alt="{ESC(b.bron_tx("vadsrijk.pp_leven.plek.pp_wensboom")[0])}" loading="lazy"></figure>'
+                if "foto_wensboom" in b.pp_beeld else "")
+        delen += (f'<section id="geheim" data-zone="{z["nr"]}"><div class="vh-deel" style="--dk:{z["kleur"]}"><h2>{t("In between: the place nobody can find", "Tussendoor: de plek die niemand kan vinden")}</h2><p>{t("no levels, no fights", "geen levels, geen gevechten")}</p></div>'
+                  f'<article class="vh-hoofdstuk" style="--zk:{z["kleur"]}">{foto}<div><span class="nr">{t("Zone", "Zone")} ?</span><h3>{ESC(z["naam"])}</h3>'
+                  + p(ESC("When the Mikas wanted to turn everything grey, the mice, the Blubs and the little guhs walked away. They followed the water and found a ring of mountains: too high for grey boots, just right for small paws. Oma Piep made it a place to rest. There is tea, cheese and blossom, and one rule: be sweet to the mice."),
+                      ESC("Toen de Mika's alles grauw wilden maken, liepen de muisjes, de Blubs en de kleine guhs weg. Ze volgden het water en vonden een kring van bergen: te hoog voor grauwe laarzen, precies goed voor kleine pootjes. Oma Piep maakte er een plek om uit te rusten. Er is thee, kaas en bloesem, en één regel: lief zijn voor de muisjes."))
+                  + spoiler(p(ESC("The Mikas never found it. They always looked up, at how big they could become. Whoever wants to get in here has to bend down."),
+                              ESC("De Mika's hebben het nooit gevonden. Die keken altijd omhoog, naar hoe groot ze konden worden. Wie hier binnen wil, moet bukken.")),
+                            "Why did nobody ever find it? (spoiler)", "Waarom heeft niemand het ooit gevonden? (spoiler)")
+                  + f'<p><a href="zones/{z["id"]}.html">{t("Zone page", "Zonepagina")}: {ESC(z["naam"])}</a></p></div></article></section>')
     later = ('<section id="later" data-zone="6"><div class="vh-deel" style="--dk:#7d7884"><h2>' + t("And further east...", "En verder naar het oosten...") + "</h2>"
              + p("After Het Zijdeland the Great Mainland goes on, greyer and leaner the further east you go: the Soot Front, the Silent Land, the Occupied Lands and finally the Grey Empire. Twenty zones, up to level 100. Coming later.",
                  "Na Het Zijdeland loopt het Grote Vasteland door, grauwer en magerder hoe verder naar het oosten: het Roetfront, het Stille Land, de Bezette Landen en tot slot het Grauwe Keizerrijk. Twintig zones, tot level 100. Komt later.")
@@ -269,6 +282,16 @@ def verhaal(b):
         tw = spoiler(p(ESC(twen), ESC(twnl)), "Spoiler: click to show", "Spoiler: klik om te kijken") if twen else ""
         kaarten += (f'<div class="vh-kaart" data-zone="{zn}"><div class="pic">{_beeld(b, namen, pic, naam)}</div><div class="tx"><h4>{ESC(naam)}</h4>'
                     f'<div class="rol">{t(ren, rnl)} &middot; {t("zone", "zone")} {zn}</div>{p(ESC(ien), ESC(inl))}{tw}</div></div>')
+    if b.met_pp():
+        from . import stijl
+        for nid, ren, rnl, pic, ien, inl in (("pp_oma_piep", "founder", "stichtster", "muisje", "The oldest mouse of them all, in a pink teapot. She led the mice to the place behind the mountains and has been pouring tea there ever since.",
+                                              "Het oudste muisje van allemaal, in een roze theepot. Zij bracht de muisjes naar de plek achter de bergen en schenkt er sindsdien thee."),
+                                             ("pp_kaasje", "mayor", "burgemuis", "gouden_muisje", "The mayor with the biggest ribbon scissors in the Vadsrijk. Keeps a knuffelalbum of everyone who lives there, and knows someone with a little horn.",
+                                              "De burgemuis met de grootste lintenschaar van het Vadsrijk. Houdt een knuffelalbum bij van iedereen die er woont, en kent iemand met een hoorntje.")):
+            if nid in b.npc:
+                im = f'<img src="img/renders/wezen_pp_{pic}.webp" alt="{ESC(b.npc[nid]["naam"])}" loading="lazy">' if "wezen_pp_" + pic in b.renders else '<span class="sil" aria-hidden="true">?</span>'
+                kaarten += (f'<div class="vh-kaart" data-zone="{stijl.PARADIJS}"><div class="pic">{im}</div><div class="tx"><h4>{ESC(b.npc[nid]["naam"])}</h4>'
+                            f'<div class="rol">{t(ren, rnl)} &middot; {t("zone", "zone")} ?</div>{p(ESC(ien), ESC(inl))}</div></div>')
     vingers = ('<div data-zone="5">' + spoiler('<p>' + t("Waar mijn armen niet reiken, reiken mijn Vingers. (The Keizer's five generals; 'Finger' is only a nickname.)",
                                                           "Waar mijn armen niet reiken, reiken mijn Vingers. (De vijf generaals van de Keizer; 'Vinger' is alleen een bijnaam.)") + "</p>"
                                               + '<div class="tscroll"><table class="data"><thead><tr><th>' + t("Finger", "Vinger") + "</th><th>" + t("Name", "Naam") + "</th><th>Zone</th></tr></thead><tbody>"
