@@ -25,6 +25,7 @@ public class Z9Leen extends Z9Effect {
     private final int seconden;
     /** Pieces of slice spullen on loan: {@code leen:<id>} in a list, through its quest action. */
     static final String LEEN = "leen:", ACTIE = "z9_leen";
+    private static final java.util.Set<String> HOEDEN = java.util.Set.of("leen:snavel", "leen:guhbinhoed", "leen:slaapmuts", "leen:papierenkroon");
 
     /** @param verf an RGB for the clothes, -1 = none */
     public Z9Leen(String id, int duur, List<List<String>> dingen, int verf) {
@@ -41,6 +42,7 @@ public class Z9Leen extends Z9Effect {
             for (String id : kand) {
                 if (id.startsWith(LEEN)) {
                     if (QuestMotor.ACTIES.containsKey(ACTIE)) {
+                        u.remove(id.equals("leen:zwanenvleugels") ? "rug" : HOEDEN.contains(id) ? "hoofd" : "");   // (not two hats)
                         break;
                     }
                     continue;
@@ -60,6 +62,16 @@ public class Z9Leen extends Z9Effect {
 
     @Override
     protected void aan(ServerPlayer p) {
+        leen(p);
+        stuur(p, uiterlijk(p, dingen, verf));
+    }
+
+    @Override
+    protected void verlengd(ServerPlayer p) {
+        leen(p);
+    }
+
+    private void leen(ServerPlayer p) {
         BiConsumer<ServerPlayer, String> leen = QuestMotor.ACTIES.get(ACTIE);
         if (leen != null) {
             for (List<String> kand : dingen) {
@@ -68,7 +80,6 @@ public class Z9Leen extends Z9Effect {
                 }
             }
         }
-        stuur(p, uiterlijk(p, dingen, verf));
     }
 
     @Override

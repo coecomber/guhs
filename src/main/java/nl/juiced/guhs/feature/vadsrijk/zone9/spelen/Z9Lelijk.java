@@ -74,7 +74,9 @@ public final class Z9Lelijk {
     /** Swan wings (again: the minute starts anew, without another word). */
     public static void vleugels(ServerPlayer p) {
         if (Z9Effect.heeft(p, "zwaan")) {
-            Z9Effect.verleng(p, "zwaan");
+            if (Z9Effect.over(p, "zwaan") < 30) {
+                Z9Effect.verleng(p, "zwaan");
+            }
             return;
         }
         Z9Effect.stop(p, "pak", nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Stop.ZELF);

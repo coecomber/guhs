@@ -31,6 +31,10 @@ public abstract class Z9Effect {
 
     protected abstract void aan(ServerPlayer p);
 
+    /** Its time started again. */
+    protected void verlengd(ServerPlayer p) {
+    }
+
     /** Once a second while it lasts; false = this is not the place for it: off. */
     protected boolean mag(ServerPlayer p) {
         return true;
@@ -71,6 +75,7 @@ public abstract class Z9Effect {
         Z9Effect e = m == null ? null : m.get(id);
         if (e != null) {
             e.tot = p.level().getGameTime() + e.duur;
+            e.verlengd(p);
         }
     }
 
