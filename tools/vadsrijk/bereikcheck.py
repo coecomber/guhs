@@ -488,6 +488,10 @@ class Zones:
             return 3
         if x < 3100:
             return 5 if y >= 118 and x > 2420 else 4
+        if 4544 <= x <= 5823 and -832 <= z <= 127:             # zone 8 Het Ridderrijk (indeling.TEGELS)
+            return 8
+        if 3520 <= x <= 4479 and -2496 <= z <= -1601:          # zone 7 Vadswatt
+            return 7
         return 6
 
 

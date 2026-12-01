@@ -30,6 +30,8 @@ import plan_vl as PL  # noqa: E402
 import zeenaad as ZN  # noqa: E402
 PP = PL.piep_plan()                                         # [116-piep] Het Piep Paradijs (tools/vadsrijk/piep)
 import pp_bouw as PB  # noqa: E402
+sys.path.append(os.path.join(VR, "zone8"))
+import overgang8 as O8  # noqa: E402  [z8] the strip towards Het Ridderrijk (x 4330..4543): surface, plants, the Karavaanhof
 
 ROOT = os.path.abspath(os.path.join(VR, "..", ".."))
 UIT = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
@@ -146,6 +148,7 @@ def bouw(tx, tz, borden):
         del band, rv
     opp = OPP_ID[c["opp"]]
     onder = ONDER_ID[c["opp"]]
+    opp, onder = O8.kolom(X, Z, c, opp, onder, P)           # [z8]
     land = ~np.isin(soort, (4, 5, 8, 10))
     vol = np.where(land[:, None, :] & (y < H3) & (y >= H3 - 3), onder[:, None, :], vol)
     vol = np.where((y == H3) & ~np.isin(soort, (5,))[:, None, :], opp[:, None, :], vol)
@@ -306,11 +309,13 @@ def bouw(tx, tz, borden):
     ci["weg"] = ci["weg"] | NL.vlak_masker(Xi, Zi)
     if "piep" in ci:                            # [116-piep] the Paradise has its own trees and plants (pp_bouw)
         ci["weg"] = ci["weg"] | (ci["piep"] > 0)
+    ci["weg"] = ci["weg"] | O8.masker(Xi, Zi)   # [z8] the strip has its own trees and plants (overgang8)
     planten(v, ci, Xi, Zi)
     spoor_gras(v, ci, Xi, Zi, wegmat[1:-1, 1:-1], opland[1:-1, 1:-1])
     # [113-land] the no-man's-land: spots, lamp posts, paradise entrances (niemandsland_vl; world-coordinate block map)
     verbindt = NL.plak(tx, tz, v, extra, P) or verbindt
     verbindt = PB.plak(tx, tz, v, extra, P) or verbindt      # [116-piep] the Paradise: path slabs, bridges, houses, trees, plants
+    verbindt = O8.plak(tx, tz, v, extra, P) or verbindt      # [z8] the strip towards Het Ridderrijk
     # marker signs
     for key, bx, bz, dx, dz in borden:
         i, k = int(math.floor(bx)) - x0, int(math.floor(bz)) - z0
