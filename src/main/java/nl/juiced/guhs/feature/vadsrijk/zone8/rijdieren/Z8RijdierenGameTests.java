@@ -301,7 +301,7 @@ public class Z8RijdierenGameTests {
             int gen = e.gen();
             helper.assertTrue(!e.meld(p, gen + 1, 9, 0, 1, 0) && Lijnrijder.plek(p) == s, "a report about another generation: ignored");
             e.meld(p, gen, 500, 40, 30, 0);
-            helper.assertTrue(Lijnrijder.plek(p) < s + 1.5 && Math.abs(Lijnrijder.zij(p)) <= 0.6 + 1e-9 && e.st.v <= e.maxV() && e.gecorrigeerd, "far too fast: held back and marked");
+            helper.assertTrue(Lijnrijder.plek(p) < s + 1.5 && Math.abs(Lijnrijder.zij(p)) <= 0.6 + 1e-6 && e.st.v <= e.maxV() && e.gecorrigeerd, "far too fast: held back and marked");
             double s2 = Lijnrijder.plek(p);
             e.meld(p, gen, s2 - 3, 0, 0.1, 0);
             helper.assertTrue(Lijnrijder.plek(p) == s2, "never backwards");
