@@ -17,6 +17,9 @@ from PIL import Image
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 BRON = os.path.abspath(sys.argv[1])
+sys.path.insert(0, os.path.join(HIER, "..", "..", "vadsrijk"))
+import geckodraai  # noqa: E402
+
 os.chdir(BRON)
 sys.path.insert(0, BRON)
 import g_rij as G  # noqa: E402
@@ -125,6 +128,7 @@ for naam, (functie, vachten) in MODELLEN.items():
     m = maak(functie, [])
     geo, plan, breed, hoog = pak(m)
     bones_gelijk(naam, geo)
+    geckodraai.geo(geo)   # (the kit turns X*Y*Z, GeckoLib Z*Y*X: once, here; the files in this folder are in GeckoLib's order)
     with open(os.path.join(HIER, naam + ".geo.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(geo, f, separators=(",", ":"))
         f.write("\n")

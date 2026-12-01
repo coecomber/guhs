@@ -30,6 +30,8 @@ except ImportError:                                   # (run as a script from th
     from features import vadsrijk_t_vfx as tvfx
     from features.vadsrijk_economie import Doek, zwaard, boog, staf
 
+from vadsrijk import geckodraai
+
 kf, anim, anim_bestand = vw.kf, vw.anim, vw.anim_bestand
 B, K = "vadsrijk.z8bazen.", "vadsrijk.z8kerker."
 SUB = "vadsrijk/zone8/bazen"
@@ -266,9 +268,13 @@ NODIG = {"vr_z8_baas_reus": ["idle", "walk", "slaap", "buigt", "ligt", "zit", "a
          "vr_z8kerker_baas_kruimels": ["idle", "walk", "aanval", "veeg", "stof", "schud", "boos"]}
 
 
-def _bones(a, mid):
+def _geo(a, mid):
     with open(os.path.join(a, "geckolib", "models", "entity", mid + ".geo.json"), encoding="utf-8") as f:
-        return {b["name"] for b in json.load(f)["minecraft:geometry"][0]["bones"]}
+        return json.load(f)["minecraft:geometry"][0]["bones"]
+
+
+def _bones(a, mid):
+    return {b["name"] for b in _geo(a, mid)}
 
 
 def animaties(a, w):
@@ -282,6 +288,8 @@ def animaties(a, w):
             assert n in an, f"{mid}: missing anim {n}"
         an = dict(an)
         an.update(tvfx.generiek(bones))
+        if mid not in OBJECTEN:
+            an = geckodraai.anims(an, _geo(a, mid))   # (the bones' rest turns are in GeckoLib's order since bazenmodellen.py)
         w(os.path.join(a, "geckolib", "animations", "entity", mid + ".animation.json"), anim_bestand(an))
 
 
