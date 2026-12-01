@@ -54,7 +54,7 @@ public class VadsrijkAmbachtTegelGameTests {
         BlockState onder = sl.getBlockState(q.below());
         return switch (g.zoek()) {
             case WATER -> Grondstoffen.magHier(sl, NodeSoort.VIS, q);
-            case STEEN -> PlekWereld.steen(onder);
+            case STEEN -> PlekWereld.steen(onder) || g.zone() == Zone9Haken.ZONE && onder.is(Blocks.GOLD_BLOCK);   // (z9: gold leaf on the cover)
             case KOPER -> PlekWereld.koperGrond(onder);
             case GROND -> PlekWereld.grond(onder);
             case BOOM -> PlekWereld.stamBij(sl, q);
@@ -168,6 +168,18 @@ public class VadsrijkAmbachtTegelGameTests {
                 }
             }
             return true;
+        });
+        helper.succeed();
+    }
+
+    /** Zone 9: every group of Het Opengeslagen Boek finds its spots on the real tiles, never in a tale's circle, De Boekenlegger or on a letter. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 2400)
+    public static void zone9PlekkenOpEchteTegels(GameTestHelper helper) {
+        TegelBlokken tegels = new TegelBlokken(helper.getLevel());
+        controleer(helper, g -> g.zone() == 9, 160, "zone 9", (g, b) -> {
+            BlockState onder = tegels.staat(b.below());
+            return Zone9Haken.mag(b.getX() + 0.5, b.getZ() + 0.5) && Zone9Haken.vloer(g.soort(), onder)
+                    && nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken.sprookje(b.getX() + 0.5, b.getZ() + 0.5, 0) == null;
         });
         helper.succeed();
     }

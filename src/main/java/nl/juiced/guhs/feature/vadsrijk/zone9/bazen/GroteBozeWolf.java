@@ -159,6 +159,12 @@ public class GroteBozeWolf extends Z9Baas {
         return new double[] {0.5, 0.2};
     }
 
+    /** z9-leven: his music per phase (GeluidPlan.alias): sneaking, knitting as granny, the last phase. */
+    @Override
+    public net.minecraft.resources.Identifier muziek() {
+        return nl.juiced.guhs.Guhs.id("vr.z9baas.muziek.wolf" + (fase() > 1 ? "_" + Math.min(3, fase()) : ""));
+    }
+
     /** A phase is never skipped: he passes each threshold once. */
     @Override
     protected double vadsVloer() {

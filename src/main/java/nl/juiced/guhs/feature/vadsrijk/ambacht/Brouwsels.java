@@ -72,6 +72,8 @@ public final class Brouwsels {
         d("topelixer", 7, 1700, 220, true);
         // Het Piep Paradijs: the numbers of the stoom-vadsdrank
         d("bloesemthee", 7, 3400, 0, false);
+        // z9-leven: the numbers of the stoom-energiedrank (it is always six o'clock)
+        d("zesuurthee", 7, 0, 400, false);
     }
 
     private Brouwsels() {

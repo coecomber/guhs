@@ -342,7 +342,7 @@ public final class AmbachtPlekken {
             case 6 -> nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.plek(id);   // 1.10.4: T6 (Zone6Haken)
             case 7 -> nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.plek(id);   // Z7-ambacht: T7 (Zone7Haken)
             case 8 -> Zone8Haken.plek(id);   // z8: T6/T7 (its own anchors, then Z8WereldPlekken)
-            case 9 -> nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken.plek(id);   // z9: T6/T7 (Zone9Haken)
+            case 9 -> Zone9Haken.plek(id);   // z9: T6/T7 (its own anchors, then Z9WereldPlekken)
             default -> null;
         };
     }

@@ -141,6 +141,10 @@ public final class Recepten {
         for (String d : nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8LevenRegistry.SIER) {
             POST.put("z8_" + d, () -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8LevenRegistry.sier(d));
         }
+        // z9-leven: the deco of Het Opengeslagen Boek (zone9/spullen/Z9Sier; ThuisWaren lets it home)
+        for (String d : nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.RECEPTEN) {
+            POST.put("z9_" + d, () -> nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.stapel(d, 1));
+        }
         WAREN.put("snelpootjesdrankje", () -> new ItemStack(EcoSpul.SNELPOOTJESDRANKJE.get()));   // 1.10.4: no longer in the shops
         WAREN.put("vahoegdrankje", () -> new ItemStack(EcoSpul.VAHOEGDRANKJE.get()));
 
@@ -268,6 +272,11 @@ public final class Recepten {
         r("post_z8_wapenrek", Ambacht.SMEDEN, 69, 7, "post:z8_wapenrek", 1, i(6, "stoomeikhout"), i(2, "smeerhars"));
         r("post_z8_molshoop", Ambacht.SMEDEN, 71, 7, "post:z8_molshoop", 1, i(3, "poetskatoen"), i(3, "dakmunt"), i(1, "stoomeikhout"));
         r("post_z8_harnasje", Ambacht.SMEDEN, 75, 7, "post:z8_harnasje", 1, i(8, "vadskoper"), i(2, "smeerhars"), i(1, "gloeibrons"));
+        // z9-leven: the deco of Het Opengeslagen Boek (Boekbinder Garen's work)
+        r("post_z9_leeslint", Ambacht.SMEDEN, 62, 7, "post:z9_leeslint", 1, i(4, "poetskatoen"), i(2, "zijdedraad"));
+        r("post_z9_boekensteun", Ambacht.SMEDEN, 66, 7, "post:z9_boekensteun", 1, i(4, "stoomeikhout"), i(3, "vadskoper"));
+        r("post_z9_kaftgordijn", Ambacht.SMEDEN, 70, 7, "post:z9_kaftgordijn", 1, i(6, "poetskatoen"), i(1, "smeerhars"));
+        r("post_z9_inktpotlamp", Ambacht.SMEDEN, 77, 7, "post:z9_inktpotlamp", 1, i(3, "vadskoper"), i(1, "gloeibrons"), i(1, "gloeipaling"));
         r("post_sterrencape", Ambacht.SMEDEN, 80, 7, "post:sterrencape", 1, i(4, "gloeibrons"), i(6, "poetskatoen"), i(4, "glinstergruis"), i(2, "vonkenbloem"));
 
         // ---- U-AMBACHT2: T4 (zone 4, De Lampionkust) and T5 (zone 5, Hoogvads) Koken ------------------------------------------------
@@ -307,6 +316,10 @@ public final class Recepten {
         r("vonkenthee", Ambacht.KOKEN, 70, 7, "drank:vonkenthee", 2, i(1, "vonkenbloem"), i(1, HONING7));
         r("vonkbloemsalade", Ambacht.KOKEN, 72, 7, "eten:vonkbloemsalade", 2, i(1, "vonkenbloem"), i(2, "dakmunt"));
         r("koperlimonade", Ambacht.KOKEN, 74, 7, "drank:koperlimonade", 2, i(1, "vonkenbloem"), i(2, "dakmunt"));
+        // z9-leven: the kitchen of De Boekenlegger (Waardin Leeslamp): never stronger than the T7 row
+        r("neuzensoep", Ambacht.KOKEN, 63, 7, "eten:neuzensoep", 2, i(3, "dakmunt"), i(1, "koperbaars"), i(1, VIS7));
+        r("zesuurthee", Ambacht.KOKEN, 67, 7, "drank:zesuurthee", 2, i(2, "dakmunt"), i(1, HONING7));
+        r("honderdjaarpannenkoek", Ambacht.KOKEN, 75, 7, "eten:honderdjaarpannenkoek", 2, i(2, HONING7), i(2, "dakmunt"), i(1, "vonkenbloem"));
         r("ketelkarper", Ambacht.KOKEN, 76, 7, "eten:ketelkarper", 2, i(1, "tandwielkarper"), i(1, "dakmunt"), i(1, "ketelhout"));
         r("vonkenfeestmaal", Ambacht.KOKEN, 78, 7, "eten:vonkenfeestmaal", 1, i(1, "tandwielkarper"), i(2, "vonkenbloem"), i(2, HONING7), i(1, "dakmunt"));
         r("topelixer", Ambacht.KOKEN, 80, 7, "drank:topelixer", 2, i(1, "vonkenbloem"), i(1, "koninginnengelei"), i(2, HONING7));

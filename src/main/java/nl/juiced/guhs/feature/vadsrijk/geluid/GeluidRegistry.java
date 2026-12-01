@@ -92,9 +92,11 @@ public final class GeluidRegistry {
         geluid("vr.z7raid.muziek.wachtzaal");
         // z8-leven: Ridder Brie out of tune, the raid's gallop (stop 1) and the finale film (zone8.leven.client plays the last two)
         geluid(GeluidPlan.baasId(GeluidPlan.BRIE_VALS));
+        geluid(GeluidPlan.baasId(GeluidPlan.WOLF_OMA));   // z9-leven
         geluid("vr.z8raid.muziek.achtervolging");
         geluid("vr.z8leven.film.finale");
         geluid("vr.z8leven.juich");
+        geluid("vr.z9leven.blad");   // z9-leven: a page that rustles (the reader of De Boekenlegger, the paper birds)
     }
 
     private GeluidRegistry() {

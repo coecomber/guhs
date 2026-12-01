@@ -44,6 +44,7 @@ public final class Geroezemoes {
     private static Map<String, Float> met(Map<String, Float> m) {
         Map<String, Float> alle = new java.util.HashMap<>(m);
         alle.putAll(Map.of("z8_veld", 0.75f, "z8_beer", 0.64f, "z8_driesprong", 0.56f, "z8_zwaan", 0.4f, "z8_das", 0.28f, "z8_hert", 0.2f));
+        alle.put("z9_boekenlegger", 0.46f);   // z9-leven
         return Map.copyOf(alle);
     }
 
@@ -75,6 +76,7 @@ public final class Geroezemoes {
             case "z3_honingtak" -> "honingtak";
             case "z6_rozenkloof" -> "rozenkloof";
             case "z7_vadswatt" -> "vadswatt";   // Z7-ambacht
+            case "z9_boekenlegger" -> gebied;   // z9-leven
             default -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.muziekStad(gebied);   // z8-leven
         };
     }
