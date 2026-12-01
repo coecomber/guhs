@@ -30,6 +30,8 @@ except ImportError:
     from features import vadsrijk_z3_wezens as z3
     from features.vadsrijk_economie import zwaard, boog, staf
 
+from vadsrijk import geckodraai
+
 kf, anim, anim_bestand = vw.kf, vw.anim, vw.anim_bestand
 samen, adem, een = z2.samen, z2.adem, z2.een
 SUB = "vadsrijk/z8raid"
@@ -186,9 +188,13 @@ TEXTUREN = [m for m in MODELLEN if m != "ridder"] + ["ridder_hert", "ridder_zwaa
 PROEF = {"brie": ["brie", "brie_masker"], "wiel": ["wiel", "wiel_geel"], "hendel": ["hendel", "hendel_wandel"], "sprong": ["zwaan", "kabelpaal", "bram"], "decor": ["decor_guh"]}
 
 
-def botten(model):
+def rust(model):
     with open(os.path.join(BRON, model + ".geo.json"), encoding="utf-8") as f:
-        return {b["name"] for b in json.load(f)["minecraft:geometry"][0]["bones"]}
+        return json.load(f)["minecraft:geometry"][0]["bones"]
+
+
+def botten(model):
+    return {b["name"] for b in rust(model)}
 
 
 def assets(a, w=vw._schrijf_json):
@@ -223,6 +229,7 @@ def assets(a, w=vw._schrijf_json):
                     assert b in bb, f"{mid}: anim {naam} moves unknown bone {b} of {model}"
         for v in VFX if baas else []:
             assert v in an, f"{mid}: no {v}"
+        an = geckodraai.anims(an, rust(PROEF.get(mid, [mid])[0]))
         with open(os.path.join(ani, "vr_z8raid_" + mid + ".animation.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(anim_bestand(an), f, separators=(",", ":"))
             f.write("\n")

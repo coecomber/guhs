@@ -20,6 +20,9 @@ import numpy as np
 from PIL import Image
 
 HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HIER, ".."))
+import geckodraai  # noqa: E402  (concept models turn X*Y*Z, GeckoLib Z*Y*X: once, in schrijf())
+
 ASSETS = os.path.join(HIER, "..", "..", "..", "src", "main", "resources", "assets", "guhs")
 GEO = os.path.join(ASSETS, "geckolib", "models", "entity")
 TEX = os.path.join(ASSETS, "textures", "vadsrijk", "zone8", "bazen")
@@ -151,6 +154,7 @@ class Art:
             if cubes:
                 o["cubes"] = cubes
             geo.append(o)
+        geckodraai.geo({"bones": geo})
         os.makedirs(GEO, exist_ok=True)
         os.makedirs(TEX, exist_ok=True)
         with open(os.path.join(GEO, self.naam + ".geo.json"), "w", encoding="utf-8", newline="") as fh:
