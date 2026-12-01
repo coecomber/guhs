@@ -524,4 +524,6 @@ def alle():
     l += vadswatt.alle()
     import ridderrijk   # Z8-leven: zone 8, Het Ridderrijk (area + town themes, bosses with phases + fanfares, the raid's gallop, the finale film)
     l += ridderrijk.alle()
+    import boek   # Z9-leven: zone 9, Het Opengeslagen Boek (area + town themes, the wolf with three phases, 2 stingers)
+    l += boek.alle()
     return l

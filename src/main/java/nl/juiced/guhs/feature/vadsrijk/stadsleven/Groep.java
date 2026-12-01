@@ -21,7 +21,9 @@ abstract class Groep {
         DIERTJE(9, 34), WANDELAAR(2, 48), KAT(3, 44), EENDJES(1, 44), VOGEL(4, 36), MUZIKANT(1, 48), KAR(1, 56), PICKNICK(1, 48),
         TIKKERTJE(1, 48), TERRAS(2, 44), SPEELTUIN(1, 64),
         /** z8-leven (Het Ridderrijk): the crowd on the stands of the tournament field, the guards at a castle gate. */
-        PUBLIEK(3, 60), WACHT(1, 52);
+        PUBLIEK(3, 60), WACHT(1, 52),
+        /** z9-leven (De Boekenlegger): somebody reads aloud, a few guhs sit round and listen. */
+        VOORLEES(2, 44);
 
         final int max;
         final double zicht;

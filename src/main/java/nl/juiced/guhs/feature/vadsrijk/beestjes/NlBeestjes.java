@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm;
 import nl.juiced.guhs.feature.vadsrijk.stadsleven.BlubLook;
+import nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Leven;
 
 /**
  * Ronde 19 "meer leven in het niemandsland": cute peaceful little animals on the mainland OUTSIDE the zone boxes (Het Niemandsland,
@@ -39,10 +40,14 @@ import nl.juiced.guhs.feature.vadsrijk.stadsleven.BlubLook;
 public final class NlBeestjes {
     public static final int MAX = 32, PER_SPELER = 4, ZIEN = 64, WEG = 96, LEVEN = 20 * 60 * 6, AFSTAND = 22;
     static final String W = "vadsrijk/beestjes/";
+    /** z9-leven: the models of the book's animals (slice wezens9). */
+    static final String VOUWVOGEL = "vadsrijk/zone9/wezens/vouwvogel", WURM = "vadsrijk/zone9/wezens/huisdier_boekenwurmpje";
 
     public enum Soort {
         EENDJES(true, 3), VISJES(true, 3), OTTER(true, 1), KIKKERS(false, 2), KONIJNTJES(false, 3), VLINDERS(false, 3), GUHKUDDE(false, 2),
-        BLUBKUDDE(false, 1);
+        BLUBKUDDE(false, 1),
+        /** z9-leven (Het Opengeslagen Boek only, never picked at random elsewhere): little paper birds, cheese tits, bookworms. */
+        VOUWVOGELTJES(false, 0), KAASMEESJES(false, 0), WURMPJES(false, 0);
 
         /** Lives in the water (the others on land; the frogs on the bank). */
         public final boolean water;
@@ -120,9 +125,25 @@ public final class NlBeestjes {
         return VadsrijkZones.zoneVan(x, y, z) == null && "vl_niemandsland".equals(VastelandVorm.biome(Mth.floor(x), Mth.floor(z)));
     }
 
-    /** Where these animals live: the no-man's-land and (z8-leven) the hills, woods and fields of Het Ridderrijk. */
+    /** Where these animals live: the no-man's-land, (z8-leven) the hills, woods and fields of Het Ridderrijk and (z9-leven) the book. */
     public static boolean leefgebied(double x, double y, double z) {
-        return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z);
+        return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z) || Z9Leven.beestjes(x, y, z);
+    }
+
+    /** z9-leven: in the book only outside the tales' circles (the fixed spots may be inside); elsewhere everywhere animals live. */
+    private static boolean boek(double x, double z) {
+        return VadsrijkZones.zoneVan(x, 64, z) == VadsrijkZones.Zone.Z9;
+    }
+
+    /** z9-leven: is this kind asleep now (only in the book: day animals and night animals)? */
+    private static boolean slaapt(ServerLevel sl, Soort s, double x, double z) {
+        return boek(x, z) && !Z9Leven.wakker(s, nl.juiced.guhs.feature.vadsrijk.ritme.Rooster.nacht(sl));
+    }
+
+    /** z9-leven: a land animal of the book. */
+    private static Soort boekSoort(RandomSource r, boolean nacht) {
+        Soort[] keus = nacht ? new Soort[] {Soort.WURMPJES} : new Soort[] {Soort.VOUWVOGELTJES, Soort.VOUWVOGELTJES, Soort.KAASMEESJES, Soort.VLINDERS, Soort.KONIJNTJES};
+        return keus[r.nextInt(keus.length)];
     }
 
     /** On the open surface there (not in a cave below, not flying high above)? */
@@ -154,6 +175,10 @@ public final class NlBeestjes {
             return Double.NaN;
         }
         BlockState s = sl.getBlockState(onder);
+        if (s.getBlock() instanceof nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Blokken.Sprietplaat || s.is(nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Blokken.PAPIERGRAS_PLAAT.get())
+                && s.getCollisionShape(sl, onder).max(net.minecraft.core.Direction.Axis.Y) < 0.6) {
+            return y - 0.5;   // z9-leven: the half steps of the pages
+        }
         return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(BlockTags.LEAVES) == false && s.isSolidRender() ? y : Double.NaN;
     }
 
@@ -203,7 +228,7 @@ public final class NlBeestjes {
                 continue;
             }
             double best = afstand(spelers, g.thuis);
-            if (best > WEG || g.vast == null && nu - g.sinds > LEVEN && best > 32) {
+            if (best > WEG || g.vast == null && nu - g.sinds > LEVEN && best > 32 || best > 24 && slaapt(sl, g.soort, g.thuis.x, g.thuis.z)) {
                 ruim(g);
                 it.remove();
                 weg++;
@@ -214,7 +239,7 @@ public final class NlBeestjes {
                 continue;
             }
             for (NlPlekken.Plek v : NlPlekken.ALLE) {
-                if (v.pos().distToCenterSqr(p.position()) < ZIEN * ZIEN && GROEPEN.stream().noneMatch(g -> v.sleutel().equals(g.vast))) {
+                if (v.pos().distToCenterSqr(p.position()) < ZIEN * ZIEN && !slaapt(sl, v.soort(), v.pos().getX(), v.pos().getZ()) && GROEPEN.stream().noneMatch(g -> v.sleutel().equals(g.vast))) {
                     maak(sl, v.soort(), Vec3.atBottomCenterOf(v.pos()), v.sleutel(), sl.getRandom(), 14);
                 }
             }
@@ -241,11 +266,15 @@ public final class NlBeestjes {
             if (!sl.isLoaded(new BlockPos(x, 64, z)) || !leefgebied(x, p.getY(), z) || bezet(x, z)) {
                 continue;
             }
+            boolean boek = boek(x, z);
+            if (boek && !Z9Leven.wild(x, p.getY(), z)) {
+                continue;   // z9-leven: not inside a tale's circle
+            }
             Soort s;
             if (!Double.isNaN(waterTop(sl, x, z, 2))) {
                 s = kies(r, true);
             } else if (!Double.isNaN(land(sl, x, z))) {
-                s = oever(sl, x, z) && r.nextInt(3) == 0 ? Soort.KIKKERS : kies(r, false);
+                s = oever(sl, x, z) && r.nextInt(3) == 0 ? Soort.KIKKERS : boek ? boekSoort(r, nl.juiced.guhs.feature.vadsrijk.ritme.Rooster.nacht(sl)) : kies(r, false);
             } else {
                 continue;
             }
@@ -360,6 +389,23 @@ public final class NlBeestjes {
                             "knabbelvlindertje", "fly", 0.8f), r);
                 }
             }
+            case VOUWVOGELTJES -> {
+                for (int i = 0; i < 2 + r.nextInt(3); i++) {   // (the happy, folded-open colours: the grey ones are the mobs)
+                    lid(g, NlBeest.maak(sl, c.add(0, 2, 0), yaw, VOUWVOGEL + "_blij", "textures/" + VOUWVOGEL + "_blij.png", VOUWVOGEL, "loop", 0.3f + r.nextFloat() * 0.08f), r);
+                }
+            }
+            case KAASMEESJES -> {
+                for (int i = 0; i < 2 + r.nextInt(2); i++) {
+                    lid(g, NlBeest.maak(sl, c.add(r.nextDouble() * 2 - 1, 0, r.nextDouble() * 2 - 1), yaw, "kaasmeesje", "textures/entity/kaasmeesje.png", "kaasmeesje",
+                            "animation.kaasmeesje.idle", 0.8f), r);
+                }
+            }
+            case WURMPJES -> {
+                for (int i = 0; i < 1 + r.nextInt(2); i++) {
+                    lid(g, NlBeest.maak(sl, c.add(r.nextDouble() * 2 - 1, 0, r.nextDouble() * 2 - 1), yaw, WURM, "textures/vadsrijk/zone9/wezens/huisdier_boekenwurmpje.png", WURM,
+                            "idle", 0.6f), r);
+                }
+            }
             case GUHKUDDE -> {
                 String[] tint = {"", "_room", "_karamel", "_lavendel"};
                 for (int i = 0; i < 3 + r.nextInt(3); i++) {
@@ -409,6 +455,9 @@ public final class NlBeestjes {
             case OTTER -> otter(sl, g, r);
             case KIKKERS -> kikkers(sl, g, r);
             case VLINDERS -> vlinders(sl, g);
+            case VOUWVOGELTJES -> vouwvogeltjes(sl, g, r);
+            case KAASMEESJES -> loop(sl, g, r, 0.07, 5, "animation.kaasmeesje.hop", new String[] {"animation.kaasmeesje.idle", "animation.kaasmeesje.peck"}, 3);
+            case WURMPJES -> loop(sl, g, r, 0.03, 3, "hop", new String[] {"idle"}, 0);
             case KONIJNTJES -> loop(sl, g, r, 0.09, 6, "walk", new String[] {"idle", "eet", "zit", "binky"}, 3.5);
             case GUHKUDDE -> kudde(sl, g, r, 0.045, "walk", new String[] {"idle", "eet", "idle"});
             case BLUBKUDDE -> kudde(sl, g, r, 0.05, BlubLook.HOP, new String[] {BlubLook.IDLE, BlubLook.BLIJ, BlubLook.IDLE});
@@ -574,6 +623,19 @@ public final class NlBeestjes {
             double x = g.thuis.x + Math.cos(t) * 2.5 + Math.sin(t * 2.3) * 1.2, z = g.thuis.z + Math.sin(t * 1.3) * 2.5;
             double grond = sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
             l.b.zet(new Vec3(x, grond + 1.2 + Math.sin(t * 3) * 0.6, z));
+        }
+    }
+
+    /** z9-leven: little paper birds: wide slow circles above the page, now and then a rustle. */
+    static void vouwvogeltjes(ServerLevel sl, Groep g, RandomSource r) {
+        for (Lid l : g.leden) {
+            double t = g.t * 0.022 + l.fase, s = 4 + Math.sin(l.fase * 3) * 1.5;
+            double x = g.thuis.x + Math.cos(t) * s, z = g.thuis.z + Math.sin(t) * s * 0.8;
+            l.b.zet(new Vec3(x, g.thuis.y + 3.2 + Math.sin(t * 2.1) * 0.9, z));
+        }
+        if (g.t % 60 == 0 && r.nextInt(6) == 0) {
+            Vec3 v = g.leden.get(0).b.position();
+            sl.playSound(null, BlockPos.containing(v), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(nl.juiced.guhs.Guhs.id("vr.z9leven.blad")), SoundSource.NEUTRAL, 0.25f, 1.4f);
         }
     }
 

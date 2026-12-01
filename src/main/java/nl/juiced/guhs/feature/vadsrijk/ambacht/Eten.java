@@ -93,6 +93,9 @@ public final class Eten {
         // Het Piep Paradijs: no power, the numbers of an existing dish of the same tier with sweeter ingredients
         g("paradijstaartje", 6, Stats.van(Stat.HEALKRACHT, 9, Stat.WIJSHEID, 18, Stat.VADS, 400), 1, 0, 1, false);   // (the saffraanrijst)
         g("piepkaasfondue", 7, Stats.van(Stat.VERDEDIGING, 24, Stat.VADS, 400), 1, 0, 1, false);   // (the koperbaarssoep)
+        // z9-leven: the numbers of the koperbaarssoep and of the dakmuntsoep
+        g("neuzensoep", 7, Stats.van(Stat.VERDEDIGING, 24, Stat.VADS, 400), 1, 0, 1, false);
+        g("honderdjaarpannenkoek", 7, Stats.van(Stat.HEALKRACHT, 11, Stat.WIJSHEID, 22, Stat.VADS, 480), 1, 0, 1, false);
         g("vonkenfeestmaal", 7, Stats.van(Stat.VADS, 420, Stat.KRACHT, 15, Stat.BEHENDIGHEID, 15, Stat.WIJSHEID, 15), 1, 0, 1, true);
     }
 

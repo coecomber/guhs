@@ -135,6 +135,7 @@ public final class PlekWereld extends SavedData {
         // 1.10.14: a group inside a small closed room (the secret IJsgrot dome) only takes floor spots a player can walk to
         java.util.Set<Long> binnen = BINNEN.contains(g.id()) ? bereikbaar(l, anker, g.straal()) : null;
         boolean honing = HONING.contains(g.id());   // 1.10.19: the honey ponds are fished in honey
+        Regel regel = REGELS.get(g.id());   // z9-leven
         // 1.10.19: fishing positions may lie 2 blocks apart (only one node per spot stands at a time; shores are narrow strips)
         int afstand2 = g.zoek() == Zoek.WATER ? 4 : 9;
         for (int pass = 0; pass < 2 && gevonden.size() < nodig; pass++) {
@@ -143,7 +144,7 @@ public final class PlekWereld extends SavedData {
                 double hoek = r.nextDouble() * Math.PI * 2, afstand = 3 + r.nextDouble() * (g.straal() - 3);
                 int x = anker.getX() + (int) Math.round(Math.cos(hoek) * afstand), z = anker.getZ() + (int) Math.round(Math.sin(hoek) * afstand);
                 BlockPos p = kolom(l, x, z, anker, g.zoek(), streng, false, grot, binnen, honing);
-                if (p == null || teDichtbij(gevonden, p, afstand2)) {
+                if (p == null || teDichtbij(gevonden, p, afstand2) || regel != null && !regel.mag(l, p, p.subtract(anker))) {
                     continue;
                 }
                 if (g.zoek() == Zoek.BLOEM) {
@@ -184,7 +185,7 @@ public final class PlekWereld extends SavedData {
                         break;
                     }
                     BlockPos p = kolom(l, k[0], k[1], anker, g.zoek(), ronde.streng(), ronde.los(), grot, binnen, honing);
-                    if (p != null && !teDichtbij(gevonden, p, ronde.afstand2())) {
+                    if (p != null && !teDichtbij(gevonden, p, ronde.afstand2()) && (regel == null || regel.mag(l, p, p.subtract(anker)))) {
                         gevonden.add(p);
                     }
                 }
@@ -207,6 +208,14 @@ public final class PlekWereld extends SavedData {
         }
         return uit;
     }
+
+    /** z9-leven: a group's own say about a position: {@code naast} = the position seen from the anchor (the real map's, wherever it is scanned). */
+    public interface Regel {
+        boolean mag(Level l, BlockPos p, BlockPos naast);
+    }
+
+    /** z9-leven: group id -> its rule (Het Opengeslagen Boek: never on a letter or in a tale's circle). Other groups: none. */
+    public static final Map<String, Regel> REGELS = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** 1.10.22: one sweep over every column of the circle: its floor rule ({@code los}: wood without a trunk) and spacing. */
     record Ronde(boolean streng, boolean los, int afstand2) {
@@ -440,7 +449,7 @@ public final class PlekWereld extends SavedData {
             Blocks.CAMPFIRE, Blocks.FARMLAND, Blocks.GLASS, Blocks.TINTED_GLASS, Blocks.BOOKSHELF, Blocks.CRAFTING_TABLE);
 
     static boolean grond(BlockState s) {
-        return GROND.contains(s.getBlock());
+        return GROND.contains(s.getBlock()) || s.getBlock() == nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Blokken.PAPIERGRAS.get();   // z9: the pages' own grass
     }
 
     /**

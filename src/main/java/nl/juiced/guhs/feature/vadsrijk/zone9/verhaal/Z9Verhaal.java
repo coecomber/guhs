@@ -292,6 +292,7 @@ public final class Z9Verhaal {
         }
         if (id.equals("ezelsoor") && !Z9Stand.ezelsoor(p)) {
             Z9Stand.zetEzelsoor(p, true);
+            nl.juiced.guhs.feature.vadsrijk.geluid.GeluidRegistry.stinger(p, "ezelsoor");   // z9-leven: Het Slotlied, with its end
             GuhAdvancements.grant(p, "vr_z9_ezelsoor");
         }
         if (id.startsWith("slot_")) {
