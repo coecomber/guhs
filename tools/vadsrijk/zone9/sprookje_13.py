@@ -328,6 +328,7 @@ def bouw(W, x, y, z):
             V.zet(a, Y, c, ("wheat[age=7]", "carrots[age=7]", "beetroots[age=3]")[(a + 8) // 3 % 3])
     V.vul(-5, Y - 1, 14, -5, Y - 1, 18, "packed_mud")
     V.vul(-5, Y, 14, -5, Y, 18, None)
+    V.vul(4, Y, -18, 6, Y + 1, -18, "cobblestone", keep=True)
     G.bloemen(V, 90, 8, 28, ("dandelion", "oxeye_daisy", "orange_tulip", "fern", "brown_mushroom"), vrij=[(VX, VZ, 9), (-15, 3, 8)])
 
 

@@ -312,6 +312,7 @@ def bouw(W, x, y, z):
     for (a, c, s, h, r) in ((-30, -14, "oak", 8, 3.6), (28, -18, "birch", 8, 3.2), (-14, -28, "oak", 8, 3.6), (30, 12, "oak", 7, 3.2), (-30, 12, "birch", 7, 3)):
         if math.hypot(a, c) + r < STRAAL - 1:
             G.boom(V, a, c, s, h, r)
+    V.vul(-2, Y, 2, -2, Y + 1, 2, "moss_block", keep=True)            # (a pit between two roots)
     G.opruimen(V, STRAAL + 1)
     G.bloemen(V, 120, 8, 36, vrij=[(17.5, 21.5, 10), (1, 17, 7), (-15, 24, 5)])
 

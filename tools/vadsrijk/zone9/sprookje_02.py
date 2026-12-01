@@ -137,6 +137,7 @@ def hof(V):
     V.omw(-7.5, 2.5, Y, [3.2], plaat("smooth_sandstone"))
     V.omw(-7.5, 2.5, Y - 1, [2.2], "water[level=0]")
     V.omw(-7.5, 2.5, Y, [2.2], None)
+    V.vul(-8, Y, 5, -7, Y, 6, None)                                  # an edge without rim: you can swim out
     V.vul(-8, Y - 1, 2, -8, Y + 1, 2, "smooth_sandstone")
     V.zet(-8, Y + 2, 2, BLAD("flowering_azalea"))
     beweeg(V, "fontein", -8, Y + 2, 2, noot="slaapt; spuit in de scene doornguhsje")
@@ -264,6 +265,7 @@ def grotetoren(V):
     for k, (a, b) in enumerate(((Y, 71), (71, 78), (78, 84), (84, FK))):           # three turns (ring_trap draws at most one)
         g0, g1 = 235 + (a - Y) / (FK - Y) * 1065, 235 + (b - Y) / (FK - Y) * 1065
         N.ring_trap(V, x, z, 3.2, 5.2, a, b, g0, min(g1, g0 + 359.9), "stone_bricks", plaat("stone_brick"), vrij=4, dik=2)
+    V.vul(13, Y, -10, 13, Y + 1, -8, STEEN, keep=True)
     for k in range(6):
         g = 280 + k * 160
         yy = int(Y + (g - 235) / 1065 * (FK - Y)) + 2

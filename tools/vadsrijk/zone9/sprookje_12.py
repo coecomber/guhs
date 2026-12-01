@@ -74,8 +74,8 @@ def laars(V, c, h, r, leer, boord, zoom):
     # seam round the shaft, strap with a buckle
     V.omw(x, z, y0 + int(h * .30), [prof[int(h * .3)] + .5], ZOOL, hol=1.2)
     vol = list(range(1, len(V.pal) + 1))
-    V.vorm(x - r * 3, y0, z - r * 3, x + r * 3, y0 + r * 1.6, z + r * 3, lambda A_, Q, C: np.abs((A_ - x) * FX + (C - z) * FZ - r * 1.45) < .8, ZOOL, alleen=vol)
     gx, gz = lok(x, z, r * 1.45, -r * .2)
+    V.vorm(x - r * 3, y0, z - r * 3, x + r * 3, y0 + r * 1.6, z + r * 3, lambda A_, Q, C: (np.abs((A_ - x) * FX + (C - z) * FZ - r * 1.45) < .8) & (np.hypot(A_ - gx, C - gz) < r * 1.12), ZOOL, alleen=vol)
     for dx in range(-1, 2):
         for dz in range(-1, 2):
             if dx or dz:
@@ -143,10 +143,10 @@ def hoofdlaars(V):
     ri = lambda f: prof[min(f, top - 1) - y0] - 1.75
     N.ring_trap(V, x, z, 3.6, ri(F1 - 4), R0, F1, 200, 490, mt, pl, leuning="spruce_fence")
     N.ring_trap(V, x, z, 3.6, ri(F2 - 2), F1, F2, 215, 475, mt, pl, leuning="spruce_fence")
-    N.ring_trap(V, x, z, 3.6, 6.4, F2, F3, 130, 420, mt, pl, leuning="spruce_fence")
+    N.ring_trap(V, x, z, 3.2, 5.6, F2, F3, 90, 428, mt, pl, leuning="spruce_fence")
     N.gat_rand(V, x, z, 3.6, F1, 410, 480, "spruce_fence")
     N.gat_rand(V, x, z, 3.6, F2, 378, 465, "spruce_fence")
-    N.gat_rand(V, x, z, 3.6, F3, 323, 410, "spruce_fence")
+    N.gat_rand(V, x, z, 3.2, F3, 325, 415, "spruce_fence")
     # main door south-east side of the shaft, stairs up to the sole (2 steps)
     ox, oz, _, _ = deurpoort(V, c, r, 0, R0, 3, 4)
     dx = ox + 8
@@ -187,7 +187,7 @@ def hoed(V, x, z, y):
     prof = [7.2, 7.3, 7.2, 7.0, 6.9, 6.9, 7.1, 7.2]
     V.omw(x, z, y + 1, prof, kl)
     V.omw(x, z, y + 1, [7.8, 7.8], "gold_block", hol=1.2)
-    V.omw(x, z, y + 1, [p - 1.4 for p in prof[:7]], None)
+    V.omw(x, z, y + 1, [p - 1.1 for p in prof[:7]], None)
     V.omw(x, z, y + 8, [7.3], VLOER)
     V.omw(x, z, y + 9, [7.4], "dark_oak_fence", hol=1.0)
     # door of the crown to the south, window to the north
@@ -199,7 +199,7 @@ def hoed(V, x, z, y):
         V.vul(X + q, y + 4, Z - 7, X + q, y + 5, Z - 3, None) if False else None
     V.vul(X, y + 4, Z - 7, X, y + 5, Z - 6, "yellow_stained_glass")
     # outside stairs round the crown, from the brim to the top
-    N.ring_trap(V, x, z, 7.9, 10.2, y + 1, y + 9, 115, 345, "guhs:dakpan_lavendel", "guhs:dakpan_lavendel_plaat[type=bottom,waterlogged=false]", onder=y + 1, buiten="dark_oak_fence")
+    N.ring_trap(V, x, z, 6.9, 10.2, y + 1, y + 9, 115, 345, "guhs:dakpan_lavendel", "guhs:dakpan_lavendel_plaat[type=bottom,waterlogged=false]", onder=y + 1, buiten="dark_oak_fence")
     V.vorm(x - 11, y + 9, z - 11, x + 11, y + 11, z + 11, lambda A_, Q, C: (np.hypot(A_ - x, C - z) > 6.0) & (np.hypot(A_ - x, C - z) < 10.2) & (np.abs(np.degrees(np.arctan2(C - z, A_ - x)) % 360 - 348) < 9), None)
     V.vorm(x - 11, y + 8, z - 11, x + 11, y + 8, z + 11, lambda A_, Q, C: (np.hypot(A_ - x, C - z) > 6.0) & (np.hypot(A_ - x, C - z) < 10.3) & (np.abs(np.degrees(np.arctan2(C - z, A_ - x)) % 360 - 349) < 10), "dark_oak_planks")
     # feather: a curved quill with barbs of white wool, slabs and fences
@@ -506,6 +506,9 @@ def bouw(W, x, y, z):
     for (a, c, s, h, r) in ((12, -28, "oak", 8, 3.6), (-9, -28, "cherry", 7, 3.4), (28, -18, "birch", 7, 3)):
         if math.hypot(a, c) + r < STRAAL - 1:
             G.boom(V, a, c, s, h, r)
+    V.vul(11, Y, -10, 11, Y + 1, -10, ZOOL, keep=True)
+    for (a, c) in ((-16, -7), (-13, -9)):
+        V.vul(a, R0, c, a, R0 + 1, c, "spruce_planks", keep=True)
     G.bloemen(V, 110, 8, 32, vrij=[(18.5, 17.5, 11), (-14, 20, 13)])
 
 
