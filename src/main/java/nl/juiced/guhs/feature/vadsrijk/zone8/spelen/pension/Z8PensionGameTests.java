@@ -100,6 +100,31 @@ public class Z8PensionGameTests {
         return m;
     }
 
+    /** Every spot of the inn round m (the real world knows them too: one left out stays thousands of blocks away). */
+    private static void zetPlekken(Vec3 m) {
+        SpelPlekken.test("z8_pension", m.add(0, 0, 8));
+        SpelPlekken.test("z8_pension_erf", m.add(2, 0, 18));
+        SpelPlekken.test("z8_schubje", m.add(0, 0, -3));
+        int[][] s = {{-23, 33}, {-2, 34}, {23, 35}, {25, 8}};
+        for (int k = 0; k < s.length; k++) {
+            SpelPlekken.test("z8_snuffel_" + (k + 1), m.add(s[k][0], 0, s[k][1]));
+        }
+    }
+
+    /** The real spots: well inside the field of the game and on one level. */
+    @GuhTest(template = "empty", batch = B)
+    public static void echtePlekken(GameTestHelper helper) {
+        Vec3 m = Z8SpelKern.soort("pension").midden().get();
+        List<Vec3> l = new ArrayList<>(List.of(Pension.plek("z8_pension_erf", 2, 0, 18), Z8SpelKern.soort("pension").veilig().get()));
+        for (int k = 0; k < 4; k++) {
+            l.add(Pension.snuffel(k));
+        }
+        for (Vec3 v : l) {
+            helper.assertTrue(v.subtract(m).horizontalDistance() < Z8SpelKern.soort("pension").straal() - 12 && Math.abs(v.y - m.y) < 3, "spot " + v + " / " + m);
+        }
+        helper.succeed();
+    }
+
     /** One tick of the robot on the chore of now. */
     private static void robot(PensionPotje w, Deelnemer d, ServerPlayer p) {
         if (w.nu < 0 || w.nu >= w.klussen.size() || w.pauze > 0) {
@@ -150,7 +175,7 @@ public class Z8PensionGameTests {
     @GuhTest(template = "empty", batch = B, timeoutTicks = 600)
     public static void klusjes(GameTestHelper helper) {
         Vec3 m = plek(helper, true);
-        SpelPlekken.test("z8_pension", m.add(0, 0, 8));
+        zetPlekken(m);
         EnumSet<PensionPotje.Klus> gedaan = EnumSet.noneOf(PensionPotje.Klus.class);
         List<String> fout = new ArrayList<>();
         int[] meld = {0};
@@ -212,7 +237,7 @@ public class Z8PensionGameTests {
     @GuhTest(template = "empty", batch = B, timeoutTicks = 600)
     public static void nietsDoen(GameTestHelper helper) {
         Vec3 m = plek(helper, true);
-        SpelPlekken.test("z8_pension", m.add(0, 0, 8));
+        zetPlekken(m);
         try {
             ServerPlayer p = speler(helper, m);
             p.snapTo(m.x, m.y, m.z + 12);
@@ -223,7 +248,7 @@ public class Z8PensionGameTests {
             for (; t < w.duur() + 10 && Z8SpelKern.bezig(p); t++) {
                 w.stapVoorTest();
             }
-            helper.assertTrue(!Z8SpelKern.bezig(p) && Lintjes.aantal(p) == 0 && w.dingen() == 0, "over by itself after " + t);
+            helper.assertTrue(t > 400 && !Z8SpelKern.bezig(p) && Lintjes.aantal(p) == 0 && w.dingen() == 0, "over by itself after " + t);
         } finally {
             SpelPlekken.testWeg();
             plek(helper, false);
