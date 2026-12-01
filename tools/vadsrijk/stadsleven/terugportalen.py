@@ -57,13 +57,21 @@ STEDEN = {
     "rozenkloof": (6, "z6_rozenkloof", "terugportaal_rozenkloof", (3392, 69, -714)),
     "saffraanpoort": (6, "z6_saffraanpoort", "terugportaal_saffraanpoort", (3756, 71, -863)),
     "vadswatt": (7, "z7_vadswatt", "terugportaal_vadswatt", (3840, 64, -1868)),     # 1.11: the Centrale plein (zone7/bouw7 stamps it too)
+    "z8_driesprong": (8, "z8_driesprong", "terugportaal_driesprong", (5190, 68, -248)),      # zone 8 (zone8/maak8 stamps it too)
+    "z8_hertenburcht": (8, "z8_hertenburcht", "terugportaal_hertenburcht", (4754, 88, -582)),
+    "z8_zwanenburcht": (8, "z8_zwanenburcht", "terugportaal_zwanenburcht", (5542, 68, -677)),
+    "z8_berenburcht": (8, "z8_berenburcht", "terugportaal_berenburcht", (4850, 104, -82)),
+    "z8_dassenburcht": (8, "z8_dassenburcht", "terugportaal_dassenburcht", (5584, 76, -270)),
+    "z8_toernooiveld": (8, "z8_toernooiveld", "terugportaal_toernooiveld", (5024, 68, -398)),
 }
 # the kern area boxes (runtime dump "gebieden"): the portal must stand inside
 GEBIED = {
     "zwamzoet": (-160, -160, 160, 160), "knuffelkamp": (-512, 900, -256, 1150), "z2_kandijkom": (620, -1140, 788, -974), "z2_kandijkom_dok": (664, -973, 744, -856),
     "z3_honingtak": (1244, -736, 1564, -416), "z4_lampionhaven": (1780, -531, 1912, -409), "z5_hoogvads": (2526, -625, 2907, -415), "z5_luchthaven": (2578, -467, 2682, -345),
     "z6_rozenkloof": (3236, -800, 3500, -652), "z6_saffraanpoort": (3634, -950, 3890, -742),
-    "z7_vadswatt": (3604, -2182, 4096, -1680),
+    "z7_vadswatt": (3604, -2182, 4096, -1680), "z8_driesprong": (5135, -285, 5250, -205),
+    "z8_hertenburcht": (4650, -690, 4830, -510), "z8_zwanenburcht": (5470, -765, 5655, -560), "z8_berenburcht": (4745, -172, 4955, 62),
+    "z8_dassenburcht": (5555, -345, 5735, -195), "z8_toernooiveld": (4996, -498, 5370, -286),
 }
 STRAAT = ("klinker", "path", "gravel", "rail", "trap", "stairs", "slab")
 HARTJES = "guhs:tegel_hartjes"

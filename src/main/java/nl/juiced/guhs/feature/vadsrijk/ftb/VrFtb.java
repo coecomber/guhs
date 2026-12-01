@@ -29,7 +29,8 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  *   <li>{@code vr_ftb_raid}: the first clear of De Sterrendovende Toren (raid hook, or the raid's own "clear" flag).</li>
  *   <li>{@code vr_ftb_geheimen<N>}: every secret, lost knuffel and puzzle on the zone's Verkenningsboek page ({@link #GEHEIM_CATS}).</li>
  *   <li>{@code vr_ftb_raid7} (Z7-verhaal): the first clear of De Wijstoren (zone 7's raid, its "clear" flag).</li>
- *   <li>{@code vr_ftb_poort<N>} (N = 2..7): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
+ *   <li>{@code vr_ftb_raid8} (z8): the first clear of De Rijdende Burcht (zone 8's raid, its "clear" flag).</li>
+ *   <li>{@code vr_ftb_poort<N>} (N = 2..8): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
  *       Quests (hide_until_deps_complete), so they only appear once the zone is open.</li>
  * </ul>
  * Checked on every hand-in (NpcApi.QUEST_KLAAR), on the raid clear, at login and every {@link #INTERVAL} ticks (secrets, the gate,
@@ -109,8 +110,30 @@ public final class VrFtb {
         return true;
     }
 
-    /** The highest zone of the chapter (Z7-verhaal: 7 = Vadswatt). */
-    public static final int ZONES = 7;
+    /** z8: the first clear of zone 8's raid (its own "clear" flag, read by string: no compile dependency). */
+    public static boolean raid8Klaar(ServerPlayer p) {
+        return Spelers.data(p).extra("z8raid").getBooleanOr("clear", false);
+    }
+
+    /** z8: the Ridderrijk's two field bosses cheered up once (first-kill keys, by string). */
+    public static boolean z8Veldbazen(ServerPlayer p) {
+        return Spelers.data(p).gezien.contains("baaskill:guhs:vr_z8_baas_reus") && Spelers.data(p).gezien.contains("baaskill:guhs:vr_z8_baas_draak");
+    }
+
+    /** z8: the 5 pets of the Ridderrijk (wezens' ids; an id that is not in the tree is simply never owned). */
+    public static final java.util.List<String> Z8_HUISDIEREN = java.util.List.of("schildknaapje", "zwaankuiken", "berenwelpje", "hertenkalfje", "dassenjong");
+
+    public static boolean z8Huisdieren(ServerPlayer p) {
+        for (String h : Z8_HUISDIEREN) {
+            if (!nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.heeft(p, h)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** The highest zone of the chapter (z8: 8 = Het Ridderrijk). */
+    public static final int ZONES = 8;
 
     /** {found, total} of the secret categories of zone N's Verkenningsboek page ({0, 0} when that page is not there). */
     public static int[] geheimen(ServerPlayer p, int zone) {
@@ -160,6 +183,15 @@ public final class VrFtb {
         }
         if (z7Huisdieren(p)) {
             n += geef(p, "vr_ftb_z7_huisdieren");
+        }
+        if (raid8Klaar(p)) {
+            n += geef(p, "vr_ftb_raid8");
+        }
+        if (z8Veldbazen(p)) {
+            n += geef(p, "vr_ftb_z8_veldbazen");
+        }
+        if (z8Huisdieren(p)) {
+            n += geef(p, "vr_ftb_z8_huisdieren");
         }
         n += poorten(p);
         return n;
@@ -230,6 +262,9 @@ public final class VrFtb {
         l.add("vr_ftb_raid7");
         l.add("vr_ftb_z7_veldbazen");
         l.add("vr_ftb_z7_huisdieren");
+        l.add("vr_ftb_raid8");
+        l.add("vr_ftb_z8_veldbazen");
+        l.add("vr_ftb_z8_huisdieren");
         for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_geheimen" + z);
         }

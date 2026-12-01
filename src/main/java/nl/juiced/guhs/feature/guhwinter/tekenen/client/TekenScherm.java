@@ -42,7 +42,7 @@ import nl.juiced.guhs.feature.guhwinter.tekenen.TekenPixels;
 public class TekenScherm extends Screen {
     private static final Identifier CANVAS = Guhs.id("dynamic/guhwinter_teken_canvas");
     private static final Identifier WIEL = Guhs.id("dynamic/guhwinter_kleurwiel");
-    private static final int W = TekenPixels.W, WIEL_D = 80, WIEL_TEX = 160, UNDO_MAX = 40, RECENT_MAX = 8;
+    private static final int WIEL_D = 80, WIEL_TEX = 160, UNDO_MAX = 40, RECENT_MAX = 8;
     private static final int TOOLS_W = 52, KOL_W = 94, KOP = 22, VOET = 26;
 
     // colours of the screen
@@ -73,9 +73,10 @@ public class TekenScherm extends Screen {
     @Nullable
     private static DynamicTexture wiel;
 
-    private final int token;
-    private final Doel doel;
-    private final int[] px;
+    protected final int token;
+    /** The canvas is W x W pixels ({@link Doel#maat}: 64, a coat of arms 32). */
+    protected final int W;
+    protected final int[] px;
     private final int[] begin;
     @Nullable
     private DynamicTexture canvas;
@@ -104,11 +105,57 @@ public class TekenScherm extends Screen {
     private int schaal, cw, pw, ph, px0, py0, toolX, toolY, cx, cy, kolX, kolY;
 
     public TekenScherm(int token, Doel doel, @Nullable int[] bestaand) {
-        super(Component.translatable("guhwinter.tekenen.editor.titel." + doel.id()));
+        this(token, doel, bestaand, Component.translatable("guhwinter.tekenen.editor.titel." + doel.id()));
+    }
+
+    protected TekenScherm(int token, Doel doel, @Nullable int[] bestaand, Component titel) {
+        super(titel);
         this.token = token;
-        this.doel = doel;
-        this.px = bestaand == null ? TekenPixels.leeg() : bestaand.clone();
+        this.W = doel.maat();
+        this.px = bestaand == null ? new int[W * W] : bestaand.clone();
         this.begin = px.clone();
+    }
+
+    // ---- for another editor on the same canvas (zone8.wapen.client.WapenScherm) -------------------------------------------------------
+
+    /** Extra room on the right, beside the colours. */
+    protected int extraBreedte() {
+        return 0;
+    }
+
+    /** Draws that extra column (x, y = its top left corner); returns the tooltip of what the mouse is on. */
+    @Nullable
+    protected Component extra(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY) {
+        return null;
+    }
+
+    protected boolean klikExtra(double mx, double my, int x, int y) {
+        return false;
+    }
+
+    /** Drawn over the canvas (cx, cy = its corner, s = screen pixels per pixel). */
+    protected void overCanvas(GuiGraphicsExtractor g, int cx, int cy, int s) {
+    }
+
+    /** Is there anything to lose? */
+    protected boolean gewijzigd() {
+        return !Arrays.equals(px, begin);
+    }
+
+    /** The picture changed (it is uploaded to the canvas this frame). */
+    protected void pixelsVeranderd() {
+    }
+
+    protected void verstuur(byte[] pak) {
+        ClientPacketDistributor.sendToServer(new TekenPayloads.Opslaan(token, pak));
+    }
+
+    protected void verstuurAnnuleer() {
+        ClientPacketDistributor.sendToServer(new TekenPayloads.Annuleer(token));
+    }
+
+    private int extraX() {
+        return px0 + pw - extraBreedte() - 4;
     }
 
     static void vergeetWiel() {
@@ -124,9 +171,9 @@ public class TekenScherm extends Screen {
 
     @Override
     protected void init() {
-        schaal = Mth.clamp(Math.min((height - KOP - VOET - 22) / W, (width - 204) / W), 2, 6);
+        schaal = Mth.clamp(Math.min((height - KOP - VOET - 22) / W, (width - 204 - extraBreedte()) / W), 2, 384 / W);
         cw = W * schaal;
-        pw = cw + 204;
+        pw = cw + 204 + extraBreedte();
         ph = KOP + Math.max(cw + 22, 176) + VOET;   // + room for the frame and the little face below it
         px0 = (width - pw) / 2;
         py0 = Math.max(4, (height - ph) / 2);
@@ -184,7 +231,7 @@ public class TekenScherm extends Screen {
         if (bezig) {
             return;
         }
-        if (vraag == Vraag.GEEN && !Arrays.equals(px, begin)) {
+        if (vraag == Vraag.GEEN && gewijzigd()) {
             vraag = Vraag.WEG;
             rebuildWidgets();
             return;
@@ -199,7 +246,7 @@ public class TekenScherm extends Screen {
     @Override
     public void removed() {
         if (!opgeslagen && minecraft.getConnection() != null) {
-            ClientPacketDistributor.sendToServer(new TekenPayloads.Annuleer(token));
+            verstuurAnnuleer();
         }
         if (canvas != null) {
             minecraft.getTextureManager().release(CANVAS);
@@ -214,12 +261,12 @@ public class TekenScherm extends Screen {
         bezig = true;
         bezigTicks = 0;
         fout = null;
-        ClientPacketDistributor.sendToServer(new TekenPayloads.Opslaan(token, TekenPixels.pak(px)));
+        verstuur(TekenPixels.pak(px));
         rebuildWidgets();
     }
 
     /** The server's answer to Opslaan. */
-    void antwoord(int t, boolean ok, String sleutel) {
+    public void antwoord(int t, boolean ok, String sleutel) {
         if (t != token) {
             return;
         }
@@ -404,7 +451,7 @@ public class TekenScherm extends Screen {
         return Mth.clamp((int) Math.floor((my - cy) / schaal), 0, W - 1);
     }
 
-    private static boolean in(double mx, double my, int x, int y, int w, int h) {
+    protected static boolean in(double mx, double my, int x, int y, int w, int h) {
         return mx >= x && my >= y && mx < x + w && my < y + h;
     }
 
@@ -476,6 +523,10 @@ public class TekenScherm extends Screen {
                 klik();
                 return true;
             }
+        }
+        if (extraBreedte() > 0 && klikExtra(mx, my, extraX(), kolY)) {
+            klik();
+            return true;
         }
         return klikTool(mx, my);
     }
@@ -645,6 +696,7 @@ public class TekenScherm extends Screen {
             }
             canvas.upload();
             texVuil = false;
+            pixelsVeranderd();
         }
         paneel(g);
         lijst(g);
@@ -655,6 +707,7 @@ public class TekenScherm extends Screen {
                 g.fill(cx, cy + i * schaal, cx + cw, cy + i * schaal + 1, 0x18000000);
             }
         }
+        overCanvas(g, cx, cy, schaal);
         if (vraag == Vraag.GEEN && opCanvas(mouseX, mouseY)) {
             int m = tool == Gereedschap.EMMER || tool == Gereedschap.PIPET ? 1 : maat;
             int x = pixX(mouseX) - (m - 1) / 2, y = pixY(mouseY) - (m - 1) / 2;
@@ -663,6 +716,10 @@ public class TekenScherm extends Screen {
         }
         Component hover = gereedschap(g, mouseX, mouseY);
         kleuren(g, mouseX, mouseY);
+        Component hoverExtra = extraBreedte() > 0 ? extra(g, extraX(), kolY, mouseX, mouseY) : null;
+        if (hoverExtra != null) {
+            hover = hoverExtra;
+        }
         voet(g);
         if (vraag != Vraag.GEEN) {
             g.nextStratum();
@@ -772,7 +829,7 @@ public class TekenScherm extends Screen {
         return tip;
     }
 
-    private void tegel(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean aan, boolean over) {
+    protected void tegel(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean aan, boolean over) {
         g.fill(x, y, x + w, y + h, aan ? ROZE_DONKER : over ? ROZE : 0xFFE9C9D6);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, aan ? ROZE_LICHT : over ? 0xFFFFF0F6 : 0xFFFFFFFF);
     }

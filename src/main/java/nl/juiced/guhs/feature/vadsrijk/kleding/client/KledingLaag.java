@@ -30,9 +30,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
 import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.client.GuhRenderer;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.Z8Wapens;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.client.WapenCache;
 
 /**
  * T-KLEDING: what the wardrobe changes on a player model.
@@ -86,7 +89,8 @@ public class KledingLaag extends RenderLayer<AvatarRenderState, PlayerModel> {
     static void extract(Player player, AvatarRenderState state) {
         UUID u = player.getUUID();
         CompoundTag uit = KledingCache.uiterlijk(u);
-        if (uit.isEmpty() || player.isInvisible()) {
+        boolean tekent = WapenCache.tekent(u);   // z8-wapen: the editor's preview wears the cloak being drawn
+        if (uit.isEmpty() && !tekent || player.isInvisible()) {
             return;
         }
         // transmog (Vadsrijk gear only)
@@ -101,9 +105,10 @@ public class KledingLaag extends RenderLayer<AvatarRenderState, PlayerModel> {
         if (vleugel != null && state.chestEquipment.has(DataComponents.GLIDER)) {
             vleugel = null;   // Y-COSMETICA: a real elytra on (survival): no cosmetic wings through it
         }
-        Cosmetica.Ding kaap = KledingCache.kaap(u);
+        Cosmetica.Ding kaap = tekent ? Z8Wapens.KAAP : KledingCache.kaap(u);
         if (kaap != null) {
-            Identifier tex = Guhs.id("textures/vadsrijk/kleding/kaap_" + kaap.naam() + ".png");
+            Identifier tex = kaap != Z8Wapens.KAAP ? Guhs.id("textures/vadsrijk/kleding/kaap_" + kaap.naam() + ".png")
+                    : WapenCache.kaap(u, Minecraft.getInstance().gameRenderer.getMainCamera().position().distanceToSqr(player.position()) > GuhRenderer.VER_SQ);
             PlayerSkin s = state.skin;
             state.skin = new PlayerSkin(s.body(), new ClientAsset.ResourceTexture(Guhs.id("vadsrijk/kleding/kaap_" + kaap.naam()), tex), s.elytra(),
                     s.model(), s.secure());
@@ -112,6 +117,9 @@ public class KledingLaag extends RenderLayer<AvatarRenderState, PlayerModel> {
             state.showCape = false;   // (wings on the back: no cape under them)
         }
         Cosmetica.Ding hoofd = Cosmetica.van(uit.getStringOr("hoofd", ""));
+        if (tekent) {
+            vleugel = null;
+        }
         if (vleugel == null && hoofd == null) {
             return;
         }

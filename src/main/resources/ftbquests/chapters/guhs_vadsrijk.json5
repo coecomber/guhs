@@ -3,7 +3,7 @@
   default_quest_shape: "circle",
   filename: "guhs_vadsrijk",
   group: "475548DB0F6F37EB",
-  guhs_chapter_version: 68,
+  guhs_chapter_version: 69,
   icon: {
     components: {
       "ftbquests:icon": "guhs:textures/ftbquests/icon_guhs_vadsrijk.png",
@@ -453,6 +453,27 @@
       size: 0.75,
     },
     {
+      id: "4755482AC415BB2D",
+      icon: {
+        id: "minecraft:filled_map",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_poort8",
+          id: "4755487F169F4653",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 20.5,
+      y: 8.0625,
+      shape: "diamond",
+      hide_dependency_lines: true,
+      invisible: true,
+      size: 0.75,
+    },
+    {
       id: "475548E2FE540C4D",
       icon: {
         id: "guhs:vadsrijk_trofee_zone1",
@@ -673,6 +694,38 @@
       hide_until_deps_complete: true,
     },
     {
+      id: "4755487B9E043D61",
+      icon: {
+        id: "guhs:vadsrijk_trofee_zone8",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_zone8",
+          id: "4755488347026892",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755481AD0AEFFBA",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_zone8",
+          },
+        },
+      ],
+      x: 9.0,
+      y: 13.525,
+      dependencies: [
+        "4755482AC415BB2D",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
       id: "475548C298F61A92",
       icon: {
         id: "guhs:vadsrijk_trofee_raid",
@@ -695,7 +748,7 @@
           },
         },
       ],
-      x: 9.0,
+      x: 7.5,
       y: 13.525,
       dependencies: [
         "4755486CD97DA562",
@@ -727,7 +780,7 @@
           },
         },
       ],
-      x: 7.5,
+      x: 6.0,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
@@ -750,7 +803,7 @@
         },
       ],
       rewards: [],
-      x: 6.0,
+      x: 4.5,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
@@ -773,7 +826,7 @@
         },
       ],
       rewards: [],
-      x: 4.5,
+      x: 3.0,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
@@ -797,10 +850,87 @@
         },
       ],
       rewards: [],
-      x: 3.0,
+      x: 1.5,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548D65BC28B11",
+      icon: {
+        id: "guhs:vadsrijk_trofee_raid8",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_raid8",
+          id: "4755481849D564FD",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548850B9E20B1",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_raid8",
+          },
+        },
+      ],
+      x: 0.0,
+      y: 13.525,
+      dependencies: [
+        "4755487B9E043D61",
+      ],
+      hide_dependency_lines: true,
+      shape: "gear",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548782B93B07B",
+      icon: {
+        id: "minecraft:iron_block",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_z8_veldbazen",
+          id: "475548FC5BA5BAFE",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 0.0,
+      y: 15.025,
+      dependencies: [
+        "4755482AC415BB2D",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "47554888D9489987",
+      icon: {
+        id: "minecraft:lead",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_z8_huisdieren",
+          id: "47554857FB47B084",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 1.5,
+      y: 15.025,
+      dependencies: [
+        "4755482AC415BB2D",
       ],
       hide_dependency_lines: true,
       hide_until_deps_complete: true,
@@ -1014,6 +1144,37 @@
       y: 12.025,
       dependencies: [
         "475548C63982C5F9",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548BC731257D8",
+      icon: {
+        id: "guhs:vadsrijk_trofee_geheim8",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_geheimen8",
+          id: "475548FBF1200042",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755489FAAEA6F06",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_geheim8",
+          },
+        },
+      ],
+      x: 20.5,
+      y: 13.525,
+      dependencies: [
+        "4755482AC415BB2D",
       ],
       hide_dependency_lines: true,
       hide_until_deps_complete: true,

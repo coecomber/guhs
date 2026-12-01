@@ -57,7 +57,11 @@ public final class Garderobe {
 
     /** Is this row listed? What you have: always. A locked piece: only when its zone is open (gate {@code poort}). */
     public static boolean zichtbaar(Cosmetica.Ding d, boolean heb, int poort) {
-        return heb || zone(d) <= poort;
+        int z = zone(d);
+        if (poort >= VERBORGEN) {   // z8-wapen: found the hidden place AND zone (poort - VERBORGEN) is the last open one
+            return heb || z == VERBORGEN || z <= poort - VERBORGEN;
+        }
+        return heb || z <= poort;
     }
 
     /** The open zone for the list (the plain gate: ops and creative get no spoilers either). */
@@ -71,7 +75,7 @@ public final class Garderobe {
 
     /** The gate for this player: whoever found the hidden Paradijs sees its pieces too (the flag of piep.leven.PpGebied). */
     public static int poort(net.minecraft.server.level.ServerPlayer p) {
-        return nl.juiced.guhs.feature.vadsrijk.npc.Questlog.vlag(p, "pp_gevonden") ? VERBORGEN : poort();
+        return nl.juiced.guhs.feature.vadsrijk.npc.Questlog.vlag(p, "pp_gevonden") ? VERBORGEN + poort() : poort();
     }
 
     /** {@code /guhs garderobe}: your wardrobe, anywhere (no permission). */

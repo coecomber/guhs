@@ -37,7 +37,8 @@ import tegellezer as TL  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HIER, "..", ".."))
 TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
 JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
-ZONES = {"1": (-11, -11, 11, 18),   # X-Z1GROND: the zone-1 map grid only (wereld/kaart.py TX/TZ; was -20,-16,15,20 = zone 2 too)
+ZONES = {"8": (71, -13, 90, 1),   # z8-wereld VERZOEK
+         "1": (-11, -11, 11, 18),   # X-Z1GROND: the zone-1 map grid only (wereld/kaart.py TX/TZ; was -20,-16,15,20 = zone 2 too)
           "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5),
          "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -39, 69, -26)}   # zone 7: Vadswatt
 MAX_GAT = 6

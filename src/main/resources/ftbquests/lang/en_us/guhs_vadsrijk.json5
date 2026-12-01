@@ -90,6 +90,11 @@
   "quest.475548C63982C5F9.quest_desc": [
     "De Knuffelorde vliegt nu ook naar &dVadswatt&r. De quests van zone 7 staan nu in dit hoofdstuk.",
   ],
+  "task.4755487F169F4653.title": "Zone 8 is open",
+  "quest.4755482AC415BB2D.title": "Zone 8 is open!",
+  "quest.4755482AC415BB2D.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dHet Ridderrijk&r. De quests van zone 8 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 completed",
   "quest.475548E2FE540C4D.title": "Zone 1 Completed",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -139,6 +144,13 @@
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
+  "task.4755488347026892.title": "Zone 8 uitgespeeld",
+  "quest.4755487B9E043D61.title": "Zone 8 uitgespeeld",
+  "quest.4755487B9E043D61.quest_desc": [
+    "Speel het verhaal van &dHet Ridderrijk&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
   "task.4755487987156EB0.title": "The Tower defeated",
   "quest.475548C298F61A92.title": "The Stardousing Tower Defeated",
   "quest.475548C298F61A92.quest_desc": [
@@ -167,6 +179,23 @@
   "quest.4755482B734C1A2E.title": "Het Tandwielslakje thuis",
   "quest.4755482B734C1A2E.quest_desc": [
     "Heb je het Tandwielslakje (de eerste Stoomwals-overwinning)? Dan ligt er thuis een &dOpwindsleuteltje&r in je inventaris. Zet het slakje met een rechtsklik op of naast je akker: gewassen in de buurt groeien iets sneller.",
+  ],
+  "task.4755481849D564FD.title": "De Burcht verslagen",
+  "quest.475548D65BC28B11.title": "De Rijdende Burcht verslagen",
+  "quest.475548D65BC28B11.quest_desc": [
+    "Rijd met je groep (of heel dapper alleen) achter &dDe Rijdende Burcht&r aan, de raid van zone 8, en vrolijk iedereen aan boord op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548FC5BA5BAFE.title": "Beide veldbazen van het Ridderrijk",
+  "quest.475548782B93B07B.title": "Het Ridderrijk: de veldbazen",
+  "quest.475548782B93B07B.quest_desc": [
+    "Vrolijk &dDe Roestige Reus&r op (op de kale heuvel, ga maar op zijn voet zitten) en &dde draak met heimwee&r (bij het drakenpension). Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.47554857FB47B084.title": "Vijf huisdieren van het Ridderrijk",
+  "quest.47554888D9489987.title": "Het Ridderrijk: alle huisdieren",
+  "quest.47554888D9489987.quest_desc": [
+    "Verzamel de vijf huisdieren van het Ridderrijk: het Schildknaapje, het Zwaankuiken, het Berenwelpje, het Hertenkalfje en het Dassenjong. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
   ],
   "task.4755489DA6B6D04B.title": "Little secrets of zone 1",
   "quest.475548B8A404DCB1.title": "Every Little Secret of Zone 1",
@@ -214,6 +243,13 @@
   "quest.475548D5EB951FEC.title": "Alle geheimpjes van zone 7",
   "quest.475548D5EB951FEC.quest_desc": [
     "Vind in &dVadswatt&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548FBF1200042.title": "Geheimpjes van zone 8",
+  "quest.475548BC731257D8.title": "Alle geheimpjes van zone 8",
+  "quest.475548BC731257D8.quest_desc": [
+    "Vind in &dHet Ridderrijk&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],

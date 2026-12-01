@@ -165,7 +165,8 @@ public class VadsrijkYCosmeticaGameTests {
         helper.assertTrue(Garderobe.zichtbaar(Cosmetica.KRISTAL, true, 1), "an owned piece always shows");
         for (Cosmetica.Ding d : Cosmetica.alle()) {
             helper.assertTrue(d.zone() == Garderobe.VERBORGEN ? !Garderobe.zichtbaar(d, false, 7) && Garderobe.zichtbaar(d, false, Garderobe.VERBORGEN)
-                    : Garderobe.zichtbaar(d, false, 6), "gate 6: everything listed, a hidden place's pieces only once found (" + d.id() + ")");
+                    : Garderobe.zichtbaar(d, false, Math.max(6, d.zone())) && (d.zone() <= 7 || !Garderobe.zichtbaar(d, false, Garderobe.VERBORGEN + 7)),
+                    "gate 6: everything of zones 1 to 6 listed, a later zone's with its own gate, a hidden place's pieces only once found (" + d.id() + ")");
             if (d.soort() == Cosmetica.Soort.VLEUGEL && d.zone() == 6) {
                 helper.assertTrue(!Garderobe.zichtbaar(d, false, 1), "the raid wings stay hidden at gate 1");
             }

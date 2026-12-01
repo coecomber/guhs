@@ -111,6 +111,12 @@ public final class AltijdBonus {
         zet("roetkatje", Soort.DROP, 0.03);
         zet("kanaaleend", Soort.ZWEM, 0.08);
         stat("schoorsteenrat", Stat.KRITIEK, 1.5);
+        // zone 8 (z8-wezens; texts in vadsrijk_z8wezens.py)
+        stat("schildknaapje", Stat.VERDEDIGING, 6);
+        zet("zwaankuiken", Soort.ZWEM, 0.08);
+        stat("berenwelpje", Stat.VADS, 50);
+        zet("hertenkalfje", Soort.NACHT, 1);
+        zet("dassenjong", Soort.DROP, 0.03);
         // Het Piep Paradijs (piep-wezens): small support bonuses; the fairy also lights a little outside at night, Plonsje holds your breath
         stat("pp_eenhoorntje", Stat.HEALKRACHT, 2);
         stat("pp_draakje", Stat.ELEMENTWEERSTAND, 3);

@@ -22,6 +22,9 @@ import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Garderobe;
 import nl.juiced.guhs.feature.vadsrijk.kleding.KledingPayloads;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.Z8WapenPayloads;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.Z8Wapens;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.client.WapenCache;
 
 /**
  * T-KLEDING: the Kledingkast screen (the pink economie style). Left: you, turning with the mouse, wearing your choices at once
@@ -203,6 +206,13 @@ public class KledingScherm extends EcoScherm {
                         l.add(dingRij(d, heb, d.id().equals(gekozen)));
                     }
                 }
+                if (tab.equals("rug") && heeft.contains(Z8Wapens.KAAP.id())) {   // z8-wapen: draw your arms again, the arm shield on or off
+                    boolean aan = mc().player != null && WapenCache.armschild(mc().player.getUUID());
+                    l.add(knopRij(Component.translatable(Z8Wapens.K + "kast.teken"), Component.translatable(Z8Wapens.K + "kast.teken.knop"),
+                            () -> ClientPacketDistributor.sendToServer(new Z8WapenPayloads.Doe("teken"))));
+                    l.add(knopRij(Component.translatable(Z8Wapens.K + "kast.armschild"), Component.translatable(Z8Wapens.K + (aan ? "kast.aan" : "kast.uit")),
+                            () -> ClientPacketDistributor.sendToServer(new Z8WapenPayloads.Doe(aan ? "uit" : "aan"))));
+                }
                 if (verstopt) {
                     l.addAll(tekst(Component.translatable("vadsrijk.kleding.garderobe.meer").withStyle(ChatFormatting.ITALIC)));
                 }
@@ -229,6 +239,19 @@ public class KledingScherm extends EcoScherm {
             } else {
                 knop(g, mx, my, x + bw - 40, y + 1, 38, RIJ - 3, Component.translatable("vadsrijk.kleding.kies"), true, kies);
             }
+        };
+    }
+
+    private static Minecraft mc() {
+        return Minecraft.getInstance();
+    }
+
+    /** A row with one button. */
+    private Rij knopRij(Component naam, Component knop, Runnable doe) {
+        return (g, mx, my, x, y, bw, even) -> {
+            g.fill(x, y, x + bw, y + RIJ - 1, even ? RIJ_A : RIJ_B);
+            g.text(font, naam, x + 4, y + 3, TEKST, false);
+            knop(g, mx, my, x + bw - 46, y + 1, 44, RIJ - 3, knop, true, doe);
         };
     }
 
