@@ -666,6 +666,8 @@ def bovenstad(W):
     for dx_ in (-8, 8):
         tx = POORT[0] + dx_ + (.0)
         N.torenkamer(W, tx, -158, 3.9, y0, 4, (0 if dx_ < 0 else 180,), PLANK, 2, 3, "wacht", dx_ + 20, 3)
+    F.poort(W, POORT[0] + .5, -157.5, y0, 90, 7, 8, 14)                    # (the rooms' wide floors may not stick into the passage)
+    W.vul(CX - 1, y0 + 5, -160, CX + 5, y0 + 8, -160, "guhs:vw_valhek[axis=x]", keep=True)
     # wall-walk rooms through every tower
     seg = lambda i: math.degrees(math.atan2(BOVEN[i + 1][1] - BOVEN[i][1], BOVEN[i + 1][0] - BOVEN[i][0]))
     for i, (px, pz) in enumerate(BOVEN):
