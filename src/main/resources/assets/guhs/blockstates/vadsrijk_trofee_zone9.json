@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vadsrijk_trofee_zone9"
+    },
+    "facing=east": {
+      "model": "guhs:block/vadsrijk_trofee_zone9",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vadsrijk_trofee_zone9",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vadsrijk_trofee_zone9",
+      "y": 270
+    }
+  }
+}

@@ -21,13 +21,12 @@
 
 - **Winkel:** Drukker Zetfout verkoopt naast de gewone winkel de drie muurblokken van spullen9 (16 voor 1500, per Post naar huis; verschijnt zodra die items bestaan). Spiegelwater: `z9_leen:zwanenvleugels:60`.
 
-## Deel B (na de merge van zone 8)
-1. FTB hoofdstuk 9 (`ftb/**`, `vadsrijk_y_ftb.py`, `make_ftbquests.py`, CHAPTER_VERSION +1), `WACHT` van Z9Contract: "ftb" weg.
-2. Questrobot: `QuestRobot.speelZone(p, 9, 78 en 60)` in `Z9TrackerGameTests` (de haken `Z9Haken.robot` staan klaar; `alleenZone`), verwacht zonder wezens: 7 quests wachten op wezens.
-3. `xpbalans.py` ZONES 9.
-4. `QuestlogScherm`: `Z9Gids.PAGINAS` in `gids()` en `z9_` alleen als `Z9Gids.zichtbaar(g, log)`.
-5. Haken in zone 8: `Z8Haken.teVoet` ook `|| Z9Haken.teVoet(p, d)` (dan lopen de routes van zone 6 en 7 ook goed vanuit het boek); Veerman Zwanendrift na je eerste slotregel ("Dus daar ligt een boek, zeg je, dik en breed? / Dan weet ik waar mijn stroom die nieuwe inkt van heeft."); Grenswacht Nergens ("Dat? Dat is een boek. Ik heb het niet uit. Niemand." en na alle 13: "Je hebt het uit? En? Nee, niet zeggen. Ik ben bij bladzijde nul.").
-6. `VoltooiingTitels`: niets (contract deed `zone9`).
+## Deel B (gedaan, op 120-z9 539ea56bc)
+- FTB: `VrFtb.ZONES` 9, CHAPTER_VERSION 70. Zone 9 "uitgespeeld" = dertien slotregels (`Z9Stand.alle`, geen `eindQuest`); geheimen tellen ook strookjes, schatten en brieven; los: De Grote Boze Wolf, de twee huisdieren. Pronkstukken `vadsrijk_trofee_zone9` (Boekje Dat Open Bleef) en `geheim9`. Geen raid.
+- Questrobot: `Z9TrackerGameTests.robot*` op 78 en 60 (zonder wezens wachten 8 quests op een wezen; met wezens moet het er 0 zijn).
+- `xpbalans.py` zone 9: in 81,2 uit 83,7 (2 kills per quest), 84,5 (5). Precies BOUWPLAN9 6.
+- Gids in `QuestlogScherm`; `Z8Haken.teVoet` vraagt ook `Z9Haken.teVoet`; Veerman Zwanendrift en Grenswacht Nergens zeggen hun regels via `Z9Haken.zone8` (geen code in zone 8).
+- `VadsrijkXpRem.questXpPlafond`: rood op 25 `pp_*`-quests, en dat was het op main 8b9dda17e al: test, `quests_pp.json`, `Beloningen.xpFactor` voor zij en `Levels` zijn gelijk; de pp-quests staan op lv 1 met 350-850 xp, level 1 kost 65. Niets aan gedaan.
 
 ## Spiekregels
 - `/guhs vadsrijk zones open 9`; `/guhs vadsrijk z9verhaal klaarzetten [level]`, `quest <id>`, `stap`, `tp <npc|poi_x|strook_n>`, `slot <sleutel|alle>`, `strook <n|0=alle>`, `scene <id>`, `brief <id>`, `vergeet`.

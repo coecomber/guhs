@@ -6,13 +6,17 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestStap;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
+import nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot;
 import nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids;
 import nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken;
@@ -22,8 +26,8 @@ import nl.juiced.guhs.gametest.GuhTest;
 
 /**
  * Zone 9's tracker (like zone 8's): every step of every quest, seen from every story spot, points inside the zone; from zone 8 and the
- * Zijdeland on foot; from across the sea first the airship. (The quest robot that plays the whole zone: part B, it needs zone 8's
- * {@code QuestRobot.speelZone}.)
+ * Zijdeland on foot; from across the sea first the airship. And the quest robot plays the whole zone, at level 78 and at level 60
+ * with only Hoogvads done.
  */
 public class Z9TrackerGameTests {
     private static final String B = "z9_tracker";
@@ -119,6 +123,59 @@ public class Z9TrackerGameTests {
         run(helper, Map.of("zwamzoet", new BlockPos(704, 100, -1100)), false);
     }
 
+    @GuhTest(template = "empty", batch = B + "_robot78", timeoutTicks = 1200)
+    public static void robotOpLevel78(GameTestHelper helper) {
+        robot(helper, 78);
+    }
+
+    @GuhTest(template = "empty", batch = B + "_robot60", timeoutTicks = 1200)
+    public static void robotRechtstreeksVanHoogvads(GameTestHelper helper) {
+        robot(helper, 60);
+    }
+
+    private static void robot(GameTestHelper helper, int level) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        ZonePoortConfig.TEST = 9;
+        boolean wezens = BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("guhs:vr_z9_mob_kabouter"));   // (the wezens slice is in this tree)
+        try {
+            Z9VerhaalRegistry.vergeet(p);
+            QuestRobot.Rapport r = QuestRobot.speelZone(p, 9, level);
+            int gehaald = 0, zonderWezens = 0;
+            StringBuilder vast = new StringBuilder();
+            List<String> problemen = new ArrayList<>();
+            for (QuestRobot.Uitslag u : r.quests.values()) {
+                problemen.addAll(u.problemen.stream().map(x -> u.quest + ": " + x).toList());
+                if (u.status.equals("gehaald")) {
+                    gehaald++;
+                } else if (!wezens && u.waarom.contains("bestaat niet (entity registry)")) {
+                    zonderWezens++;
+                } else {
+                    vast.append(' ').append(u.quest).append('=').append(u.status).append('[').append(u.stap).append("](").append(u.waarom).append(')');
+                }
+            }
+            for (int i = 0; i <= Z9Ids.AANTAL; i++) {   // (a quest that was pushed through: its closing line by the net)
+                nl.juiced.guhs.feature.verhaal.Praat.vergeet(p);
+                Z9Haken.langzaam(p);
+                Z9Verhaal.spoel(p);
+            }
+            int lv = Spelers.level(p);
+            com.mojang.logging.LogUtils.getLogger().info("Z9 robot lv {}: {}/{} done ({} need the wezens slice), level at the end {}{} problems {}", level, gehaald,
+                    r.quests.size(), zonderWezens, lv, vast, problemen);
+            helper.assertTrue(r.quests.size() == 32 && vast.isEmpty() && gehaald + zonderWezens == 32 && (wezens ? zonderWezens == 0 : zonderWezens <= 8),
+                    "every zone-9 quest done by the robot: " + gehaald + "/" + r.quests.size() + vast);
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand.alle(p) && nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand.ezelsoor(p), "thirteen closing lines, the dog-ear");
+            helper.assertTrue(problemen.isEmpty(), "problems: " + problemen);
+            helper.assertTrue(lv >= level && lv <= 90, "a sane level at the end: " + lv);
+        } finally {
+            ZonePoortConfig.TEST = null;
+            Z9VerhaalRegistry.vergeet(p);
+            Questlog.wisAlles(p);
+            Spelers.zetLevel(p, 1);
+            p.getInventory().clearContent();
+        }
+        helper.succeed();
+    }
+
     /** ... and back: a mainland target seen from the book is on foot too (zone 8's teVoet asks this after the merge). */
     @GuhTest(template = "empty", batch = B)
     public static void terugTeVoet(GameTestHelper helper) {
@@ -128,7 +185,7 @@ public class Z9TrackerGameTests {
             BlockPos van = Z9WereldPlekken.BOEKENLEGGER;
             p.setPos(van.getX() + 0.5, van.getY(), van.getZ() + 0.5);
             for (BlockPos d : List.of(new BlockPos(5190, 68, -248), Z6VerhaalPlekken.poi("z6_moederoase"), new BlockPos(4000, 80, -2000))) {
-                helper.assertTrue(Z9Haken.teVoet(p, d), "on foot to " + d);
+                helper.assertTrue(Z9Haken.teVoet(p, d) && nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Haken.teVoet(p, d), "on foot to " + d);
             }
             helper.assertTrue(!Z9Haken.teVoet(p, new BlockPos(0, 80, 0)), "zone 1 is across the sea");
         } finally {

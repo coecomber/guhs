@@ -296,6 +296,10 @@ OVERIG = {
     Z + "extra.remise": "Ik speelde ooit tegen een harnas. Het zei steeds 'na u'. Zesentwintig uur. Remise.",
     Z + "extra.alice": "Er kwam hier een gang uit. Een graaf stak zijn hoofd erdoor, zei 'pardon, verkeerd sprookje' en ging weer.",
     Z + "extra.reiger": "Er zit een gedichtje bij. Het rijmt. Dat zal u niets verbazen.",
+    # zone 8 about the book (Z9Haken.zone8)
+    Z + "extra.veerman": "Dus daar ligt een boek, zeg je, dik en breed?\nDan weet ik waar mijn stroom die nieuwe inkt van heeft.",
+    Z + "extra.nergens": "Dat, daar in het noorden? Dat is een boek. Ik heb het niet uit. Niemand.",
+    Z + "extra.nergens.uit": "Je hebt het uit? En? Nee, niet zeggen. Ik ben bij bladzijde nul.",
     # the tower
     Z + "vlecht.0": "De vlecht hangt los. Drie strengen. De mus hipt heen en weer en wijst met haar snavel naar links.",
     Z + "vlecht.1": "Goed zo. Nu wijst ze naar rechts. Ze doet alsof ze eigenlijk naar een wolk wees.",

@@ -61,6 +61,7 @@ public final class VrFtbRegistry {
         trofee("zone6", MapColor.SAND, SoundType.STONE, 10, 4, 16);
         trofee("zone7", MapColor.COLOR_ORANGE, SoundType.COPPER, 7, 2, 15);   // Z7-verhaal
         trofee("zone8", MapColor.COLOR_RED, SoundType.METAL, 0, 2.5, 16);   // z8
+        trofee("zone9", MapColor.COLOR_RED, SoundType.WOOD, 5, 1, 9);   // z9
         trofee("raid", MapColor.GOLD, SoundType.METAL, 4, 2.5, 13.5);
         trofee("raid7", MapColor.GOLD, SoundType.COPPER, 5, 4, 14);   // Z7-verhaal: De Wijstoren
         trofee("raid8", MapColor.GOLD, SoundType.METAL, 3, 3, 15);   // z8: De Rijdende Burcht

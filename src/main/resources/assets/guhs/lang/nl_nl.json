@@ -57619,5 +57619,12 @@
   "biome.guhs.vadsrijk_boek_doorn": "Het Vadsrijk - Het Doornslot",
   "biome.guhs.vadsrijk_boek_legger": "Het Vadsrijk - De Boekenlegger",
   "block.guhs.vr_z9_papiertje": "Los papiertje",
-  "vadsrijk.z8raid.toegang.nog": "Een hoefijzer van ijzer, netjes in het gras. Hier gebeurt nog niets. (Eerst het verhaal van Het Ridderrijk.)"
+  "vadsrijk.z8raid.toegang.nog": "Een hoefijzer van ijzer, netjes in het gras. Hier gebeurt nog niets. (Eerst het verhaal van Het Ridderrijk.)",
+  "block.guhs.vadsrijk_trofee_zone9": "Boekje Dat Open Bleef",
+  "block.guhs.vadsrijk_trofee_zone9.lore": "Beloning: Zone 9 van Het Vadsrijk uitgespeeld",
+  "block.guhs.vadsrijk_trofee_geheim9": "Geheimpjesdoosje van zone 9",
+  "block.guhs.vadsrijk_trofee_geheim9.lore": "Beloning: alle geheimpjes van zone 9 van Het Vadsrijk gevonden",
+  "vadsrijk.z9verhaal.extra.veerman": "Dus daar ligt een boek, zeg je, dik en breed?\nDan weet ik waar mijn stroom die nieuwe inkt van heeft.",
+  "vadsrijk.z9verhaal.extra.nergens": "Dat, daar in het noorden? Dat is een boek. Ik heb het niet uit. Niemand.",
+  "vadsrijk.z9verhaal.extra.nergens.uit": "Je hebt het uit? En? Nee, niet zeggen. Ik ben bij bladzijde nul."
 }

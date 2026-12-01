@@ -229,14 +229,15 @@ public class Z9FigurenGameTests {
     /** Who sees whom: one "no" hides it for that player. */
     @GuhTest(template = "empty", batch = B)
     public static void zicht(GameTestHelper helper) {
+        // (z9-verhaal: not the wolf, the story hides him until his quest is done)
         List<String> fout = new ArrayList<>();
         ServerPlayer p = GuhMockPlayer.of(helper);
-        Z9Figuur f = Z9Figuren.type("wolf").create(helper.getLevel(), EntitySpawnReason.EVENT);
+        Z9Figuur f = Z9Figuren.type("alice").create(helper.getLevel(), EntitySpawnReason.EVENT);
         Vec3 w = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
         f.snapTo(w.x, w.y, w.z);
-        f.stelIn(new NpcDef("z9_wolf", BlockPos.containing(w), 0f, GuhVariant.NORMAL, List.of(), NpcDef.Gedrag.STAAN, null, 1f));
+        f.stelIn(new NpcDef("z9_alice", BlockPos.containing(w), 0f, GuhVariant.NORMAL, List.of(), NpcDef.Gedrag.STAAN, null, 1f));
         boolean eerst = f.broadcastToPlayer(p);
-        java.util.function.BiPredicate<ServerPlayer, String> nee = (q, id) -> !id.equals("z9_wolf");
+        java.util.function.BiPredicate<ServerPlayer, String> nee = (q, id) -> !id.equals("z9_alice");
         Z9Figuren.ZICHT.add(nee);
         boolean dan = f.broadcastToPlayer(p);
         Z9Figuren.ZICHT.remove(nee);

@@ -77,6 +77,10 @@ public class VadsrijkFtbGameTests {
     public static void eindQuestPerZone(GameTestHelper helper) {
         for (int z = 1; z <= VrFtb.ZONES; z++) {
             String e = VrFtb.eindQuest(z);
+            if (z == 9) {   // (no main line: the thirteen closing lines)
+                helper.assertTrue(e == null, "zone 9 has no main quest: " + e);
+                continue;
+            }
             helper.assertTrue(EIND.get(z).equals(e), "zone " + z + ": last main quest " + EIND.get(z) + ", found " + e);
             helper.assertTrue(Quests.van(e) != null && Quests.van(e).hoofd(), "it is a main quest: " + e);
         }
@@ -133,6 +137,27 @@ public class VadsrijkFtbGameTests {
             if (Karakter.slot(p) != 0) {
                 Karakters.wissel(p, 0, true);
             }
+            Questlog.wisAlles(p);
+        }
+        helper.succeed();
+    }
+
+    /** Zone 9 has no main line: all thirteen closing lines tick it; its secrets count strips, treasures and letters too; the wolf by his first-kill key. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void zone9Slotregels(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        try {
+            for (String s : nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids.SPROOKJES) {
+                VrFtb.controleer(p);
+                helper.assertTrue(!VrFtb.heeft(p, "vr_ftb_zone9"), "not before " + s);
+                nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand.zetSlot(p, s, true);
+            }
+            Spelers.data(p).gezien.add("baaskill:guhs:vr_z9_baas_wolf");
+            VrFtb.controleer(p);
+            helper.assertTrue(VrFtb.heeft(p, "vr_ftb_zone9") && VrFtb.heeft(p, "vr_ftb_z9_wolf") && !VrFtb.heeft(p, "vr_ftb_geheimen9"), "thirteen: done");
+            helper.assertTrue(VrFtb.geheimen(p, 9)[1] == 5 + 32 + 3 + 3, "secrets, strips, treasures, letters: " + VrFtb.geheimen(p, 9)[1]);
+        } finally {
+            Spelers.data(p).gezien.remove("baaskill:guhs:vr_z9_baas_wolf");
             Questlog.wisAlles(p);
         }
         helper.succeed();
@@ -276,7 +301,7 @@ public class VadsrijkFtbGameTests {
     public static void decoBlokken(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
         JsonObject nl = lang("nl_nl");
-        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 20 && VrFtbRegistry.ITEMS_PER_ID.size() == 20, "20 trophies (z8: + zone 8, raid 8, secrets 8)");
+        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 22 && VrFtbRegistry.ITEMS_PER_ID.size() == 22, "22 trophies (z9: + zone 9, secrets 9)");
         ServerLevel vr = Vadsrijk.level(helper.getLevel().getServer());
         int x = 0;
         for (Map.Entry<String, DeferredBlock<TrofeeBlock>> e : VrFtbRegistry.TROFEEEN.entrySet()) {
@@ -335,9 +360,9 @@ public class VadsrijkFtbGameTests {
             helper.assertTrue(h.contains("guhs:" + id), "the reward " + id + " is in the chapter");
         }
         int invisible = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?invisible\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(invisible == 7, "seven gate quests stay invisible until their zone opens: " + invisible);
+        helper.assertTrue(invisible == 8, "eight gate quests stay invisible until their zone opens: " + invisible);
         int verborgen = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?hide_until_deps_complete\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(verborgen == 30, "30 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
+        helper.assertTrue(verborgen == 34, "34 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
         helper.succeed();
     }
 

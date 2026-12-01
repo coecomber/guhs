@@ -318,7 +318,7 @@ public class VadsrijkVoltooiingGameTests {
                 "zone7", List.of("rijdier_stoompony", "rijdier_stoomstapper", "rijdier_tandwielspin", "rijdier_vadsfiets"));
         rijdieren.forEach((z, l) -> helper.assertTrue(ids(Voltooiing.zone(z), "rijdier").equals(l), z + " mounts: " + ids(Voltooiing.zone(z), "rijdier")));
         int som = 0;
-        for (int n = 1; n <= 7; n++) {
+        for (int n = 1; n <= nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE; n++) {   // 1.12: zones 8 and 9 too
             ZoneBoek z = Voltooiing.zone("zone" + n);
             Categorie h = categorie(z, "huisdier"), r = categorie(z, "rijdier");
             helper.assertTrue(h != null && !h.dingen().isEmpty() && h.later() == (n >= 4), "zone " + n + " pets, counted only in 1-3");
