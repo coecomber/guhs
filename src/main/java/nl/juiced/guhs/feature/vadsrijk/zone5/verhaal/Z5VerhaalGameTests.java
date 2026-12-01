@@ -322,7 +322,18 @@ public class Z5VerhaalGameTests {
                 g.discard();
             }
             case GEBIED -> {
-                op(helper, p, Z5VerhaalPlekken.poi(d.doel().substring(4)));
+                String poi = d.doel().substring(4);
+                if (Z5VerhaalPlekken.KLIK.containsKey(poi)) {   // 1.11.6: a thing you click; walking to it is not enough any more
+                    op(helper, p, Z5VerhaalPlekken.poi(poi));
+                    helper.assertTrue(!Questlog.doelKlaar(p, q, q.doelen().indexOf(d)), poi + ": walking there does not count it, the click does");
+                    Vec3 was = p.position();
+                    BlockPos b = Z5VerhaalPlekken.poi(poi);
+                    p.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+                    helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, d.doel(), "plek"), poi + ": clicked");
+                    p.setPos(was.x, was.y, was.z);
+                } else {
+                    op(helper, p, Z5VerhaalPlekken.poi(poi));
+                }
                 Z5Verhaal.spoel(p);   // (a scene the spot started: the finale fallback, the lullaby, the cliffhanger)
             }
             case VERZAMEL -> nl.juiced.guhs.feature.vadsrijk.npc.Questlog.geef(p, new net.minecraft.world.item.ItemStack(nl.juiced.guhs.feature.vadsrijk.npc.Questlog.item(d.doel()), d.n()));   // 1.10.4: craft gather steps

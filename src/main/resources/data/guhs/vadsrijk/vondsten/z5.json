@@ -1,0 +1,190 @@
+{
+  "teller:z5_bessen": {
+    "item": "guhs:vr_z5_npc_wolkbesstruik",
+    "stand": "grond",
+    "kleur": "FF7AC8",
+    "schaal": 1.0
+  },
+  "teller:z5_bollen": {
+    "item": "guhs:vr_z5_npc_wolbol",
+    "stand": "grond",
+    "kleur": "FF8AD0",
+    "schaal": 0.8
+  },
+  "z5_soep:kom": {
+    "item": "",
+    "kleur": "FFB060",
+    "hoog": 0.9
+  },
+  "poi:z5_lessenaar": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FFD24A"
+  },
+  "poi:z5_kastje": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FFD24A",
+    "dz": 0.7
+  },
+  "poi:z5_logboek": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FFD24A"
+  },
+  "poi:z5_flap": {
+    "item": "guhs:vr_z5_npc_flap",
+    "stand": "grond",
+    "kleur": "D8D8E8",
+    "schaal": 0.8,
+    "draai": -90
+  },
+  "z5:oog_gemeten": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "C8A0FF",
+    "hoog": 0.2
+  },
+  "z5:inspecteur": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_beschuldigd:juist": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:inktvlek": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:plukje": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:donsveer": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:zachtpels": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:kok": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:mientje": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "z5_verhoor:gouddraad": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.9
+  },
+  "poi:z5_laan": {
+    "item": "",
+    "kleur": "FFF27A",
+    "hoog": 0.5
+  },
+  "poi:z5_kanselarij": {
+    "item": "",
+    "kleur": "FFD24A",
+    "dz": 3,
+    "hoog": 1.0
+  },
+  "poi:z5_spuitgat": {
+    "item": "",
+    "kleur": "A8E8FF",
+    "hoog": 0.3
+  },
+  "poi:z5_spuitgat_noord": {
+    "item": "",
+    "kleur": "A8E8FF",
+    "dx": -5,
+    "hoog": 0.3
+  },
+  "poi:z5_spuitgat_zuid": {
+    "item": "",
+    "kleur": "A8E8FF",
+    "hoog": 0.3
+  },
+  "poi:z5_ooggaarde_balkon": {
+    "item": "",
+    "kleur": "FFB8E0",
+    "hoog": 0.3
+  },
+  "poi:z5_pier_oost": {
+    "item": "",
+    "kleur": "FFF27A",
+    "hoog": 0.3
+  },
+  "poi:z5_sterrenwacht": {
+    "item": "",
+    "kleur": "C8A0FF",
+    "hoog": 0.3
+  },
+  "poi:z5_parcours_1": {
+    "item": "guhs:vr_z5_npc_parcourspaal",
+    "kleur": "FF8AD0",
+    "schaal": 2.0
+  },
+  "poi:z5_parcours_2": {
+    "item": "guhs:vr_z5_npc_parcourspaal",
+    "kleur": "FF8AD0",
+    "schaal": 2.0
+  },
+  "poi:z5_parcours_3": {
+    "item": "guhs:vr_z5_npc_parcourspaal",
+    "kleur": "FF8AD0",
+    "schaal": 2.0
+  },
+  "poi:z5_parcours_4": {
+    "item": "guhs:vr_z5_npc_parcourspaal",
+    "kleur": "FF8AD0",
+    "schaal": 2.0
+  },
+  "poi:z5_bloesemboom_1": {
+    "item": "",
+    "kleur": "FFB0D8",
+    "hoog": 0.5
+  },
+  "poi:z5_bloesemboom_2": {
+    "item": "",
+    "kleur": "FFB0D8",
+    "hoog": 0.5
+  },
+  "poi:z5_bloesemboom_3": {
+    "item": "",
+    "kleur": "FFB0D8",
+    "hoog": 0.5
+  },
+  "poi:z5_bloesemboom_4": {
+    "item": "",
+    "kleur": "FFB0D8",
+    "hoog": 0.5
+  },
+  "poi:z5_roosvenster_noord": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "poi:z5_roosvenster_zuid": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "poi:z5_eerste_knuffel": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  }
+}
