@@ -118,7 +118,7 @@ def vul(W, P):
     opp = np.where(mt == P9.PADM, padm, opp)
     opp = np.where(np.isin(mt, (P9.LIJST, P9.GOUD, P9.LINTR)), np.asarray(LD.GOUD.ids(W, xi, yi, zi)), opp)
     opp = np.where(mt == P9.KRUL, np.asarray(KRUL.ids(W, xi, yi, zi)), opp)
-    opp = np.where(mt == P9.LINTM, W.id("guhs:vr_z9_lint"), opp)
+    opp = np.where((mt == P9.LINTM) | P.lintval, W.id("guhs:vr_z9_lint"), opp)
     leer = np.asarray(LEER.ids(W, xi, yi, zi)).astype(np.uint16)
     opp = np.where(mt == P9.LEER, leer, opp)
     opp = np.where(mt == P9.DUIM, W.id("guhs:vr_z9_inktletter[licht=false]"), opp)
@@ -149,6 +149,8 @@ def vul(W, P):
             b = m & P.blad
             laag[b] = pid
             zicht = b & (top - y <= nd) & (y < top - 1)
+            laag[zicht & P.lintval] = lint
+            zicht &= ~P.lintval
             if zicht.any():
                 r = (y + golf) % 6
                 laag[zicht & (r == 2) & (hash3(np.floor(np.where(kops, X, Z) / 13), y, 0 * X, 15) < .3)] = streep[2]
@@ -388,7 +390,9 @@ def _main(a):
         json.dump(d, f, ensure_ascii=False, default=lambda q: q.item() if hasattr(q, "item") else str(q))
     if a.npz:
         os.makedirs(CACHE, exist_ok=True)
-        np.savez(os.path.join(CACHE, "z9_wereld.npz"), v=W.v, pal=np.array(W.pal), o=np.array(W.o), b=np.array(W.o))
+        pad = os.environ.get("Z9_NPZ") or os.path.join(CACHE, "z9_wereld.npz")
+        np.savez(pad + ".nieuw.npz", v=W.v, pal=np.array(W.pal), o=np.array(W.o), b=np.array(W.o))
+        os.replace(pad + ".nieuw.npz", pad)                              # (another slice may be reading the old one)
         log("npz")
     if not a.geen_tegels:
         W._raak[0] = None

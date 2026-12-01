@@ -86,7 +86,7 @@ class Npz:
     """The same out of _cache/z9_wereld.npz (maak9 --npz)."""
 
     def __init__(self, y1=0, y2=250):
-        d = np.load(os.path.join(VR, "_cache", "z9_wereld.npz"))
+        d = np.load(os.environ.get("Z9_NPZ") or os.path.join(VR, "_cache", "z9_wereld.npz"))
         o = [int(q) for q in d["o"]]
         self.v = d["v"][:, y1 - o[1]:y2 - o[1], :]
         self.pal = [str(q) for q in d["pal"]]

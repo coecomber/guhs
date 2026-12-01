@@ -72,6 +72,7 @@ STAP = .4999
 NOORDVUUR = (5968, -1453)                                               # campfire at the head of the ribbon
 POTVUUR = (6062, -1102)
 NAUW = (3, 6, 7)
+SMAL = {"bigguhs": (-76, -55, 2.8), "blubs": (76, 55, 1.2)}
 
 
 def spline(l, stap=1.0):
@@ -269,7 +270,11 @@ def land(log=print):
         if not rr:
             continue
         q = np.hypot(X - cx - .5, Z - cz - .5)
-        vast[q < rr + .9] = cy
+        rim = np.full(X.shape, rr + .9)
+        if k in SMAL:                                                     # its rim slopes a little where a neighbour lies too close (only lawn there)
+            dx, dz, minder = SMAL[k]
+            rim = rim - (minder + .9) * glad(.78, .94, ((X - cx) * dx + (Z - cz) * dz) / np.maximum(q * math.hypot(dx, dz), 1))
+        vast[q < rim] = cy
         P.veld[q < rr + .8] = nr
         P.vrij |= q < rr + 1
         P.dplek = np.minimum(P.dplek, q - rr)
@@ -313,14 +318,34 @@ def land(log=print):
     if strijd.any():
         ii = np.argwhere(strijd)
         P.log.append("VELDEN BOTSEN: %d kolommen, bv %s (%.1f > %.1f)" % (len(ii), (int(ii[0][0]) + X1, int(ii[0][1]) + Z1), lo[ii[0][0], ii[0][1]], hi[ii[0][0], ii[0][1]]))
-        P.strijd = strijd
     hp = omlaag(np.clip(np.clip(wens, lo, None), None, hi), reg)
+    P.strijd = strijd                                                     # (no room for half steps: the rest is shared, whole steps at most)
+    hp = np.where(strijd, (lo + hi) / 2, hp)
     hp = np.where(vk, vast, hp)
     P.lo, P.hi = lo, hi
     # ---- behind the box the page ends in a paper cliff with one broad ledge
-    klif = reg & (s < 6.5) & (U < 0) & (hp > 63 + 7)
-    richel = np.round(63 + (hp - 63) * .5)
-    hp = np.where(klif, np.minimum(hp, richel), hp)
+    # (the page cannot come down from Guhbin's field in half steps): the leaves of the book fan out as a stack of torn, planted terraces
+    lm = np.zeros(X.shape, bool)
+    for z_, rij in json.load(open(LETTERS, encoding="utf-8"))["rijen"].items():
+        for (a_, n_) in rij:
+            lm[a_ - X1:a_ - X1 + n_, int(z_) - Z1] = True
+    pm = np.ones(X.shape, bool)
+    pad_ = os.path.join(HIER, "paden9.json")
+    if os.path.exists(pad_):
+        for l_ in json.load(open(pad_))["paden"].values():
+            for (a_, b_) in l_:
+                pm[a_ - X1, b_ - Z1] = False
+    WAAIER = 11.0
+    hoog_ = np.where(reg, hp - 63, 0)
+    klif = reg & (s < WAAIER) & (U < 0) & (hoog_ > 4) & (edt(~lm) > 2.3) & (edt(pm) > 4.5)
+    t_ = np.clip((s + 1.1 * vnoise(X, Z, 9, 51) + .5 * vnoise(X, Z, 3.5, 52) + .6) / WAAIER, 0, .999)
+    trap_ = np.maximum(2, np.ceil(ndimage.median_filter(hoog_, 9) / 3.1))
+    waaier = np.round(63 + hoog_ * (np.floor(t_ * trap_) + .55) / trap_)
+    hp = np.where(klif, np.minimum(hp, waaier), hp)
+    P.klif = klif
+    # red ribbons hang down over the leaves
+    hk_ = np.degrees(np.arctan2(Z + 1140, X - 5906)) % 360
+    P.lintval = klif & np.isin(np.floor(hk_ / 2.6).astype(int), [int(q / 2.6) for q in (150, 183, 212)])
     # ---- put it together
     h = hg
     # the gutter of the spine runs on through the cover
@@ -740,9 +765,9 @@ def afmaken(P):
     """Last slope limit round the ribbon and paths, rounding to halves, surfaces on steep parts."""
     h = P.h
     boek = P.blad & ~P.beekbed & ~P.lel
-    klif = boek & (P.lels < 12) & (P.U < 0)
+    klif = boek & (P.lels < 13) & (P.U < 0)
     reg = boek & ~klif
-    vast = reg & (P.veld > 0)
+    vast = reg & ((P.veld > 0) | P.strijd)
     P.h = np.where(reg, np.where(vast, h, omlaag(h, reg, l1=True)), h)
     # the ground in front of the cover and along the ribbon outside the pages: half steps too
     buiten = ~P.blad & ~P.kaft & (P.water < 0) & ~P.zee & (P.rf > -KR) & ((P.rf < 40) | P.routeh | (P.qleg < 50)) & (P.randd > 1)

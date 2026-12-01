@@ -18,9 +18,9 @@
 
 ## Choices
 - Half steps: `plan9.omlaag` = the greatest function under the wanted height with slope <= .5; the tales' fields are fixed. 03, 06 and 07 lie so close together that there the diagonal counts
-  double (L1). Between 03 and 07 (5729,-1289) 2.4 blocks do not fit: a little wall there, both fields are reached.
-- 09: the page cannot come down from Guhbin's field (103) to the bay (63) in 37 blocks, so behind the egg is a paper cliff with one ledge (646 columns you cannot run to). Its stair is the
-  north side: the bay is level with the fold there (`z9_09_pad_2`).
+  double (L1). On the rim of 03 (towards 06 and 07) there is no room for half steps: the rest is shared (`P.strijd`), steps of 1 to 1.5 (one of 2); both fields are reached.
+- 09: the page cannot come down from Guhbin's field (103) to the bay (63) in 37 blocks, so behind the egg the leaves fan out as planted terraces of ~3 high (`P.klif`, 11 wide, never on a
+  letter or a path) with three red ribbons; no walking route. Its stair is the north side: the bay is level with the fold there (`z9_09_pad_2`).
 - Nature outside the cover keeps whole blocks; only a flat ring of 14 round the cover, the roads and the ribbon are in half steps. Cover ramps every 34 blocks.
 - Inkpot: field y 99 (IDS guessed 96), quill top 161; the quill stands upright with a spiral of half steps (4.85 turns), the vane looks south-west.
 - E: foot 93, top 98 with a golden stair (IDS: 100).
@@ -30,10 +30,7 @@
 - Calcite of the mainland is grass inside the box (white patches looked like snow); the mainland's own plants and trees rule outside the book.
 - Biome ink = the pot + 6 blocks along both streams + `z9_inkt`, never west of x 5952.
 
-## Part B, not done here (same lines as z8-wereld): after the merge of 120-z8-wereld
-`maak_kaart.py` (choices + "9", `if a.zone == "9"`, `zone9(a)` after zone8: `subprocess.run([sys.executable, HIER/zone9/maak9.py])`), `java_vl.py` (drop S from the list),
-`zweefcheck.ZONES` + `"9": (87, -26, 98, -14)`. Done in this branch: `VastelandVorm`, `VastelandGameTests` (one line, sits next to z8's line: trivial conflict), `terugportalen.py` + txt + patch,
-`WereldPatch.PORTALEN`, `stapjes.py`, `bereikcheck.py`, `funderingcheck.py`.
+## Part B: done (round 2: maak_kaart 9, zweefcheck 9, java_vl without S). java_vl.py writes VastelandVorm even with --help: do not run it.
 
 ## Cheat lines
 `/guhs vadsrijk zones open 9`, log in again; `/guhs vadsrijk z9wereld plek <id>`; overview `/tp 5950 260 -1000`; ribbon `/tp 5918 70 -936`; quill `z9_inktpot_top`; `/guhs vadsrijk z9decor ezelsoor true`.
