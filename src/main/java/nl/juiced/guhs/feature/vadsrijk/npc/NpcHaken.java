@@ -270,6 +270,9 @@ public final class NpcHaken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster) {
+        if (nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.neemtOver(p, soort.equals("knuffels") ? "knuffel" : soort.equals("aanwijzingen") ? "aanwijzing" : soort)) {
+            return;   // 1.11.6: with its quest active it is an object you click (without the quest: as always)
+        }
         CompoundTag gevonden = Questlog.map(p, soort);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
             if (gevonden.getBooleanOr(e.getKey(), false)) {

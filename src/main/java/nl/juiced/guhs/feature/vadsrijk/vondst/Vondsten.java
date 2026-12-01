@@ -108,6 +108,26 @@ public final class Vondsten {
         return s != null && s.vind() != null && l != null && !l.vanzelf();
     }
 
+    /**
+     * The same for a counter that is also found WITHOUT its quest (secrets): the click takes over only while this player has an active
+     * quest with this objective (e.g. "knuffel", "teller:z2_knuffels") not done yet; otherwise the zone's own finder keeps working.
+     */
+    public static boolean neemtOver(ServerPlayer p, String doel) {
+        Soort s = SOORTEN.get(doel);
+        VondstLook l = VondstLook.van(doel);
+        if (s == null || s.vind() == null || l == null || l.vanzelf()) {
+            return false;
+        }
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                if (q.doelen().get(i).doel().equals(doel) && !Questlog.doelKlaar(p, q, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** What this player still has to find / do for an objective (its registered spots, else its one place); empty = unknown. */
     public static Map<String, BlockPos> mist(ServerPlayer p, Quest.Doel d) {
         Soort s = SOORTEN.get(d.doel());
@@ -146,12 +166,15 @@ public final class Vondsten {
         }
         VondstLook look = VondstLook.van(d.doel());
         boolean puzzel = look != null && look.puzzel();
-        if (puzzel && !hulp(p, d.doel())) {
-            BlockPos g = gebied(p, d);
-            return g == null ? null : new Volgende(gebiedNaam(d), Component.translatable("vadsrijk.vondst.puzzel"), g);
-        }
         List<Map.Entry<String, BlockPos>> l = new ArrayList<>(mist.entrySet());
         l.sort(Comparator.comparingDouble(e -> e.getValue().distToCenterSqr(p.position())));
+        if (puzzel && !hulp(p, d.doel())) {
+            String eigen = look.gebied(l.get(0).getKey());   // (the area of the nearest one, when the look names it)
+            BlockPos g = eigen.isEmpty() ? null : QuestPlek.pos(p.level() instanceof ServerLevel sl ? sl : null, eigen);
+            Component naam = g != null ? Component.translatable(QuestPlek.tekstKey(eigen)) : gebiedNaam(d);
+            g = g != null ? g : gebied(p, d);
+            return g == null ? null : new Volgende(naam, Component.translatable("vadsrijk.vondst.puzzel"), g);
+        }
         Component waar = Component.translatable("vadsrijk.vondst.volgende", plekNaam(d, l.get(0).getKey()));
         return new Volgende(waar, puzzel ? null : nog(d, l.subList(1, l.size())), l.get(0).getValue());
     }
