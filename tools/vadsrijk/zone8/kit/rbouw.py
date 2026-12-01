@@ -171,6 +171,12 @@ def boot(W, x, z, y, L, hoek, zeil=("red", "yellow"), hout="spruce", orde=None, 
     box = (x - L, y - 2, z - L, x + L, y + h + 3, z + L)
     W.vorm(*box, m, Mix(("dark_oak_planks", 2), (hout + "_planks", 5), seed=3))
     W.vorm(*box, binnen, None)
+    for q in (-1, 1):                                          # a crate on each side: the step out of the hull
+        for v in np.arange(0, L / 2, .5):
+            bx_, bz_ = x - s * q * (B - 1.6) + c * (2.2 + 0 * v), z + c * q * (B - 1.6) + s * (2.2 + 0 * v)
+        yy = y if h == 2 else y + 1
+        if W.leeg(bx_, yy, bz_):
+            W.zet(bx_, yy, bz_, "barrel[facing=up,open=false]")
     W.beweeg("boot", x, y, z, lengte=L, hoek=hoek)
     if mast:
         H = int(round(L * .95))

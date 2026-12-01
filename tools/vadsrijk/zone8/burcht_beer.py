@@ -37,6 +37,9 @@ BOVEN = [(CX - 92, -60), (CX - 88, -100), (CX - 64, -140), (CX - 20, -158), (CX 
 POORT = (CX + 2, -158)
 KEEP = (CX, -108)
 BAST = {-1: (CX - 60, 34), 1: (CX + 60, 34)}
+HUIZEN = {66: [(-168, "vis", 2), (-150, "woon", 1), (-133, "vis", 1), (-112, "woon", 2), (-92, "herberg", 2), (-22, "vis", 2), (-6, "woon", 1)],
+          80: [(-175, "woon", 1), (-160, "bakker", 2), (-62, "woon", 2), (-45, "woon", 1), (-28, "smid", 1), (-10, "woon", 2)],
+          92: [(-176, "woon", 2), (-160, "woon", 1), (-143, "woon", 2), (-38, "woon", 2), (-21, "honing", 1), (-4, "woon", 2)]}   # terrace -> (angle, role, storeys)
 BEERV = (CX, CZ - 2)                                    # the giant bear
 
 
@@ -470,16 +473,20 @@ def terrassen(W):
     W.put(sl, bovenr & (y == Y0), RAND, x, y, z)
     ak = (np.arctan2(ddz, ddx) * 69 / 2.4) % 1.0
     W.put(sl, bovenr & (y == Y0 + 1) & (ak < .55), RAND, x, y, z)
-    # arcades (tall blind arches) in the fronts
-    for (r0, r1, yt) in TERRAS + ((69, 71, Y0),):
+    # arcades (tall blind arches) in the fronts, not behind a house
+    for (r0, r1, yt) in TERRAS:
+        vrij = np.ones(g.shape, bool)
+        for (hk, rol, verd) in HUIZEN.get({80: 66, 92: 80}.get(yt), ()):
+            vrij &= np.abs((g - hk + 180) % 360 - 180) > 360 / (2 * PI * r0) * 7.5
+        if r0 in (48, 58):                                   # nor behind a flight of stairs
+            s0, s1 = {48: (-80, -32), 58: (-142, -104)}[r0]
+            vrij &= (g < s0) | (g > s1)
         ab = ((np.arctan2(ddz, ddx) * r0) / 7.0) % 1.0
         q = np.abs(ab - .5) * 7
         yb = yt - 4
         boog = (y >= yb - 4) & ((y < yb) | (q ** 2 + (y - yb) ** 2 < 4.2)) & (q < 2.05) & (y > 64)
-        if r0 == 69:
-            continue
-        W.put(sl, binnen & (dd >= r0 - .2) & (dd < r0 + 2.6) & boog & (y > 63), None, x, y, z)
-        W.put(sl, binnen & (dd >= r0 + 1.8) & (dd < r0 + 2.8) & boog & (y > 63), Mix((GLAS, 2), ("bricks", 3), ("spruce_planks", 2), seed=4), x, y, z)
+        W.put(sl, binnen & (dd >= r0 - .2) & (dd < r0 + 2.6) & boog & vrij, None, x, y, z)
+        W.put(sl, binnen & (dd >= r0 + 1.8) & (dd < r0 + 2.8) & boog & vrij, Mix((GLAS, 2), ("bricks", 3), ("spruce_planks", 2), seed=4), x, y, z)
     # stairs between the terraces: A east, B west, C two flights to the keep
     mat, pl = RS, plaat("brick")
     for (r0, r1, ya, yb, a0, a1) in ((44.6, 48.1, 66, 80, -76, -35), (54.6, 58.1, 80, 92, -108, -138), (65.6, 69.1, 92, Y0, -60, -88), (65.6, 69.1, 92, Y0, -122, -94)):
@@ -507,13 +514,10 @@ def terrassen(W):
         W.put(sl2, m & (y2 == np.floor(hh)), RAND, x2, y2, z2)
         W.put(sl2, m & (y2 == np.floor(hh) + 1) & ((np.floor(t2 * 24) % 2) == 0), RAND, x2, y2, z2)
     # houses: (r, y, angle, role, w, d, storeys)
-    H = {66: [(-168, "vis", 2), (-150, "woon", 1), (-133, "vis", 1), (-112, "woon", 2), (-92, "herberg", 2), (-22, "vis", 2), (-6, "woon", 1)],
-         80: [(-175, "woon", 1), (-160, "bakker", 2), (-62, "woon", 2), (-45, "woon", 1), (-28, "smid", 1), (-10, "woon", 2)],
-         92: [(-176, "woon", 2), (-160, "woon", 1), (-143, "woon", 2), (-38, "woon", 2), (-21, "honing", 1), (-4, "woon", 2)]}
     RAD = {66: 45.2, 80: 55.7, 92: 66.2}
     i = 0
     W.huizen = getattr(W, "huizen", [])
-    for yt, lijst in H.items():
+    for yt, lijst in HUIZEN.items():
         for (hk, rol, verd) in lijst:
             r = RAD[yt]
             hx, hz = P(r + .6, hk)
@@ -673,8 +677,8 @@ def bovenstad(W):
         n = np.array([-u[1], u[0]])
         if n @ (np.array([CX, -100]) - p) < 0:
             n = -n
-        a, c = p + (q - p) * t0 + n * 3.4, p + (q - p) * t1 + n * 3.4
-        B.helling(W, (a[0], y0, a[1]), (c[0], y0 + 9, c[1]), 2.6, RS, plaat("brick"), onder=y0 - 1)
+        a, c = p + (q - p) * t0 + n * 3.1, p + (q - p) * t1 + n * 3.1
+        B.helling(W, (a[0], y0, a[1]), (c[0], y0 + 9, c[1]), 3.4, RS, plaat("brick"), onder=y0 - 1)
         e = c + (c - a) / np.linalg.norm(c - a) * 1.6
         for s_ in np.linspace(-1.2, 4.8, 13):                  # landing: from the ramp onto the wall walk
             for w_ in np.linspace(-1.2, 1.6, 6):
@@ -686,7 +690,7 @@ def bovenstad(W):
         # outer rail of the ramp
         L = np.linalg.norm(c - a)
         for w_ in np.linspace(0, 1.06, 60):
-            pt = a + (c - a) * w_ + n * 1.8
+            pt = a + (c - a) * w_ + n * 2.1
             hh = y0 + 9 * min(1, w_)
             if w_ > .06:
                 W.vul(pt[0], y0 - 1, pt[1], pt[0], math.floor(hh) - 1, pt[1], RS, keep=True)
@@ -819,8 +823,27 @@ def bastions(W):
         g1 = math.degrees(math.atan2(2 - lijn[0][1], CX + q * 75 - lijn[0][0]))
         N.torenkamer(W, CX + q * 75, -4, 3.2, 109 - 5, 8, (90, -90 + q * 3, 90 if False else (180 if q > 0 else 0)), PLANK, 2, 3, "wacht", q + 3, 5, False)
         bastion_binnen(W, q, bx, bz)
+    # the arm walls climb to the town wall: a ramp 109 -> 113 on top of each, up to the tower room
+    for q, (p, e) in ((-1, (np.array(BOVEN[0], float), np.array((CX - 77, -30), float))), (1, (np.array(BOVEN[-1], float), np.array((CX + 77, -30), float)))):
+        u = (e - p) / np.linalg.norm(e - p)
+        a, c = p + u * 17, p + u * 6.0
+        B.helling(W, (a[0], 109, a[1]), (c[0], 113, c[1]), 2.6, RS, plaat("brick"), onder=107)
+        n_ = np.array([-u[1], u[0]])
+        for w_ in np.linspace(0, 1.0, 40):
+            pt = a + (c - a) * w_
+            hh = math.floor(109 + 4 * w_)
+            for d in np.linspace(-1.2, 1.2, 5):
+                W.vul(pt[0] + n_[0] * d, math.ceil(109 + 4 * w_), pt[1] + n_[1] * d, pt[0] + n_[0] * d, hh + 3, pt[1] + n_[1] * d, None) if False else None
+            for d in (-2.0, 2.0):
+                W.vul(pt[0] + n_[0] * d, 108, pt[1] + n_[1] * d, pt[0] + n_[0] * d, hh + 1, pt[1] + n_[1] * d, RAND)
+        g = math.degrees(math.atan2(u[1], u[0]))
+        N.torenkamer(W, p[0], p[1], 3.6, Y0 + 9, 4, (g,), PLANK, 2, 3, "wacht", q + 30, 3)
     B.kettingbrug(W, (CX - 47, 92, 34.5), (CX + 47, 92, 34.5), 5, 8.0, paal_h=9, vaandel=None)
     havenketting(W)
+    for q in (-1, 1):
+        for dz in (31, 37):
+            W.vul(CX + q * 47.5, 89, dz, CX + q * 50, 98, dz, "polished_granite", keep=True)
+    W.vul(4765, 85, -39, 4765, 88, -39, F.ROTS_BAND, keep=True)
     W.anker("z8_kettingbrug", CX, 84, 34, 90, "midden van de kettingbrug")
     W.anker("z8_ketting_plek", CX - 51, 92, 36, 270, "Brugmeester Ketting, aan de westkant van de brug")
 
@@ -842,12 +865,14 @@ def bastion_binnen(W, q, bx, bz):
     for (yy, mat) in ((77, "polished_granite"), (91, PLANK), (105, PLANK)):
         W.omw(cx, cz, yy, [binr + .8], mat)
     W.omw(cx, cz, 106, [10.4] * 4, None)
+    W.omw(cx, cz, 105, [12.6], PLANK, keep=True)
+    W.omw(cx, cz, 106, [12.4] * 4, RS, hol=2.0, keep=True)
     kw = dict(mat="spruce_planks", pl=plaat("spruce"), leuning="spruce_fence")
     s0 = 200 if q < 0 else 20                                # flights stay away from bridge door and terrace door
     for (ya, yb, a0, a1) in ((78, 92, 60, 326), (92, 106, 30, 296), (106, 111, 60, 160)):
         if q < 0:                                            # mirrored
             a0, a1 = 180 - a0, 180 - a1
-        N.ring_trap(W, cx, cz, 6.2, 9.3, ya, yb, a0, a1, **kw)
+        N.ring_trap(W, cx, cz, 6.2, 9.3 if yb < 111 else 11.0, ya, yb, a0, a1, **kw)
         lo, hi = (a0 + (a1 - a0) * .7, a1)
         if lo > hi:
             lo, hi = hi, lo
@@ -916,7 +941,7 @@ def haven(W):
     B.boot(W, CX + 10, CZ + 72, 63, 20, 250, orde="beer")
     B.boot(W, CX - 80, CZ + 84, 63, 12, 20, zeil=("white", "red"))
     # hoists: one per terrace (z8_katrol_1..3) and one more for the picture
-    for i, (hk, r, yt, last, diep) in enumerate(((-70, 39.6, 66, "krat", 7), (-98, 50.4, 80, "krat", 13), (-146, 60.4, 92, "ketel", 24), (-40, 60.4, 92, "krat", 24))):
+    for i, (hk, r, yt, last, diep) in enumerate(((-70, 39.6, 66, "krat", 7), (-98, 50.4, 80, "krat", 13), (-146, 60.4, 92, "ketel", 15), (-40, 60.4, 92, "krat", 16))):
         px, pz = P(r, hk)
         B.takel(W, px, yt, pz, hk + 180, 9, diep, last)
         if i < 3:

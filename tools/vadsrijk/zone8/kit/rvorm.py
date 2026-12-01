@@ -181,7 +181,7 @@ def vlaggenstok(W, x, y, z, h, kleur, w=3.2, hh=1.5, hoek=20.0, stok=(120, 92, 6
     while k < 4 and W.leeg(x0, y0 - k, z0):
         W.zet(x0, y0 - k, z0, hout + "_fence")
         k += 1
-    W.zet(x0, y0 + n, z0, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    W.zet(x0, y0 + n, z0, "end_rod[facing=up]" if hout == "pale_oak" else "lightning_rod[facing=up,powered=false,waterlogged=false]")
     a, b = (K.wol(q) + "_wool" for q in kleur[:2])
     ca, sa = math.cos(math.radians(hoek)), math.sin(math.radians(hoek))
     dx, dz = (int(math.copysign(1, ca)), 0) if abs(ca) > .7 else (0, int(math.copysign(1, sa)))
@@ -197,10 +197,10 @@ def vlaggenstok(W, x, y, z, h, kleur, w=3.2, hh=1.5, hoek=20.0, stok=(120, 92, 6
 KOP = {"beer": (["b...b", "bbbbb", "bkbkb", "bpkpb", ".ppp."], {"b": "brown_wool", "k": "black_wool", "p": "terracotta"}),
        "zwaan": (["..ww.", "..wo.", "..w..", ".www.", "wwww."], {"w": "white_wool", "o": "orange_wool"}),
        "hert": (["h.h.h", "hhhhh", ".bbb.", ".kbk.", "..k.."], {"h": "yellow_terracotta", "b": "brown_wool", "k": "black_wool"}),
-       "das": (["k...k", "wkwkw", "wkwkw", "wwwww", ".wkw."], {"w": "white_wool", "k": "black_wool"})}
+       "das": (["k...k", ".k.k.", ".k.k.", ".....", "..k.."], {"k": "black_wool"})}
 KOP3 = {"beer": (["b.b", "bbb", "bkb"], {"b": "brown_wool", "k": "black_wool"}), "zwaan": ([".wo", ".w.", "www"], {"w": "white_wool", "o": "orange_wool"}),
         "hert": (["h.h", "hbh", ".k."], {"h": "yellow_terracotta", "b": "brown_wool", "k": "black_wool"}), "das": (["kwk", "kwk", "wkw"], {"w": "white_wool", "k": "black_wool"})}
-VELD_ = {"beer": ("red_wool", "yellow_wool"), "zwaan": ("blue_wool", "white_wool"), "hert": ("green_wool", "orange_wool"), "das": ("gray_wool", "white_wool")}
+VELD_ = {"beer": ("red_wool", "yellow_wool"), "zwaan": ("blue_wool", "white_wool"), "hert": ("green_wool", "orange_wool"), "das": ("white_wool", "black_wool")}
 
 
 def _vaandelblok(orde, i, k, w, h, n):
@@ -215,8 +215,8 @@ def _vaandelblok(orde, i, k, w, h, n):
         return kl[rows[r][q]]
     if k == 0 or (k == h - 4 and h > 8):
         return rand
-    if orde == "das" and abs(i) % 2 == 1:
-        return "white_wool"
+    if orde == "das" and abs(i) % 2 == 1 and k > k0 + len(rows):
+        return "black_wool"
     return veld
 
 

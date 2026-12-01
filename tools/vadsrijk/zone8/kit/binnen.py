@@ -372,7 +372,8 @@ def torenkamer(W, cx, cz, r, y, h=4, deuren=(), vloer="spruce_planks", breed=2, 
     """A room in a (closed) round tower: carve radius r, floor, doorways in the given directions (degrees), furniture on the wall."""
     W.omw(cx, cz, y, [r] * h, None)
     W.omw(cx, cz, y - 1, [r], vloer)
-    W.omw(cx, cz, y + h, [r], vloer, keep=True)
+    for yy in (y - 1, y + h):                               # (a wider floor: no gap to the hollow shell, nobody falls in)
+        W.omw(cx, cz, yy, [r + 1.9], vloer, keep=True)
     for g in deuren:
         a = math.radians(g)
         c, s = math.cos(a), math.sin(a)
