@@ -352,7 +352,12 @@ public final class Z8Wapens {
             }
             BlockState s = p.level().getBlockState(b);
             if (s.getBlock() instanceof WapenVaandelBlok && s.getValue(WapenVaandelBlok.SOORT) == WapenVaandelBlok.Soort.ZAAL) {
-                hang(p, orde(b));
+                String o = orde(b);
+                int bit = 1 << ORDES.indexOf(o);
+                boolean telt = NpcApi.questActief(p, QUEST_VAANDEL) && (extra(p).getIntOr("geteld", 0) & bit) == 0;
+                if ((staat(p).zalen() & bit) == 0 || telt) {
+                    hang(p, o);
+                }
                 return;
             }
         }

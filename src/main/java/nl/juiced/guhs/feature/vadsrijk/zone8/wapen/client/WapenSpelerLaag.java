@@ -66,7 +66,7 @@ public class WapenSpelerLaag extends RenderLayer<AvatarRenderState, PlayerModel>
         if (mc.gameRenderer.getMainCamera().position().distanceToSqr(p.position()) > GuhRenderer.VER_SQ) {
             return;
         }
-        boolean lans = lans(p.getMainHandItem()), schild = WapenCache.armschild(u) && p.getOffhandItem().isEmpty();
+        boolean lans = lans(p.getMainHandItem()), schild = WapenCache.armschild(u) && (tekent || p.getOffhandItem().isEmpty());
         if (!lans && !schild) {
             return;
         }

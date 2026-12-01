@@ -26,3 +26,7 @@ Code: `feature/vadsrijk/zone8/wapen` (+ `client`), tekenscherm = `guhwinter/teke
 
 ## Met ogen te keuren (niet zonder client te bewijzen)
 Plek en stand van armschild en lanswimpel, plaatje op de mantel, doek van het vaandel (wapperen, afstand tot de muur), figuren in het tekenscherm bij GUI 2/3/4.
+
+## Gevonden en meegenomen
+`Garderobe.poort(p)`: wie Het Piep Paradijs had gevonden zag alle kledingstukken van elke zone (poort 90), dus ook de Wapenmantel terwijl zone 8 dicht is. Nu
+`VERBORGEN + open zone`.
