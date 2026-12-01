@@ -12,7 +12,7 @@ import g3hulp as G
 
 MIDDEN = (6084, 99, -1365)
 STRAAL = 34
-DOOS = (-35, -35, 36, 36, -3, 60)
+DOOS = (-34, -34, 35, 35, -3, 60)
 ankers, beweging = {}, []
 LEER_B = Mix(("brown_terracotta", 6), ("packed_mud", 2), ("guhs:pastelbaksteen_mokka", 1), seed=3, vlek=5)
 LEER_R = Mix(("red_terracotta", 6), ("guhs:pleister_framboos", 1), seed=4, vlek=5)
@@ -500,7 +500,7 @@ def bouw(W, x, y, z):
     anker(V, "laars_markies", 10, R0, -12, 0, "Markies van Kaasbas op het bordes")
     anker(V, "laars_grootspraak", 13, Y, 8, 0, "Reus Grootspraak (4,2 hoog, buiten)")
     anker(V, "laars_nogmeer", 8, Y, 14, 180, "Koning Nog-Meer op bezoek")
-    anker(V, "laars_slot", 4, Y, 24, 180, "plek van de slotregel (bord)")
+    G.decor(V, "12", STRAAL, [("wolk op steel links", -15, 40, 12), ("wolk op steel rechts", 15, 46, 12)], (1, 24))
     for (a, c, t) in ((0, 18, ["DIT GRAS:", "VAN DE", "MARKIES"]), (29, 10, ["DIT OOK"]), (-29, 2, ["DEZE BOOM", "OOK"])):
         V.bord(a, Y, c, t, rot=0)
     for (a, c, s, h, r) in ((12, -28, "oak", 8, 3.6), (-9, -28, "cherry", 7, 3.4), (28, -18, "birch", 7, 3)):

@@ -318,7 +318,7 @@ def bouw(W, x, y, z):
     anker(V, "repel_brievenbus", 9, Y, 8, 180, "brievenbus")
     anker(V, "repel_nogmeer_tuin", -4, Y, 12, 180, "Koning Nog-Meer later in de tuin")
     anker(V, "repel_vlasje_tuin", -2, Y, 12, 180, "Vlasje later in de tuin")
-    anker(V, "repel_slot", 0, Y, 22, 180, "plek van de slotregel (bord)")
+    G.decor(V, "13", STRAAL, [("maan", 11, 30, 10), ("ster links", -12, 30, 7), ("ster midden", -4, 36, 7), ("ster rechts", 2, 28, 7)], (-3, 22))
     for (a, c, s, h, r) in ((-21, -14, "oak", 8, 3.4), (-9, -23, "dark_oak", 8, 3.6), (18, -20, "spruce", 8, 3), (-23, 12, "birch", 8, 3.0)):
         G.boom(V, a, c, s, h, r)
     # kitchen garden of the king's later visit

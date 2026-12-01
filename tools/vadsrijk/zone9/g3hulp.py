@@ -62,6 +62,45 @@ def anker(V, id_, x, y, z, yaw=0, wat=""):
     """Anchor; id without prefix z9_; (x, y, z) local cell of the feet with ground = 64; yaw 0 south, 90 west, 180 north, 270 east."""
     V.anker("z9_" + id_, x, y, z, yaw, wat)
     V._mod.ankers["z9_" + id_] = dict(p=(math.floor(x), math.floor(y) - Y, math.floor(z)), yaw=yaw, wat=wat)
+    k = id_.split("_")[-1]
+    if "_" in id_ and k in NPCS and id_.count("_") == 1:
+        V.anker("z9_" + k, x, y, z, yaw, wat)
+        V._mod.ankers["z9_" + k] = dict(p=(math.floor(x), math.floor(y) - Y, math.floor(z)), yaw=yaw, wat=wat)
+
+
+# NPC ids of VERHAAL9 chapter 11: their stand spot is also registered under the plain id
+NPCS = ("geeuw", "wekker", "doornguhsje", "wafel", "peperkoek", "kaas", "wolf", "guhbin", "kleinejan", "tukje", "alice", "haas", "hoedenguh", "grijnsguh", "hartenguhgin",
+        "remise", "pietje", "gelaarsd", "markies", "grootspraak", "links", "repelguhtje", "vlasje", "nogmeer")
+
+
+def decor(V, nn, r, delen, bord, yaw=180):
+    """Mandatory anchors of a tale: z9_<nn>_slotbord (the empty board), z9_<nn>_decor (anchor block behind the house) and what opens per
+    player: delen = [(what, dx, height, size)], hinge line along x on the ground behind the fixed scenery (arc of radius r - 1, drawn by
+    wereld9). Nothing of it is a block here."""
+    V.anker("z9_%s_slotbord" % nn, bord[0], Y, bord[1], yaw, "bordblok vr_z9_slotbord (cel ervoor: %d, %d)" % (bord[0], bord[1] + 1))
+    V._mod.ankers["z9_%s_slotbord" % nn] = dict(p=(bord[0], 0, bord[1]), yaw=0, wat="slotbord")
+    z = -(r - 4)
+    V.anker("anker_z9_%s_decor" % nn, 0, Y, z, 0, "ankerblok vr_z9_decor, midden van het decor")
+    V.anker("z9_%s_decor" % nn, 0, Y, z, 0, "ankerblok vr_z9_decor, midden van het decor (achter het huis)")
+    V._mod.ankers["z9_%s_decor" % nn] = dict(p=(0, 0, z), yaw=0, wat="decoranker")
+    for (wat, dx, h, maat) in delen:
+        beweeg(V, "decor", dx, Y, -(r - 3), deel=wat, hoogte=h, maat=maat, scharnier=[(dx - maat // 2, 0, -(r - 3)), (dx + maat // 2, 0, -(r - 3))],
+               noot="klapt per speler op achter het vaste decor; scharnierlijn langs x op de grond")
+
+
+def opruimen(V, r, y1=Y - 2, y2=Y + 60, maxn=60):
+    """Loose bits of leaves that hang free."""
+    from scipy import ndimage
+    b = V.box(-r, y1, -r, r, y2, r)
+    vv = V.v[b[0]]
+    lb, n = ndimage.label(vv != 0, np.ones((3, 3, 3), bool))
+    tel = np.bincount(lb.ravel())
+    vast = np.unique(lb[:, 0, :])
+    for c in range(1, n + 1):
+        if tel[c] <= maxn and c not in vast:
+            m = lb == c
+            if all("leaves" in V.pal[i] for i in np.unique(vv[m])):
+                vv[m] = 0
 
 
 def beweeg(V, wat, x, y, z, **k):
