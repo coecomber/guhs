@@ -52,7 +52,7 @@ public class Z8LevenGameTests {
     /** Level 60-80, T6/T7 materials, own anchors inside zone 8 and outside the towns, two bee meadows apart from the Paradise. */
     @GuhTest(template = "empty", batch = B)
     public static void ambachtGroepen(GameTestHelper helper) {
-        JsonObject nl = json("lang/nl_nl"), en = json("lang/en_us");
+        JsonObject ned = json("lang/nl_nl"), en = json("lang/en_us");
         Set<NodeSoort> soorten = new HashSet<>();
         int korven = 0;
         for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
@@ -66,7 +66,7 @@ public class Z8LevenGameTests {
             helper.assertTrue(a != null, g.id() + ": no anchor");
             Z8WereldPlekken.Gebied k = Z8WereldPlekken.gebied(a.getX() + 0.5, a.getZ() + 0.5);
             helper.assertTrue(k != null && !k.stad(), g.id() + ": anchor in " + (k == null ? "nothing" : k.id()));
-            helper.assertTrue(nl.has("vadsrijk.ambacht.groep." + g.id()) && en.has("vadsrijk.ambacht.groep." + g.id()), g.id() + ": no name");
+            helper.assertTrue(ned.has("vadsrijk.ambacht.groep." + g.id()) && en.has("vadsrijk.ambacht.groep." + g.id()), g.id() + ": no name");
             soorten.add(g.soort());
             if (g.soort() == NodeSoort.KORF) {
                 korven++;
@@ -81,7 +81,7 @@ public class Z8LevenGameTests {
             helper.assertTrue(gb == null || gb.id().equals("z8_driesprong"), npc + " in De Driesprong, not " + (gb == null ? "-" : gb.id()));
         }
         for (String s : Z8LevenRegistry.SIER) {
-            helper.assertTrue(Recepten.ALLE.containsKey("post_z8_" + s) && ThuisWaren.mag(Z8LevenRegistry.sier(s)) && nl.has("block.guhs.vr_z8_sier_" + s), "deco " + s);
+            helper.assertTrue(Recepten.ALLE.containsKey("post_z8_" + s) && ThuisWaren.mag(Z8LevenRegistry.sier(s)) && ned.has("block.guhs.vr_z8_sier_" + s), "deco " + s);
         }
         helper.succeed();
     }
@@ -135,7 +135,7 @@ public class Z8LevenGameTests {
     /** Every town of zone 8 is in the three tables with all its texts; the gossip per order exists; no spoilers. */
     @GuhTest(template = "empty", batch = B)
     public static void steden(GameTestHelper helper) {
-        JsonObject nl = json("lang/nl_nl"), en = json("lang/en_us");
+        JsonObject ned = json("lang/nl_nl"), en = json("lang/en_us");
         List<String> sleutels = new ArrayList<>();
         for (String s : Z8Steden.GEBIED.keySet()) {
             helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.stadsleven.Steden.van(s) != null && nl.juiced.guhs.feature.vadsrijk.ritme.Steden.van(s) != null
@@ -162,9 +162,9 @@ public class Z8LevenGameTests {
         }
         List<String> fout = new ArrayList<>();
         for (String k : sleutels) {
-            if (!nl.has(k) || !en.has(k)) {
+            if (!ned.has(k) || !en.has(k)) {
                 fout.add(k);
-            } else if (nl.get(k).getAsString().contains("Brie") || nl.get(k).getAsString().contains("Vinger")) {
+            } else if (ned.get(k).getAsString().contains("Brie") || ned.get(k).getAsString().contains("Vinger")) {
                 fout.add("spoiler " + k);
             }
         }
