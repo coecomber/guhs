@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "guhs:item/vadsrijk/zone9/bazen/z9baas_breinaald"
+  }
+}
