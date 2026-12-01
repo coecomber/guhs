@@ -606,7 +606,7 @@
 | `z9_duim_strook` | 6238, 71, -1477 | strip on the cover's edge north-east |
 | `z9_e_strook` | 5691, 98, -1423 | strip on the golden E |
 | `z9_e_voet` | 5687, 93, -1403 | foot of the golden stair |
-| `z9_ezelsoor` | 6196, 87, -1064 | the middle of the fold line (block vr_z9_ezelsoor) |
+| `z9_ezelsoor` | 6196, 88, -1064 | the middle of the fold line (block vr_z9_ezelsoor) |
 | `z9_ezelsoor_hoek` | 6210, 87, -1050 | the corner (the word and the 13 are meshes) |
 | `z9_ezelsoor_onder` | 6188, 88, -1072 | under the fold: strip, letter, treasure |
 | `z9_garen` | 5999, 69, -967 | Boekbinder Garen (teacher of sewing) |

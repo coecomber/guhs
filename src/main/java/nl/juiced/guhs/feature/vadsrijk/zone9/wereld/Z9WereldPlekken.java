@@ -587,7 +587,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_duim_strook", new BlockPos(6238, 71, -1477)),
             Map.entry("z9_e_strook", new BlockPos(5691, 98, -1423)),
             Map.entry("z9_e_voet", new BlockPos(5687, 93, -1403)),
-            Map.entry("z9_ezelsoor", new BlockPos(6196, 87, -1064)),
+            Map.entry("z9_ezelsoor", new BlockPos(6196, 88, -1064)),
             Map.entry("z9_ezelsoor_hoek", new BlockPos(6210, 87, -1050)),
             Map.entry("z9_ezelsoor_onder", new BlockPos(6188, 88, -1072)),
             Map.entry("z9_garen", new BlockPos(5999, 69, -967)),
