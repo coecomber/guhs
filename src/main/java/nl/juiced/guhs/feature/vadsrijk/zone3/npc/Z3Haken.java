@@ -134,7 +134,7 @@ public final class Z3Haken {
         Vondsten.doelwit("z3_imker:verslagen", p -> Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.imker.ImkerVerhaal.OPEN)
                 ? Map.of("luik", nl.juiced.guhs.feature.vadsrijk.imker.ImkerVerhaal.luik()) : Map.of());
         // inside the ring of halls the tracker points at the hall itself (from outside: at the gate, the only way in)
-        nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> plek.startsWith("poi:z3_hartzaal_") && !inHartring(p) ? "baas:z3_hart" : plek);
+        nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> plek.startsWith("baas:z3_hartzaal_") && !inHartring(p) ? "baas:z3_hart" : plek);
     }
 
     /** In the ring of halls round the root hall (the Wortelgang also passes there, but higher). */

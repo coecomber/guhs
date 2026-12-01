@@ -357,12 +357,6 @@ PLEK_POI = {
     "z3_uitkijk_spiraal": "op het eerste balkon van het rijpad, aan de westkant van de stam",
     "z3_uitkijk_gewelf": "bovenop het Wortelgewelf, de grote ruïne in het noorden van de Wortelvelden",
     "z3_uitkijk_mast": "bij de luchtschipmast van Honingtak, aan het eind van de Imkerstraat",
-    "z3_dok_1": "bij Dok 1, op de grond van de Kaaszeppelinwerf (over de kabelbrug vanaf Honingtak)",
-    "z3_dok_2": "op Dok 2, bovenop de steigertoren van de Kaaszeppelinwerf",
-    "z3_dok_3": "op Dok 3, bovenop de hoge masttoren van de Kaaszeppelinwerf",
-    "z3_hartzaal_wortelwurger": "in de zaal van de Wortelwurger, in het zuiden van de ring van zalen",
-    "z3_hartzaal_nestwachter": "in de zaal van de Oude Nestwachter, in het zuidoosten van de ring van zalen",
-    "z3_hartzaal_bleu": "in de zaal van Baron Bleu, in het oosten van de ring van zalen",
     "z3_capespeld.speld": "bij de troon in de Pelszaal",
 }
 PLEK_GEBIED = {
@@ -386,6 +380,12 @@ PLEK_KAMPVUUR = {
     "z3_wortelduister": "in de Hartslag-zaal, bij Wortelwacht Gloei",
 }
 PLEK_BAAS = {
+    "z3_dok_1": "bij Dok 1, op de grond van de Kaaszeppelinwerf (over de kabelbrug vanaf Honingtak)",
+    "z3_dok_2": "op Dok 2, bovenop de steigertoren van de Kaaszeppelinwerf",
+    "z3_dok_3": "op Dok 3, bovenop de hoge masttoren van de Kaaszeppelinwerf",
+    "z3_hartzaal_wortelwurger": "in de zaal van de Wortelwurger, in het zuiden van de ring van zalen",
+    "z3_hartzaal_nestwachter": "in de zaal van de Oude Nestwachter, in het zuidoosten van de ring van zalen",
+    "z3_hartzaal_bleu": "in de zaal van Baron Bleu, in het oosten van de ring van zalen",
     "z3_zeppelinwerf": "op de Kaaszeppelinwerf in het noordoosten (drie dokken: op de grond, op de steigertoren en op de hoge masttoren)",
     "z3_pelszaal": "in de Pelszaal, onder de vloer van de Schorsstad",
     "z3_hart": "in het Hart van de Boom, achter de poort in de westwand van de wortelhal",
@@ -874,12 +874,12 @@ VINDBAAR_TEKST = {
     ("z3_geheim_imker", 1): "Versla de Mika-imker in zijn geheime raatzaal: door het luik in de vloer van de Raattrossen, de ladder af",
 }
 VINDBAAR_PLEK = {
-    ("z3_hq08_werf", 0): "poi:z3_dok_1",
-    ("z3_hq08_werf", 1): "poi:z3_dok_2",
-    ("z3_hq08_werf", 2): "poi:z3_dok_3",
-    ("z3_hq13_hart", 0): "poi:z3_hartzaal_wortelwurger",
-    ("z3_hq13_hart", 1): "poi:z3_hartzaal_nestwachter",
-    ("z3_hq13_hart", 2): "poi:z3_hartzaal_bleu",
+    ("z3_hq08_werf", 0): "baas:z3_dok_1",
+    ("z3_hq08_werf", 1): "baas:z3_dok_2",
+    ("z3_hq08_werf", 2): "baas:z3_dok_3",
+    ("z3_hq13_hart", 0): "baas:z3_hartzaal_wortelwurger",
+    ("z3_hq13_hart", 1): "baas:z3_hartzaal_nestwachter",
+    ("z3_hq13_hart", 2): "baas:z3_hartzaal_bleu",
     ("z3_geheim_imker", 0): "gebied:z3_honingtak",
 }
 for _q in QUESTS:

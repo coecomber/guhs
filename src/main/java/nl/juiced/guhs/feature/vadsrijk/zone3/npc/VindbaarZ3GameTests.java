@@ -199,8 +199,8 @@ public class VindbaarZ3GameTests {
 
         Quest hq13 = neem(p, Z3Haken.HQ13);
         bij(p, Z3NpcPlekken.PLEIN, () -> helper.assertTrue(Z3NpcPlekken.poi("z3_hartpoort").equals(QuestStap.van(p, hq13).doel()), "from outside: the gate"));
-        bij(p, Z3NpcPlekken.poi("z3_hartzaal_bleu"), () -> helper.assertTrue(
-                Z3NpcPlekken.poi("z3_hartzaal_wortelwurger").equals(QuestStap.van(p, hq13).doel()), "inside the ring: the hall"));
+        bij(p, Z3NpcPlekken.BAAS.get("z3_hartzaal_bleu"), () -> helper.assertTrue(
+                Z3NpcPlekken.BAAS.get("z3_hartzaal_wortelwurger").equals(QuestStap.van(p, hq13).doel()), "inside the ring: the hall"));
         NpcApi.meld(p, "z3_wortelwurger", "verslagen");
         NpcApi.meld(p, "z3_nestwachter", "opgevrolijkt");
         helper.assertTrue(Vondsten.mist(p, hq13.doelen().get(3)).isEmpty(), "the egg is not marked yet");
