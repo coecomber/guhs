@@ -592,7 +592,7 @@
 | `z9_bouwkoek_1` | 5845, 90, -1298 | teller z9_bouwkoek: a blown-away piece of house between the letters |
 | `z9_bouwkoek_2` | 5858, 90, -1253 | teller z9_bouwkoek: a blown-away piece of house between the letters |
 | `z9_bouwkoek_3` | 5847, 91, -1212 | teller z9_bouwkoek: a blown-away piece of house between the letters |
-| `z9_bouwkoek_4` | 5748, 95, -1305 | teller z9_bouwkoek: a blown-away piece of house between the letters |
+| `z9_bouwkoek_4` | 5748, 96, -1305 | teller z9_bouwkoek: a blown-away piece of house between the letters |
 | `z9_brug2_strook` | 5924, 65, -1188 | strip under / beside bridge 2 (west bank) |
 | `z9_brug_1` | 5939, 67, -1320 | bridge over the fold |
 | `z9_brug_2` | 5939, 67, -1192 | bridge over the fold |

@@ -573,7 +573,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_bouwkoek_1", new BlockPos(5845, 90, -1298)),
             Map.entry("z9_bouwkoek_2", new BlockPos(5858, 90, -1253)),
             Map.entry("z9_bouwkoek_3", new BlockPos(5847, 91, -1212)),
-            Map.entry("z9_bouwkoek_4", new BlockPos(5748, 95, -1305)),
+            Map.entry("z9_bouwkoek_4", new BlockPos(5748, 96, -1305)),
             Map.entry("z9_brug2_strook", new BlockPos(5924, 65, -1188)),
             Map.entry("z9_brug_1", new BlockPos(5939, 67, -1320)),
             Map.entry("z9_brug_2", new BlockPos(5939, 67, -1192)),

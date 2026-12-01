@@ -395,8 +395,7 @@ def vrij_plek(P, x, z, r=14, veld=False):
 
 def losse_plekken(W, P):
     """Spots of VERHAAL9 no builder has: blown-away pieces of house, the signs of nobody, fishing and bee spots."""
-    for n, (x, z) in enumerate(((5846, -1298), (5858, -1250), (5848, -1214), (5740, -1309)), 1):
-        q = vrij_plek(P, x, z, 18)
+    for n, q in enumerate(((5845, -1298), (5858, -1253), (5847, -1212), (5748, -1305)), 1):      # (found once with vrij_plek; fixed: the story uses them)
         W.anker("z9_bouwkoek_%d" % n, q[0], top(P, *q), q[1], 0, "teller z9_bouwkoek: a blown-away piece of house between the letters")
         P.vrij[q[0] - P9.X1 - 1:q[0] - P9.X1 + 2, q[1] - P9.Z1 - 1:q[1] - P9.Z1 + 2] = True
     teksten = (["DEZE BOOM:", "VAN NIEMAND", "", ""], ["DEZE PLAS:", "VAN NIEMAND", "", ""], ["DEZE KOE:", "VAN NIEMAND", "(zij weet het)", ""], ["DEZE WOLK:", "VAN NIEMAND", "", ""],
@@ -474,6 +473,7 @@ def bomen(W, P, bezet):
 def sprieten(W, P, log=print):
     """Blades, flowers and small paper things on every page cell nobody built on."""
     X, Z = P.X, P.Z
+    waaiergroen(W, P)
     ok0 = P.blad & np.isin(P.mat, (P9.GRAS, P9.PAPIER)) & (P.ink == 0) & ~P.oor
     xi, zi = np.floor(X).astype(int), np.floor(Z).astype(int)
     h = [hash3(xi, n, zi, 71 + n) for n in range(5)]
@@ -537,6 +537,26 @@ def sprieten(W, P, log=print):
         elif grond[ond] and a < .4:
             W.v[i, j, k] = W.id("minecraft:short_grass" if a < .3 else "minecraft:" + BLOEM[int(h[1][i, k] * 10)])
     log("groen:", tel)
+
+
+def waaiergroen(W, P):
+    """The fanned-out leaves behind the egg: bushes and hanging leaves on the treads."""
+    xi, zi = np.floor(P.X).astype(int), np.floor(P.Z).astype(int)
+    h = hash3(xi, 9, zi, 61)
+    n = vnoise(P.X, P.Z, 6, 62)
+    d = ndimage.distance_transform_edt(~P.lintval)
+    for (i, k) in np.argwhere(P.klif & (h < .20) & (n > -.12) & (d > 2) & ~P.half):
+        x, z, y = i + P9.X1, k + P9.Z1, int(P.top[i, k])
+        if not W.leeg(x, y, z) or P.letterd[i, k] < 3:
+            continue
+        s = ("flowering_azalea", "azalea", "cherry", "azalea")[int(h[i, k] * 1000) % 4]
+        W.zet(x, y, z, BLAD(s))
+        for (a, b) in ((1, 0), (0, 1), (0, -1)):                          # over the edge, hanging down
+            if int(P.top[i + a, k + b]) < y - 1 and W.leeg(x + a, y, z + b):
+                for q in range(0, 1 + int(h[i, k] * 15)):
+                    if y - q < P.top[i + a, k + b] or not W.leeg(x + a, y - q, z + b):
+                        break
+                    W.zet(x + a, y - q, z + b, BLAD(s))
 
 
 def vnoise_i(i, k):

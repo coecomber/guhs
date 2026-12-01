@@ -52,7 +52,7 @@ def main():
     ap.add_argument("--zonder-bouwsels", action="store_true")
     ap.add_argument("--audit", action="store_true", help="afterwards: walkability audit (AUDIT_VADSRIJK.md) + the safe spots json for "
                     "the unstuck key (tools/vadsrijk/audit/audit.py, ~80 s)")
-    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "7", "8", "vasteland", "alle"))   # zone 7: Vadswatt, zone 8: Het Ridderrijk   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
+    ap.add_argument("--zone", default="alle", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "vasteland", "alle"))   # zone 7: Vadswatt, zone 8: Het Ridderrijk   # [zone 2] [zone 3] [T-Z4WERELD] [T-Z5WERELD] [U-Z6WERELD] which zone(s) to build
     ap.add_argument("--werkers", type=int, default=6)   # [zone 3] parallel tile workers for zone 3
     ap.add_argument("--geen-pak", action="store_true", help="U-GROOTTE: skip packing + verifying the tiles into kaart.gpak "
                     "(gradlew kaartPak does it anyway before every build)")
@@ -110,6 +110,8 @@ def _main(a):
         return zone7(a)
     if a.zone == "8":   # zone 8: only the Ridderrijk map (tools/vadsrijk/zone8)
         return zone8(a)
+    if a.zone == "9":   # zone 9: only Het Opengeslagen Boek (tools/vadsrijk/zone9)
+        return zone9(a)
     if a.zone == "vasteland":   # 1.11: the placeholder mainland around zone 6/7 (tools/vadsrijk/vasteland; zone 7 first)
         return vasteland(a)
     os.makedirs(CACHE, exist_ok=True)
@@ -189,6 +191,7 @@ def _main(a):
         zone6(a)          # U-Z6WERELD: Het Zijdeland (own tiles tx 51..66, no overlap)
         zone7(a)          # zone 7: Vadswatt (own tiles tx 55..69, tz -39..-26)
         zone8(a)          # zone 8: Het Ridderrijk (own tiles tx 71..90, tz -13..1; starts from the mainland's ground)
+        zone9(a)          # zone 9: Het Opengeslagen Boek (own tiles tx 87..98, tz -26..-14; also starts from the mainland's ground)
         vasteland(a)      # 1.11: Het Grote Vasteland (every tile outside the zone boxes; eases onto zone 7's real edges)
 
 
@@ -242,6 +245,10 @@ def zone7(a):   # zone 7: Vadswatt: own process (its kit shares module names), t
 
 def zone8(a):   # zone 8: Het Ridderrijk: own process (one big window, ~2 GB), tiles tx 71..90, tz -13..1
     subprocess.run([sys.executable, os.path.join(HIER, "zone8", "maak8.py")], cwd=ROOT, check=True)
+
+
+def zone9(a):   # zone 9: Het Opengeslagen Boek: own process (~1 GB), tiles tx 87..98, tz -26..-14
+    subprocess.run([sys.executable, os.path.join(HIER, "zone9", "maak9.py")], cwd=ROOT, check=True)
 
 
 def vasteland(a):   # 1.11: Het Grote Vasteland (tools/vadsrijk/vasteland/maak_vl.py; zone 6's blend runs after overgang in main())

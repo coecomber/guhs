@@ -66,7 +66,7 @@ def main():
     land_rijen = vrij_rijen(0)
     poly = PL.keizer()[3]
     zones = []
-    for key, naam in (("B", "vl_kieszone_b"), ("C", "vl_kieszone_c"), ("S", "vl_kleine_zone")):
+    for key, naam in (("B", "vl_kieszone_b"), ("C", "vl_kieszone_c")):
         v = np.array(PL.vorm(key))[::2]
         zones.append(f'            new Veld("{naam}", new int[] {{{", ".join(str(int(round(q))) for q in v[:, 0])}}}, '
                      f'new int[] {{{", ".join(str(int(round(q))) for q in v[:, 1])}}})')

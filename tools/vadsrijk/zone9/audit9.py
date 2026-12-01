@@ -1,4 +1,4 @@
-"""Zone 9: the proofs of BOUWPLAN9 3.6 on the written tiles.   python audit9.py [--basis 7317b658d] [--z8 <worktree of zone 8>]
+"""Zone 9: the proofs of BOUWPLAN9 3.6 on the written tiles.   python audit9.py [--basis <the merged 120-z8>] [--z8 <worktree of zone 8>]
   1 tile diff (by content) against the base commit: nothing outside tx 87..98, tz -26..-14; writes guhs_vw_tools/tegels_boek.txt
   2 VastelandVorm: only VELDEN differs
   3 seam: every edge column of the box = plan_vl (height, water, surface); and row -833 against the written tiles of zone 8 / the mainland next to it
@@ -57,7 +57,8 @@ def top(v, n, x, z):
 
 def main():
     arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-    basis, z8 = arg("--basis", "7317b658d"), arg("--z8", os.path.abspath(os.path.join(ROOT, "..", "guhs_vw_z8_wereld")))
+    basis = arg("--basis", None) or subprocess.run(["git", "merge-base", "HEAD", "120-z8"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    z8 = arg("--z8", ROOT)                                                # (zone 8's last tiles are in this tree)
     uit = subprocess.run(["git", "diff", "--no-renames", "--name-status", basis, "--", REL], cwd=ROOT, capture_output=True, text=True).stdout
     tmp = os.path.join(VR, "_cache", "_audit9.nbt")
     echt, buiten, gelijk = [], [], 0
@@ -99,7 +100,7 @@ def main():
     m8 = os.path.join(z8, REL)
     tel = dict(kolommen=0, verschil=0, erg=0)
     for tx in range(P9.TX0, P9.TX1 + 1):
-        buur = os.path.join(m8 if os.path.isdir(m8) and tx <= 90 else MAP, "t_%d_-13.nbt" % tx)
+        buur = os.path.join(m8 if os.path.isdir(m8) else MAP, "t_%d_-13.nbt" % tx)
         if not os.path.exists(buur):
             continue
         v, n = inhoud(buur)
