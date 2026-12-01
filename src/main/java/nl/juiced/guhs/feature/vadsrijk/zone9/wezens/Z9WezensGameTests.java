@@ -115,10 +115,11 @@ public class Z9WezensGameTests {
     }
 
     /** All 7 kinds at lv 82: real Vads, tables, texts; cheered up they stay for a while, say their line and leave nothing behind. */
-    @GuhTest(template = "empty", batch = B + "_afloop", timeoutTicks = 320)
+    @GuhTest(template = "empty", batch = B + "_afloop", timeoutTicks = 420)
     public static void afloop(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 7);
+        chunks(helper, true);
         ServerPlayer p = speler(helper, op(helper, 1, 5));
         Language taal = Language.getInstance();
         helper.assertTrue(new ArrayList<>(Z9WezensRegistry.SOORTEN.keySet()).equals(Z9Ids.WEZENS), "the 7 creatures: " + Z9WezensRegistry.SOORTEN.keySet());
@@ -141,12 +142,13 @@ public class Z9WezensGameTests {
             helper.assertTrue(sl.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class, p.getBoundingBox().inflate(24),
                     d -> d.entityTags().contains(Z9Wezen.ZIN_TAG)).size() >= 5, "they say something");
         });
-        helper.runAfterDelay(240, () -> {
+        helper.runAfterDelay(340, () -> {   // (200 of their own ticks; their chunk may come in late)
             for (Z9Wezen w : alle) {
                 helper.assertTrue(w.isRemoved(), w.naam() + ": went off");
             }
             helper.assertTrue(sl.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class, p.getBoundingBox().inflate(40),
                     d -> d.entityTags().contains(Z9Wezen.ZIN_TAG)).isEmpty(), "no line stays behind");
+            chunks(helper, false);
             helper.succeed();
         });
     }
