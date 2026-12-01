@@ -106,6 +106,48 @@ def teken(P, K, oog, kijk, fov=58, b=560, h=440):
     return Image.fromarray(np.clip(im, 0, 255).astype(np.uint8).reshape(h, b, 3))
 
 
+def ezelsoor3d():
+    """The sheet as Z9EzelsoorTekening makes it, on a made-up page (half steps; the corner under it two lower): folded, half way, open, crawling."""
+    w, diep = math.sqrt(.5), 58 / math.sqrt(2)
+    rij = [0, .25, .7, 1.3, 2, 2.8, 3.6] + list(np.arange(5.5, diep - 1, 2)) + [diep]
+    kol = 20
+
+    def grond(x, z):
+        return -2.0 if x + z > 0 else math.floor(2 * (-(x + z) * .02)) / 2
+
+    def lift(d):
+        return 5.1 * math.sqrt(max(0, 1 - (1 - d / 3.6) ** 2)) if d < 3.6 else 3.4 + 1.7 * math.exp(-(d - 3.6) / 8)
+    beeld = Image.new("RGB", (1120, 880))
+    for n, (t, oog, kijk) in enumerate(((0, (62, 46, 62), (0, 0, 0)), (.5, (62, 46, 62), (0, 8, 0)), (1, (30, 60, 62), (6, 0, 8)), (0, (-31, 1.9, -8), (0, 1.5, 2)))):
+        f = math.pi * (1 - t)
+        V = np.zeros((len(rij), kol + 1, 3))
+        for r, d in enumerate(rij):
+            for k in range(kol + 1):
+                s = (k * 2 / kol - 1) * (diep - d)
+                c = grond(w * (s - d), w * (-s - d)) + lift(d) if r else -1.0
+                o = -1.94 if r else -.94
+                V[r, k] = (w * (s + d * math.cos(f)), c + (o - c) * t + d * math.sin(f), w * (-s + d * math.cos(f)))
+        P, K = [], []
+        for r in range(len(rij) - 1):
+            for k in range(kol):
+                a, b, e, g = V[r, k], V[r + 1, k], V[r + 1, k + 1], V[r, k + 1]
+                q = np.cross(e - a, g - b)
+                q = q / max(1e-9, np.linalg.norm(q))
+                P.append([a, b - a, g - a])
+                K.append(np.array((244, 236, 212)) * (.62 + .36 * abs(q[1])))
+        for x in range(-44, 29):
+            for z in range(-44, 29):
+                P.append([np.array([x, grond(x + .5, z + .5), z]), np.array([1, 0, 0]), np.array([0, 0, 1])])
+                K.append(np.array((243, 206, 164) if x + z > 0 else (236, 228, 190)) * (1 - .05 * ((x + z) % 2)))
+        if t == 1:
+            for d in D.ezelsoor():
+                for (x, _, z, m) in d.vox:
+                    P.append([np.array([x - 29, grond(x - 28.5, z - 28.5) + .1, z - 29]), np.array([1, 0, 0]), np.array([0, 0, 1])])
+                    K.append(np.array(KL[m]))
+        beeld.paste(teken(np.array(P, float), np.array(K), oog, kijk, fov=62), (n % 2 * 560, n // 2 * 440))
+    return beeld
+
+
 def alles(uit, nrs=None):
     os.makedirs(uit, exist_ok=True)
     for nr in nrs or D.NAAM:
@@ -127,5 +169,6 @@ def alles(uit, nrs=None):
         for (x, y, z, m) in d.vox:
             dr.rectangle((x * 10, z * 10, x * 10 + 9, z * 10 + 9), fill=KL[m])
     im.save(os.path.join(uit, "ezelsoor_boven.png"))
+    ezelsoor3d().save(os.path.join(uit, "ezelsoor_3d.png"))
     P, K = deel(D.zwaan()[0], 0)
     teken(P, K, (3, 2, 3.5), (0, .8, 0), b=400, h=300).save(os.path.join(uit, "zwaan.png"))

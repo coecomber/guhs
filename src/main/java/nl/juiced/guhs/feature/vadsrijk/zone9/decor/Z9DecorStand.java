@@ -129,7 +129,7 @@ public final class Z9DecorStand {
     }
 
     private static float deel(long start, long nu, float pt, float wacht, float duur) {
-        return start >= NOOIT - 1 ? 0 : start <= ALLANG ? 1 : Math.clamp((nu + pt - start - wacht) / duur, 0f, 1f);
+        return start >= NOOIT - 1 ? 0 : start <= ALLANG ? 1 : Math.clamp(((float) (nu - start) + pt - wacht) / duur, 0f, 1f);
     }
 
     /** How far a wing of tale i is (0 shut, 1 up), {@code na} ticks after the first one. */
@@ -139,7 +139,7 @@ public final class Z9DecorStand {
 
     /** Ticks since tale i started to open; huge = long ago, negative = not. */
     public float sinds(int i, float pt) {
-        return slot[i] >= NOOIT - 1 ? -1 : slot[i] <= ALLANG ? 1e6f : nu + pt - slot[i];
+        return slot[i] >= NOOIT - 1 ? -1 : slot[i] <= ALLANG ? 1e6f : (float) (nu - slot[i]) + pt;
     }
 
     /** How many of the {@code n} letters of the closing line stand on the board (0 = an empty board). */
