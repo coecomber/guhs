@@ -258,11 +258,12 @@ def grotetoren(V):
     t = FK + 8 + len(pr)
     F.vlaggenstok(V, x, t - 1, z, 4, ((240, 130, 180), (255, 240, 220)), w=3)
     # doors: from the hall (ground), and the stairs
-    V.vul(HX2, Y, -9, HX2 + 4, Y + 2, -8, None)
-    V.vul(HX2, Y - 1, -9, HX2 + 4, Y - 1, -8, "smooth_sandstone")
-    V.omw(x, z, Y, [2.4] * (h + 1), STEEN)
-    N.ring_trap(V, x, z, 2.6, 5.1, Y, FK, 235, 1300, "stone_bricks", plaat("stone_brick"), vrij=4)
-    # (1300 - 235 = 1065 degrees: the last part ends in the south-west)
+    V.vul(HX2 - 3, Y, -9, HX2 + 4, Y + 2, -8, None)
+    V.vul(HX2 - 3, Y - 1, -9, HX2 + 4, Y - 1, -8, "smooth_sandstone")
+    V.omw(x, z, Y, [3.1] * (h + 1), STEEN)
+    for k, (a, b) in enumerate(((Y, 71), (71, 78), (78, 84), (84, FK))):           # three turns (ring_trap draws at most one)
+        g0, g1 = 235 + (a - Y) / (FK - Y) * 1065, 235 + (b - Y) / (FK - Y) * 1065
+        N.ring_trap(V, x, z, 3.2, 5.2, a, b, g0, min(g1, g0 + 359.9), "stone_bricks", plaat("stone_brick"), vrij=4, dik=2)
     for k in range(6):
         g = 280 + k * 160
         yy = int(Y + (g - 235) / 1065 * (FK - Y)) + 2
@@ -276,7 +277,7 @@ def grotetoren(V):
             c = (math.floor(x + rr * math.cos(a)), math.floor(z + rr * math.sin(a)))
             if V.leeg(c[0], yy, c[1]) and "stone" in V.get(x + (rr + 1) * math.cos(a), yy, z + (rr + 1) * math.sin(a)):
                 V.zet(c[0], yy, c[1], "glowstone") if False else None
-        V.zet(x + 2.1 * math.cos(a), yy, z + 2.1 * math.sin(a), "glowstone")
+        V.zet(x + 2.8 * math.cos(a), yy, z + 2.8 * math.sin(a), "glowstone")
     for g in (90, 180, 0, 270):
         G.raam(V, x, z, r + 1.4, g, FK + 2, 3, 3, "stripped_cherry_log[axis=y]", "pink_stained_glass_pane", diep=1)
     kamer(V)
@@ -285,7 +286,7 @@ def grotetoren(V):
 def kamer(V):
     """The bed chamber. The bed comes with the model of Doornguhsje: dais and canopy only."""
     x, z, y = math.floor(TX), math.floor(TZ), FK
-    N.gat_rand(V, TX, TZ, 2.6, y, 80, 215, "cherry_fence")
+    N.gat_rand(V, TX, TZ, 3.2, y, 80, 215, "cherry_fence")
     # dais in the north-east, canopy on four posts
     bx, bz = x + 1, z - 5
     V.vul(bx - 3, y, bz - 2, bx + 3, y, bz + 2, "cherry_planks", keep=True)
@@ -336,8 +337,8 @@ def melk(V):
             V.zet(x, Y, z, "spruce_planks" if k % 2 else VAT)
             V.zet(x, Y + 1, z, "white_candle[candles=4,lit=false,waterlogged=false]" if k % 6 else "yellow_candle[candles=4,lit=false,waterlogged=false]")
             n += 1
-    V.bord(-35, Y, 15, ["MELKBOER:", "zet maar neer", "ik kom zo.", "Prinses D."], rot=4)
-    anker(V, "doorn_melk", -35, Y, 14, 180, "bij de melkflessen")
+    V.bord(-33, Y, 14, ["MELKBOER:", "zet maar neer", "ik kom zo.", "Prinses D."], rot=4)
+    anker(V, "doorn_melk", -35, Y, 12, 180, "bij de melkflessen")
     anker(V, "doorn_strook_buiten", -36, Y, 8, 270, "strookje: tussen de melkflessen")
 
 
@@ -359,6 +360,7 @@ def bouw(W, x, y, z):
     for (a, c, s, h, r) in ((-24, -10, "cherry", 7, 3.4), (-22, 14, "cherry", 7, 3.2), (23, 2, "cherry", 7, 3.4), (0, -25, "cherry", 7, 3.4), (22, 14, "cherry", 6, 3), (-13, 21, "bloei", 5, 2.6), (14, 20, "bloei", 5, 2.6), (14, -24, "cherry", 7, 3)):
         (G.bloeiboom(V, a, c, h, r) if s == "bloei" else G.boom(V, a, c, s, h, r))
     G.decor(V, "02", STRAAL, [("maan", -15, 44, 14), ("ster 1", -3, 47, 7), ("ster 2", 3, 52, 7), ("ster 3", 9, 50, 7), ("ster 4", 15, 48, 7), ("ster 5", 21, 53, 7)], (-2, 4))
+    V.vul(0, Y, -(STRAAL - 4), 0, Y + 1, -(STRAAL - 4), None)         # cell of the decor anchor block in the hedge
     G.opruimen(V, STRAAL)
     G.bloemen(V, 120, 18, 30, ("poppy", "red_tulip", "pink_tulip", "lily_of_the_valley", "azure_bluet"), vrij=[(0, 20, 7)])
 

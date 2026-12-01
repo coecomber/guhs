@@ -127,6 +127,8 @@ def binnen(V):
         V.zet(x - 2 + k, Y - 1, z + 2, "guhs:lampjestegel" if k % 2 else "yellow_wool")
     lamp_hang(V, x - 3, F1 - 3, z + 1)
     lamp_hang(V, x + 2, F1 - 3, z + 1)
+    lamp_hang(V, x, F1 - 3, z - 3)
+    lamp_hang(V, x, F1 - 3, z + 5)
     anker(V, "repel_vlasje", x - 1, Y, z - 1, 0, "Vlasje aan haar spinnewiel (model, 2 x 2 vrij)")
     anker(V, "repel_nogmeer", x + 2, Y, z - 2, 45, "Koning Nog-Meer in de spinkamer")
     anker(V, "repel_muur", x - 5, Y, z, 90, "muur met foute namen")
@@ -268,9 +270,7 @@ def kampvuur(V):
     for (a, c) in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         V.zet(x + a, Y, z + c, plaat("cobblestone"))
     # a golden ring of thread
-    for k in range(80):
-        a = k / 80 * 2 * PI
-        V.zet(x + .5 + 4.4 * math.cos(a), Y, z + .5 + 4.4 * math.sin(a), "yellow_carpet", keep=True)
+    V.vorm(x - 6, Y, z - 6, x + 6, Y, z + 6, lambda X, Q, Z: np.abs(np.hypot(X - x - .5, Z - z - .5) - 4.5) < .52, "yellow_carpet", keep=True)
     # benches and the stump
     for (a, c, as_) in ((-6, 0, "z"), (0, 6, "x"), (4, 5, "x"), (-5, 4, "z")):
         for q in (-1, 0, 1):
