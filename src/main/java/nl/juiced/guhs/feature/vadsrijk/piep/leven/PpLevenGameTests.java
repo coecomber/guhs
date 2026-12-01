@@ -292,7 +292,8 @@ public class PpLevenGameTests {
                     switch (d.type()) {
                         case PRAAT -> QuestMotor.klik(p, npc(sl, d.doel()));
                         case GEBIED -> op(p, PpLevenPlekken.poi(d.doel().substring(4)), () -> PpHaken.stap(p, sl));
-                        case GEHEIM -> PpLevenPlekken.VONDST.get(d.doel().substring(7)).values().forEach(b -> op(p, b, () -> PpHaken.stap(p, sl)));
+                        case GEHEIM -> PpLevenPlekken.VONDST.get(d.doel().substring(7)).forEach((id, b) -> op(p, b,
+                                () -> nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, d.doel(), id)));
                         default -> {
                             for (int k = 0; k < d.n(); k++) {
                                 NpcApi.meld(p, "pp", d.doel().substring(3));

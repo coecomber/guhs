@@ -1,0 +1,120 @@
+{
+  "teller:pp_herinnering": {
+    "item": "guhs:vr_pp_herinnering",
+    "kleur": "FFD24A",
+    "schaal": 0.8,
+    "plek": {
+      "herinnering_1": {
+        "dx": -1.2
+      }
+    }
+  },
+  "teller:pp_spaken": {
+    "item": "guhs:vr_pp_spaak",
+    "kleur": "C8966A"
+  },
+  "teller:pp_kopjes": {
+    "item": "guhs:vr_pp_kopje",
+    "kleur": "9AD8FF",
+    "schaal": 0.8
+  },
+  "teller:pp_bloemspoor": {
+    "item": "guhs:vr_pp_hoefje",
+    "kleur": "FF9AC8"
+  },
+  "teller:pp_lampjes": {
+    "item": "guhs:vr_pp_lampje",
+    "kleur": "FFF09A",
+    "plek": {
+      "lampjes_1": {
+        "dx": 1.2
+      },
+      "lampjes_2": {
+        "dx": 1.5
+      },
+      "lampjes_5": {
+        "hoog": -0.5
+      }
+    }
+  },
+  "poi:pp_wensboom": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FF9AC8"
+  },
+  "poi:pp_plonsjesrots": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AF0E0"
+  },
+  "poi:pp_deurtje_1": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFC860"
+  },
+  "poi:pp_deurtje_2": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFC860"
+  },
+  "poi:pp_deurtje_3": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFC860"
+  },
+  "poi:pp_bellendraaknest": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "C8A0FF",
+    "puzzel": true
+  },
+  "pp:wieg": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFB8D8"
+  },
+  "pp:warm": {
+    "item": "guhs:vr_pp_eitje",
+    "kleur": "9FE0FF"
+  },
+  "pp:rust_bad": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AD8FF"
+  },
+  "pp:rust_hangmat": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFC8A0"
+  },
+  "pp:plonsje_gevoerd": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AF0E0"
+  },
+  "pp:geaaid_wolkenschaapje": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FFFFFF"
+  },
+  "pp:geaaid_pluiseenhoorntje": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FF9AC8"
+  },
+  "pp:geaaid_bellendraakje": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "C8A0FF"
+  },
+  "pp:geaaid_glimfeetje": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "FFF09A"
+  },
+  "pp:bel_geplopt": {
+    "item": "",
+    "stand": "zweef",
+    "kleur": "9FE0FF"
+  }
+}
