@@ -89,12 +89,15 @@ def vizier(geo):
     """Sergeant Streng before the reveal: his visor is down (nothing of a face to see)."""
     k = [b for b in geo["bones"] if b["name"] == "hoofd"][0]
     g = max(k["cubes"], key=lambda c: c["size"][0] * c["size"][1])
-    x, y, z = g["origin"]
-    w, h, _l = g["size"]
+    _x, y, _z = g["origin"]
+    _w, h, _l = g["size"]
     z0 = min(c["origin"][2] for c in k["cubes"]) - .7
-    b = w / 5.0
-    uit = [((x - .4 + i * b, y - .2, z0), (b + (.8 if i == 4 else 0), h + .2, .9), 0 if i % 2 == 0 else 1) for i in range(5)]
-    return uit + [((x + .6, y + h * .55, z0 - .25), (w - 1.2, 1.1, .4), 2)]
+    r = 14.0   # (half the width: past the cheeks)
+    b = 2 * r / 7.0
+    uit = [((-r + i * b, y - .2, z0), (b, h + .2, .9), 0 if i % 2 == 0 else 1) for i in range(7)]
+    for x1 in (-r, r - .9):   # cheek plates: from the side there is no face to see either
+        uit += [((x1, y - .2, z0 + .9 + i * 4.2), (.9, h + .2, 4.2), 1 if i % 2 == 0 else 0) for i in range(3)]
+    return uit + [((-r + 1.5, y + h * .55, z0 - .25), (2 * r - 3, 1.1, .4), 2)]
 
 
 def bouw(fid, model):
