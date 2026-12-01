@@ -33,7 +33,10 @@ NODIG = (["z9_01_roetsj_op", "z9_01_roetsj_af", "z9_02_voeteneind", "z9_02_uitga
          + ["z9_10_klim_start", "z9_10_klim_doos", "z9_10_klim_top", "z9_10_klim_eind", "z9_11_landing", "z9_11_flesje", "z9_11_sleutel", "z9_11_kamer",
             "z9_11_a1", "z9_schaak", "z9_theetafel"]
          + ["z9_11_stoel_%d" % k for k in range(1, 19)]
-         + ["z9_12_testrondje", "z9_13_muur"])
+         + ["z9_12_testrondje", "z9_13_muur"]
+         # part B
+         + ["z9_09_toon_%d" % k for k in range(1, 9)] + ["z9_09_koor_spel", "z9_05_balzaal"] + ["z9_05_tegel_%d" % k for k in range(1, 13)]
+         + ["z9_13_spin", "z9_vuur", "z9_04_appelschot", "z9_04_tukje"] + ["z9_04_schijf_%d" % k for k in range(1, 5)] + ["z9_03_bord", "z9_07_blubs"])
 
 # (block kind, anchor, mode): "naast" = a free cell beside it, "cel" = the cell itself, "heg" = on the hedge beside the anchor
 BLOKKEN = ([("koord", a, "naast") for a in ("z9_01_roetsj_op", "z9_01_roetsj_af", "z9_04_kabel_oost", "z9_05_katapult", "z9_05_wijzer", "z9_10_klim_top")]
@@ -44,7 +47,10 @@ BLOKKEN = ([("koord", a, "naast") for a in ("z9_01_roetsj_op", "z9_01_roetsj_af"
            + [("paskaart", "z9_10_spiegel_%d" % k, "naast") for k in range(1, 8)]
            + [("klimvlag", "z9_10_klim_start", "naast"), ("drankje", "z9_11_flesje", "naast"), ("sleutel", "z9_11_sleutel", "naast"),
               ("theebel", "z9_theetafel", "naast"), ("schaakbord", "z9_schaak", "naast"), ("naammuur", "z9_13_muur", "naast"),
-              ("laarzenkist", "z9_12_testrondje", "naast")])
+              ("laarzenkist", "z9_12_testrondje", "naast"),
+              ("muziek", "z9_09_koor_spel", "naast"), ("muziek", "z9_05_balzaal", "naast"), ("muziek", "z9_13_spin", "naast"), ("muziek", "z9_vuur", "naast"),
+              ("boogrek", "z9_04_appelschot", "naast"), ("bord", "z9_03_bord", "naast"), ("bord", "z9_12_testrondje", "naast"), ("bord", "z9_07_blubs", "naast"),
+              ("bord", "z9_10_klim_start", "naast")])
 FACING = {0: "south", 1: "west", 2: "north", 3: "east"}
 DICHT_NIET = ("door", "torch", "carpet", "sign", "button", "lever", "rail", "flower", "banner", "fence", "pane", "chain", "lantern", "leaves", "azalea", "water",
               "lily", "grass[", "fern", "candle", "pressure", "trapdoor", "stairs", "_trap", "slab", "_plaat")
@@ -131,7 +137,7 @@ def kies(W, a, bezet):
     """A free cell beside the anchor: solid floor, two high, as much against a wall as possible, never the spot in front of the player."""
     x, y, z = (int(q) for q in a["p"])
     beste = None
-    for r in (1, 2, 3):
+    for r in (1, 2, 3, 4, 5, 6):
         for dx in range(-r, r + 1):
             for dz in range(-r, r + 1):
                 if max(abs(dx), abs(dz)) != r:
@@ -158,6 +164,13 @@ def plaats(W, ankers=None, log=print):
     for k, v in lees()["ankers"].items():
         ank.setdefault(k, v)
     bezet = {tuple(int(q) for q in v["p"]) for v in ank.values()}
+    sx, sy, sz = (int(q) for q in ank["z9_13_spin"]["p"])              # (the six treadles, the sound tiles, the way round the fire)
+    bezet |= {(sx + dx, sy, sz + dz) for dx in range(-6, 6) for dz in (-2, -1)}
+    for k in range(1, 9):
+        x, y, z = (int(q) for q in ank["z9_09_toon_%d" % k]["p"])
+        bezet |= {(x + dx, y, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
+    vx, vy, vz = (int(q) for q in ank["z9_vuur"]["p"])
+    bezet |= {(vx + dx, vy, vz - 2 + dz) for dx in range(-5, 6) for dz in range(-5, 6) if dx * dx + dz * dz <= 25}
     uit, mist = [], []
     for soort, id_, wijze in BLOKKEN:
         a = ank[id_]

@@ -225,6 +225,7 @@ public final class Z9Ritten {
             sl.playSound(null, x.blockPosition(), SoundEvents.GRASS_BREAK, SoundSource.PLAYERS, 1f, 0.8f);
             Z9Dag.gespeeld(x, "niesbaan");
             Z9Dag.gelukt(x, "niesbaan");
+            nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Borden.zet(x, "niesbaan", afstand);
             boolean best = Z9Dag.record(x, "niesbaan", afstand, false);
             Z9SpelData data = Z9SpelData.get(sl.getServer());
             boolean dagrecord = data.zet("niesbaan", Z9Dag.dag(), x.getGameProfile().name(), afstand);
