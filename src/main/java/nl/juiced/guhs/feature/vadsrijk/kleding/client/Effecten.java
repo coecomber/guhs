@@ -94,6 +94,8 @@ public final class Effecten {
             case "spoor:sneeuwvlokjes" -> deeltje(l, ParticleTypes.SNOWFLAKE, x + ox, y + 0.15, z + oz, 0, 0.01, 0);
             case "spoor:sterretjes" -> deeltje(l, ParticleTypes.END_ROD, x + ox, y + 0.15, z + oz, 0, 0.015, 0);
             case "spoor:honingdruppels" -> deeltje(l, ParticleTypes.FALLING_HONEY, x + ox, y + 0.6, z + oz, 0, 0, 0);
+            case "spoor:drakenvonkjes" -> deeltje(l, ParticleTypes.SMALL_FLAME, x + ox, y + 0.25, z + oz, 0, 0.015, 0);   // z8-spelen VERZOEK
+            case "spoor:lintjes" -> deeltje(l, r.nextBoolean() ? ParticleTypes.CHERRY_LEAVES : ParticleTypes.WAX_ON, x + ox, y + 0.3, z + oz, 0, 0, 0);   // z8-spelen VERZOEK
             case "spoor:muzieknootjes" -> deeltje(l, ParticleTypes.NOTE, x + ox, y + 0.3, z + oz, r.nextInt(24) / 24.0, 0, 0);
             default -> {
             }
@@ -176,6 +178,14 @@ public final class Effecten {
                     deeltje(l, ParticleTypes.NOTE, x + (r.nextDouble() - 0.5), y + 0.3 + r.nextDouble() * 0.6, z + (r.nextDouble() - 0.5), r.nextInt(24) / 24.0, 0, 0);
                 }
                 l.playLocalSound(x, y, z, SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.PLAYERS, 0.8f, 1.8f, false);
+            }
+            case "plof:slagroom" -> {   // z8-spelen VERZOEK: cream everywhere
+                for (int i = 0; i < 30 / veel; i++) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    deeltje(l, i % 5 == 0 ? new DustParticleOptions(0xE0303A, 1.3f) : new DustParticleOptions(0xFFF8EC, 1.6f), x, y, z, Math.cos(a) * 0.22,
+                            0.2 + r.nextDouble() * 0.25, Math.sin(a) * 0.22);
+                }
+                l.playLocalSound(x, y, z, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.PLAYERS, 0.8f, 1.3f, false);
             }
             case "plof:njeg" -> njeg(l, x, y + 0.8, z, mc, veel);
             default -> {   // confetti

@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "hout": "minecraft:block/spruce_planks",
+    "stam": "minecraft:block/stripped_spruce_log",
+    "vlak": "guhs:block/vr_z8_spelbord",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        7
+      ],
+      "to": [
+        3,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stam"
+        },
+        "south": {
+          "texture": "#stam"
+        },
+        "east": {
+          "texture": "#stam"
+        },
+        "west": {
+          "texture": "#stam"
+        },
+        "up": {
+          "texture": "#stam"
+        },
+        "down": {
+          "texture": "#stam"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        7
+      ],
+      "to": [
+        15,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stam"
+        },
+        "south": {
+          "texture": "#stam"
+        },
+        "east": {
+          "texture": "#stam"
+        },
+        "west": {
+          "texture": "#stam"
+        },
+        "up": {
+          "texture": "#stam"
+        },
+        "down": {
+          "texture": "#stam"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        6
+      ],
+      "to": [
+        16,
+        15,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vlak"
+        },
+        "south": {
+          "texture": "#hout"
+        },
+        "east": {
+          "texture": "#hout"
+        },
+        "west": {
+          "texture": "#hout"
+        },
+        "up": {
+          "texture": "#hout"
+        },
+        "down": {
+          "texture": "#hout"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        5
+      ],
+      "to": [
+        16,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stam"
+        },
+        "south": {
+          "texture": "#stam"
+        },
+        "east": {
+          "texture": "#stam"
+        },
+        "west": {
+          "texture": "#stam"
+        },
+        "up": {
+          "texture": "#stam"
+        },
+        "down": {
+          "texture": "#stam"
+        }
+      }
+    }
+  ]
+}

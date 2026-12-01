@@ -24,6 +24,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
 import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.RitmeSpel;
 
 /**
  * The Blub-koortje in the Zangkom: a little rhythm game, once for the book ({@code pp:koortje_klaar}), again whenever you like. Zangmeester
@@ -45,8 +46,8 @@ public final class PpKoortje {
 
     private static final Map<UUID, PpKoortje> LOPEND = new ConcurrentHashMap<>();
 
-    private final int[] oordeel = new int[MAAT];   // 0 = not yet, 1 = missed, 2 = good, 3 = perfect
-    private int tik, punten, reeks, besteReeks;
+    /** (z8) The game itself: the same rhythm game as the dragon's burp in the Drakenpension. */
+    private final RitmeSpel spel = new RitmeSpel(WIJS, TEL, AFTEL, RAAK_GOED, RAAK_PERFECT);
 
     private PpKoortje() {
     }
@@ -94,37 +95,33 @@ public final class PpKoortje {
     /** (tests) the note (0-4) of the beat that is exactly now, -1 = none. */
     static int nuNoot(ServerPlayer p) {
         PpKoortje k = LOPEND.get(p.getUUID());
-        int na = k == null ? -1 : k.tik - AFTEL * TEL;
-        return na >= 0 && na % TEL == 0 && na / TEL < MAAT ? WIJS[na / TEL] : -1;
+        int i = k == null ? -1 : k.spel.beat();
+        return i < 0 ? -1 : WIJS[i];
     }
 
     private void stap(ServerPlayer p, ServerLevel sl) {
-        tik++;
-        int na = tik - AFTEL * TEL;
-        if (na < 0) {
-            if (-na % TEL == 0) {
+        RitmeSpel.Oordeel o = spel.stap();
+        if (spel.telt()) {
+            int tel = spel.aftelTel();
+            if (tel > 0) {
                 geluid(p, SoundEvents.NOTE_BLOCK_HAT, 0.9f, 1.4f);
-                p.sendOverlayMessage(Component.translatable(K + "aftellen", -na / TEL).withStyle(ChatFormatting.GOLD));
+                p.sendOverlayMessage(Component.translatable(K + "aftellen", tel).withStyle(ChatFormatting.GOLD));
             }
             return;
         }
         // the Blub of the coming beat lights up from half a beat before (the first one already during the count-in's last beat)
-        int volgende = Math.min(MAAT - 1, (na + TEL / 2) / TEL);
-        if (oordeel[volgende] == 0 && tik % 3 == 0) {
+        int volgende = spel.komend();
+        if (spel.open(volgende) && p.tickCount % 3 == 0) {
             gloei(p, sl, WIJS[volgende]);
         }
-        if (na % TEL == 0 && na / TEL < MAAT) {
+        if (spel.beat() >= 0) {
             geluid(p, SoundEvents.NOTE_BLOCK_HAT, 0.3f, 1.8f);
-            toon(p, na / TEL);
+            toon(p, spel.beat());
         }
-        for (int i = 0; i < MAAT; i++) {
-            if (oordeel[i] == 0 && na > i * TEL + RAAK_GOED) {
-                oordeel[i] = 1;
-                reeks = 0;
-                geluid(p, SoundEvents.NOTE_BLOCK_BASS, 0.5f, 0.6f);
-            }
+        if (o == RitmeSpel.Oordeel.GEMIST) {
+            geluid(p, SoundEvents.NOTE_BLOCK_BASS, 0.5f, 0.6f);
         }
-        if (na > (MAAT - 1) * TEL + RAAK_GOED) {
+        if (spel.voorbij()) {
             einde(p, sl);
         }
     }
@@ -140,28 +137,23 @@ public final class PpKoortje {
     }
 
     void raak(ServerPlayer p, int noot) {
-        int na = tik - AFTEL * TEL, i = Math.round(na / (float) TEL);
-        if (i < 0 || i >= MAAT || oordeel[i] != 0 || Math.abs(na - i * TEL) > RAAK_GOED) {
+        RitmeSpel.Oordeel o = spel.raak(noot);
+        if (o == RitmeSpel.Oordeel.NIETS) {
             return;   // (between the beats: nothing happens, the Blubs forgive)
         }
+        int i = spel.laatsteRaak();
         float toonhoogte = 0.75f * (float) Math.pow(2, HALVE_TONEN[Math.max(0, noot)] / 12.0);
-        if (WIJS[i] != noot) {
-            oordeel[i] = 1;
-            reeks = 0;
+        if (o == RitmeSpel.Oordeel.FOUT) {
             geluid(p, Holder.direct(BlubGeluid.SCHRIK.get()), 0.6f, 1f);
             p.sendOverlayMessage(Component.translatable(K + "verkeerd", naam(WIJS[i])).withStyle(ChatFormatting.GRAY));
             return;
         }
-        int pt = Math.abs(na - i * TEL) <= RAAK_PERFECT ? 2 : 1;
-        oordeel[i] = 1 + pt;
-        punten += pt;
-        besteReeks = Math.max(besteReeks, ++reeks);
         geluid(p, SoundEvents.NOTE_BLOCK_BELL, 0.9f, toonhoogte);
         geluid(p, Holder.direct(BlubGeluid.BLIJ.get()), 0.5f, 0.9f + noot * 0.08f);
         if (p.level() instanceof ServerLevel sl) {
             Vec3 v = plek(sl, noot);
             sl.sendParticles(p, ParticleTypes.NOTE, false, false, v.x, v.y + 1.4, v.z, 0, noot / 24.0 * 4, 0, 0, 1);
-            if (pt == 2) {
+            if (o == RitmeSpel.Oordeel.PERFECT) {
                 sl.sendParticles(p, ParticleTypes.END_ROD, false, false, v.x, v.y + 1.2, v.z, 4, 0.2, 0.2, 0.2, 0.03);
             }
         }
@@ -173,7 +165,7 @@ public final class PpKoortje {
         if (i + 1 < MAAT) {
             c.append(Component.literal("  →  ").withStyle(ChatFormatting.GRAY)).append(naam(WIJS[i + 1]));
         }
-        p.sendOverlayMessage(c.append(Component.literal("   " + (i + 1) + "/" + MAAT + (reeks > 1 ? "  x" + reeks : "")).withStyle(ChatFormatting.GRAY)));
+        p.sendOverlayMessage(c.append(Component.literal("   " + (i + 1) + "/" + MAAT + (spel.reeks() > 1 ? "  x" + spel.reeks() : "")).withStyle(ChatFormatting.GRAY)));
     }
 
     private static MutableComponent naam(int noot) {
@@ -200,8 +192,8 @@ public final class PpKoortje {
 
     private void einde(ServerPlayer p, ServerLevel sl) {
         LOPEND.remove(p.getUUID());
-        int s = sterren(punten);
-        p.sendSystemMessage(Component.translatable(K + "einde." + s, punten, MAX, besteReeks).withStyle(s > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        int punten = spel.punten(), s = sterren(punten);
+        p.sendSystemMessage(Component.translatable(K + "einde." + s, punten, MAX, spel.besteReeks()).withStyle(s > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         if (s == 0) {
             geluid(p, Holder.direct(BlubGeluid.SCHRIK.get()), 0.7f, 1f);
             return;

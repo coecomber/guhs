@@ -64,6 +64,11 @@ public final class Schoten {
         public double zwaartekracht, straal = 0.3, sturen;
         public int leeftijd, maxLeeftijd = 40, doorboren;
         public boolean raaktSpelers;
+        /** z8-spelen: only these can be hit (a game's players and bots), instead of creatures and players; null = the normal rule. */
+        @Nullable
+        public java.util.function.Supplier<? extends java.util.Collection<? extends LivingEntity>> doelen;
+        /** z8-spelen: a game's shot: no BLOK_GERAAKT hook (a pie on a training dummy is not an attack). */
+        public boolean spel;
         public final Set<UUID> geraakt = new HashSet<>();
         @Nullable
         public Display.ItemDisplay beeld;
@@ -103,6 +108,13 @@ public final class Schoten {
     /** A new projectile from {@code van} with {@code snelheid} (blocks per tick). Configure the returned shot, it flies next tick. */
     public static Schot vuur(ServerPlayer p, Vec3 van, Vec3 snelheid) {
         Schot s = new Schot((ServerLevel) p.level(), p.getUUID(), van, snelheid);
+        NIEUW.add(s);
+        return s;
+    }
+
+    /** z8-spelen: a shot without a player behind it (a game's bot). */
+    public static Schot vuur(ServerLevel level, UUID eigenaar, Vec3 van, Vec3 snelheid) {
+        Schot s = new Schot(level, eigenaar, van, snelheid);
         NIEUW.add(s);
         return s;
     }
@@ -200,7 +212,10 @@ public final class Schoten {
         // everything living along van..eind, nearest first
         AABB veeg = new AABB(van, eind).inflate(s.straal + 1.0);
         List<LivingEntity> langs = new ArrayList<>();
-        for (LivingEntity e : s.level.getEntitiesOfClass(LivingEntity.class, veeg, e -> geldig(s, e, schutter))) {
+        java.util.Collection<? extends LivingEntity> kandidaten = s.doelen != null
+                ? s.doelen.get().stream().filter(e -> e.isAlive() && !s.geraakt.contains(e.getUUID()) && e.getBoundingBox().intersects(veeg)).toList()
+                : s.level.getEntitiesOfClass(LivingEntity.class, veeg, e -> geldig(s, e, schutter));
+        for (LivingEntity e : kandidaten) {
             if (e.getBoundingBox().inflate(s.straal).clip(van, eind).isPresent() || e.getBoundingBox().inflate(s.straal).contains(van)) {
                 langs.add(e);
             }
@@ -223,7 +238,7 @@ public final class Schoten {
         }
         s.pos = eind;
         if (blok.getType() != HitResult.Type.MISS) {
-            if (schutter != null) {   // (fix round 1: shots on a training dummy count for the quest; the npc slice listens)
+            if (schutter != null && !s.spel) {   // (fix round 1: shots on a training dummy count for the quest; the npc slice listens)
                 nl.juiced.guhs.feature.vadsrijk.kern.Haken.BLOK_GERAAKT.forEach(h -> h.accept(schutter, blok.getBlockPos()));
             }
             einde(s, eind.subtract(s.snelheid.normalize().scale(0.1)), true);
