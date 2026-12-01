@@ -176,6 +176,7 @@ public final class Terugkeer {
                 case 6 -> nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken.AANKOMST;
                 case 7 -> nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.POORTPLEIN;   // Z7-verhaal
                 case 8 -> nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.DRIESPRONG;   // z8
+                case 9 -> nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken.BOEKENLEGGER;   // z9
                 default -> null;
             };
         } catch (RuntimeException | LinkageError e) {

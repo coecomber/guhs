@@ -9,7 +9,7 @@ final class VoltooiingTitels {
     }
 
     /** User 2026-11-28: the separate title for everything on the continent so far. The book ids; later continent zones join this list. */
-    static final java.util.List<String> CONTINENT = java.util.List.of("zone6", "zone7", "zone8", "zone6_niemandsland", "zone7_niemandsland",
+    static final java.util.List<String> CONTINENT = java.util.List.of("zone6", "zone7", "zone8", "zone9", "zone6_niemandsland", "zone7_niemandsland",
             "zone8_niemandsland", "zone_piep");   // (user 2026-11-29: the hidden Piep Paradijs counts for "Nerd" too)
     /** User 2026-11-30: "Nerd" is for 100 % of the WHOLE continent: nobody can have it until that exists (up to the Keizerzone). */
     static final boolean CONTINENT_AF = false;

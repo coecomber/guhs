@@ -1,0 +1,140 @@
+{
+  "variants": {
+    "kleur=creme": [
+      {
+        "model": "guhs:block/z9/papiergras_creme"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 270
+      }
+    ],
+    "kleur=creme2": [
+      {
+        "model": "guhs:block/z9/papiergras_creme2"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 270
+      }
+    ],
+    "kleur=lila": [
+      {
+        "model": "guhs:block/z9/papiergras_lila"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 270
+      }
+    ],
+    "kleur=roze": [
+      {
+        "model": "guhs:block/z9/papiergras_roze"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 270
+      }
+    ],
+    "kleur=geel": [
+      {
+        "model": "guhs:block/z9/papiergras_geel"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 270
+      }
+    ],
+    "kleur=mint": [
+      {
+        "model": "guhs:block/z9/papiergras_mint"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 270
+      }
+    ],
+    "kleur=perzik": [
+      {
+        "model": "guhs:block/z9/papiergras_perzik"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 270
+      }
+    ],
+    "kleur=blauw": [
+      {
+        "model": "guhs:block/z9/papiergras_blauw"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 270
+      }
+    ]
+  }
+}

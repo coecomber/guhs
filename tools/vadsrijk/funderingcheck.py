@@ -89,7 +89,8 @@ def steden(zone):
     namen = {"1": "wereld/WereldPlekken.java", "2": "zone2/wereld/Z2WereldPlekken.java", "3": "zone3/wereld/Z3WereldPlekken.java",
              "4": "zone4/wereld/Z4WereldPlekken.java", "5": "zone5/wereld/Z5WereldPlekken.java",
              "7": "zone7/wereld/Z7WereldPlekken.java",
-             "8": "zone8/wereld/Z8WereldPlekken.java"}
+             "8": "zone8/wereld/Z8WereldPlekken.java",
+             "9": "zone9/wereld/Z9WereldPlekken.java"}
     p = os.path.join(JAVA, namen.get(zone, ""))
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:

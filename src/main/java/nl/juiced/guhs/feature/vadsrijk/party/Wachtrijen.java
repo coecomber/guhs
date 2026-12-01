@@ -92,6 +92,7 @@ public final class Wachtrijen {
         }
         double x = p.getX(), y = p.getY(), z = p.getZ();
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(x, y, z) == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z8
+                || nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z)   // z9: no raid of its own, the nearest one
                 || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z)) {
             return "z8";
         }

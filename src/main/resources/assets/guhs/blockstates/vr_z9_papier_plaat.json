@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "guhs:block/z9/papier_plaat"
+    },
+    "type=top": {
+      "model": "guhs:block/z9/papier_plaat_top"
+    },
+    "type=double": {
+      "model": "guhs:block/z9/papier"
+    }
+  }
+}

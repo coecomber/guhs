@@ -95,6 +95,10 @@
     "guhs:dadelpalm_plaat",
     "guhs:vw_messing_plaat",
     "guhs:vw_uikoepel_plaat",
-    "guhs:vw_weergangdak_plaat"
+    "guhs:vw_weergangdak_plaat",
+    "guhs:vr_z9_papiergras_plaat",
+    "guhs:vr_z9_inktletter_plaat",
+    "guhs:vr_z9_papier_plaat",
+    "guhs:vr_z9_lint_plaat"
   ]
 }

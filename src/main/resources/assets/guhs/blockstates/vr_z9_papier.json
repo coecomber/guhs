@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "as=y": {
+      "model": "guhs:block/z9/papier"
+    },
+    "as=z": {
+      "model": "guhs:block/z9/papier_liggend",
+      "x": 90
+    },
+    "as=x": {
+      "model": "guhs:block/z9/papier_liggend",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

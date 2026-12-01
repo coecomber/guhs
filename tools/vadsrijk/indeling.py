@@ -23,6 +23,7 @@ TEGELS = {
     "z6": (51, -18, 66, -7),        # U-Z6WERELD: Het Zijdeland (the zone box x 3280..4180, z -1060..-460 + a coast margin)
     "z7": (55, -39, 69, -26),       # zone 7 Vadswatt (zone7/plan7.py: local = relative to the Centrale (3840, -1920))
     "z8": (71, -13, 90, 1),         # zone 8 Het Ridderrijk (zone8/plan8.py: local = world; tz <= -14 is the Paradise ring, hands off)
+    "z9": (87, -26, 98, -14),       # zone 9 Het Opengeslagen Boek (zone9/plan9.py: local = world)
 }
 # land (content) boxes, WORLD: minx, minz, maxx, maxz
 LAND = {
@@ -35,6 +36,7 @@ LAND = {
     "z6": (3280, -1060, 4180, -460),   # U-Z6WERELD
     "z7": (3520, -2478, 4479, -1601),  # zone 7 Vadswatt (relocated 448 north, continent layout)
     "z8": (4544, -832, 5823, 127),     # zone 8 Het Ridderrijk
+    "z9": (5568, -1664, 6335, -833),   # zone 9 Het Opengeslagen Boek
 }
 
 # airship harbours of the transitions (W-3 §4): id -> (name, x, y-stand, z, zone). POI ids: haven_<van>_<naar>_vertrek

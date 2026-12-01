@@ -1,0 +1,412 @@
+{
+  "variants": {
+    "kleur=creme,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=creme,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=creme,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_creme"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme",
+        "y": 270
+      }
+    ],
+    "kleur=creme2,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=creme2,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=creme2,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_creme2"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_creme2",
+        "y": 270
+      }
+    ],
+    "kleur=lila,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=lila,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=lila,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_lila"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_lila",
+        "y": 270
+      }
+    ],
+    "kleur=roze,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=roze,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=roze,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_roze"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_roze",
+        "y": 270
+      }
+    ],
+    "kleur=geel,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=geel,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=geel,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_geel"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_geel",
+        "y": 270
+      }
+    ],
+    "kleur=mint,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=mint,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=mint,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_mint"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_mint",
+        "y": 270
+      }
+    ],
+    "kleur=perzik,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=perzik,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=perzik,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_perzik"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_perzik",
+        "y": 270
+      }
+    ],
+    "kleur=blauw,type=bottom": [
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat",
+        "y": 270
+      }
+    ],
+    "kleur=blauw,type=top": [
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw_plaat_top",
+        "y": 270
+      }
+    ],
+    "kleur=blauw,type=double": [
+      {
+        "model": "guhs:block/z9/papiergras_blauw"
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/papiergras_blauw",
+        "y": 270
+      }
+    ]
+  }
+}

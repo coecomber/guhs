@@ -46,7 +46,7 @@ def lees_indeling():
                     for m in re.finditer(r'new Plek\("(\w+)", (\d), (-?\d+), (-?\d+), VadsrijkZones\.(LAND_\w+)\)', ri)]
     c["namen"] = [dict(id=m[1], zone=int(m[2]), x=int(m[3]), z=int(m[4]))
                   for m in re.finditer(r'new Naam\("(\w+)", (\d), (-?\d+), (-?\d+)\)', ri)]
-    assert len(c["plekken"]) == 9 and c["namen"], "ReiskaartIndeling.java not read"   # (Z7-verhaal: + vadswatt; z8: + ridderrijk)
+    assert len(c["plekken"]) == 10 and c["namen"], "ReiskaartIndeling.java not read"   # (Z7-verhaal: + vadswatt; z8: + ridderrijk; z9: + opengeslagen_boek)
     return c
 
 

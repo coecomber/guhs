@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "kleur=creme": {
+      "model": "guhs:block/z9/papierspriet_creme"
+    },
+    "kleur=creme2": {
+      "model": "guhs:block/z9/papierspriet_creme2"
+    },
+    "kleur=lila": {
+      "model": "guhs:block/z9/papierspriet_lila"
+    },
+    "kleur=roze": {
+      "model": "guhs:block/z9/papierspriet_roze"
+    },
+    "kleur=geel": {
+      "model": "guhs:block/z9/papierspriet_geel"
+    },
+    "kleur=mint": {
+      "model": "guhs:block/z9/papierspriet_mint"
+    },
+    "kleur=perzik": {
+      "model": "guhs:block/z9/papierspriet_perzik"
+    },
+    "kleur=blauw": {
+      "model": "guhs:block/z9/papierspriet_blauw"
+    }
+  }
+}

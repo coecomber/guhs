@@ -112,23 +112,23 @@ public class Z8ContractGameTests {
                         || ReiskaartIndeling.NAMEN.stream().noneMatch(x -> x.zone() == zone));
                 eis(fout, n + ": music in the zone", hub != null && (GeluidPlan.streekOp(hub.getX(), hub.getY(), hub.getZ()) != null
                         || Gebieden.op(hub.getX(), hub.getY(), hub.getZ()) != null && Gebieden.op(hub.getX(), hub.getY(), hub.getZ()).stad()));
-                eis(fout, n + ": town gossip pool", Steden.ALLE.values().stream().anyMatch(s -> s.zone() == zone) || n == 8);   // (leven)
-                if (n < 8 || !WACHT.contains("boek")) {
+                eis(fout, n + ": town gossip pool", Steden.ALLE.values().stream().anyMatch(s -> s.zone() == zone) || n >= 8);   // (leven)
+                if (af(n, "boek")) {
                     eis(fout, n + ": book page", Voltooiing.zone("zone" + n) != null && taal.has("vadsrijk.voltooiing.zone.zone" + n));
                 }
-                if (n < 8 || !WACHT.contains("ftb")) {
+                if (af(n, "ftb")) {
                     eis(fout, n + ": FTB", nl.juiced.guhs.feature.vadsrijk.ftb.VrFtb.ZONES >= n);
                 }
-                if (n < 8 || !WACHT.contains("loot")) {
+                if (af(n, "loot")) {
                     eis(fout, n + ": own loot pool", ZonePools.ids(n).size() >= 10);
                 }
-                if (n < 8 || !WACHT.contains("biomen")) {
+                if (af(n, "biomen")) {
                     eis(fout, n + ": biome", hub != null && !nl.juiced.guhs.feature.vadsrijk.biomen.VadsrijkBiomen.id(hub.getX(), hub.getY(), hub.getZ()).startsWith("vl_"));
                 }
-                if (n < 8 || !WACHT.contains("quests")) {
+                if (n < 9 && af(n, "quests")) {   // (zone 9 has no main line)
                     eis(fout, n + ": main quests", Quests.alle().values().stream().anyMatch(q -> q.hoofd() && ZoneBoeken.zoneVan(q.id()) == zone));
                 }
-                if (n < 8 || !WACHT.contains("bazen")) {
+                if (af(n, "bazen")) {
                     eis(fout, n + ": boss book", Bazenboek.alle().stream().anyMatch(b -> b.zone == zone));
                 }
             }
@@ -147,8 +147,13 @@ public class Z8ContractGameTests {
         helper.succeed();
     }
 
+    /** Does zone n have this already? (zones 8 and 9 each have their own list of what is still to come) */
+    private static boolean af(int n, String wat) {
+        return n < 8 || !(n == 8 ? WACHT : nl.juiced.guhs.feature.vadsrijk.zone9.Z9ContractGameTests.WACHT).contains(wat);
+    }
+
     private static boolean AMBACHT(int n) {
-        return nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtPlekken.zones().contains(n) || n == 8;
+        return nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtPlekken.zones().contains(n) || n >= 8;
     }
 
     private static ServerPlayer hoogste(ServerPlayer p, int n) {
@@ -269,7 +274,7 @@ public class Z8ContractGameTests {
                         + (int) GrauweNevel.diepte(l[0], l[1]) + ")");
             }
             helper.assertTrue(!Barrieres.vrij(4950, 224, -1774) && !Barrieres.vrij(5900, 70, -1200), "the ring's crest and zone 9 stay closed");
-            helper.assertTrue(ZonePoort.zoneOp(4566.5, 69, -621.5) == 8 && ZonePoort.alleOpen(), "the campfire is zone 8's now");
+            helper.assertTrue(ZonePoort.zoneOp(4566.5, 69, -621.5) == 8 && !ZonePoort.serverDicht(p, 8), "the campfire is zone 8's now");
             helper.assertTrue(NiemandslandBoek.dichtsteZone(4566, -622) == 8 && NiemandslandBoek.dichtsteZone(4415, -683) == 6, "the split of the strip");
             helper.assertTrue(!"oostgrens".equals(Barrieres.soort(4400, 70, -500, false)), "no 'the Oostroute ends here' on the strip");
             klaar(p, Z8Ids.NA);

@@ -35,6 +35,13 @@
     "guhs:zeegroen_gras",
     "guhs:schildjeszand",
     "guhs:zalmklei_streep_a",
-    "guhs:zalmklei_streep_b"
+    "guhs:zalmklei_streep_b",
+    "guhs:vr_z9_papiergras",
+    "guhs:vr_z9_inktletter",
+    "guhs:vr_z9_papier",
+    "guhs:vr_z9_papiergras_plaat",
+    "guhs:vr_z9_inktletter_plaat",
+    "guhs:vr_z9_papier_plaat",
+    "guhs:vr_z9_papiergras_sprietplaat"
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "licht=false": [
+      {
+        "model": "guhs:block/z9/inktletter"
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 270
+      }
+    ],
+    "licht=true": [
+      {
+        "model": "guhs:block/z9/inktletter_licht"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 270
+      }
+    ]
+  }
+}

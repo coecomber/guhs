@@ -192,6 +192,9 @@ public final class GrauweNevel {
         l.add(veelhoek("z8_overgang", 4240, -860, 4570, -860, 4570, -40, 4240, -40));             // the strip from the Zijdeland (x 4288..4543)
         l.add(veelhoek("z8_zuidkust", 4240, -120, 5860, -120, 5860, 230, 4240, 230));              // the bay of De Berenkuil and the beaches, out to sea
         gang(l, "tunnel_z");                                                        // the Paradise's south tunnel comes out in Het Ridderrijk
+        // z9: Het Opengeslagen Boek (zone 9), only from openZones 9; it overlaps zone 8's margin, so there is no mist on their border
+        l.add(zone("z9"));
+        l.add(vak(VadsrijkZones.Zone.Z9, 24));
         SPEELBAAR = List.copyOf(l);
     }
 

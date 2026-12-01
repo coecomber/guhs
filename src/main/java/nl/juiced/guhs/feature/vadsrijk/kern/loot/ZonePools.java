@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * <p>The tables are read at call time (items' {@code lootErbij} adds pieces at server start, so a cache could miss them).
  */
 public final class ZonePools {
-    public static final int ZONES = 8;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*)
+    public static final int ZONES = 9;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*); z9: Het Opengeslagen Boek (z9wezens:*)
 
     private ZonePools() {
     }
@@ -70,8 +70,8 @@ public final class ZonePools {
     public static List<BasisType> voorZone(int zone, @Nullable String klasse) {
         List<BasisType> l = new ArrayList<>();
         Set<String> pool = ids(zone);
-        if (pool.isEmpty() && zone > 1) {
-            pool = ids(zone - 1);   // z8: (no tables of that zone in this build)
+        for (int lager = Math.min(ZONES, zone) - 1; pool.isEmpty() && lager >= 1; lager--) {
+            pool = ids(lager);   // z8, z9: (no tables of that zone in this build: the zone before it)
         }
         for (String id : pool) {
             BasisType t = BasisTypes.van(id);

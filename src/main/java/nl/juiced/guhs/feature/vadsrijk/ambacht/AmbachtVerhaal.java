@@ -125,6 +125,7 @@ public final class AmbachtVerhaal {
         Zone7Haken.registreer();   // Z7-ambacht: the T7 gathering groups of zone 7 + the Vadswatt teachers' workshops
         NiemandslandHaken.registreer();   // Ronde 19: the no-man's-land spots between zones 6 and 7
         Zone8Haken.registreer();   // z8: Het Ridderrijk
+        Zone9Haken.registreer();   // z9: Het Opengeslagen Boek
         PiepHaken.registreer();   // Het Piep Paradijs (number 99 in these tables only)
         plekken();
         MateriaalTas.GEGEVEN.add(AmbachtVerhaal::verzameld);

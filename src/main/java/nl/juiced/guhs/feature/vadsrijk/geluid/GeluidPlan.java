@@ -122,6 +122,8 @@ public final class GeluidPlan {
 
     /** z8: any zone-8 id without a streek of its own ({@link #EXTRA}: the leven slice puts them there) and the zone-8 box. */
     private static final Streek ZONE8 = new Streek("z8", List.of("vadswatt_oever"), "weide");
+    /** z9: any zone-9 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-9 box. */
+    private static final Streek ZONE9 = new Streek("z9", List.of("vadswatt_oever"), "weide");
 
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
@@ -160,6 +162,9 @@ public final class GeluidPlan {
             if (gebied.startsWith("z8") && StadsMuziek.stadVan(gebied) == null) {   // z8 (z8_, z8kerker_, ...)
                 return ZONE8;
             }
+            if (gebied.startsWith("z9") && StadsMuziek.stadVan(gebied) == null) {   // z9
+                return ZONE9;
+            }
             if (StadsMuziek.stadVan(gebied) != null) {
                 return null;
             }
@@ -184,6 +189,10 @@ public final class GeluidPlan {
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone8(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 8
                 && StadsMuziek.stadOp(x, y, z) == null) {
             return ZONE8;
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 9
+                && StadsMuziek.stadOp(x, y, z) == null) {
+            return ZONE9;
         }
         return null;
     }
@@ -236,7 +245,7 @@ public final class GeluidPlan {
         if (p.startsWith("vr_z6raid_baas_ster_")) {   // U-Z6MUZIEK: the three constellations share one theme
             return "sterrenbeelden";
         }
-        for (String pre : new String[] {"vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
+        for (String pre : new String[] {"vr_z9_baas_", "vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
             if (p.startsWith(pre)) {
                 p = p.substring(pre.length());
                 break;

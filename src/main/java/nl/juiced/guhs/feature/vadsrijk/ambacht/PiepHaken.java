@@ -36,6 +36,15 @@ import nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepSfeer;
 public final class PiepHaken {
     /** The ambacht tables' number of the Paradise (NOT a Vadsrijk zone; the same as KampvuurReizen.PARADIJS). */
     public static final int ZONE = 99;
+
+    /**
+     * z9: the block of a zone in the Ambachtsboek's spots screen. Five columns x two rows: zones 1-9 in blocks 0-8, the Paradise
+     * always in 9; without spots in zone 8 or 9 ({@code vijf} false) the old four columns, the Paradise in block 7.
+     */
+    public static int vak(int zone, boolean vijf) {
+        return zone == ZONE ? vijf ? 9 : 7 : zone - 1;
+    }
+
     public static final String PRE = "pp_", FRUIT = "pp_fruit_", KORF = "pp_korf_";
     public static final String BLOESEM = "paradijsbloesem", KERS = "piepkers", HONING = "paradijshoning", KOI = "parelkoi", KAASJE = "piepkaasje";
 

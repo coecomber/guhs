@@ -1010,7 +1010,7 @@ BORDEN = {
     "A": ["Achter de heuvels", "klinkt een", "trompet. Vals.", "(nog in aanbouw)"],   # (text only: lang vadsrijk.vasteland.bord.a.*, zone 8 is a surprise)
     "B": ["Kieszone B", "De Duim", "Maarschalk Drukduim", "(nog in aanbouw)"],
     "C": ["Kieszone C", "(thema nog geheim)", "", "(nog in aanbouw)"],
-    "S": ["Kleine zone", "oost van de bergring", "", "(nog in aanbouw)"],
+    "S": ["Achter de heuvels", "ritselt iets.", "Sla zachtjes om.", "(nog in aanbouw)"],   # (text only: lang vadsrijk.vasteland.bord.s.*)
     "K": ["De Keizerzone", "Verboden terrein!", "Op bevel van de", "Grauwe Keizer"],
     "P": ["Het Verborgen", "Paradijs", "(sst... lief zijn", "voor de muisjes)"],
     "brug": ["De Vadsstroombrug", "zuid: Het Zijdeland", "noord: Vadswatt", "(niemandsland)"],

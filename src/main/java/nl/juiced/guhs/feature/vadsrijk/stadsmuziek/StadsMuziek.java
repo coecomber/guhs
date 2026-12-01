@@ -39,7 +39,8 @@ public final class StadsMuziek {
 
     /** The towns above + zone 8's (z8: the leven slice's list). */
     private static List<String> met(String... steden) {
-        return java.util.stream.Stream.concat(java.util.Arrays.stream(steden), nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.MUZIEK.keySet().stream()).toList();
+        return java.util.stream.Stream.of(java.util.Arrays.asList(steden), nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.MUZIEK.keySet(),
+                nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Steden.MUZIEK.keySet()).flatMap(java.util.Collection::stream).toList();   // z8, z9
     }
 
     /** Tunes per town (at least two each, played one after the other). */
@@ -96,7 +97,8 @@ public final class StadsMuziek {
             case "z6_rozenkloof" -> "rozenkloof";   // U-Z6MUZIEK: the zone-6 towns (u-z6wereld area ids)
             case "z6_saffraanpoort" -> "saffraanpoort";   // (K-INT: the beekeepers' town on the branch; a layer, so use stadOp(x, y, z))
             case "z7_vadswatt" -> VADSWATT;   // Z7-ambacht (the mood: vadswattStemming)
-            default -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.muziekStad(gebied);   // z8
+            default -> gebied.startsWith("z9") ? nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Steden.muziekStad(gebied)
+                    : nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.muziekStad(gebied);   // z8, z9
         };
     }
 

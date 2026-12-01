@@ -42,8 +42,8 @@ public class VadsrijkBalans1101GameTests {
     public static void lootPoolsPerZone(GameTestHelper helper) {
         for (int z = 1; z <= ZonePools.ZONES; z++) {
             Set<String> ids = ZonePools.ids(z);
-            if (z == 8 && ids.isEmpty()) {
-                continue;   // z8: until the wezens slice registers z8wezens:* (quests draw from zone 7 then)
+            if (z >= 8 && ids.isEmpty()) {
+                continue;   // z8, z9: until the wezens slices register z8wezens:* / z9wezens:* (quests draw from the zone before then)
             }
             helper.assertTrue(ids.size() >= 10, "zone " + z + " pool has types: " + ids.size());
             for (String id : ids) {

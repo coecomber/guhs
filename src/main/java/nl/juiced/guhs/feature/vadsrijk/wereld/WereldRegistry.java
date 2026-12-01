@@ -145,6 +145,7 @@ public final class WereldRegistry {
         nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldRegistry.register(modBus);   // U-Z6WERELD: zone 6 Het Zijdeland (map, blocks, areas)
         nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldRegistry.register(modBus);   // zone 7 Vadswatt (map areas, biomes, dev commands)
         nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldRegistry.register(modBus);   // zone 8 Het Ridderrijk (map areas, biomes, dev commands)
+        nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldRegistry.register(modBus);   // zone 9 Het Opengeslagen Boek (paper blocks, map areas, biomes, dev commands)
         nl.juiced.guhs.feature.vadsrijk.zone4.dieren.Z4DierenRegistry.register(modBus);   // T-Z4DIEREN Ouwe Dobber + guh kites
         nl.juiced.guhs.feature.vadsrijk.zone7.deco.VwDecoRegistry.register(modBus);   // 1.11 Vadswatt deco blocks (guhs:vw_*)
     }

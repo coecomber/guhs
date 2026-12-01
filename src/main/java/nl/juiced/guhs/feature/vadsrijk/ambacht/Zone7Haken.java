@@ -111,7 +111,8 @@ public final class Zone7Haken {
 
     /** Is this one of the zone-7 workshops (the teachers in Vadswatt)? */
     public static boolean werkplaats(String npc) {
-        return npc.startsWith("z7_leermeester") || npc.startsWith("z8_leermeester");   // z8: the teachers of De Driesprong work T7 too
+        return npc.startsWith("z7_leermeester") || npc.startsWith("z8_leermeester")   // z8: the teachers of De Driesprong work T7 too
+                || npc.startsWith("z9_leermeester");   // z9: and those of De Boekenlegger
     }
 
     /** Is this point in zone 7 (its tile box)? */
@@ -121,6 +122,6 @@ public final class Zone7Haken {
 
     /** Is this a zone-7 boss by its entity type path ({@code vr_z7_baas_*}, {@code vr_z7kerker_*}, {@code vr_z7raid_*}, ...)? */
     public static boolean zone7Baas(String typePad) {
-        return typePad.startsWith("vr_z7") || typePad.startsWith("vr_z8");   // z8: also zone 8 (the Raderkern)
+        return typePad.startsWith("vr_z7") || typePad.startsWith("vr_z8") || typePad.startsWith("vr_z9");   // z8, z9: also zones 8 and 9 (the Raderkern)
     }
 }

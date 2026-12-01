@@ -261,20 +261,21 @@ public class AmbachtScherm extends EcoScherm {
 
     private void plekken(GuiGraphicsExtractor g) {
         // (U-AMBACHT2: every zone; the zone-4 fishing spots were missing here. 1.11: 4 columns x 2 rows, zone 7 ran into the lines below;
-        // the last block = Het Piep Paradijs, once found; z8: five columns once Het Ridderrijk (zone 8) has spots too)
+        // the last block = Het Piep Paradijs, once found; z8, z9: five columns once zone 8 or 9 has spots too: PiepHaken.vak)
         ListTag l = data.getListOrEmpty("plekken");
-        boolean acht = false;
+        boolean vijf = false;
         for (int i = 0; i < l.size(); i++) {
-            acht |= l.getCompoundOrEmpty(i).getIntOr("zone", 1) == 8;
+            int n = l.getCompoundOrEmpty(i).getIntOr("zone", 1);
+            vijf |= n == 8 || n == 9;
         }
-        int kolommen = acht ? 5 : 4, kolom = (w - 16) / kolommen, rijH = 64;
+        int kolommen = vijf ? 5 : 4, kolom = (w - 16) / kolommen, rijH = 64;
         int zone = 0, x = left + 8, y = top + 42;
         for (int i = 0; i < l.size(); i++) {
             CompoundTag e = l.getCompoundOrEmpty(i);
             int z = e.getIntOr("zone", 1);
             if (z != zone) {
                 zone = z;
-                int vak = z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? acht ? 8 : 7 : z - 1;
+                int vak = nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.vak(z, vijf);
                 x = left + 8 + (vak % kolommen) * kolom;
                 y = top + 42 + (vak / kolommen) * rijH;
                 g.text(font, (z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")

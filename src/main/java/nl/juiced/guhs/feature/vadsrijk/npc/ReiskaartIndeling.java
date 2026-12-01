@@ -68,7 +68,8 @@ public final class ReiskaartIndeling {
             new Plek("hoogvads", 5, 2716, -520, VadsrijkZones.LAND_Z5),
             new Plek("zijdeland", 6, 3762, -800, VadsrijkZones.LAND_Z6),
             new Plek("vadswatt", 7, 3840, -1866, VadsrijkZones.LAND_Z7),
-            new Plek("ridderrijk", 8, 5190, -248, VadsrijkZones.LAND_Z8));   // z8: De Driesprong
+            new Plek("ridderrijk", 8, 5190, -248, VadsrijkZones.LAND_Z8),   // z8: De Driesprong
+            new Plek("opengeslagen_boek", 9, 5994, -984, VadsrijkZones.LAND_Z9));   // z9: De Boekenlegger
 
     @Nullable
     public static Plek plek(String id) {
@@ -145,5 +146,6 @@ public final class ReiskaartIndeling {
             new Naam("z8_toernooiveld", 8, 5180, -420),
             new Naam("z8_hertenbos", 8, 4850, -450),
             new Naam("z8_jachtbos", 8, 5340, -110),
-            new Naam("z8_dassenland", 8, 5640, -450));
+            new Naam("z8_dassenland", 8, 5640, -450),
+            new Naam("z9_boek", 9, 5940, -1250));
 }

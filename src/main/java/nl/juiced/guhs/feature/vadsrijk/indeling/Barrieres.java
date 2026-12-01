@@ -79,6 +79,7 @@ public final class Barrieres {
             new Vrij("z6", 3730, -760, 470, 330, -64),            // U-Z6WERELD: Het Zijdeland (the mainland west coast x ~3292; De Roze Kliffen + de Zijdewind across the strait)
             new Vrij("z7", 4000, -2048, 490, 460, -64),           // zone 7 Vadswatt (relocated, continent layout; closed by the gate)
             new Vrij("z8", 5184, -352, 660, 500, -64),            // zone 8 Het Ridderrijk (only while it is open: GrauweNevel.dicht)
+            new Vrij("z9", 5952, -1248, 430, 460, -64),           // zone 9 Het Opengeslagen Boek (likewise)
             new Vrij("proeftuin", 3096, 3096, 140, 140, -64));
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */

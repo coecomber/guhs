@@ -67,6 +67,7 @@ public final class AmbachtBoek {
                 case 5 -> "minecraft:feather";
                 case PiepHaken.ZONE -> "minecraft:pink_petals";
                 case 8 -> "minecraft:shield";
+                case 9 -> "minecraft:book";
                 default -> "minecraft:string";   // 1.10.4: zone 6 (Het Zijdeland)
             }, d, zone == PiepHaken.ZONE));   // (the secret Paradise is shown, but never counts for the 100 %)
         }

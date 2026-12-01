@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "guhs:block/z9/papier",
+    "side": "guhs:block/z9/papier_zij",
+    "top": "guhs:block/z9/papier"
+  }
+}

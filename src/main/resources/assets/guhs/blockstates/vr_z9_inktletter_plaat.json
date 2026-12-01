@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "licht=false,type=bottom": [
+      {
+        "model": "guhs:block/z9/inktletter_plaat"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat",
+        "y": 270
+      }
+    ],
+    "licht=false,type=top": [
+      {
+        "model": "guhs:block/z9/inktletter_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_plaat_top",
+        "y": 270
+      }
+    ],
+    "licht=false,type=double": [
+      {
+        "model": "guhs:block/z9/inktletter"
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter",
+        "y": 270
+      }
+    ],
+    "licht=true,type=bottom": [
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat",
+        "y": 270
+      }
+    ],
+    "licht=true,type=top": [
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat_top"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat_top",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat_top",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht_plaat_top",
+        "y": 270
+      }
+    ],
+    "licht=true,type=double": [
+      {
+        "model": "guhs:block/z9/inktletter_licht"
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/z9/inktletter_licht",
+        "y": 270
+      }
+    ]
+  }
+}

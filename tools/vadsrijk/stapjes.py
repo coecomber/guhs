@@ -675,12 +675,12 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
 
 # ------------------------------------------------------------------------------------------------ zones / ledger
 def zone_van(x, z):
-    for k in ("kamp", "z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8"):
+    for k in ("kamp", "z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9"):
         a0, b0, a1, b1 = IN.LAND[k]
         if a0 <= x <= a1 and b0 <= z <= b1:
             return k
     tx, tz = x // T, z // T
-    for k in ("kamp", "z1", "z2", "z3", "z5", "z4", "z6", "z7", "z8"):
+    for k in ("kamp", "z1", "z2", "z3", "z5", "z4", "z6", "z7", "z8", "z9"):
         a0, b0, a1, b1 = IN.TEGELS[k]
         if a0 <= tx <= a1 and b0 <= tz <= b1:
             return k

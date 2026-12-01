@@ -387,6 +387,9 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_z8verhaal', 'vadsrijk_z8wezens', 'vadsrijk_z8kerker', 'vadsrijk_z8raid', 'vadsrijk_z8rijdieren',
             'vadsrijk_z8spelen', 'vadsrijk_z8wapen', 'vadsrijk_z8beweging', 'vadsrijk_z8leven',
             'vadsrijk_z8contract',
+            # zone 9 Het Opengeslagen Boek: likewise, its contract module last
+            'vadsrijk_z9verhaal', 'vadsrijk_z9figuren', 'vadsrijk_z9spullen', 'vadsrijk_z9decor', 'vadsrijk_z9wezens',
+            'vadsrijk_z9spelen', 'vadsrijk_z9rijdieren', 'vadsrijk_z9leven', 'vadsrijk_z9contract',
             ]
 
 
