@@ -176,7 +176,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_03_kaas", new BlockPos(5810, 102, -1257)),
             Map.entry("z9_03_kaashuis", new BlockPos(5808, 102, -1263)),
             Map.entry("z9_03_kaaszolder", new BlockPos(5810, 108, -1268)),
-            Map.entry("z9_03_kruis", new BlockPos(5779, 103, -1241)),
+            Map.entry("z9_03_kruis", new BlockPos(5779, 102, -1241)),
             Map.entry("z9_03_pad", new BlockPos(5791, 102, -1213)),
             Map.entry("z9_03_peperkoek", new BlockPos(5785, 102, -1261)),
             Map.entry("z9_03_peperkoekhuis", new BlockPos(5784, 102, -1267)),

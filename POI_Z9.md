@@ -195,7 +195,7 @@
 | `z9_03_kaas` | 5810, 102, -1257 | Bigguh Kaas voor de deur |
 | `z9_03_kaashuis` | 5808, 102, -1263 | in het kaashuis |
 | `z9_03_kaaszolder` | 5810, 108, -1268 | boven in het kaashuis (begin glijbaan) |
-| `z9_03_kruis` | 5779, 103, -1241 | kruis van de niesbaan (kijkt naar de hooiberg, 30 blokken) |
+| `z9_03_kruis` | 5779, 102, -1241 | kruis van de niesbaan (kijkt naar de hooiberg, 30 blokken) |
 | `z9_03_pad` | 5791, 102, -1213 | end of the path |
 | `z9_03_peperkoek` | 5785, 102, -1261 | Bigguh Peperkoek voor de deur |
 | `z9_03_peperkoekhuis` | 5784, 102, -1267 | in het peperkoekhuis |

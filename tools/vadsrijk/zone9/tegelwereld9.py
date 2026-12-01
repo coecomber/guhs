@@ -18,7 +18,7 @@ _kl = KE.klasse
 def klasse(s):
     if "vr_z9_" in s:
         n = s.split("[")[0].split("vr_z9_")[1]
-        if n in ("papierspriet", "papiertje", "decor", "slotbord", "ezelsoor"):
+        if n in ("papierspriet", "papiertje", "decor", "slotbord", "ezelsoor", "spiegel") or n.startswith(("spel_", "ding_")):      # (no collision)
             return KE.PASS
         if n == "papiergras_sprietplaat":
             return KE.HALF

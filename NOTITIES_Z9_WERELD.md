@@ -3,7 +3,7 @@
 ## Build
 - `python tools/vadsrijk/zone9/maak9.py [--npz] [--geen-tegels]` (~2 min with tiles, ~35 s without, ~1 GB, takes `guhs_vw_tools/tegels.lock`): plan9 (cached,
   `_cache/z9_plan.pkl`; the mainland's columns in `_cache/z9_basis.npz`) -> columns -> sprookje_01..13 -> decor9 -> boekenlegger -> land9 -> margebos -> green -> blocks of decor9 (and of
-  spelen9 / figuren9 once `spelplek9` / `dingen9_plek` are merged: they are called when the module exists) -> 156 tiles -> return portal -> verbind, vrijpad, verbind.
+  spelen9 / figuren9 spelen9 `spelplek9` 34, figuren9 `dingen9_plek` 59; called when the module exists) -> 156 tiles -> return portal -> verbind, vrijpad, verbind.
 - Then `poi9.py` (spots on the real tiles), `loopcheck9.py --tegels`, `audit9.py`, `foto9.py <map> --tegels <names>`.
 - `letters9.py` only when the text changes (needs Georgia); a build reads `letters9.json`. `papiertje9.py` (block `vr_z9_papiertje`), `biomen9.py`: run once, idempotent.
 

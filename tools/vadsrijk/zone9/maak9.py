@@ -316,11 +316,11 @@ def andere_slices(W):
         log("spelplek9 is er nog niet (slice spelen9)")
     try:
         import dingen9_plek
-        n = 0
+        n = weg = 0
         for (x, y, z, s) in dingen9_plek.plaatsen({k: tuple(v["p"]) + (v["yaw"],) for k, v in W.ankers.items()}, W.beweging, W.get):
             W.zet(x, y, z, None if s == "minecraft:air" else s)
-            n += 1
-        log("dingen9_plek", n)
+            n, weg = n + (s != "minecraft:air"), weg + (s == "minecraft:air")
+        log("dingen9_plek: %d dingen, %d invallers weg" % (n, weg))
     except ImportError:
         log("dingen9_plek is er nog niet (slice figuren9)")
 
