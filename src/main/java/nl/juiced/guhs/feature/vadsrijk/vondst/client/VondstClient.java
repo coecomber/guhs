@@ -264,7 +264,9 @@ public final class VondstClient {
         }
         e.setCanceled(true);
         e.setSwingHand(true);
-        mc.player.playSound(SoundEvents.ITEM_PICKUP, 0.6f, 1.2f);
+        if (!d.bron.getBooleanOr("altijd", false)) {   // (a lift is not picked up)
+            mc.player.playSound(SoundEvents.ITEM_PICKUP, 0.6f, 1.2f);
+        }
         ClientPacketDistributor.sendToServer(new VondstPayloads.Pak(d.doel, d.id));
     }
 }

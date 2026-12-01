@@ -368,6 +368,7 @@ public final class Verzamelen {
         double xp = (g.eigenLevel() ? AmbachtXp.verzamelPlek(nodig, lv) : AmbachtXp.verzamel(g.tier(), lv)) * (1 + 0.1 * q) * (zeld ? 3 : 1) * (afk ? 0.5 : 1);
         AmbachtData.geefXp(p, g.ambacht(), Math.round(xp), true);
         AmbachtData.voegToe(p, "plekken", g.id());
+        PlekGids.geoogst(p, g);   // 1.11.6
         AmbachtData.tag(p).putLong("oogsten", AmbachtData.tag(p).getLongOr("oogsten", 0L) + 1);
         nl.juiced.guhs.feature.vadsrijk.zone3.systemen.Premies.meld(p, "ambacht", 1);   // ("event:ambacht" bounties, if any)
         Bestelbord.verzameld(p, g.ambacht(), n);

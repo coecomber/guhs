@@ -10,6 +10,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
+import nl.juiced.guhs.feature.vadsrijk.ambacht.client.PlekRij;
 import nl.juiced.guhs.feature.vadsrijk.economie.client.EcoScherm;
 import nl.juiced.guhs.feature.vadsrijk.menu.Paginas;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.BoekIndeling;
@@ -426,7 +427,8 @@ public class BoekScherm extends EcoScherm {
         for (int i = 0; i < dl0.size(); i++) {
             CompoundTag d = dl0.getCompoundOrEmpty(i);
             boolean geheim0 = d.getBooleanOr("g", false) && d.getByteOr("s", (byte) 0) == 0;
-            if (past((i + 1) + ". " + (geheim0 ? "???" : naam(d).getString()) + " " + (d.contains("h") ? hint(d).getString() : ""))) {
+            if (past((i + 1) + ". " + (geheim0 ? "???" : naam(d).getString()) + " " + (d.contains("h") ? hint(d).getString() : "")
+                    + (d.contains("plek") ? PlekRij.onder(d.getCompoundOrEmpty("plek")).getString() : ""))) {
                 CompoundTag dc = d.copy();   // 1.10.3: the row number in the book (= the number on guhs.nl's Geheimen page), also when filtered
                 dc.putInt("nr", i + 1);
                 dl.add(dc);
@@ -435,12 +437,20 @@ public class BoekScherm extends EcoScherm {
         if (dl.isEmpty() && !zoekTekst.isEmpty()) {
             g.text(font, Component.translatable("vadsrijk.menu.zoek.niks"), x, y, ZACHT, false);
         }
-        int zichtbaar = Math.max(1, (onder - y) / REGEL), max = Math.max(0, dl.size() - zichtbaar);
+        // 1.11.6: the gathering spots have a second line (level, state, map point) and can be clicked
+        boolean plekken = !dl.isEmpty() && dl.getCompoundOrEmpty(0).contains("plek");
+        int regelH = plekken ? PlekRij.HOOG : REGEL;
+        int zichtbaar = Math.max(1, (onder - y) / regelH), max = Math.max(0, dl.size() - zichtbaar);
         scroll = Math.max(0, Math.min(scroll, max));
         int lijstTop = y;
         for (int i = scroll; i < dl.size() && i < scroll + zichtbaar; i++) {
             CompoundTag d = dl.getCompoundOrEmpty(i);
             int s = d.getByteOr("s", (byte) 0);
+            CompoundTag plek = d.getCompoundOrEmpty("plek");
+            boolean isPlek = d.contains("plek");
+            if (isPlek && (PlekRij.wijst(plek) || PlekRij.klikbaar(plek) && binnen(mx, my, x - 3, y, pw + 5, regelH))) {
+                g.fill(x - 3, y, x + pw + 2, y + regelH - 1, PlekRij.wijst(plek) ? LINT_ZACHT : 0xFFFFE9F3);
+            }
             boolean klaar = s == 2, bezig = s == 1, geheim = d.getBooleanOr("g", false) && !klaar && !bezig;
             // the tick box
             g.fill(x, y + 1, x + 8, y + 9, klaar ? GROEN : bezig ? 0xFFE0A020 : 0xFFD8C8D2);
@@ -457,7 +467,20 @@ public class BoekScherm extends EcoScherm {
             g.text(font, tekst, tx, y + 1, kleur, false);
             boolean los = d.getBooleanOr("l", false);   // (shown, not counted)
             // a hint after the name for what isn't done yet (secrets: only the hint)
-            if (!klaar && d.contains("h")) {
+            if (isPlek) {
+                Component punt = PlekRij.punt(plek);
+                int puntB = (int) (font.width(punt) * 0.75f), ruimte = pw - 12;
+                Component onderRegel = PlekRij.onder(plek);
+                boolean metPunt = puntB > 0 && (int) (font.width(onderRegel) * 0.75f) + 6 + puntB <= ruimte;
+                klein(g, nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, onderRegel, (int) (ruimte / 0.75f)), tx, y + 11, GRIJS);
+                if (metPunt) {
+                    klein(g, punt.getVisualOrderText(), x + pw - puntB, y + 11, GRIJS);
+                }
+                tip(mx, my, x, y, pw, regelH, PlekRij.tip(plek));
+                if (PlekRij.klikbaar(plek)) {
+                    klikvlak(x - 3, y, pw + 5, regelH, () -> PlekRij.klik(plek, "boek"));
+                }
+            } else if (!klaar && d.contains("h")) {
                 Component hint = hint(d);
                 int over = pw - 12 - font.width(tekst) - 4;
                 String ht = font.plainSubstrByWidth(hint.getString(), (int) (over / 0.75f));
@@ -479,7 +502,7 @@ public class BoekScherm extends EcoScherm {
             } else if (bezig) {
                 tip(mx, my, x, y, pw, REGEL, List.of(naam, Component.translatable("vadsrijk.voltooiing.bezig").withStyle(ChatFormatting.GOLD)));
             }
-            y += REGEL;
+            y += regelH;
         }
         if (max > 0) {
             // a little scroll bar
