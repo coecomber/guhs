@@ -214,8 +214,8 @@ public class VadsrijkAmbachtPiepGameTests {
         PiepHaken.zetGezien(p, true);
         helper.assertTrue(zichtbaar(p) && plekkenRij(p), "shown after");
         for (var c : AmbachtBoek.bouw()) {
-            if (c.id().equals("plekken_8")) {
-                helper.fail("the Paradise is no longer page 8");
+            if (c.id().equals("plekken_8")) {   // (page 8 is Het Ridderrijk now: nothing of the Paradise on it)
+                helper.assertTrue(c.dingen().stream().allMatch(d -> d.id().startsWith("z8_")), "the Paradise is no longer page 8");
             }
             if (c.id().equals("plekken_99")) {
                 helper.assertTrue(c.later() && c.dingen().stream().allMatch(d -> d.geheim()), "the Paradise page: shown, not counted");

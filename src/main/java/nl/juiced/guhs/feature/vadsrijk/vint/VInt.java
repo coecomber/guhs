@@ -29,7 +29,7 @@ public final class VInt {
 
     /** z8: the pocket of De Rijdende Burcht (its music is the raid slice's own; no area themes). */
     public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek Z8RAID_STREEK =
-            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z8raid_burcht", java.util.List.of(), "toren");
+            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z8raid_burcht", java.util.List.of(), "burcht");
 
     private VInt() {
     }

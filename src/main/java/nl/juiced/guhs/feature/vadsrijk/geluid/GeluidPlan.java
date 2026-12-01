@@ -35,7 +35,9 @@ public final class GeluidPlan {
             // U-Z6MUZIEK: zone 6, het Zijdeland (De Zoutvlakte has a night version)
             "roze_duinen", "palmenkloven", "zoutvlakte", "zoutvlakte_nacht", "ruinedal", "moederoase",
             // Z7-ambacht: zone 7, Vadswatt (the town itself plays its town tunes: silent / half / lit, StadsMuziek)
-            "vadswatt_oever", "vadswatt_hoeves", "vadswatt_kopermijn", "vadswatt_proefveld", "vadswatt_proefveld_nacht");
+            "vadswatt_oever", "vadswatt_hoeves", "vadswatt_kopermijn", "vadswatt_proefveld", "vadswatt_proefveld_nacht",
+            // z8-leven: zone 8, Het Ridderrijk (the castles, the field and De Driesprong play their town tunes)
+            "ridder_velden", "ridder_velden_nacht", "ridder_hertenbos", "ridder_kust", "ridder_kroonheuvel", "ridder_jachtbos", "ridder_dassenland");
 
     /** Every boss theme (after {@code vr.geluid.baas.}). */
     public static final List<String> BAAS_THEMAS = List.of(
@@ -50,18 +52,22 @@ public final class GeluidPlan {
             "zandwachter", "spiegelvizier", "sterrenbeelden", "ringeling",
             // Z7-ambacht: zone 7 - field bosses, the dungeon (Het Hart van de Centrale), the Kopermijn run, the raid (De Wijstoren)
             "stoomwals", "vonkenkoningin", "ketelsmoor", "opperdemper", "grote_demper", "boorkop", "posterwand", "omroep", "wijsneus",
+            // z8-leven: zone 8 - field bosses, the dungeon (De Kroonruine), the raid (De Rijdende Burcht)
+            "reus", "draak", "deurwachters", "kruimels", "harnas", "stempel", "streng", "brie",
             "algemeen");
 
     /** The stingers (after {@code vr.geluid.stinger.}). */
     public static final List<String> STINGERS = List.of("ontdekking", "quest_klaar", "level_op", "baas_verslagen", "geheim",
             "baken", "moederoase",   // U-Z6MUZIEK: a star beacon lit, De Moederoase found
-            "wijk_licht", "centrale");   // Z7-ambacht: a Vadswatt ward lights up, the Centrale awakens
+            "wijk_licht", "centrale",   // Z7-ambacht: a Vadswatt ward lights up, the Centrale awakens
+            "ridderslag");   // z8-leven: knighted by an order
 
     /** The ambience beds (after {@code vr.geluid.bed.}); their now-and-then sounds are {@code vr.geluid.sfeer.<same name>}. */
     public static final List<String> BEDDEN = List.of("weide", "bos", "sporen", "grot", "tempel", "meer", "berg", "kloof", "wortel", "kruin",
             "honing", "kust", "krekels",
             "duinen", "oase", "bazaar", "sterren", "toren",   // U-Z6MUZIEK (soft: the dunes have only a sand hiss, no wind)
             "stoomstil", "stoomstad", "kopermijn", "proefveld",   // Z7-ambacht: Vadswatt silent / lit, the copper mine, the test field
+            "toernooi", "burcht",   // z8-leven: the tournament field (a far crowd, banners), inside De Rijdende Burcht
             "paradijs", "feetjes");   // Het Piep Paradijs: birds and leaves by day, crickets and fairy chimes at night (no music there)
 
     /** An area "streek": which theme(s) play there and which ambience bed it has. */
@@ -121,7 +127,7 @@ public final class GeluidPlan {
     private static final Streek ZONE7 = new Streek("z7", List.of("vadswatt_oever"), "weide");
 
     /** z8: any zone-8 id without a streek of its own ({@link #EXTRA}: the leven slice puts them there) and the zone-8 box. */
-    private static final Streek ZONE8 = new Streek("z8", List.of("vadswatt_oever"), "weide");
+    private static final Streek ZONE8 = new Streek("z8", List.of("ridder_velden", "ridder_velden_nacht"), "weide");
     /** z9: any zone-9 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-9 box. */
     private static final Streek ZONE9 = new Streek("z9", List.of("vadswatt_oever"), "weide");
 
@@ -129,14 +135,24 @@ public final class GeluidPlan {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
     }
 
-    /** The streek of an area id (+ position, for the zone-4/5 fallback boxes); null = no music, no extra ambience. */
+    /** z8-leven: the streek of a place without an area of its own (a raid pocket, a dungeon under a town), or null. */
     @Nullable
-    public static Streek streek(@Nullable String gebied, double x, double y, double z) {
-        for (Plekstreek ps : PLEK_STREKEN) {   // V-INT: places without an area of their own (the raid tower's pocket)
+    public static Streek plekStreek(double x, double y, double z) {
+        for (Plekstreek ps : PLEK_STREKEN) {
             Streek s = ps.streek(x, y, z);
             if (s != null) {
                 return s;
             }
+        }
+        return null;
+    }
+
+    /** The streek of an area id (+ position, for the zone-4/5 fallback boxes); null = no music, no extra ambience. */
+    @Nullable
+    public static Streek streek(@Nullable String gebied, double x, double y, double z) {
+        Streek plek = plekStreek(x, y, z);   // V-INT: places without an area of their own (the raid tower's pocket)
+        if (plek != null) {
+            return plek;
         }
         if (gebied != null) {
             Streek ex = EXTRA.get(gebied);   // U-GROTTEN
@@ -272,7 +288,7 @@ public final class GeluidPlan {
     /** Is this a bed under the ground / indoors (no crickets, no birds)? */
     public static boolean binnenBed(String bed) {
         return switch (bed) {
-            case "grot", "wortel", "tempel", "toren" -> true;   // (U-Z6MUZIEK: the grey tower: only its drone, day and night)
+            case "grot", "wortel", "tempel", "toren", "burcht" -> true;   // (U-Z6MUZIEK: the grey tower: only its drone, day and night)
             default -> false;
         };
     }
@@ -304,6 +320,9 @@ public final class GeluidPlan {
 
     // ---- U-Z6MUZIEK: boss music ids of other slices that map onto our themes ---------------------------------------------
 
+    /** z8-leven: Ridder Brie's second phase: the loop {@code vr.geluid.baas.brie_vals} (no last-phase loop, no fanfare of its own). */
+    public static final String BRIE_VALS = "brie_vals";
+
     /** A foreign boss music id read as one of our themes + whether it names the boss's last (intense) phase. */
     public record Alias(String thema, boolean laatsteFase) {
     }
@@ -326,6 +345,10 @@ public final class GeluidPlan {
             i = id.indexOf(pre);
         }
         if (i < 0) {
+            pre = "vr.z8raid.muziek.";   // z8-leven: De Rijdende Burcht (Streng and Brie have 3 phases)
+            i = id.indexOf(pre);
+        }
+        if (i < 0) {
             return null;
         }
         String r = id.substring(i + pre.length());
@@ -338,7 +361,10 @@ public final class GeluidPlan {
         if (!BAAS_THEMAS.contains(r) || r.equals("algemeen")) {
             return null;
         }
-        int laatste = r.equals("ringeling") || r.equals("wijsneus") ? 3 : 2;
+        if (r.equals("brie") && fase == 2) {   // z8-leven: his fanfare out of tune (a loop of its own; phase 3 = the violin)
+            return new Alias(BRIE_VALS, false);
+        }
+        int laatste = r.equals("ringeling") || r.equals("wijsneus") || r.equals("streng") || r.equals("brie") ? 3 : 2;
         return new Alias(r, fase >= laatste);
     }
 
@@ -370,7 +396,7 @@ public final class GeluidPlan {
         int i = id.indexOf("vr.geluid.baas.");
         if (i < 0) {
             Alias a = alias(id);   // U-Z6MUZIEK: the raid's own ids
-            return a == null ? null : a.thema();
+            return a == null ? null : a.thema().equals(BRIE_VALS) ? "brie" : a.thema();
         }
         String t = id.substring(i + "vr.geluid.baas.".length());
         return BAAS_THEMAS.contains(t) ? t : null;

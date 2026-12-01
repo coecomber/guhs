@@ -75,6 +75,11 @@ public final class GeluidSpeler {
     // stingers + the dev preview
     @Nullable
     private static Lus stinger, voorbeeld;
+    /** z8-leven: a piece another slice asks for right now (a film's music, the raid's gallop). */
+    @Nullable
+    private static Lus extra;
+    @Nullable
+    private static String extraId;
     private static final Deque<String> RIJ = new ArrayDeque<>();
 
     private GeluidSpeler() {
@@ -121,9 +126,34 @@ public final class GeluidSpeler {
         gebiedTick(mc);
     }
 
+    /**
+     * z8-leven: play this sound event (without "guhs:") as THE music from now on, or null = fade it out. Call it every client tick; the
+     * same id keeps playing. It follows the boss music volume; the area music and the town tunes wait.
+     */
+    public static void extra(@Nullable String id, boolean lus) {
+        if (java.util.Objects.equals(id, extraId)) {
+            if (extra != null && extra.klaar()) {
+                extra = null;   // (ended by itself: extraId stays, so it does not start again)
+            }
+            return;
+        }
+        extraId = id;
+        if (extra != null) {
+            extra.uit(30);
+            extra = null;
+        }
+        if (id == null || GeluidConfig.bazen() <= 0) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        mc.getMusicManager().stopPlaying();
+        extra = new Lus(id, event(id), SoundSource.MUSIC, () -> BAAS_VOL * GeluidConfig.bazen(), 10, lus);
+        mc.getSoundManager().play(extra);
+    }
+
     /** Something else owns the music now. */
     private static boolean stilte() {
-        return baas != null || RijkHud.baasActief() || SceneSpeler.actief() || CutsceneSpeler.actief() || voorbeeld != null;
+        return extra != null || baas != null || RijkHud.baasActief() || SceneSpeler.actief() || CutsceneSpeler.actief() || voorbeeld != null;
     }
 
     // ---- area music -------------------------------------------------------------------------------------------------------
@@ -211,7 +241,7 @@ public final class GeluidSpeler {
         if (mc.screen != null && mc.screen.getBackgroundMusic() != null) {
             return;
         }
-        if (gebied != null || baas != null || stinger != null || voorbeeld != null
+        if (gebied != null || baas != null || stinger != null || voorbeeld != null || extra != null
                 || mc.level != null && Vadsrijk.in(mc.level) && GeluidConfig.gebied() > 0) {
             event.overrideMusic(null);
         }
@@ -482,12 +512,13 @@ public final class GeluidSpeler {
     /** Leaving a world or a server: everything off at once. */
     private static void wis() {
         Minecraft mc = Minecraft.getInstance();
-        for (Lus l : new Lus[] {gebied, baas, baasFase, stinger, voorbeeld}) {
+        for (Lus l : new Lus[] {gebied, baas, baasFase, stinger, voorbeeld, extra}) {
             if (l != null) {
                 mc.getSoundManager().stop(l);
             }
         }
-        gebied = baas = baasFase = stinger = voorbeeld = null;
+        gebied = baas = baasFase = stinger = voorbeeld = extra = null;
+        extraId = null;
         LAATSTE_FASE.clear();
         baasEntity = -1;
         faseVoorbeeldOp = -1;

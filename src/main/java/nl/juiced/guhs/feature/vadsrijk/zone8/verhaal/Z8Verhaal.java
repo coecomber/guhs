@@ -137,7 +137,7 @@ public final class Z8Verhaal {
         Questlog.zetVlag(p, vlag, true);
         RijkScenes.titel(p, Component.translatable(Z + "slag." + orde + ".titel").withStyle(ChatFormatting.GOLD), Component.translatable(Z + "slag." + orde + ".onder"), 70,
                 0xFFD24A);
-        geluid(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.3f);
+        nl.juiced.guhs.feature.vadsrijk.geluid.GeluidRegistry.stinger(p, "ridderslag");   // z8-leven (was the toast sound)
     }
 
     /** The helmet is off (the finale was seen; hq04's hand-in is the safety net). */

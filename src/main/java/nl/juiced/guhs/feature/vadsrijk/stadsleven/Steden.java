@@ -74,8 +74,16 @@ public final class Steden {
     @Nullable
     static net.minecraft.world.phys.AABB testDoos;
 
+    /** Where a scene of this town may be: {@link #kijker}, without the playing fields of the tournament (z8-leven: nobody walks through a game). */
     @Nullable
     public static Stad op(Vec3 p) {
+        Stad s = kijker(p);
+        return s != null && s.id().equals("z8_veld") && Ridders.speelveld(p) ? null : s;
+    }
+
+    /** The town a player at this spot is in. */
+    @Nullable
+    static Stad kijker(Vec3 p) {
         if (testStad != null && testDoos != null && testDoos.contains(p)) {
             return testStad;
         }

@@ -19,7 +19,9 @@ abstract class Groep {
     /** The kinds, with their cap per town at VOL (ZACHT: half, rounded up) and the radius (LOD) they live in round a player. */
     enum Soort {
         DIERTJE(9, 34), WANDELAAR(2, 48), KAT(3, 44), EENDJES(1, 44), VOGEL(4, 36), MUZIKANT(1, 48), KAR(1, 56), PICKNICK(1, 48),
-        TIKKERTJE(1, 48), TERRAS(2, 44), SPEELTUIN(1, 64);
+        TIKKERTJE(1, 48), TERRAS(2, 44), SPEELTUIN(1, 64),
+        /** z8-leven (Het Ridderrijk): the crowd on the stands of the tournament field, the guards at a castle gate. */
+        PUBLIEK(3, 60), WACHT(1, 52);
 
         final int max;
         final double zicht;

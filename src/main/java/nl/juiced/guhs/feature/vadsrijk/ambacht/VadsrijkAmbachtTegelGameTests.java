@@ -64,6 +64,12 @@ public class VadsrijkAmbachtTegelGameTests {
     }
 
     private static void controleer(GameTestHelper helper, java.util.function.Predicate<Groep> welke, int startNr, String wat) {
+        controleer(helper, welke, startNr, wat, (g, b) -> true);
+    }
+
+    /** {@code mag}: may this group have a spot at this position of the real map (z8: never in a town, never on the swans' round)? */
+    private static void controleer(GameTestHelper helper, java.util.function.Predicate<Groep> welke, int startNr, String wat,
+            java.util.function.BiPredicate<Groep, BlockPos> mag) {
         ServerLevel sl = helper.getLevel();
         TegelBlokken tegels = new TegelBlokken(sl);
         List<String> fout = new ArrayList<>();
@@ -87,6 +93,9 @@ public class VadsrijkAmbachtTegelGameTests {
             for (Spot s : l) {
                 for (BlockPos q : s.posities()) {
                     pos++;
+                    if (!mag.test(g, q.offset(a.subtract(naar)))) {
+                        fout.add(g.id() + ": a spot at " + q.offset(a.subtract(naar)).toShortString() + " where it may not be");
+                    }
                     echt += echt(sl, g, q) ? 1 : 0;
                     double dx = q.getX() - naar.getX(), dz = q.getZ() - naar.getZ();   // (horizontal: spots may lie 30 below / 20 above)
                     binnen &= dx * dx + dz * dz <= (g.straal() + 1.5) * (g.straal() + 1.5);
@@ -140,6 +149,26 @@ public class VadsrijkAmbachtTegelGameTests {
             return;
         }
         controleer(helper, PiepHaken::is, 80, "piep paradijs");
+        helper.succeed();
+    }
+
+    /** Zone 8: every group of Het Ridderrijk finds its spots on the real tiles, never in a town and never where the swans swim. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 2400)
+    public static void zone8PlekkenOpEchteTegels(GameTestHelper helper) {
+        var zwanen = nl.juiced.guhs.feature.vadsrijk.zone8.beweging.Banen.ALLE.get("rondvaart");
+        controleer(helper, g -> g.zone() == 8, 120, "zone 8", (g, b) -> {
+            var k = nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.gebied(b.getX() + 0.5, b.getZ() + 0.5);
+            if (k == null || k.stad()) {
+                return false;
+            }
+            for (var v : zwanen.punten) {
+                double dx = v.x - b.getX(), dz = v.z - b.getZ();
+                if (dx * dx + dz * dz < 100) {
+                    return false;
+                }
+            }
+            return true;
+        });
         helper.succeed();
     }
 

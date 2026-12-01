@@ -25,9 +25,9 @@ public final class Geroezemoes {
     public static final List<String> LOS = List.of("njeg", "lach", "guh", "oeh", "piep", "blub");
     /** How busy a place is (0..1). Order of the user: Hoogvads, Saffraanpoort, Kandijkom, Zwamzoet, Lampionhaven, Honingtak,
      *  Rozenkloof, Knuffelkamp (+ De Haven of zone 1, quieter). */
-    public static final Map<String, Float> PLEKKEN = Map.of(
+    public static final Map<String, Float> PLEKKEN = met(Map.of(
             "hoogvads", 1.0f, "saffraanpoort", 0.9f, "kandijkom", 0.8f, "zwamzoet", 0.72f, "lampionhaven", 0.66f,
-            "honingtak", 0.6f, "rozenkloof", 0.54f, "knuffelkamp", 0.48f, "haven", 0.42f, "vadswatt", 0.7f);   // Z7-ambacht: Vadswatt (lit)
+            "honingtak", 0.6f, "rozenkloof", 0.54f, "knuffelkamp", 0.48f, "haven", 0.42f, "vadswatt", 0.7f));   // Z7-ambacht: Vadswatt (lit)
     /** Z7-ambacht: Vadswatt in silence whispers (the Stiltebevel): its murmur at this share until a ward is lit, a bit more half lit. */
     public static final float VADSWATT_STIL = 0.3f, VADSWATT_HALF = 0.65f;
     /** A place that is not on the list but has a group of guhs (3+ within 6 blocks): a little murmur. */
@@ -38,6 +38,13 @@ public final class Geroezemoes {
     public static final float NACHT = 0.4f;
 
     private Geroezemoes() {
+    }
+
+    /** z8-leven: + Het Ridderrijk (the Hert whispers, the Das says nothing that is not on paper, the Beer eats). */
+    private static Map<String, Float> met(Map<String, Float> m) {
+        Map<String, Float> alle = new java.util.HashMap<>(m);
+        alle.putAll(Map.of("z8_veld", 0.75f, "z8_beer", 0.64f, "z8_driesprong", 0.56f, "z8_zwaan", 0.4f, "z8_das", 0.28f, "z8_hert", 0.2f));
+        return Map.copyOf(alle);
     }
 
     public static String bedId(String bed) {
@@ -68,7 +75,7 @@ public final class Geroezemoes {
             case "z3_honingtak" -> "honingtak";
             case "z6_rozenkloof" -> "rozenkloof";
             case "z7_vadswatt" -> "vadswatt";   // Z7-ambacht
-            default -> null;
+            default -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.muziekStad(gebied);   // z8-leven
         };
     }
 
