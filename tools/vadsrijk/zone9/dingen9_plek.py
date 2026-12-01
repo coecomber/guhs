@@ -8,7 +8,7 @@ ankers   = {name: (x, y, z, yaw)} (any of the names: z9_05_muis_1 or z9_balzaal_
 beweging = [{"wat": ..., "p": (x, y, z), ...}] of all the scripts
 get      = function (x, y, z) -> block name, or None (then no stand-ins are cleared)
 
-NOT placed here (they move or differ per viewer; same model files, other slice): spiegelzwaan and kasteelmuur (decor9), the falling ball, the
+NOT placed here (they move or differ per viewer; same model files, other slice): the falling ball, the
 chess pieces, sleutel, schepnet (spelen9), eendje (leven9), groot_wiel (blocks stand there), reuzenguh (needs an open
 space of 17 x 10 x 18 behind the false window).
 """
@@ -30,8 +30,6 @@ def van_anker(naam, yaw):
     m = re.fullmatch(r"(?:05|balzaal)_muis_([1-6])", n)
     if m:
         return "muis", yaw, False
-    if naam.startswith("anker_") and re.fullmatch(r"(?:05|balzaal)_wijzer", n):
-        return "klokwijzers", 0, False
     m = re.fullmatch(r"(?:07|blubs)_bed_([1-7])", n)
     if m:
         return "bedje_" + BLUBS[int(m.group(1)) - 1], 0, True            # the foot board with the name looks over the pond

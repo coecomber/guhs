@@ -12,7 +12,6 @@ final class Z9DingenMaten {
         Z9Dingen.soort("pannenkoek", 1.0f, -0.1f, 1.3f, 32, true);
         Z9Dingen.soort("ontbijttoren", 1.2f, -0.6f, 7.5f, 48, true);
         Z9Dingen.soort("gooikussen", 1.1f, -0.6f, 1.2f, 32, false);
-        Z9Dingen.soort("klokwijzers", 2.7f, -0.8f, 4.7f, 96, true);
         Z9Dingen.soort("muiltje", 1.0f, -0.7f, 1.3f, 32, true);
         Z9Dingen.soort("muis", 3.1f, -0.6f, 2.9f, 64, true);
         Z9Dingen.soort("bedje_nat", 2.0f, 0.1f, 3.0f, 64, true);
@@ -27,7 +26,6 @@ final class Z9DingenMaten {
         Z9Dingen.soort("schepnet", 1.4f, -0.6f, 2.7f, 32, false);
         Z9Dingen.soort("eierbed", 1.8f, -0.6f, 2.3f, 40, false);
         Z9Dingen.soort("eierbed_klein", 1.3f, -0.6f, 1.6f, 40, false);
-        Z9Dingen.soort("spiegelzwaan", 1.8f, -2.0f, 1.7f, 40, true);
         Z9Dingen.soort("windvaan", 2.1f, -0.6f, 3.1f, 80, true);
         Z9Dingen.soort("eendje", 1.0f, -0.6f, 1.5f, 40, true);
         Z9Dingen.soort("hanger", 1.1f, -0.1f, 1.8f, 32, true);
@@ -58,7 +56,6 @@ final class Z9DingenMaten {
         Z9Dingen.soort("laars_bruin", 1.2f, -0.6f, 1.8f, 32, true);
         Z9Dingen.soort("laars_rood", 1.2f, -0.6f, 1.8f, 32, true);
         Z9Dingen.soort("laars_groen", 1.2f, -0.6f, 1.8f, 32, true);
-        Z9Dingen.soort("kasteelmuur", 10.6f, -0.6f, 17.2f, 96, true);
         Z9Dingen.soort("groot_wiel", 9.1f, -8.6f, 9.8f, 96, true);
     }
 }

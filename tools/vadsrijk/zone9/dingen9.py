@@ -1,5 +1,6 @@
-"""Zone 9, slice figuren: the loose models the buildings of the tales leave to a model (Z9_ADDENDUM): the smooth braid, the mirrored swan, the
-golden balls, the light mice, the clock hands, the jumping beds, the boots, the big spinning wheel ... Each is one block vr_z9_ding_<id>
+"""Zone 9, slice figuren: the loose models the buildings of the tales leave to a model (Z9_ADDENDUM; the mirrored
+swan, the clock hand and the standing wall of 12 are decor9's): the smooth braid, the
+golden balls, the light mice, the jumping beds, the boots, the big spinning wheel ... Each is one block vr_z9_ding_<id>
 (no collision, 16 turns) with a GeckoLib model:
     assets/guhs/geckolib/models/block/vr_z9_ding_<id>.geo.json, .../animations/block/..., textures/entity/vr_z9_ding_<id>.png
 and Z9DingenMaten.java (id, box in blocks, view distance). Models: 16 units = 1 block, (0, 0, 0) = the middle of the bottom of the block's
@@ -413,31 +414,6 @@ def gooikussen():
 
 
 # ------------------------------------------------------------------------------------------------------------- 05
-def klokwijzers():
-    """Both hands, the pivot in the middle of the cell, against its back; five to twelve. minuut / uur are bones. Seen from the front a positive
-    z turn goes with the clock; rest = 12 o'clock + the bone's own turn."""
-    m = N("klokwijzers")
-    m.bone("root", (0, 8, 7))
-    m.bone("uur", (0, 8, 7), "root", rotation=(0, 0, -2.5))
-    r1, r2, r3 = (120, 34, 62), (206, 60, 96), (236, 92, 130)
-    m.b("uur", (0, 26, 5.6), (4, 36, 1.2), r1, verf=rand(r2, 2, "lr"))
-    for (w, y) in ((9, 42), (6, 45), (3, 48)):
-        m.b("uur", (0, y, 5.6), (w, 3.2, 1.3), r1)
-    m.bone("minuut", (0, 8, 7), "root", rotation=(0, 0, -30))
-    m.b("minuut", (0, 34, 4.0), (3.6, 60, 1.2), r2, verf=rand(licht(r2, 1.25), 2, "lr"))
-    m.b("minuut", (0, 2, 4.0), (6, 9, 1.3), r2)
-    for (w, y) in ((10, 58), (12, 61.5), (8, 65), (4, 68.4)):  # a heart at the tip
-        m.b("minuut", (0, y, 4.0), (w, 3.6, 1.4), r3)
-    m.b("minuut", (0, 69.6, 4.0), (2, 2.4, 1.3), r3)
-    for a, b in ((11, 7), (7, 11), (9, 9)):
-        m.b("root", (0, 8, 3.6), (a, b, 3), GOUD_, verf=metaal(GOUD_))
-    i = A(4.0)                                                 # tries for twelve, is held back
-    i.rot("minuut", lambda t: (0, 0, 4 * P(t, .4, .9) + 1.2 * tril(t, 1.2, .6) + 3 * P(t, 2.3, .8)))
-    t12 = A(4.0, False)
-    t12.rot("minuut", lambda t: (0, 0, 30 * H(t, 0, 99, 3.2)))
-    return van(m), i, 96, {"twaalf": t12}
-
-
 def muiltje():
     m = N("muiltje")
     m.bone("root", (0, 0, 0))
@@ -582,30 +558,6 @@ def eierbed(klein):
     m.blob("root", (0, 8 * f, 9 * f), (13 * f, 4 * f, 7 * f), WIT_, r=1.2 * f, verf=PL)
     m.blob("root", (0, 7.6 * f, -4 * f), (20 * f, 4 * f, 15 * f), (150, 200, 240) if not klein else (190, 186, 196), r=1.2 * f, verf=combi(pluche(.95), None if klein else blokjes((230, 242, 252), 12)))
     return van(m), stil(), 40
-
-
-def spiegelzwaan():
-    """The crowned swan that the Ugly Guhje sees: UPSIDE DOWN under the water. The block stands in the topmost water cell under the plank; the
-    mirror plane is 0,88 block above the bottom of that cell (feet -0,12)."""
-    geo, img = lees(RIDDERS, "reuzenzwaan_a")
-    geo["bones"] = [b for b in geo["bones"] if b["name"] != "zadel"]
-    kop = F.bone(geo, "hoofd")
-    mid = np.array([F.midden(c) for c in kop["cubes"]])
-    m = N("kroon")
-    m.bone("kroon", (0, 0, 0))
-    m.kroon("kroon", (0, max(c["origin"][1] + c["size"][1] for c in kop["cubes"]) + .4, float(mid[:, 2].mean()) + .4), 2.8, 2.6, GOUD_, (90, 190, 240))
-    uit = erbij(geo, img, m, "hoofd")
-    lo, hi = doos(geo)
-    f = 2.3 / (hi[1] - lo[1])
-    F.schaal(geo, f)
-    vlak = 14.08
-    schuif(geo, (0, vlak - lo[1] * f * 16, 0))
-    r = F.bone(geo, "root")
-    r["pivot"], r["rotation"] = [0, vlak, 0], [0, 0, 180]
-    i = A(6.0)
-    i.rot("nek", lambda t: (4 * S(t, 6), 0, 0)).rot("hoofd", lambda t: (0, 6 * S(t, 6, .2), 0)).rot("vleugel_l", lambda t: (0, 0, 5 * P(t, 2, 1.4)))
-    i.rot("vleugel_r", lambda t: (0, 0, -5 * P(t, 2, 1.4))).rot("tail", lambda t: (0, 6 * S(t, 1.5), 0))
-    return (geo, uit), i, 40
 
 
 def windvaan():
@@ -947,58 +899,6 @@ def laars(k):
     return van(m), i, 32
 
 
-def kasteelmuur():
-    """The painted cardboard castle front (20 x 17 blocks), upright: for whoever helped to pull it up (z9:muur). The block stands at the foot,
-    in the middle; front = -z; bone muur turns about its foot (rest: upright; animation op = gets up out of the grass)."""
-    B, Hh, px = 20, 17, 12
-    w, h = B * px, Hh * px
-    a = np.zeros((h, w, 4), np.float32)
-    a[..., :3] = (206, 202, 214)
-    a[..., 3] = 255
-    yy, xx = np.mgrid[0:h, 0:w]
-    rij = yy // 12
-    a[(yy % 12 == 0) | (((xx + (rij % 2) * 12) % 24) == 0), :3] = (166, 160, 180)
-    a[..., :3] += np.random.default_rng(6).normal(0, 3, (h, w, 1))
-    for q in ((2.2, 5, 1.6, 2.6), (16.2, 5, 1.6, 2.6), (6.4, 3.6, 1.2, 2), (12.4, 3.6, 1.2, 2)):      # painted windows
-        x0, y0, b, hh = (int(v * px) for v in q)
-        a[y0:y0 + hh, x0:x0 + b, :3] = (70, 60, 110)
-        a[y0 - 3:y0, x0 - 3:x0 + b + 3, :3] = (150, 144, 166)
-        a[y0:y0 + hh, x0 + b // 2 - 1:x0 + b // 2 + 1, :3] = (206, 202, 214)
-    x0, x1, y0 = int(7.6 * px), int(12.4 * px), int(9.4 * px)                                          # painted gate
-    poort = (xx >= x0) & (xx < x1) & (yy >= y0 + 24) | (((xx - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2 + ((yy - y0 - 24) / 24) ** 2 < 1) & (yy < y0 + 24)
-    a[poort, :3] = (128, 84, 54)
-    a[poort & (xx % 10 == 0), :3] = (96, 62, 40)
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    ImageDraw.Draw(im).text((w / 2, 8.1 * px), "ECHT STEEN", font=ImageFont.truetype("segoeuib.ttf", 20), fill=(110, 60, 120), anchor="mm")
-    doek = Image.new("RGBA", (w, h + 3 * px), (0, 0, 0, 0))
-    doek.paste(im, (0, 0))
-    doek.paste((206, 166, 112, 255), (0, h, w, h + 3 * px))    # cardboard for the back and the edges
-    d2 = ImageDraw.Draw(doek)
-    for x in range(0, w, 6):
-        d2.line((x, h, x, h + 3 * px), fill=(190, 148, 96, 255))
-    muur = {"name": "muur", "parent": "root", "pivot": [0, 0, 0], "cubes": []}
-    geo = {"description": {"identifier": "geometry.kasteelmuur", "texture_width": w // D, "texture_height": (h + 3 * px) // D, "visible_bounds_width": 24,
-                           "visible_bounds_height": 20, "visible_bounds_offset": [0, 8, 0]}, "bones": [{"name": "root", "pivot": [0, 0, 0]}, muur]}
-    f_ = px / D
-
-    def doosje(x, y, b, hh):                                   # x, y in blocks from the left / the top of the painting, as seen from the front
-        uv = {z: {"uv": [.5, h / D + .5], "uv_size": [w / D - 1, 3 * px / D - 1]} for z in ("south", "east", "west", "up", "down")}
-        uv["north"] = {"uv": [x * f_, y * f_], "uv_size": [b * f_, hh * f_]}
-        muur["cubes"].append({"origin": [(x - B / 2) * 16, (Hh - y - hh) * 16, -2.0], "size": [b * 16.0, hh * 16.0, 4.0], "uv": uv})
-    doosje(0, 4, 20, Hh - 4)                                   # the crenels are separate boxes
-    for x, y, b in ((0, 1.6, 4.4), (15.6, 1.6, 4.4), (7, 2.4, 6)):
-        doosje(x, y, b, 4 - y)
-    for x in (0, 1.7, 3.4, 15.6, 17.3, 19):
-        doosje(x, .6, 1, 1.0)
-    for x in (7, 9, 11):
-        doosje(x, 1.4, 1.2, 1.0)
-    i = A(6.0)
-    i.rot("muur", lambda t: (.5 * S(t, 6), 0, .25 * S(t, 3)))
-    op = A(2.0, False, .05)
-    op.rot("muur", lambda t: (-90 * (1 - min(1, t / 1.5)) ** 2 + 3 * P(t, 1.5, .5), 0, 0))
-    return (geo, doek, "ruw"), i, 96, {"op": op}
-
-
 # ------------------------------------------------------------------------------------------------------------- 13
 def groot_wiel():
     """The spinning wheel beside De Klos (radius 8,5; turns in the plane of the front). The block is the hub: the middle of the cell."""
@@ -1030,11 +930,11 @@ def groot_wiel():
 
 
 def lijst():
-    d = {"vlecht": vlecht, "haarsliert": haarsliert, "paard": paard, "pannenkoek": pannenkoek, "ontbijttoren": ontbijttoren, "gooikussen": gooikussen, "klokwijzers": klokwijzers,
+    d = {"vlecht": vlecht, "haarsliert": haarsliert, "paard": paard, "pannenkoek": pannenkoek, "ontbijttoren": ontbijttoren, "gooikussen": gooikussen, 
          "muiltje": muiltje, "muis": muis}
     for n in F.BLUBS:
         d["bedje_" + n] = lambda n=n: bedje(n)
-    d.update({"gouden_bal": gouden_bal, "emmer": emmer, "schepnet": schepnet, "eierbed": lambda: eierbed(False), "eierbed_klein": lambda: eierbed(True), "spiegelzwaan": spiegelzwaan,
+    d.update({"gouden_bal": gouden_bal, "emmer": emmer, "schepnet": schepnet, "eierbed": lambda: eierbed(False), "eierbed_klein": lambda: eierbed(True), 
               "windvaan": windvaan, "eendje": eendje, "hanger": hanger, "dubbel": dubbel})
     for n in PAKKEN:
         d["pak_" + n] = lambda n=n: pak(n)
@@ -1042,7 +942,7 @@ def lijst():
     for k in SCHAAK:
         for st in ("pion", "toren", "paard", "loper", "dame", "koning"):
             d[f"schaak_{st}_{k}"] = lambda st=st, k=k: schaak(st, k)
-    d.update({"laars_bruin": lambda: laars((150, 98, 60)), "laars_rood": lambda: laars((196, 60, 70)), "laars_groen": lambda: laars((96, 150, 92)), "kasteelmuur": kasteelmuur,
+    d.update({"laars_bruin": lambda: laars((150, 98, 60)), "laars_rood": lambda: laars((196, 60, 70)), "laars_groen": lambda: laars((96, 150, 92)),
               "groot_wiel": groot_wiel})
     return d
 

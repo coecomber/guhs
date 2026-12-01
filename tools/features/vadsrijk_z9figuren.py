@@ -28,11 +28,10 @@ FIGUREN = {
 }
 DINGEN = {
     "vlecht": "Gladde vlecht", "haarsliert": "Sliert haar", "paard": "Wit paard dat grijs werd", "pannenkoek": "Zwevende pannenkoek", "ontbijttoren": "Toren van ontbijten",
-    "gooikussen": "Gooikussen", "klokwijzers": "Wijzers van vijf voor twaalf", "muiltje": "Elastieken muiltje", "muis": "Lichte trekmuis", "gouden_bal": "Gouden skippybal",
-    "emmer": "Putemmer met kikker", "schepnet": "Schepnet", "eierbed": "Bed van eierschaal", "eierbed_klein": "Te klein bed van eierschaal", "spiegelzwaan": "Gespiegelde zwaan",
-    "windvaan": "Windvaan met eend", "eendje": "Eendje", "hanger": "Lege kleerhanger", "dubbel": "Spiegeldubbel", "theekop": "Zwevende theekop", "stoel": "Zwevende stoel",
+    "gooikussen": "Gooikussen", "muiltje": "Elastieken muiltje", "muis": "Lichte trekmuis", "gouden_bal": "Gouden skippybal",
+    "emmer": "Putemmer met kikker", "schepnet": "Schepnet", "eierbed": "Bed van eierschaal", "eierbed_klein": "Te klein bed van eierschaal",  "windvaan": "Windvaan met eend", "eendje": "Eendje", "hanger": "Lege kleerhanger", "dubbel": "Spiegeldubbel", "theekop": "Zwevende theekop", "stoel": "Zwevende stoel",
     "sleutel": "Gouden sleutel", "reuzenguh": "Reuzenguh aan het raam", "laars_bruin": "Bruine linkerlaars", "laars_rood": "Rode linkerlaars", "laars_groen": "Groene linkerlaars",
-    "kasteelmuur": "Kartonnen kasteelmuur", "groot_wiel": "Groot spinnewiel",
+    "groot_wiel": "Groot spinnewiel",
 }
 DINGEN.update({f"bedje_{n}": f"Springbedje van {n.capitalize()}" for n in ("nat", "natter", "natst", "plons", "spetter", "drup", "handdoek")})
 DINGEN.update({f"pak_{n}": f"Pak uit de spiegel ({n})" for n in ("keizerlijk", "kwakkend", "zwierig", "eerlijk", "belegen", "geleerd", "kikkerlijk")})

@@ -132,10 +132,10 @@ BLADEN = {
     "beweging_1": ("idle op 2,8 s (1)", G1 + G2, dict(t=2.8)), "beweging_2": ("idle op 2,8 s (2)", G3 + G4, dict(t=2.8)), "beweging_3": ("idle op 2,0 s (3)", G5, dict(t=2.0)),
     "blij": ("blij op 0,3 s", G1 + G3, dict(anim="blij", t=.3)), "praat": ("praat op 0,9 s", G2 + G5, dict(anim="praat", t=.9)),
 }
-DINGEN = ["paard", "pannenkoek", "ontbijttoren", "gooikussen", "klokwijzers", "muiltje", "muis", "bedje_nat", "bedje_plons", "bedje_drup", "bedje_handdoek", "gouden_bal", "emmer",
-          "schepnet", "eierbed", "eierbed_klein", "spiegelzwaan", "windvaan", "eendje", "hanger", "theekop", "stoel", "sleutel", "reuzenguh", "schaak_pion_wit", "schaak_toren_wit",
+DINGEN = ["paard", "pannenkoek", "ontbijttoren", "gooikussen", "muiltje", "muis", "bedje_nat", "bedje_plons", "bedje_drup", "bedje_handdoek", "gouden_bal", "emmer",
+          "schepnet", "eierbed", "eierbed_klein", "windvaan", "eendje", "hanger", "theekop", "stoel", "sleutel", "reuzenguh", "schaak_pion_wit", "schaak_toren_wit",
           "schaak_paard_wit", "schaak_loper_wit", "schaak_dame_wit", "schaak_koning_wit", "schaak_pion_zwart", "schaak_paard_zwart", "schaak_koning_zwart", "laars_bruin",
-          "laars_rood", "laars_groen", "kasteelmuur", "groot_wiel", "haarsliert", "vlecht"]
+          "laars_rood", "laars_groen", "groot_wiel", "haarsliert", "vlecht"]
 PAK = ["pak_keizerlijk", "pak_kwakkend", "pak_zwierig", "pak_eerlijk", "pak_belegen", "pak_geleerd", "pak_kikkerlijk"]
 
 
