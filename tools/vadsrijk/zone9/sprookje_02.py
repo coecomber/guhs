@@ -264,14 +264,14 @@ def grotetoren(V):
     V.omw(x, z, Y, [3.1] * (h + 1), STEEN)
     for k, (a, b) in enumerate(((Y, 71), (71, 78), (78, 84), (84, FK))):           # three turns (ring_trap draws at most one)
         g0, g1 = 235 + (a - Y) / (FK - Y) * 1065, 235 + (b - Y) / (FK - Y) * 1065
-        N.ring_trap(V, x, z, 3.2, 5.2, a, b, g0, min(g1, g0 + 359.9), "stone_bricks", plaat("stone_brick"), vrij=4, dik=2)
+        N.ring_trap(V, x, z, 3.2, 5.2, a, b, g0, min(g1, g0 + 359.9), "stone_bricks", plaat("stone_brick"), vrij=3, dik=2)
     V.vul(13, Y, -10, 13, Y + 1, -8, STEEN, keep=True)
     for k in range(6):
         g = 280 + k * 160
         yy = int(Y + (g - 235) / 1065 * (FK - Y)) + 2
         a = math.radians(g)
         V.vorm(x - r - 2, yy, z - r - 2, x + r + 2, yy + 1, z + r + 2, lambda A_, Q, C: (np.hypot(A_ - x, C - z) > 4.9) & ((A_ - x) * math.cos(a) + (C - z) * math.sin(a) > 0) & (np.abs(-(A_ - x) * math.sin(a) + (C - z) * math.cos(a)) < .6), "pink_stained_glass", alleen=[i for i, s in enumerate(V.pal) if "stone" in s or "andesite" in s])
-    for k in range(5):
+    for k in range(4):
         g = 235 + k * 215 + 90
         yy = int(Y + (g - 235) / 1065 * (FK - Y)) + 3
         a = math.radians(g)
@@ -288,7 +288,12 @@ def grotetoren(V):
 def kamer(V):
     """The bed chamber. The bed comes with the model of Doornguhsje: dais and canopy only."""
     x, z, y = math.floor(TX), math.floor(TZ), FK
-    N.gat_rand(V, TX, TZ, 3.2, y, 80, 215, "cherry_fence")
+    N.gat_rand(V, TX, TZ, 3.2, y, 85, 180, "cherry_fence")
+    b = V.box(TX - 8, y, TZ - 8, TX + 8, y, TZ + 8)                    # outer railing along the stair hole
+    sl, X, YY, Z = b
+    d = np.hypot(X + .5 - TX, Z + .5 - TZ)
+    g = (np.degrees(np.arctan2(Z + .5 - TZ, X + .5 - TX)) - 85) % 360
+    V.put(sl, (d > 5.2) & (d <= 6.35) & (g <= 92), "cherry_fence", X, YY, Z, keep=True)
     # dais in the north-east, canopy on four posts
     bx, bz = x + 1, z - 5
     V.vul(bx - 3, y, bz - 2, bx + 3, y, bz + 2, "cherry_planks", keep=True)
@@ -310,7 +315,7 @@ def kamer(V):
     V.zet(x + 6, y + 6, z + 2, "cake[bites=0]")
     V.zet(x + 5, y + 4, z + 3, "cake[bites=4]")
     beweeg(V, "ontbijttoren", x + 6, y, z + 2, noot="honderd dienbladen (model), wiebelt")
-    for (a, c, kl, f) in ((-5, -3, "pink", "east"), (-6, -2, "yellow", "east"), (-5, -2, "light_blue", "south"), (-4, -4, "lime", "south"), (-6, 1, "purple", "east")):
+    for (a, c, kl, f) in ((-5, -3, "pink", "east"), (-6, -2, "yellow", "east"), (-6, 1, "purple", "east")):
         if V.leeg(x + a, y, z + c):
             V.zet(x + a, y, z + c, "guhs:%s_kussen[facing=%s]" % (kl, f))
     for (a, c, kl) in ((-6, -4, "roze"), (-5, -5, "lavendel"), (-6, -3, "boter")):
