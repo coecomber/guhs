@@ -557,11 +557,23 @@ public final class Z8Haken {
         }
     }
 
+    /** On the mainland's ground east of the sea (zones 6-8 and no-man's-land; not Hoogvads in the sky, not zone 5's tiles)? */
+    private static boolean vasteland(double x, double y, double z) {
+        return x >= 3200 && z < 400 && y < 250
+                && nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(x, y, z) != nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z5;
+    }
+
+    /** Between the Ridderrijk and the rest of the mainland you walk, both ways (never an airship): also asked by zone 6's and 7's routes. */
+    public static boolean teVoet(ServerPlayer p, BlockPos d) {
+        return (Z8VerhaalPlekken.hier(p.getX(), p.getY(), p.getZ()) || Z8VerhaalPlekken.hier(d.getX() + 0.5, d.getY(), d.getZ() + 0.5))
+                && vasteland(p.getX(), p.getY(), p.getZ()) && vasteland(d.getX(), d.getY(), d.getZ());
+    }
+
     /** The tracker: a zone-8 target while you are not on the mainland: first zone 6's airship (from there you walk the Saffraanweg). */
     static QuestStap route(ServerPlayer p, QuestStap s) {
         BlockPos d = s.doel();
         if (d == null || !QuestStap.inRijk(p) || !Z8VerhaalPlekken.hier(d.getX() + 0.5, d.getY(), d.getZ() + 0.5)
-                || Z8VerhaalPlekken.hier(p.getX(), p.getY(), p.getZ()) || p.getX() > 3200 && p.getZ() < 400) {
+                || Z8VerhaalPlekken.hier(p.getX(), p.getY(), p.getZ()) || teVoet(p, d)) {
             return s;   // (on the mainland: walk there)
         }
         BlockPos luchthaven = nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken.AANKOMST;

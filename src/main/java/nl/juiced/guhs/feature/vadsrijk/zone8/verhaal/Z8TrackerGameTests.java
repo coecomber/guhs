@@ -119,6 +119,26 @@ public class Z8TrackerGameTests {
         run(helper, sta);
     }
 
+    /** ... and back: a Zijdeland or Vadswatt target seen from the Ridderrijk stays itself. */
+    @GuhTest(template = "empty", batch = B, timeoutTicks = 400)
+    public static void terugNaarHetVastelandTeVoet(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        double ox = p.getX(), oy = p.getY(), oz = p.getZ();
+        QuestStap.TEST_IN_RIJK.add(p.getUUID());
+        try {
+            BlockPos van = Z8VerhaalPlekken.poi("z8_driesprong");
+            p.setPos(van.getX() + 0.5, van.getY(), van.getZ() + 0.5);
+            for (BlockPos d : List.of(Z6VerhaalPlekken.poi("z6_moederoase"), Z6VerhaalPlekken.poi("z6_plein"), new BlockPos(4000, 80, -2000))) {
+                helper.assertTrue(Z8Haken.teVoet(p, d), "on foot to " + d);
+            }
+            helper.assertTrue(!Z8Haken.teVoet(p, new BlockPos(0, 80, 0)), "zone 1 is across the sea");
+        } finally {
+            p.setPos(ox, oy, oz);
+            QuestStap.TEST_IN_RIJK.remove(p.getUUID());
+        }
+        helper.succeed();
+    }
+
     @GuhTest(template = "empty", batch = B + "_robot78", timeoutTicks = 1200)
     public static void robotOpLevel78(GameTestHelper helper) {
         robot(helper, 78);
