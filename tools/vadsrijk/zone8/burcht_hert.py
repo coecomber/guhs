@@ -778,7 +778,7 @@ def wachthuis(W, x, z, y, h=14, r=3.4, koper=False):
     F.vlaggenstok(W, x, y + h + 13, z, 4, VL, w=3)
 
 
-SOORT = ["woon", "herberg", "boog", "woon", "bakker", "wever", "woon", "winkel", "soep", "woon", "smid", "woon", "boog", "woon"]
+SOORT = ["herberg", "woon", "boog", "woon", "bakker", "wever", "woon", "woon", "winkel", "woon", "smid", "soep", "boog", "woon"]      # (1 and 7 are gate roads)
 
 
 def _huizen(W):
