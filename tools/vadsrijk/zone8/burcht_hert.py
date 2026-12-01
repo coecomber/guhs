@@ -12,7 +12,7 @@ import numpy as np
 
 import rbouw as B
 import rvorm as F
-from burcht_zwaan import RICHT, TAFEL, TEGEN, VAT, Route, bed, deur_open, inrichten, stoel, stoep, wentel, yaw_van, zacht
+from burcht_zwaan import RICHT, TAFEL, TEGEN, VAT, Route, bed, deur_open, inrichten, stoel, stoep, vrije_lampen, wentel, yaw_van, zacht
 from rkit import Mix, hash3
 from rvorm import BLAD, PI, lantaarn, plaat, stam, trap
 
@@ -959,6 +959,7 @@ def bouw(W, x=X0, y=Y0, z=Z0):
     _hekjes(W, R)
     _inrichting_kop(W)
     _inrichting_gewei(W)
+    vrije_lampen(W)
     # ---- anchors
     A = W.anker
 

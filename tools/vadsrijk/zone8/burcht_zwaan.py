@@ -375,6 +375,42 @@ def inrichten(W, x, z, y, w, d, deur, soort="woon", kl="blue", verd=1, rijs=4, s
         W.zet(mx, y + 2, mz, lantaarn(True))
 
 
+def vrije_lampen(W, log=None):
+    """Same rule as tools/vadsrijk/vrijpad.py: no lantern or chain in the walking space (the pass then has nothing left to do)."""
+    ids = [i for i, s in enumerate(W.pal) if s.startswith(("minecraft:lantern", "minecraft:iron_chain"))]
+    ox, oy, oz = W.o
+    n = 0
+
+    def lucht(x, y, z):
+        g = W.get(x, y, z)
+        return zacht(g) or "carpet" in g
+
+    def staan(x, y, z):
+        return lucht(x, y, z) and lucht(x, y + 1, z) and not zacht(W.get(x, y - 1, z)) and "_fence" not in W.get(x, y - 1, z)
+    for (i, j, k) in np.argwhere(np.isin(W.v, ids)):
+        x, y, z = int(i) + ox, int(j) + oy, int(k) + oz
+        s = W.get(x, y, z)
+        buur = lambda yy: sum(staan(x + a, yy, z + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        onder = W.get(x, y - 1, z)
+        weg = False
+        if lucht(x, y - 1, z):
+            weg = not zacht(W.get(x, y - 2, z)) and "_fence" not in W.get(x, y - 2, z) and buur(y - 1) >= 1
+        elif "lantern" in onder or "chain" in onder or "_fence" in onder or "_wall" in onder:
+            continue
+        elif "_stairs" in onder:
+            weg = buur(y) + buur(y - 1) + buur(y + 1) >= 1
+        elif "_slab" in onder:
+            weg = buur(y) >= 2
+        else:
+            weg = buur(y) >= 4
+        if weg:
+            W.zet(x, y, z, None)
+            n += 1
+            if "iron_chain" in W.get(x, y + 1, z):
+                W.zet(x, y + 1, z, lantaarn(True))
+    return n
+
+
 def deur_open(W, x, z, w, d, deur, y):
     """Front-door cell of a F.huis and the cell outside it."""
     mx, mz = (x + x + w - 1) // 2, (z + z + d - 1) // 2
@@ -1146,6 +1182,7 @@ def bouw(W, x=X0, y=Y0, z=Z0):
                     break
                 W.zet(bx, 74, bz, "quartz_block", keep=True)
     _fundering(W)
+    vrije_lampen(W)
     # ---- anchors
     A = W.anker
 
