@@ -39,3 +39,13 @@ import opname;  opname.foto(W, [dict(naam="poort", pos=(..), kijk=(..), fov=65)]
 ```
 `keur` walks like a player that only runs (steps of half a block, stairs entered from the right side, 2-3 free cells); rooms that are
 not reached, full-block steps to an anchor, shut doors and floating blocks are listed.
+
+## The castles of slice burchten-zuid
+- Order for the world builder: `h, water, rots = burcht_beer.terrein(X, Z, h, water)` and `burcht_das.terrein(...)` inside plan8 (X, Z = block
+  middles as a regular grid, h = stand height; `rots` = put stone on top, `klif()` then stripes it), fill the columns, then `bouw(W)`.
+  `terrein` blends to the land's own height itself; bouw() needs `DOOS` inside the window (or use a window of its own and `plak`).
+- `python kit/tegelkeur.py <tiles> <lists.json> x,y,z` = loopcheck + zweefcheck + verbindcheck on written tiles. TRAP lines on roofs and on
+  chairs (stair blocks used as seats) are expected; VAL must be empty apart from the window's own bottom layer and the sea.
+- **stapjes.py:** the castles are already walkable without a jump (keuring proves it there AND back). The pass would turn merlons and
+  parapet tops (sandstone, quartz) into stairs: skip the boxes `burcht_beer.DOOS` and `burcht_das.DOOS`.
+- `z8_vaandel_*` anchors hang on a wall (no stand spot).

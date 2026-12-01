@@ -356,6 +356,7 @@ def nepdeur(W, x, z, y, f, tekst):
     for k, hf in ((0, "lower"), (1, "upper")):
         W.zet(x, y + k, z, "iron_door[facing=%s,half=%s,hinge=left,open=false,powered=false]" % (F.TEGEN[f], hf))
     dx, dz = F.RICHT[f]
+    W.deurregel("z8_das_nepdeur_%d" % (len(W.deuren) + 1), x, y, z, "ijzeren nepdeur, gaat nooit open (massieve muur erachter)")
     W.bord(x + dx, y + 2, z + dz, tekst, hout="pale_oak", muur=f)
 
 
