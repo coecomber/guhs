@@ -224,9 +224,9 @@ public class Z9LevenGameTests {
                 helper.assertTrue(sleutels.add(p.sleutel()) && tegels.heeftTegel(p.pos()) && Z9Leven.beestjes(p.pos().getX(), p.pos().getY(), p.pos().getZ()), p.sleutel());
                 BlockPos wolf = Z9WereldPlekken.plek("z9_03_veldbaas");
                 helper.assertTrue(Vec3.atCenterOf(p.pos()).distanceTo(Vec3.atCenterOf(wolf)) > 20, p.sleutel() + ": not in the arena of the wolf");
-                if (p.soort().water) {   // water within the search radius
+                if (p.soort().water) {   // water within the search radius (a bridge deck lies 5 above it)
                     boolean nat = false;
-                    for (BlockPos q : BlockPos.betweenClosed(p.pos().offset(-12, -3, -12), p.pos().offset(12, 1, 12))) {
+                    for (BlockPos q : BlockPos.betweenClosed(p.pos().offset(-12, -6, -12), p.pos().offset(12, 1, 12))) {
                         nat |= tegels.staat(q).is(net.minecraft.world.level.block.Blocks.WATER);
                     }
                     helper.assertTrue(nat, p.sleutel() + ": water");
