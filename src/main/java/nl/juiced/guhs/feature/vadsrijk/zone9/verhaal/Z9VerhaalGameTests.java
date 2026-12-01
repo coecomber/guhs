@@ -55,6 +55,7 @@ public class Z9VerhaalGameTests {
         ZonePoortConfig.TEST = 9;
         ZonePoort.TEST_STRENG = true;   // (a closed zone is closed for the mock player too)
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        ZonePoort.zetHoogste(p, 6);   // (he set foot on the continent)
         Voltooiing.ververs();
         return p;
     }
@@ -68,6 +69,8 @@ public class Z9VerhaalGameTests {
         Praat.vergeet(p);
         QuestMotor.vergeet(p);
         Spelers.data(p).extra.remove("economie");
+        Spelers.data(p).extra.remove("zonepoort");
+        ZonePoort.vergeetCache(p.getUUID());
         Spelers.zetLevel(p, 1);
         p.getInventory().clearContent();
     }
