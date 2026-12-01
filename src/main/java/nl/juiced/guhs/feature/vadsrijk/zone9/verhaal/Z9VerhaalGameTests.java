@@ -35,7 +35,7 @@ import nl.juiced.guhs.gametest.GuhMockPlayer;
 import nl.juiced.guhs.gametest.GuhTest;
 
 /**
- * Zone 9's story: every step has a who and a where; the whole zone through its real hooks with NONE of the other zone-9 slices; talk steps
+ * Zone 9's story: every step has a who and a where; the whole zone through its real hooks with NONE of the other zone-9 slices (the wolf is the real one); talk steps
  * in order; the thirteen closing lines, the dog-ear and the Voorleesboek; the hidden Doornguhsje; the strips; the book page to 100 %; what
  * you see survives logging out. Run: {@code runGameTestServer -Pgt=Z9Verhaal}.
  */
@@ -200,7 +200,7 @@ public class Z9VerhaalGameTests {
         af(helper, fout);
     }
 
-    /** All 32 quests through their real hooks, with none of the other zone-9 slices (only the creatures are counted by hand). */
+    /** All 32 quests through their real hooks, with none of the other zone-9 slices (the wolf is the real one, only the creatures are counted by hand). */
     @GuhTest(template = "empty", batch = B, timeoutTicks = 1200)
     public static void allesZonderAndereSlices(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
@@ -637,6 +637,15 @@ public class Z9VerhaalGameTests {
         String m = d.doel().substring(d.doel().indexOf(':') + 1);
         switch (m) {
             case "handdoek" -> Z9Haken.BLUBS.forEach(b -> klik(helper, p, b, x));
+            case "wolf" -> {   // (the real boss: standing on his field counts for nothing, cheering him up does)
+                op(helper, p, Z9VerhaalPlekken.poi(d.plek().substring(4)));
+                helper.assertTrue(Z9Haken.wil(p, d.doel()), "wolf: not by walking up to him");
+                var w = nl.juiced.guhs.feature.vadsrijk.zone9.bazen.Z9WolfGameTests.zet(helper.getLevel(), p.position(), p);
+                w.maakWakker(p);
+                w.bijdragen().schade(p.getUUID(), 100);
+                w.verslagen(p);
+                w.discard();
+            }
             case "wolf_soep" -> klik(helper, p, "z9_wolf", x);
             case "kikkerkus" -> {
                 klik2(helper, p, "z9_kikkerblub", x);

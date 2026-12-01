@@ -83,7 +83,8 @@ public class Z9WolfGameTests {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
     }
 
-    private static GroteBozeWolf zet(ServerLevel sl, Vec3 c, ServerPlayer... mee) {
+    /** (also the story's test of z9_bi2_wolf) */
+    public static GroteBozeWolf zet(ServerLevel sl, Vec3 c, ServerPlayer... mee) {
         GroteBozeWolf b = Z9BazenRegistry.WOLF.get().create(sl, EntitySpawnReason.COMMAND);
         b.snapTo(c.x, c.y, c.z, 0, 0);
         b.stelIn(Z9BazenRegistry.LV_WOLF, null, false, Set.of());
