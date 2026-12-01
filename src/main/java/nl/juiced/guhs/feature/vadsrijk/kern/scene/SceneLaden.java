@@ -154,6 +154,16 @@ public final class SceneLaden {
         volg(p, sl, l, 0);
     }
 
+    /** Z8-BEWEGING: a film of the verhaal engine (Cutscenes) whose camera goes far: this (never sent) scene says where it goes. */
+    public static void film(ServerPlayer p, RijkScene pad) {
+        begin(p, pad);
+    }
+
+    /** Z8-BEWEGING: that film is over (or broken off). */
+    public static void filmKlaar(ServerPlayer p) {
+        stop(p);
+    }
+
     /** The scene is over for this player now (RijkScenes#vergeet): the normal view comes back. */
     static void stop(ServerPlayer p) {
         Lopend l = LOPEND.remove(p.getUUID());

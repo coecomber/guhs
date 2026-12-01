@@ -71,6 +71,11 @@ final class Tekenaar {
         this.afstand = afstand;
     }
 
+    /** Z8-BEWEGING: the matrix the next part is drawn with (a copy). */
+    Matrix4f matrix() {
+        return new Matrix4f(nu);
+    }
+
     boolean dichtbij(float grens) {
         return afstand < grens;
     }

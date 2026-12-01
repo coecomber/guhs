@@ -103,6 +103,11 @@ final class Mesh {
         final IntArrayList[] kleur = {new IntArrayList(), new IntArrayList(), new IntArrayList()};
         final IntArrayList[] gloed = {new IntArrayList(), new IntArrayList(), new IntArrayList()};
 
+        /** Z8-BEWEGING: not null = every quad of {@link #voxels} goes to the builder of the side it faces (by Direction ordinal). */
+        Bouwer[] kanten;
+        /** Z8-BEWEGING: this block hides its neighbours' faces but is not drawn itself (the inside of a hollow model). */
+        net.minecraft.world.level.block.Block vulling;
+
         private static FloatArrayList[] lijsten() {
             return new FloatArrayList[]{new FloatArrayList(), new FloatArrayList(), new FloatArrayList()};
         }
@@ -122,29 +127,30 @@ final class Mesh {
             BlockStateModelSet modellen = mc.getModelManager().getBlockStateModelSet();
             NepWereld w = new NepWereld(v);
             v.elk((p, s) -> {
-                if (s.getRenderShape() != RenderShape.MODEL) {
+                if (s.getRenderShape() != RenderShape.MODEL || vulling != null && s.is(vulling)) {
                     return;
                 }
                 boolean opaak = ModelBlockRenderer.forceOpaque(cutoutBladeren, s);
                 int eigen = eigenGloed ? 15 : s.getLightEmission();
                 try {
                     r.tesselateBlock((x, y, z, q, in) -> {
+                        Bouwer d = kanten == null ? this : kanten[q.direction().ordinal()];
                         int l = opaak ? 0 : q.materialInfo().layer().ordinal();
                         for (int j = 0; j < 4; j++) {
                             var qp = q.position(j);
-                            pos[l].add((qp.x() + x - spilX) * schaal + dx);
-                            pos[l].add((qp.y() + y - spilY) * schaal + dy);
-                            pos[l].add((qp.z() + z - spilZ) * schaal + dz);
+                            d.pos[l].add((qp.x() + x - spilX) * schaal + dx);
+                            d.pos[l].add((qp.y() + y - spilY) * schaal + dy);
+                            d.pos[l].add((qp.z() + z - spilZ) * schaal + dz);
                             long packed = q.packedUV(j);
-                            uv[l].add(UVPair.unpackU(packed));
-                            uv[l].add(UVPair.unpackV(packed));
-                            kleur[l].add(ARGB.multiply(in.getColor(j), q.bakedColors().color(j)));
+                            d.uv[l].add(UVPair.unpackU(packed));
+                            d.uv[l].add(UVPair.unpackV(packed));
+                            d.kleur[l].add(ARGB.multiply(in.getColor(j), q.bakedColors().color(j)));
                         }
                         var nn = q.direction().getUnitVec3f();
-                        normaal[l].add(nn.x());
-                        normaal[l].add(nn.y());
-                        normaal[l].add(nn.z());
-                        gloed[l].add(Math.max(eigen, q.materialInfo().lightEmission()));
+                        d.normaal[l].add(nn.x());
+                        d.normaal[l].add(nn.y());
+                        d.normaal[l].add(nn.z());
+                        d.gloed[l].add(Math.max(eigen, q.materialInfo().lightEmission()));
                     }, p.getX(), p.getY(), p.getZ(), w, p, s, modellen.get(s), 42L);
                 } catch (RuntimeException e) {
                     // (a model that can't be drawn this way stays invisible; the rest is fine)

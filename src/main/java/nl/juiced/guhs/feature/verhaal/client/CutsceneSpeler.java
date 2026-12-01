@@ -125,6 +125,11 @@ public final class CutsceneSpeler {
         return t;
     }
 
+    /** z8-beweging VERZOEK: where the scene that plays is anchored (what a feature draws itself goes with it). */
+    public static BlockPos anker() {
+        return anker;
+    }
+
     /** The scene's time this frame (ticks + the frame's part of a tick; 1.4.4: still while the scene waits for a click). */
     public static float tijd(float partial) {
         return t + (wacht() ? 0f : partial);
