@@ -285,7 +285,9 @@ NPCS = {
 NA = {
     "alle": {"z9_kantlijn": ["Ik weet nu hoe het afloopt. Ik zeg het lekker niet."]},
     "toren": {"z9_vlechtje": ["Op-Tijd was er om zes. Ik was er ook. Wat een toeval."],
-              "z9_optijd": ["Ik was op tijd. Te laat, maar op tijd. Ze had een stoel voor me klaargezet.", "Morgen thee om vier uur. Ik vertrek nu vast."],
+              "z9_optijd": ["Ik was op tijd. Te laat, maar op tijd. Ze had een stoel voor me klaargezet.", "Morgen thee om vier uur. Ik vertrek nu vast.",
+                           "Sorry, mijn paard had een afspraak.", "Sorry, de brug was nog niet wakker.", "Sorry, ik moest eerst mijn kroon zoeken. Ik had hem op.",
+                           "Sorry, ik stond achter een komma. Die liet me niet door."],
               "z9_huurder": ["Ze lachen boven. Mijn kopje rinkelt ervan. Ik klop niet. Voor één keer niet."]},
     "doorn": {"z9_wekker": ["Ik mag nu op zondag uitslapen. Ik ben de enige die niet weet hoe."],
               "z9_geeuw": ["...u staat op de lijst... van de welkome gasten... *snurk* ...kussen links, dromen rechts..."],
