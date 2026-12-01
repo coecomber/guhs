@@ -9,6 +9,8 @@
     pijl en duikt (streep); een op de acht is uit de verbrande brief (VERHAAL9 10): drie bergjes, steeds platter.
 - **Modellen** = de goedgekeurde conceptmodellen, ingepakt, elk onder 100 doosjes. Generator `tools/features/vadsrijk_z9wezens.py` (leest `renders-sprookjes/_bron/npc`
   en `renders-ridders/wezens/_bron/modellen`, buiten de repo; ontbreken die, dan blijven modellen en texturen staan; `... vadsrijk_z9wezens.py tekst` = alleen iconen en teksten).
+- **Draaivolgorde (figuren9):** concept = X*Y*Z, GeckoLib = Z*Y*X. `zyx` in `pak` rekent elke draai over twee of meer assen een keer om (met controle op de matrix), `anims_om` doet hetzelfde
+  met de animatiesleutels (stand van het bot meegerekend, per look). De renderbladen in `guhs_vw_tools/z9_wezens_beelden` zijn in GeckoLib-volgorde getekend.
 - **Spawners** `z9wezens:z9w_*#<soort>` + 6 genaamde leiders (`Z9WezensPlekken`; plekken hangen aan `Z9WereldPlekken` + afstand, schuiven dus mee met poi9). Alleen op
   papier, letters, sprietplaat en aarde; nooit op lint, hout of daken; nooit in een sprookjeskring + 4, bij De Boekenlegger of binnen 9 van een kampvuur/brug/de E.
   Gewone papierplaten (halve blokken) slaat de kern over als spawnvloer, de hele blokken ertussen niet; de sprietplaat wel.

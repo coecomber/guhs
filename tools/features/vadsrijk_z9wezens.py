@@ -138,6 +138,34 @@ def doos(bone, o, s, k):
     bone["cubes"].append({"origin": list(o), "size": list(s), "vlak": vl})
 
 
+def _as(rot, volgorde):
+    """The matrix of a concept/GeckoLib rotation (degrees, mirrored x) in this order of axes."""
+    x, y, z = (math.radians(v) for v in rot)
+    cx, sx, cy, sy, cz, sz = math.cos(-x), math.sin(-x), math.cos(-y), math.sin(-y), math.cos(z), math.sin(z)
+    d = {"x": np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]), "y": np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]), "z": np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])}
+    return d[volgorde[0]] @ d[volgorde[1]] @ d[volgorde[2]]
+
+
+OMGEREKEND = [0]
+
+
+def zyx(rot):
+    """The concept renderer turns X * Y * Z, GeckoLib (bones and boxes) Z * Y * X: the same turn in GeckoLib's order (like
+    tools/vadsrijk/zone9/figuren9.py). Called exactly once per piece, in pak; checked right here."""
+    if sum(abs(v) > 1e-6 for v in rot) < 2:
+        return list(rot)
+    m = _as(rot, "xyz")
+    b = -math.asin(max(-1.0, min(1.0, m[2, 0])))
+    if abs(math.cos(b)) > 1e-6:
+        a, c = math.atan2(m[2, 1], m[2, 2]), math.atan2(m[1, 0], m[0, 0])
+    else:
+        a, c = math.atan2(-m[1, 2], m[1, 1]), 0.0
+    uit = [round(-math.degrees(a), 4), round(-math.degrees(b), 4), round(math.degrees(c), 4)]
+    assert np.abs(_as(uit, "zyx") - m).max() < 1e-4, f"rotation {rot} -> {uit}"
+    OMGEREKEND[0] += 1
+    return uit
+
+
 def pak(m):
     """Packs every face into one texture: same picture once, an even face as a 4x4 patch. Returns (geo json, image)."""
     stukken, sleutels = [], {}
@@ -180,9 +208,10 @@ def pak(m):
     laag, hoog, breed = 0, 16, 16
     for b in m["bones"]:
         nb = {"name": b["name"], "pivot": b["pivot"]}
-        for k in ("parent", "rotation"):
-            if b.get(k):
-                nb[k] = b[k]
+        if b.get("parent"):
+            nb["parent"] = b["parent"]
+        if b.get("rotation"):
+            nb["rotation"] = zyx(b["rotation"])
         cs = []
         for c in b["cubes"]:
             uv = {}
@@ -191,9 +220,11 @@ def pak(m):
                 h, w = stukken[i].shape[:2]
                 uv[face] = {"uv": [x / D, y / D], "uv_size": [w / D, h / D]}
             nc = {"origin": c["origin"], "size": c["size"], "uv": uv}
-            for k in ("inflate", "rotation", "pivot"):
+            for k in ("inflate", "pivot"):
                 if k in c:
                     nc[k] = c[k]
+            if "rotation" in c:
+                nc["rotation"] = zyx(c["rotation"])
             cs.append(nc)
             hoog = max(hoog, c["origin"][1] + c["size"][1])
             breed = max(breed, abs(c["origin"][0]) * 2, abs(c["origin"][2]) * 2)
@@ -641,6 +672,34 @@ def a_vogel():
     }
 
 
+def anims_om(anims, basis):
+    """The keyframes above are written like the concept's poses (X * Y * Z, on top of the bone's own pose); GeckoLib adds them to a pose in
+    its own order. Every keyframe about two or more axes (pose included) becomes the same stand in GeckoLib's order; basis(anim) = the look
+    (a model, not packed yet) that animation is made for."""
+    n = 0
+    for naam, a in anims.items():
+        m = basis(naam)
+        a["bones"] = json.loads(json.dumps(a["bones"]))        # (no tracks shared between animations: each is done once)
+        for bn, d in a["bones"].items():
+            rk = d.get("rotation")
+            b = bot(m, bn) if rk else None
+            if not rk or not b:
+                continue
+            b0 = [float(v) for v in (b.get("rotation") or N0)]
+            z0 = zyx(b0)
+            for t, v in rk.items():
+                tot = [b0[i] + float(v[i]) for i in range(3)]
+                if sum(abs(x) > 1e-6 for x in tot) < 2 and sum(abs(x) > 1e-6 for x in b0) < 2:
+                    continue
+                w = zyx(tot)
+                kand = [[w[0] + i * 360, w[1] + j * 360, w[2] + k * 360] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]
+                kand += [[w[0] + 180 + i * 360, 180 - w[1] + j * 360, w[2] + 180 + k * 360] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]
+                beste = min(kand, key=lambda q: sum((q[i] - tot[i]) ** 2 for i in range(3)))   # (the nearest way to say it: no extra turns in between)
+                rk[t] = [round(beste[i] - z0[i], 3) for i in range(3)]
+                n += 1
+    return n
+
+
 ANIMS = {"doornrank": a_doornrank, "kabouter": a_kabouter, "slaapmutswolf": a_slaapwolf, "inktvlek": a_inktvlek, "ezelsoor": a_ezel, "zetfoutje": a_letter, "vouwvogel": a_vogel}
 NODIG = {"doornrank": ["uithaal", "speciaal"], "kabouter": ["speciaal"], "slaapmutswolf": ["uithaal"], "inktvlek": ["spuug"], "ezelsoor": ["uithaal"], "zetfoutje": ["spuug"],
          "vouwvogel": ["ram"]}
@@ -995,6 +1054,7 @@ def modellen(a):
             _png(os.path.join(a, "textures", *sub.split("/"), m["uit"] + "_elite.png"), vw.elite_gloed(img), 32)
         return img.size
 
+    om = 0
     for naam, looks in WEZENS.items():
         ms = [f() for _n, f in looks]
         for (n, _f), m in zip(looks, ms):
@@ -1003,6 +1063,8 @@ def modellen(a):
         anims = ANIMS[naam]()
         for q in ["idle", "loop", "aanval", "blij"] + NODIG[naam]:
             assert q in anims, f"{naam}: missing anim {q}"
+        blij_m = next(m for m in ms if m["uit"].endswith("_blij"))
+        om += anims_om(anims, lambda a, g=ms[0], b=blij_m: b if a == "blij" else g)
         for m in ms:
             controleer(m["uit"], m, anims)
             assert kubussen(m) < 100, f"{m['uit']}: {kubussen(m)} boxes"
@@ -1011,6 +1073,7 @@ def modellen(a):
     for pet, bron in PETS.items():
         m = m_gewoon(bron, "huisdier_" + pet)
         anims = pet_anims(pet, m)
+        om += anims_om(anims, lambda a, g=m: g)
         controleer(pet, m, anims)
         print("   pet", pet, kubussen(m), schrijf(SUB, m))
         _json(os.path.join(ani, *SUB.split("/"), "huisdier_" + pet + ".animation.json"), anim_bestand(anims))
@@ -1018,6 +1081,9 @@ def modellen(a):
     anims = a_wolf()
     for q in W_NODIG:
         assert q in anims, "wolf: missing anim " + q
+    W_LOOK = {"brei": "wolf_oma", "gooi": "wolf_oma", "slaap": "wolf_oma", "knuffel": "wolf_oma", "schrik": "wolf_oma", "tsjie": "wolf_leeg", "toeter": "wolf_leeg", "blij": "wolf_sjaal"}
+    om += anims_om(anims, lambda a: looks[W_LOOK.get(a, "wolf")])
+    print("   ", om, "keyframes in GeckoLib's order")
     for n, m in looks.items():
         controleer(n, m, anims)
         print("   ", n, kubussen(m), schrijf(BSUB, m))
@@ -1150,7 +1216,7 @@ def _direct():
             data = json.load(f)
         data.update(t)
         vw._schrijf_json(p, data)
-    print(f"vadsrijk_z9wezens: {n} creatures, {len(PETS)} pets, {len(GEAR) + len(WAPENS) + len(ITEMS)} gear items, {len(t)} texts")
+    print(f"vadsrijk_z9wezens: {OMGEREKEND[0]} rotations about two or more axes put in GeckoLib's order; {n} creatures, {len(PETS)} pets, {len(GEAR) + len(WAPENS) + len(ITEMS)} gear items, {len(t)} texts")
 
 
 if __name__ == "__main__":
