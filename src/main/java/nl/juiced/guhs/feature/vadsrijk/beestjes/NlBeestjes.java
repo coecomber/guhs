@@ -120,6 +120,11 @@ public final class NlBeestjes {
         return VadsrijkZones.zoneVan(x, y, z) == null && "vl_niemandsland".equals(VastelandVorm.biome(Mth.floor(x), Mth.floor(z)));
     }
 
+    /** Where these animals live: the no-man's-land and (z8-leven) the hills, woods and fields of Het Ridderrijk. */
+    public static boolean leefgebied(double x, double y, double z) {
+        return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z);
+    }
+
     /** On the open surface there (not in a cave below, not flying high above)? */
     static boolean opMaaiveld(ServerLevel sl, double x, double y, double z) {
         int top = sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
@@ -205,7 +210,7 @@ public final class NlBeestjes {
             }
         }
         for (ServerPlayer p : spelers) {
-            if (!niemandsland(p.getX(), p.getY(), p.getZ()) || !opMaaiveld(sl, p.getX(), p.getY(), p.getZ())) {
+            if (!leefgebied(p.getX(), p.getY(), p.getZ()) || !opMaaiveld(sl, p.getX(), p.getY(), p.getZ())) {
                 continue;
             }
             for (NlPlekken.Plek v : NlPlekken.ALLE) {
@@ -233,7 +238,7 @@ public final class NlBeestjes {
         for (int poging = 0; poging < 8; poging++) {
             double a = r.nextDouble() * Math.PI * 2, d = 20 + r.nextDouble() * 28;
             int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
-            if (!sl.isLoaded(new BlockPos(x, 64, z)) || !niemandsland(x, p.getY(), z) || bezet(x, z)) {
+            if (!sl.isLoaded(new BlockPos(x, 64, z)) || !leefgebied(x, p.getY(), z) || bezet(x, z)) {
                 continue;
             }
             Soort s;
@@ -243,6 +248,9 @@ public final class NlBeestjes {
                 s = oever(sl, x, z) && r.nextInt(3) == 0 ? Soort.KIKKERS : kies(r, false);
             } else {
                 continue;
+            }
+            if ((s == Soort.GUHKUDDE || s == Soort.BLUBKUDDE) && !niemandsland(x, p.getY(), z)) {
+                s = r.nextBoolean() ? Soort.KONIJNTJES : Soort.VLINDERS;   // z8-leven: no wild herds in Het Ridderrijk
             }
             if (maak(sl, s, new Vec3(x + 0.5, p.getY(), z + 0.5), null, r, 6) != null) {
                 return;

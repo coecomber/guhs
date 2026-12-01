@@ -255,6 +255,8 @@ public final class StadsLeven {
             case TIKKERTJE -> Straat.Tikkertje.maak(sl, stad, bij, r);
             case TERRAS -> Straat.Terras.maak(sl, stad, bij, r);
             case SPEELTUIN -> Speeltuin.maak(sl, stad, bij, r, n);
+            case PUBLIEK -> Ridders.Publiek.maak(sl, stad, bij, r, n);
+            case WACHT -> Ridders.Wacht.maak(sl, stad, bij, r);
         };
     }
 
@@ -391,6 +393,7 @@ public final class StadsLeven {
                 case 2 -> g.wear(r.nextBoolean() ? GuhClothes.WINTER_SCARF : GuhClothes.ELFTOCHT_SCHAATSMUTS);
                 case 4 -> g.wear(r.nextBoolean() ? GuhClothes.VISSERSHOEDJE : GuhClothes.STRAW_HAT);
                 case 5 -> g.wear(r.nextBoolean() ? GuhClothes.WOLKENMUTS : GuhClothes.BIEB_LEESBRIL);
+                case 8 -> Ridders.kleed(g, stad, r);   // z8-leven: guests of the castles
                 default -> {
                     if (r.nextInt(3) > 0) {
                         g.wear(HOEDJES[r.nextInt(HOEDJES.length)]);
@@ -431,6 +434,8 @@ public final class StadsLeven {
             case "picknick" -> Babbels.regel("picknick", Babbels.PICKNICK, r);
             case "kind" -> Babbels.regel("kind", Babbels.KIND, r);
             case "speel" -> Babbels.regel("kind", Babbels.KIND, r);
+            case "publiek" -> Ridders.regel("publiek", Ridders.PUBLIEK, r);
+            case "wacht" -> Ridders.wachtRegel(p, g.groep.stad, r);
             default -> g.groep == null ? Babbels.regel("klets", Babbels.KLETS, r) : Babbels.kletsregel(g.groep.stad, r);
         };
         g.getLookControl().setLookAt(p);
