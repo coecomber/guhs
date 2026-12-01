@@ -20,6 +20,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.lijn.LijnEntity.Invoer;
 import nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.lijn.LijnEntity.Stand;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Deelnemer;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Potje;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.SpelSoort;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Spelinvoer;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Stopreden;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern;
@@ -229,9 +230,12 @@ public class ZeepkistGameTests {
             }
         };
         NpcApi.MELD.add(haak);
+        SpelSoort o = Zeepkist.SOORT;   // (the same game, but a ride of a few seconds is believed)
+        Z8SpelKern.registreer(new SpelSoort(o.id(), o.maak(), o.max(), o.midden(), o.straal(), o.veilig(), o.grenzen(), true, 1, 1, 0));
         Z8SpelKern.snel = true;
         helper.assertTrue(Zeepkist.start(p, ZeepkistPotje.Modus.BOTS), "starts");
         Z8SpelKern.snel = false;
+        Z8SpelKern.registreer(o);
         ZeepkistPotje w = (ZeepkistPotje) Z8SpelKern.potje(p);
         Deelnemer d = w.deelnemer(p);
         helper.assertTrue(p.getVehicle() == w.kist(d) && w.bots().size() == 3, "in a soapbox, three bots next to him");
@@ -379,6 +383,7 @@ public class ZeepkistGameTests {
             List<KistEntity> l = helper.getLevel().getEntitiesOfClass(KistEntity.class, new AABB(m, m).inflate(40), KistEntity::geest);
             helper.assertTrue(l.size() == 1 && l.get(0).broadcastToPlayer(p) && !l.get(0).broadcastToPlayer(q), "one ghost, only for him");
             Z8SpelKern.stop(p, Stopreden.ZELF);
+            w.stapVoorTest();
             helper.assertTrue(over(helper.getLevel()) == 0, "gone with the race");
         } finally {
             g.vergeet(p.getUUID());

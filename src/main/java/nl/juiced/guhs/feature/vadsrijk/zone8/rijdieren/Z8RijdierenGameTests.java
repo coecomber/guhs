@@ -284,7 +284,7 @@ public class Z8RijdierenGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         Vec3 v = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 3, 1)));
         AtomicInteger klaar = new AtomicInteger();
-        List<Vec3> lijn = List.of(v, v.add(0, 0, 4), v.add(0, 0, 8), v.add(2, 0, 12));
+        List<Vec3> lijn = List.of(v, v.add(0, 0, 3), v.add(3, 0, 4), v.add(4, 0, 1), v.add(2, 0, 0), v.add(1, 0, 2));   // (short: only the test's own chunks tick)
         Lijnrijder.start(p, lijn, 2, 0.4, klaar::incrementAndGet);
         helper.assertTrue(p.getVehicle() instanceof LijnpaardEntity, "on the horse");
         LijnpaardEntity e = (LijnpaardEntity) p.getVehicle();

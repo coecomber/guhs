@@ -145,6 +145,11 @@ public class SteekspelGameTests {
         if (d == null) {
             return;
         }
+        for (SteekpaardEntity e : new SteekpaardEntity[] {w.paard(d), w.paardVanAnder(d)}) {
+            if (e != null) {
+                e.tick();   // (far from the plot: those chunks don't tick in a gametest)
+            }
+        }
         int t = w.ritTik();
         boolean klop = false;
         for (int s : SteekRit.SLAGEN) {

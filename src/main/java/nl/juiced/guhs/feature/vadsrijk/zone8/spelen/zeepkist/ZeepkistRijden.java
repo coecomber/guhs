@@ -15,7 +15,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.lijn.LijnpaardEntity;
  */
 public final class ZeepkistRijden {
     /** The most a soapbox ever does (blocks per tick), the pull per block of drop, the base push, the drag. */
-    public static final double MAX = 0.95, TREK = 0.082, BASIS = 0.0035, WEERSTAND = 0.064;
+    public static final double MAX = 0.95, TREK = 0.070, BASIS = 0.0035, WEERSTAND = 0.064;
     /** Start: rolling away, and extra per good push (three = the rocket start). */
     public static final double START_V = 0.10, DUW_V = 0.075;
     public static final double BEL_V = 0.10, LANDING_V = 0.035, APPLAUS_V = 0.03, REM = 0.024;
