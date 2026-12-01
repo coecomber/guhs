@@ -85,6 +85,15 @@ public class Z8WezensGameTests {
         }
     }
 
+    private static void chunks(GameTestHelper helper, boolean aan) {
+        BlockPos c = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                helper.getLevel().setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, aan);
+            }
+        }
+    }
+
     private static Vec3 op(GameTestHelper helper, int x, int z) {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(x, 2, z)));
     }
@@ -110,6 +119,7 @@ public class Z8WezensGameTests {
     public static void afloop(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 7);
+        chunks(helper, true);   // (they run out of the test's own chunk)
         ServerPlayer p = speler(helper, op(helper, 1, 5));
         Vec3 pos = op(helper, 1, 1);
         Language taal = Language.getInstance();
@@ -149,6 +159,7 @@ public class Z8WezensGameTests {
                 helper.assertTrue(w.knecht() == (w.afloop() == Z8Wezen.Afloop.KNECHT), w.naam());
             }
             alle.forEach(Entity::discard);
+            chunks(helper, false);
             helper.assertTrue(sl.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class, p.getBoundingBox().inflate(40),
                     d -> d.entityTags().contains("guhs_vr_z8_zin")).isEmpty(), "no line stays behind");
             helper.succeed();
@@ -192,7 +203,8 @@ public class Z8WezensGameTests {
         piek.setTarget(p);
         helper.runAfterDelay(100, () -> {
             helper.assertTrue(piek.gemist + piek.geprikt >= 1, "the Piekenier thrust (" + piek.geprikt + " hit, " + piek.gemist + " beside)");
-            helper.assertTrue(Spelers.vads(p) < vads || Spelers.vads(p) <= 0, "the animals hit back");
+            Schade.LaatsteKlap k = Schade.LAATSTE.get(p.getUUID());   // (he may have fainted: then he is full again)
+            helper.assertTrue(k != null && k.schade() > 0, "they hit back: " + k);
             for (Z8Wezen w : List.of(piek, s, t, h, st)) {
                 w.discard();
             }
