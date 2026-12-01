@@ -57,11 +57,6 @@ final class Z8Boek {
         return Questlog.map(p, "z8_posten").getBooleanOr(id, false) ? Staat.KLAAR : Staat.NIETS;
     }
 
-    private static Ding spel(String id, String meld) {
-        return new Ding("z8spel_" + id, Z + "toernooi." + id, "", Z + "toernooi.hint", "", false,
-                p -> Z8Haken.spel(p).getBooleanOr(meld, false) ? Staat.KLAAR : Staat.NIETS, null);
-    }
-
     static List<Categorie> bouw() {
         String T = ZoneBoeken.T;
         List<String> geb = Z8VerhaalPlekken.GEBIEDEN;
@@ -80,8 +75,7 @@ final class Z8Boek {
         l.add(new Categorie("knuffel", T + "cat.knuffel", "minecraft:pink_wool", ZoneBoeken.geheimen(Z8Haken.KNUFFELS, Z8VerhaalPlekken.KNUFFEL, Z + "knuffel.", geb)));
         l.add(new Categorie("posten", Z + "cat.posten", "minecraft:oak_sign", Z8VerhaalPlekken.POSTEN.keySet().stream().map(id -> new Ding(id, Z + "post." + id, "",
                 Z + "post.hint", "", false, p -> bezocht(p, id), Z8WereldPlekken.plek(id))).toList()));
-        l.add(new Categorie("toernooi", Z + "cat.toernooi", "minecraft:golden_apple", List.of(spel("steek", "steek:ster1"), spel("taart", "taart:ster1"),
-                spel("boog", "boog:ster1"), spel("zeepkist", "zeepkist:ster1"), spel("pension", "pension:gast"), spel("wapen", "wapen:gemaakt"))));
+        // (the tournament's two categories are slice spelen's: BekerNpcs, read from the stars you really have)
         l.add(new Categorie("baas", T + "cat.baas", "guhs:vr_kussenzwaard", List.of(
                 ZoneBoeken.baas("z8_reus", Z + "baas.reus", "z8_rijk", false, "z8_s04_reus", "guhs:vr_z8_baas_reus"),
                 ZoneBoeken.baas("z8_draak", Z + "baas.draak", "z8_rijk", false, "z8_s03_heimwee", "guhs:vr_z8_baas_draak"),
