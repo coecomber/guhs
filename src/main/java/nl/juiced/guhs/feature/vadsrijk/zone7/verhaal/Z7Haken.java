@@ -240,7 +240,7 @@ public final class Z7Haken {
     static QuestStap route(ServerPlayer p, QuestStap s) {
         BlockPos d = s.doel();
         if (d == null || !QuestStap.inRijk(p) || !Z7VerhaalPlekken.zone7(d.getX(), d.getY(), d.getZ())
-                || Z7VerhaalPlekken.zone7(p.getX(), p.getY(), p.getZ())) {
+                || Z7VerhaalPlekken.zone7(p.getX(), p.getY(), p.getZ()) || nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Haken.teVoet(p, d)) {   // z8-verhaal VERZOEK
             return s;
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken.zone6(p.getX(), p.getY(), p.getZ()) || p.getX() > 3200 && p.getZ() < -1000) {
