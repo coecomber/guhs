@@ -12,7 +12,6 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
 import nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids;
-import nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken;
 import nl.juiced.guhs.feature.verhaal.Cutscene;
 import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.gametest.GuhMockPlayer;
@@ -74,7 +73,7 @@ public class Z8BewegingGameTests {
         }
         // the Lange Baan comes down at the field's rim, and only opens when the weights hang
         Banen.Rit lang = Banen.van("lange_baan");
-        BlockPos eind = Z8WereldPlekken.plek("z8_lange_baan_eind");
+        BlockPos eind = Banen.plek("z8_lange_baan_eind");
         helper.assertTrue(lang.baan().op(lang.tot()).distanceTo(Vec3.atBottomCenterOf(eind)) < 8, "the Lange Baan ends at z8_lange_baan_eind");
         // the ballet: twelve swans, never near each other; a swan that leaves now has room
         Banen.Baan z = Banen.ALLE.get("rondvaart");

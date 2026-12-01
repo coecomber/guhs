@@ -153,6 +153,16 @@ public final class EconomieClient {
 
         public RijdierRenderer(EntityRendererProvider.Context context, RijdierSoort soort) {
             super(context, new DefaultedEntityGeoModel<RijdierEntity>(Guhs.id("vr_eco_" + soort.id())) {
+                private final java.util.Map<String, Identifier> eigen = new java.util.HashMap<>();
+
+                // z8-rijden VERZOEK: a coat with its own model (rijdier.Uiterlijk.eigenModel)
+                @Override
+                public Identifier getModelResource(GeoRenderState state) {
+                    String vacht = nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.delen(state.getOrDefaultGeckolibData(LOOK, ""))[0];
+                    return nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.heeftEigenModel(soort, vacht)
+                            ? eigen.computeIfAbsent(vacht, v -> buildFormattedModelPath(Guhs.id("vr_eco_" + soort.id() + "_" + v))) : super.getModelResource(state);
+                }
+
                 @Override
                 public Identifier getTextureResource(GeoRenderState state) {
                     if (!soort.kleuren()) {   // T-RIJDIER: the coat colour (vacht)

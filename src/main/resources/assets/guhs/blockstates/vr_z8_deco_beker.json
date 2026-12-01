@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vr_z8_deco_beker"
+    },
+    "facing=east": {
+      "model": "guhs:block/vr_z8_deco_beker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vr_z8_deco_beker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vr_z8_deco_beker",
+      "y": 270
+    }
+  }
+}

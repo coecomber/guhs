@@ -41,6 +41,14 @@ public final class ThuisWaren {
                 return true;
             }
         }
+        for (var d : nl.juiced.guhs.feature.vadsrijk.zone8.spelen.Z8SpelenRegistry.DECO) {   // z8-spelen: Madam Lint's deco
+            if (i == d.get().asItem()) {
+                return true;
+            }
+        }
+        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).toString().equals("guhs:vr_z8_oliekannetje")) {   // z8-spelen: the Reus's oil can (slice bazen)
+            return true;
+        }
         if (i == ModBlocks.GUH_STOEL.get().asItem() || i == ModBlocks.GUH_TAFEL.get().asItem() || i == ModBlocks.GUH_BANK.get().asItem()) {
             return true;
         }
