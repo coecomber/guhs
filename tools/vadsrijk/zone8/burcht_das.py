@@ -449,7 +449,7 @@ def binnen(W):
         W.zet(a, y + 1, CZ + 18, "carved_pumpkin[facing=north]")
     W.bord(CX + 4, y + 5, CZ + 9, ["Poetskamer", "Harnassen hier", "Deuken verboden"], hout="pale_oak", muur="north")
     lampen(W, CX - 6, CZ + 14, CX + 10, CZ + 22, y + 11, 8)
-    W.anker("z8_das_hal", CX - 20, y, CZ + 3, 90, "ontvangsthal")
+    W.anker("z8_das", CX - 20, y, CZ + 3, 90, "onderste dek: ontvangsthal")
     W.anker("z8_das_eetzaal", CX - 23, y, CZ + 16, 180, "eetzaal")
     W.anker("z8_das_poetskamer", CX + 4, y, CZ + 22, 180, "poetskamer (smid van de Das)")
     # ---------------------------------------------------------------- deck 2 (98): dormitory, practice room, medal wall
@@ -605,7 +605,7 @@ def achterkant(W):
     W.anker("z8_das_achter", ox + 7, G, CZ + 2, 90, "achterkant: stutten, verfpotten, bordje")
     W.anker("z8_elf_plek", ox + 6, G, CZ - 6, 90, "Nummer Elf (voor de onthulling)")
     W.anker("z8_das_raar_4", ox + 5, G, CZ + 1, 90, "raar ding: HIER KIJKT NIEMAND, sporen en grasmat")
-    W.anker("z8_das_modder", ox + 40, G, CZ + 3, 90, "modderplas voor het dassenjong (z8_da4)")
+    W.anker("z8_modder_3", ox + 40, G, CZ + 3, 90, "modderplas voor het dassenjong (z8_da4)")
     b = W.box(ox + 36, G - 1, CZ - 3, ox + 46, G - 1, CZ + 4)
     sl, x, y, z = b
     W.put(sl, np.hypot((x + .5 - ox - 41) / 3.2, (z + .5 - CZ) / 2.6) < 1, Mix(("mud", 3), ("packed_mud", 1), seed=2), x, y, z)
@@ -664,6 +664,38 @@ def tuinen(W):
     W.zet(bx + 2, y + 1, bz, "chiseled_bookshelf[facing=west,slot_0_occupied=true,slot_1_occupied=false,slot_2_occupied=false,slot_3_occupied=false,slot_4_occupied=false,slot_5_occupied=false]")
     W.vul(bx - 1, y, bz - 2, bx + 1, y, bz, None)
     W.anker("z8_das_raar_5", bx, y, bz, 270, "raar ding: het boekje Lui zijn in tien stappen")
+    # the fake birdhouse with the letter (beside the lane, south bed)
+    hx, hz = CX - HX - 13, CZ + 12
+    W.vul(hx, y, hz, hx, y + 1, hz, "pale_oak_fence")
+    W.zet(hx, y + 2, hz, "guhs:vogelhuisje[facing=east]")
+    W.anker("z8_das_vogelhuisje", hx + 2, y, hz, 90, "nepvogelhuisje (brief hobby)")
+    # the laundry: dead straight lines of exactly the same sheets, and the place for the bowl of soup
+    for xx in (CX + HX + 3, CX + HX + 6):
+        for zz in (CZ + 10, CZ + 19):
+            W.vul(xx, y, zz, xx, y + 3, zz, "pale_oak_fence")
+        for c in range(CZ + 11, CZ + 19):
+            W.zet(xx, y + 3, c, "guhs:vw_waslijn[axis=z]")
+            if c % 2 == 0:
+                W.zet(xx, y + 2, c, "white_wool" if c % 4 else "black_wool")
+    W.zet(CX + HX + 4, y, CZ + 22, "water_cauldron[level=3]")
+    W.zet(CX + HX + 5, y, CZ + 22, N.VAT)
+    W.anker("z8_das_was", CX + HX + 8, y, CZ + 15, 90, "de was (kom soep voor een knecht)")
+    # De Opstelplaats (raid): an iron horseshoe in the grass, open to the west
+    ox_, oz_ = CX - 74, CZ - 20
+    for a in range(-5, 6):
+        for c in range(-5, 6):
+            d = math.hypot(a, c)
+            if 3.4 < d < 5.2 and not (a < -1 and abs(c) < 2.6):
+                W.zet(ox_ + a, y - 1, oz_ + c, "polished_blackstone" if d < 4.5 else "iron_block")
+            elif d <= 3.4:
+                W.zet(ox_ + a, y - 1, oz_ + c, KALK)
+    for (a, c) in ((0, -6), (0, 6), (6, 0)):
+        W.vul(ox_ + a, y, oz_ + c, ox_ + a, y + 2, oz_ + c, "pale_oak_fence")
+        W.zet(ox_ + a, y + 3, oz_ + c, lantaarn())
+    W.bord(ox_ + 5, y, oz_ - 4, ["De Opstelplaats", "Op het hoefijzer", "gaan staan.", "Niet ernaast."], hout="pale_oak", rot=4)
+    W.anker("z8_opstelplaats", ox_, y, oz_, 90, "midden van de hoefijzercirkel (straal 3)")
+    W.anker("z8_stijgbeugel_plek", ox_ + 5, y, oz_ - 2, 90, "Wachtmeester Stijgbeugel")
+    W.anker("z8_toeter_plek", ox_ + 5, y, oz_ + 2, 90, "Toeter")
     # lanterns on posts along the ring lane, every eight blocks exactly
     for k in range(-40, 41, 16):
         for sz in (-1, 1):

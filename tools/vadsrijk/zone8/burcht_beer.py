@@ -136,7 +136,11 @@ def berenkeep(W, cx, cz, y, r, h, gezicht=90):
     F.ramen(W, cx, cz, rk + 2, y + h + 1, 2, 18, .1, GLAS)
     for i, t in enumerate((.18, .46, .78)):
         k = int(h * t)
-        F.ramen(W, cx, cz, prof[k], y + k, 3, 11, .25 + .3 * i, GLAS, RAND)
+        for j in range(11):                                  # no windows where the face is
+            w_ = .25 + .3 * i + j * 2 * PI / 11
+            af = abs((math.degrees(w_) - gezicht + 180) % 360 - 180)
+            if af > (9 if i == 0 else 22 if i == 1 else 55):
+                F.ramen(W, cx, cz, prof[k], y + k, 3, 1, w_, GLAS, RAND)
     a = math.radians(gezicht)
     f = np.array([math.cos(a), 0, math.sin(a)])
     s = np.array([-f[2], 0, f[0]])
@@ -220,7 +224,7 @@ def keep_binnen(W, top, prof):
     for q in (-1, 1):
         F.vaandel(W, cx + q * 6, y + 10, zt - 2, 0, 5, 9, "beer")
         W.vul(cx + q * 6 - 2, y + 10, zt - 2, cx + q * 6 + 2, y + 10, zt - 2, stam("stripped_dark_oak_log", "x"))
-        N.kroon(W, cx + q * 6, y + 11, zt - 2, 0, N.KETTING)
+        N.kroon(W, cx + q * 6, y + 11, zt - 2, 0, "dark_oak_fence", "dark_oak_fence")
         N.haard(W, cx + q * 10, y, cz - 4, "west" if q > 0 else "east", "bricks", 5)
     eten = ("cake[bites=0]", N.KANDEL, "pumpkin", "guhs:gatenkaas", None, "honeycomb_block", None, "melon")
     for q in (-1, 1):                                       # two long tables towards the throne
@@ -230,6 +234,13 @@ def keep_binnen(W, top, prof):
     for (a, b) in ((-6, 2), (6, 2), (0, -2), (0, 6)):
         N.luchter(W, cx + a, y + 11, cz + b, 4, 2)
     N.ring_wand(W, cx, cz, 15.6, y, "herberg", 4, [(55, 125), (125, 280), (245, 300)], .5)
+    for i, g in enumerate((-35, 215)):                      # own banners: on the hall's wall
+        a = math.radians(g)
+        for r in np.arange(16.8, 12, -.25):
+            px, pz = math.floor(cx + .5 + r * math.cos(a)), math.floor(cz + .5 + r * math.sin(a))
+            if W.leeg(px, y + 5, pz) and W.leeg(px, y + 4, pz):
+                W.anker("z8_vaandel_beer_%d" % (i + 3), px, y + 5, pz, 90 if i == 0 else 270, "eigen vaandel, wand van de grote zaal (hangt, geen staplek)")
+                break
     W.anker("z8_beer_zaal", cx, y, cz + 6, 180, "grote zaal in de berenkop-donjon (z8_bram op z8_bram_plek)")
     W.anker("z8_bram_plek", cx, y, zt + 4, 0, "Hertog Bolle Bram, voor zijn troon")
     W.anker("z8_bertus_plek", cx + 3, y, cz + 6, 90, "Oom Bertus, naast (half onder) de oosttafel")
@@ -260,7 +271,7 @@ def keep_binnen(W, top, prof):
     for q in (-1, 1):
         F.vaandel(W, cx + q * 4, y1 + 9, cz - 11, 0, 5, 8, "beer")
         W.vul(cx + q * 4 - 2, y1 + 9, cz - 11, cx + q * 4 + 2, y1 + 9, cz - 11, stam("stripped_dark_oak_log", "x"))
-        N.kroon(W, cx + q * 4, y1 + 10, cz - 11, 0, N.KETTING)
+        N.kroon(W, cx + q * 4, y1 + 10, cz - 11, 0, "dark_oak_fence", "dark_oak_fence")
     for (a, b) in ((-5, 4), (5, -4), (0, 0)):
         N.luchter(W, cx + a, y1 + 9, cz + b, 3, 1)
     W.anker("z8_beer_slaapzaal", cx + 3, y1, cz + 4, 180, "slaapzaal van de ridders (1e verdieping)")
@@ -734,8 +745,11 @@ def bovenstad(W):
     B.put_(W, CX - 41, y0, -91, "granite", "dark_oak")
     W.anker("z8_beer_markt", CX - 41, y0, -88, 180, "markt op het westplein")
     N.kampvuur(W, CX + 44, y0, -94)
-    W.anker("z8_beer", CX + 44, y0, -92, 180, "kampvuurplek van De Berenkuil (het vuur zelf op z -94)")
-    W.anker("z8_beer_poort", POORT[0], y0, -152, 180, "landpoort (net binnen)")
+    W.anker("z8_kampvuur_beer", CX + 44, y0, -92, 180, "kampvuurplek van De Berenkuil (het vuur zelf op z -94)")
+    W.anker("z8_beer", CX, y0, -82, 0, "bovenstad, plein tussen de donjon en de trappen")
+    W.anker("z8_beer_poort", POORT[0], y0, -158, 0, "landpoort (in de doorgang)")
+    for i, (a, c, g) in enumerate(((POORT[0] - 3, -157, 270), (POORT[0] + 3, -157, 90))):
+        W.anker("z8_vaandel_beer_%d" % (i + 1), a, y0 + 4, c, g, "eigen vaandel, in de poortdoorgang (hangt, geen staplek)")
     W.anker("z8_beer_poort_buiten", POORT[0], y0, -166, 180, "voor de landpoort")
     W.anker("z8_omhelm_plek", POORT[0] + 3, y0, -150, 180, "Knuffelsergeant Omhelm")
     W.anker("z8_beer_plein", CX, y0, -84, 0, "plein voor de donjon")
@@ -853,7 +867,8 @@ def havenketting(W):
     for k in range(2):
         for i, (x, y_, z, as_) in enumerate([c for a, b in zip(range(-50, 50, 4), range(-46, 51, 4)) for c in
                                              W.lijn((CX + a, 70 - k * 2 - 5 * (1 - (a / 50) ** 2) + .01, 37), (CX + b, 70 - k * 2 - 5 * (1 - (b / 50) ** 2) + .01, 37))[:-1]]):
-            W.zet(x, y_, z, "polished_deepslate_wall" if i % 4 < 3 else "iron_chain[axis=%s,waterlogged=false]" % as_, keep=True)
+            land = any(W.get(x, y_ - q, z).split(":")[1].split("[")[0] not in ("air", "water", "polished_deepslate_wall", "iron_chain") for q in range(1, 6))
+            W.zet(x, y_, z, "polished_deepslate" if land else "polished_deepslate_wall" if i % 4 < 3 else "iron_chain[axis=%s,waterlogged=false]" % as_, keep=True)
     W.beweeg("havenketting", CX, 66, 37)
 
 
@@ -865,7 +880,7 @@ def bastion_binnen(W, q, bx, bz):
     for (yy, mat) in ((77, "polished_granite"), (91, PLANK), (105, PLANK)):
         W.omw(cx, cz, yy, [binr + .8], mat)
     W.omw(cx, cz, 106, [10.4] * 4, None)
-    W.omw(cx, cz, 105, [12.6], PLANK, keep=True)
+    W.omw(cx, cz, 105, [10.8], PLANK, keep=True)
     W.omw(cx, cz, 106, [12.4] * 4, RS, hol=2.0, keep=True)
     kw = dict(mat="spruce_planks", pl=plaat("spruce"), leuning="spruce_fence")
     s0 = 200 if q < 0 else 20                                # flights stay away from bridge door and terrace door
@@ -892,12 +907,12 @@ def bastion_binnen(W, q, bx, bz):
     for d in (-1, 1):
         F.vaandel(W, bx + d * 4, 101, bz + 5, 0, 5, 7, "beer")
         W.vul(bx + d * 4 - 2, 101, bz + 5, bx + d * 4 + 2, 101, bz + 5, stam("stripped_dark_oak_log", "x"))
-        N.kroon(W, bx + d * 4, 102, bz + 5, 0, N.KETTING)
+        N.kroon(W, bx + d * 4, 102, bz + 5, 0, "dark_oak_fence", "dark_oak_fence")
     if q < 0:
         for (dx, dz) in ((-4, 2), (-4, -2)):                 # the winch of the harbour chain
             W.vul(bx + dx, 78, bz + dz, bx + dx, 79, bz + dz, "cobbled_deepslate")
         W.vul(bx - 4, 79, bz - 1, bx - 4, 79, bz + 1, stam("stripped_dark_oak_log", "z"))
-        W.zet(bx - 4, 80, bz, "iron_chain[axis=z,waterlogged=false]")
+        W.zet(bx - 4, 80, bz, "spruce_planks")
     for (dx, dz, f) in ((-2, 2, "south"), (0, 2, "south"), (2, 2, "south")):
         N.bed(W, bx + dx, 92, bz + dz, f, "red" if q < 0 else "yellow")
     N.zet_meubel(W, bx - 1, 92, bz + 3, "lantern+barrel")

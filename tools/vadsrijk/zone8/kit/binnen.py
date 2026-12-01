@@ -202,14 +202,14 @@ def haard(W, x, y, z, f, mat="bricks", h=4, breed=3):
     W.zet(x + sx * n, y + 3, z + sz * n, mat)
 
 
-def kroon(W, x, y, z, n=1, blok=HANG):
+def kroon(W, x, y, z, n=1, blok=HANG, hang=KETTING):
     """Hanging light: ceiling cell y (first solid above is y + 1): n chains then the lamp."""
     for k in range(1, 14):                                  # reach the ceiling
         if not W.leeg(x, y + k, z):
             break
-        W.zet(x, y + k, z, KETTING)
+        W.zet(x, y + k, z, hang)
     for k in range(n):
-        W.zet(x, y - k, z, KETTING)
+        W.zet(x, y - k, z, hang)
     W.zet(x, y - n, z, blok)
 
 

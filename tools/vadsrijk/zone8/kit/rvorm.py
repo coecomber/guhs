@@ -473,8 +473,8 @@ def huis(W, x, z, y, w, d, h, stijl="beer", nok="x", verd=1, deur="south", schoo
             for q_ in (-1, 0, 1):
                 for k_ in (0, 1):
                     W.zet(px + ddx + sx * q_, yy + k_, pz + ddz + sz * q_, None)
-            W.zet(px + ddx - sx, yy + 2, pz + ddz - sz, plaat(s["plank"], "top"))
-            W.zet(px + ddx - sx, yy + 1, pz + ddz - sz, lantaarn(True))
+            W.zet(px + ddx - sx, yy + 3, pz + ddz - sz, plaat(s["plank"], "top"))       # (2 free cells under the lamp)
+            W.zet(px + ddx - sx, yy + 2, pz + ddz - sz, lantaarn(True))
         yy += h
     zadel(W, xa, za, xb, zb, yy, s, nok)
     if schoorsteen:

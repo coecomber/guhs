@@ -165,7 +165,7 @@ def keur(W, start, ankers=None, doos=None, log=print, kamers=12, los_min=1):
     # ---- anchors
     mis = []
     for k, a in (ankers if ankers is not None else W.ankers).items():
-        if k.startswith("anker_"):
+        if k.startswith(("anker_", "z8_anker_", "z8_vaandel_")):
             continue
         n = L.node(a["p"], 0)
         if n < 0:

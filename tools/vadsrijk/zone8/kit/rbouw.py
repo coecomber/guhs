@@ -73,21 +73,15 @@ def kettingbrug(W, p0, p1, breed=4, zak=3.0, palen=True, hout="spruce", steen="p
                 xx, zz = (x, z) if yd == lo else kolom[i - 1][:2]
                 W.zet(xx, lo + 1, zz, hout + "_fence")
                 W.zet(xx, lo, zz, hout + "_fence")
-        # the big chain above the railing and its hangers
-        vorig = None
+        # the big cable above the railing (half slabs follow the curve without gaps) and its chain hangers
         for i, (x, z, yd, t_) in enumerate(kolom):
-            yk = p0[1] + d[1] * t_ + paal_h - 1.0 - (zak + paal_h - 2.6) * 4 * t_ * (1 - t_)
-            yk = max(int(math.floor(yk)), yd + 2)
-            as_ = "x" if abs(u[0]) > abs(u[2]) else "z"
-            if vorig is not None and vorig != yk:
-                for yy in range(min(vorig, yk), max(vorig, yk) + 1):
+            yk = p0[1] + d[1] * t_ + paal_h - 1.0 - (zak + paal_h - 2.8) * 4 * t_ * (1 - t_)
+            h2 = max(int(math.floor(yk * 2)), yd * 2 + 4)
+            y_ = h2 // 2
+            W.zet(x, y_, z, plaat("polished_blackstone", "top" if h2 % 2 else "bottom"), keep=True)
+            if i % 4 == 2:
+                for yy in range(yd + 1, y_):
                     W.zet(x, yy, z, "iron_chain[axis=y,waterlogged=false]", keep=True)
-            else:
-                W.zet(x, yk, z, "iron_chain[axis=%s,waterlogged=false]" % as_, keep=True)
-            if i % 7 == 3:
-                for yy in range(yd + 1, yk):
-                    W.zet(x, yy, z, "iron_chain[axis=y,waterlogged=false]", keep=True)
-            vorig = yk
     if palen:
         for p in (p0, p1):
             for q in (-1, 1):
@@ -131,6 +125,7 @@ def takel(W, x, y, z, hoek, arm=7, diep=30, last="krat", hout="stripped_dark_oak
     tx, tz = x + dx * arm, z + dz * arm
     W.vul(tx, y + 7 - diep + 2, tz, tx, y + 6, tz, "iron_chain[axis=y,waterlogged=false]")
     yb = y + 7 - diep
+    W.zet(tx, yb + 2, tz, "dark_oak_fence")
     for (p, q) in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (0, -1), (-1, -1), (1, -1), (-1, 1)):
         W.zet(tx + p, yb, tz + q, plaat("spruce", "top"))
     if last == "krat":
@@ -140,6 +135,7 @@ def takel(W, x, y, z, hoek, arm=7, diep=30, last="krat", hout="stripped_dark_oak
     elif last == "ketel":
         W.vul(tx - 1, yb + 1, tz - 1, tx + 1, yb + 2, tz + 1, "cut_copper")
         W.zet(tx, yb + 2, tz, "honeycomb_block")
+        W.zet(tx, yb + 3, tz, "dark_oak_fence")
     else:
         W.figuur("beer", tx, yb + 1, tz, hoek + 90, orde="beer")
         W.zet(tx, yb + 1, tz, "iron_chain[axis=y,waterlogged=false]")
