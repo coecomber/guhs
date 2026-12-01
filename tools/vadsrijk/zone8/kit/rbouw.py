@@ -84,7 +84,7 @@ def kettingbrug(W, p0, p1, breed=4, zak=3.0, palen=True, hout="spruce", steen="p
                     W.zet(x, yy, z, "iron_chain[axis=y,waterlogged=false]", keep=True)
             else:
                 W.zet(x, yk, z, "iron_chain[axis=%s,waterlogged=false]" % as_, keep=True)
-            if i % 4 == 2:
+            if i % 7 == 3:
                 for yy in range(yd + 1, yk):
                     W.zet(x, yy, z, "iron_chain[axis=y,waterlogged=false]", keep=True)
             vorig = yk

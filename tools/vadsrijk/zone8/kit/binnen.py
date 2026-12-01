@@ -204,13 +204,21 @@ def haard(W, x, y, z, f, mat="bricks", h=4, breed=3):
 
 def kroon(W, x, y, z, n=1, blok=HANG):
     """Hanging light: ceiling cell y (first solid above is y + 1): n chains then the lamp."""
+    for k in range(1, 14):                                  # reach the ceiling
+        if not W.leeg(x, y + k, z):
+            break
+        W.zet(x, y + k, z, KETTING)
     for k in range(n):
         W.zet(x, y - k, z, KETTING)
     W.zet(x, y - n, z, blok)
 
 
 def luchter(W, x, y, z, n=3, r=2, mat="dark_oak"):
-    """Wheel chandelier: hangs n chains under the ceiling cell y."""
+    """Wheel chandelier: hangs n chains under the ceiling cell y (the chain goes on up to the first block)."""
+    for k in range(1, 16):
+        if not W.leeg(x, y + k, z):
+            break
+        W.zet(x, y + k, z, KETTING)
     for k in range(n):
         W.zet(x, y - k, z, KETTING)
     yy = y - n
@@ -364,6 +372,7 @@ def torenkamer(W, cx, cz, r, y, h=4, deuren=(), vloer="spruce_planks", breed=2, 
     """A room in a (closed) round tower: carve radius r, floor, doorways in the given directions (degrees), furniture on the wall."""
     W.omw(cx, cz, y, [r] * h, None)
     W.omw(cx, cz, y - 1, [r], vloer)
+    W.omw(cx, cz, y + h, [r], vloer, keep=True)
     for g in deuren:
         a = math.radians(g)
         c, s = math.cos(a), math.sin(a)

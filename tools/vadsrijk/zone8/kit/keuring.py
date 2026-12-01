@@ -201,7 +201,7 @@ def keur(W, start, ankers=None, doos=None, log=print, kamers=12, los_min=1):
     # ---- floating parts
     vast = W.v != 0
     for i, s in enumerate(W.pal):
-        if s.startswith("minecraft:water"):
+        if s.split("[")[0] == "minecraft:water":
             vast &= W.v != i
     lb, nl = ndimage.label(vast, np.ones((3, 3, 3), bool))
     grond = np.unique(lb[:, 0, :])
@@ -238,7 +238,7 @@ def keur(W, start, ankers=None, doos=None, log=print, kamers=12, los_min=1):
             b = W.v[q[:, 0], np.maximum(q[:, 1] - 1, 0), q[:, 2]]
         for p, bb in zip(q, b):
             bs = W.pal[bb]
-            fout = bb == 0 or bs.startswith("minecraft:water") or (not hang and ("_carpet" in bs or "lantern" in bs or "_tulip" in bs))
+            fout = bb == 0 or bs.split("[")[0] == "minecraft:water" or (not hang and ("_carpet" in bs or "lantern" in bs or "_tulip" in bs))
             if not hang and "half=upper" in s:
                 fout = "half=lower" not in bs
             if fout:
@@ -280,7 +280,7 @@ def keur(W, start, ankers=None, doos=None, log=print, kamers=12, los_min=1):
 
 def water_open(W, log=print, maxn=10):
     """Water cells with air beside them (it would pour out when it updates)."""
-    wi = [i for i, s in enumerate(W.pal) if s.startswith("minecraft:water")]
+    wi = [i for i, s in enumerate(W.pal) if s.split("[")[0] == "minecraft:water"]
     w = np.isin(W.v, wi)
     a = W.v == 0
     o = np.zeros_like(w)
