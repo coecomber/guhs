@@ -833,6 +833,15 @@ public class GroteBozeWolf extends Z9Baas {
         }
     }
 
+    /** Zakdoek Maat Wolf: the action of slice spullen (by post, once per account; nothing without that slice). */
+    @Override
+    protected void opgevrolijkt(ServerPlayer p) {
+        var sier = nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor.ACTIES.get("z9_sier");
+        if (sier != null) {
+            sier.accept(p, "zakdoek");
+        }
+    }
+
     @Override
     protected void opgevrolijktAlle(ServerLevel sl, Set<ServerPlayer> wie) {
         zegAlle(key("wolf.klaar"), ChatFormatting.LIGHT_PURPLE);

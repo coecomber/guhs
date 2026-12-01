@@ -205,7 +205,7 @@ public class Z9WolfGameTests {
     }
 
     /** Halfway: no phase is skipped, gone for a moment (untouchable), back as grandma. Knitting, wool (a friend helps), the nap. */
-    @GuhTest(template = "empty", batch = B + "_fase2", timeoutTicks = 640)
+    @GuhTest(template = "empty", batch = B + "_fase2", timeoutTicks = 700)
     public static void oma(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 16);

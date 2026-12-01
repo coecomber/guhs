@@ -23,7 +23,7 @@
   - Halverwege 6 s weg (onraakbaar), terug als oma. Fase 2 (tot 20 %): breien (rijen naalden, recht en averecht), kluwen (verstrikt; vriendje klikt op de kluwen of 6x klikken), dutje
     (5,5 s; echt slaan = knuffel van 2 tellen, niemand = hij schrikt wakker: verdoofd, +40 %).
   - Fase 3: kleine niesjes, zakdoekveld (blauw; iemand erin = TOEOEOET, verdoofd, +40 %; niemand = 10 %). Geen mechaniek is nodig om verder te komen, een fase wordt nooit overgeslagen.
-  - Opgevrolijkt: zit 16 s met sjaal en soep; melding `z9:wolf`. Buit: zone-9-stuk voor je klasse, 4 Legendarisch + 1 Guhddelijk, trofee, Zakdoek Maat Wolf (`vr_z9_sier_zakdoek`, van spullen).
+  - Opgevrolijkt: zit 16 s met sjaal en soep; melding `z9:wolf`. Buit: zone-9-stuk voor je klasse, 4 Legendarisch + 1 Guhddelijk, trofee; bij elk opvrolijken actie `z9_sier:zakdoek` (spullen: per post, een keer per account).
 
 ## Testen
 `bash guhs_vw_tools/gradle_slot.sh <wt> kaartPak runGameTestServer --offline -Pgt=Z9WezensGameTests,Z9WolfGameTests,Z9Contract,Z8Contract`

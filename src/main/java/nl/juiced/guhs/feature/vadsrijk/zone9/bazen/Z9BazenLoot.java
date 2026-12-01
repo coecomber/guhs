@@ -5,7 +5,6 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.registries.DeferredItem;
-import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.feature.vadsrijk.bazen.BazenLoot;
 import nl.juiced.guhs.feature.vadsrijk.kern.Element;
 import nl.juiced.guhs.feature.vadsrijk.kern.KernRegistry;
@@ -37,13 +35,11 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.wezens.loot.Z9Loot;
 /**
  * The loot of De Grote Boze Wolf: the same shape as the zone-7/8 field bosses (the economie table when there is one, a sure Episch+ piece
  * for your class from the zone pool, the named rolls, Gouden Veren; the first kill: a named Legendary + the trophy). Everything from a
- * chest is gebonden except the trophy and the hanky (slice spullen's deco, when it is there). Table {@link #TABEL} = the zone's open gear
+ * chest is gebonden except the trophy (Zakdoek Maat Wolf comes by post: action {@code z9_sier:zakdoek}, slice spullen). Table {@link #TABEL} = the zone's open gear
  * (the list other code and the wiki read). Effects: {@link Z9BazenEffecten}.
  */
 public final class Z9BazenLoot {
     public static final String TABEL = "z9bazen:wolf";
-    /** The deco of slice spullen (Zakdoek Maat Wolf), given when it is registered. */
-    private static final String ZAKDOEK = "vr_z9_sier_zakdoek";
 
     private Z9BazenLoot() {
     }
@@ -96,11 +92,6 @@ public final class Z9BazenLoot {
         return t == null ? ItemStack.EMPTY : Rollen.stack(Rollen.rol(t, level, b.zeldzaamheid(), r).metGebonden(true));
     }
 
-    /** De zakdoek Maat Wolf (deco), or empty while slice spullen is not here. */
-    static ItemStack zakdoek() {
-        return BuiltInRegistries.ITEM.getOptional(Guhs.id(ZAKDOEK)).map(ItemStack::new).orElse(ItemStack.EMPTY);
-    }
-
     /** One player's chest. */
     public static LootTabel.Resultaat kist(ServerPlayer p, int level, boolean eerste, RandomSource r) {
         List<ItemStack> l = new ArrayList<>();
@@ -147,9 +138,6 @@ public final class Z9BazenLoot {
         }
         if (eerste || r.nextDouble() < 0.25) {
             l.add(new ItemStack(TROFEE.get()));
-        }
-        if (eerste || r.nextDouble() < 0.2) {
-            l.add(zakdoek());
         }
         GoudenVeren.geef(p, eerste ? 2 : r.nextDouble() < 0.25 ? 1 : 0);
         List<ItemStack> uit = new ArrayList<>();
