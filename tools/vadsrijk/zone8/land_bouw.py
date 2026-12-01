@@ -138,8 +138,8 @@ def poortboog(W, P, x=4575):
     W.vul(w[0] - 2, yw, w[1] - 2, w[0] + 2, yw + 5, w[1] + 2, None)
     W.omw(w[0], w[1], yw, [1.8], plaat("smooth_stone"))
     sx, sz = math.floor(w[0]), math.floor(w[1]) - 2
-    W.vul(sx, yw, sz, sx, yw + 3, sz, "polished_andesite_wall")
-    W.zet(sx, yw + 4, sz, "chiseled_quartz_block[axis=y]" if False else "chiseled_quartz_block")
+    W.vul(sx, yw, sz, sx, yw + 3, sz, "andesite_wall")
+    W.zet(sx, yw + 4, sz, "chiseled_quartz_block")
     W.bord(sx, yw + 4, sz + 1, ["VADSKEURING", "op de plaat", "stilstaan", ""], hout="birch", muur="south")
     W.anker("z8_weegschaal", w[0], yw, w[1], 180, "the scales of the vadskeuring (slab)")
     t = np.array([px, pz]) - d * 6 + n * 5
@@ -220,7 +220,7 @@ def mand(W, x, z):
 
 def vanen(W, P):
     """Banner pairs along the road from the arch on (the first ones stand in the strip, overgang8)."""
-    for i, x in enumerate((4556, 4598, 4620, 4642)):
+    for i, x in enumerate((4598, 4620, 4642)):
         p, d, y = opweg(P, "saffraan", x)
         n = np.array([-d[1], d[0]])
         for q in (-1, 1):
@@ -269,6 +269,77 @@ def wegwijzers(W, P):
     Z(W, 5382, -392, [("west", ["Toernooiveld", "west"]), ("south", ["Tolbrug en", "Dassenburcht", "zuidoost"])], "dark_oak")
     Z(W, 5544, -284, [("west", ["Tolbrug", "west"]), ("north", ["Grensheuvel", "noord"]), ("east", ["Etagetaart", "oost"])], "dark_oak")
     Z(W, 5128, -198, [("west", ["De Berenkuil", "west"]), ("east", ["Driesprong", "oost"]), ("south", ["Berenwacht", "en strand"])], "oak")
+
+
+# ===================================================================================================== hooks for other slices' blocks
+def _yaw(dx, dz):
+    return {(0, 1): 0, (-1, 0): 90, (0, -1): 180, (1, 0): 270}[(dx, dz)]
+
+
+def vaandelplekken(W):
+    """Own-banner spots (slice wapen) z8_vaandel_<hert|zwaan>_1..4: an air cell two above the floor with a solid wall behind it (two high)
+    and two free cells in front; 1, 2 at the gate, 3, 4 in the hall."""
+    import keuring as KE
+    kl = {}
+
+    def k(x, y, z):
+        s = W.get(x, y, z)
+        if s not in kl:
+            kl[s] = KE.klasse(s)
+        return kl[s]
+    for orde, plekken in (("hert", (((4798, 80, -561), 1), ((4740, 88, -600), 3))), ("zwaan", (((5540, 68, -640), 1), ((5573, 70, -670), 3))),
+                          ("beer", (((4850, 104, -102), 3),))):
+        for (cx, cy, cz), nr in plekken:
+            kan = []
+            for x in range(cx - 13, cx + 14):
+                for z in range(cz - 13, cz + 14):
+                    for y in range(cy + 2, cy + 4):
+                        if k(x, y, z) or k(x, y - 1, z) or k(x, y - 2, z) or not any(k(x, y - q, z) == KE.SOLID for q in (3, 4)):
+                            continue
+                        if k(x, y - 3, z) != KE.SOLID and y == cy + 2:
+                            continue
+                        for (dx, dz) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            if all(k(x - dx, y - q, z - dz) == KE.SOLID for q in (0, 1)) and not any(k(x + dx * t, y - q, z + dz * t) for t in (1, 2) for q in (0, 1, 2)):
+                                kan.append((math.hypot(x - cx, z - cz) + (y - cy - 2) * 2, (x, y, z), _yaw(dx, dz)))
+            kan.sort()
+            gekozen = []
+            for d, p, yw in kan:
+                if all(math.hypot(p[0] - q[0], p[2] - q[2]) > 4 for q, _ in gekozen):
+                    gekozen.append((p, yw))
+                if len(gekozen) == 2:
+                    break
+            for i, (p, yw) in enumerate(gekozen):
+                W.anker("z8_vaandel_%s_%d" % (orde, nr + i), p[0], p[1], p[2], yw, "own banner spot (hangs)")
+
+
+def haken(W, log=print):
+    """Blocks of other slices, only when they exist in this tree (the integrator runs maak8 again after the merges)."""
+    import adapter as A
+    n = 0
+    if True:                                                              # slice wapen (120-z8-wapen): the block comes with its merge
+        for k, v in list(W.ankers.items()):
+            x, y, z = v["p"]
+            soort, yaw, extra = None, v["yaw"], ""
+            if k.startswith("z8_vaandel_") and k[-1] in "1234":
+                soort = "poort" if k[-1] in "12" else "zaal"
+            elif k.startswith("anker_z8_rij_van_eer_"):
+                soort, extra = "eer", ",nummer=%d" % (int(k.split("_")[-1]) - 1)
+                yaw = math.degrees(math.atan2(-(5180 - x), -405 - z)) % 360
+            elif k == "anker_z8_vaandel_mol":
+                soort = "mol"
+            if soort:
+                W.zet(x, y, z, "guhs:vr_z8_wapenvaandel[rotation=%d,soort=%s%s]" % (int(round(yaw / 22.5)) & 15, soort, extra))
+                n += 1
+    if A.bestaat("guhs:vr_z8_spelbord"):
+        for k in ("z8_bavarois", "z8_mispoes", "z8_trompetje_lijst", "z8_badkuip", "z8_uilke", "z8_schubje"):
+            if k in W.ankers:
+                x, y, z = W.ankers[k]["p"]
+                for (dx, dz) in ((2, 0), (-2, 0), (0, 2), (0, -2), (2, 1), (-2, 1)):
+                    if all(W.leeg(x + dx, y + q, z + dz) for q in (0, 1)) and not W.leeg(x + dx, y - 1, z + dz):
+                        W.zet(x + dx, y, z + dz, "guhs:vr_z8_spelbord[facing=%s]" % ("south" if dz < 2 else "north"))
+                        n += 1
+                        break
+    log("haken: %d blokken van andere slices" % n)
 
 
 # ===================================================================================================== the strip
@@ -369,7 +440,7 @@ def hof(W, x, z, weg_y, weg_z):
             if 0 < k < 5:
                 W.zet(hx + k, g + 2, z - 2, ("cauldron", "cauldron", "gold_block", "cauldron")[k - 1])
     W.anker("z8_nl_tapijtrust", x, y, z - 8, 0, "Karavaanhof De Blikken Bultguh, the court")
-    W.anker("z8_nl_tapijtrust_vuur", x + 2, y, z - 11, 90, "next to the court's campfire")
+    W.anker("z8_nl_vuur", x, y, z - 12, 0, "the court's campfire (the block)")
     W.anker("z8_nl_tapijtrust_kraam", x - 9, grond(W, x - 9, z + 4), z + 4, 0, "carpet barter")
     W.anker("z8_nl_tapijtrust_helm", x + 8, grond(W, x + 8, z), z, 180, "helmet barter")
     return y

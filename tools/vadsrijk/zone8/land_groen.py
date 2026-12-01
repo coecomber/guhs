@@ -21,6 +21,15 @@ def berk(W, x, y, z, h, r, f, seed):
     W.bol(x + .5, y + h - .6, z + .5, r * .85, HERFST if f < .34 else HALF if f < .62 else BLAD("birch"), ry=r * 1.35, keep=True, ruis=.25, seed=seed)
 
 
+def spar(W, x, y, z, h, r):
+    """Spruce with a bare foot of four blocks (you walk and look under it)."""
+    r = min(r, 3.4)
+    W.vul(x, y, z, x, y + h + 1, z, "spruce_log[axis=y]")
+    n = h + 2
+    for k in range(n):
+        W.omw(x + .5, z + .5, y + 4 + k, [max(.6, r * (1 - k / n) * (1.0 if k % 2 == 0 else .66))], BLAD("spruce"), keep=True)
+
+
 def _heg(W, P, x, z):
     i, k = x - P8.X1, z - P8.Z1
     if P.G.mat[i, k] == 0 and not P.wegc[max(0, i - 2):i + 3, max(0, k - 2):k + 3].any():
@@ -98,7 +107,10 @@ class Groen:
             if not W.leeg(x, y, z):
                 continue
             s = ns[int(np.searchsorted(ws, rng.rand() * ws[-1]))]
-            F.boom(W, x, y, z, s, int(rng.uniform(*hg)), rng.uniform(*gr), seed)
+            if s == "spruce":
+                spar(W, x, y, z, int(rng.uniform(*hg)) + 2, rng.uniform(*gr))
+            else:
+                F.boom(W, x, y, z, s, int(rng.uniform(*hg)), rng.uniform(*gr), seed)
             t += 1
         return t
 

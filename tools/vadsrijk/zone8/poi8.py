@@ -42,37 +42,33 @@ GEBIEDEN = [
 ALIAS = {"z8_bakker": "z8_bakkerij", "z8_brie_tafel": "z8_brie_n", "z8_hert_top": "z8_lange_baan", "z8_mol_gang": "z8_molgang",
          "z8_mol_kalender": "z8_kluit", "z8_mol_kijkbuis": "z8_donker", "z8_pension_kamer3": "z8_kamer_3",
          "z8_post_boomhut_top": "z8_post_boomhut_uitkijk", "z8_raam_babbel": "z8_babbel_raam", "z8_schrijftafel": "z8_rijm",
-         "z8_terugportaal": "z8_anker_terugportaal", "z8_vijfde_vaandel": "z8_anker_vaandel_mol", "z8_zwaard_rij": "z8_rij_3",
+         "z8_vijfde_vaandel": "z8_anker_vaandel_mol", "z8_zwaard_rij": "z8_rij_3",
          "z8_kampvuur_driesprong": "z8_anker_kampvuur_driesprong"}
 
 # the world's own spots: id -> (x, y guess, z, what)
 EIGEN = {
-    "z8_nl_tapijtrust": (4420, 68, -695, "Karavaanhof De Blikken Bultguh, in front of the gate"),
+    "z8_nl_tapijtrust": (4420, 72, -711, "Karavaanhof De Blikken Bultguh, in front of the gate"),
     "z8_nl_schildknaap": (4490, 67, -670, "the Zwervende Schildknaap (Snurkema 3 blocks behind him)"),
     "z8_poortboog": (4575, 70, -642, "the gate arch"), "z8_weegschaal": (4578, 70, -638, "the scales of the vadskeuring"),
-    "z8_akkers": (4960, 70, -268, "middle of the farmland"),
-    "z8_akker_1": (5047, 70, -277, "field"), "z8_akker_2": (4958, 70, -298, "field"), "z8_akker_3": (5089, 70, -176, "field"),
-    "z8_akker_4": (5018, 70, -176, "field"), "z8_akker_5": (5295, 70, -216, "field"), "z8_akker_6": (5286, 70, -160, "field"),
-    "z8_akker_7": (4923, 70, -344, "field"), "z8_akker_8": (5434, 70, -480, "field"),
-    "z8_strand": (5180, 64, 40, "the beach"), "z8_valkenklif": (5424, 92, -780, "viewpoint on all four castles"),
-    "z8_jachtbos": (5325, 70, -128, "middle of Het Jachtbos"), "z8_jachtbos_mand": (5352, 70, -104, "the picnic basket"),
-    "z8_reus": (5140, 84, -770, "De Roestige Reus"), "z8_tolbrug": (5438, 70, -342, "the toll bridge"),
-    "z8_riviermond": (5374, 63, -66, "mouth of the Zijdebeek"), "z8_grensheuvel": (5722, 92, -556, "De Grensheuvel, viewpoint"),
+    "z8_terugportaal": (5201, 68, -259, "in front of the return portal"), "z8_akkers": (4986, 70, -250, "middle of the farmland"),
+    "z8_akker_1": (5021, 73, -262, "field 4994,-284 56 x 44"), "z8_akker_2": (4953, 78, -308, "field 4926,-328 56 x 40"), "z8_akker_3": (5066, 87, -166, "field 5040,-186 54 x 40"),
+    "z8_akker_4": (4998, 101, -176, "field 4972,-196 54 x 40"), "z8_akker_5": (5289, 71, -205, "field 5262,-222 56 x 34"), "z8_akker_6": (5251, 80, -166, "field 5226,-184 52 x 36"),
+    "z8_akker_7": (4896, 77, -358, "field 4872,-380 50 x 44"), "z8_akker_8": (5433, 71, -480, "field 5404,-500 60 x 40"),
+    "z8_strand": (5186, 64, 18, "the beach"), "z8_valkenklif": (5424, 92, -780, "viewpoint on all four castles"),
+    "z8_jachtbos": (5325, 70, -128, "middle of Het Jachtbos"),     "z8_reus": (5140, 84, -770, "De Roestige Reus"), "z8_tolbrug": (5438, 70, -342, "the toll bridge"),
+    "z8_riviermond": (5390, 63, -66, "mouth of the Zijdebeek"), "z8_grensheuvel": (5722, 92, -556, "De Grensheuvel, viewpoint"),
     "z8_kampvuur_grensheuvel": (5716, 90, -550, "campfire"), "z8_mol_heuvel": (5040, 72, -492, "in front of the Vijfde Burcht"),
     "z8_mol_stamp_1": (5058, 72, -492, "stamp spot 1"), "z8_mol_stamp_2": (5066, 72, -478, "stamp spot 2"),
-    "z8_mol_stamp_3": (5072, 72, -462, "stamp spot 3"), "z8_modder_1": (5452, 66, -352, "mud pool by the toll bridge"),
+    "z8_mol_stamp_3": (5072, 72, -462, "stamp spot 3"), "z8_modder_1": (5457, 66, -350, "mud pool by the toll bridge"),
     "z8_modder_2": (5310, 70, -140, "mud pool in Het Jachtbos"), "z8_zwaan_oever": (5508, 66, -532, "south bank, start of the bridge"),
-    "z8_zwaan_bad": (5566, 70, -664, "the duchess's rooms"), "z8_ronde_tafel": (5330, 30, -300, "the Round Table (kerker owns it)"),
-    "z8_lange_baan_eind": (5060, 72, -440, "landing of the Lange Baan"),
+    "z8_zwaan_bad": (5573, 86, -666, "the duchess's rooms"), "z8_ronde_tafel": (5330, 30, -300, "the Round Table (kerker owns it)"),
+    "z8_draak": (5236, 72, -726, "the dragon's meadow (flat, radius 20, no trees)"),
+    "z8_lange_baan_eind": (5056, 72, -440, "landing of the Lange Baan"),
     "z8_tent_beer": (5032, 68, -388, "tent of the Beer"), "z8_tent_hert": (5040, 68, -423, "tent of the Hert"),
     "z8_tent_zwaan": (5306, 68, -481, "tent of the Zwaan"), "z8_tent_das": (5292, 68, -397, "tent of the Das"),
-    "z8_vaandel_hert_1": (4796, 84, -562, "own banner 1"), "z8_vaandel_hert_2": (4753, 98, -597, "own banner 2"),
-    "z8_vaandel_hert_3": (4740, 98, -586, "own banner 3"), "z8_vaandel_hert_4": (4663, 90, -604, "own banner 4"),
-    "z8_vaandel_zwaan_1": (5532, 69, -632, "own banner 1"), "z8_vaandel_zwaan_2": (5542, 69, -629, "own banner 2"),
-    "z8_vaandel_zwaan_3": (5572, 75, -623, "own banner 3"), "z8_vaandel_zwaan_4": (5555, 75, -627, "own banner 4"),
 }
 GEEN_SNAP = ("z8_anker_", "z8_vaandel_", "z8_tuin_", "z8_zwaan_rond", "z8_ronde_tafel", "z8_riviermond", "z8_terugportaal", "z8_vijfde_vaandel",
-             "z8_kampvuur_driesprong", "z8_post_boot_instap", "z8_mol_boven", "z8_lange_baan_eind")
+             "z8_kampvuur_", "z8_post_boot_instap", "z8_mol_boven", "z8_nl_vuur")
 
 
 def norm(k):
@@ -118,6 +114,49 @@ def snap(alle):
     return mis, schuif
 
 
+WEGEN_JAVA = os.path.join(os.path.dirname(JAVA), "Z8Wegen.java")
+
+
+def wegen():
+    """Z8Wegen.java: every road of the zone as a polyline (Spawners.registreerPad: nothing wild within 5 blocks of a road)."""
+    sys.path.insert(0, HIER)
+    import maak8
+    P = maak8.plan()
+    rijen = []
+    W = {n: (p, br) for n, (p, ph, br) in P.wegen.items()}
+    W["veld_west"] = (np.array([(4992, -405), (5146, -405)]), 7)
+    W["veld_oost"] = (np.array([(5214, -405), (5370, -405)]), 7)
+    W["veld_zuid"] = (np.array([(5180, -371), (5180, -216)]), 7)
+    W["veld_noord"] = (np.array([(5180, -439), (5180, -497), (5194, -517), (5206, -539), (5198, -567), (5180, -597)]), 6)
+    for n, (p, br) in sorted(W.items()):
+        q = [tuple(int(round(v)) for v in r) for r in (p if len(p) < 12 else np.vstack([p[::8], p[-1:]]))]
+        rijen.append('        m.put("%s", new Weg(%s, new int[][] {%s}));' % (n, round(br / 2, 1), ", ".join("{%d, %d}" % r for r in q)))
+    src = """package nl.juiced.guhs.feature.vadsrijk.zone8.wereld;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** GENERATED by tools/vadsrijk/zone8/poi8.py: the roads of Het Ridderrijk (name -> half width, polyline x/z), for Spawners.registreerPad. */
+public final class Z8Wegen {
+    public record Weg(double breedte, int[][] punten) {
+    }
+
+    public static final Map<String, Weg> ALLE;
+
+    static {
+        Map<String, Weg> m = new LinkedHashMap<>();
+%s
+        ALLE = Collections.unmodifiableMap(m);
+    }
+
+    private Z8Wegen() {
+    }
+}
+""" % chr(10).join(rijen)
+    open(WEGEN_JAVA, "w", encoding="utf-8", newline="").write(src)
+
+
 def schrijf(alle, gebouwd):
     nl = chr(10)
     src = open(JAVA, encoding="utf-8").read()
@@ -147,4 +186,5 @@ if __name__ == "__main__":
         for q in s:
             print("verschoven:", *q)
     schrijf(a, "--plan" not in sys.argv)
+    wegen()
     print(len(a), "plekken")

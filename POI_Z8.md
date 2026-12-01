@@ -1,6 +1,6 @@
 # POI_Z8 - coordinates of zone 8 "Het Ridderrijk" (world slice)
 
-**GENERATED** by `tools/vadsrijk/zone8/poi8.py` (PROVISIONAL: before the tiles). Local = world. Java: `zone8.wereld.Z8WereldPlekken`; `/guhs vadsrijk z8wereld plek <id>` teleports there.
+**GENERATED** by `tools/vadsrijk/zone8/poi8.py` (from the real tiles). Local = world. Java: `zone8.wereld.Z8WereldPlekken`; `/guhs vadsrijk z8wereld plek <id>` teleports there.
 
 ## Areas (first match wins)
 
@@ -24,15 +24,15 @@
 
 | id | x, y, z | what |
 |---|---|---|
-| `z8_akker_1` | 5047, 70, -277 | field |
-| `z8_akker_2` | 4958, 70, -298 | field |
-| `z8_akker_3` | 5089, 70, -176 | field |
-| `z8_akker_4` | 5018, 70, -176 | field |
-| `z8_akker_5` | 5295, 70, -216 | field |
-| `z8_akker_6` | 5286, 70, -160 | field |
-| `z8_akker_7` | 4923, 70, -344 | field |
-| `z8_akker_8` | 5434, 70, -480 | field |
-| `z8_akkers` | 4960, 70, -268 | middle of the farmland |
+| `z8_akker_1` | 5021, 73, -262 | field 4994,-284 56 x 44 |
+| `z8_akker_2` | 4953, 78, -308 | field 4926,-328 56 x 40 |
+| `z8_akker_3` | 5066, 87, -166 | field 5040,-186 54 x 40 |
+| `z8_akker_4` | 4998, 101, -176 | field 4972,-196 54 x 40 |
+| `z8_akker_5` | 5289, 71, -205 | field 5262,-222 56 x 34 |
+| `z8_akker_6` | 5251, 80, -166 | field 5226,-184 52 x 36 |
+| `z8_akker_7` | 4896, 77, -358 | field 4872,-380 50 x 44 |
+| `z8_akker_8` | 5433, 71, -480 | field 5404,-500 60 x 40 |
+| `z8_akkers` | 4986, 75, -250 | middle of the farmland |
 | `z8_anker_ei` | 5324, 76, -784 |  |
 | `z8_anker_kampvuur_driesprong` | 5191, 68, -235 |  |
 | `z8_anker_lint` | 5154, 64, -419 |  |
@@ -51,7 +51,7 @@
 | `z8_anker_rij_van_eer_8` | 5172, 65, -379 |  |
 | `z8_anker_rij_van_eer_9` | 5169, 65, -380 |  |
 | `z8_anker_schuimbad` | 5338, 71, -419 |  |
-| `z8_anker_slagboom` | 5472, 69, -329 |  |
+| `z8_anker_slagboom` | 5472, 70, -329 |  |
 | `z8_anker_taart_kers` | 5180, 78, -405 |  |
 | `z8_anker_terugportaal` | 5201, 68, -261 |  |
 | `z8_anker_vaandel_mol` | 5186, 64, -377 |  |
@@ -142,6 +142,7 @@
 | `z8_deukje` | 5186, 68, -224 |  |
 | `z8_dichterszaal` | 5577, 86, -670 | dichterszaal boven de zwanenzaal |
 | `z8_donker` | 5040, 59, -544 |  |
+| `z8_draak` | 5236, 72, -726 | the dragon's meadow (flat, radius 20, no trees) |
 | `z8_driesprong` | 5192, 68, -239 |  |
 | `z8_ei` | 5324, 74, -782 |  |
 | `z8_eikelknabbel_1` | 4706, 146, -594 | groene glinster: touwwerkplaats |
@@ -192,8 +193,8 @@
 | `z8_hertwacht_2` | 4801, 80, -555 | wachter Mos, Varen of Schors |
 | `z8_hertwacht_3` | 4791, 80, -560 | wachter Mos, Varen of Schors |
 | `z8_hinkepoot` | 5211, 68, -234 |  |
-| `z8_jachtbos` | 5325, 70, -128 | middle of Het Jachtbos |
-| `z8_jachtbos_mand` | 5352, 70, -104 | the picnic basket |
+| `z8_jachtbos` | 5325, 72, -128 | middle of Het Jachtbos |
+| `z8_jachtbos_mand` | 5349, 69, -108 | the picnic basket (block 5350, -105) |
 | `z8_juich` | 5074, 75, -648 |  |
 | `z8_kamer_1` | 5319, 74, -790 |  |
 | `z8_kamer_2` | 5325, 74, -790 |  |
@@ -205,7 +206,7 @@
 | `z8_kamer_8` | 5319, 80, -791 |  |
 | `z8_kampvuur_beer` | 4894, 104, -92 | kampvuurplek van De Berenkuil (het vuur zelf op z -94) |
 | `z8_kampvuur_driesprong` | 5191, 68, -235 |  |
-| `z8_kampvuur_grensheuvel` | 5716, 90, -550 | campfire |
+| `z8_kampvuur_grensheuvel` | 5711, 89, -553 | campfire |
 | `z8_kampvuur_hert` | 4763, 88, -593 | vrije plek 3x3 voor het kampvuur |
 | `z8_kampvuur_zwaan` | 5540, 68, -672 | vrije plek 3x3 voor het kampvuur |
 | `z8_kantelaar` | 5198, 68, -260 |  |
@@ -226,7 +227,7 @@
 | `z8_kroonruine` | 5330, 68, -278 |  |
 | `z8_kroonruine_luik` | 5329, 68, -294 |  |
 | `z8_lange_baan` | 4712, 172, -575 | begin van de Lange Baan (rechtergewei, top) |
-| `z8_lange_baan_eind` | 5060, 72, -440 | landing of the Lange Baan |
+| `z8_lange_baan_eind` | 5056, 70, -440 | landing of the Lange Baan |
 | `z8_leermeester_kok` | 5160, 68, -220 |  |
 | `z8_leermeester_naai` | 5166, 68, -220 |  |
 | `z8_leermeesters` | 5165, 68, -218 |  |
@@ -240,21 +241,21 @@
 | `z8_mikpunt` | 4764, 146, -624 | Boogmeester Mikpunt |
 | `z8_minnestreel` | 5059, 67, -333 |  |
 | `z8_mispoes` | 5122, 64, -418 |  |
-| `z8_modder_1` | 5452, 66, -352 | mud pool by the toll bridge |
-| `z8_modder_2` | 5310, 70, -140 | mud pool in Het Jachtbos |
+| `z8_modder_1` | 5457, 65, -350 | mud pool by the toll bridge |
+| `z8_modder_2` | 5310, 75, -140 | mud pool in Het Jachtbos |
 | `z8_modder_3` | 5725, 76, -267 | modderplas voor het dassenjong (z8_da4) |
 | `z8_mol_bel` | 5038, 68, -501 |  |
 | `z8_mol_boven` | 5110, 64, -348 |  |
 | `z8_mol_deur` | 5035, 68, -501 |  |
 | `z8_mol_gang` | 5035, 52, -490 |  |
 | `z8_mol_hal` | 5035, 68, -511 |  |
-| `z8_mol_heuvel` | 5040, 72, -492 | in front of the Vijfde Burcht |
+| `z8_mol_heuvel` | 5040, 70, -492 | in front of the Vijfde Burcht |
 | `z8_mol_kalender` | 5029, 59, -543 |  |
 | `z8_mol_kijkbuis` | 5040, 59, -544 |  |
 | `z8_mol_slaap` | 5035, 59, -561 |  |
 | `z8_mol_stamp_1` | 5058, 72, -492 | stamp spot 1 |
-| `z8_mol_stamp_2` | 5066, 72, -478 | stamp spot 2 |
-| `z8_mol_stamp_3` | 5072, 72, -462 | stamp spot 3 |
+| `z8_mol_stamp_2` | 5066, 71, -478 | stamp spot 2 |
+| `z8_mol_stamp_3` | 5072, 74, -462 | stamp spot 3 |
 | `z8_mol_steekspel` | 5038, 52, -505 |  |
 | `z8_mol_voorraad` | 5035, 59, -575 |  |
 | `z8_mol_zaal` | 5037, 59, -542 |  |
@@ -263,8 +264,12 @@
 | `z8_nest_1` | 5314, 74, -764 |  |
 | `z8_nest_2` | 5326, 74, -755 |  |
 | `z8_nest_3` | 5346, 74, -752 |  |
-| `z8_nl_schildknaap` | 4490, 67, -670 | the Zwervende Schildknaap (Snurkema 3 blocks behind him) |
-| `z8_nl_tapijtrust` | 4420, 68, -695 | Karavaanhof De Blikken Bultguh, in front of the gate |
+| `z8_nl_schildknaap` | 4490, 71, -672 | the Zwervende Schildknaap |
+| `z8_nl_snurkema` | 4495, 71, -676 | Ridder Snurkema (asleep) |
+| `z8_nl_tapijtrust` | 4420, 72, -711 | Karavaanhof De Blikken Bultguh, the court |
+| `z8_nl_tapijtrust_helm` | 4428, 71, -703 | helmet barter |
+| `z8_nl_tapijtrust_kraam` | 4411, 71, -699 | carpet barter |
+| `z8_nl_vuur` | 4420, 72, -715 | the court's campfire (the block) |
 | `z8_nootje` | 4781, 80, -561 | Eekhoornpost Nootje, stam bij de poort |
 | `z8_odette` | 5582, 70, -667 | Hertogin Odette, voor de troon |
 | `z8_omhelm_plek` | 4855, 104, -150 | Knuffelsergeant Omhelm |
@@ -278,7 +283,7 @@
 | `z8_pension_kamer3` | 5331, 74, -790 |  |
 | `z8_pension_poort` | 5330, 74, -741 |  |
 | `z8_pirouet` | 5504, 66, -530 | Balletmeester Pirouet op de oever (grond van plan8) |
-| `z8_poortboog` | 4575, 70, -642 | the gate arch |
+| `z8_poortboog` | 4575, 69, -642 | the gate arch |
 | `z8_post` | 5208, 68, -234 |  |
 | `z8_post_boomhut` | 4779, 74, -393 |  |
 | `z8_post_boomhut_bewoner` | 4775, 108, -399 |  |
@@ -291,10 +296,10 @@
 | `z8_post_boot_bewoner` | 5753, 65, -667 |  |
 | `z8_post_boot_instap` | 5747, 63, -666 |  |
 | `z8_post_boot_steiger` | 5730, 65, -663 |  |
-| `z8_post_honing` | 4960, 76, -255 |  |
-| `z8_post_honing_bewoner` | 4955, 76, -255 |  |
-| `z8_post_honing_binnen` | 4965, 76, -263 |  |
-| `z8_post_honing_lepel` | 4968, 76, -262 |  |
+| `z8_post_honing` | 4960, 78, -255 |  |
+| `z8_post_honing_bewoner` | 4955, 78, -255 |  |
+| `z8_post_honing_binnen` | 4965, 78, -263 |  |
+| `z8_post_honing_lepel` | 4968, 78, -262 |  |
 | `z8_post_kapel` | 4897, 72, -664 |  |
 | `z8_post_kapel_bewoner` | 4899, 72, -667 |  |
 | `z8_post_kapel_binnen` | 4896, 72, -677 |  |
@@ -307,15 +312,15 @@
 | `z8_post_thee_bewoner` | 5379, 65, -681 |  |
 | `z8_post_thee_kopje` | 5376, 65, -681 |  |
 | `z8_post_thee_steiger` | 5396, 65, -676 |  |
-| `z8_post_tol` | 5474, 67, -329 |  |
-| `z8_post_tol_bewoner` | 5474, 67, -330 |  |
-| `z8_post_tol_binnen` | 5473, 67, -336 |  |
-| `z8_post_tol_loket` | 5473, 67, -330 |  |
-| `z8_post_wacht` | 5046, 89, -52 |  |
-| `z8_post_wacht_bel` | 5036, 89, -56 |  |
-| `z8_post_wacht_bewoner` | 5050, 89, -52 |  |
-| `z8_post_wacht_kamer` | 5046, 101, -62 |  |
-| `z8_post_wacht_mand` | 5046, 89, -53 |  |
+| `z8_post_tol` | 5474, 68, -329 |  |
+| `z8_post_tol_bewoner` | 5474, 68, -330 |  |
+| `z8_post_tol_binnen` | 5473, 68, -336 |  |
+| `z8_post_tol_loket` | 5473, 68, -330 |  |
+| `z8_post_wacht` | 5046, 90, -52 |  |
+| `z8_post_wacht_bel` | 5036, 90, -56 |  |
+| `z8_post_wacht_bewoner` | 5050, 90, -52 |  |
+| `z8_post_wacht_kamer` | 5046, 102, -62 |  |
+| `z8_post_wacht_mand` | 5046, 90, -53 |  |
 | `z8_puzzel_hert` | 4710, 172, -575 | tegengewichten z8:puzzel_hert |
 | `z8_puzzel_zwaan` | 5521, 66, -576 | bordes op de eilandvoet voor z8:puzzel_zwaan |
 | `z8_raam_babbel` | 5170, 68, -269 |  |
@@ -330,7 +335,7 @@
 | `z8_rij_6` | 5070, 75, -664 |  |
 | `z8_rij_van_eer` | 5180, 64, -379 |  |
 | `z8_rijm` | 5579, 70, -674 | schrijftafel (z8:rijm): sta voor de lessenaar |
-| `z8_riviermond` | 5374, 63, -66 | mouth of the Zijdebeek |
+| `z8_riviermond` | 5390, 63, -66 | mouth of the Zijdebeek |
 | `z8_ronde_tafel` | 5330, 30, -300 | the Round Table (kerker owns it) |
 | `z8_satijn` | 5535, 68, -629 | Hofdame Satijn, begin van de brug bij de poort |
 | `z8_schat_tribune` | 5070, 64, -306 |  |
@@ -345,7 +350,7 @@
 | `z8_schilden` | 5330, 68, -312 |  |
 | `z8_schrijftafel` | 5579, 70, -674 | schrijftafel (z8:rijm): sta voor de lessenaar |
 | `z8_schubje` | 5330, 74, -785 |  |
-| `z8_schuimkraag` | 5192, 68, -278 |  |
+| `z8_schuimkraag` | 5192, 69, -278 |  |
 | `z8_scorebord` | 5170, 64, -428 |  |
 | `z8_smidse` | 5185, 68, -226 |  |
 | `z8_snuffel_1` | 5307, 74, -749 |  |
@@ -357,7 +362,7 @@
 | `z8_stijgbeugel_plek` | 5581, 76, -292 | Wachtmeester Stijgbeugel |
 | `z8_stilleboom` | 4763, 88, -607 | zitplek bij de Stille Boom |
 | `z8_stokbrood` | 5208, 68, -275 |  |
-| `z8_strand` | 5180, 64, 40 | the beach |
+| `z8_strand` | 5186, 65, 18 | the beach |
 | `z8_streng_plek` | 5591, 76, -273 | Sergeant Streng (voor de onthulling) |
 | `z8_suizebol` | 4706, 172, -576 | Baanmeester Suizebol, top van het rechtergewei |
 | `z8_taart_bruidstaart` | 5177, 77, -406 |  |
@@ -394,23 +399,24 @@
 | `z8_taart_team_2` | 5163, 64, -388 |  |
 | `z8_taart_team_3` | 5163, 64, -422 |  |
 | `z8_taart_team_4` | 5197, 64, -422 |  |
-| `z8_tent_beer` | 5032, 68, -388 | tent of the Beer |
-| `z8_tent_das` | 5292, 68, -397 | tent of the Das |
+| `z8_tent_beer` | 5032, 73, -388 | tent of the Beer |
+| `z8_tent_das` | 5292, 73, -397 | tent of the Das |
 | `z8_tent_hert` | 5040, 68, -423 | tent of the Hert |
 | `z8_tent_zwaan` | 5306, 68, -481 | tent of the Zwaan |
-| `z8_terugportaal` | 5201, 68, -261 |  |
+| `z8_terugportaal` | 5201, 68, -259 | in front of the return portal |
 | `z8_thee_ketel` | 5335, 74, -783 |  |
 | `z8_thee_schenk` | 5055, 75, -639 |  |
 | `z8_theebloem_1` | 5041, 75, -648 |  |
 | `z8_theebloem_2` | 5064, 75, -668 |  |
 | `z8_theebloem_3` | 5078, 75, -639 |  |
 | `z8_toeter_plek` | 5581, 76, -288 | Toeter |
-| `z8_tolbrug` | 5438, 70, -342 | the toll bridge |
+| `z8_tolbrug` | 5438, 72, -342 | the toll bridge |
 | `z8_tribune_beer` | 5079, 68, -302 |  |
 | `z8_tribune_das` | 5253, 68, -337 |  |
 | `z8_tribune_hert` | 5117, 68, -481 |  |
 | `z8_tribune_zwaan` | 5250, 68, -476 |  |
 | `z8_trompetje_lijst` | 5120, 64, -357 |  |
+| `z8_trompetje_poort` | 4569, 69, -637 | Heraut Trompetje |
 | `z8_tuin_1` | 5485, 63, -595 | halte op de rondvaartbaan (water) |
 | `z8_tuin_2` | 5439, 63, -708 | halte op de rondvaartbaan (water) |
 | `z8_tuin_3` | 5616, 63, -760 | halte op de rondvaartbaan (water) |
@@ -419,18 +425,18 @@
 | `z8_uilke` | 5172, 64, -430 |  |
 | `z8_vaandel_beer_1` | 4849, 108, -157 | eigen vaandel, in de poortdoorgang (hangt, geen staplek) |
 | `z8_vaandel_beer_2` | 4855, 108, -157 | eigen vaandel, in de poortdoorgang (hangt, geen staplek) |
-| `z8_vaandel_beer_3` | 4862, 109, -116 | eigen vaandel, wand van de grote zaal (hangt, geen staplek) |
-| `z8_vaandel_beer_4` | 4838, 109, -117 | eigen vaandel, wand van de grote zaal (hangt, geen staplek) |
-| `z8_vaandel_hert_1` | 4796, 84, -562 | own banner 1 |
-| `z8_vaandel_hert_2` | 4753, 98, -597 | own banner 2 |
-| `z8_vaandel_hert_3` | 4740, 98, -586 | own banner 3 |
-| `z8_vaandel_hert_4` | 4663, 90, -604 | own banner 4 |
-| `z8_vaandel_zwaan_1` | 5532, 69, -632 | own banner 1 |
-| `z8_vaandel_zwaan_2` | 5542, 69, -629 | own banner 2 |
-| `z8_vaandel_zwaan_3` | 5572, 75, -623 | own banner 3 |
-| `z8_vaandel_zwaan_4` | 5555, 75, -627 | own banner 4 |
+| `z8_vaandel_beer_3` | 4853, 106, -94 | own banner spot (hangs) |
+| `z8_vaandel_beer_4` | 4846, 106, -94 | own banner spot (hangs) |
+| `z8_vaandel_hert_1` | 4799, 82, -563 | own banner spot (hangs) |
+| `z8_vaandel_hert_2` | 4795, 82, -559 | own banner spot (hangs) |
+| `z8_vaandel_hert_3` | 4735, 90, -606 | own banner spot (hangs) |
+| `z8_vaandel_hert_4` | 4743, 90, -592 | own banner spot (hangs) |
+| `z8_vaandel_zwaan_1` | 5542, 70, -639 | own banner spot (hangs) |
+| `z8_vaandel_zwaan_2` | 5537, 70, -641 | own banner spot (hangs) |
+| `z8_vaandel_zwaan_3` | 5569, 72, -674 | own banner spot (hangs) |
+| `z8_vaandel_zwaan_4` | 5567, 72, -669 | own banner spot (hangs) |
 | `z8_vaandelkramer` | 5188, 68, -255 |  |
-| `z8_valkenklif` | 5424, 92, -780 | viewpoint on all four castles |
+| `z8_valkenklif` | 5414, 89, -786 | viewpoint on all four castles |
 | `z8_valkplatform` | 5107, 66, -432 |  |
 | `z8_veerman` | 5490, 64, -581 | Veerman Zwanendrift |
 | `z8_veld` | 5206, 64, -405 |  |
@@ -444,7 +450,7 @@
 | `z8_vliegbaan_3_uit` | 4749, 88, -573 | uitstap glijbaan rechts |
 | `z8_vuurtoren` | 4850, 69, -23 | ingang (rug) van de reuzenbeer-vuurtoren |
 | `z8_vuurtoren_top` | 4852, 96, -14 | op de kroon (uitkijk) |
-| `z8_weegschaal` | 4578, 70, -638 | the scales of the vadskeuring |
+| `z8_weegschaal` | 4567, 69, -648 | the scales of the vadskeuring (slab) |
 | `z8_weergang_n` | 5564, 68, -700 | deur naar de weergang op de noordvleugel |
 | `z8_weergang_z` | 5549, 68, -648 | deur naar de weergang op de zuidvleugel |
 | `z8_zeephelling` | 5181, 68, -524 |  |
@@ -455,7 +461,7 @@
 | `z8_zeepkist_top` | 5180, 113, -527 |  |
 | `z8_zoutbaard_plek` | 4830, 66, -48 | Schipper Zoutbaard op de kade |
 | `z8_zwaan` | 5542, 68, -677 | plein, kampvuur ernaast |
-| `z8_zwaan_bad` | 5566, 70, -664 | the duchess's rooms |
+| `z8_zwaan_bad` | 5573, 86, -666 | the duchess's rooms |
 | `z8_zwaan_brug` | 5529, 69, -604 | midden op de zuidbrug |
 | `z8_zwaan_herberg` | 5537, 68, -661 | deur van de herberg |
 | `z8_zwaan_oever` | 5508, 66, -532 | south bank, start of the bridge |

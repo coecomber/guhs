@@ -64,22 +64,23 @@ WEGEN = {
     "hert_beer": ([(4803, -556), (4812, -530), (4806, -500), (4790, -430), (4800, -350), (4834, -280), (4880, -218)], 4, {}),
     "kapel": ([(4966, -800), (4946, -760), (4930, -722), (4918, -688), (4908, -650), (4868, -600), (4832, -566), (4814, -552)], 3, {}),
     "pension": ([(5230, -606), (5262, -660), (5300, -712), (5326, -728), (5330, -738)], 4, {-1: 74}),
-    "noord": ([(5577, -834), (5562, -818), (5546, -808), (5510, -806), (5464, -808), (5434, -800), (5414, -786)], 4, {0: 70}),
-    "valk": ([(5414, -786), (5392, -772), (5380, -752), (5364, -736), (5331, -733)], 3, {}),
-    "zone9": ([(5552, -272), (5560, -300), (5566, -340), (5588, -410), (5622, -470), (5680, -520), (5742, -590), (5786, -644), (5794, -700), (5782, -760), (5750, -800),
+    "valk": ([(5331, -733), (5352, -742), (5366, -760), (5380, -776), (5398, -784), (5411, -786)], 3, {0: 74, -1: 89}),
+    "noord": ([(5577, -834), (5562, -818), (5546, -808), (5510, -806), (5464, -808), (5434, -815), (5406, -813), (5386, -802), (5376, -788), (5374, -771)], 4, {0: 70}),
+    "zone9": ([(5552, -272), (5560, -300), (5566, -340), (5588, -410), (5622, -470), (5664, -500), (5720, -512), (5766, -552), (5788, -606), (5796, -660), (5797, -704), (5782, -760), (5750, -800),
                (5716, -818), (5700, -818)], 4, {-1: 68}),
+    "zone9_boek": ([(5782, -760), (5790, -800), (5796, -833)], 4, {-1: 65}),          # to zone 9 (which writes tz <= -14; row z -832 stays the mainland's)
     "brug_n": ([(5640, -818), (5610, -822), (5586, -826), (5570, -826)], 4, {0: 68}),
-    "grens": ([(5704, -546), (5712, -560), (5722, -556)], 3, {}),
-    "boot": ([(5770, -668), (5780, -668), (5791, -672)], 3, {}),
-    "kust": ([(5120, -206), (5120, -172), (5106, -134), (5070, -100), (5052, -66)], 3, {}),
+    "grens": ([(5767, -553), (5756, -536), (5738, -527), (5718, -531), (5714, -546), (5721, -555)], 3, {-1: 92}),
+    "boot": ([(5770, -668), (5780, -668), (5796, -672)], 3, {}),
+    "kust": ([(5120, -206), (5120, -172), (5106, -134), (5070, -100), (5060, -82)], 3, {}),
     "strand": ([(5104, -132), (5110, -70), (5150, -20), (5176, 6), (5180, 16)], 3, {}),
     "kroon": ([(5180, -224), (5240, -226), (5300, -244), (5328, -258), (5330, -272)], 3, {}),
-    "jacht": ([(5326, -256), (5336, -222), (5334, -176), (5326, -128), (5348, -108)], 3, {}),
+    "jacht": ([(5326, -256), (5336, -222), (5334, -176), (5326, -128), (5349, -108)], 3, {}),
     "haver": ([(4960, -226), (4963, -236), (4965, -247)], 3, {}),
     "boom": ([(4779, -394), (4793, -400)], 3, {}),
     "kapelpad": ([(4897, -656), (4908, -650)], 3, {}),
     "schild": ([(5606, -455), (5617, -460)], 3, {}),
-    "reus": ([(5062, -686), (5082, -716), (5108, -742), (5124, -756)], 3, {}),
+    "reus": ([(5062, -686), (5082, -716), (5108, -742), (5124, -756), (5137, -767)], 3, {-1: 84}),
     "thee": ([(5342, -676), (5322, -688), (5290, -700)], 3, {}),
     "mand": ([(5326, -128), (5310, -138)], 3, {}),
 }
@@ -167,22 +168,21 @@ def weg(P, naam, pts, br, pins, zijde=10):
     for j, y in pins.items():
         vast[j % n] = float(y)
         if j == -1:
-            for q in range(max(0, n - 3), n):
+            for q in range(max(0, n - (8 if naam in ("grens", "valk") else 3)), n):
                 vast[q] = float(y)
         elif j == 0:
             for q in range(3):
                 vast[q] = float(y)
     g = .27
-    for _ in range(6):
-        for j, y in vast.items():
-            ph[j] = y
-        for j in range(1, n):
-            ph[j] = min(max(ph[j], ph[j - 1] - g), ph[j - 1] + g)
-        for j in range(n - 2, -1, -1):
-            ph[j] = min(max(ph[j], ph[j + 1] - g), ph[j + 1] + g)
-    fout = {j: (round(ph[j], 1), y) for j, y in vast.items() if abs(ph[j] - y) > .3}
-    for j, y in vast.items():
-        ph[j] = y
+    for _ in range(8):
+        for rij in (range(1, n), range(n - 2, -1, -1)):
+            for j, y in vast.items():
+                ph[j] = y
+            for j in rij:
+                if j not in vast:
+                    q = ph[j - rij.step]
+                    ph[j] = min(max(ph[j], q - g), q + g)
+    fout = {j: (round(ph[j - 1], 1), round(ph[j], 1)) for j in range(1, n) if abs(ph[j] - ph[j - 1]) > .55}
     if fout:
         P.log.append("weg %s: te steil bij %s" % (naam, {(int(p[j][0]), int(p[j][1])): v for j, v in list(fout.items())[:4]}))
     D, I = lijn_afstand(G.X, G.Z, p, br / 2 + zijde + 1)
@@ -227,7 +227,7 @@ def land(log=print):
     h = heuvel(h, X, Z, 4850, -118, 98, 48, 103.6, 190)
     k = glad(-2, 46, P.zeeaf)
     h = 63.2 + (h - 63.2) * k
-    ml = meer(X, Z)
+    ml = meer(X, Z) + .022 * vnoise(X, Z, 15, 29)                        # (no straight shore)
     P.meer = ml
     h = np.where(ml < 1.6, 64 + (h - 64) * glad(1.0, 1.6, ml), h)
     h = np.where(ml < 1.0, np.minimum(h, 62.3 - 14 * np.clip(1 - ml, 0, 1) ** .7), h)
@@ -250,6 +250,7 @@ def land(log=print):
     for pts, r in ((BEEK_Z, 7.5), (BEEK_N, 13.5)):
         p = spline(pts, 1.0)
         D, _ = lijn_afstand(X, Z, p, r + 40)
+        D = D + (1.5 if pts is BEEK_Z else .8) * vnoise(X, Z, 11, 28) * np.clip((Z - Z1 - 20) / 30, 0, 1)
         rr = r + (np.clip((Z + 130) / 60, 0, 1) * 8 if pts is BEEK_Z else 0)
         nk = 1 - hold
         h = np.where((D < rr + 30) & (nk > .5), np.minimum(h, 63.4 + np.maximum(0, D - rr - 1.5) * .42), h)
@@ -257,8 +258,8 @@ def land(log=print):
     h = np.where((h < 62.5) & (h >= 62) & ~zee, 61.9, h)
     # ---- Valkenklif: a cliff over the lake, sloping down to the west (the path), steep on the lake side
     dx, dz = X - VALK[0], Z - VALK[1]
-    d = np.hypot(dx / np.where(dx < 0, 2.6, 1.15), dz) + 2.5 * vnoise(X, Z, 14, 19)
-    top = 89 - np.clip(-dx - 4, 0, 80) * .2
+    d = np.hypot(dx / np.where(dx < 0, 1.9, 1.15), dz) + 2.5 * vnoise(X, Z, 14, 19)
+    top = 89 - np.clip(-dx - 6, 0, 80) * .27
     fv = (1 - glad(9, 26, d)) * glad(2, 24, Z - Z1)
     h = np.where(h < top, h + (top - h) * fv, h)
     P.valk = fv
@@ -273,30 +274,44 @@ def land(log=print):
     for n, (px, pz) in BP.PLEK.items():
         if n not in ("thee", "boten"):
             BP.Y[n] = int(round(max(67, float(np.median(h[px - X1 - 6:px - X1 + 7, pz - Z1 - 6:pz - Z1 + 7])))))
+    BP.Y["tol"] = 68                                        # (level with the toll road beside it)
     for mod in V.modules():
         mod.grond(G)
     P.wegc |= np.isin(G.mat, (3, 4, 5, 8))
+    for (px, pz, r, uit) in ((5236, -726, 20, 34), (5056, -440, 4, 7)):      # z8_draak (the field boss' meadow); the landing of the Lange Baan
+        y = round(float(np.median(G.h[px - X1 - 4:px - X1 + 5, pz - Z1 - 4:pz - Z1 + 5])))
+        oud = G.h.copy()
+        G.vlak(px, pz, r, y, uit, ruis=0)
+        G.h = np.where(P.wegc, oud, G.h)
     nat = G.water > 0
     G.water = np.where((G.h < 62.5) & (nat | zee), 62, np.where(nat & (G.h < 62.5), 62, -99))
     P.vast |= np.hypot((X - 4740) / 82, (Z + 600) / 78) < 1                                  # castle ground: no road cuts in
     P.vast |= (np.abs(X - 4850) < 100) & (Z > -156) & (Z < 60)
     P.vast |= (np.abs(X - 5650) < 84) & (np.abs(Z + 270) < 70)
+    P.vast |= np.hypot(X - BP.PLEK["tol"][0], Z - BP.PLEK["tol"][1]) < 9.5
     # ---- fields: level terraces
     P.akkers = []
-    for n, (ax, az, aw, ad, soort) in enumerate(AKKERS):
-        sl = (slice(ax - X1, ax - X1 + aw), slice(az - Z1, az - Z1 + ad))
-        y = int(round(float(np.median(G.h[sl]))))
-        d = np.hypot(np.maximum(np.maximum(ax - 3 - X, X - ax - aw - 3), 0), np.maximum(np.maximum(az - 3 - Z, Z - az - ad - 3), 0))
-        ff = 1 - glad(0, 18, d)
-        G.h = np.where((d < 18) & ~P.wegc, G.h + (y - G.h) * ff, G.h)
+    def afstand(q, rand=3):
+        ax, az, aw, ad = q[:4]
+        return np.hypot(np.maximum(np.maximum(ax - rand - X, X - ax - aw - rand), 0), np.maximum(np.maximum(az - rand - Z, Z - az - ad - rand), 0))
+    hv = ndimage.gaussian_filter(G.h, 5)
+    for n, q in enumerate(AKKERS):                           # mostly level; on a slope a few wide terraces are left (as in the render)
+        ax, az, aw, ad, soort = q
+        y = float(np.median(hv[ax - X1:ax - X1 + aw, az - Z1:az - Z1 + ad]))
+        d = afstand(q)
+        ff = (1 - glad(0, 26, d)) * ~P.wegc
+        for q2 in AKKERS:
+            if q2 is not q:
+                ff = ff * glad(0, 14, afstand(q2))
+        G.h = G.h + ((y + (hv - y) * .3) - G.h) * ff
         G.vrij |= d < 2
         binnen = (X > ax) & (X < ax + aw) & (Z > az) & (Z < az + ad)
         G.mat[binnen & ~P.wegc] = AKKER if soort == "tarwe" else AKKER2
-        P.akkers.append((ax, y, az, aw, ad, soort))
+        P.akkers.append((ax, int(round(y)), az, aw, ad, soort))
     # ---- banks and bridgeheads
     for (bx, bz), y in ((BRUG[0], 70), (BRUG[1], 70), (BRUG_N[0], 68), (BRUG_N[1], 68)):
         d = np.hypot(X - bx, Z - bz)
-        G.h = np.where((d < 22) & (G.water < 0), G.h + (y - G.h) * (1 - glad(3, 22, d)), G.h)
+        G.h = np.where((d < 22) & (G.water < 0) & ~P.vast, G.h + (y - G.h) * (1 - glad(3, 22, d)), G.h)
     d = np.hypot(X - 5508, Z + 527)
     G.h = np.where((d < 26) & (G.water < 0), G.h + (66 - G.h) * (1 - glad(6, 26, d)), G.h)
     G.vrij |= d < 12
@@ -309,6 +324,9 @@ def land(log=print):
     # ---- the edge columns are the mainland's, exactly
     rand = (X < X1 + 1) | (X > X2 - 1) | (Z < Z1 + 1)
     G.h = np.where(rand, h0, G.h)
+    boek = (Z < Z1 + 1) & (np.abs(X - 5796) < 12)
+    G.mat[boek] = 0
+    P.wegc &= ~boek
     # ---- surfaces
     st = O8.strook(X, Z)
     vrijgrond = (G.mat == 0)

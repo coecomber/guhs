@@ -37,6 +37,7 @@ public final class Z8Wereld {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent e) -> gebieden());
         NeoForge.EVENT_BUS.addListener(Z8Wereld::commandos);
+        Z8Wegen.ALLE.forEach((naam, w) -> nl.juiced.guhs.feature.vadsrijk.kern.mob.Spawners.registreerPad("z8:" + naam, w.punten(), w.breedte()));
     }
 
     static void gebieden() {

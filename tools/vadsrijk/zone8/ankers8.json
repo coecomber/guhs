@@ -164,7 +164,7 @@
 "anker_z8_slagboom": [
 [
 5472,
-69,
+70,
 -329
 ],
 0,
@@ -1118,7 +1118,7 @@
 "z8_grensheuvel": [
 [
 5722,
-76,
+92,
 -556
 ],
 0,
@@ -1421,6 +1421,15 @@
 0,
 ""
 ],
+"z8_jachtbos_mand": [
+[
+5349,
+69,
+-108
+],
+0,
+"the picnic basket (block 5350, -105)"
+],
 "z8_juich": [
 [
 5074,
@@ -1514,7 +1523,7 @@
 "z8_kampvuur_grensheuvel": [
 [
 5711,
-78,
+89,
 -553
 ],
 0,
@@ -1925,6 +1934,60 @@
 0,
 ""
 ],
+"z8_nl_schildknaap": [
+[
+4490,
+71,
+-672
+],
+0,
+"the Zwervende Schildknaap"
+],
+"z8_nl_snurkema": [
+[
+4495,
+71,
+-676
+],
+0,
+"Ridder Snurkema (asleep)"
+],
+"z8_nl_tapijtrust": [
+[
+4420,
+72,
+-711
+],
+0,
+"Karavaanhof De Blikken Bultguh, the court"
+],
+"z8_nl_tapijtrust_helm": [
+[
+4428,
+71,
+-703
+],
+180,
+"helmet barter"
+],
+"z8_nl_tapijtrust_kraam": [
+[
+4411,
+71,
+-699
+],
+0,
+"carpet barter"
+],
+"z8_nl_vuur": [
+[
+4420,
+72,
+-715
+],
+0,
+"the court's campfire (the block)"
+],
 "z8_nootje": [
 [
 4781,
@@ -2288,7 +2351,7 @@
 "z8_post_tol": [
 [
 5474,
-67,
+68,
 -329
 ],
 0,
@@ -2297,7 +2360,7 @@
 "z8_post_tol_bewoner": [
 [
 5474,
-67,
+68,
 -330
 ],
 0,
@@ -2306,7 +2369,7 @@
 "z8_post_tol_binnen": [
 [
 5473,
-67,
+68,
 -336
 ],
 0,
@@ -2315,7 +2378,7 @@
 "z8_post_tol_loket": [
 [
 5473,
-67,
+68,
 -330
 ],
 0,
@@ -3205,21 +3268,93 @@
 ],
 "z8_vaandel_beer_3": [
 [
-4862,
-109,
--116
+4853,
+106,
+-94
 ],
-90,
-"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
+180,
+"own banner spot (hangs)"
 ],
 "z8_vaandel_beer_4": [
 [
-4838,
-109,
--117
+4846,
+106,
+-94
+],
+180,
+"own banner spot (hangs)"
+],
+"z8_vaandel_hert_1": [
+[
+4799,
+82,
+-563
+],
+0,
+"own banner spot (hangs)"
+],
+"z8_vaandel_hert_2": [
+[
+4795,
+82,
+-559
+],
+180,
+"own banner spot (hangs)"
+],
+"z8_vaandel_hert_3": [
+[
+4735,
+90,
+-606
+],
+0,
+"own banner spot (hangs)"
+],
+"z8_vaandel_hert_4": [
+[
+4743,
+90,
+-592
+],
+180,
+"own banner spot (hangs)"
+],
+"z8_vaandel_zwaan_1": [
+[
+5542,
+70,
+-639
+],
+90,
+"own banner spot (hangs)"
+],
+"z8_vaandel_zwaan_2": [
+[
+5537,
+70,
+-641
 ],
 270,
-"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
+"own banner spot (hangs)"
+],
+"z8_vaandel_zwaan_3": [
+[
+5569,
+72,
+-674
+],
+0,
+"own banner spot (hangs)"
+],
+"z8_vaandel_zwaan_4": [
+[
+5567,
+72,
+-669
+],
+270,
+"own banner spot (hangs)"
 ],
 "z8_vaandelkramer": [
 [
@@ -3233,7 +3368,7 @@
 "z8_valkenklif": [
 [
 5414,
-76,
+89,
 -786
 ],
 270,

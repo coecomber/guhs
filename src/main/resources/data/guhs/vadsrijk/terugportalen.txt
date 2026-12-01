@@ -11,3 +11,9 @@ terugportaal luchthaven 2620 217 -455 x terugportaal_luchthaven 2620 217 -453 5
 terugportaal rozenkloof 3392 69 -720 x terugportaal_rozenkloof 3392 69 -718 6
 terugportaal saffraanpoort 3746 71 -873 x terugportaal_saffraanpoort 3746 71 -871 6
 terugportaal vadswatt 3830 64 -1858 x terugportaal_vadswatt 3830 64 -1860 7
+terugportaal z8_driesprong 5201 68 -261 x terugportaal_driesprong 5201 68 -259 8
+terugportaal z8_hertenburcht 4718 88 -596 z terugportaal_hertenburcht 4720 88 -596 8
+terugportaal z8_zwanenburcht 5552 68 -667 x terugportaal_zwanenburcht 5552 68 -669 8
+terugportaal z8_berenburcht 4874 104 -111 x terugportaal_berenburcht 4874 104 -109 8
+terugportaal z8_dassenburcht 5574 76 -258 x terugportaal_dassenburcht 5574 76 -260 8
+terugportaal z8_toernooiveld 5009 68 -388 z terugportaal_toernooiveld 5011 68 -388 8

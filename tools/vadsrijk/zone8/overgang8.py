@@ -24,7 +24,7 @@ from adapter import vnoise, hash3, glad  # noqa: E402
 
 X1, X2, Z1, Z2 = 4330, 4544, -832, -64
 VX1, VX2, VZ1, VZ2 = 4288, 4544, -832, -64                # the strip's tiles
-HOF = (4420, -691)
+HOF = (4420, -703)
 KNAAP = (4490, -672)
 OPP = ("guhs:roze_zand", "minecraft:sand", "minecraft:coarse_dirt", "minecraft:rooted_dirt", "minecraft:grass_block", "minecraft:podzol", "minecraft:moss_block")
 
@@ -38,6 +38,11 @@ def t_veld(X, Z):
 def rand(X, Z):
     """How much of the strip's own surface (0 = the mainland's): fades in from x 4330 and from the north edge."""
     return glad(4330, 4372, X + 14 * vnoise(X, Z, 26, 66)) * glad(0, 44, Z + 832 + 16 * vnoise(X, Z, 30, 67)) * (X >= 4330)
+
+
+def ruw(X, Z):
+    """Dither threshold in small patches (not block by block)."""
+    return np.clip((vnoise(X, Z, 6, 36) * .5 + .5) * .75 + hash3(X, 0 * X, Z, 34) * .25, 0.02, .98)
 
 
 def strook(X, Z):
@@ -55,7 +60,7 @@ def blok(X, Z, s):
     """Surface block name index (OPP) per column of strip surface s (1..3; 0 = grass)."""
     r = hash3(X, 0 * X, Z, 65)
     v = vnoise(X, Z, 9, 68) * .5 + .5
-    q = np.clip(v * .7 + r * .3, 0, .999)
+    q = np.clip((v - .5) * 1.5 + .42 + r * .16, 0, .999)
     droog = np.select([q < .30, q < .48, q < .60, q < .68], [1, 0, 2, 3], 4)
     hei = np.select([q < .26, q < .80, q < .95], [2, 4, 5], 6)
     return np.select([s == 1, s == 2, s == 3], [0, droog, hei], 4)
@@ -67,7 +72,7 @@ def kolom(X, Z, c, opp, onder, P):
     if X.max() < X1 or X.min() > X2 or Z.max() < Z1 or Z.min() > Z2:
         return opp, onder
     m = (X >= X1) & (X < X2) & (Z >= Z1) & (Z < Z2) & (c["soort"] == 0) & (c["w"] < 0) & (c["C"] > 14) & ~c["weg"]
-    m &= hash3(X, 0 * X, Z, 34) < rand(X, Z)
+    m &= ruw(X, Z) < rand(X, Z)
     s = strook(X, Z)
     ids = np.array([P(n) for n in OPP], np.uint16)
     onder_ids = np.array([P(n) for n in ("guhs:rozenzandsteen", "minecraft:sandstone", "minecraft:dirt", "minecraft:dirt", "minecraft:dirt", "minecraft:dirt", "minecraft:dirt")], np.uint16)
@@ -98,7 +103,7 @@ def venster():
     c = PL.kolom(X, Z)
     W = A.Venster(VX1, VZ1, VX2, VZ2, 40, 130)
     top = c["h"].astype(int) + 1
-    s = np.where((rand(X, Z) > hash3(X, 0 * X, Z, 34)), strook(X, Z), 9)
+    s = np.where((rand(X, Z) > ruw(X, Z)), strook(X, Z), 9)
     ids = np.array([W.id(n) for n in OPP], np.uint16)
     gras = W.id("grass_block[snowy=false]")
     ids[4] = gras

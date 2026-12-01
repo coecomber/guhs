@@ -132,13 +132,6 @@ def nl_plekken(W, P):
     return n
 
 
-def portaal(W, x, y, z, as_="x"):
-    import terugportalen as TP
-    for (u, v, w, st) in TP.ontwerp(as_):
-        q = TP.wereld(x, y, z, as_, u, v, w)
-        W.zet(*q, st)
-
-
 def bouw(P, zonder=(), klok=True):
     import burcht_beer
     import burcht_das
@@ -168,6 +161,13 @@ def bouw(P, zonder=(), klok=True):
         for m in V.modules():
             m.bouw(W, *m.PLEK) if isinstance(m.PLEK, tuple) else m.bouw(W)
             stap(m.__name__)
+            if m.__name__ == "ruine":
+                try:                                                      # slice kerker: the dungeon under the ruin
+                    import kroonkerker
+                    kroonkerker.bouw(W)
+                    stap("kroonkerker")
+                except ImportError:
+                    log("kroonkerker.py is er niet (slice kerker): de grond onder de ruine blijft dicht")
     LB.bruggen(W, P, P8.BRUG, P8.BRUG_N)
     LB.poortboog(W, P)
     LB.modder(W, P, P8.MODDER)
@@ -185,13 +185,25 @@ def bouw(P, zonder=(), klok=True):
             x, y, z = W.ankers[k]["p"]
             if not W.get(x, y, z).startswith("minecraft:campfire"):
                 W.zet(x, y, z, LB.VUUR)
-    if "anker_z8_terugportaal" in W.ankers:
-        portaal(W, *W.ankers["anker_z8_terugportaal"]["p"])
+    for q in ((5466, 68, -331), (5466, 68, -332)):                        # the half step from the toll road down to the Tolhuisje's door
+        W.zet(*q, "mud_brick_slab[type=bottom,waterlogged=false]", keep=True)
+    for i, st in enumerate(W.pal):                                        # a campfire beside a tent on a slope: down onto the ground
+        if st.startswith("minecraft:campfire"):
+            for (a_, b_, c_) in np.argwhere(W.v == i):
+                q = b_
+                while q > 1 and W.v[a_, q - 1, c_] == 0 and b_ - q < 4:
+                    q -= 1
+                if q < b_ and W.v[a_, q - 1, c_]:
+                    W.v[a_, b_, c_], W.v[a_, q, c_] = 0, i
+                    log("kampvuur gezakt", a_ + W.o[0], q + W.o[1], c_ + W.o[2])
+    LB.vaandelplekken(W)
+    LB.haken(W, log)
     LB.vanen(W, P)
     LB.wegwijzers(W, P)
     bezet = W._raak[0].any(axis=1)
     stap("%d lantaarns" % LB.lampen(W, P, bezet))
-    LB.mand(W, 5352, -104)
+    y = LB.mand(W, 5350, -105)
+    W.anker("z8_jachtbos_mand", 5349, LB.grond(W, 5349, -108), -108, 0, "the picnic basket (block 5350, -105)")
     bezet = W._raak[0].any(axis=1)
     P.bezet = bezet
     if "groen" not in zonder:
@@ -225,8 +237,34 @@ def main():
     ap.add_argument("--zonder", default="")
     ap.add_argument("--alleen", default=None)
     a = ap.parse_args()
+    slot(True)
+    try:
+        _main(a)
+    finally:
+        slot(False)
+
+
+SLOT = os.path.abspath(os.path.join(ROOT, "..", "guhs_vw_tools", "tegels.lock"))
+
+
+def slot(pak):
+    """The machine-wide lock of the heavy tile generators (guhs_vw_tools/tegels.lock)."""
+    if not os.path.isdir(os.path.dirname(SLOT)):
+        return
+    if pak:
+        while os.path.exists(SLOT):
+            print("wacht op tegels.lock:", open(SLOT, errors="replace").read().strip(), flush=True)
+            time.sleep(20)
+        open(SLOT, "w").write("zone8 maak8 %d" % os.getpid())
+    elif os.path.exists(SLOT) and "zone8 maak8 %d" % os.getpid() in open(SLOT, errors="replace").read():
+        os.remove(SLOT)
+
+
+def _main(a):
     P = plan()
     W = bouw(P, set(a.zonder.split(",")))
+    SW = O8.venster()[0]
+    W.ankers.update(SW.ankers)
     with open(ANKERS, "w", encoding="utf-8", newline="") as f:
         json.dump({k: [[int(q) for q in v["p"]], v["yaw"], v["wat"]] for k, v in sorted(W.ankers.items())}, f, ensure_ascii=False, indent=0)
     d = A.lijsten(W)
@@ -239,6 +277,10 @@ def main():
     if not a.geen_tegels:
         W._raak[0] = None
         A.maak_tegels(W, a.uit, tegels=tegels(), na=False)
+        if a.uit == UIT:                                                  # the return portals of the six safe towns (same pass as every zone)
+            import terugportalen
+            for s in ("driesprong", "hertenburcht", "zwanenburcht", "berenburcht", "dassenburcht", "toernooiveld"):
+                terugportalen.main(["--stad", "z8_" + s])
         if os.environ.get("GUHS_VERBIND_LATER") != "1":
             import verbind
             import vrijpad
