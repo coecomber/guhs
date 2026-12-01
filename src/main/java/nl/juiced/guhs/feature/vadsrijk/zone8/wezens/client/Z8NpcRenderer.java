@@ -55,7 +55,8 @@ public class Z8NpcRenderer extends WolkwachtGuhRenderer {
         LOOKS.put("z8_donker", new Look("donker", 0.85f));
         LOOKS.put("z8_brie", new Look("brie", 0.75f));
         LOOKS.put("z8_brie_na", new Look("brie_na", 0.75f));   // (after the reveal: an NPC of its own, if the story makes one)
-        LOOKS.put("z8_streng", new Look("streng", 0.8f));
+        LOOKS.put("z8_streng", new Look("streng", 0.8f));   // (a badger mask; his bare face = z8_streng_na)
+        LOOKS.put("z8_streng_na", new Look("streng_na", 0.8f));
         LOOKS.put("z8_elf", new Look("elf", 0.85f));
     }
 

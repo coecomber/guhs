@@ -8,7 +8,8 @@
     Trommelaar: andere knechten binnen 12 blokken lopen sneller zolang hij vecht; Bokje neemt een aanloop (mis = sterretjes); Stekelvark: kring; Everzwijn:
     aanloop + modder; Meeuw: duik + roept vrienden; Mol: onder de grond door; Harnasje: zwaai, en soms buigt hij ("Na u") en doet dan niets.
 - **Modellen** = de goedgekeurde conceptmodellen, ingepakt (elk vlak een keer, kleurenpalet: ruim de helft kleiner), onder 100 doosjes (stekelvark: elke vierde
-  stekel eruit). Knecht = een model met het harnas op eigen bones (`p_*`) en een roze lijfje eronder: de animatie `blij` is de vlucht. Dieren en Harnasje =
+  stekel eruit). Knecht: het harnas op eigen bones (`p_*`); in zijn `_blij`-model (de vlucht) valt het af en zie je gestreept
+  ondergoed en sokken, de veel te grote helm blijft op en draait (hij rent blind). Niets roze: niemand ziet een Mika voor de finale (test `geenRoze`). Alle wezens hebben
   twee modellen met dezelfde bones (grijs / `_blij`), de renderer wisselt bij de plof. Generator: `tools/features/vadsrijk_z8wezens.py`; leest
   `renders-ridders/wezens/_bron/modellen` (buiten de repo; ontbreekt die map, dan blijven modellen en texturen staan). Andere map: `GUHS_Z8_MODELLEN`.
 - **Hofnar Donker** (vierde mol) is nieuw: `renders-ridders/wezens/_bron/g_hofnar.py` -> `modellen/orde_mol_hofnar`.
@@ -19,7 +20,7 @@
   (een per specialisatie), de kristallen van zone 7. `z8wezens:kroonwacht` (kerker, 6) en `z8sets:toernooi` (veldbazen, 4). Ongeveer 8 % boven zone 7.
 - **5 huisdieren** (quests geven ze: `z8_huisdier:<id>`), elk met een altijd-bonus.
 - **Figuren**: `client/Z8NpcRenderer` geeft een NPC-guh zijn eigen GeckoLib-model op zijn id (naamsleutel): z8_bram, z8_odette, z8_loof, z8_graafgraaf, z8_kluit,
-  z8_rechtdoor, z8_donker, en ook z8_brie, z8_brie_na, z8_streng, z8_elf. Met eigen `animation.guh.*` (idle, lopen, zitten, zwaaien, dansen, ...). Kleren worden dan niet
+  z8_rechtdoor, z8_donker, en ook z8_brie, z8_brie_na, z8_streng (masker), z8_streng_na, z8_elf (helm op). Met eigen `animation.guh.*` (idle, lopen, zitten, zwaaien, dansen, ...). Kleren worden dan niet
   getekend. De `maat` van de NpcDef is alleen het klikvak: advies in `Z8WezensCommando.FIGUREN`.
 
 ## Getallen
@@ -35,6 +36,7 @@ vanzelf (continent). Levels per gebied uit Z8WereldPlekken: hertenbos 74-76, vel
 `sieraden`, `huisdieren`, `plekken`, `spawners`, `opruimen`.
 
 ## Nog open / zwak
+- De Plopboogschutter (helm achterstevoren) en de Schilddrager laten in het goedgekeurde concept OOK in het harnas al een bloot roze gezicht zien; dat is zo gelaten.
 - Plekken zijn voorlopig tot wereld de kaart levert; dan `plekken`-test opnieuw en in de client kijken of er overal genoeg vloer is.
 - Het Dassenjong wordt niet viezer naarmate hij langer meeloopt (er is een vast vies model).
 - De grauwe medaille valt als deeltjes (ijzerklompje), niet als los medailletje.

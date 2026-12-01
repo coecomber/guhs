@@ -6,8 +6,8 @@ and the Orde van de Mol.
     cleaned (no invisible faces), packed (every face once, plain faces as one small patch) and written as GeckoLib models under
     geckolib/models/entity/vadsrijk/zone8/{wezens,npc}. The concept folder lies OUTSIDE the repo: without it the models and
     textures in src/main/resources stay as they are (only animations, icons and texts are made again).
-  * Das-knechten: one model; the armour is on its own bones (p_*), under it a small pink body, so in "blij" (the flight) the
-    harness falls off. Animals and the Harnasje: two models with the same bones (<naam> grey, <naam>_blij), switched at the plof.
+  * Das-knechten: the armour is on its own bones (p_*); in the happy model (the flight) it falls off and shows striped long
+    underwear, the closed helmet stays on (nobody may see a Mika before the finale). Animals and the Harnasje: two models with the same bones (<naam> grey, <naam>_blij), switched at the plof.
   * Own animations per creature; NPC looks use the guh's bone and animation names (animation.guh.*), so everything an NPC guh does
     has an animation.
   * Gear icons, worn looks, texts (Dutch, en_us the same Dutch).
@@ -265,19 +265,42 @@ def _kind(m, naam, ouder, pivot, rotation=None):
     return b
 
 
-def m_knecht(bron, uit, kop=None, helm=True):
-    """A Das-knecht: every grey/black/wooden box moves to a p_<bone> bone; a small pink body (and a head) goes under the armour."""
+ROOM, STREEP = (240, 232, 216), (186, 60, 66)
+
+
+def streepjes(a, horizontaal=True):
+    """Paints a face as striped long underwear (over whatever was there)."""
+    h, w = a.shape[:2]
+    rng = np.random.default_rng(h * 31 + w)
+    as_ = np.arange(h)[:, None].repeat(w, 1) if horizontaal else np.arange(w)[None].repeat(h, 0)
+    k = np.where(((as_ // 4) % 2 == 0)[..., None], np.array(ROOM), np.array(STREEP)).astype(float)
+    a[..., :3] = np.clip(k + rng.normal(0, 4, (h, w, 1)), 0, 255)
+    a[..., 3] = 255
+
+
+def ondergoed(m):
+    """Nothing pink is left in this model: every pink box becomes striped underwear (no reveal before the finale)."""
+    for b in m["bones"]:
+        for c in b["cubes"]:
+            if roze(c):
+                for a in c["vlak"].values():
+                    streepjes(a)
+
+
+def m_knecht(bron, uit, blij=False):
+    """
+    A Das-knecht: every grey/black/wooden box sits on a p_<bone> bone. The happy model (the flight) has the same bones: the plates fall
+    off, but under them is a striped long undershirt with socks, and the closed, far too big helmet stays on.
+    """
     m = lees(bron)
-    m["uit"] = uit
+    m["uit"] = uit + ("_blij" if blij else "")
     for b in list(m["bones"]):
-        if not b["cubes"] or b["name"] in ("helm", "schild", "boog", "trom"):
-            continue
-        hard = [c for c in b["cubes"] if not roze(c)]
-        if b["name"].startswith("leg_"):
+        if not b["cubes"] or b["name"] in ("helm", "schild", "boog", "trom") or b["name"].startswith("leg_"):
             continue                                   # (he runs off in his boots)
+        hard = [c for c in b["cubes"] if not roze(c)]
         if hard:
-            p = np.mean([[c["origin"][i] + c["size"][i] / 2 for i in range(3)] for c in hard], 0)
-            pb = _kind(m, "p_" + b["name"], b["name"], [round(float(v), 2) for v in p])
+            mid = np.mean([[c["origin"][i] + c["size"][i] / 2 for i in range(3)] for c in hard], 0)
+            pb = _kind(m, "p_" + b["name"], b["name"], [round(float(v), 2) for v in mid])
             pb["cubes"] = hard
             b["cubes"] = [c for c in b["cubes"] if roze(c)]
     if bron == "das_knecht_piekenier":                 # the pike on its own bone, turning in his hand
@@ -285,29 +308,36 @@ def m_knecht(bron, uit, kop=None, helm=True):
         pk = _kind(m, "p_piek", "arm_r", (-9.6, 9.6, -4))
         pk["cubes"] = [c for c in pr["cubes"] if c["origin"][2] < -4 and c["size"][0] < 2]
         pr["cubes"] = [c for c in pr["cubes"] if not (c["origin"][2] < -4 and c["size"][0] < 2)]
-    ROZE, DONKER = (222, 156, 179), (206, 140, 164)
+    if bron == "das_knecht_schilddrager":              # (his helmet is part of the head: a bone of its own in both models)
+        _kind(m, "helm", "hoofd", (0, 9, -4))
+    if not blij:
+        return m
+    roos = (222, 156, 179)
     if bron == "das_knecht_schilddrager":
-        b = bot(m, "body")
-        doos(b, (-4.6, 2.4, 2.2), (9.2, 6.6, 11.2), ROZE)
+        doos(bot(m, "body"), (-4.6, 2.4, 2.2), (9.2, 6.6, 11.2), roos)
     else:
-        b = bot(m, "body")
-        doos(b, (-3.4, 14.8, -2.6), (6.8, 6.4, 5.2), ROZE)
+        doos(bot(m, "body"), (-3.4, 14.8, -2.6), (6.8, 6.4, 5.2), roos)
         for q in ("l", "r"):
-            s = 1 if q == "l" else -1
-            doos(bot(m, "arm_" + q), (8.2 if s > 0 else -11, 17, -1.4), (2.8, 3, 2.8), ROZE)
-        for c in ("arm_l", "arm_r"):                   # pink hands under the gloves
-            x = 8.3 if c == "arm_l" else -10.9
-            doos(bot(m, c), (x, 9.4, -1.3), (2.6, 2.4, 2.6), DONKER)
-    if kop:                                            # the head of the Plopboogschutter (its face is the concept's Mika face)
-        ander = lees(kop)
-        h = bot(m, "hoofd")
-        for c in bot(ander, "hoofd")["cubes"][1:]:
+            x = 8.2 if q == "l" else -11
+            doos(bot(m, "arm_" + q), (x, 17, -1.4), (2.8, 3, 2.8), roos)
+            doos(bot(m, "arm_" + q), (x + .1, 9.4, -1.3), (2.6, 2.4, 2.6), roos)
+    dicht = [c for c in bot(lees("das_knecht_piekenier"), "helm")["cubes"]]
+    if bron in ("das_knecht_plopboog", "das_knecht_schilddrager"):
+        laag = -18.4 if bron == "das_knecht_schilddrager" else 0
+        bot(m, "hoofd")["cubes"] = [c for c in bot(m, "hoofd")["cubes"] if c["size"][0] < 5]   # (the bare face goes)
+        if bot(m, "p_hoofd"):
+            bot(m, "p_hoofd")["cubes"] = []
+        h = bot(m, "helm")
+        h.pop("rotation", None)
+        h["pivot"] = [0, 30 + laag, 0]
+        h["cubes"] = []
+        for c in dicht:
             c = copy.deepcopy(c)
-            for i in range(3):                         # a size smaller, so it stays inside the helmet
-                mid = (0, 28, -1)[i]
-                c["origin"][i] = round((c["origin"][i] - mid) * .86 + mid, 3)
-                c["size"][i] = round(c["size"][i] * .86, 3)
+            for k in ("origin", "pivot"):
+                if k in c:
+                    c[k] = [c[k][0], round(c[k][1] + laag, 3), c[k][2] + (-3 if laag else 0)]
             h["cubes"].append(c)
+    ondergoed(m)
     return m
 
 
@@ -341,10 +371,10 @@ def m_stekelvark(bron, uit, blij):
 
 WEZENS = {
     # name: (normal model, happy model or None)
-    "piekenier": (lambda: m_knecht("das_knecht_piekenier", "piekenier", "das_knecht_plopboog"), None),
-    "schilddrager": (lambda: m_knecht("das_knecht_schilddrager", "schilddrager"), None),
-    "plopschutter": (lambda: m_knecht("das_knecht_plopboog", "plopschutter"), None),
-    "trommelaar": (lambda: m_knecht("das_knecht_trommelaar", "trommelaar", "das_knecht_plopboog"), None),
+    "piekenier": (lambda: m_knecht("das_knecht_piekenier", "piekenier"), lambda: m_knecht("das_knecht_piekenier", "piekenier", True)),
+    "schilddrager": (lambda: m_knecht("das_knecht_schilddrager", "schilddrager"), lambda: m_knecht("das_knecht_schilddrager", "schilddrager", True)),
+    "plopschutter": (lambda: m_knecht("das_knecht_plopboog", "plopschutter"), lambda: m_knecht("das_knecht_plopboog", "plopschutter", True)),
+    "trommelaar": (lambda: m_knecht("das_knecht_trommelaar", "trommelaar"), lambda: m_knecht("das_knecht_trommelaar", "trommelaar", True)),
     "bokje": (lambda: m_gewoon("bokkig_bokje_ontvadst", "bokje"), lambda: m_gewoon("bokkig_bokje_blij", "bokje_blij")),
     "stekelvark": (lambda: m_stekelvark("nurks_stekelvark_ontvadst", "stekelvark", False),
                    lambda: m_stekelvark("nurks_stekelvark_blij", "stekelvark_blij", True)),
@@ -358,7 +388,7 @@ PETS = {"schildknaapje": "pet_schildknaapje", "zwaankuiken": "pet_zwaankuiken", 
         "hertenkalfje": "pet_hertenkalfje", "dassenjong": "pet_dassenjong"}
 NPCS = {"bram": "hertog_bolle_bram", "odette": "hertogin_odette", "loof": "heer_loof", "graafgraaf": "orde_mol_grootmeester",
         "rechtdoor": "orde_mol_heer_tast", "kluit": "orde_mol_vrouwe_bots", "donker": "orde_mol_hofnar",
-        "brie": "brie_masker_a", "brie_na": "brie_ontmaskerd_a", "streng": "sergeant_streng_b", "elf": "das_knecht_piekenier"}
+        "brie": "brie_masker_a", "brie_na": "brie_ontmaskerd_a", "streng": "sergeant_streng_b", "streng_na": "sergeant_streng_b", "elf": "das_knecht_piekenier"}
 
 
 # =====================================================================================================================
@@ -501,8 +531,22 @@ def _ren(t0, t1, a, per, f=1):
     return R(*uit)
 
 
+def blinde_helm():
+    """The far too big helmet stays on: it jumps up, sinks over his shoulders, wobbles and turns (he runs blind)."""
+    rot, pos, t, i = [(0, (0, 0, 0)), (0.2, (-14, 0, 0)), (0.45, (10, 0, 8))], [(0, (0, 0, 0)), (0.2, (0, 5, 0)), (0.45, (0, -2, 0))], 0.7, 0
+    draai = [70, 20, -80, -150, -60, 40, 130, 60, -30, 20]
+    while t < 4.4:
+        rot.append((round(t, 3), (-6 if i % 2 else 6, draai[i % len(draai)], 9 if i % 2 else -9)))
+        pos.append((round(t, 3), (0, -2 + (0.9 if i % 2 else 0), 0)))
+        t += 0.3
+        i += 1
+    rot.append((4.5, (0, 0, 0)))
+    pos.append((4.5, (0, -2, 0)))
+    return {"rotation": kf(rot), "position": kf(pos)}
+
+
 def a_mens(m, soort):
-    """A knecht on two legs. "blij" is the flight: the helmet and the plates pop off, then he runs with his arms in the air."""
+    """A knecht on two legs. "blij" is the flight: the plates pop off (not the helmet), then he runs blind with his arms in the air."""
     bones = {b["name"] for b in m["bones"]}
     vast = {"hoofd": R((0, (0, 0, 0)), (1.0, (2, 10, 0)), (1.8, (0, -10, 0)), (2.6, (0, 0, 0)))}
     if soort == "piekenier":     # the helmet sinks over his eyes; he pushes it up
@@ -560,7 +604,7 @@ def a_mens(m, soort):
             t += 0.15
         hoog.append((4.5, (0, 0, -s * 150)))
         vlucht["arm_" + q] = {"rotation": kf(hoog), "position": kf([(0, (0, 0, 0)), (0.5, (0, 0, 0)), (0.75, (-s * 4.4, 0, 0)), (4.5, (-s * 4.4, 0, 0))])}
-    vlucht["helm"] = _af((2, 8, 14), (-200, 0, 60), 0.8)
+    vlucht["helm"] = blinde_helm()
     vlucht["p_body"] = _af((0, -8, 8), (70, 0, 0))
     vlucht["p_arm_l"] = _af((8, -14, 2), (0, 0, 120))
     vlucht["p_arm_r"] = _af((-8, -14, 2), (0, 0, -120))
@@ -584,7 +628,7 @@ def a_schild(m):
     an["ram"] = eens(0.8, {"schild": RP([(0, (0, 0, 0)), (0.15, (16, 0, 0)), (0.3, (-10, 0, 0)), (0.8, (0, 0, 0))], [(0, (0, 0, 0)), (0.15, (0, 2, 3)), (0.3, (0, 2, -9)), (0.8, (0, 0, 0))]),
                            "body": RP([(0, (0, 0, 0)), (0.3, (8, 0, 0)), (0.8, (0, 0, 0))], [(0, (0, 0, 0)), (0.3, (0, 0, -4)), (0.8, (0, 0, 0))])})
     vl = {"leg_fl": _ren(0.6, 4.5, 46, 0.3), "leg_br": _ren(0.6, 4.5, 46, 0.3), "leg_fr": _ren(0.6, 4.5, 46, 0.3, -1), "leg_bl": _ren(0.6, 4.5, 46, 0.3, -1),
-          "schild": _af((0, 2, -10), (80, 0, 0)), "p_body": _af((0, 4, 10), (-90, 0, 40)), "p_hoofd": _af((3, 10, 8), (-160, 0, 30)),
+          "schild": _af((0, 2, -10), (80, 0, 0)), "p_body": _af((0, 4, 10), (-90, 0, 40)), "p_hoofd": _af((3, 10, 8), (-160, 0, 30)), "helm": blinde_helm(),
           "body": R((0, (0, 0, 0)), (0.3, (-8, 0, 0)), (0.8, (0, 0, 0)), (4.5, (0, 0, 0)))}
     an["blij"] = anim(4.5, {k: v for k, v in vl.items() if k in bones})
     for k in ("speciaal", "spuug"):
@@ -654,11 +698,33 @@ GUH_ANIMS = ["idle", "walk", "sit", "happy", "suck", "fly", "ender_flap", "ender
              "emote_bff_knuffel", "emote_verdrietje", "emote_ukelele", "emote_aaien", "emote_schrikken", "emote_rechtop"]
 
 
+def masker(a, gezicht):
+    """Paints a face in badger colours; the big front face gets two stripes and two dark eye slits with a red glint."""
+    h, w = a.shape[:2]
+    rng = np.random.default_rng(h * 7 + w)
+    a[..., :3] = np.clip(np.array((226, 224, 224)) + rng.normal(0, 4, (h, w, 1)), 0, 255)
+    a[..., 3] = 255
+    if gezicht:
+        for q in (.26, .74):
+            x = int(w * q)
+            a[:, max(0, x - w // 11):x + w // 11, :3] = (34, 32, 40)
+            y = int(h * .42)
+            a[y:y + 4, max(0, x - 5):x + 5, :3] = (12, 10, 16)
+            a[y + 1:y + 3, max(0, x - 2):x + 2, :3] = (250, 70, 60)
+
+
 def m_npc(look, bron):
-    if look == "elf":                                  # Nummer Elf: a knecht without his helmet and without the pike
-        m = m_knecht(bron, look, "das_knecht_plopboog")
-        weg = {"helm", "p_piek"}
-        m["bones"] = [b for b in m["bones"] if b["name"] not in weg]
+    if look == "elf":                                  # Nummer Elf: a knecht without the pike (his helmet stays on: no reveal here)
+        m = m_knecht(bron, look)
+        m["bones"] = [b for b in m["bones"] if b["name"] != "p_piek"]
+    elif look == "streng":                             # before the reveal: a badger mask where his bare face is
+        m = lees(bron)
+        m["uit"] = look
+        for b in m["bones"]:
+            for c in b["cubes"]:
+                if roze(c):
+                    for f, a in c["vlak"].items():
+                        masker(a, b["name"] == "hoofd" and f == "north" and a.shape[1] > 36)
     else:
         m = lees(bron)
         m["uit"] = look

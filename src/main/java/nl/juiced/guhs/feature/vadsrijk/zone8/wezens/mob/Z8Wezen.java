@@ -44,8 +44,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.wezens.Z8WezensPlekken;
 /**
  * The base of every zone-8 creature (Het Ridderrijk, lv 74-82; VERHAAL 13b). Three endings ({@link Afloop}):
  * <ul>
- *   <li>{@link Afloop#KNECHT}: a servant of the Das in far too big armour. Beaten his harness falls off with a sigh and he runs away
- *       with his arms in the air ({@code blij} = the flight, {@link #VLUCHT} ticks);</li>
+ *   <li>{@link Afloop#KNECHT}: a servant of the Das in far too big armour. Beaten the plates fall off with a sigh and he runs away
+ *       in striped underwear with his arms in the air, the helmet still on ({@code blij} = the flight, {@link #VLUCHT} ticks);</li>
  *   <li>{@link Afloop#ONTVADST}: a thin grumpy animal with a grauwe medaille. Cheered up the medal drops, it turns round and happy
  *       (the model {@code <naam>_blij}) and hops about;</li>
  *   <li>{@link Afloop#HARNAS}: the empty Harnasje: the enchantment lets go, it shines and thanks you.</li>
@@ -206,8 +206,9 @@ public abstract class Z8Wezen extends RijkWezen {
             setDeltaMovement(0, Math.min(0, getDeltaMovement().y), 0);
         } else {
             double y = horizontalCollision && onGround() ? 0.42 : Math.min(getDeltaMovement().y, 0.42);   // (a low wall: over it)
-            setDeltaMovement(vluchtweg.x * 0.34, y, vluchtweg.z * 0.34);
-            setYRot((float) Math.toDegrees(Math.atan2(-vluchtweg.x, vluchtweg.z)));
+            Vec3 weg = vluchtweg.yRot((float) (Math.sin(plofTicks() * 0.3) * 0.6));   // (the helmet is over his eyes: he runs blind)
+            setDeltaMovement(weg.x * 0.34, y, weg.z * 0.34);
+            setYRot((float) Math.toDegrees(Math.atan2(-weg.x, weg.z)));
             setYBodyRot(getYRot());
             setYHeadRot(getYRot());
             if (plofTicks() % 6 == 0) {

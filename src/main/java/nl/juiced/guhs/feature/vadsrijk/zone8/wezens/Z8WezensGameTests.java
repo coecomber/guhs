@@ -422,10 +422,10 @@ public class Z8WezensGameTests {
         List<String> fout = new ArrayList<>();
         List<String> acties = List.of("idle", "loop", "aanval", "blij");
         for (String s : Z8WezensRegistry.SOORTEN.keySet()) {
-            boolean knecht = Set.of("piekenier", "schilddrager", "plopschutter", "trommelaar").contains(s);
             model(fout, "wezens/" + s, "wezens/" + s, acties, 100);
-            if (!knecht) {
-                model(fout, "wezens/" + s + "_blij", "wezens/" + s, acties, 100);
+            model(fout, "wezens/" + s + "_blij", "wezens/" + s, acties, 100);
+            if (Set.of("piekenier", "schilddrager", "plopschutter", "trommelaar").contains(s)) {
+                geenRoze(fout, s);
             }
             er(fout, "textures/vadsrijk/zone8/wezens/" + s + "_elite.png");
         }
@@ -438,6 +438,27 @@ public class Z8WezensGameTests {
         }
         helper.assertTrue(fout.isEmpty(), String.join("; ", fout));
         helper.succeed();
+    }
+
+    /** A fleeing knecht shows nothing pink (no reveal before the finale): no Mika-pink pixels in his happy texture. */
+    private static void geenRoze(List<String> fout, String s) {
+        try (InputStream in = Z8WezensGameTests.class.getResourceAsStream("/assets/guhs/textures/vadsrijk/zone8/wezens/" + s + "_blij.png")) {
+            java.awt.image.BufferedImage im = javax.imageio.ImageIO.read(in);
+            int n = 0;
+            for (int x = 0; x < im.getWidth(); x++) {
+                for (int y = 0; y < im.getHeight(); y++) {
+                    int k = im.getRGB(x, y), r = k >> 16 & 255, g = k >> 8 & 255, b = k & 255;
+                    if (r > 190 && r - g > 45 && b - g > 12 && g > 110) {
+                        n++;
+                    }
+                }
+            }
+            if (n > 40) {
+                fout.add(s + ": " + n + " pink pixels while he flees");
+            }
+        } catch (java.io.IOException e) {
+            fout.add(s + ": " + e);
+        }
     }
 
     private static void er(List<String> fout, String pad) {

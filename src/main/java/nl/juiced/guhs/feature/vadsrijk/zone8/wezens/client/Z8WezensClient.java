@@ -41,8 +41,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.wezens.mob.Dieren;
 import nl.juiced.guhs.feature.vadsrijk.zone8.wezens.mob.Z8Wezen;
 
 /**
- * Zone 8, slice wezens, the client: one renderer per creature (the animals and the Harnasje switch to their happy model at the plof; a
- * knecht keeps his: the armour falls off in the animation), elite gold, glowing eyes; the NPC looks ({@link Z8NpcRenderer}); no name
+ * Zone 8, slice wezens, the client: one renderer per creature (they switch to their happy model at the plof; a knecht's is the same
+ * armour falling off striped underwear, helmet on: nothing pink before the finale), elite gold, glowing eyes; the NPC looks ({@link Z8NpcRenderer}); no name
  * plate for a mole under the ground; tooltips (set lines, "Gemaakt voor").
  */
 public final class Z8WezensClient {
@@ -51,8 +51,6 @@ public final class Z8WezensClient {
     static final DataTicket<Boolean> GEPLOFD = DataTicket.create("guhs_vr_z8_geplofd", Boolean.class);
     /** The kinds with glowing eyes (texture <naam>_gloed). */
     private static final Set<String> GLOED = Set.of("piekenier", "schilddrager", "plopschutter", "trommelaar", "harnasje");
-    /** The kinds without a happy model (the knechten run off in their own). */
-    private static final Set<String> EEN_MODEL = Set.of("piekenier", "schilddrager", "plopschutter", "trommelaar");
 
     private Z8WezensClient() {
     }
@@ -85,16 +83,15 @@ public final class Z8WezensClient {
         public WezenRenderer(EntityRendererProvider.Context context, String naam) {
             super(context, new DefaultedEntityGeoModel<T>(Guhs.id("vadsrijk/zone8/wezens/" + naam)) {
                 private final Identifier blij = Guhs.id("entity/vadsrijk/zone8/wezens/" + naam + "_blij");
-                private final boolean een = EEN_MODEL.contains(naam);
 
                 @Override
                 public Identifier getModelResource(GeoRenderState state) {
-                    return !een && Boolean.TRUE.equals(state.getGeckolibData(GEPLOFD)) ? blij : super.getModelResource(state);
+                    return Boolean.TRUE.equals(state.getGeckolibData(GEPLOFD)) ? blij : super.getModelResource(state);
                 }
 
                 @Override
                 public Identifier getTextureResource(GeoRenderState state) {
-                    return !een && Boolean.TRUE.equals(state.getGeckolibData(GEPLOFD)) ? tex(naam + "_blij") : tex(naam);
+                    return Boolean.TRUE.equals(state.getGeckolibData(GEPLOFD)) ? tex(naam + "_blij") : tex(naam);
                 }
             });
             this.shadowRadius = 0.5f;
