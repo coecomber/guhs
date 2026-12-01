@@ -32,7 +32,7 @@
 | `z8_akker_6` | 5251, 80, -166 | field 5226,-184 52 x 36 |
 | `z8_akker_7` | 4896, 77, -358 | field 4872,-380 50 x 44 |
 | `z8_akker_8` | 5433, 71, -480 | field 5404,-500 60 x 40 |
-| `z8_akkers` | 4986, 75, -250 | middle of the farmland |
+| `z8_akkers` | 4986, 77, -250 | middle of the farmland |
 | `z8_anker_ei` | 5324, 76, -784 |  |
 | `z8_anker_kampvuur_driesprong` | 5191, 68, -235 |  |
 | `z8_anker_lint` | 5154, 64, -419 |  |
