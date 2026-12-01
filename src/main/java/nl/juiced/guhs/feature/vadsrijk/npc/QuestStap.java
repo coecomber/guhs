@@ -65,7 +65,9 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
             }
             for (int i = 0; i < q.doelen().size(); i++) {
                 if (!Questlog.doelKlaar(p, q, i)) {
-                    return reis(p, doel(p, q, i, titel, extra));
+                    int k = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.kies(p, q, i);   // (objectives in any order: the nearest)
+                    Component nog = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.nogGroep(p, q, k);
+                    return reis(p, doel(p, q, k, titel, nog != null ? nog : extra));
                 }
             }
         }

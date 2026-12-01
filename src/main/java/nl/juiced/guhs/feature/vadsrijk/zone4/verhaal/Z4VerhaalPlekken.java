@@ -111,9 +111,8 @@ public final class Z4VerhaalPlekken {
             Map.entry("opvangcentrum", new Alias("npc_opvangleider", 0, 0)),
             Map.entry("droogwaslijn", new Alias("droogveld", 0, 0)),
             Map.entry("knuffeltij_feestplek", new Alias("knuffeltij_feest", 0, 0)),
-            Map.entry("grote_knuffel_strandfeest", new Alias("strandfeest_dansvloer", 3, 3)),
-            Map.entry("grote_knuffel_bloemeneiland", new Alias("eiland_bloemeneiland", 4, 0)),
-            Map.entry("grote_knuffel_koraalbaai", new Alias("eiland_koraalbaai", 4, 0)),
+            // 1.11.6 (Vindbaar): 1..3 had aliases onto the dance floor, the middle of the Bloemeneiland and the raft in the lagoon, while
+            // every text says the beach: now the map's own sand there (the fallbacks at POI)
             Map.entry("grote_knuffel_schildpad", new Alias("schildpad_rug", 2, 0)),
             Map.entry("wrak", new Alias("wrak_ingang", 0, 0)),
             Map.entry("vliegerwerkplaats", new Alias("werkplaats_vlieger", 0, 0)),
@@ -250,9 +249,9 @@ public final class Z4VerhaalPlekken {
         poi("z4_knuffelwas", w("knuffelwas", 1945, 66, -350));
         poi("z4_droogwaslijn", w("droogwaslijn", 1950, 66, -340));
         poi("z4_feestplek", w("knuffeltij_feestplek", 1932, 66, -336));
-        poi("z4_grote_knuffel_1", w("grote_knuffel_strandfeest", 2005, 66, -572));
-        poi("z4_grote_knuffel_2", w("grote_knuffel_bloemeneiland", 2040, 67, -405));
-        poi("z4_grote_knuffel_3", w("grote_knuffel_koraalbaai", 2200, 67, -508));
+        poi("z4_grote_knuffel_1", w("grote_knuffel_strandfeest", 2005, 64, -568));
+        poi("z4_grote_knuffel_2", w("grote_knuffel_bloemeneiland", 2040, 64, -402));
+        poi("z4_grote_knuffel_3", w("grote_knuffel_koraalbaai", 2195, 64, -517));
         poi("z4_grote_knuffel_4", w("grote_knuffel_schildpad", 2243, 71, -442));
         poi("z4_mysterie_poort", w("mysterie_poort", 2480, 78, -330));
         poi("z4_wrak", w("wrak", 2165, 64, -700));
@@ -353,6 +352,8 @@ public final class Z4VerhaalPlekken {
     public static final Map<String, BlockPos> SCHAT = new LinkedHashMap<>();
     public static final Map<String, BlockPos> UITZICHT = new LinkedHashMap<>();
 
+    // 1.11.6 (Vindbaar): the finds are objects you see and click: every spot is the exact cell you stand in there (the map's blocks); some
+    // hung in the air, in the rock of a hill or (schelp_5, schelp_6) out at sea
     private static void vul(Map<String, BlockPos> m, String prefix, String poiPrefix, int[][] xyz) {
         for (int i = 0; i < xyz.length; i++) {
             m.put(prefix + (i + 1), w(poiPrefix + (i + 1), xyz[i][0], xyz[i][1], xyz[i][2]));
@@ -367,16 +368,16 @@ public final class Z4VerhaalPlekken {
         for (int i = 1; i <= 4; i++) {
             GROTE_KNUFFEL.put("groot_" + i, POI.get("z4_grote_knuffel_" + i));
         }
-        vul(WRAKKNUFFEL, "wrak_", "wrak_knuffel_", new int[][] {{2163, 62, -699}, {2167, 62, -701}});
+        vul(WRAKKNUFFEL, "wrak_", "wrak_knuffel_", new int[][] {{2163, 57, -699}, {2167, 57, -701}});
         // W-INT: _1 and _3 lay on the kite-island rocks 6-8 above the path (unreachable on foot): moved onto the path below them
-        vul(VLIEGERSPUL, "vliegerspul_", "vliegerspul_", new int[][] {{2286, 72, -673}, {2315, 82, -655}, {2298, 81, -673}, {2320, 75, -670}});
-        vul(PARELS, "parel_", "parel_", new int[][] {{2175, 54, -560}, {2195, 53, -575}, {2170, 55, -585}, {2200, 54, -550}});
-        vul(SCHELPEN, "schelp_", "schelp_", new int[][] {{1965, 66, -572}, {1980, 66, -570}, {1995, 66, -569}, {2010, 66, -570}, {2025, 66, -574},
-                {1995, 66, -640}});
-        vul(BIJTJES, "bijtje_", "bijtje_", new int[][] {{2070, 71, -420}, {2095, 71, -425}, {2100, 71, -395}, {2065, 71, -395}, {2085, 71, -380}});
-        vul(BLOEMEN, "bloem_", "bloem_", new int[][] {{2075, 70, -385}, {2090, 70, -385}, {2105, 70, -390}, {2060, 70, -400}, {2110, 70, -410},
-                {2070, 70, -375}});
-        vul(LAMPIONHAKEN, "lampionhaak_", "lampionhaak_", new int[][] {{1868, 67, -478}, {1868, 67, -451}, {1862, 67, -490}, {1840, 67, -462},
+        vul(VLIEGERSPUL, "vliegerspul_", "vliegerspul_", new int[][] {{2286, 71, -673}, {2315, 86, -655}, {2298, 81, -673}, {2320, 78, -670}});
+        vul(PARELS, "parel_", "parel_", new int[][] {{2175, 54, -560}, {2195, 51, -575}, {2173, 57, -585}, {2200, 57, -550}});
+        vul(SCHELPEN, "schelp_", "schelp_", new int[][] {{1965, 64, -572}, {1980, 64, -570}, {1995, 64, -569}, {2010, 64, -571}, {2022, 64, -578},
+                {1995, 64, -632}});
+        vul(BIJTJES, "bijtje_", "bijtje_", new int[][] {{2070, 71, -420}, {2095, 70, -425}, {2100, 70, -395}, {2065, 69, -395}, {2085, 66, -380}});
+        vul(BLOEMEN, "bloem_", "bloem_", new int[][] {{2075, 68, -385}, {2090, 68, -385}, {2105, 69, -390}, {2060, 69, -400}, {2110, 70, -410},
+                {2070, 64, -375}});
+        vul(LAMPIONHAKEN, "lampionhaak_", "lampionhaak_", new int[][] {{1868, 66, -478}, {1868, 66, -451}, {1867, 66, -489}, {1840, 67, -462},
                 {1856, 67, -470}});
         vul(MISTBRIEVEN, "mistbrief_", "mistbrief_", new int[][] {{2465, 78, -340}, {2495, 78, -320}, {2485, 76, -345}});
         // (U-DECO: knuffel 6's fallback was schildpad_rug = Schelpie's own spot; now the map's geheim_knuffel_6 on the shell)

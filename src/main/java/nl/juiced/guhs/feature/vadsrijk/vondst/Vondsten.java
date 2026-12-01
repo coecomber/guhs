@@ -85,12 +85,18 @@ public final class Vondsten {
         SOORTEN.put(doel, new Soort(doel, p -> over(p, map, plekken), vind));
     }
 
+    /** The same with its own "which ones are missing (and may be picked up) now": a story step that only opens later. */
+    public static void vondst(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist, Vind vind) {
+        SOORTEN.put(doel, new Soort(doel, mist, vind));
+    }
+
     /** Another objective with several places (meld "z8:katrol"): the places this player still has to do, in any order. */
     public static void doelwit(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist) {
         SOORTEN.put(doel, new Soort(doel, mist, null));
     }
 
-    private static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
+    /** The spots this player has not got yet in this map. */
+    public static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
         CompoundTag g = Questlog.map(p, map);
         Map<String, BlockPos> m = new LinkedHashMap<>();
         plekken.forEach((id, b) -> {
@@ -134,6 +140,49 @@ public final class Vondsten {
 
     /** What the tracker shows for an objective with spots: where, "still to do: ..." and the spot. */
     public record Volgende(Component waar, @Nullable Component nog, BlockPos pos) {
+    }
+
+    /** Quest -> objectives that may be done in any order ({@link #groep}). */
+    private static final Map<String, List<Integer>> GROEPEN = new ConcurrentHashMap<>();
+
+    /** These objectives of this quest may be done in any order: the tracker takes the nearest one and lists the others. */
+    public static void groep(String quest, Integer... doelen) {
+        GROEPEN.put(quest, List.of(doelen));
+    }
+
+    /** The objective the tracker shows when {@code i} is the first one left: the nearest one of its group, else {@code i} itself. */
+    public static int kies(ServerPlayer p, Quest q, int i) {
+        int beste = i;
+        double bd = Double.MAX_VALUE;
+        for (int j : groepVan(q, i)) {
+            BlockPos b = Questlog.doelKlaar(p, q, j) ? null : mist(p, q.doelen().get(j)).values().stream().findFirst().orElse(gebied(p, q.doelen().get(j)));
+            if (b != null && b.distToCenterSqr(p.position()) < bd) {
+                bd = b.distToCenterSqr(p.position());
+                beste = j;
+            }
+        }
+        return beste;
+    }
+
+    /** The other objectives of this group the player still has to do ("Still: ..."), or null. */
+    @Nullable
+    public static Component nogGroep(ServerPlayer p, Quest q, int i) {
+        MutableComponent uit = Component.empty();
+        int n = 0;
+        for (int j : groepVan(q, i)) {
+            if (j != i && !Questlog.doelKlaar(p, q, j)) {
+                Quest.Doel d = q.doelen().get(j);
+                Component naam = d.type() == Quest.Doel.Type.PRAAT ? nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.naam(d.doel())
+                        : plekNaam(d, mist(p, d).keySet().stream().findFirst().orElse(""));
+                uit.append(n++ > 0 ? ", " : "").append(naam);
+            }
+        }
+        return n == 0 ? null : Component.translatable("vadsrijk.vondst.nog", uit);
+    }
+
+    private static List<Integer> groepVan(Quest q, int i) {
+        List<Integer> l = GROEPEN.getOrDefault(q.id(), List.of());
+        return l.contains(i) ? l : List.of();
     }
 
     /** Null = this objective has no spots here: the tracker does what it always did. */
@@ -317,7 +366,7 @@ public final class Vondsten {
         int i = q.doelen().indexOf(d), n = i < 0 ? 0 : Questlog.waarde(p, q, i);
         VondstLook look = VondstLook.van(d.doel());
         MutableComponent t = Component.translatable("vadsrijk.vondst.gevonden", Component.translatable(q.titelKey()), n, d.n());
-        Component nog = n >= d.n() || look != null && look.puzzel() ? null : nog(d, new ArrayList<>(mist(p, d).entrySet()));
+        Component nog = look != null && look.puzzel() ? null : n < d.n() ? nog(d, new ArrayList<>(mist(p, d).entrySet())) : i < 0 ? null : nogGroep(p, q, i);
         if (nog != null) {
             t.append(" ").append(nog);
         }
