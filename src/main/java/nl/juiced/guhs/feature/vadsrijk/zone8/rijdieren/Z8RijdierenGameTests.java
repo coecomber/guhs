@@ -284,8 +284,8 @@ public class Z8RijdierenGameTests {
         ServerPlayer p = GuhMockPlayer.of(helper);
         Vec3 v = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 3, 1)));
         AtomicInteger klaar = new AtomicInteger();
-        List<Vec3> lijn = List.of(v, v.add(0, 0, 3), v.add(3, 0, 4), v.add(4, 0, 1), v.add(2, 0, 0), v.add(1, 0, 2));   // (short: only the test's own chunks tick)
-        Lijnrijder.start(p, lijn, 2, 0.4, klaar::incrementAndGet);
+        List<Vec3> lijn = List.of(v, v.add(0, 4, 0.5), v.add(0, 8, 0), v.add(0, 12, 0.5));   // (straight up: only the plot's own chunk ticks in a gametest)
+        Lijnrijder.start(p, lijn, 0.6, 0.4, klaar::incrementAndGet);
         helper.assertTrue(p.getVehicle() instanceof LijnpaardEntity, "on the horse");
         LijnpaardEntity e = (LijnpaardEntity) p.getVehicle();
         helper.assertTrue(Lijnrijder.plek(p) == 0 && Lijnrijder.paard(p) == e && e.uiterlijk().startsWith("dikke_pony|"), "the stable pony at the start");
@@ -301,7 +301,7 @@ public class Z8RijdierenGameTests {
             int gen = e.gen();
             helper.assertTrue(!e.meld(p, gen + 1, 9, 0, 1, 0) && Lijnrijder.plek(p) == s, "a report about another generation: ignored");
             e.meld(p, gen, 500, 40, 30, 0);
-            helper.assertTrue(Lijnrijder.plek(p) < s + 1.5 && Math.abs(Lijnrijder.zij(p)) <= 2 && e.st.v <= e.maxV() && e.gecorrigeerd, "far too fast: held back and marked");
+            helper.assertTrue(Lijnrijder.plek(p) < s + 1.5 && Math.abs(Lijnrijder.zij(p)) <= 0.6 + 1e-9 && e.st.v <= e.maxV() && e.gecorrigeerd, "far too fast: held back and marked");
             double s2 = Lijnrijder.plek(p);
             e.meld(p, gen, s2 - 3, 0, 0.1, 0);
             helper.assertTrue(Lijnrijder.plek(p) == s2, "never backwards");
