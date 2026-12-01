@@ -363,7 +363,7 @@ RR = {"das": 34, "beer": 52, "hert": 34, "zwaan": 34}
 DD = {"das": 52, "beer": 76, "hert": 52, "zwaan": 52}
 ARENA = {o: (CX + DD[o] * 1.22 * math.cos(math.radians(HOEK[o])), CZ + DD[o] * math.sin(math.radians(HOEK[o])), RR[o]) for o in HOEK}
 BEERT = (5052, 72, -375)                     # the Bear's tower (pad)
-HERTB = (5099, -478)                         # the Deer's giant tree
+HERTB = (5091, -486)                         # the Deer's giant tree
 HERTB_Y = 74
 DAST = (5266, -327)                          # the Badger's towers
 DAST_Y = 73
@@ -429,7 +429,7 @@ def grond(G):
     G.vlak(BEERT[0], BEERT[2], 10, BEERT[1], 10, ruis=0)
     G.pad([(BEERT[0], BEERT[2] - 8, BEERT[1]), (BEERT[0], -391, BEERT[1] + .6), (BEERT[0], -401.5, float(wegprofiel(128)))], 3, 6)
     G.vlak(HERTB[0], HERTB[1], 12, HERTB_Y, 8, ruis=0)
-    G.pad([(5062, -408.5, float(wegprofiel(118))), (5064, -440, 74), (5076, -464, 74), (5088, -475, HERTB_Y)], 3, 6)
+    G.pad([(5062, -408.5, float(wegprofiel(118))), (5064, -440, 74), (5071, -468, 74), (5080, -483, HERTB_Y)], 3, 6)
     G.vlak(DAST[0], DAST[1], 10, DAST_Y, 8, ruis=0)
     G.pad([(DAST[0] + 7, DAST[1], DAST_Y), (5281, -340, 72.5), (5283, -372, 72), (5283, -401.5, float(wegprofiel(103)))], 3, 6)
     # the road around the soapbox tower
@@ -788,6 +788,7 @@ def koppen(W):
     for q in (-1, 1):
         an = math.radians(225)
         F.reuzenboom(W, x + q * 22 * math.sin(an), z - q * 22 * math.cos(an), y, 24, 3.2, kruin=10, seed=5 + q, stamm=BP.STAM, blad=BP.GL, takken=4)
+    W.zet(x - 11, y + 36, z + 2, None)                    # (a single loose leaf)
     # Swan: the giant swan and two towers
     an = math.radians(315)
     x, z = 5261, -478
@@ -831,7 +832,6 @@ def plein(W):
     # three bars without numbers, and an empty fourth column with a frame
     for a, h, b in ((-4, 4, "red_wool"), (-1, 5, "blue_wool"), (2, 4, "green_wool")):
         W.vul(x + a, VL + 2, z + 1, x + a, VL + 1 + h, z + 1, b)
-        W.zet(x + a + 1, VL + 2, z + 1, plaat("smooth_quartz"))
     W.zet(x + 5, VL + 3, z + 1, "spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]")
     bord(W, x - 3, VL + 7, z + 1, ["", "De stand", "(ongeveer)"], "south")
     bord(W, x + 1, VL + 7, z + 1, ["", "Beer: heel veel", "Zwaan: ook", "Hert: psst"], "south")
