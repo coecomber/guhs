@@ -142,8 +142,8 @@ public class Brie extends Z8RaidBaas {
     /** A phase waits for its medals (a hair above the threshold, so the phase itself starts by a hit). */
     @Override
     protected double vadsVloer() {
-        if (fase() == 1 && medailles() * 2 > maxMedailles()) {
-            return 0.665;
+        if (fase() == 1) {   // (never two phases in one hit)
+            return medailles() * 2 > maxMedailles() ? 0.665 : 0.335;
         }
         return fase() == 2 && medailles() > 0 ? 0.335 : 0;
     }

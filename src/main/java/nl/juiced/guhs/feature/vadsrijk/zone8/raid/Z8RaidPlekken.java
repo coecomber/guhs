@@ -136,6 +136,18 @@ public final class Z8RaidPlekken {
         return dx > -HALF[halte][0] + 1 && dx < 18 && Math.abs(dz) < HALF[halte][1] - 1;
     }
 
+    /** Within the walls of the castle (any deck, or the open top deck within its parapet)? */
+    public static boolean inGebouw(double x, double y, double z) {
+        BlockPos a = anker();
+        double dx = Math.abs(x - a.getX() - 0.5), dz = Math.abs(z - a.getZ() - 0.5), dy = y - a.getY();
+        for (int h = 2; h <= 5; h++) {
+            if (dx < HALF[h][0] && dz < HALF[h][1] && dy > VOET[h] - 1.5 && dy < VOET[h] + 12.5) {
+                return true;
+            }
+        }
+        return dx < 25.4 && dz < 21.4 && dy > VOET[6] - 1.5 && dy < VOET[6] + 40;
+    }
+
     /** The stop whose room this is (highest first), 0 = none. */
     public static int halteOp(double x, double y, double z) {
         if (!inBurcht(x, y, z)) {

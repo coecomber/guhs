@@ -8,10 +8,10 @@ public final class Z8Schaal {
     public static final int MIN = 1, MAX = 10;
     public static final double SOLO_FACTOR = 0.8;
     /**
-     * What one geared lv-80 player does per second to an object of this raid (wheels, guns: measured on a lv-80 class kit with a
-     * legendary zone weapon, {@code Z8RaidGameTests#schade}); only for how long a wheel lasts.
+     * The unit of a wheel's Vads (the engine's own boss factor makes it about x3.7). Measured ({@code Z8RaidGameTests#schade}): a lv-80 kit of
+     * legendary zone-7 raid gear does about 2800 per second with basic attacks; on a horse about half of that reaches the wheel.
      */
-    public static final double DPS = 1500;
+    public static final double DPS = 1000;
 
     private Z8Schaal() {
     }
@@ -55,7 +55,7 @@ public final class Z8Schaal {
         return n <= 2 ? 1 : n <= 6 ? 2 : 4;
     }
 
-    /** The Vads of one wheel (before the engine's own boss factor): about 14 s of one player, more players on one wheel = more Vads. */
+    /** The Vads of one wheel (before the engine's own boss factor): solo about 30 s of a geared player, more players on one wheel = more Vads. */
     public static double wielVads(int spelers) {
         int n = n(spelers);
         return DPS * 14 * (n == 1 ? 0.85 : Math.max(1, (double) n / geel(n) * 0.75));
@@ -63,7 +63,7 @@ public final class Z8Schaal {
 
     /** Seconds until the castle reaches the field (stop 1): solo slower. */
     public static int tijd(int spelers) {
-        return n(spelers) == 1 ? 300 : 240;
+        return n(spelers) == 1 ? 330 : 240;
     }
 
     /** Stop 2: treadmills that run at once. */
@@ -80,7 +80,7 @@ public final class Z8Schaal {
 
     /** Stop 3: how long turning one gun takes (ticks, one player). */
     public static int draaiTicks(int spelers) {
-        return n(spelers) == 1 ? 60 : 90;
+        return n(spelers) == 1 ? 100 : 120;
     }
 
     /** Stop 5: knights in the row, and how many of them are Mika's. */

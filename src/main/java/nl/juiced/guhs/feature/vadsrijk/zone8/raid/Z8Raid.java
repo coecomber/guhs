@@ -212,7 +212,11 @@ public final class Z8Raid {
             p.sendSystemMessage(Component.translatable("vadsrijk.z8raid.voorbij").withStyle(ChatFormatting.GRAY));
             return 1;
         }
-        if (p.getY() < Z8RaidPlekken.anker().getY() - 22) {
+        boolean gevallen = p.getY() < Z8RaidPlekken.anker().getY() - 22;
+        if (!gevallen && groep.halte >= 2 && !p.isCreative()) {   // over the parapet, on a terrace, back on the grass: no way in from there
+            gevallen = !Z8RaidPlekken.inGebouw(p.getX(), p.getY(), p.getZ());
+        }
+        if (gevallen) {
             naar(p, Vec3.atBottomCenterOf(Z8RaidPlekken.landing(Math.min(Z8RaidPlekken.HALTES, groep.halte))), 90);
             return 2;
         }

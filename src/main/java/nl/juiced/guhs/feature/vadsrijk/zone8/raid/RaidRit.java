@@ -121,7 +121,7 @@ public final class RaidRit {
     /** How far along its line the player is (blocks), -1 = not riding. */
     public static double plek(ServerPlayer p) {
         Rit r = RITTEN.get(p.getUUID());
-        return r == null ? -1 : r.plek(p.position());
+        return r == null ? -1 : r.plek(r.paard != null && !r.paard.isRemoved() ? r.paard.position() : p.position());
     }
 
     @Nullable

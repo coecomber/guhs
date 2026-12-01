@@ -46,7 +46,7 @@ public final class Z8RaidClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(Z8RaidClient::renderers);
         Z8RaidHud.init();
-        HudIndeling.registreer("z8raid", "vadsrijk.uhud.deel.z8raid", (w, h) -> HudIndeling.plekBox("z8raid", w, h));
+        HudIndeling.registreer("z8raid", "vadsrijk.uhud.deel.z8raid", (w, h) -> nl.juiced.guhs.feature.vadsrijk.kern.client.RijkHud.standaardPlek("z8raid", w, h));
     }
 
     static Identifier tex(String naam) {

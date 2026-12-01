@@ -165,6 +165,7 @@ public class Z8RaidGameTests {
     @GuhTest(template = "empty", batch = BATCH + "_plek")
     public static void plekEnLevelKloof(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
+        Z8RaidPlekken.testAnker = null;   // (the real pocket, also after a test that failed halfway)
         List<Vec3> plekken = new ArrayList<>(Z8RaidPlekken.baan());
         for (int h = 1; h <= Z8RaidPlekken.HALTES; h++) {
             plekken.add(Vec3.atBottomCenterOf(Z8RaidPlekken.landing(h)));
@@ -261,6 +262,16 @@ public class Z8RaidGameTests {
                 helper.assertTrue(Z8Raid.bewaak(sl, q) == 1 && q.blockPosition().closerThan(Z8RaidPlekken.buiten(), 2), "no business inside: outside");
                 p.snapTo(a.getX(), a.getY() - 26, a.getZ());
                 helper.assertTrue(Z8Raid.bewaak(sl, p) == 2 && p.blockPosition().closerThan(Z8RaidPlekken.landing(1), 2), "fell off: back on the checkpoint");
+                Z8Raid.groep().halte = 6;
+                Vec3 dek = Vec3.atBottomCenterOf(Z8RaidPlekken.midden(6)), gras = Vec3.atBottomCenterOf(Z8RaidPlekken.landing(1));
+                p.snapTo(dek.x, dek.y, dek.z);
+                helper.assertTrue(Z8Raid.bewaak(sl, p) == 0, "on the top deck: fine");
+                p.snapTo(gras.x, gras.y, gras.z);
+                helper.assertTrue(Z8Raid.bewaak(sl, p) == 2 && p.blockPosition().closerThan(Z8RaidPlekken.landing(6), 2), "over the parapet: back on the landing of the stop");
+                p.snapTo(dek.x - 30, dek.y - 12, dek.z);
+                helper.assertTrue(Z8Raid.bewaak(sl, p) == 2, "on a terrace outside: back too");
+                Z8Raid.naarHalte(sl, Z8Raid.groep(), 1);
+                p.snapTo(gras.x, gras.y, gras.z);
                 // logging out and in: still a member, the horse is gone and comes back
                 Z8Raid.uit(p);
                 helper.assertTrue(RaidRit.paard(p) == null && Z8Raid.inGroep(p), "logged out: no horse left, the place in the group stays");
