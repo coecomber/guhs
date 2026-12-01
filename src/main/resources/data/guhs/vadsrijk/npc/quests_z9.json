@@ -180,7 +180,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:staartlint+z9_beloon:staarttouw+z9_slot:toren",
+      "actie_klaar": "z9_slot:toren",
       "start_items": [],
       "auto": false
     },
@@ -297,7 +297,7 @@
       ],
       "praat": {},
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:slaapmuts_doornguhsje+z9_beloon:nog_vijf_minuutjes+z9_titel:vr_uitslaper+z9_slot:doorn",
+      "actie_klaar": "z9_slot:doorn",
       "start_items": [],
       "auto": false
     },
@@ -464,7 +464,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:wafelmuur+z9_beloon:peperkoekmuur+z9_beloon:kaasmuur+z9_titel:vr_vierde_bigguh+z9_slot:bigguhs",
+      "actie_klaar": "z9_slot:bigguhs",
       "start_items": [],
       "auto": false
     },
@@ -586,7 +586,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:guhbins_hoed+z9_titel:vr_van_de_vrolijke_bende+z9_slot:guhbin",
+      "actie_klaar": "z9_slot:guhbin",
       "start_items": [],
       "auto": false
     },
@@ -724,7 +724,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:elastieken_muiltje+z9_slot:balzaal",
+      "actie_klaar": "z9_slot:balzaal",
       "start_items": [],
       "auto": false
     },
@@ -919,7 +919,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:rode_kap+z9_beloon:groepsfoto+z9_slot:oma",
+      "actie_klaar": "z9_slot:oma",
       "start_items": [],
       "auto": false
     },
@@ -1095,7 +1095,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:handspiegeltje+z9_beloon:zeven_handdoekjes+z9_scene:spiegel+z9_slot:blubs",
+      "actie_klaar": "z9_doe:z9_scene:spiegel+z9_slot:blubs",
       "start_items": [],
       "auto": false
     },
@@ -1207,7 +1207,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:papieren_kroon+z9_scene:kikkerblub+z9_slot:kikker",
+      "actie_klaar": "z9_doe:z9_scene:kikkerblub+z9_slot:kikker",
       "start_items": [],
       "auto": false
     },
@@ -1334,7 +1334,7 @@
       ],
       "praat": {},
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:kartonnen_snavel+z9_scene:lelijk+z9_slot:lelijk",
+      "actie_klaar": "z9_doe:z9_scene:lelijk+z9_slot:lelijk",
       "start_items": [],
       "auto": false
     },
@@ -1451,7 +1451,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:onderbroek_hartjes+z9_beloon:eerste_sok+z9_slot:guheizer",
+      "actie_klaar": "z9_slot:guheizer",
       "start_items": [],
       "auto": false
     },
@@ -1759,7 +1759,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:linkerlaarzen+z9_slot:laars",
+      "actie_klaar": "z9_slot:laars",
       "start_items": [],
       "auto": false
     },
@@ -1882,7 +1882,7 @@
         ]
       },
       "actie_aanname": "",
-      "actie_klaar": "z9_doe:z9_beloon:gouden_draad+z9_beloon:naamkaartje_hallo+z9_slot:repel",
+      "actie_klaar": "z9_slot:repel",
       "start_items": [],
       "auto": false
     },

@@ -782,7 +782,7 @@ public final class Z9Haken {
         for (int i = 1; i <= 3; i++) {
             if (bij(p, "z9_heg_" + i, 2.2)) {
                 if (p.isShiftKeyDown()) {
-                    kietel(p, i);
+                    kietel(p, i, true);
                 } else if (probeer(p, "heghint", 80)) {
                     Z9Verhaal.hint(p, "heg.hint", ChatFormatting.LIGHT_PURPLE);
                 }
@@ -813,8 +813,13 @@ public final class Z9Haken {
         return Z9Deuren.alle().stream().noneMatch(d -> d.id().startsWith("z9_heg"));
     }
 
+    /** The feathers of the slice spelen in the hedge take whoever clicks them through (its rows in {@link Z9Deuren}). */
+    private static boolean veren() {
+        return Z9Deuren.alle().stream().anyMatch(d -> d.id().startsWith("z9_doornheg"));
+    }
+
     /** A tickle at hedge i (sneaking next to it, or a click on it): the meld once per hedge, and the hedge opens for a moment. */
-    static void kietel(ServerPlayer p, int i) {
+    static void kietel(ServerPlayer p, int i, boolean erdoor) {
         if (Questlog.status(p, DO1) == 0) {
             if (probeer(p, "heg", 40)) {
                 Z9Verhaal.zeg(p, "heg.dicht", ChatFormatting.GRAY);
@@ -831,7 +836,7 @@ public final class Z9Haken {
         } else {
             Z9Verhaal.zeg(p, "heg.weer", ChatFormatting.LIGHT_PURPLE);
         }
-        if (deurloos()) {
+        if (erdoor && deurloos()) {
             Z9Verhaal.zet(p, Z9VerhaalPlekken.poi("z9_heg_" + i + "_binnen"), 180f);
         }
     }
@@ -844,7 +849,7 @@ public final class Z9Haken {
         for (int i = 1; i <= 3; i++) {
             BlockPos h = Z9VerhaalPlekken.poi("z9_heg_" + i);
             if (h != null && bij(p, "z9_heg_" + i, 4) && b.distSqr(h) < 25) {
-                kietel(p, i);
+                kietel(p, i, !veren());
                 return;
             }
         }

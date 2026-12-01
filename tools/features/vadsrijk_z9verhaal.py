@@ -259,11 +259,6 @@ GIDS = {
 }
 TIPS = {"z9_level": ("Alleen advies", "Bij elke quest in Het Opengeslagen Boek staat een aanbevolen level. Je mag alles meteen doen, met of zonder vrienden.")}
 TITELS = {
-    "vr_verteller": ("Verteller", "Breng alle dertien slotregels terug in Het Opengeslagen Boek."),
-    "vr_lezer_van_kleine_lettertjes": ("Lezer van Kleine Lettertjes", "Vind alle 32 strookjes in Het Opengeslagen Boek."),
-    "vr_uitslaper": ("Uitslaper", "Er ligt iemand te slapen in Het Opengeslagen Boek. Breng ontbijt."),
-    "vr_vierde_bigguh": ("Vierde Bigguh", "Help het vierde huis bouwen."),
-    "vr_van_de_vrolijke_bende": ("Van de Vrolijke Bende", "Help Guhbin Hood eindelijk geven."),
     "vr_kenner_van_het_boek": ("Kenner van het Boek", "Verken Het Opengeslagen Boek helemaal (Verkenningsboek, toets B)."),
 }
 RODDEL = [

@@ -10,10 +10,10 @@
 - **Gevers** die VERHAAL9 niet noemt: vl1 Prins Op-Tijd, gc2 Poef, sn3 Kijk-Mij, ki2 Stuiter, le1 De Oude Reiger, al1 Haas-op-de-Minuut (Alice staat beneden), re1 Vlasje. Die kregen een of twee nieuwe aanbodzinnen.
 - **gebied-doelen** zijn `poi:`-doelen met een eigen straal: een verschoven kamer maakt niets stuk.
 - **Praatstappen op volgorde** (`Z9Haken.volgorde`), alleen `z9_bi1_huizen` los.
-- **Doornguhsje:** quest `auto`, klik op Geeuw start; hij staat half door de heg (`z9_02_geeuw_buiten`). Heg: sluipen of rechtsklik bij heg 1..3; eruit net zo (naar buiten kijken), plus `z9_02_uitgang`. Zolang niemand een `Z9Deuren`-id `z9_heg*` zet, verplaatst verhaal je. `z9_doorn_gevonden` komt bij de klik op Geeuw of in de torenkamer.
+- **Doornguhsje:** quest `auto`, klik op Geeuw start; hij staat half door de heg (`z9_02_geeuw_buiten`). Heg: sluipen of rechtsklik bij heg 1..3; eruit net zo (naar buiten kijken), plus `z9_02_uitgang`. De veren van spelen9 (`z9_doornheg_*`) doen het klikken; sluipen blijft van verhaal. `z9_doorn_gevonden` komt bij de klik op Geeuw of in de torenkamer.
 - **Koning Nog-Meer** is drie npc's (spinkamer, op bezoek, tuin); doel van la2 is `z9_nogmeer_bezoek`.
 - **Scenes** wachten op elkaar en op een open gesprek (rij per speler). Slotregel: vlag + titel bij het begin van het tafereel; net elke 5 s voor wie tussendoor uitlogde. Na de dertiende volgt `ezelsoor` vanzelf.
-- **Beloningen** van spullen9: `z9_beloon:<id>` (zoekt kleding, dan item; niets als het er niet is). Andere id's: tabel `Z9Verhaal.BELONING`.
+- **Beloningen:** kleding, sier en de vijf titels geeft spullen9 vanzelf bij de slotregels; de quests hebben alleen xp, munten, rijdier en huisdier. Geen eigen titels behalve `vr_kenner_van_het_boek` (boek).
 - **Spelen:** zonder actie `z9_spel` telt het doel bij de plek (tekst). Met die actie: niets, behalve het net (3 minuten bij de plek met het doel open = "Dat telt"). Ook het schaakdoel.
 - **Gewone zinnen:** VERHAAL9 geeft er een tot drie; tot drie aangevuld, plus N-zinnen voor wie er geen had.
 - **Herberg:** Leeslamp vult je vads (zelfde als een rustpunt). Leermeesters: Garen (smidse/naaien), Leeslamp (koken/brouwen).

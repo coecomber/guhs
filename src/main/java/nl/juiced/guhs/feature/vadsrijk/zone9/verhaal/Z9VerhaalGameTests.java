@@ -14,8 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.feature.titels.Titels;
-import nl.juiced.guhs.feature.vadsrijk.economie.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcDef;
@@ -158,9 +156,6 @@ public class Z9VerhaalGameTests {
         }
         eis(fout, "secrets, letters, lookouts, campfires", Z9VerhaalPlekken.SCHAT.size() == 3 && Z9VerhaalPlekken.BRIEF.size() == 2 && Z9VerhaalPlekken.UITKIJK_IDS.size() == 4
                 && Z9VerhaalPlekken.KAMPVUREN.size() == 4 && Set.copyOf(Z9VerhaalPlekken.KAMPVUREN).size() == 4);
-        for (String titel : Z9VerhaalRegistry.TITELS) {
-            eis(fout, "title " + titel, Titels.van(titel) != null && t.has("gui.guhs.titels.naam." + titel) && t.has("gui.guhs.titels.hint." + titel));
-        }
         for (String g : Z9Gids.PAGINAS) {
             eis(fout, "gids " + g, t.has("vadsrijk.npc.gids." + g + ".titel") && t.has("vadsrijk.npc.gids." + g + ".tekst"));
         }
@@ -247,9 +242,6 @@ public class Z9VerhaalGameTests {
             }
             helper.assertTrue(open.isEmpty(), "left: " + open.stream().map(Quest::id).toList());
             helper.assertTrue(Z9Stand.alle(p) && Z9Stand.ezelsoor(p), "thirteen closing lines, the dog-ear is open");
-            for (String titel : List.of("vr_verteller", "vr_uitslaper", "vr_vierde_bigguh", "vr_van_de_vrolijke_bende")) {
-                helper.assertTrue(Cosmetica.heeftTitel(p, titel), "title " + titel);
-            }
         } finally {
             QuestMotor.ACTIES.putAll(weg);
             klaar(p);
@@ -337,16 +329,16 @@ public class Z9VerhaalGameTests {
             }
             helper.assertTrue(Z9VerhaalRegistry.wegwijzerRegels(p).stream().noneMatch(r -> r.tekstKey().endsWith(".doorn")), "Kantlijn does not know her");
             op(helper, p, Z9VerhaalPlekken.poi("z9_heg_1"));
-            Z9Haken.kietel(p, 1);
+            Z9Haken.kietel(p, 1, false);
             helper.assertTrue(!Z9Haken.gehad(p, "heg_1") && Questlog.status(p, q.id()) == 0, "the hedge stays shut");
             klik(helper, p, "z9_geeuw", 0);
             helper.assertTrue(Questlog.actief(p, q.id()) && Questlog.vlag(p, Z9Ids.VLAG_DOORN), "a click on Geeuw");
             helper.assertTrue(Z9VerhaalRegistry.wegwijzerRegels(p).stream().anyMatch(r -> r.tekstKey().endsWith(".doorn")), "now she is named");
             for (int i = 1; i <= 3; i++) {
                 Z9Haken.vergeetBij(p);
-                Z9Haken.kietel(p, i);
+                Z9Haken.kietel(p, i, false);
                 Z9Haken.vergeetBij(p);
-                Z9Haken.kietel(p, i);
+                Z9Haken.kietel(p, i, false);
             }
             helper.assertTrue(Questlog.doelKlaar(p, q, 1), "three hedges, each counts once: " + Questlog.waarde(p, q, 1));
             helper.assertTrue(Z9WereldPlekken.plek("z9_doorn") != null && Z9Reizen.KAPITEINS.size() == 6 && nl.juiced.guhs.feature.vadsrijk.npc.ReiskaartIndeling.NAMEN.stream()
@@ -380,12 +372,12 @@ public class Z9VerhaalGameTests {
             helper.assertTrue(Z9Stand.slot(p, "toren") && Z9Stand.slot(p, "repel") && Z9Stand.aantal(p) == 2 && !Z9Stand.ezelsoor(p), "two closing lines: " + Z9Stand.aantal(p));
             helper.assertTrue(!Z9Haken.naRegels(p, "z9_vlechtje").isEmpty() && Z9Haken.naRegels(p, "z9_guhbin").isEmpty() && !Z9Zicht.ziet(p, "z9_nogmeer")
                     && Z9Zicht.ziet(p, "z9_nogmeer_tuin"), "the lines of after, and the king in the garden");
-            // strips: the number of the sentence, once, all 32 = the title
+            // strips: the number of the sentence, once, all 32
             for (String k : Z9VerhaalPlekken.STROOK.keySet()) {
                 op(helper, p, Z9VerhaalPlekken.STROOK.get(k));
                 helper.assertTrue(Z9Stand.strook(p, Integer.parseInt(k)) && t.has(Z9Verhaal.Z + "strook." + k), "strip " + k + " found");
             }
-            helper.assertTrue(Z9Stand.strookjes(p) == 32 && Questlog.map(p, Z9Haken.STROOK).size() == 32 && Cosmetica.heeftTitel(p, "vr_lezer_van_kleine_lettertjes"), "all strips");
+            helper.assertTrue(Z9Stand.strookjes(p) == 32 && Questlog.map(p, Z9Haken.STROOK).size() == 32 && Z9Haken.gehad(p, "strookjes_alle"), "all strips");
             Z9Vondsten.leesVoor(p);
             Z9Stand.zetStrook(p, 5, false);
             Z9Vondsten.leesVoor(p);
@@ -403,7 +395,7 @@ public class Z9VerhaalGameTests {
             helper.assertTrue(Z9Ids.BRIEVEN.stream().allMatch(b -> Z9Verhaal.heeftBrief(p, b)), "three letters");
             Z9Haken.langzaam(p);
             Z9Verhaal.spoel(p);
-            helper.assertTrue(Z9Stand.ezelsoor(p) && Cosmetica.heeftTitel(p, "vr_verteller"), "and the dog-ear by its net");
+            helper.assertTrue(Z9Stand.ezelsoor(p), "and the dog-ear by its net");
             // the same after logging out and in
             Map<String, Boolean> voor = new HashMap<>();
             Z9Zicht.ids().forEach(i -> voor.put(i, Z9Zicht.ziet(p, i)));

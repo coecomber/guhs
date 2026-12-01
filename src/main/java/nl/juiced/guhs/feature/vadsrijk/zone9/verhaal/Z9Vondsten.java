@@ -20,7 +20,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.feature.vadsrijk.economie.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.loot.BasisType;
 import nl.juiced.guhs.feature.vadsrijk.kern.loot.LootBundel;
@@ -195,13 +194,12 @@ public final class Z9Vondsten {
         alleStrookjes(p);
     }
 
-    /** All 32: the Boekenwurmpje and the title (once; also the net in Z9Haken.langzaam, for when the pet's slice came later). */
+    /** All 32: the Boekenwurmpje (once; also the net in Z9Haken.langzaam, for when the pet's slice came later). */
     static void alleStrookjes(ServerPlayer p) {
         if (Z9Stand.strookjes(p) < Z9Ids.STROOKJES) {
             return;
         }
         if (Z9Haken.eenmalig(p, "strookjes_alle")) {
-            Cosmetica.geefTitel(p, "vr_lezer_van_kleine_lettertjes");
             GuhAdvancements.grant(p, "vr_z9_strookjes_alle");
             RijkScenes.titel(p, Component.translatable(Z9Verhaal.Z + "strook.titel").withStyle(ChatFormatting.GOLD), Component.translatable(Z9Verhaal.Z + "strook.onder"), 80, 0xFFD24A);
             Z9Verhaal.zeg(p, "strook.alle", ChatFormatting.GOLD);

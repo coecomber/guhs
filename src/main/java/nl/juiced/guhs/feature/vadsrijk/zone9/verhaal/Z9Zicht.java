@@ -1,5 +1,6 @@
 package nl.juiced.guhs.feature.vadsrijk.zone9.verhaal;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
@@ -12,7 +13,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand;
 /**
  * Who sees which of the zone-9 people (per player; the world is shared, the story is not). An NPC that is not in here is seen by
  * everyone. {@link Z9Guh} asks it in {@code broadcastToPlayer}, the click asks it on the server; the slice figuren's own figures ask it
- * through {@code Z9Figuren.ZICHT} (set by reflection, {@link #verbind}: nothing here needs that slice).
+ * through {@code Z9Figuren.ZICHT} (added by reflection, {@link #verbind}: nothing here needs that slice).
  */
 public final class Z9Zicht {
     private static final Map<String, Predicate<ServerPlayer>> REGELS = Map.of(
@@ -35,11 +36,12 @@ public final class Z9Zicht {
     }
 
     /** Hands {@link #ziet} to the figuren slice's entities when that slice is in this tree. */
+    @SuppressWarnings("unchecked")
     static boolean verbind() {
         try {
             BiPredicate<ServerPlayer, String> f = Z9Zicht::ziet;
-            Class.forName("nl.juiced.guhs.feature.vadsrijk.zone9.figuren.Z9Figuren").getField("ZICHT").set(null, f);
-            return true;
+            Object o = Class.forName("nl.juiced.guhs.feature.vadsrijk.zone9.figuren.Z9Figuren").getField("ZICHT").get(null);
+            return ((List<BiPredicate<ServerPlayer, String>>) o).add(f);
         } catch (ReflectiveOperationException | RuntimeException ex) {
             return false;   // (not there: our own plain guhs)
         }

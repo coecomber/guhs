@@ -137,5 +137,8 @@ public final class Z9Npcs {
         npc("z9_nogmeer", 90, GuhVariant.KONING, 1.2f, ROYAL_CROWN, KONING_KETTING);
         npc("z9_nogmeer_bezoek", 0, GuhVariant.KONING, 1.2f, ROYAL_CROWN, KONING_KETTING);
         npc("z9_nogmeer_tuin", 0, GuhVariant.KONING, 1.2f, TUINHOEDJE, KONING_KETTING);
+        for (String id : List.of("z9_nogmeer_bezoek", "z9_nogmeer_tuin")) {
+            Npcs.soort(id, () -> Npcs.type("z9_nogmeer"));   // (the same king: whatever body figuren gives him)
+        }
     }
 }

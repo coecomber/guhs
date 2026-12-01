@@ -11,7 +11,6 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -37,10 +36,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.entity.GuhEntity;
-import nl.juiced.guhs.feature.titels.Titels;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtSchermen;
-import nl.juiced.guhs.feature.vadsrijk.economie.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.huizen.Menus;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
@@ -81,9 +78,6 @@ public final class Z9VerhaalRegistry {
         }
     }
 
-    /** The titles of this zone (the book's own one is registered by Voltooiing). */
-    static final List<String> TITELS = List.of("vr_verteller", "vr_lezer_van_kleine_lettertjes", "vr_uitslaper", "vr_vierde_bigguh", "vr_van_de_vrolijke_bende");
-
     private Z9VerhaalRegistry() {
     }
 
@@ -103,11 +97,6 @@ public final class Z9VerhaalRegistry {
         Z9Reizen.registreer();
         Z9Boek.registreer();
         diensten();
-        for (String t : TITELS) {
-            if (Titels.van(t) == null) {
-                Titels.registreer(new Titels.Titel(t, "gui.guhs.titels.naam." + t, ChatFormatting.GOLD, "minecraft:book", p -> Cosmetica.heeftTitel(p, t)));
-            }
-        }
         // the zone's book page shows only once the server opened zone 9 (until then the grey "???" row); there is no no-man's-land page 9
         Voltooiing.VERBORGEN.put("zone9", p -> ZonePoort.open() >= 9);
         nl.juiced.guhs.world.TikWacht.post("Z9VerhaalRegistry:tick", e -> {

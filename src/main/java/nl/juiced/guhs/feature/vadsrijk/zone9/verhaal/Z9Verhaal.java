@@ -6,7 +6,6 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -19,7 +18,6 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,8 +27,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.entity.GuhClothes;
-import nl.juiced.guhs.feature.vadsrijk.economie.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScene;
 import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes;
@@ -47,7 +43,8 @@ import nl.juiced.guhs.quest.GuhAdvancements;
 /**
  * The story moments of zone 9: the calls into the other zone-9 slices (by string through {@link QuestMotor#ACTIES}, null-safe), the
  * scenes ({@code z9_scene:<id>}: a text panel, a camera only for ezelsoor and optocht; the slice decor hangs its picture on
- * {@link Z9Stand#BIJ_SLOT}), the closing lines, the rewards, the three letters. Scenes wait for each other and for an open
+ * {@link Z9Stand#BIJ_SLOT}), the closing lines, the three letters (clothes, deco and the five titles come
+ * by themselves from the slice spullen). Scenes wait for each other and for an open
  * conversation, one after the other, per player.
  */
 public final class Z9Verhaal {
@@ -72,9 +69,6 @@ public final class Z9Verhaal {
             SCENES.put("slot_" + s, new Def(2, "", ""));
         }
     }
-
-    /** Rewards whose id in the slice spullen is another one than ours: our id -> clothing name or item id. */
-    static final Map<String, String> BELONING = new HashMap<>();
 
     private record Loopt(String soort, long begin) {
     }
@@ -113,45 +107,12 @@ public final class Z9Verhaal {
         QuestMotor.ACTIES.put("z9_doe", Z9Verhaal::doeAlle);
         QuestMotor.ACTIES.put(Z9Ids.ACTIE_SCENE, Z9Verhaal::speel);
         QuestMotor.ACTIES.put("z9_slot", (p, s) -> speel(p, "slot_" + s));
-        QuestMotor.ACTIES.put("z9_beloon", Z9Verhaal::beloon);
-        QuestMotor.ACTIES.put("z9_titel", (p, a) -> {
-            if (Z9VerhaalRegistry.TITELS.contains(a)) {
-                Cosmetica.geefTitel(p, a);
-            }
-        });
         QuestMotor.ACTIES.put(Z9Ids.ACTIE_REIS, Z9Reizen::reis);
         Praat.luister(SCENE, (p, spreker, optie) -> {
             if (optie < 0) {
                 klaar(p);   // (read to the end, or closed)
             }
         });
-    }
-
-    /** A reward of the slice spullen by name: a piece of clothing, else an item; nothing when that slice is absent. */
-    static void beloon(ServerPlayer p, String id) {
-        ItemStack s = beloning(id);
-        if (s != null && !s.isEmpty()) {
-            Questlog.geef(p, s);
-        }
-    }
-
-    @Nullable
-    static ItemStack beloning(String id) {
-        String naam = BELONING.getOrDefault(id, id);
-        for (String k : List.of(naam, "z9_" + naam, "vr_z9_" + naam)) {
-            for (GuhClothes c : GuhClothes.values()) {
-                if (c.name().equals(k.toUpperCase(Locale.ROOT))) {
-                    return Cosmetica.kledingItem(c);
-                }
-            }
-        }
-        for (String k : List.of("vr_z9_" + naam, "vr_z9_sier_" + naam, naam)) {
-            Identifier i = Identifier.fromNamespaceAndPath("guhs", k);
-            if (BuiltInRegistries.ITEM.containsKey(i)) {
-                return new ItemStack(BuiltInRegistries.ITEM.getValue(i));
-            }
-        }
-        return null;
     }
 
     // ---- the closing lines ------------------------------------------------------------------------------------------------------------
@@ -331,7 +292,6 @@ public final class Z9Verhaal {
         }
         if (id.equals("ezelsoor") && !Z9Stand.ezelsoor(p)) {
             Z9Stand.zetEzelsoor(p, true);
-            Cosmetica.geefTitel(p, "vr_verteller");
             GuhAdvancements.grant(p, "vr_z9_ezelsoor");
         }
         if (id.startsWith("slot_")) {

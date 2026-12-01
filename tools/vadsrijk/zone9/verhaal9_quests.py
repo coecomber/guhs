@@ -43,7 +43,7 @@ def doe(*acties):
 
 
 def slot(sleutel, *extra):
-    """The end of a tale: the rewards, then the closing line (its scene)."""
+    """The end of a tale: its closing line (and scene); clothes, deco and titles come by themselves (slice spullen, Z9Stand.BIJ_SLOT)."""
     return doe(*extra, "z9_slot:" + sleutel)
 
 
@@ -86,7 +86,7 @@ Q("z9_vl3_vlecht", "z9_vlechtje", "De mooiste vlecht van het boek",
   "Drie strengen kiezen, omlaag roetsjen, en Prins Op-Tijd uitnodigen.",
   ["Om zes. Dat is precies goed. Om vier uur zat ik in bad.",
    "En nu? Nu blijf ik lekker boven. Tot de thee op is."],
-  lv=80, na=["z9_vl2_klit"], actie_klaar=slot("toren", "z9_beloon:staartlint", "z9_beloon:staarttouw"),
+  lv=80, na=["z9_vl2_klit"], actie_klaar=slot("toren"),
   praat={"z9_optijd": ["Op de thee? Niet redden? Gewoon... zitten? Om vier uur? Dan kom ik om zes."]})
 
 # ===== 2 Doornguhsje (hidden: auto, no marker; a click on the sleeping Geeuw starts it) ===========================================
@@ -113,7 +113,7 @@ Q("z9_do2_ontbijt", "z9_geeuw", "Een ontbijt van honderd jaar",
   "...een kus... bloem... stroop... een ei... zachtjes voor de kip... *snurk*",
   ["...jij bent lief... er is nog plek aan het voeteneind... neem een kussen... maar niet dat ene, dat gooit beter..."],
   lv=83, na=["z9_do1_zzz"], inleveren="z9_doornguhsje",
-  actie_klaar=slot("doorn", "z9_beloon:slaapmuts_doornguhsje", "z9_beloon:nog_vijf_minuutjes", "z9_titel:vr_uitslaper"))
+  actie_klaar=slot("doorn"))
 
 # ===== 3 De Drie Bigguhs ==========================================================================================================
 Q("z9_bi1_huizen", "z9_kaas", "Drie lekkere huizen",
@@ -148,7 +148,7 @@ Q("z9_bi3_vierde", "z9_kaas", "Het vierde huis",
   "Soep van Oma Stamppot, een wolf, en drie bouwplekken.",
   ["Nu blaast hij onze oven aan en onze soep koel. Op zaterdag blaast hij de was droog. Van het hele boek."],
   lv=82, na=["z9_bi2_wolf"],
-  actie_klaar=slot("bigguhs", "z9_beloon:wafelmuur", "z9_beloon:peperkoekmuur", "z9_beloon:kaasmuur", "z9_titel:vr_vierde_bigguh"),
+  actie_klaar=slot("bigguhs"),
   praat={"z9_stamppot": ["Nog een wolf met een verstopte neus? Ik zet een grotere pan op. Dat is nooit fout."]})
 
 # ===== 4 Guhbin Hood ==============================================================================================================
@@ -177,7 +177,7 @@ Q("z9_gu2_geven", "z9_guhbin", "Eindelijk geven",
   "Vier Boze Kabouters, drie mandjes bij de winkel, en Noppes.",
   ["Het is gelukt. Ik heb iets gegeven. Mijn hart doet bonk bonk. Broeder Tukje, is dat normaal?",
    ("z9_tukje", "...zzz... ja jongen... dat is vads... zzz")],
-  lv=81, na=["z9_gu1_bende"], actie_klaar=slot("guhbin", "z9_beloon:guhbins_hoed", "z9_titel:vr_van_de_vrolijke_bende"),
+  lv=81, na=["z9_gu1_bende"], actie_klaar=slot("guhbin"),
   praat={"z9_noppes": [
       "Wij verkopen lucht. We eten het ook. Al een jaar. Dit is... met jam?",
       jij("Waarom gaan jullie niet naar huis?"),
@@ -209,7 +209,7 @@ Q("z9_gc2_twaalf", "z9_poef", "Eindelijk twaalf uur",
    "Praat eens met haar. Zachtjes. Ze slaapt al met haar ene been."],
   "Guhcinderella, de klok, de wijzer, en dan de prins.",
   ["Welterusten allemaal. Morgen weer. Maar dan tot twaalf. Echt twaalf."],
-  lv=84, na=["z9_gc1_past"], inleveren="z9_guhcinderella", actie_klaar=slot("balzaal", "z9_beloon:elastieken_muiltje"),
+  lv=84, na=["z9_gc1_past"], inleveren="z9_guhcinderella", actie_klaar=slot("balzaal"),
   praat={"z9_guhcinderella": ["Ik dans hier al drie jaar. Mijn jurk is een gordijn. Als ik stilsta, trekt iemand me dicht. Weet jij hoe je een klok duwt?"],
          "z9_schoenlepel": ["Twaalf uur? Dan mag ik... zitten? (hij gaat zitten) Dit is het mooiste moment van mijn leven. Van wie was dat muiltje eigenlijk?",
                             ("z9_guhcinderella", "Van mij. Je mag het houden. Het is een kous geworden.")]})
@@ -251,7 +251,7 @@ Q("z9_ro2_lepel", "z9_roodguhpje", "Wat een grote lepel",
    "Ik durf het niet te vragen. Ik weet wel wát ik moet vragen. Het staat in het boek. Vraag jij het?"],
   "De Wolf in bed, een pan soep, Oma Stamppot, en een foto.",
   ["Op de foto sta ik, oma, de wolf, jij en een duim. Die is van Kiek."],
-  lv=82, na=["z9_ro1_kruimels"], actie_klaar=slot("oma", "z9_beloon:rode_kap", "z9_beloon:groepsfoto"),
+  lv=82, na=["z9_ro1_kruimels"], actie_klaar=slot("oma"),
   praat={"z9_wolfbed": ["Wat heb je grote oren? Om te horen of de soep al kookt. Wat heb je grote ogen? Koorts. Wat heb je een grote LEPEL? (zucht) Eindelijk. "
                         "Niemand vraagt ooit naar de lepel."],
          "z9_stamppot": ["Opgegeten? Mij? Kind, ik stond in de tuin. Ik pas niet eens in een wolf. Ik heb het gemeten."],
@@ -291,7 +291,7 @@ Q("z9_sn3_spiegel", "z9_kijkmij", "De Te Eerlijke Spiegel",
    "Hij liegt niet. Dat is het ergste. Leer jij hem iets? Niet liegen. Iets wat erop lijkt, maar dan lief."],
   "De spiegel, drie lieve zinnen, en dan vraagt de koningin het nog een keer.",
   ["Nog één keer dan. Ga naast me staan. Voor als hij eerlijk is."],
-  lv=82, na=["z9_sn2_taart"], actie_klaar=slot("blubs", "z9_beloon:handspiegeltje", "z9_beloon:zeven_handdoekjes", "z9_scene:spiegel"),
+  lv=82, na=["z9_sn2_taart"], actie_klaar=slot("blubs", "z9_scene:spiegel"),
   praat={"z9_spiegel": ["De mooiste? U heeft spinazie. Hij heeft één wenkbrauw. Zij heeft een toren op haar hoofd. Ik zeg alleen wat ik zie. Daarom ben ik alleen."]})
 
 # ===== 8 De Kikkerblub ============================================================================================================
@@ -314,7 +314,7 @@ Q("z9_ki2_kus", "z9_stuiter", "De kus",
   ["Boing! Er moet gekust! Boing! Het staat op de bladzijde! Boing! Vraag eerst Hein! Boing! Die houdt zijn hart al vast!"],
   "IJzeren Hein, en dan een kus. Op de wang.",
   ["(hij kijkt heel lang naar zijn zwemvliezen) ...Vierhonderddertien dus."],
-  lv=83, na=["z9_ki1_bal"], inleveren="z9_kikkerblub", actie_klaar=slot("kikker", "z9_beloon:papieren_kroon", "z9_scene:kikkerblub"),
+  lv=83, na=["z9_ki1_bal"], inleveren="z9_kikkerblub", actie_klaar=slot("kikker", "z9_scene:kikkerblub"),
   praat={"z9_hein": ["Mijn hart zwelt zo als iemand zijn best doet. Bij elke mislukte kus springt er een band. KLENG. Ik koop ze nu per dozijn."]})
 
 # ===== 9 Het Lelijke Guhje ========================================================================================================
@@ -342,7 +342,7 @@ Q("z9_le2_spiegelwater", "z9_reiger", "Het Spiegelwater",
    "Ga jij mee? Ik zou zelf gaan, maar mijn andere been heeft pauze."],
   "Vier Vouwvogels, de beek over, en samen in het water kijken.",
   ["Dit kwam de beek af. Uit een wit slot ver weg. 'Voor wie het koud heeft van het denken.' Geen naam erbij. Het past hem."],
-  lv=82, na=["z9_le1_koor"], actie_klaar=slot("lelijk", "z9_beloon:kartonnen_snavel", "z9_scene:lelijk"))
+  lv=82, na=["z9_le1_koor"], actie_klaar=slot("lelijk", "z9_scene:lelijk"))
 
 # ===== 10 De Kleren van de Guheizer ===============================================================================================
 Q("z9_gh1_niets", "z9_sleep", "Een pakje met niets",
@@ -364,7 +364,7 @@ Q("z9_gh2_optocht", "z9_guheizer", "De optocht",
   ["Vandaag loop ik! Door de hele stad! Iedereen moet het zien! Draag jij de sleep? Zes meter. Voorzichtig, hij is heel fijn geweven. Je voelt hem bijna niet."],
   "De sleep, Guhtje Zegt-Het, en Niks.",
   ["Een sok! Gebreid! Met een gat erin. Daar kan je voet door naar buiten. Dat is nieuw."],
-  lv=84, na=["z9_gh1_niets"], actie_klaar=slot("guheizer", "z9_beloon:onderbroek_hartjes", "z9_beloon:eerste_sok"),
+  lv=84, na=["z9_gh1_niets"], actie_klaar=slot("guheizer"),
   praat={"z9_zegthet": ["Ik zei het. Iemand moest het zeggen. Ik heb het ook aan mijn opa gezegd. Die zit nu onder een deken."],
          "z9_niks": ["Wij zijn betrapt. Voor het eerst. Het voelt... (hij bekijkt zijn lege hanger) ...ik zou eigenlijk best eens iets willen maken dat er wél is. Een sok. Eén sok."]})
 
@@ -427,7 +427,7 @@ Q("z9_la2_markies", "z9_gelaarsd", "Van de Markies",
   ["De koning komt! Om te kijken hoe rijk mijn markies is! Hij is heel rijk. Je moet alleen even de bordjes omdraaien. Vijf. En de muur overeind trekken. Van links."],
   "Vijf bordjes, een muur, vier Zetfoutjes, een reus, en dan de koning.",
   ["Hij heeft het gat gekocht. Voor drie kazen. Nu is de Markies écht rijk. Ik zei het toch. Ik zei het van links."],
-  lv=83, na=["z9_la1_linksom"], actie_klaar=slot("laars", "z9_beloon:linkerlaarzen"),
+  lv=83, na=["z9_la1_linksom"], actie_klaar=slot("laars"),
   praat={"z9_grootspraak": ["Ik kan ALLES! Leeuw! (hij wordt half leeuw) Draak! (hij krijgt één vleugel) Een MUIS? Makkelijk! (alleen een staartje) ...Verder kom ik niet. "
                             "Zeg het tegen niemand. Het bord is zo mooi geschilderd."],
          "z9_nogmeer_bezoek": ["\"Van wie is dat bos?\" \"Van de Markies.\" \"En die berg?\" \"Van de Markies.\" \"En dit bordje?\" \"...Dat ook.\" \"Dan wil ik NOG MEER zien!\"",
@@ -456,7 +456,7 @@ Q("z9_re2_raad", "z9_repelguhtje", "Raad eens",
   ["Het is morgen! Nou ja, bijna. Raad je? Drie keer. Wie het goed raadt, wint. Maar dat kan niet. Dat kan nooit. Hihi."],
   "Drie keer raden. Fout. En dan Koning Nog-Meer en Vlasje.",
   ["Hij heeft 'dank je' gezegd. Dat kende hij nog niet. Nu spin ik gewoon truien."],
-  lv=85, na=["z9_re1_draad"], inleveren="z9_vlasje", actie_klaar=slot("repel", "z9_beloon:gouden_draad", "z9_beloon:naamkaartje_hallo"),
+  lv=85, na=["z9_re1_draad"], inleveren="z9_vlasje", actie_klaar=slot("repel"),
   praat={"z9_nogmeer": ["Het goud is op? Dan wil ik NOG MEER!", jij("Hebt u weleens genoeg geprobeerd?"),
                         "Genoeg? Wat is dat? Is het groter? (Vlasje geeft hem een kom soep) ...Warm. ...Rond. ...(heel lang stil) Ik geloof dat ik het nu heb. Is dit het? "
                         "Zit het hier? (hij wijst op zijn buik)"]})
