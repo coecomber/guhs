@@ -1,0 +1,15 @@
+# Zone 9, slice figuren (branch 120-z9-figuren)
+
+- **Figuren:** 64 entity-types `vr_z9_npc_<id>` (npc-id `z9_<id>`), bron de goedgekeurde modellen (`renders-sprookjes/_bron/npc/modellen`). `tools/vadsrijk/zone9/figuren9.py` splitst bones, haalt weg wat een deeltje is, gooit onzichtbare vlakken weg, pakt de textuur in (<= 512 breed) en schrijft geo + animaties + png + `Z9FigurenMaten.java`. Animaties: `beweging9.py` (idle met eigenaardigheid, walk, blij, praat). Alleen draaien als een model verandert. Contactbladen van de echte bestanden: `figuren9_blad.py` -> `guhs_vw_tools/z9_figuren_beelden/`.
+- **LET OP draaivolgorde:** de conceptrenderer (mountkit/mcrender) draait X*Y*Z, GeckoLib draait Z*Y*X. Bij bones en doosjes met twee of meer assen (staven, armen, linten) is dat een andere stand. `figuren9.zyx` rekent om (in `rond`, precies een keer). Wie conceptmodellen met een eigen script inpakt (wezens9, rijden9, zone 8) heeft dit ook nodig.
+- **Uiterlijk op npc-id:** `Z9Figuren.register` meldt elk type aan met `Npcs.soort("z9_<id>", type)`. Verhaal maakt alleen `NpcDef`'s (kleren leeg, maat 1) en krijgt vanzelf het model. `z9_slip` deelt het model van `z9_sleep`. Alice groot/klein = `NpcDef.maat` (1,7 = 3,0 blok; 0,43 = 0,8).
+- **Per kijker:** `Z9Wissels` (bones verbergen op `Z9Stand.Client.slot`): lelijk -> mooi, Pietje's hoedje (alice), de sok van de Guheizer, banden van Hein los (kikker), stapel goud -> boterham bij Nog-Meer (repel), Niks en Noppes breien (guheizer).
+- **Wie ziet wie:** `Z9Figuren.ZICHT` (lijst van (speler, npc-id) -> ja/nee), voor verhaal (z9_wolf alleen na, Nog-Meer spinkamer/tuin). Leeg = iedereen ziet alles.
+- **Praten:** klik = animatie `praat`; emote = `blij`. Deeltjes (zzz, nootjes, glinsters, hartjes, stoom) in `Z9Figuur`, alleen binnen 20 blokken.
+- **Budget:** tracking 6 chunks; 34-179 doosjes per figuur; de zeven Blubs delen een geo (9 gedeelde doosjes + per Blub een bone), eigen textuur van 256 x 448. Texturen samen ~7 MB op schijf, worden pas geladen als een figuur in beeld komt.
+- **Losse modellen:** 54 blokken `vr_z9_ding_<id>[rotation=0..15,waterlogged]` (rotation zoals een staand bord: 0 = kijkt zuid), geen vorm, geen item, niets te klikken (dus geen blokuitleg). Model 16 eenheden = 1 blok, (0,0,0) = midden onderkant van de cel. Bron `dingen9.py`, plaatsing `dingen9_plek.plaatsen(ankers, beweging, get)` (voor wereld9; welke bewust niet geplaatst worden staat bovenin). Extra animaties in de bestanden: klokwijzers `twaalf`, bedje `plons`, gouden_bal `blij`, sleutel `rol`, schaak `zet`, kasteelmuur `op`.
+- **Spiegeldubbel:** `dubbel` tekent de kijker met zijn eigen skin (smalle armen ook), `pak_<spiegel>` staat in de cel erboven en draait mee.
+- **Dev:** `/guhs vadsrijk z9figuren rij | dingen | zet <figuur> | weg`.
+- **Tests:** `-Pgt=Z9Figuren` (6).
+
+Afwijkingen van het goedgekeurde blad: neus van Vlechtje, Guhcinderella, Sneeuwguhtje, Kijk-Mij en Markies iets hoger (mond zat erachter); wolf in bed 1,7x; Z's, nootjes, glinsters en hartjes zijn deeltjes.
