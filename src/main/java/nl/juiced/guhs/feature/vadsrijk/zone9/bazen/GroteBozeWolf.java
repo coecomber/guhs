@@ -242,6 +242,7 @@ public class GroteBozeWolf extends Z9Baas {
         Vec3 c = position(), dir = voor();
         int w = tg(HAAA);
         niesT = w + 4;
+        niesCd = 300;
         geniesd++;
         speel("haaa");
         Z6Vfx.cast(this, "wolf_nies", w);
@@ -393,12 +394,17 @@ public class GroteBozeWolf extends Z9Baas {
         draagt.clear();
         ruim(Z9BazenRegistry.DAKSTUK.get());
         if (fase == 2) {
+            breiCd = VERKLEED_TICKS + 40;
+            kluwenCd = VERKLEED_TICKS + 120;
+            dutCd = VERKLEED_TICKS + 280;
             verkleed(sl);
         } else if (fase == 3) {
             stopDut();
             losKluwens();
             ontwaak();
             entityData.set(KLEED, LEEG);
+            zakCd = 90;
+            tsjieCd = 60;
             speel("schrik");
             kaart(key("wolf.fase3"), PAARS);
             praat("wolf.muts");
@@ -447,6 +453,7 @@ public class GroteBozeWolf extends Z9Baas {
     /** Knitting: rows of needles, first one plain, then one purl (dev/tests too). */
     public void brei(ServerLevel sl) {
         gebreid++;
+        breiCd = 240;
         speel("brei");
         praat("wolf.brei");
         double h = getRandom().nextDouble() * Math.PI, r = zStraal();
@@ -538,6 +545,7 @@ public class GroteBozeWolf extends Z9Baas {
     public void dutje(ServerLevel sl) {
         ontwaak();
         dutjes++;
+        dutCd = 700;
         dutT = DUT_TICKS;
         geknuffeld = false;
         getNavigation().stop();
@@ -600,6 +608,7 @@ public class GroteBozeWolf extends Z9Baas {
         double h = getRandom().nextDouble() * Math.PI * 2;
         zakdoek = Z9BazenPlekken.opVloer(sl, voetVan(ring(position(), 5, h)));
         zakdoekT = ZAKDOEK_TICKS;
+        zakCd = 320;
         zetDoel(sl, Z9BazenRegistry.ZAKDOEK.get(), 0, 0, zakdoek);
         Z7Vfx.cirkel(sl, zakdoek, 3, ZAKDOEK_TICKS, BLAUW);
         Z6Vfx.zuil(sl, zakdoek, 5, BLAUW, ZAKDOEK_TICKS);
@@ -644,7 +653,6 @@ public class GroteBozeWolf extends Z9Baas {
             case 1 -> {
                 if (niesCd <= 0) {
                     nies(sl, afstandsDoel());
-                    niesCd = 300;
                     na("nies", tg(HAAA) + 40);
                 } else if (stampCd <= 0 && !inCirkel(position(), 5).isEmpty()) {
                     stamp(sl);
@@ -659,7 +667,6 @@ public class GroteBozeWolf extends Z9Baas {
             case 2 -> {
                 if (dutCd <= 0) {
                     dutje(sl);
-                    dutCd = 700;
                     na("dutje", 20);
                 } else if (kluwenCd <= 0) {
                     ServerPlayer d = afstandsDoel();
@@ -675,7 +682,6 @@ public class GroteBozeWolf extends Z9Baas {
                     na("kluwen", 50);
                 } else if (breiCd <= 0) {
                     brei(sl);
-                    breiCd = 240;
                     na("brei", 80);
                 } else if (stampCd <= 0 && !inCirkel(position(), 5).isEmpty()) {
                     stamp(sl);
@@ -684,9 +690,8 @@ public class GroteBozeWolf extends Z9Baas {
                 }
             }
             default -> {
-                if (zakCd <= 0) {
+                if (zakCd <= 0 && zakdoekT <= 0) {
                     zakdoek(sl);
-                    zakCd = 320;
                     na("zakdoek", ZAKDOEK_TICKS + 20);
                 } else if (tsjieCd <= 0) {
                     tsjie(l);

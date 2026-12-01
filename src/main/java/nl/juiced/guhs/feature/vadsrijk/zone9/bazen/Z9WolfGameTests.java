@@ -42,6 +42,8 @@ import nl.juiced.guhs.gametest.GuhTest;
  */
 public class Z9WolfGameTests {
     private static final String B = "z9_wolf";
+    /** Ticks before a fight that leaves the test's own chunk: the forced chunks have to come in. */
+    private static final int WARM = 40;
 
     private static ServerPlayer speler(GameTestHelper helper, Vec3 waar, boolean creatief) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -211,14 +213,16 @@ public class Z9WolfGameTests {
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, 5), true), q = speler(helper, c.add(3, 0, 5), true);
         GroteBozeWolf w = zet(sl, c, p, q);
-        w.maakWakker(p);
-        w.krijgSchade(w.maxVads() * 2, p);
-        helper.assertTrue(w.fase() == 2 && !w.geplofd() && w.verkleedtZich(), "one enormous hit only starts the next phase: " + w.fase());
-        double na = w.vads();
-        w.krijgSchade(5000, p);
-        helper.assertTrue(w.vads() == na, "untouchable while he changes");
-        helper.runAfterDelay(40, () -> helper.assertTrue(w.houding() == GroteBozeWolf.WEG && w.isInvisible(), "behind a house: " + w.houding()));
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 10, () -> {
+        helper.runAfterDelay(WARM, () -> {
+            w.maakWakker(p);
+            w.krijgSchade(w.maxVads() * 2, p);
+            helper.assertTrue(w.fase() == 2 && !w.geplofd() && w.verkleedtZich(), "one enormous hit only starts the next phase: " + w.fase());
+            double na = w.vads();
+            w.krijgSchade(5000, p);
+            helper.assertTrue(w.vads() == na, "untouchable while he changes");
+        });
+        helper.runAfterDelay(WARM + 50, () -> helper.assertTrue(w.houding() == GroteBozeWolf.WEG && w.isInvisible(), "behind a house: " + w.houding()));
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 10, () -> {
             helper.assertTrue(w.kleed() == GroteBozeWolf.OMA && w.houding() == GroteBozeWolf.STAAT && !w.isInvisible() && !w.verkleedtZich(), "grandma: " + w.kleed() + " " + w.houding());
             helper.assertTrue(w.position().distanceTo(c) < 16, "back on the field");
             w.brei(sl);
@@ -230,23 +234,23 @@ public class Z9WolfGameTests {
             w.doelGebruikt(kluwen, q);
             helper.assertFalse(Z3Vast.vast(p), "a friend pulls you loose");
         });
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 40, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 40, () -> {
             helper.assertTrue(w.doelen(Z9BazenRegistry.KLUWEN.get()).isEmpty(), "the ball is gone");
             w.dutje(sl);
             Schade.doe(new Schade.Klap(p, w, 50, Element.GEEN, Schade.Soort.MELEE, false, "test"));
             helper.assertTrue(w.dut() && w.knuffels == 0, "a hit that was on its way does not count");
         });
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 60, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 60, () -> {
             Schade.doe(new Schade.Klap(p, w, 50, Element.GEEN, Schade.Soort.MAGIE, false, "status"));
             helper.assertTrue(w.knuffels == 0, "a status that is still ticking does not count");
             Schade.doe(new Schade.Klap(p, w, 50, Element.GEEN, Schade.Soort.MELEE, false, "test"));
             helper.assertTrue(w.knuffels == 1 && !w.dut() && Z3Vast.vast(p), "hitting a sleeping grandma = a hug: " + w.knuffels);
         });
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 115, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 115, () -> {
             helper.assertFalse(Z3Vast.vast(p), "two counts, then you are free");
             w.dutje(sl);
         });
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 115 + GroteBozeWolf.DUT_TICKS + 5, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 115 + GroteBozeWolf.DUT_TICKS + 5, () -> {
             helper.assertTrue(w.geschrokken == 1 && !w.dut() && w.houding() == GroteBozeWolf.STAAT, "nobody hit her: she wakes up with a start");
             double voor = w.vads();
             w.krijgSchade(1000, p);
@@ -266,28 +270,30 @@ public class Z9WolfGameTests {
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, 5), false);
         GroteBozeWolf w = zet(sl, c, p);
-        w.maakWakker(p);
-        w.krijgSchade(w.maxVads(), p);
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 10, () -> {
+        helper.runAfterDelay(WARM, () -> {
+            w.maakWakker(p);
+            w.krijgSchade(w.maxVads(), p);
+        });
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 10, () -> {
             w.krijgSchade(w.maxVads(), p);
             helper.assertTrue(w.fase() == 3 && w.kleed() == GroteBozeWolf.LEEG && !w.geplofd(), "blown out: " + w.fase() + " " + w.kleed());
             w.zakdoek(sl);
             helper.assertTrue(w.doelen(Z9BazenRegistry.ZAKDOEK.get()).size() == 1, "a hanky");
         });
         for (int t = 10; t < GroteBozeWolf.ZAKDOEK_TICKS + 30; t += 5) {
-            helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + 10 + t, () -> {
+            helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + 10 + t, () -> {
                 Vec3 z = w.zakdoekPlek();
                 p.snapTo(z.x, z.y, z.z);
                 Spelers.data(p).vads = Spelers.maxVads(p);
             });
         }
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + GroteBozeWolf.ZAKDOEK_TICKS + 45, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + GroteBozeWolf.ZAKDOEK_TICKS + 45, () -> {
             helper.assertTrue(w.gesnoten >= 1 && w.doelen(Z9BazenRegistry.ZAKDOEK.get()).size() <= 1, "TOEOEOET: " + w.gesnoten);
             w.krijgSchade(w.maxVads(), p);
             helper.assertTrue(w.geplofd() && w.houding() == GroteBozeWolf.ZIT && w.kleed() == GroteBozeWolf.SJAAL && w.isAlive(), "cheered up, sitting with his scarf");
             helper.assertTrue(w.doelen(Z9BazenRegistry.ZAKDOEK.get()).isEmpty(), "everything tidied");
         });
-        helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + GroteBozeWolf.ZAKDOEK_TICKS + 100, () -> {
+        helper.runAfterDelay(WARM + GroteBozeWolf.VERKLEED_TICKS + GroteBozeWolf.ZAKDOEK_TICKS + 100, () -> {
             helper.assertFalse(w.isRemoved(), "he stays sitting for a while");
             w.discard();
             chunks(helper, false);
