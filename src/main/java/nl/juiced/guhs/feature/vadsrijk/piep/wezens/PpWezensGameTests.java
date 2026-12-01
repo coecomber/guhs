@@ -292,6 +292,45 @@ public class PpWezensGameTests {
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             l.d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
             helper.assertTrue(PpAlbum.heeft(p, "plonsje"), "petted");
+            // 1.11.6: cooked food and other food of the Vadsrijk; a wrong snack while you should feed it: petted + a line with examples
+            for (var e : nl.juiced.guhs.feature.vadsrijk.ambacht.Eten.ITEM.values()) {
+                helper.assertTrue(PpPlonsje.lekkers(new ItemStack(e.get())), "a cooked dish: " + e.get());
+            }
+            for (String eet : List.of("vr_amb_piepkers", "vr_amb_piepkaasje", "vr_amb_paradijshoning", "kaas_knabbels")) {
+                helper.assertTrue(PpPlonsje.lekkers(new ItemStack(BuiltInRegistries.ITEM.getValue(Guhs.id(eet)))), "eats " + eet);
+            }
+            helper.assertFalse(PpPlonsje.lekkers(new ItemStack(Items.STICK)) || PpPlonsje.lekkers(new ItemStack(BuiltInRegistries.ITEM.getValue(Guhs.id("vr_amb_parelkoi")))),
+                    "no sticks, no friends");
+            nl.juiced.guhs.feature.vadsrijk.npc.Quest q = nl.juiced.guhs.feature.vadsrijk.npc.Quests.van("pp_plonsje2");
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+            helper.assertFalse(PpPlonsje.lustNiet(p), "no quest: no line");
+            nl.juiced.guhs.feature.vadsrijk.npc.Questlog.neemAan(p, q);
+            PpAlbum.reset(p);
+            helper.assertTrue(PpPlonsje.moetVoeren(p), "should feed");
+            PpAlbum.vergeet(p);   // (petted a moment ago)
+            l.d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            helper.assertTrue(PpAlbum.heeft(p, "plonsje") && p.getMainHandItem().getCount() == 1, "petted all the same, the stick stays");
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.npc.Questlog.doelKlaar(p, q, 1) && !nl.juiced.guhs.feature.vadsrijk.npc.Questlog.doelKlaar(p, q, 0),
+                    "the petting counts, not the feeding");
+            helper.assertFalse(PpPlonsje.lustNiet(p), "it already said so");
+            PpPlonsje.vergeet(p);
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            helper.assertFalse(PpPlonsje.lustNiet(p), "an empty hand: only petting");
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+            helper.assertTrue(PpPlonsje.lustNiet(p), "a line with what it likes");
+            JsonObject nlTaal = json("/assets/guhs/lang/nl_nl.json"), enTaal = json("/assets/guhs/lang/en_us.json");
+            for (int i = 1; i <= PpPlonsje.LUST_REGELS; i++) {
+                String k = "vadsrijk.pp_wezens.plonsje.bah." + i;
+                helper.assertTrue(nlTaal.has(k) && enTaal.has(k) && nlTaal.get(k).getAsString().contains("Piepkers"), "line " + k);
+            }
+            helper.assertTrue(q.doelen().get(0).plek().equals("poi:pp_plonsjesrots"), "the tracker: the rock");
+            while (l.d.bezig()) {
+                l.d.tick();
+            }
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BuiltInRegistries.ITEM.getValue(Guhs.id("vr_amb_piepkers"))));
+            l.d.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+            helper.assertTrue(p.getMainHandItem().isEmpty() && nl.juiced.guhs.feature.vadsrijk.npc.Questlog.allesKlaar(p, q), "fed a Piepkers: done");
+            nl.juiced.guhs.feature.vadsrijk.npc.Questlog.wisAlles(p);
             l.d.skipAttackInteraction(p);
             helper.assertTrue(l.toestand == PpPlonsje.DUIK && l.d.verstopt(), "startled: it dives");
             // the unicorn runs away from a startling player, without damage
