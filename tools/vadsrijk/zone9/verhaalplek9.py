@@ -136,6 +136,8 @@ class Wereld:
         hier, op = W.v[i, j, k], W.v[i, np.minimum(j + 1, W.s[1] - 1), k]
         half = L.half[i, j, k]
         self.vrij = (lucht[hier] | half) & lucht[op] & ~nat[hier]   # nothing grows or lies where you stand
+        ding = np.array(["vr_z9_ding_" in x for x in W.pal], bool)   # (figuren's loose models belong to who stands there: Vlechtje's hair)
+        self.vrij |= ding[hier] & lucht[op] & ~nat[hier]
         self.kist = self.vrij & lucht[hier] & ~half & self.ren   # (an empty cell: SchatKistjes puts a chest there)
 
     def naast(self, p, r, dy, masker):

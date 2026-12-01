@@ -32,7 +32,7 @@ public final class Z9VerhaalPlekken {
             Map.entry("npc:z9_leeslamp", new BlockPos(5996, 69, -1004)),
             Map.entry("npc:z9_kolom", new BlockPos(6007, 69, -975)),
             Map.entry("npc:z9_hoofdletter", new BlockPos(6008, 69, -1003)),
-            Map.entry("npc:z9_vlechtje", new BlockPos(5780, 135, -1353)),
+            Map.entry("npc:z9_vlechtje", new BlockPos(5781, 135, -1353)),
             Map.entry("npc:z9_optijd", new BlockPos(5780, 101, -1347)),
             Map.entry("npc:z9_huurder", new BlockPos(5777, 109, -1365)),
             Map.entry("npc:z9_wekker", new BlockPos(5716, 117, -1097)),
