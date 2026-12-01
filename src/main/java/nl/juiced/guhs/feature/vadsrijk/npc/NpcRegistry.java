@@ -80,6 +80,7 @@ public final class NpcRegistry {
             Werver.tick(e.getServer());
             RijdierQuests.tick(e.getServer());
             SchatKistjes.tick(e.getServer());
+            nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.tick(e.getServer());   // 1.11.6: the quest objects
         });
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
             Quests.alle();
@@ -101,6 +102,7 @@ public final class NpcRegistry {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             NpcMarkers.vergeet(e.getEntity().getUUID());
             NpcVolg.vergeet(e.getEntity().getUUID());
+            nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vergeet(e.getEntity().getUUID());
             KamerTips.vergeet(e.getEntity().getUUID());
             Reiskaart.vergeet(e.getEntity().getUUID());
             RijdierQuests.vergeet(e.getEntity().getUUID());
@@ -111,5 +113,6 @@ public final class NpcRegistry {
 
     public static void payloads(PayloadRegistrar registrar) {
         NpcPayloads.register(registrar);
+        nl.juiced.guhs.feature.vadsrijk.vondst.VondstPayloads.register(registrar);
     }
 }

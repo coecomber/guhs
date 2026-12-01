@@ -52609,5 +52609,11 @@
   "vadsrijk.npc.plek.gebied.z7_dempers": "in de zeven stille straten van Vadswatt",
   "vadsrijk.npc.plek.gebied.z7_automaten": "in de zeven stille straten van Vadswatt",
   "vadsrijk.npc.plek.gebied.z7_poetsers": "in stille straten van Vadswatt: De Pijpensteeg, De Glazen Passage, Het Ertsplein en Het Spiraalplein",
-  "vadsrijk.npc.plek.gebied.z7_bezorgers": "in stille straten van Vadswatt: Het Tweelinghof, Het Spoelplein, Het Kraanplein en De Glazen Passage"
+  "vadsrijk.npc.plek.gebied.z7_bezorgers": "in stille straten van Vadswatt: Het Tweelinghof, Het Spoelplein, Het Kraanplein en De Glazen Passage",
+  "vadsrijk.vondst.volgende": "Next: %s",
+  "vadsrijk.vondst.nog": "Left: %s",
+  "vadsrijk.vondst.puzzel": "Search here yourself. No luck? After 5 minutes the arrow points exactly.",
+  "vadsrijk.vondst.rechtsklik": "Right-click: %s",
+  "vadsrijk.vondst.hier": "Here: %s",
+  "vadsrijk.vondst.gevonden": "%s: %s/%s."
 }

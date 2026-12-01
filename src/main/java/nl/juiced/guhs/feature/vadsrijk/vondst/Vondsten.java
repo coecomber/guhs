@@ -1,0 +1,337 @@
+package nl.juiced.guhs.feature.vadsrijk.vondst;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.locale.Language;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
+import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes;
+import nl.juiced.guhs.feature.vadsrijk.npc.NpcHaken;
+import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
+import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek;
+import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
+
+/**
+ * "Vindbaar" (1.11.6, user 2026-12-01): every quest target is something you can SEE, click and follow. A zone registers the spots of
+ * an objective here ({@link #vondst} for "find n" quests, {@link #doelwit} for "do this at n places"); how they look is data
+ * ({@link VondstLook}). Then, for the player's active quests only:
+ * <ul>
+ *   <li>the real object stands there (client-only, so per player) with a soft glow and a floating mark ({@link #sync}, VondstClient);</li>
+ *   <li>a right-click picks it up ({@link #pak}); by itself only for {@code vanzelf} looks or while riding;</li>
+ *   <li>the tracker points at the nearest one you still miss and lists the rest ({@link #volgende}); puzzles: the area, and the exact
+ *   spot after {@link #PUZZEL_HULP} ticks without a find.</li>
+ * </ul>
+ * Progress stays where it was (the zones' own {@code Questlog.map}s), so nothing migrates.
+ */
+public final class Vondsten {
+    /** Objects are sent within this distance (blocks); the client shows the mark within 32 and the glow within 24. */
+    public static final int ZICHT = 72;
+    /** How far you may click (server check). */
+    static final double BEREIK = 7;
+    /** While riding: picked up by itself this close. */
+    static final double RIJDEND = 3;
+    /** A puzzle gives its exact spot after this long without a find (5 min). */
+    public static final int PUZZEL_HULP = 20 * 60 * 5;
+    /** Names shown in the tracker's "still to find" line. */
+    static final int NOG_MAX = 4;
+
+    /** What happens when a spot is picked up (the zone's own {@code vind}). */
+    @FunctionalInterface
+    public interface Vind {
+        void vind(ServerPlayer p, ServerLevel sl, String id, BlockPos b);
+    }
+
+    /** The targets of one objective: which are still missing for this player, and what a click does (null = the thing there is clicked itself). */
+    public record Soort(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist, @Nullable Vind vind) {
+    }
+
+    private static final Map<String, Soort> SOORTEN = new ConcurrentHashMap<>();
+    /** Player -> objective -> game time of the last find (or of the first time the tracker asked). */
+    private static final Map<UUID, Map<String, Long>> LAATST = new ConcurrentHashMap<>();
+    private static final Map<UUID, CompoundTag> VERSTUURD = new ConcurrentHashMap<>();
+
+    private Vondsten() {
+    }
+
+    // ---- registration ----------------------------------------------------------------------------------------------------------------
+
+    /** A "find n" objective "teller:&lt;teller&gt;": its spots (id -> pos); found ones are in {@code Questlog.map(p, teller)}. */
+    public static void vondst(String teller, Map<String, BlockPos> plekken, Vind vind) {
+        vondst("teller:" + teller, teller, plekken, vind);
+    }
+
+    /** The same for a counter with another objective name (zone 1: objective "knuffel", map "knuffels"). */
+    public static void vondst(String doel, String map, Map<String, BlockPos> plekken, Vind vind) {
+        SOORTEN.put(doel, new Soort(doel, p -> over(p, map, plekken), vind));
+    }
+
+    /** Another objective with several places (meld "z8:katrol"): the places this player still has to do, in any order. */
+    public static void doelwit(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist) {
+        SOORTEN.put(doel, new Soort(doel, mist, null));
+    }
+
+    private static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
+        CompoundTag g = Questlog.map(p, map);
+        Map<String, BlockPos> m = new LinkedHashMap<>();
+        plekken.forEach((id, b) -> {
+            if (!g.getBooleanOr(id, false)) {
+                m.put(id, b);
+            }
+        });
+        return m;
+    }
+
+    /** For the zones' own finders: true = this counter is clicked now, so no glitter and no finding by itself. */
+    public static boolean neemtOver(String teller) {
+        Soort s = SOORTEN.get("teller:" + teller);
+        VondstLook l = VondstLook.van("teller:" + teller);
+        return s != null && s.vind() != null && l != null && !l.vanzelf();
+    }
+
+    /** What this player still has to find / do for an objective (its registered spots, else its one place); empty = unknown. */
+    public static Map<String, BlockPos> mist(ServerPlayer p, Quest.Doel d) {
+        Soort s = SOORTEN.get(d.doel());
+        if (s != null) {
+            return s.mist().apply(p);
+        }
+        if (VondstLook.van(d.doel()) != null && d.plek() != null && !d.plek().isEmpty()) {
+            BlockPos b = gebied(p, d);
+            return b == null ? Map.of() : Map.of("plek", b);
+        }
+        return Map.of();
+    }
+
+    @Nullable
+    private static BlockPos gebied(ServerPlayer p, Quest.Doel d) {
+        return d.plek() == null || d.plek().isEmpty() ? null : QuestPlek.pos(p.level() instanceof ServerLevel sl ? sl : null, d.plek());
+    }
+
+    private static Component gebiedNaam(Quest.Doel d) {
+        return Component.translatable(d.plek() == null || d.plek().isEmpty() ? "vadsrijk.npc.plek.overal" : QuestPlek.tekstKey(d.plek()));
+    }
+
+    // ---- the tracker -----------------------------------------------------------------------------------------------------------------
+
+    /** What the tracker shows for an objective with spots: where, "still to do: ..." and the spot. */
+    public record Volgende(Component waar, @Nullable Component nog, BlockPos pos) {
+    }
+
+    /** Null = this objective has no spots here: the tracker does what it always did. */
+    @Nullable
+    public static Volgende volgende(ServerPlayer p, Quest.Doel d) {
+        Soort s = SOORTEN.get(d.doel());
+        Map<String, BlockPos> mist = s == null ? Map.of() : s.mist().apply(p);
+        if (mist.isEmpty()) {
+            return null;
+        }
+        VondstLook look = VondstLook.van(d.doel());
+        boolean puzzel = look != null && look.puzzel();
+        if (puzzel && !hulp(p, d.doel())) {
+            BlockPos g = gebied(p, d);
+            return g == null ? null : new Volgende(gebiedNaam(d), Component.translatable("vadsrijk.vondst.puzzel"), g);
+        }
+        List<Map.Entry<String, BlockPos>> l = new ArrayList<>(mist.entrySet());
+        l.sort(Comparator.comparingDouble(e -> e.getValue().distToCenterSqr(p.position())));
+        Component waar = Component.translatable("vadsrijk.vondst.volgende", plekNaam(d, l.get(0).getKey()));
+        return new Volgende(waar, puzzel ? null : nog(d, l.subList(1, l.size())), l.get(0).getValue());
+    }
+
+    /** "Still: A, B (2x), C +2", each name once; null = nothing left. */
+    @Nullable
+    private static Component nog(Quest.Doel d, List<Map.Entry<String, BlockPos>> l) {
+        Map<Component, Integer> namen = new LinkedHashMap<>();
+        l.forEach(e -> namen.merge(plekNaam(d, e.getKey()), 1, Integer::sum));
+        if (namen.isEmpty()) {
+            return null;
+        }
+        MutableComponent uit = Component.empty();
+        int i = 0, rest = 0;
+        for (Map.Entry<Component, Integer> e : namen.entrySet()) {
+            if (i >= NOG_MAX) {
+                rest += e.getValue();
+                continue;
+            }
+            uit.append(i++ > 0 ? ", " : "").append(e.getKey());
+            if (e.getValue() > 1) {
+                uit.append(" (" + e.getValue() + "x)");
+            }
+        }
+        if (rest > 0) {
+            uit.append(" +" + rest);
+        }
+        return Component.translatable("vadsrijk.vondst.nog", uit);
+    }
+
+    /** The place name of one spot; without its own name: the objective's area. */
+    static Component plekNaam(Quest.Doel d, String id) {
+        String k = VondstLook.plekKey(d.doel(), id);
+        return Language.getInstance().has(k) ? Component.translatable(k) : gebiedNaam(d);
+    }
+
+    /** Has this player looked long enough for the exact spot of a puzzle? */
+    static boolean hulp(ServerPlayer p, String doel) {
+        long nu = p.level().getGameTime();
+        long sinds = LAATST.computeIfAbsent(p.getUUID(), u -> new ConcurrentHashMap<>()).computeIfAbsent(doel, k -> nu);
+        return nu - sinds >= PUZZEL_HULP;
+    }
+
+    // ---- the tick: objects to the client, riders -------------------------------------------------------------------------------------
+
+    public static void tick(MinecraftServer server) {
+        if (server.getTickCount() % 10 != 3) {
+            return;
+        }
+        ServerLevel sl = Vadsrijk.level(server);
+        if (sl == null) {
+            return;
+        }
+        for (ServerPlayer p : sl.players()) {
+            if (p.isSpectator() || RijkScenes.bezig(p)) {
+                continue;
+            }
+            sync(p, sl, false);
+            if (p.isPassenger()) {
+                rijdend(p, sl);
+            }
+        }
+    }
+
+    @FunctionalInterface
+    private interface Bezoek {
+        void bezoek(Quest q, Quest.Doel d, VondstLook look, String id, BlockPos pos);
+    }
+
+    /** Every (quest, objective, spot) this player can do now. */
+    private static void elk(ServerPlayer p, Bezoek b) {
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                Quest.Doel d = q.doelen().get(i);
+                VondstLook look = VondstLook.van(d.doel());
+                if (look != null && !Questlog.doelKlaar(p, q, i)) {
+                    mist(p, d).forEach((id, pos) -> b.bezoek(q, d, look, id, pos));
+                }
+            }
+        }
+    }
+
+    static void sync(ServerPlayer p, ServerLevel sl, boolean altijd) {
+        ListTag l = new ListTag();
+        elk(p, (q, d, look, id, pos) -> {
+            if (pos.distToCenterSqr(p.position()) > ZICHT * ZICHT) {
+                return;
+            }
+            CompoundTag t = new CompoundTag();
+            Soort s = SOORTEN.get(d.doel());
+            t.putString("doel", d.doel());
+            t.putString("id", id);
+            t.putBoolean("klik", s != null && s.vind() != null && !look.vanzelf());
+            Vec3 v = plaats(sl, look, id, pos);
+            t.putDouble("x", v.x);
+            t.putDouble("y", v.y);
+            t.putDouble("z", v.z);
+            look.schrijf(t, id);
+            l.add(t);
+        });
+        CompoundTag c = new CompoundTag();
+        c.put("l", l);
+        CompoundTag vorige = VERSTUURD.get(p.getUUID());
+        if (altijd || (vorige == null ? !l.isEmpty() : !vorige.equals(c))) {
+            VERSTUURD.put(p.getUUID(), c);
+            VondstPayloads.stuur(p, c);
+        }
+    }
+
+    /** Where the object stands (before its own dx/hoog/dz): on the floor of its column, or exactly at the spot. */
+    static Vec3 plaats(ServerLevel sl, VondstLook look, String id, BlockPos pos) {
+        double y = look.opGrond(id) && sl.isLoaded(pos) ? Npcs.vloer(sl, pos) : pos.getY();
+        return new Vec3(pos.getX() + 0.5, y, pos.getZ() + 0.5);
+    }
+
+    private static void rijdend(ServerPlayer p, ServerLevel sl) {
+        List<Runnable> doe = new ArrayList<>();
+        elk(p, (q, d, look, id, pos) -> {
+            Soort s = SOORTEN.get(d.doel());
+            if (s != null && s.vind() != null && !look.vanzelf() && NpcHaken.bij(p, pos, RIJDEND, 4)) {
+                doe.add(() -> vind(p, sl, q, d, s, id, pos));
+            }
+        });
+        if (!doe.isEmpty()) {
+            doe.get(0).run();   // (one a round: a find may open its own little scene)
+        }
+    }
+
+    // ---- picking up ------------------------------------------------------------------------------------------------------------------
+
+    /** The client clicked an object. True when it was picked up. */
+    public static boolean pak(ServerPlayer p, String doel, String id) {
+        if (!(p.level() instanceof ServerLevel sl) || p.isSpectator() || RijkScenes.bezig(p)) {
+            return false;
+        }
+        Soort s = SOORTEN.get(doel);
+        VondstLook look = VondstLook.van(doel);
+        if (s == null || s.vind() == null || look == null || look.vanzelf()) {
+            return false;
+        }
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                Quest.Doel d = q.doelen().get(i);
+                BlockPos b = d.doel().equals(doel) && !Questlog.doelKlaar(p, q, i) ? s.mist().apply(p).get(id) : null;
+                if (b != null && p.getEyePosition().distanceToSqr(plaats(sl, look, id, b)) <= BEREIK * BEREIK) {
+                    vind(p, sl, q, d, s, id, b);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void vind(ServerPlayer p, ServerLevel sl, Quest q, Quest.Doel d, Soort s, String id, BlockPos b) {
+        s.vind().vind(p, sl, id, b);
+        gevonden(p, q, d);
+        sync(p, sl, true);
+    }
+
+    /** Something of this objective was found: the puzzle clock starts again, and what is left comes on screen. */
+    public static void gevonden(ServerPlayer p, Quest q, Quest.Doel d) {
+        LAATST.computeIfAbsent(p.getUUID(), u -> new ConcurrentHashMap<>()).put(d.doel(), p.level().getGameTime());
+        int i = q.doelen().indexOf(d), n = i < 0 ? 0 : Questlog.waarde(p, q, i);
+        VondstLook look = VondstLook.van(d.doel());
+        MutableComponent t = Component.translatable("vadsrijk.vondst.gevonden", Component.translatable(q.titelKey()), n, d.n());
+        Component nog = n >= d.n() || look != null && look.puzzel() ? null : nog(d, new ArrayList<>(mist(p, d).entrySet()));
+        if (nog != null) {
+            t.append(" ").append(nog);
+        }
+        p.sendOverlayMessage(t.withStyle(ChatFormatting.LIGHT_PURPLE));
+    }
+
+    /** Logged out: forget. */
+    public static void vergeet(UUID id) {
+        LAATST.remove(id);
+        VERSTUURD.remove(id);
+    }
+
+    /** (tests) every registered objective. */
+    public static Map<String, Soort> alle() {
+        return Map.copyOf(SOORTEN);
+    }
+}
