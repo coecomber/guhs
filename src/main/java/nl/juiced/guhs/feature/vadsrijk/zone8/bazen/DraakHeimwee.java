@@ -162,6 +162,7 @@ public class DraakHeimwee extends Z8Baas {
         ruim(Z8BazenRegistry.SCHAAP.get());
         volgt.clear();
         getallen++;
+        ontwaak();
         telT = 0;
         entityData.set(TELT, true);
         getNavigation().stop();

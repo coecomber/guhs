@@ -146,6 +146,7 @@ public class Deurwachters extends Z8KerkerBaas {
         ruim(Z8KerkerRegistry.DUWPLEK.get());
         duw.clear();
         deurT = 0;
+        ontwaak();
         entityData.set(DEUR, true);
         getNavigation().stop();
         Vec3 m = zMidden().add(0, 0, Math.min(8, zStraal() - 5));

@@ -238,6 +238,11 @@ public abstract class Z8Baas extends Z3Baas {
         super.remove(reason);
     }
 
+    /** A mechanic starts: a stun from the one before does not hold it up. */
+    protected void ontwaak() {
+        nl.juiced.guhs.feature.vadsrijk.kern.Statussen.wis(this, nl.juiced.guhs.feature.vadsrijk.kern.Status.VERDOOFD);
+    }
+
     // ---- places relative to the boss ---------------------------------------------------------------------------------------------------
 
     public Vec3 voor() {

@@ -68,6 +68,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone7.wezens.Z7Vfx;
 public class RoestigeReus extends Z8Baas {
     public static final int SLAAPT = 0, STAAT = 1, BUIGT = 2, LIGT = 3, ZIT = 4;
     public static final int BUIG_TICKS = 180, LIG_TICKS = 190, KANSEN = 4, KAN_TERUG = 160, ZIT_WAKKER = 40;
+    private static final String NA_REUS = "vadsrijk.z8verhaal.na.reus";
     private static final EntityDataAccessor<Integer> HOUDING = SynchedEntityData.defineId(RoestigeReus.class, EntityDataSerializers.INT);
     /** Bit per greased joint: 0/1 knees l/r, 2/3 shoulders l/r, 4/5/6 neck l/r/back (the client shows the greased screw). */
     private static final EntityDataAccessor<Integer> GESMEERD = SynchedEntityData.defineId(RoestigeReus.class, EntityDataSerializers.INT);
@@ -223,7 +224,7 @@ public class RoestigeReus extends Z8Baas {
             Vec3 knie = plek(1.5, 1.95, 1.7);
             if (Z8Zit.zit(sl, p, knie, yBodyRot, plek(1.6, 0.1, 4.2), this) != null) {
                 p.sendSystemMessage(Component.translatable(titelKey()).withStyle(ChatFormatting.GOLD).append(": ")
-                        .append(Component.translatable(key("reus.knie." + (1 + getRandom().nextInt(3)))).withStyle(ChatFormatting.WHITE)));
+                        .append(Component.translatable(knieZin()).withStyle(ChatFormatting.WHITE)));
             }
             return InteractionResult.SUCCESS_SERVER;
         }
@@ -258,6 +259,18 @@ public class RoestigeReus extends Z8Baas {
         sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState()), getX(), getY() + 8, getZ(), 160, 2.5, 4, 2.5, 0.1);
         zetKannen(sl);
         zetPunten(sl);
+    }
+
+    /** The story's line for the cheered-up Reus (slice verhaal; he has no npc of his own), or null in a build without it. */
+    @Nullable
+    private static String verhaalZin() {
+        return net.minecraft.locale.Language.getInstance().has(NA_REUS) ? NA_REUS : null;
+    }
+
+    /** What he whispers to who sits on his knee. */
+    private String knieZin() {
+        int i = getRandom().nextInt(4);
+        return i == 3 && verhaalZin() != null ? NA_REUS : key("reus.knie." + (1 + i % 3));
     }
 
     // ---- the joints -------------------------------------------------------------------------------------------------------------------
@@ -766,6 +779,11 @@ public class RoestigeReus extends Z8Baas {
         nl.juiced.guhs.feature.vadsrijk.bazen.BazenRegistry.later(sl.getServer(), 60, () -> {
             if (!isRemoved()) {
                 praat("reus.zitten.2");
+            }
+        });
+        nl.juiced.guhs.feature.vadsrijk.bazen.BazenRegistry.later(sl.getServer(), 160, () -> {
+            if (!isRemoved() && verhaalZin() != null) {
+                spreek(NA_REUS);
             }
         });
     }

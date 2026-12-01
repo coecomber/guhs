@@ -231,6 +231,7 @@ public class LegeHarnas extends Z8KerkerBaas {
         ruim(Z8KerkerRegistry.KUSSEN.get());
         stoelen.clear();
         zitT = 0;
+        ontwaak();
         hoek = getRandom().nextDouble() * Math.PI * 2;
         entityData.set(UITEEN, true);
         getNavigation().stop();
