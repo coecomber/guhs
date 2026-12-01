@@ -52615,5 +52615,8 @@
   "vadsrijk.vondst.puzzel": "Search here yourself. No luck? After 5 minutes the arrow points exactly.",
   "vadsrijk.vondst.rechtsklik": "Right-click: %s",
   "vadsrijk.vondst.hier": "Here: %s",
-  "vadsrijk.vondst.gevonden": "%s: %s/%s."
+  "vadsrijk.vondst.gevonden": "%s: %s/%s.",
+  "vadsrijk.vondst.wezen.bij": "at the nearest %s, %s",
+  "vadsrijk.vondst.wezen.vlakbij": "close by: %s",
+  "vadsrijk.vondst.wezen.elite": "at the nearest %s, %s (look for one with Elite in front of its name)"
 }

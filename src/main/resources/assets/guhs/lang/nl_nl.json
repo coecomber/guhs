@@ -52615,5 +52615,8 @@
   "vadsrijk.vondst.puzzel": "Zoek hier zelf. Lukt het niet? Na 5 minuten wijst de pijl precies.",
   "vadsrijk.vondst.rechtsklik": "Rechtsklik: %s",
   "vadsrijk.vondst.hier": "Hier: %s",
-  "vadsrijk.vondst.gevonden": "%s: %s/%s."
+  "vadsrijk.vondst.gevonden": "%s: %s/%s.",
+  "vadsrijk.vondst.wezen.bij": "bij een %s %s",
+  "vadsrijk.vondst.wezen.vlakbij": "vlakbij: %s",
+  "vadsrijk.vondst.wezen.elite": "bij een %s %s (zoek er een met Elite voor zijn naam)"
 }

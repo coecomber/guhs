@@ -101,6 +101,11 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         return reis(p, doel(p, q, 0, Component.translatable(q.titelKey()), aanbevolen(p, q)));
     }
 
+    /** 1.11.6 (the "what is still vague" check): the step of objective i, without the travel routes. */
+    public static QuestStap van(ServerPlayer p, Quest q, int i) {
+        return doel(p, q, i, Component.translatable(q.titelKey()), null);
+    }
+
     /** V-INT: may swap an objective's explicit target for this player (add-only), e.g. the next refugee without soup (z6_s15). */
     public static final java.util.List<java.util.function.BiFunction<ServerPlayer, String, String>> PLEK_KIEZER =
             new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -115,6 +120,9 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         BlockPos pos;
         // 1.11.6: an objective with several spots: the nearest one you still miss, and which are left
         nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.Volgende vv = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.volgende(p, d);
+        if (vv == null) {   // ... and creatures: the nearest living one, else the nearest place where they spawn
+            vv = nl.juiced.guhs.feature.vadsrijk.vondst.VondstWezens.volgende(p, q, i);
+        }
         if (vv != null) {
             return new QuestStap(q.id(), q.hoofd(), titel, wat, vv.waar(), vv.pos(), vv.nog() != null ? vv.nog() : extra);
         }
