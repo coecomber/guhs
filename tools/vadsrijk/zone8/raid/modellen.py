@@ -5,7 +5,7 @@ The sources live outside the repository, so the results are kept here in modelle
 tools/features/vadsrijk_z8raid.py puts them into the assets and adds the animations. Only run this again to change a model:
     python tools/vadsrijk/zone8/raid/modellen.py [naam ...]
 
-Approved: Brie A (masked and unmasked; here with an own bone for the tail), Sergeant Streng B, Ridderpaard A, the Piekenier, the three
+Approved: Brie A (masked and unmasked; here with an own bone for the tail), Sergeant Streng B, the Piekenier, the three
 leaders and the swan. New (drawn here, same kit): De Grote Stempel, the knights of the row, the wheel, the cannon, the lever, the
 runner, and the scenery that runs past.
 """
@@ -69,12 +69,6 @@ def brie():
 
 def streng():
     schrijf(GB.streng_b(), "streng")
-
-
-def paard():
-    import g_rij
-    r = g_rij.ridderpaard_a() if hasattr(g_rij, "ridderpaard_a") else g_rij.paard_a()
-    schrijf(r[0] if isinstance(r, tuple) else r, "paard")
 
 
 def knecht():
@@ -364,7 +358,7 @@ def decor():
     schrijf(m)
 
 
-ALLES = dict(brie_masker=brie_masker, brie=brie, streng=streng, paard=paard, knecht=knecht, loper=loper, stempel=stempel, ridders=ridders, wiel=wiel,
+ALLES = dict(brie_masker=brie_masker, brie=brie, streng=streng, knecht=knecht, loper=loper, stempel=stempel, ridders=ridders, wiel=wiel,
              kanon=kanon, hendel=hendel, sprong=sprong, decor=decor)
 
 if __name__ == "__main__":

@@ -67,7 +67,9 @@ public final class Z8RaidRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<RaidDoel>> KANON = type("vr_z8raid_kanon", RaidDoel::new, 1.8f, 1.8f, 1f);
     public static final DeferredHolder<EntityType<?>, EntityType<RaidDoel>> RIDDER = type("vr_z8raid_ridder", RaidDoel::new, 1.2f, 1.9f, 1.3f);
     public static final DeferredHolder<EntityType<?>, EntityType<RaidDoel>> SPRONG = type("vr_z8raid_sprong", RaidDoel::new, 1.6f, 3f, 2f);
-    public static final DeferredHolder<EntityType<?>, EntityType<Raidpaard>> PAARD = los("vr_z8raid_paard", Raidpaard::new, 1.5f, 1.9f, 1);
+    public static final DeferredHolder<EntityType<?>, EntityType<Raidpaard>> PAARD = ENTITIES.register("vr_z8raid_paard",
+            () -> EntityType.Builder.<Raidpaard>of(Raidpaard::new, MobCategory.MISC).sized(1.4f, 2.4f).eyeHeight(1.9f).noSummon().fireImmune().clientTrackingRange(10)
+                    .updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_z8raid_paard"))));
     public static final DeferredHolder<EntityType<?>, EntityType<RaidDecor>> DECOR = los("vr_z8raid_decor", RaidDecor::new, 2f, 3f, 200);
 
     private Z8RaidRegistry() {
@@ -104,6 +106,7 @@ public final class Z8RaidRegistry {
     }
 
     private static void attributen(EntityAttributeCreationEvent e) {
+        e.put(PAARD.get(), nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity.attributen().build());
         e.put(STEMPEL.get(), VadsrijkMob.basisAttributen().add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 64)
                 .add(Attributes.MOVEMENT_SPEED, 0).add(Attributes.STEP_HEIGHT, 1.2).build());
         for (var t : List.of(STRENG, BRIE)) {

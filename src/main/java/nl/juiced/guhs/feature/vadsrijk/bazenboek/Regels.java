@@ -47,12 +47,14 @@ final class Regels {
         // z8: De Rijdende Burcht (its phases' bosses), only in a raid group, after the Round Table (z8_hq05): no level asked
         for (String r : new String[] {"z8raid_stempel", "z8raid_streng", "z8raid_brie"}) {
             Bazenboek.REGELS.put(r, Regels::z8raid);
+            // (their names and the raid's own name give the reveal away: no row before main step 4)
+            Bazenboek.PAS_NA.put(r, p -> Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids.VLAG_ONTHULD));
         }
     }
 
     static Toegang z8raid(ServerPlayer p) {
         return nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
-                : Toegang.nee(Component.translatable("vadsrijk.z8raid.toegang.dicht"));
+                : Toegang.nee(Component.translatable(nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.dichtTekst(p)));
     }
 
     static Toegang boormeester(ServerPlayer p) {

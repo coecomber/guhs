@@ -98,6 +98,10 @@ public final class RaidRit {
             return;
         }
         double grond = lijn.get(0).y;
+        e.zetUiterlijk(nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.Z8Rijdieren.paardLook(p));
+        if (p.getVehicle() instanceof nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity oud && oud.eigenaar() != null) {
+            nl.juiced.guhs.feature.vadsrijk.economie.Rijdieren.poef(oud);   // (his own mount hops home)
+        }
         e.snapTo(b.x, grond, b.z, 90, 0);
         e.grond = grond;
         e.rit = r;
@@ -110,6 +114,9 @@ public final class RaidRit {
     /** Off the horse; the horse is gone. */
     public static void stop(ServerPlayer p) {
         Rit r = RITTEN.remove(p.getUUID());
+        if (p.getVehicle() instanceof Raidpaard e) {
+            e.uit = true;
+        }
         if (p.getVehicle() instanceof Raidpaard) {
             p.stopRiding();
         }

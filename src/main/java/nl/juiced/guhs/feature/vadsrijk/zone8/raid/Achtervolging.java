@@ -40,6 +40,8 @@ final class Achtervolging extends RaidDeel {
     private final Map<UUID, Integer> teVoet = new HashMap<>();
     private final Set<UUID> gesprongen = new HashSet<>(), onderweg = new HashSet<>();
     private int af, nodig, kanonCd, sprongT = -1;
+    /** Seconds to the field for this group (longer for who is far below the raid's level). */
+    int tijd = 330;
     double afstand;
     /** Gametests. */
     int botsingen, inslagen;
@@ -77,6 +79,11 @@ final class Achtervolging extends RaidDeel {
         botsRust.clear();
         teVoet.clear();
         nodig = Z8Schaal.wielen(n());
+        List<Integer> levels = new ArrayList<>();
+        for (ServerPlayer p : Z8Raid.leden(sl)) {
+            levels.add(nl.juiced.guhs.feature.vadsrijk.kern.Spelers.level(p));
+        }
+        tijd = Z8Schaal.tijd(n(), levels);
         // solo first the south side, then the north side; a group gets both sides at once
         int[] volg = n() == 1 ? new int[] {6, 5, 2, 1, 7, 4, 3, 0} : new int[] {6, 1, 5, 2, 7, 0, 4, 3};
         for (int i = 0; i < nodig; i++) {
@@ -205,7 +212,7 @@ final class Achtervolging extends RaidDeel {
             springTick(sl, l);
             return;
         }
-        afstand += (1.0 - 0.05 * af) / (Z8Schaal.tijd(n()) * 20.0);
+        afstand += (1.0 - 0.05 * af) / (tijd * 20.0);
         if (afstand >= 1) {
             zeg(sl, "brie", "vadsrijk.z8raid.achtervolging.telaat");
             zeg(sl, "bram", "vadsrijk.z8raid.achtervolging.bram");

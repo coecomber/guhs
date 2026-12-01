@@ -108,6 +108,8 @@ public final class Bazenboek {
 
     /** Boss id -> its own access rule (null answer = no objection: then the arena / dungeon / default rule). */
     public static final Map<String, Function<ServerPlayer, Toegang>> REGELS = new java.util.concurrent.ConcurrentHashMap<>();
+    /** z8: boss id -> may this player already see its row (its name would give the story away)? Beaten once = always. */
+    public static final Map<String, java.util.function.Predicate<ServerPlayer>> PAS_NA = new java.util.concurrent.ConcurrentHashMap<>();
     private static final Map<String, Baas> BAZEN = new LinkedHashMap<>();
     private static final Map<String, String> PER_TYPE = new java.util.HashMap<>();
     private static boolean klaar;
@@ -404,12 +406,18 @@ public final class Bazenboek {
         }
         for (Baas b : alle()) {
             ListTag bl = per.get(b.zone);
-            if (bl != null) {
+            if (bl != null && toont(p, b)) {
                 bl.add(baas(p, b));
             }
         }
         t.put("zones", zl);
         return t;
+    }
+
+    /** z8: is this boss no secret (any more) for this player? */
+    public static boolean toont(ServerPlayer p, Baas b) {
+        var r = PAS_NA.get(b.id);
+        return r == null || r.test(p) || verslagen(p, b);
     }
 
     static CompoundTag baas(ServerPlayer p, Baas b) {

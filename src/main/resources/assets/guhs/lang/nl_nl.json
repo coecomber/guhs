@@ -52650,7 +52650,7 @@
   "vadsrijk.voltooiing.zone.zone8_niemandsland": "Niemandsland bij Het Ridderrijk",
   "vadsrijk.z8raid.toegang.dicht": "De burcht staat nog op de handrem. Eerst de Ronde Tafel, dan de raid.",
   "vadsrijk.z8spelen.bezig": "Je zit midden in een spel. Eerst even uitspelen!",
-  "vadsrijk.uhud.deel.z8raid": "Raid De Rijdende Burcht",
+  "vadsrijk.uhud.deel.z8raid": "Raid van Het Ridderrijk",
   "vadsrijk.voltooiing.nerd_later": "De titel Nerd is even opgeborgen: hij is voor wie straks het hele vasteland af heeft, tot en met de Keizerzone. Tot dan heeft niemand hem. Je boekpagina's blijven gewoon van jou.",
   "block.guhs.vr_z8_wapenvaandel": "Wapenvaandel",
   "vadsrijk.kleding.ding.kaap.wapen": "Wapenmantel",
@@ -55510,7 +55510,7 @@
   "vadsrijk.z8raid.start.tel": "Blijf op het hoefijzer staan... (%s op het hoefijzer)",
   "vadsrijk.z8raid.start.bouwt": "De burcht wordt nog even van stal gehaald. Een paar tellen geduld.",
   "vadsrijk.z8raid.open": "De raid De Rijdende Burcht is voor je open (aanbevolen lv 80, 1-10 spelers). Ga naar De Opstelplaats bij de Dassenburcht.",
-  "vadsrijk.z8raid.party.niet_open": "Niet iedereen in je party heeft De Rijdende Burcht al open (eerst de Ronde Tafel).",
+  "vadsrijk.z8raid.party.niet_open": "Niet iedereen in je party heeft deze raid al open (eerst het verhaal van Het Ridderrijk).",
   "vadsrijk.z8raid.rij.erin": "De burcht is onderweg met een andere groep. Jullie staan in de rij: plek %s. Na u, hoor.",
   "vadsrijk.z8raid.rij.beurt": "Jullie zijn aan de beurt! Kom binnen een minuut naar De Opstelplaats.",
   "vadsrijk.z8raid.wacht.vrij": "De burcht staat klaar: ga met 1-10 spelers 3 tellen op het hoefijzer staan.",
@@ -55679,7 +55679,7 @@
   "vadsrijk.z8raid.hud.weg": "weg",
   "vadsrijk.z8raid.hud.flauw": "flauw",
   "vadsrijk.z8raid.hud.buiten": "buiten",
-  "vadsrijk.z8raid.hud.voorbeeld": "Raidframes (De Rijdende Burcht)",
+  "vadsrijk.z8raid.hud.voorbeeld": "Raidframes (Het Ridderrijk)",
   "vadsrijk.z8raid.hud.wielen": "Wielen eraf %s%%",
   "vadsrijk.z8raid.hud.veld": "Weg naar het veld %s%%",
   "vadsrijk.z8raid.hud.springen": "Spring aan boord!",
@@ -55791,5 +55791,6 @@
   "vadsrijk.loot.z8raid_medaille.flavour.0": "\"Voor wie deze vindt. Zelfgemaakt. Sorry.\"",
   "vadsrijk.bazen.effect.z8raid_medaille": "Guhddelijke ketting uit De Rijdende Burcht",
   "item.guhs.vr_z8raid_stempelreplica": "Stempelreplica (gildetrofee)",
-  "item.guhs.vr_z8raid_keizersring": "Keizersring van de Lange Vinger"
+  "item.guhs.vr_z8raid_keizersring": "Keizersring van de Lange Vinger",
+  "vadsrijk.z8raid.toegang.nog": "Een hoefijzer van ijzer, netjes in het gras. Hier gebeurt nog niets. (Eerst het verhaal van Het Ridderrijk.)"
 }
