@@ -96,7 +96,7 @@ public class Z9WereldGameTests {
         helper.assertTrue(letters >= LETTERS && letters < LETTERS + 600, "letter blocks (with the thumb print and the dry ink): " + letters);
         helper.assertTrue(decor == 26, "decor and board blocks: " + decor);
         Map<String, BlockPos> wat = Map.of("papiergras", new BlockPos(5850, 0, -1290), "vr_z9_lint", new BlockPos(5957, 0, -1400), "terracotta", new BlockPos(5645, 0, -1300),
-                "inktletter", new BlockPos(5765, 0, -1445), "gold", new BlockPos(5690, 0, -1420), "resin", new BlockPos(6167, 0, -1385), "cherry", new BlockPos(5940, 0, -1320));
+                "inktletter", new BlockPos(5896, 0, -1432), "gold", new BlockPos(5690, 0, -1420), "resin", new BlockPos(6167, 0, -1385), "cherry", new BlockPos(5940, 0, -1320));
         int cx = 22100;
         for (Map.Entry<String, BlockPos> e : wat.entrySet()) {
             BlockPos h = zet(sl, e.getValue(), cx, 21000);
