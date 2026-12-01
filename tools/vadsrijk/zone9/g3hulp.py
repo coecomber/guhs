@@ -91,8 +91,9 @@ def decor(V, nn, r, delen, bord, yaw=180):
 def opruimen(V, r, y1=Y - 2, y2=Y + 60, maxn=60):
     """Loose bits of leaves that hang free."""
     from scipy import ndimage
-    b = V.box(-r, y1, -r, r, y2, r)
+    b = V.box(-r - 6, y1, -r - 6, r + 6, y2, r + 6)
     vv = V.v[b[0]]
+    vv[(np.hypot(b[1] + .5, b[3] + .5) > r + 1) & np.isin(vv, [i for i, s in enumerate(V.pal) if 'leaves' in s])] = 0
     lb, n = ndimage.label(vv != 0, np.ones((3, 3, 3), bool))
     tel = np.bincount(lb.ravel())
     vast = np.unique(lb[:, 0, :])
@@ -326,6 +327,7 @@ def keur(mod, W, start, log=print):
     import keuring
     mx, my, mz = mod.MIDDEN
     s = [(p[0] + mx, p[1] - Y + my, p[2] + mz) for p in start]
+    keuring.STEUN_ONDER = tuple(t for t in keuring.STEUN_ONDER if t not in ('red_mushroom', 'brown_mushroom')) + ('red_mushroom[', 'brown_mushroom[')
     R = keuring.keur(W, s, log=log)
     log("springen binnen het bereikte gebied:", R["springen"])
     keuring.water_open(W, log=log)
@@ -336,6 +338,8 @@ def keur(mod, W, start, log=print):
     d = np.hypot(q[:, 0] + W.o[0] + .5 - mx - .5, q[:, 2] + W.o[2] + .5 - mz - .5)
     log("doos lokaal x %d..%d z %d..%d y %d..%d, verste blok %.1f van het midden (STRAAL %d)" % (
         lo[0] + W.o[0] - mx, hi[0] + W.o[0] - mx, lo[2] + W.o[2] - mz, hi[2] + W.o[2] - mz, lo[1] + W.o[1] - my, hi[1] + W.o[1] - my, d.max(), mod.STRAAL))
+    v = q[np.argmax(d)] + W.o
+    log('verste blok lokaal', v[0] - mx, v[1] - my, v[2] - mz, W.get(*v))
     onb = A.Omzet(W)
     fout = onb.B.controleer(onb.pal)
     log("onbekende blokken:", fout)
