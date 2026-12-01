@@ -60,8 +60,8 @@ import nl.juiced.guhs.gametest.GuhTest;
  */
 public class Z9ContractGameTests {
     private static final String B = "z9_contract";
-    /** Still to come for zone 9: boek, ftb (verhaal), loot, bazen (wezens), biomen (wereld). Whoever delivers it takes its name off. */
-    public static final Set<String> WACHT = Set.of("boek", "ftb", "loot", "biomen", "bazen");
+    /** Still to come for zone 9: boek, ftb (verhaal), biomen (wereld). Whoever delivers it takes its name off. */
+    public static final Set<String> WACHT = Set.of("boek", "ftb", "biomen");
 
     private static void poort(int open) {
         ZonePoortConfig.TEST = open;
