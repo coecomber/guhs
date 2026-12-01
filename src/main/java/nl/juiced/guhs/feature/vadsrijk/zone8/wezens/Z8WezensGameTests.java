@@ -426,6 +426,7 @@ public class Z8WezensGameTests {
             model(fout, "wezens/" + s + "_blij", "wezens/" + s, acties, 100);
             if (Set.of("piekenier", "schilddrager", "plopschutter", "trommelaar").contains(s)) {
                 geenRoze(fout, s);
+                geenRoze(fout, s + "_blij");
             }
             er(fout, "textures/vadsrijk/zone8/wezens/" + s + "_elite.png");
         }
@@ -440,9 +441,9 @@ public class Z8WezensGameTests {
         helper.succeed();
     }
 
-    /** A fleeing knecht shows nothing pink (no reveal before the finale): no Mika-pink pixels in his happy texture. */
+    /** A knecht shows nothing pink, in armour or fleeing (no reveal before the finale): no Mika-pink pixels in the texture. */
     private static void geenRoze(List<String> fout, String s) {
-        try (InputStream in = Z8WezensGameTests.class.getResourceAsStream("/assets/guhs/textures/vadsrijk/zone8/wezens/" + s + "_blij.png")) {
+        try (InputStream in = Z8WezensGameTests.class.getResourceAsStream("/assets/guhs/textures/vadsrijk/zone8/wezens/" + s + ".png")) {
             java.awt.image.BufferedImage im = javax.imageio.ImageIO.read(in);
             int n = 0;
             for (int x = 0; x < im.getWidth(); x++) {
@@ -454,7 +455,7 @@ public class Z8WezensGameTests {
                 }
             }
             if (n > 40) {
-                fout.add(s + ": " + n + " pink pixels while he flees");
+                fout.add(s + ": " + n + " pink pixels");
             }
         } catch (java.io.IOException e) {
             fout.add(s + ": " + e);

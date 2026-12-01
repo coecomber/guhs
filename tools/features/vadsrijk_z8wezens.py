@@ -289,8 +289,9 @@ def ondergoed(m):
 
 def m_knecht(bron, uit, blij=False):
     """
-    A Das-knecht: every grey/black/wooden box sits on a p_<bone> bone. The happy model (the flight) has the same bones: the plates fall
-    off, but under them is a striped long undershirt with socks, and the closed, far too big helmet stays on.
+    A Das-knecht: every grey/black/wooden box sits on a p_<bone> bone. Nothing pink, no bare face and no tail, also in armour (the
+    reveal is the finale): a closed helmet, striped sleeves and leggings. The happy model (the flight) has the same bones: the plates
+    fall off, under them he wears the rest of his striped underwear, and the far too big helmet stays on.
     """
     m = lees(bron)
     m["uit"] = uit + ("_blij" if blij else "")
@@ -308,12 +309,14 @@ def m_knecht(bron, uit, blij=False):
         pk = _kind(m, "p_piek", "arm_r", (-9.6, 9.6, -4))
         pk["cubes"] = [c for c in pr["cubes"] if c["origin"][2] < -4 and c["size"][0] < 2]
         pr["cubes"] = [c for c in pr["cubes"] if not (c["origin"][2] < -4 and c["size"][0] < 2)]
+    lijf = bot(m, "body")                              # (the thin bare tail goes)
+    lijf["cubes"] = [c for c in lijf["cubes"] if not (c["size"][0] <= 2.4 and c["origin"][2] > 2)]
     if bron == "das_knecht_schilddrager":              # (his helmet is part of the head: a bone of its own in both models)
         _kind(m, "helm", "hoofd", (0, 9, -4))
-    if not blij:
-        return m
     roos = (222, 156, 179)
-    if bron == "das_knecht_schilddrager":
+    if not blij:
+        pass
+    elif bron == "das_knecht_schilddrager":
         doos(bot(m, "body"), (-4.6, 2.4, 2.2), (9.2, 6.6, 11.2), roos)
     else:
         doos(bot(m, "body"), (-3.4, 14.8, -2.6), (6.8, 6.4, 5.2), roos)
@@ -327,8 +330,7 @@ def m_knecht(bron, uit, blij=False):
         bot(m, "hoofd")["cubes"] = [c for c in bot(m, "hoofd")["cubes"] if c["size"][0] < 5]   # (the bare face goes)
         if bot(m, "p_hoofd"):
             bot(m, "p_hoofd")["cubes"] = []
-        h = bot(m, "helm")
-        h.pop("rotation", None)
+        h = bot(m, "helm")                             # (the Plopboogschutter keeps wearing his back to front)
         h["pivot"] = [0, 30 + laag, 0]
         h["cubes"] = []
         for c in dicht:
