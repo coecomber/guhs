@@ -102,6 +102,9 @@ public class KledingLaag extends RenderLayer<AvatarRenderState, PlayerModel> {
         }
         int verf = uit.getIntOr("verf", -1);
         Cosmetica.Ding vleugel = KledingCache.vleugel(u);
+        if (nl.juiced.guhs.feature.vadsrijk.zone9.spullen.client.Z9KlerenCache.leent(u, "zwanenvleugels")) {
+            vleugel = null;   // z9-spullen: the swan's wings of the Spiegelwater instead, for a minute
+        }
         if (vleugel != null && state.chestEquipment.has(DataComponents.GLIDER)) {
             vleugel = null;   // Y-COSMETICA: a real elytra on (survival): no cosmetic wings through it
         }

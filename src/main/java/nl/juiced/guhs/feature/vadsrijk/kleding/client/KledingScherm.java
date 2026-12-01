@@ -45,7 +45,13 @@ public class KledingScherm extends EcoScherm {
     }
 
     private String[] tabs() {
-        return data.getBooleanOr("binnen", true) ? TABS : TABS_THUIS;
+        String[] t = data.getBooleanOr("binnen", true) ? TABS : TABS_THUIS;
+        if (!nl.juiced.guhs.feature.vadsrijk.zone9.spullen.client.Z9KlerenCache.tabZichtbaar()) {
+            return t;
+        }
+        List<String> l = new ArrayList<>(List.of(t));   // z9-spullen: the tab "Kleren" (feet, legs, chest) after "Hoofd"
+        l.add(2, "kleren");
+        return l.toArray(String[]::new);
     }
 
     @Override
@@ -159,6 +165,21 @@ public class KledingScherm extends EcoScherm {
                     l.add(harnasRij(s));
                 }
                 l.addAll(tekst(Component.translatable("vadsrijk.kleding.harnas.uitleg")));
+            }
+            case "kleren" -> {   // z9-spullen: click = on / off
+                for (var k : nl.juiced.guhs.feature.vadsrijk.zone9.spullen.client.Z9KlerenCache.rijen()) {
+                    l.add((g, mx, my, x, y, bw, even) -> {
+                        g.fill(x, y, x + bw, y + RIJ - 1, even ? RIJ_A : RIJ_B);
+                        g.text(font, k.naam(), x + 4, y + 3, k.heb() ? TEKST : ZACHT, false);
+                        tip(mx, my, x, y, bw - 44, RIJ, List.of(k.naam().copy().withStyle(ChatFormatting.BOLD), k.regel().copy().withStyle(k.heb() ? ChatFormatting.GREEN : ChatFormatting.GOLD)));
+                        if (k.heb()) {
+                            knop(g, mx, my, x + bw - 40, y + 1, 38, RIJ - 3, Component.translatable(k.aan() ? "vadsrijk.z9spullen.kleren.uit" : "vadsrijk.kleding.kies"), true, k.klik());
+                        } else {
+                            g.text(font, Component.translatable("vadsrijk.kleding.dicht"), x + bw - 34, y + 3, ZACHT, false);
+                        }
+                    });
+                }
+                l.addAll(tekst(Component.translatable("vadsrijk.z9spullen.kleren.leeg").withStyle(ChatFormatting.ITALIC)));
             }
             case "titel" -> {
                 String nu = data.getStringOr("titel", "");
