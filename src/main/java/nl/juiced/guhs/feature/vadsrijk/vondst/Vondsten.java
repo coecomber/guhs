@@ -225,7 +225,7 @@ public final class Vondsten {
             if (p.isSpectator() || RijkScenes.bezig(p)) {
                 continue;
             }
-            sync(p, sl, false);
+            sync(p, sl, server.getTickCount() % 100 == 3);   // (sent again every 5 s: the client forgets its marks outside the Vadsrijk)
             if (p.isPassenger()) {
                 rijdend(p, sl);
             }
