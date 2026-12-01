@@ -139,6 +139,7 @@ public final class NpcPlekken {
         POI.put("vuurtoren", VUURTOREN);
         POI.put("dobberhoed", w("quest_dobber_hoed"));
         POI.put("kampvuur_weide_1", w("kampvuur_klodderweide_1"));
+        POI.put("kampvuur_woud_1", w("kampvuur_sporenwoud_1"));
         POI.put("grotkamp", GROTKAMP);
         POI.put("tempelpoort", w("deur_zwamtempel.voor"));
         POI.put("hoedhupperwei", w("hoedhupperwei"));

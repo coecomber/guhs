@@ -45,6 +45,13 @@ public final class NpcRegistry {
         }
     }
 
+    /** 1.11.6 "Vindbaar": the quest objects of zone 1 (client-only displays; tools/features/vadsrijk_vondst_z12.py). */
+    static {
+        for (String id : new String[] {"pluisplukje", "pootjes", "vermomming", "strootje", "kijker", "lantaarn"}) {
+            ITEMS.registerSimpleItem("vr_vondst_" + id);
+        }
+    }
+
     private NpcRegistry() {
     }
 

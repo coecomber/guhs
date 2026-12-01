@@ -1,0 +1,138 @@
+{
+  "teller:z2_knuffels": {
+    "item": "guhs:knuffel_snow",
+    "stand": "muur",
+    "kleur": "FF7AB8",
+    "schaal": 1.1,
+    "hoog": 0.3,
+    "plek": {
+      "ijs_1": {
+        "item": "guhs:knuffel_snow"
+      },
+      "ijs_2": {
+        "item": "guhs:knuffel_pinguh"
+      },
+      "ijs_3": {
+        "item": "guhs:knuffel_wolk"
+      },
+      "ijs_4": {
+        "item": "guhs:knuffel_mint"
+      },
+      "ijs_5": {
+        "item": "guhs:knuffel_normal"
+      },
+      "ijs_6": {
+        "item": "guhs:knuffel_teckel"
+      },
+      "ijs_7": {
+        "item": "guhs:knuffel_starry"
+      },
+      "ijs_8": {
+        "item": "guhs:knuffel_choco"
+      },
+      "ijs_9": {
+        "item": "guhs:knuffel_glitter"
+      },
+      "ijs_10": {
+        "item": "guhs:knuffel_rainbow"
+      }
+    }
+  },
+  "teller:z2_aanwijzingen": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "B06CFF",
+    "puzzel": true,
+    "plek": {
+      "olievlek": {
+        "item": "guhs:vr_vondst_olievlek",
+        "stand": "muur",
+        "schaal": 1.5,
+        "hoog": 0.75,
+        "gebied": "gebied:z2_splinterkloof"
+      },
+      "bouwtekening": {
+        "item": "guhs:vr_vondst_bouwtekening",
+        "stand": "muur",
+        "schaal": 1.1,
+        "hoog": 0.55,
+        "gebied": "gebied:z2_splinterkloof"
+      },
+      "boorgaten": {
+        "item": "guhs:vr_vondst_boorgat",
+        "stand": "muur",
+        "schaal": 1.4,
+        "hoog": 0.7,
+        "gebied": "gebied:z2_galmhellingen"
+      },
+      "boorschema": {
+        "item": "guhs:vr_vondst_prullenbak",
+        "stand": "muur",
+        "schaal": 0.9,
+        "hoog": -2.55,
+        "dx": -1.0,
+        "dz": -1.0,
+        "gebied": "gebied:z2_kandijkom"
+      },
+      "warme_spleet": {
+        "item": "guhs:vr_vondst_spleet",
+        "stand": "muur",
+        "schaal": 1.2,
+        "hoog": 0.6,
+        "gebied": "gebied:z2_splinterkloof"
+      }
+    }
+  },
+  "z2_kandijkom|z2_kandijkom_dok": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "z2_galmhellingen": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.4
+  },
+  "poi:z2_meer_scheur": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "7AD7FF",
+    "hoog": 0.4
+  },
+  "poi:z2_schaatsvijver": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "7AD7FF",
+    "hoog": 0.4
+  },
+  "poi:z2_naald_do": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "7AD7FF"
+  },
+  "poi:z2_naald_re": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "7AD7FF"
+  },
+  "poi:z2_naald_mi": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "7AD7FF"
+  },
+  "poi:z2_wolfje": {
+    "item": "guhs:vr_vondst_wolfje",
+    "stand": "muur",
+    "schaal": 0.9,
+    "hoog": 0.45,
+    "kleur": "7AD7FF"
+  },
+  "poi:z2_gondel_top": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  }
+}

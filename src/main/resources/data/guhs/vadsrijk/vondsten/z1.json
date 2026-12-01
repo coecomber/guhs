@@ -1,0 +1,159 @@
+{
+  "knuffel": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FF7AB8",
+    "hoog": 0.4
+  },
+  "aanwijzing": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "B06CFF",
+    "puzzel": true,
+    "plek": {
+      "pluisplukje": {
+        "item": "guhs:vr_vondst_pluisplukje",
+        "stand": "muur",
+        "schaal": 0.9,
+        "hoog": 0.6,
+        "gebied": "gebied:zwamzoet"
+      },
+      "pootjes": {
+        "item": "guhs:vr_vondst_pootjes",
+        "stand": "muur",
+        "schaal": 1.0,
+        "hoog": 0.57,
+        "gebied": "gebied:haven"
+      },
+      "vermomming": {
+        "item": "guhs:vr_vondst_vermomming",
+        "stand": "muur",
+        "schaal": 1.0,
+        "hoog": 0.57,
+        "gebied": "gebied:sporenwoud"
+      },
+      "krassen": {
+        "item": "guhs:vr_vondst_strootje",
+        "stand": "muur",
+        "schaal": 1.0,
+        "hoog": 0.57,
+        "gebied": "gebied:druipgrotten"
+      },
+      "uitkijkpost": {
+        "item": "guhs:vr_vondst_kijker",
+        "stand": "muur",
+        "schaal": 1.0,
+        "hoog": 0.57,
+        "gebied": "gebied:zwamzoet"
+      }
+    }
+  },
+  "quiz:elementen": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "opruimen:verkocht": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "opruimen:ontmanteld": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.3
+  },
+  "knuffelkamp": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.4
+  },
+  "klodderweide": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.4
+  },
+  "sporenwoud": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.4
+  },
+  "druipgrotten": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.4
+  },
+  "zwamtempel:deur": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 1.2,
+    "dx": 2.0,
+    "dz": -3.1
+  },
+  "poi:tempelpoort": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 1.2,
+    "dx": 2.0,
+    "dz": -3.1
+  },
+  "poi:dobberhoed": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 0.2
+  },
+  "poi:tuba": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "FFD24A",
+    "hoog": 1.9
+  },
+  "poi:litteken_weide": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "B06CFF"
+  },
+  "poi:litteken_woud": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "B06CFF"
+  },
+  "poi:kristalkamer": {
+    "item": "",
+    "stand": "muur",
+    "kleur": "B06CFF",
+    "hoog": 0.4
+  },
+  "poi:hert_lantaarn_1": {
+    "item": "guhs:vr_vondst_lantaarn",
+    "stand": "muur",
+    "schaal": 1.2,
+    "hoog": 0.6,
+    "kleur": "FFD24A"
+  },
+  "poi:hert_lantaarn_2": {
+    "item": "guhs:vr_vondst_lantaarn",
+    "stand": "muur",
+    "schaal": 1.2,
+    "hoog": 0.6,
+    "kleur": "FFD24A"
+  },
+  "poi:hert_lantaarn_3": {
+    "item": "guhs:vr_vondst_lantaarn",
+    "stand": "muur",
+    "schaal": 1.2,
+    "hoog": 0.6,
+    "kleur": "FFD24A",
+    "dx": -1.0
+  }
+}
