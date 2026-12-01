@@ -11,6 +11,7 @@ BLOKNAMEN = {
     "koord": "Trekkoord", "kietel": "Kietelveer", "dutkussen": "Dutkussen", "nieskruis": "Nieskruis", "geefmand": "Geefmand", "soeplepel": "Soeplepel",
     "schepnet": "Schepnet", "kusbel": "Kusbel", "broedei": "Broedei", "paskaart": "Paskaartje", "klimvlag": "Klimvlag", "drankje": "Flesje DRINK MIJ",
     "sleutel": "Reuzensleutel", "theebel": "Theebel", "schaakbord": "Schaaktafeltje", "naammuur": "Muur met foute namen", "laarzenkist": "Kist met linkerlaarzen",
+    "muziek": "Muziekstandaard", "boogrek": "Boogrek van de bende", "bord": "Scorebord",
 }
 
 T = {
@@ -170,6 +171,31 @@ T = {
     "raad.morgen": "Vandaag heb je het al geprobeerd. Morgen mag je weer. Ik heb er nu al zin in.",
     "muur": "Foute namen van jou: %s. De laatste: %s.",
     "muur.leeg": "Een muur vol foute namen. Er is nog plek voor die van jou.",
+    # part B
+    "optie.koor": "Meedoen met het koor",
+    "optie.dans": "Meedansen",
+    "optie.spin": "Helpen spinnen",
+    "optie.appel": "Appels schieten",
+    "optie.vuur": "Dansen bij het vuur",
+    "nog.z9_koor": "Het koor oefent nog. Vraag Moeder Kwaak of je mee mag doen.",
+    "nog.z9_spin": "Een spinnewiel zo groot als een huis. Vraag Vlasje of je mag helpen.",
+    "nog.z9_vuur": "Dagelijks, 20:00, met zang. Nog even niet: dit is heel geheim.",
+    "ritme.uitleg": "Sta op de tegel die oplicht als de tel valt. Iets te vroeg is niet erg.",
+    "ritme.reeks": "%s op een rij!",
+    "ritme.hud": "Raak: %s van %s",
+    "uitslag": "%s: %s van %s  %s",
+    "uitslag.best": "%s: %s van %s  %s  Jouw beste!",
+    "hulp.z9_koor": "De Oude Reiger tikt af. \"Dat telt. Ik keek net even niet, maar ik hoorde je wel.\"",
+    "hulp.z9_spin": "\"Dat telt,\" zegt Vlasje. \"Ik keek net even niet.\" Er ligt een klosje goud bij.",
+    "hulp.z9_appel": "Guhbin geeft een zetje. De appel rolt van Tukjes hoofd. \"Dat telt. Ik keek net even niet.\"",
+    "appel.nog": "Een rek met bogen. De bende leent ze uit, maar dan moet je er eerst bij horen.",
+    "appel.uitleg": "%s pijlen, evenveel appels. Eerst die op het hoofd van Broeder Tukje (hij slaapt, hij merkt niks). Vasthouden is spannen, loslaten is schieten.",
+    "appel.streep": "Terug naar de schietplek!",
+    "appel.tukje": "Raak! \"...zzz... amen... zzz...\"",
+    "appel.raak": "Raak!",
+    "appel.mis": "Mis.",
+    "appel.hud.tukje": "Pijl %s van %s: de appel op Tukjes hoofd",
+    "appel.hud": "Pijl %s van %s: de appel voor de schijf",
     # 11 chess
     "schaak.nog": "Er ontbreekt een pion. Zonder Pietje beginnen ze niet.",
     "schaak.menu": "Remise? Nee? Dan een puzzel. Je hebt er %s van de %s opgelost. Vandaag staat nummer %s klaar, en de eerstvolgende nieuwe is nummer %s.",
@@ -318,4 +344,9 @@ def teksten():
     for k, v in BLOKNAMEN.items():
         uit["block.guhs.vr_z9_spel_" + k] = v
     uit["entity.guhs.vr_z9_spelding"] = "Speelding"
+    uit["item.guhs.vr_z9_leenboog"] = "Leenboog van de bende"
+    # (zone 8's core names a game by its own prefix)
+    for k, v in {"z9_koor": "Het Eendjeskoor", "z9_dans": "De dansvloer", "z9_spin": "Het reuzenspinnewiel", "z9_vuur": "Dansen bij het vuur", "z9_appel": "Appelschieten",
+                 "z9_niesbaan": "De niesbaan", "z9_linksom": "Het rondje Linksom", "z9_bedjes": "Bedjesspringen", "z9_klim": "Het klimparcours"}.items():
+        uit["vadsrijk.z8spelen.spel." + k] = v
     return uit

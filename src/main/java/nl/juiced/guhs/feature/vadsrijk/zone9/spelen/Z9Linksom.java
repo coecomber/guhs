@@ -103,6 +103,7 @@ public final class Z9Linksom {
             Z9SpelPayloads.staat(p, 0);
             if (r == Z9Stop.KLAAR) {
                 gewonnen(p);
+                nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Borden.zet(p, "linksom", tik);
                 boolean best = Z9Dag.record(p, "linksom", tik, true);
                 zeg(p, best ? "linksom.best" : "linksom.klaar", tijd(tik), tijd(Z9Dag.best(p, "linksom")));
             } else if (r == Z9Stop.WEG) {

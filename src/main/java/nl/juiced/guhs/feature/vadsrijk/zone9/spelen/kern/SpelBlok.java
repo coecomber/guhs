@@ -39,7 +39,9 @@ public class SpelBlok extends HorizontalDirectionalBlock {
         KIETEL(2, 2, 11, 14, 14, 16),
         DUTKUSSEN(2, 0, 2, 14, 6, 14), NIESKRUIS(0, 0, 0, 16, 1, 16), GEEFMAND(2, 0, 2, 14, 11, 14), SOEPLEPEL(4, 0, 4, 12, 16, 12), SCHEPNET(3, 0, 3, 13, 16, 13),
         KUSBEL(4, 0, 4, 12, 13, 12), BROEDEI(4, 0, 4, 12, 13, 12), PASKAART(4, 0, 6, 12, 13, 10), KLIMVLAG(4, 0, 4, 12, 16, 12), DRANKJE(5, 0, 5, 11, 13, 11),
-        SLEUTEL(1, 0, 5, 15, 6, 11), THEEBEL(4, 0, 4, 12, 12, 12), SCHAAKBORD(1, 0, 1, 15, 14, 15), NAAMMUUR(1, 1, 6, 15, 15, 10), LAARZENKIST(2, 0, 2, 14, 12, 14);
+        SLEUTEL(1, 0, 5, 15, 6, 11), THEEBEL(4, 0, 4, 12, 12, 12), SCHAAKBORD(1, 0, 1, 15, 14, 15), NAAMMUUR(1, 1, 6, 15, 15, 10), LAARZENKIST(2, 0, 2, 14, 12, 14),
+        /** Part B: the rhythm games, the apples, the score boards. */
+        MUZIEK(3, 0, 4, 13, 16, 12), BOOGREK(2, 0, 4, 14, 16, 12), BORD(0, 0, 6, 16, 16, 10);
 
         final double[] vorm;
 

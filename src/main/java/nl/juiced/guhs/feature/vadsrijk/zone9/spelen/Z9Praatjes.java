@@ -16,6 +16,9 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.SpelBlok;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Dag;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Taak;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Vraag;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Appels;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Ritme9;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Z9Potjes;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.schaak.Schaak;
 
 /**
@@ -41,6 +44,11 @@ public final class Z9Praatjes {
         bij("z9_hoedenguh", "thee", p -> true, Z9Alice::thee);
         bij("z9_remise", "schaak", p -> Schaak.open(p), Schaak::menu);
         bij("z9_links", "linksom", p -> Z9Dag.vanaf(p, "z9_la1_linksom"), Z9Linksom::start);
+        bij("z9_reiger", "koor", p -> Z9Potjes.open(p, Ritme9.KOOR), p -> Z9Potjes.ritme(p, Ritme9.KOOR));
+        bij("z9_guhcinderella", "dans", p -> true, p -> Z9Potjes.ritme(p, Ritme9.DANS));
+        bij("z9_vlasje", "spin", p -> Z9Potjes.open(p, Ritme9.SPINNEN), p -> Z9Potjes.ritme(p, Ritme9.SPINNEN));
+        bij("z9_guhbin", "appel", p -> Z9Dag.vanaf(p, "z9_gu1_bende"), Appels::start);
+        bij("z9_repelguhtje", "vuur", p -> Z9Potjes.open(p, Ritme9.VUURDANS), p -> Z9Potjes.ritme(p, Ritme9.VUURDANS));
         bij("z9_repelguhtje", "raad", p -> Z9Dag.na(p, Z9Ids.LAATSTE.get("repel")), Z9Praatjes::raad);
     }
 

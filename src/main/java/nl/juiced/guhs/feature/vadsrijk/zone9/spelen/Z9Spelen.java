@@ -21,7 +21,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.schaak.Schaak;
 public final class Z9Spelen {
     private static final Map<String, Consumer<ServerPlayer>> STARTS = new LinkedHashMap<>();
     /** The parts; take a word out of this list to leave that game out (nothing else depends on it). */
-    public static final Set<String> AAN = Set.of("ritten", "heg", "keuken", "bedjes", "kikker", "lelijk", "kast", "alice", "linksom", "praatjes", "schaak");
+    public static final Set<String> AAN = Set.of("ritten", "heg", "keuken", "bedjes", "kikker", "lelijk", "kast", "alice", "linksom", "praatjes", "schaak", "potjes");
 
     private Z9Spelen() {
     }
@@ -92,6 +92,7 @@ public final class Z9Spelen {
             Schaak.init();
             voeg("schaak", Schaak::menu);
         });
+        deel("potjes", nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Z9Potjes::init);
         deel("praatjes", () -> {
             Z9Praatjes.init();
             voeg("raad", Z9Praatjes::raad);

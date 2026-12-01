@@ -118,6 +118,7 @@ public final class Z9Kast {
         @Override
         protected void klaar(ServerPlayer p, Z9Stop r) {
             if (r == Z9Stop.KLAAR) {
+                nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Borden.zet(p, "klim", tik);
                 boolean best = Z9Dag.record(p, "klim", tik, true);
                 zeg(p, best ? "klim.best" : "klim.klaar", tijd(tik), tijd(Z9Dag.best(p, "klim")));
                 geluid(p, SoundEvents.PLAYER_LEVELUP, 0.6f, 1.4f);

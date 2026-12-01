@@ -186,25 +186,7 @@ public final class Z8Haken {
     static void gemeld(ServerPlayer p, String soort, String waarde) {
         if (soort.equals(Z8Ids.MELD) && waarde.equals("finale")) {
             Z8Verhaal.onthuld(p);   // (the helmet is off: from now on the world talks about it)
-        } else if (soort.equals(Z8Ids.MELD_SPEL)) {
-            CompoundTag t = spel(p);
-            t.putBoolean(waarde, true);
-            if (waarde.endsWith(":ster3")) {
-                t.putBoolean(waarde.replace(":ster3", ":ster1"), true);
-            }
-            Spelers.opgeslagen(p);
         }
-    }
-
-    /** What you did in the games ("steek:ster1" -> true): for the Verkenningsboek. */
-    static CompoundTag spel(ServerPlayer p) {
-        CompoundTag d = Spelers.data(p).extra("z8verhaal");
-        if (!(d.get("spel") instanceof CompoundTag t)) {
-            CompoundTag n = new CompoundTag();
-            d.put("spel", n);
-            return n;
-        }
-        return t;
     }
 
     static void questKlaar(ServerPlayer p, String quest) {

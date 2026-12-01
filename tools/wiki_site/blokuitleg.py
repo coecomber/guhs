@@ -2914,6 +2914,14 @@ for _id, _nl, _en in (
     ("naammuur", "De muur met foute namen. Klik erop en lees welke foute namen jij al geraden hebt.", "The wall of wrong names. Click it to read the wrong names you guessed."),
     ("laarzenkist", "Een kist met linkerlaarzen. Klik erop voor het rondje Linksom: je stappen trekken naar links en je moet binnen een minuut de ring rond.",
      "A box of left boots. Click it for the Linksom lap: your steps pull to the left and you have a minute to walk round the ring."),
+    ("muziek", "Een muziekstandaard. Klik erop en je doet mee: met het Eendjeskoor, op de dansvloer van het bal, aan het reuzenspinnewiel of bij het geheime kampvuur. "
+               "Sta op de tegel die oplicht als de tel valt.",
+     "A music stand. Click it to join in: the duckling choir, the ball's dance floor, the giant spinning wheel or the secret campfire. Stand on the tile that lights up "
+     "when the beat falls."),
+    ("boogrek", "Het boogrek van de vrolijke bende. Klik erop en schiet met een leenboog zes appels: eerst die op het hoofd van Broeder Tukje.",
+     "The merry band's bow rack. Click it and shoot six apples with a loan bow: first the one on Brother Tukje's head."),
+    ("bord", "Een scorebord van de niesbaan, het rondje Linksom, het bedjesspringen of het klimparcours: de beste van deze week en van altijd.",
+     "A score board of the sneeze track, the Linksom lap, the bed hopping or the climbing course: the best of this week and of all time."),
 ):
     UITLEG["vr_z9_spel_" + _id] = dict(nl=_nl, en=_en)
 UITLEG["vr_z8_spelbord"] = dict(   # z8-spelen

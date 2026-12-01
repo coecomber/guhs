@@ -7,6 +7,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -14,14 +16,16 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.LeenItem;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.SpelBlok;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Ding;
 
 /**
- * Zone 9 "Het Opengeslagen Boek", slice spelen: the thirteen things you can always do (part A: everything without a match; the rhythm games,
- * archery and score boards are part B, on zone 8's game core). Called from VadsrijkFeature ({@code register}, {@code payloads}) and
+ * Zone 9 "Het Opengeslagen Boek", slice spelen: the thirteen things you can always do (part A: everything without a match; the rhythm
+ * games, the apples and the score boards are part B, package {@code potje}, on zone 8's game core). Called from VadsrijkFeature ({@code register}, {@code payloads}) and
  * {@code client.Z9SpelenClient} from VadsrijkClient. Lang prefix {@code vadsrijk.z9spelen.*}, dev command {@code /guhs vadsrijk z9spelen};
  * assets and texts: tools/features/vadsrijk_z9spelen.py; where everything is: tools/vadsrijk/zone9/spelplek9.py.
  */
@@ -42,12 +46,18 @@ public final class Z9SpelenRegistry {
         }
     }
 
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Guhs.MODID);
+    /** The band's loan bow (zone 8's loan item: only in your hand while the apples are shot). */
+    public static final DeferredItem<LeenItem> BOOG = ITEMS.registerItem("vr_z9_leenboog", p -> new LeenItem(p, true, ItemUseAnimation.BOW, "z9_appel"),
+            () -> new Item.Properties().stacksTo(1));
+
     private Z9SpelenRegistry() {
     }
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
+        ITEMS.register(modBus);
         Z9Spelen.init();
     }
 
