@@ -314,7 +314,7 @@ TEKSTEN = {
     # the commands
     "item.guhs.vr_z8_lans": "Kussenlans", "item.guhs.vr_z8_steekschild": "Steekschild",
     "entity.guhs.vr_z8_lijnpaard": "Ridderpaard", "entity.guhs.vr_z8_steekpaard": "Steekpaard", "entity.guhs.vr_z8_kist": "Zeepkist",
-    "entity.guhs.vr_z8_ruiter": "Ruiter", "entity.guhs.vr_z8_baanding": "Baanding",
+    "entity.guhs.vr_z8_ruiter": "Ruiter", "entity.guhs.vr_z8_baanding": "Baanding", "entity.guhs.vr_z8_mandje": "Mandje",
 }
 
 

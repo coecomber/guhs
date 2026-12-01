@@ -31,6 +31,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.steekspel.SteekpaardEntity;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.steekspel.Steekspel;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.zeepkist.Baandingen;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.zeepkist.KistEntity;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.zeepkist.Mandjeslift;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.zeepkist.Zeepkist;
 
 /**
@@ -53,6 +54,10 @@ public final class Z8RijdierenRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<Baandingen.Ding>> BAANDING = ENTITIES.register("vr_z8_baanding",
             () -> EntityType.Builder.<Baandingen.Ding>of(Baandingen.Ding::new, MobCategory.MISC).sized(0f, 0f).noSave().noSummon().fireImmune()
                     .clientTrackingRange(8).updateInterval(20).build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_z8_baanding"))));
+    /** The basket of the lift in the soapbox tower (ridden: not "noSave"). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Mandjeslift.Mandje>> MANDJE = ENTITIES.register("vr_z8_mandje",
+            () -> EntityType.Builder.<Mandjeslift.Mandje>of(Mandjeslift.Mandje::new, MobCategory.MISC).sized(0f, 0f).noSummon().fireImmune()
+                    .clientTrackingRange(8).updateInterval(20).build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_z8_mandje"))));
 
     /** The joust's lance and shield: only drawn on a horse, never handed out. */
     public static final DeferredItem<Item> LANS = ITEMS.registerSimpleItem("vr_z8_lans"), STEEKSCHILD = ITEMS.registerSimpleItem("vr_z8_steekschild");
@@ -78,6 +83,7 @@ public final class Z8RijdierenRegistry {
         Steekspel.register();
         Zeepkist.register();
         Haken.FLAUW.add(Lijnrijder::stop);
+        nl.juiced.guhs.world.TikWacht.post("Z8Mandjeslift", e -> Mandjeslift.tik(e.getServer()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> Z8RijdierCommando.register(e));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {

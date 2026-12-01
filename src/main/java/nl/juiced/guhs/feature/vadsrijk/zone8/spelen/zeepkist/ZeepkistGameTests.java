@@ -348,6 +348,22 @@ public class ZeepkistGameTests {
         helper.succeed();
     }
 
+    /** The basket lift: up, off at the top, gone. */
+    @GuhTest(template = "empty", batch = BATCH + "_lift", timeoutTicks = 200)
+    public static void mandjeslift(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        Vec3 o = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 2, 2))), uit = o.add(0, 8, 2);
+        Mandjeslift.Mandje m = Mandjeslift.stap(p, o, uit);
+        helper.assertTrue(m != null && p.getVehicle() == m, "in the basket");
+        helper.assertTrue(Mandjeslift.Mandje.hoogte(0, 45) == 0 && Mandjeslift.Mandje.hoogte(999, 45) == 45 && Math.abs(Mandjeslift.Mandje.hoogte((45 / Mandjeslift.SNEL + 20) / 2, 45) - 22.5) < 1e-6, "a soft trip");
+        double[] hoogste = new double[1];
+        helper.onEachTick(() -> hoogste[0] = Math.max(hoogste[0], m.isRemoved() ? 0 : m.getY() - o.y));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(m.isRemoved() && p.getVehicle() == null, "the basket is gone");
+            helper.assertTrue(hoogste[0] > 7.9 && p.position().distanceTo(uit) < 2, "at the top: " + hoogste[0] + ", " + p.position().distanceTo(uit));
+        });
+    }
+
     /** Against your own ghost: alone with it, only you see it. */
     @GuhTest(template = "empty", batch = BATCH + "_geest")
     public static void geest(GameTestHelper helper) {

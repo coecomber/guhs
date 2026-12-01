@@ -49,6 +49,9 @@ public final class Z8RijdierenClient {
             e.registerEntityRenderer(Z8RijdierenRegistry.BAANDING.get(), c -> new DisplayRenderer.BlockDisplayRenderer(c) {
             });
         });
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(Z8RijdierenRegistry.MANDJE.get(),
+                c -> new DisplayRenderer.BlockDisplayRenderer(c) {
+                }));
         LijnEntity.lokaal = () -> Minecraft.getInstance().player;
         LijnEntity.invoer = Z8RijdierenClient::toetsen;
         LijnEntity.clientTik = Z8RijdierenClient::rit;
