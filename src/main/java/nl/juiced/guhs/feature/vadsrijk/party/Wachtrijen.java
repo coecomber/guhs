@@ -65,8 +65,8 @@ public final class Wachtrijen {
     }
 
     /**
-     * Z7-RAID: which raid ("z6", "z7"; "" = by where the leader stands: in zone 7 or the Wijstoren's pocket = De Wijstoren, else
-     * De Sterrendovende Toren).
+     * Z7-RAID: which raid ("z6", "z7", "z8"; "" = by where the leader stands: in zone 8 or the raid's pocket = De Rijdende Burcht, in
+     * zone 7 or the Wijstoren's pocket = De Wijstoren, else De Sterrendovende Toren).
      */
     @Nullable
     public static Component raid(ServerPlayer p, String welke) {
@@ -74,15 +74,28 @@ public final class Wachtrijen {
         if (wie.isEmpty()) {
             return Component.translatable("vadsrijk.kern.party.niet_leider");
         }
-        String r = zeven(p, welke) ? nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.partyInRij(wie) : Z6Raid.partyInRij(wie);
+        String r = switch (welk(p, welke)) {
+            case "z8" -> nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.partyInRij(wie);
+            case "z7" -> nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.partyInRij(wie);
+            default -> Z6Raid.partyInRij(wie);
+        };
         return r == null ? null : Component.translatable(r);
     }
 
-    static boolean zeven(ServerPlayer p, String welke) {
-        if ("z7".equals(welke) || "z6".equals(welke)) {
-            return "z7".equals(welke);
+    /** The raids of the party queue (commands, buttons). */
+    public static final List<String> RAIDS = List.of("z6", "z7", "z8");
+
+    /** "z6" / "z7" / "z8": the raid asked for, else the one of the place where the leader stands. */
+    public static String welk(ServerPlayer p, String welke) {
+        if (RAIDS.contains(welke)) {
+            return welke;
         }
-        return nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.inTegels(p.getX(), p.getZ())
-                || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.inToren(p.getX(), p.getY(), p.getZ());
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(x, y, z) == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z8
+                || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z)) {
+            return "z8";
+        }
+        return nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.inTegels(x, z)
+                || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.inToren(x, y, z) ? "z7" : "z6";
     }
 }

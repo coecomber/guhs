@@ -33,12 +33,13 @@ public final class SchatKistjes {
     private SchatKistjes() {
     }
 
-    /** Every secret-treasure map of the Vadsrijk (zone 1 .. 7). */
+    /** Every secret-treasure map of the Vadsrijk (zone 1 .. 8). */
     public static List<Map<String, BlockPos>> bronnen() {
         return List.of(NpcPlekken.SCHAT, nl.juiced.guhs.feature.vadsrijk.zone2.npc.Z2NpcPlekken.SCHAT,
                 nl.juiced.guhs.feature.vadsrijk.zone3.npc.Z3NpcPlekken.SCHAT, nl.juiced.guhs.feature.vadsrijk.zone4.verhaal.Z4VerhaalPlekken.SCHAT,
                 nl.juiced.guhs.feature.vadsrijk.zone5.verhaal.Z5VerhaalPlekken.SCHAT, nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken.SCHAT,
-                nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.SCHAT);   // Z7-verhaal
+                nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.SCHAT,
+                nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8VerhaalPlekken.SCHAT);   // Z7-verhaal, z8
     }
 
     /** Is this block position one of the treasure spots? */

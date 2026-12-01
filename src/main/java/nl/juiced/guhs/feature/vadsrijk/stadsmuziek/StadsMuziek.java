@@ -31,11 +31,17 @@ public final class StadsMuziek {
     /** Z7-ambacht: the moods of Vadswatt (town ids of their own: tunes, ambience and bed per mood). */
     public static final String VADSWATT = "vadswatt", VADSWATT_HALF = "vadswatt_half", VADSWATT_LUID = "vadswatt_luid";
     /** The towns, in a fixed order. */
-    public static final List<String> STEDEN = List.of("zwamzoet", "knuffelkamp", "haven", "kandijkom", "honingtak",   // (K-INT: + Honingtak, zone 3)
+    public static final List<String> STEDEN = met("zwamzoet", "knuffelkamp", "haven", "kandijkom", "honingtak",   // (K-INT: + Honingtak, zone 3)
             "rozenkloof", "saffraanpoort",   // U-Z6MUZIEK: zone 6 (tunes rendered by tools/vadsrijk/geluid/zijdeland.py)
             // Z7-ambacht: Vadswatt in three moods (tools/vadsrijk/geluid/vadswatt.py): silent (Stiltebevel), half lit, lit. The area maps
             // to "vadswatt"; the client picks the mood per player (Z7Klank: the wards this player lit, sent by the server)
             VADSWATT, VADSWATT_HALF, VADSWATT_LUID);
+
+    /** The towns above + zone 8's (z8: the leven slice's list). */
+    private static List<String> met(String... steden) {
+        return java.util.stream.Stream.concat(java.util.Arrays.stream(steden), nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.MUZIEK.keySet().stream()).toList();
+    }
+
     /** Tunes per town (at least two each, played one after the other). */
     public static final Map<String, List<DeferredHolder<SoundEvent, SoundEvent>>> MUZIEK = new LinkedHashMap<>();
     /** The ambience bed of each town (a seamless 20 s loop). */
@@ -61,7 +67,7 @@ public final class StadsMuziek {
                 case "saffraanpoort" -> bazaar;
                 case VADSWATT -> stoomstil;
                 case VADSWATT_HALF, VADSWATT_LUID -> stoomstad;
-                default -> briesje;
+                default -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.GOLFJES.contains(stad) ? golfjes : briesje;   // z8: a castle by the sea
             });
         }
     }
@@ -90,7 +96,7 @@ public final class StadsMuziek {
             case "z6_rozenkloof" -> "rozenkloof";   // U-Z6MUZIEK: the zone-6 towns (u-z6wereld area ids)
             case "z6_saffraanpoort" -> "saffraanpoort";   // (K-INT: the beekeepers' town on the branch; a layer, so use stadOp(x, y, z))
             case "z7_vadswatt" -> VADSWATT;   // Z7-ambacht (the mood: vadswattStemming)
-            default -> null;
+            default -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.muziekStad(gebied);   // z8
         };
     }
 

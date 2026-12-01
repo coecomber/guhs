@@ -114,7 +114,7 @@ def teksten():
         "vadsrijk.voltooiing.hint.rijdier.tandwielspin": "Zeldzaam uit de raid De Wijstoren.",
         "vadsrijk.voltooiing.nl.vuur.nl_karavaanrust": "Kampvuur van de karavaanrust",
         "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_saffraanweg": "Kampvuur aan de Saffraanweg",
-        "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_lange_vinger": "Kampvuur op de Lange Vinger",
+        "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_lange_vinger": "Kampvuur aan het Zwanenmeer",
         "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_oostweg": "Kampvuur aan de Oostweg",
         "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_noordweg": "Kampvuur aan de Noordweg",
         "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_keizerweg": "Kampvuur aan de Keizerweg",

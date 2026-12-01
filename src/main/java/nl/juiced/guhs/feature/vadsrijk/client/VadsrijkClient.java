@@ -74,6 +74,17 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.piep.sfeer.client.PiepSfeerClient.init(modBus);   // piep-ambacht: the Paradise's rainbow + sparkles
         nl.juiced.guhs.feature.vadsrijk.piep.leven.client.PpLevenClient.init(modBus);   // piep-leven: the mouse and Blub NPCs of Het Piep Paradijs
         nl.juiced.guhs.feature.vadsrijk.party.client.PartyClient.init(modBus);   // W-PARTY: Party tab, invite toast, nep-speler renderer + setting
+        nl.juiced.guhs.feature.vadsrijk.zone8.wereld.client.Z8WereldClient.init(modBus);   // z8-wereld
+        nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.client.Z8VerhaalClient.init(modBus);   // z8-verhaal
+        nl.juiced.guhs.feature.vadsrijk.zone8.wezens.client.Z8WezensClient.init(modBus);   // z8-wezens
+        nl.juiced.guhs.feature.vadsrijk.zone8.bazen.client.Z8BazenClient.init(modBus);   // z8-bazen
+        nl.juiced.guhs.feature.vadsrijk.zone8.kerker.client.Z8KerkerClient.init(modBus);   // z8-kerker
+        nl.juiced.guhs.feature.vadsrijk.zone8.raid.client.Z8RaidClient.init(modBus);   // z8-raid
+        nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.client.Z8RijdierenClient.init(modBus);   // z8-rijdieren
+        nl.juiced.guhs.feature.vadsrijk.zone8.spelen.client.Z8SpelenClient.init(modBus);   // z8-spelen
+        nl.juiced.guhs.feature.vadsrijk.zone8.wapen.client.Z8WapenClient.init(modBus);   // z8-wapen
+        nl.juiced.guhs.feature.vadsrijk.zone8.beweging.client.Z8BewegingClient.init(modBus);   // z8-beweging
+        nl.juiced.guhs.feature.vadsrijk.zone8.leven.client.Z8LevenClient.init(modBus);   // z8-leven
         nl.juiced.guhs.feature.vadsrijk.menu.client.MenuClient.init(modBus);   // U-TABS: the Vadsrijk-menu (key H, all tabs in one frame; keep last)
         nl.juiced.guhs.feature.vadsrijk.vint.client.VIntClient.init(modBus);   // V-INT: key H contexts (menu in the Vadsrijk, einde2 power elsewhere), bond/house/hud/spec tabs
     }

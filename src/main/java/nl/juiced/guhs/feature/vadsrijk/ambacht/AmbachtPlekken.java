@@ -308,20 +308,20 @@ public final class AmbachtPlekken {
         return l;
     }
 
-    /** The highest zone with gathering spots (the book pages loop to here). */
-    public static int maxZone() {
-        int z = 1;
+    /** The zone numbers with gathering spots, in order (the book pages loop over these; the Paradise = {@link PiepHaken#ZONE} 99, last). */
+    public static List<Integer> zones() {
+        java.util.TreeSet<Integer> l = new java.util.TreeSet<>();
         for (Groep g : GROEPEN) {
-            z = Math.max(z, g.zone());
+            l.add(g.zone());
         }
-        return z;
+        return List.copyOf(l);
     }
 
     private static void w(String npc, int zone, String poi, @Nullable Ambacht a) {
         WERKPLAATSEN.add(new Werkplaats(npc, zone, poi, a));
     }
 
-    /** A POI of zone 1..7 (null: not in this map). */
+    /** A POI of zone 1..8 (null: not in this map). */
     @Nullable
     public static BlockPos plek(int zone, String id) {
         if (id.startsWith("grot_")) {
@@ -341,6 +341,7 @@ public final class AmbachtPlekken {
             case 5 -> nl.juiced.guhs.feature.vadsrijk.zone5.wereld.Z5WereldPlekken.plek(id);   // U-AMBACHT2
             case 6 -> nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.plek(id);   // 1.10.4: T6 (Zone6Haken)
             case 7 -> nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7WereldPlekken.plek(id);   // Z7-ambacht: T7 (Zone7Haken)
+            case 8 -> nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.plek(id);   // z8: T6/T7 (Zone8Haken)
             default -> null;
         };
     }

@@ -106,7 +106,7 @@ public final class Steden {
     }
 
     /** The towns, in a fixed order (zone order). Boxes copied from kern/zone area plans (see the gametest that compares them). */
-    public static final List<Stad> ALLE = List.of(
+    public static final List<Stad> ALLE = met(
             new Stad("knuffelkamp", 0, -128 + VadsrijkZones.KAMP_DX, 900, 128 + VadsrijkZones.KAMP_DX, 1150, ALLE_Y_MIN, ALLE_Y_MAX, Vorm.DOOS,
                     null, null, List.of("knuffelkamp")),
             new Stad("zwamzoet", 1, -160, -160, 160, 160, ALLE_Y_MIN, ALLE_Y_MAX, Vorm.DOOS,
@@ -131,6 +131,11 @@ public final class Steden {
             // Z7-ambacht: zone 7, Vadswatt (Z7WereldPlekken area z7_vadswatt; board on the Hoedenplein, night market at the covered market)
             new Stad("vadswatt", 7, 3604, -2182, 4096, -1680, ALLE_Y_MIN, ALLE_Y_MAX, Vorm.DOOS,
                     z7("plein_hoedenplein", new BlockPos(3880, 64, -1996)), z7("markt", new BlockPos(3878, 64, -1814)), List.of("z7_vadswatt")));
+
+    /** The towns above + zone 8's (z8: the leven slice's list). */
+    private static List<Stad> met(Stad... steden) {
+        return java.util.stream.Stream.concat(java.util.Arrays.stream(steden), nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.ritme().stream()).toList();
+    }
 
     private Steden() {
     }
@@ -195,6 +200,7 @@ public final class Steden {
             case Z3 -> 3;
             case Z4 -> 4;
             case Z5 -> 5;
+            case Z8 -> 8;   // z8: Het Ridderrijk (dry like zone 7)
             case Z7 -> 7;   // Z7-ambacht: Vadswatt (no showers: WeerKlok is dry outside zones 1-6)
             default -> 6;   // (U-Z6WERELD adds Z6 to the enum)
         };

@@ -37,7 +37,10 @@ public final class VadsrijkZones {
     /** Zone 7 Vadswatt: local = relative to De Grote Vadscentrale (tools/vadsrijk/zone7/plan7.py DX/DZ). */
     public static final int Z7_DX = 3840, Z7_DZ = -1920;   // continent layout (schets3): was -1472, 448 north
 
-    /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD; zone 7 Vadswatt). */
+    /** Zone 8 Het Ridderrijk: local = world. */
+    public static final int Z8_DX = 0, Z8_DZ = 0;
+
+    /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD; zone 7 Vadswatt; zone 8 Het Ridderrijk). */
     public enum Zone {
         KAMP("kamp", KAMP_DX, KAMP_DZ, -512, 832, -193, 1215),
         Z1("z1", Z1_DX, Z1_DZ, -704, -704, 767, 639),
@@ -51,7 +54,9 @@ public final class VadsrijkZones {
          * Zone 7 Vadswatt (Het Vadswattse Land) on the mainland, ~450 blocks north of the Zijdeland (continent layout, the land in
          * between is the continent's). The zone gate box = its map tiles x 3520..4479, z -2496..-1601.
          */
-        Z7("z7", Z7_DX, Z7_DZ, 3520, -2496, 4479, -1601);
+        Z7("z7", Z7_DX, Z7_DZ, 3520, -2496, 4479, -1601),
+        /** Zone 8 Het Ridderrijk (z8-contract): tiles tx 71..90, tz -13..1. Its north edge stops short of the Paradise ring's tiles (tz <= -14). */
+        Z8("z8", Z8_DX, Z8_DZ, 4544, -832, 5823, 127);
 
         public final String id;
         public final int dx, dz;
@@ -100,6 +105,7 @@ public final class VadsrijkZones {
     public static final int[] LAND_Z5 = {2440, -660, 3150, -380};
     public static final int[] LAND_Z6 = {3280, -1060, 4180, -460};   // U-Z6WERELD
     public static final int[] LAND_Z7 = {3520, -2478, 4479, -1601};   // zone 7 Vadswatt (relocated)
+    public static final int[] LAND_Z8 = {4544, -832, 5823, 127};   // zone 8 Het Ridderrijk
 
     // ------------------------------------------------------------------------------------------------ helpers
     /** The zone whose tile box holds x/z (zone 4 wins the zone-4/5 overlap: use {@link #zoneVan(double, double, double)}). */
@@ -158,6 +164,10 @@ public final class VadsrijkZones {
 
     public static boolean inZone7(double x, double z) {   // zone 7 Vadswatt
         return Zone.Z7.inVak(x, z);
+    }
+
+    public static boolean inZone8(double x, double z) {   // zone 8 Het Ridderrijk
+        return Zone.Z8.inVak(x, z);
     }
 
     /** Old camp coordinates -> world. */

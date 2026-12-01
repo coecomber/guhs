@@ -36,7 +36,7 @@ public final class Vahoegje {
 
     /** The raids (add-only; one line per future choice-zone raid). */
     public static final List<Raid> RAIDS = new CopyOnWriteArrayList<>();
-    /** How many raids there will be before the Keizer (Zijdeland, Wijstoren, Brie van Bluf, Drukduim): fixes the stage count. */
+    /** How many raids there will be before the Keizer (zones 6, 7, 8 and 10): fixes the stage count. */
     public static final int GEPLANDE_RAIDS = 4;
     /** Extra "it has grown to MIDDEL" checks (other slices). */
     public static final List<Predicate<ServerPlayer>> GROEI = new CopyOnWriteArrayList<>();
@@ -46,7 +46,8 @@ public final class Vahoegje {
     static {
         RAIDS.add(new Raid("z6raid", p -> Spelers.data(p).extra("z6raid").getBooleanOr("clear", false)));   // De Sterrendovende Toren (Ringeling)
         RAIDS.add(new Raid("z7raid", p -> Spelers.data(p).extra("z7raid").getBooleanOr("clear", false)));   // De Wijstoren (Wijsneus)
-        // later: RAIDS.add(new Raid("<kieszone>raid", p -> ...));   // Generaal Brie van Bluf, Maarschalk Drukduim
+        RAIDS.add(new Raid("z8raid", p -> Spelers.data(p).extra("z8raid").getBooleanOr("clear", false)));   // z8: De Rijdende Burcht
+        // later: the last of the four planned raids
     }
 
     private Vahoegje() {

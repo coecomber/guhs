@@ -108,8 +108,8 @@ public final class ZoneBoeken {
     // ---- helpers (public: zone 3+ builds its page with these) --------------------------------------------------------------------
 
     /**
-     * The zone of a quest id: "z2_..." .. "z9_..." = that zone, anything else = 1. (Single digit on purpose: zone 1's own side
-     * quests are called "z01_..".."z20_..".)
+     * The zone of a quest id: "z2_..." .. "z9_..." = that zone, "zone10_..." (and higher) = that zone, anything else = 1. (Single digit
+     * on purpose: zone 1's own side quests are called "z01_..".."z20_..", so a zone 10 writes "zone10_".)
      */
     public static int zoneVan(String id) {
         if (NL_ZONE6.contains(id) || paradijs(id)) {   // Piep-leven: "pp_" = zone 6's xp brake; never its gate or its page (ZonePoort, PpBoek)
@@ -117,6 +117,15 @@ public final class ZoneBoeken {
         }
         if (id.length() > 3 && id.charAt(0) == 'z' && id.charAt(1) >= '2' && id.charAt(1) <= '9' && id.charAt(2) == '_') {
             return id.charAt(1) - '0';
+        }
+        if (id.startsWith("zone")) {   // z8-contract: ready for zone 10
+            int n = 0, i = 4;
+            for (; i < id.length() && Character.isDigit(id.charAt(i)); i++) {
+                n = n * 10 + id.charAt(i) - '0';
+            }
+            if (n >= 10 && i < id.length() && id.charAt(i) == '_') {
+                return n;
+            }
         }
         if (id.startsWith("z6raid")) {   // V-INT: u-z6raid's ids (vr_z6raid_*)
             return 6;

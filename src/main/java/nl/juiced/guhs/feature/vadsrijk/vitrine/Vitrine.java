@@ -138,7 +138,7 @@ public final class Vitrine {
                 h.add(new ArrayList<>());
             }
             for (Quest q : Quests.alle().values()) {
-                if (q.hoofd() && !q.id().startsWith("z6raid") && !q.id().startsWith("z7raid")) {
+                if (q.hoofd() && !q.id().startsWith("z6raid") && !q.id().startsWith("z7raid") && !q.id().startsWith("z8raid")) {
                     int z = ZoneBoeken.zoneVan(q.id());
                     if (z >= 1 && z <= 6) {
                         h.get(z).add(q.id());
@@ -178,7 +178,8 @@ public final class Vitrine {
     }
 
     public static int raidClears(ServerPlayer p) {
-        return Spelers.data(p).extra("z6raid").getIntOr("clears", 0) + Spelers.data(p).extra("z7raid").getIntOr("clears", 0);   // Z7-RAID: + De Wijstoren
+        return Spelers.data(p).extra("z6raid").getIntOr("clears", 0) + Spelers.data(p).extra("z7raid").getIntOr("clears", 0)   // Z7-RAID: + De Wijstoren
+                + Spelers.data(p).extra("z8raid").getIntOr("clears", 0);   // z8: + De Rijdende Burcht
     }
 
     /** Real time (ms) of the first completed zone as noticed by the game; 0 = none yet. Sets it when a zone is done now. */

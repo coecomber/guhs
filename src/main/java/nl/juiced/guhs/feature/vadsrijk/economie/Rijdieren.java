@@ -386,6 +386,10 @@ public final class Rijdieren {
             EcoUtil.zeg(p, "vadsrijk.economie.rijdier.alleen_rijk");
             return;
         }
+        if (nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern.bezig(p)) {
+            EcoUtil.zeg(p, "vadsrijk.z8spelen.bezig");   // z8: in a tournament game
+            return;
+        }
         RijdierEntity oud = uit(p);
         if (oud != null) {
             poef(oud);

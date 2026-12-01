@@ -157,6 +157,12 @@ public final class Terugkeer {
         return new Doel(Vec3.atBottomCenterOf(start), 180f, dicht ? "zone_dicht" : "ongeldig");
     }
 
+    /** The arrival spot of zone n (tests: every zone has one). */
+    @Nullable
+    public static BlockPos hubVan(int zone) {
+        return hub(zone);
+    }
+
     /** The arrival spot of a zone (the airship landing / the travel map's spot); null = the camp (the normal start). */
     @Nullable
     static BlockPos hub(int zone) {
@@ -169,6 +175,7 @@ public final class Terugkeer {
                 case 5 -> nl.juiced.guhs.feature.vadsrijk.zone5.verhaal.Z5VerhaalPlekken.AANKOMST;
                 case 6 -> nl.juiced.guhs.feature.vadsrijk.zone6.verhaal.Z6VerhaalPlekken.AANKOMST;
                 case 7 -> nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.POORTPLEIN;   // Z7-verhaal
+                case 8 -> nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.DRIESPRONG;   // z8
                 default -> null;
             };
         } catch (RuntimeException | LinkageError e) {

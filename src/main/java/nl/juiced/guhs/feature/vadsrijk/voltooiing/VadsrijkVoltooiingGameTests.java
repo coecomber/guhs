@@ -269,6 +269,39 @@ public class VadsrijkVoltooiingGameTests {
         }
     }
 
+    /** z8: "Nerd" belongs to the whole continent: nobody has it yet; who wore it wears no title now (never some other one), told once. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void nerdKomtLater(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        schoon(p);
+        var t = nl.juiced.guhs.quest.GuhQuests.saved(p);
+        var nerd = nl.juiced.guhs.feature.titels.Titels.van(VoltooiingTitels.CONTINENT_TITEL);
+        try {
+            CompoundTag beloond = Voltooiing.map(p, "beloond");
+            for (String id : VoltooiingTitels.CONTINENT) {
+                beloond.putBoolean(id, true);
+            }
+            helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone8_niemandsland"))
+                    && VoltooiingTitels.CONTINENT.stream().allMatch(id -> Voltooiing.beloond(p, id)), "every page rewarded");
+            helper.assertTrue(!VoltooiingTitels.CONTINENT_AF && !nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd)
+                    && !nl.juiced.guhs.feature.titels.Titels.kies(p, VoltooiingTitels.CONTINENT_TITEL), "not to be had before the continent is done");
+            t.putString(nl.juiced.guhs.feature.titels.Titels.KEUZE, VoltooiingTitels.CONTINENT_TITEL);
+            t.putString(nl.juiced.guhs.feature.titels.Titels.BEKEND, "guhkenner," + VoltooiingTitels.CONTINENT_TITEL);
+            VoltooiingTitels.nerdAf(p);
+            helper.assertTrue(nl.juiced.guhs.feature.titels.Titels.actief(p) == null && t.getStringOr(nl.juiced.guhs.feature.titels.Titels.BEKEND, "").equals("guhkenner")
+                    && t.getBooleanOr("guhs_nerd_later", false), "no title, forgotten as known, told");
+            t.putString(nl.juiced.guhs.feature.titels.Titels.KEUZE, "guhkenner");
+            VoltooiingTitels.nerdAf(p);
+            helper.assertTrue(nl.juiced.guhs.feature.titels.Titels.keuze(p).equals("guhkenner"), "another choice stays");
+        } finally {
+            for (String k : List.of(nl.juiced.guhs.feature.titels.Titels.KEUZE, nl.juiced.guhs.feature.titels.Titels.BEKEND, "guhs_nerd_later")) {
+                t.remove(k);
+            }
+            schoon(p);
+        }
+        helper.succeed();
+    }
+
     /**
      * 2026-11-28: pets and mounts on every zone page. Zones 4-7: shown, never counted; zones 1-3 count what they counted before
      * (zone 3: the Pluimguh counts, the Wolkwalkalfje is shown only). Every pet is on exactly one page.
@@ -339,7 +372,7 @@ public class VadsrijkVoltooiingGameTests {
         double ox = p.getX(), oy = p.getY(), oz = p.getZ();
         ZoneBoek n6 = Voltooiing.zone("zone6_niemandsland"), n7 = Voltooiing.zone("zone7_niemandsland"), z7 = Voltooiing.zone("zone7");
         try {
-            helper.assertTrue(NiemandslandBoek.paginas().equals(List.of(6, 7)), "the sub-pages");
+            helper.assertTrue(NiemandslandBoek.paginas().equals(List.of(6, 7, 8)), "the sub-pages");
             List<String> orde = Voltooiing.zones().stream().map(ZoneBoek::id).toList();
             helper.assertTrue(orde.indexOf("zone6_niemandsland") == orde.indexOf("zone6") + 1, "sorted after its zone");
             java.util.Map<String, List<String>> w6 = java.util.Map.of(

@@ -24,6 +24,8 @@ import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.dungeon.Dungeon;
 import nl.juiced.guhs.feature.vadsrijk.dungeon.Dungeons;
 import nl.juiced.guhs.feature.vadsrijk.indeling.Barrieres;
+import nl.juiced.guhs.feature.vadsrijk.indeling.Continent;
+import nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones;
 import nl.juiced.guhs.feature.vadsrijk.kern.Levels;
 import nl.juiced.guhs.feature.vadsrijk.kern.SpelerData;
@@ -64,17 +66,19 @@ public final class ZonePoort {
     /** The bank holds at most this many levels' worth of xp above the soft cap. */
     public static final int BANK_LEVELS = 3;
     /** The level each zone hands you over at (the next zone's entry level). */
-    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0, 0};
+    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0, 0, 0};
     /**
      * 1.10.2: the top level of each zone (index = zone; 0 = the camp counts as zone 1). The per-player level cap is the top of the
      * highest zone you ENTERED + {@link #CAP_EXTRA}: zone 1 -> 22, 2 -> 32, 3 -> 52, 4 -> 58, 5 -> 62; zone 6: none (1.11: cap 100).
      * 1.10.18: +5 -> +2. Zones 4 (50-56) and 5 (56-60) are narrow: with +5 a zone-3 completionist entered zone 4 at its top (55)
      * and walked through zone 5 above its whole range.
      */
-    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70, 70};   // zone 7 Vadswatt (62-70): no cap after zone 6
+    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70, 70, 82};   // zone 7 Vadswatt (62-70), zone 8 Het Ridderrijk (74-82): no cap after zone 6, only the quest xp brake
     public static final int CAP_EXTRA = 2;
-    /** The highest zone that exists (zone 7 Vadswatt; the server gate keeps it closed until {@code openZones} = 7). */
-    public static final int MAX_ZONE = 7;
+    /** The highest zone that exists (zone 8 Het Ridderrijk; the server gate keeps it closed until {@code openZones} = 8). */
+    public static final int MAX_ZONE = 8;
+    /** z8: from this many open zones on the per-player gate no longer pushes anyone about (as live since 1.11); only closed zones do. */
+    static final int LOS = 7;
     /** 1.11.5: the first zone of the continent. Its door is the only one: every later zone is open with it. */
     public static final int CONTINENT = 6;
 
@@ -241,7 +245,7 @@ public final class ZonePoort {
     }
 
     /**
-     * The highest zone this player has ENTERED (1..7; the camp counts as 1): stored when he stands in an open zone, plus credit for
+     * The highest zone this player has ENTERED (1..{@link #MAX_ZONE}; the camp counts as 1): stored when he stands in an open zone, plus credit for
      * every zone of which he finished a quest (players from before 1.10.2).
      */
     public static int hoogste(ServerPlayer p) {
@@ -418,27 +422,32 @@ public final class ZonePoort {
             case "lampionkust" -> 4;
             case "hoogvads" -> 5;
             case "zijdeland" -> 6;
-            case "vadswatt" -> 7;   // zone 7 (not on the travel map yet)
+            case "vadswatt" -> 7;
+            case "ridderrijk" -> 8;   // zone 8 Het Ridderrijk
             default -> 0;
         };
     }
 
-    /** "kamp" = 0, "z1".."z6" = 1..6 (the airship harbours' zone ids). */
+    /** "kamp" = 0, "z1".."z8" = 1..8, "z10" = 10 (the airship harbours' zone ids, zone boxes, free areas "z1_zw"). */
     public static int zoneId(String id) {
-        if (id != null && id.length() >= 2 && id.charAt(0) == 'z' && Character.isDigit(id.charAt(1))) {
-            return id.charAt(1) - '0';
+        int n = 0;
+        for (int i = 1; id != null && id.startsWith("z") && i < id.length() && Character.isDigit(id.charAt(i)); i++) {
+            n = n * 10 + id.charAt(i) - '0';
         }
-        return 0;
+        return n;
     }
 
     /** The zone at a world spot (tile boxes first, then the barrier free areas); 0 = the camp, the open sea or outside. */
     public static int zoneOp(double x, double y, double z) {
         VadsrijkZones.Zone zo = VadsrijkZones.zoneVan(x, y, z);
         if (zo != null) {
+            if (GrauweNevel.dicht(zo.id) && GrauweNevel.diepte(x, z) >= 0) {
+                return 0;   // z8: the end of the Saffraanweg (campfire 4566, -622, its traveller) lies in zone 8's box and stays free while that zone is closed
+            }
             return zo == VadsrijkZones.Zone.KAMP ? 0 : zoneId(zo.id);
         }
         for (Barrieres.Vrij v : Barrieres.VRIJ) {
-            if (v.bevat(x, y, z)) {
+            if (v.bevat(x, y, z) && !GrauweNevel.dicht(v.zone())) {
                 return zoneId(v.zone());
             }
         }
@@ -653,18 +662,58 @@ public final class ZonePoort {
     /** Every 2 ticks from the server tick. */
     static void tik(MinecraftServer server) {
         long t = server.getTickCount();
-        if (t % 2 != 0 || alleOpen()) {
+        if (t % 2 != 0) {
             return;
         }
         ServerLevel sl = Vadsrijk.level(server);
         if (sl == null) {
             return;
         }
+        boolean los = open() >= LOS;
         for (ServerPlayer p : sl.players()) {
-            controleer(sl, p, t);
-            if (t % 100 == 0) {
-                meldToegang(p);
+            if (los) {
+                controleerLos(sl, p, t);
+            } else {
+                controleer(sl, p, t);
+                if (t % 100 == 0) {
+                    meldToegang(p);
+                }
             }
+        }
+    }
+
+    /**
+     * z8: the safety net once {@link #LOS} zones are open. The visited zone is remembered always (it stood still when everything was
+     * open: no level cap lifted, no T7 orders for who simply walked into zone 6); only a zone the SERVER has closed pushes back.
+     */
+    static void controleerLos(ServerLevel sl, ServerPlayer p, long t) {
+        if (vrij(p) || RijkScenes.bezig(p) || p.isDeadOrDying()) {
+            return;
+        }
+        int z = zoneOp(p.getX(), p.getY(), p.getZ());
+        if (serverDicht(p, z)) {
+            duwTerug(sl, p, z, t);
+            return;
+        }
+        DUWT.remove(p.getUUID());
+        if (t % 20 == 0 && z > 0 && !dicht(p, z)) {
+            betreden(p, z);
+        }
+        onthoudOpen(p, t);
+    }
+
+    /** (tests) one pass of the safety net as {@link #tik} runs it now. */
+    public static void netVoorTest(ServerLevel sl, ServerPlayer p, long t) {
+        if (open() >= LOS) {
+            controleerLos(sl, p, t);
+        } else {
+            controleer(sl, p, t);
+        }
+    }
+
+    private static void onthoudOpen(ServerPlayer p, long t) {
+        if (t % 10 == 0 && (p.onGround() || p.isInWater()) && !p.isPassenger()) {
+            LAATST_OPEN.put(p.getUUID(), p.position());
         }
     }
 
@@ -701,11 +750,15 @@ public final class ZonePoort {
                 betreden(p, z);   // 1.10.2: the highest zone entered (the level cap)
             }
             DUWT.remove(p.getUUID());
-            if (t % 10 == 0 && (p.onGround() || p.isInWater()) && !p.isPassenger()) {
-                LAATST_OPEN.put(p.getUUID(), p.position());
-            }
+            onthoudOpen(p, t);
             return false;
         }
+        duwTerug(sl, p, z, t);
+        return true;
+    }
+
+    /** Pushes (or puts) a player back out of closed zone z. */
+    private static void duwTerug(ServerLevel sl, ServerPlayer p, int z, long t) {
         Vec3 terug = LAATST_OPEN.get(p.getUUID());
         int keer = DUWT.merge(p.getUUID(), 1, Integer::sum);
         if (terug != null && keer < 30 && terug.distanceTo(p.position()) < DUW_AFSTAND && !p.isFallFlying() && !p.isPassenger()) {
@@ -719,10 +772,9 @@ public final class ZonePoort {
             zetTerug(sl, p, terug);
         }
         meld(p, z, t);
-        return true;
     }
 
-    /** Puts the player back on his last open spot (De Haven when there is none), off any mount, no fall damage. */
+    /** Puts the player back on his last open spot (none: on the mainland the nearest playable ground, else De Haven), off any mount. */
     static void zetTerug(ServerLevel sl, ServerPlayer p, @Nullable Vec3 terug) {
         if (p.isPassenger()) {
             p.stopRiding();
@@ -730,12 +782,20 @@ public final class ZonePoort {
         if (p.isFallFlying()) {
             p.stopFallFlying();
         }
-        Vec3 waar = terug != null ? terug : veiligeHaven(sl);
+        Vec3 waar = terug != null ? terug : Continent.op(p) ? vasteland(sl, p.getX(), p.getZ()) : veiligeHaven(sl);
         p.teleport(new TeleportTransition(sl, waar, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
         p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();
         DUWT.remove(p.getUUID());
         sl.playSound(null, BlockPos.containing(waar), SoundEvents.CHICKEN_EGG, SoundSource.PLAYERS, 0.6f, 1.4f);
+    }
+
+    /** z8: the nearest playable ground on the mainland (never all the way back to De Haven from there). */
+    static Vec3 vasteland(ServerLevel sl, double x, double z) {
+        double[] q = GrauweNevel.terugPunt(x, z, 10);
+        int bx = (int) Math.floor(q[0]), bz = (int) Math.floor(q[1]);
+        int y = sl.getChunk(bx >> 4, bz >> 4).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx & 15, bz & 15) + 1;
+        return new Vec3(bx + 0.5, y, bz + 0.5);
     }
 
     static Vec3 veiligeHaven(ServerLevel sl) {

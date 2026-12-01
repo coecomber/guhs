@@ -126,6 +126,11 @@ public final class Voltooiing {
         }
     }
 
+    /** z8: forget the built pages (what is on them may follow the open zones). */
+    public static void ververs() {
+        GEBOUWD.clear();
+    }
+
     /** Piep-leven: pages a player only gets to see once he found the place (book id -> found?). */
     public static final Map<String, java.util.function.Predicate<ServerPlayer>> VERBORGEN = new java.util.concurrent.ConcurrentHashMap<>();
 

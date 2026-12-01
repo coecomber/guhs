@@ -49,7 +49,7 @@ public final class AmbachtBoek {
 
     static List<Categorie> bouw() {
         List<Categorie> l = new ArrayList<>();
-        for (int zone = 1; zone <= AmbachtPlekken.maxZone(); zone++) {   // U-AMBACHT2: zones 4 + 5
+        for (int zone : AmbachtPlekken.zones()) {   // U-AMBACHT2: zones 4 + 5; z8: only the numbers that are used
             List<Ding> d = new ArrayList<>();
             for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
                 if (g.zone() == zone) {
@@ -66,6 +66,7 @@ public final class AmbachtBoek {
                 case 4 -> "minecraft:brain_coral";
                 case 5 -> "minecraft:feather";
                 case PiepHaken.ZONE -> "minecraft:pink_petals";
+                case 8 -> "minecraft:shield";
                 default -> "minecraft:string";   // 1.10.4: zone 6 (Het Zijdeland)
             }, d, zone == PiepHaken.ZONE));   // (the secret Paradise is shown, but never counts for the 100 %)
         }

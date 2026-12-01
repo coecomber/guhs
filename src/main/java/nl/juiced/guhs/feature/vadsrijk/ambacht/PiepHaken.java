@@ -25,8 +25,8 @@ import nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepSfeer;
  * activity (flower picking, fruit from the orchard, fishing in the lake, blossom honey; the cheese mill asks no level). The herbs and
  * fish are T5-T7; a spot of level 70+ now and then gives a top material, like the rest of the continent.
  * <ul>
- *   <li>The groups are {@link #ZONE} 8 in the ambacht tables only (a page of their own in the Ambachtsboek, own hive limit); nothing else
- *   in the Vadsrijk knows a zone 8. The anchors are wereld's {@code pp_} spots ({@link PiepGebied#plek}).</li>
+ *   <li>The groups are {@link #ZONE} 99 in the ambacht tables only (a page of their own in the Ambachtsboek, own hive limit). Until 1.11.5
+ *   it was 8; zone 8 is Het Ridderrijk now ({@link Imkeren#zoneVan} reads old hives by their group). The anchors are wereld's {@code pp_} spots ({@link PiepGebied#plek}).</li>
  *   <li>Materials: the normal ones of the spot's tier; the orchard gives {@code piepkers} instead, and some spots give a sweet extra
  *   (paradijsbloesem, parelkoi). The Paradise materials ({@link Materialen#PARADIJS}) are never on the Bestelbord, in the shops or in
  *   the 100 % of the Ambachtsboek ("sst...": shown as ??? until found).</li>
@@ -34,8 +34,8 @@ import nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepSfeer;
  * </ul>
  */
 public final class PiepHaken {
-    /** The ambacht tables' number of the Paradise (NOT a Vadsrijk zone). */
-    public static final int ZONE = 8;
+    /** The ambacht tables' number of the Paradise (NOT a Vadsrijk zone; the same as KampvuurReizen.PARADIJS). */
+    public static final int ZONE = 99;
     public static final String PRE = "pp_", FRUIT = "pp_fruit_", KORF = "pp_korf_";
     public static final String BLOESEM = "paradijsbloesem", KERS = "piepkers", HONING = "paradijshoning", KOI = "parelkoi", KAASJE = "piepkaasje";
 

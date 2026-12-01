@@ -42,7 +42,7 @@ public final class VadsrijkBiomen {
             "vl_niemandsland", "vl_paradijs", "vl_paradijsbergen", "vl_kieszone_a", "vl_kieszone_b", "vl_kieszone_c", "vl_kleine_zone",
             "vl_keizerrijk");
     /** U-OVERGANG: every id incl. the sea-band biomes (tools/features/vadsrijk_u_overgang.py band_ids(), same order). */
-    public static final List<String> IDS = metZeeband(BASIS);
+    public static final List<String> IDS = metZeeband(java.util.stream.Stream.concat(BASIS.stream(), nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8Wereld.BIOMEN.stream()).toList());   // z8
     public static final int ZEE = IDS.indexOf("zee"), KLOOF = IDS.indexOf("kloof"), TUSSENLAND = IDS.indexOf("tussenland");
 
     /** The Kloof ravine (tools/vadsrijk/wereld/kaart.py KLOOF and GebiedMist.KLOOF_LIJN, world coordinates). */
@@ -130,6 +130,10 @@ public final class VadsrijkBiomen {
         if (z7 != null) {
             return IDS.indexOf(z7);
         }
+        String z8 = nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8Wereld.biome(x, z);   // z8: Het Ridderrijk
+        if (z8 != null) {
+            return IDS.indexOf(z8);
+        }
         String vl = nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.biome(x, z);   // 1.11: the mainland's placeholder biomes
         if (vl != null) {
             return IDS.indexOf(vl);
@@ -163,6 +167,10 @@ public final class VadsrijkBiomen {
         String z7 = nl.juiced.guhs.feature.vadsrijk.zone7.wereld.Z7Wereld.biome(x, z);   // zone 7 Vadswatt
         if (z7 != null) {
             return IDS.indexOf(z7);
+        }
+        String z8 = nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8Wereld.biome(x, z);   // z8: Het Ridderrijk
+        if (z8 != null) {
+            return IDS.indexOf(z8);
         }
         String vl = nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm.biome(x, z);   // 1.11: the mainland's placeholder biomes
         if (vl != null) {

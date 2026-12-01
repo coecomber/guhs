@@ -152,6 +152,9 @@ public final class AmbachtRegistry {
         if (Zone7Haken.inZone7(x, z)) {
             return Zone7Haken.KERN;   // Z7-ambacht: zone 7
         }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone8(x, z)) {
+            return Zone7Haken.KERN;   // z8: no core of its own (cap 80): zone 8's bosses give the Raderkern
+        }
         if (nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.inZone6(x, z)) {
             return "sterrenkern";   // 1.10.4: zone 6
         }

@@ -67,7 +67,8 @@ public final class ReiskaartIndeling {
             new Plek("lampionkust", 4, 1846, -470, VadsrijkZones.LAND_Z4),
             new Plek("hoogvads", 5, 2716, -520, VadsrijkZones.LAND_Z5),
             new Plek("zijdeland", 6, 3762, -800, VadsrijkZones.LAND_Z6),
-            new Plek("vadswatt", 7, 3840, -1866, VadsrijkZones.LAND_Z7));
+            new Plek("vadswatt", 7, 3840, -1866, VadsrijkZones.LAND_Z7),
+            new Plek("ridderrijk", 8, 5190, -248, VadsrijkZones.LAND_Z8));   // z8: De Driesprong
 
     @Nullable
     public static Plek plek(String id) {
@@ -100,7 +101,7 @@ public final class ReiskaartIndeling {
     }
 
     /** Piep-leven: the label (+ the map's little picture) of Het Piep Paradijs: only sent to players who found it ({@link Reiskaart#namen}). */
-    public static final Naam PARADIJS = new Naam("piep_paradijs", 8, 4950, -1380);
+    public static final Naam PARADIJS = new Naam("piep_paradijs", 99, 4950, -1380);
 
     public static final List<Naam> NAMEN = List.of(
             new Naam("klodderweide", 1, 380, 50),
@@ -136,5 +137,13 @@ public final class ReiskaartIndeling {
             new Naam("z7_hoeves", 7, 4230, -2170),
             new Naam("z7_kopermijn", 7, 3700, -2400),
             new Naam("z7_proefveld", 7, 4240, -2330),
-            new Naam("z7_zijdeoever", 7, 3700, -1630));
+            new Naam("z7_zijdeoever", 7, 3700, -1630),
+            new Naam("z8_hertenburcht", 8, 4740, -620),
+            new Naam("z8_zwanenburcht", 8, 5560, -660),
+            new Naam("z8_berenburcht", 8, 4850, -70),
+            new Naam("z8_dassenburcht", 8, 5650, -270),
+            new Naam("z8_toernooiveld", 8, 5180, -420),
+            new Naam("z8_hertenbos", 8, 4850, -450),
+            new Naam("z8_jachtbos", 8, 5340, -110),
+            new Naam("z8_dassenland", 8, 5640, -450));
 }

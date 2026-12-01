@@ -28,6 +28,7 @@ public final class ZonePoortRegistry {
     }
 
     public static void register(IEventBus modBus) {
+        nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN = ZonePoortConfig::open;   // z8: the mist over a later zone lifts with its gate
         ModList.get().getModContainerById(Guhs.MODID).ifPresent(c -> c.registerConfig(ModConfig.Type.SERVER, ZonePoortConfig.SPEC, "guhs-vadsrijk-zones.toml"));
         nl.juiced.guhs.world.TikWacht.post("ZonePoortRegistry:31", e -> ZonePoort.tik(e.getServer()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> ZonePoort.vergeet(e.getEntity().getUUID()));
@@ -41,6 +42,7 @@ public final class ZonePoortRegistry {
         z.then(Commands.literal("open").then(Commands.argument("n", IntegerArgumentType.integer(1, ZonePoort.MAX_ZONE)).executes(c -> {
             int n = IntegerArgumentType.getInteger(c, "n");
             ZonePoortConfig.zet(n);
+            nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.ververs();   // (z8: which no-man's-land page a thing is on follows the open zones)
             for (ServerPlayer p : c.getSource().getServer().getPlayerList().getPlayers()) {
                 Spelers.sync(p);   // (the HUD bar: the soft cap moved; the quest tracker follows within a second by itself)
             }

@@ -33,6 +33,11 @@ public final class GrauweNevel {
 
     /** Dev switch ({@code /guhs vadsrijk indeling nevel aan|uit}). */
     public static volatile boolean aan = true;
+    /**
+     * z8-contract: the highest open zone (the server's {@code openZones}; a SERVER config, so clients know it too). Parts of
+     * {@link #SPEELBAAR} that belong to a later zone ({@link #vanaf}) only exist once that zone is open. ZonePoortRegistry sets it.
+     */
+    public static volatile java.util.function.IntSupplier OPEN = () -> 7;
     /** Live state of the paradise ({@code /guhs vadsrijk indeling paradijs open|dicht}); starts at {@link #PARADIJS_OPEN}. */
     public static volatile boolean paradijsOpen = PARADIJS_OPEN;
     /** Ops (permission 2) walk through the nevel and into the closed paradise ({@code /guhs vadsrijk indeling nevel streng}: off). */
@@ -181,14 +186,41 @@ public final class GrauweNevel {
         l.add(weg("weg_saffraan_a", 22, 4250, -750, 4296, -742, 4480, -668, 4650, -600));        // towards kieszone A
         l.add(weg("weg_oostweg", 22, 4480, -1880, 4540, -1882, 4640, -1960, 4790, -2060));       // the Oostweg towards kieszone B
         l.add(weg("weg_vadswatt_c", 22, 4482, -2400, 4520, -2510, 4560, -2625, 4600, -2745));    // north-east towards kieszone C
+        // z8: Het Ridderrijk (zone 8), all of it only from openZones 8 ({@link #vanaf}); website: an id z8* opens at zone 8 (nevel.py)
+        l.add(zone("z8"));
+        l.add(vak(VadsrijkZones.Zone.Z8, 24));
+        l.add(veelhoek("z8_overgang", 4240, -860, 4570, -860, 4570, -40, 4240, -40));             // the strip from the Zijdeland (x 4288..4543)
+        l.add(veelhoek("z8_zuidkust", 4240, -120, 5860, -120, 5860, 230, 4240, 230));              // the bay of De Berenkuil and the beaches, out to sea
+        gang(l, "tunnel_z");                                                        // the Paradise's south tunnel comes out in Het Ridderrijk
         SPEELBAAR = List.copyOf(l);
     }
 
     // ------------------------------------------------------------------------------------------------ queries
+    /** The zone a part of {@link #SPEELBAAR} opens with: "z8..." and "gang_tunnel_z" = 8, the parts of zones 6/7 = 0 (always). */
+    public static int vanaf(String id) {
+        if (id.equals("gang_tunnel_z")) {
+            return 8;
+        }
+        int n = 0;
+        for (int i = 1; id.startsWith("z") && i < id.length() && Character.isDigit(id.charAt(i)); i++) {
+            n = n * 10 + id.charAt(i) - '0';
+        }
+        return n > 7 ? n : 0;
+    }
+
+    /** Does this part / free area belong to a zone the server has not opened? */
+    public static boolean dicht(String id) {
+        int n = vanaf(id);
+        return n > 0 && n > OPEN.getAsInt();
+    }
+
     /** How deep inside the playable part x/z is (blocks, roughly; < 0 = in the nevel). */
     public static double diepte(double x, double z) {
         double best = -Double.MAX_VALUE;
         for (Gebied g : SPEELBAAR) {
+            if (dicht(g.id())) {
+                continue;
+            }
             double d = g.diepte(x, z);
             if (d > best) {
                 best = d;
@@ -207,6 +239,9 @@ public final class GrauweNevel {
     public static double diepteZicht(double x, double z) {
         double best = -Double.MAX_VALUE;
         for (Gebied g : SPEELBAAR) {
+            if (dicht(g.id())) {
+                continue;
+            }
             double d = g instanceof Kom k ? k.open(x, z) : g.diepte(x, z);
             if (d > best) {
                 best = d;

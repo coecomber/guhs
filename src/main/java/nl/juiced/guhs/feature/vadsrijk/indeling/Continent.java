@@ -3,8 +3,8 @@ package nl.juiced.guhs.feature.vadsrijk.indeling;
 import net.minecraft.world.entity.Entity;
 
 /**
- * Round 3 (Ronde 19, "Feedback test client 3"): is a spot on Het Grote Vasteland (the big continent: zone 6, zone 7, the
- * no-man's-land and every later mainland zone) rather than on the islands (camp, zones 1-5)? 3D zone lookup first
+ * Round 3 (Ronde 19, "Feedback test client 3"): is a spot on Het Grote Vasteland (the big continent: zone 6 and every later zone, the
+ * no-man's-land, the pocket of zone 8's raid) rather than on the islands (camp, zones 1-5)? 3D zone lookup first
  * ({@link VadsrijkZones#zoneVan(double, double, double)}: zone 5 lies above zone 4), then the mainland box of {@link VastelandVorm}.
  * Used for the continent rules: every mount a flat +{@link #RIJDIER_BONUS} speed (+100 points of its speed %: 300 % becomes 400 %),
  * the Knuffelsprong (C) stores 2 charges.
@@ -21,9 +21,9 @@ public final class Continent {
     public static boolean op(double x, double y, double z) {
         VadsrijkZones.Zone zo = VadsrijkZones.zoneVan(x, y, z);
         if (zo != null) {
-            return zo == VadsrijkZones.Zone.Z6 || zo == VadsrijkZones.Zone.Z7;
+            return zo.ordinal() >= VadsrijkZones.Zone.Z6.ordinal();   // z8: every mainland zone, not a list (it failed silently for a new one)
         }
-        return VastelandVorm.inGebied(x, z);
+        return VastelandVorm.inGebied(x, z) || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z);
     }
 
     public static boolean op(Entity e) {

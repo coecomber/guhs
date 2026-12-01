@@ -50,6 +50,11 @@ public final class VoltooiingRegistry {
                 }
             }
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) {
+                VoltooiingTitels.nerdAf(p);   // z8: "Nerd" comes later
+            }
+        });
         NeoForge.EVENT_BUS.addListener(VoltooiingRegistry::commando);
     }
 

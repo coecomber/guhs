@@ -58,7 +58,8 @@ public class VadsrijkQuestWezensGameTests {
                     continue;
                 }
                 String doel = buit ? d.bron().isEmpty() ? "*" : d.bron() : d.doel();
-                boolean kan = Spawners.alle().stream().filter(s -> !s.id().startsWith("test:") && !s.id().startsWith("z7kerker:"))
+                boolean kan = Spawners.alle().stream().filter(s -> !s.id().startsWith("test:") && !s.id().startsWith("z7kerker:")
+                                && !s.id().startsWith("z8kerker:") && !s.id().startsWith("z8raid:"))
                         .anyMatch(s -> doel.equals("*") || gebieden(s).stream().anyMatch(g -> NpcHaken.pastMob(doel, type(s), g)));
                 if (!kan) {
                     fout.add(q.id() + ": nothing spawns for " + doel);

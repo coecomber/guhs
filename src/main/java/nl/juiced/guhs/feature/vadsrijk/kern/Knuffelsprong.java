@@ -36,7 +36,7 @@ public final class Knuffelsprong {
 
     public static boolean gebruik(ServerPlayer p) {
         if (!Vadsrijk.in(p) || p.isSpectator() || RijkScenes.bezig(p) || Statussen.heeft(p, Status.VERDOOFD) || p.isPassenger() || p.isFallFlying()
-                || p.getAbilities().flying) {
+                || p.getAbilities().flying || nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern.bezig(p)) {
             return false;
         }
         SpelerData d = Spelers.data(p);

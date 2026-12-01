@@ -1007,7 +1007,7 @@ def paradijs_beek_tunnel(c):
 # markers (zone outlines, entrances, the bridge)
 # =====================================================================================================================
 BORDEN = {
-    "A": ["Kieszone A", "De Lange Vinger", "Generaal Brie van Bluf", "(nog in aanbouw)"],
+    "A": ["Achter de heuvels", "klinkt een", "trompet. Vals.", "(nog in aanbouw)"],   # (text only: lang vadsrijk.vasteland.bord.a.*, zone 8 is a surprise)
     "B": ["Kieszone B", "De Duim", "Maarschalk Drukduim", "(nog in aanbouw)"],
     "C": ["Kieszone C", "(thema nog geheim)", "", "(nog in aanbouw)"],
     "S": ["Kleine zone", "oost van de bergring", "", "(nog in aanbouw)"],

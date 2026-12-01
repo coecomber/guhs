@@ -99,10 +99,7 @@ public final class KampvuurReizen {
         if (id.equals(nl.juiced.guhs.feature.vadsrijk.piep.leven.PpBoek.ID)) {
             return PARADIJS;
         }
-        if (id.length() == 5 && id.startsWith("zone") && id.charAt(4) >= '1' && id.charAt(4) <= '9') {
-            return id.charAt(4) - '0';
-        }
-        return 0;
+        return BoekIndeling.nr(id);   // ("zone3" = 3, "zone10" = 10)
     }
 
     /** The campfire entries of a zone page (its "kampvuur" category). */

@@ -53,6 +53,8 @@ public final class WebRegistry {
         WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6Raid.inToren(p) ? WebPosities.RAID : null);
         WebPosities.VERBORGEN_PLEKKEN.add(p -> WebPosities.inZ6Kerker(p.getX(), p.getY(), p.getZ()) ? WebPosities.KERKER : null);
         WebPosities.VERBORGEN_PLEKKEN.add(p -> WebPosities.inZ7Kerker(p.getX(), p.getY(), p.getZ()) ? WebPosities.KERKER : null);   // Z7-verhaal
+        WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.RAID : null);   // z8
+        WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone8.kerker.Z8KerkerPlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.KERKER : null);   // z8
     }
 
     /** U-SITE: every player can hide from (and come back on) the live map of guhs.nl/vadsrijk. */

@@ -120,6 +120,9 @@ public final class GeluidPlan {
     /** Z7-ambacht: any other zone-7 id (the kerker rooms, the Kopermijn run, a map regen) and the zone-7 box. */
     private static final Streek ZONE7 = new Streek("z7", List.of("vadswatt_oever"), "weide");
 
+    /** z8: any zone-8 id without a streek of its own ({@link #EXTRA}: the leven slice puts them there) and the zone-8 box. */
+    private static final Streek ZONE8 = new Streek("z8", List.of("vadswatt_oever"), "weide");
+
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
     }
@@ -154,6 +157,9 @@ public final class GeluidPlan {
             if (gebied.startsWith("z7") && StadsMuziek.stadVan(gebied) == null) {   // Z7-ambacht (z7_, z7kerker_, ...)
                 return ZONE7;
             }
+            if (gebied.startsWith("z8") && StadsMuziek.stadVan(gebied) == null) {   // z8 (z8_, z8kerker_, ...)
+                return ZONE8;
+            }
             if (StadsMuziek.stadVan(gebied) != null) {
                 return null;
             }
@@ -174,6 +180,10 @@ public final class GeluidPlan {
         }
         if (inZone7(x, z) && StadsMuziek.stadOp(x, y, z) == null) {
             return ZONE7;
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone8(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 8
+                && StadsMuziek.stadOp(x, y, z) == null) {
+            return ZONE8;
         }
         return null;
     }
@@ -226,7 +236,7 @@ public final class GeluidPlan {
         if (p.startsWith("vr_z6raid_baas_ster_")) {   // U-Z6MUZIEK: the three constellations share one theme
             return "sterrenbeelden";
         }
-        for (String pre : new String[] {"vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
+        for (String pre : new String[] {"vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
             if (p.startsWith(pre)) {
                 p = p.substring(pre.length());
                 break;

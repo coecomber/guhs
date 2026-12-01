@@ -283,7 +283,8 @@ public final class DungeonRij {
     public static boolean inRaid(ServerPlayer p) {
         try {
             return nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6Raid.inGroep(p)
-                    || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.inGroep(p);   // Z7-RAID
+                    || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.inGroep(p)   // Z7-RAID
+                    || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.inGroep(p);   // z8
         } catch (LinkageError e) {
             return false;
         }

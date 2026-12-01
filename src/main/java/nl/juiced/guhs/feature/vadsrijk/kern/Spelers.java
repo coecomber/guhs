@@ -150,6 +150,9 @@ public final class Spelers {
      * ({@link #wisselKlasse}). Without a class weapon: true (the weak punch).
      */
     public static boolean voorAanval(ServerPlayer p) {
+        if (nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern.bezig(p)) {
+            return false;   // z8: in a tournament game: no attacks (SPELEN 1.2)
+        }
         Uitrusting u = wapenInHand(p);
         if (u == null) {
             return true;

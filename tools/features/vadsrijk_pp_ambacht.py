@@ -57,7 +57,7 @@ for _id, (_k, _nl, _rnl) in DRANKEN.items():
 t(S + "recept.post_oorstrikje", "Roze oorstrikje (naar huis)")
 t(S + "vis.paradijs", "Alleen in Het Piep Paradijs. Sst!")
 t(S + "boek.hint.vis.paradijs", "Zwemt alleen in een heel geheim meertje (%s). Sst!")
-t(S + "boek.cat.plekken.8", "Plekken Piep Paradijs")
+t(S + "boek.cat.plekken.99", "Plekken Piep Paradijs")   # (99 = PiepHaken.ZONE; 8 is Het Ridderrijk)
 
 # ---- the spot groups (PiepHaken) ----------------------------------------------------------------------------------------------------
 GROEPEN = {

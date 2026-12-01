@@ -40,6 +40,8 @@ public final class Quests {
     public static final String BESTAND_Z7 = "/data/guhs/vadsrijk/npc/quests_z7.json";
     /** Z7-leven (round 3): the little quests of no-man's-land between zone 6 and 7 (tools/features/vadsrijk_nl_leven.py; ids z7_nl_*). */
     public static final String BESTAND_NL = "/data/guhs/vadsrijk/npc/quests_nl.json";
+    /** Zone 8 Het Ridderrijk (tools/features/vadsrijk_z8verhaal.py; ids z8_*, the no-man's-land ones z8_nl_*): read after zone 7's no-man's-land. */
+    public static final String BESTAND_Z8 = "/data/guhs/vadsrijk/npc/quests_z8.json";
     /** Piep-leven: the little quests of Het Piep Paradijs (tools/features/vadsrijk_pp_leven.py; ids pp_*, not on a numbered zone's page). */
     public static final String BESTAND_PP = "/data/guhs/vadsrijk/npc/quests_pp.json";
     /**
@@ -92,6 +94,7 @@ public final class Quests {
         leesNa(m, BESTAND_Z6);   // U-Z6VERHAAL
         leesNa(m, BESTAND_Z7);   // Z7-verhaal
         leesNa(m, BESTAND_NL);   // Z7-leven
+        leesNa(m, BESTAND_Z8);   // z8
         leesNa(m, BESTAND_PP);   // Piep-leven
         return Collections.unmodifiableMap(voegIn(m, BESTAND_AMBACHT));   // 1.10.4
     }

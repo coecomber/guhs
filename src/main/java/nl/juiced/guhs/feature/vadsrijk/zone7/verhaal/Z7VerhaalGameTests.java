@@ -168,7 +168,7 @@ public class Z7VerhaalGameTests {
             helper.assertTrue(ZonePoort.questDicht(p, Quests.van(Z7Haken.EERSTE)), "zone 7's first quest is never offered then");
             helper.assertTrue(ZonePoort.plekZone("vadswatt") == 7 && ZonePoort.zoneOp(3840.5, 64, -1866.5) == 7, "Vadswatt is zone 7");
             ZonePoortConfig.TEST = 7;
-            helper.assertTrue(ZonePoort.alleOpen() && !ZonePoort.serverDicht(p, 7), "openZones 7: open");
+            helper.assertTrue(!ZonePoort.serverDicht(p, 7) && ZonePoort.serverDicht(p, 8), "openZones 7: open, zone 8 not yet");
         } finally {
             ZonePoortConfig.TEST = was;
             ZonePoort.TEST_STRENG = streng;

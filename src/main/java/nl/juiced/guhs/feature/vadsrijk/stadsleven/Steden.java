@@ -56,6 +56,7 @@ public final class Steden {
         voeg("rozenkloof", 6, false, "z6_rozenkloof");   // zone 6 (u-z6wereld): works once its areas are merged
         voeg("saffraanpoort", 6, false, "z6_saffraanpoort");
         voeg("vadswatt", 7, false, "z7_vadswatt");   // Z7-ambacht: zone 7, Vadswatt (gossip pool roddel.z7)
+        nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.STADSLEVEN.forEach((id, gebieden) -> voeg(id, 8, false, gebieden.toArray(String[]::new)));   // z8 (gossip pool roddel.z8)
     }
 
     private static void voeg(String id, int zone, boolean koud, String... gebieden) {

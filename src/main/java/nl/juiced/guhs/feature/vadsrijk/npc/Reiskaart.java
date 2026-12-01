@@ -25,7 +25,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
  */
 public final class Reiskaart {
     /** All places in map order (their spots: {@link ReiskaartIndeling#PLEKKEN}). */
-    public static final List<String> PLEKKEN = List.of("knuffelkamp", "zwamzoet", "kandijkom", "schemerwortel", "lampionkust", "hoogvads", "zijdeland", "vadswatt");   // T-Z4VERHAAL: zone4 -> lampionkust; T-Z5VERHAAL: + hoogvads; U-Z6VERHAAL: + zijdeland; Z7-verhaal: + vadswatt
+    public static final List<String> PLEKKEN = List.of("knuffelkamp", "zwamzoet", "kandijkom", "schemerwortel", "lampionkust", "hoogvads", "zijdeland", "vadswatt", "ridderrijk");   // T-Z4VERHAAL: zone4 -> lampionkust; T-Z5VERHAAL: + hoogvads; U-Z6VERHAAL: + zijdeland; Z7-verhaal: + vadswatt
     /** States: open (click to fly), you are here, not discovered yet (grey "?", reason), a teaser for later (grey "?"). */
     public static final int OPEN = 0, HIER = 1, ONBEKEND = 2, TEASER = 3;
     /** How long after opening the map a choice is accepted (ticks): the map can only be used at an airship NPC. */
@@ -48,6 +48,9 @@ public final class Reiskaart {
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.zone7(p.getX(), p.getY(), p.getZ())) {
             return "vadswatt";   // Z7-verhaal
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8VerhaalPlekken.zone8(p.getX(), p.getY(), p.getZ())) {
+            return "ridderrijk";   // z8
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone4.verhaal.Z4VerhaalPlekken.zone4(p.getX(), p.getY(), p.getZ())) {
             return "lampionkust";   // T-Z4VERHAAL
@@ -84,6 +87,9 @@ public final class Reiskaart {
         if (id.equals("vadswatt") && !nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7Verhaal.magZien(p)) {   // Z7-verhaal: a teaser until zone 6's story is done
             return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
         }
+        if (id.equals("ridderrijk") && !nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Reizen.magZien(p)) {   // z8
+            return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
+        }
         if (id.equals("hoogvads") && !nl.juiced.guhs.feature.vadsrijk.zone5.verhaal.Z5Verhaal.magZien(p)) {   // T-Z5VERHAAL: a teaser until zone 4 is done
             return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
         }
@@ -101,6 +107,9 @@ public final class Reiskaart {
     public static NpcPayloads.Reiskaart bouw(ServerPlayer p) {
         List<NpcPayloads.ReisPlek> l = new ArrayList<>();
         for (String id : PLEKKEN) {
+            if (id.equals("ridderrijk") && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.serverDicht(p, 8)) {
+                continue;   // z8: no teaser before the server opens it (who lives there is a surprise)
+            }
             l.add(plek(p, id));
         }
         return new NpcPayloads.Reiskaart(hier(p), l, p.getBlockX(), p.getBlockZ(), namen(p), vuren(p));
@@ -114,7 +123,7 @@ public final class Reiskaart {
     /** 1.10.3: the area labels of the zones that are open for this player (no spoilers for closed zones). */
     public static List<NpcPayloads.ReisNaam> namen(ServerPlayer p) {
         List<NpcPayloads.ReisNaam> l = new ArrayList<>();
-        boolean[] zicht = new boolean[8];
+        boolean[] zicht = new boolean[nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE + 1];
         for (int z = 0; z < zicht.length; z++) {
             zicht[z] = zoneZichtbaar(p, z);
         }

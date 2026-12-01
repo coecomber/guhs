@@ -65,7 +65,7 @@ public class VadsrijkAmbachtPiepGameTests {
         TreeSet<Integer> pluk = new TreeSet<>(), vis = new TreeSet<>();
         for (Groep g : AmbachtPlekken.GROEPEN) {
             if (g.id().startsWith(PiepHaken.PRE) != PiepHaken.is(g)) {
-                helper.fail(g.id() + ": pp_ and zone 8 belong together");
+                helper.fail(g.id() + ": pp_ and the Paradise number belong together");
             }
             if (!PiepHaken.is(g)) {
                 continue;
@@ -157,6 +157,28 @@ public class VadsrijkAmbachtPiepGameTests {
         helper.succeed();
     }
 
+    /** z8: hives placed in the Paradise before 1.12.0 were saved as "zone 8"; that number is Het Ridderrijk now: they stay the Paradise's. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void oudeKorven(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        CompoundTag alle = new CompoundTag();
+        for (String id : List.of("pp_korf_boomgaard_0", "pp_korf_bloemenvelden_3", "z7_korf_molens_1", "onbekend_korf_2")) {
+            CompoundTag k = new CompoundTag();
+            k.putLong("laatst", AmbachtData.nu());
+            k.putInt("raten", 3);
+            k.putInt("zone", id.startsWith("pp_") ? 8 : id.startsWith("z7_") ? 7 : 5);
+            alle.put(id, k);
+        }
+        AmbachtData.tag(p).put("korven", alle);
+        helper.assertTrue(PiepHaken.ZONE == 99 && Imkeren.inZone(p, 8) == 0 && Imkeren.inZone(p, PiepHaken.ZONE) == 2, "2 in the Paradise, 0 in Het Ridderrijk: "
+                + Imkeren.inZone(p, PiepHaken.ZONE) + " / " + Imkeren.inZone(p, 8));
+        helper.assertTrue(Imkeren.inZone(p, 7) == 1 && Imkeren.inZone(p, 5) == 1, "the others by their group, an unknown one by its number");
+        helper.assertTrue(!AmbachtPlekken.zones().contains(8) && AmbachtPlekken.zones().get(AmbachtPlekken.zones().size() - 1) == PiepHaken.ZONE
+                || !Zone8Haken.PLEKKEN.isEmpty(), "used zone numbers: " + AmbachtPlekken.zones());
+        helper.assertTrue(net.minecraft.locale.Language.getInstance().getOrDefault("vadsrijk.ambacht.boek.cat.plekken.99").contains("Paradijs"), "its page name");
+        helper.succeed();
+    }
+
     /** The Paradise materials come from nowhere else, are never ordered, and the recipes are hidden and powerless. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void blijftGeheim(GameTestHelper helper) {
@@ -193,6 +215,9 @@ public class VadsrijkAmbachtPiepGameTests {
         helper.assertTrue(zichtbaar(p) && plekkenRij(p), "shown after");
         for (var c : AmbachtBoek.bouw()) {
             if (c.id().equals("plekken_8")) {
+                helper.fail("the Paradise is no longer page 8");
+            }
+            if (c.id().equals("plekken_99")) {
                 helper.assertTrue(c.later() && c.dingen().stream().allMatch(d -> d.geheim()), "the Paradise page: shown, not counted");
             }
             c.dingen().stream().filter(d -> d.id().equals(PiepHaken.KOI) || d.id().equals(PiepHaken.HONING) || d.id().equals("bloesemthee"))

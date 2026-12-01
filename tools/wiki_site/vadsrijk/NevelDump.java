@@ -9,6 +9,7 @@ public final class NevelDump {
     private static final int N = 3000;
 
     public static void main(String[] a) {
+        GrauweNevel.OPEN = () -> 99;   // (every zone open: nevel.py's diepte; the map itself asks kaartdiepte(n))
         StringBuilder s = new StringBuilder();
         s.append("{\"paradijs_open\": ").append(GrauweNevel.PARADIJS_OPEN).append(", \"punten\": [\n");
         Random r = new Random(1150);

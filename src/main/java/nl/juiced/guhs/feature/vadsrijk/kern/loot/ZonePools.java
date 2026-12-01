@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * <p>The tables are read at call time (items' {@code lootErbij} adds pieces at server start, so a cache could miss them).
  */
 public final class ZonePools {
-    public static final int ZONES = 7;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables)
+    public static final int ZONES = 8;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*)
 
     private ZonePools() {
     }
@@ -31,7 +31,7 @@ public final class ZonePools {
     /** A named boss/raid/dream item ({@code baas_*}, {@code zNbaas_*}, {@code z5droom_*}, {@code z6raid_*}). */
     public static boolean benoemd(String id) {
         return id.startsWith("baas_") || id.matches("z\\dbaas_.*") || id.startsWith("z5droom_") || id.startsWith("z6raid_") || id.startsWith("z7raid_")
-                || id.startsWith("z7kerker_") || id.startsWith("z7grot_");   // (Z7-wezens: the zone-7 raid / dungeon / cave named items)
+                || id.startsWith("z7kerker_") || id.startsWith("z7grot_") || id.startsWith("z8raid_") || id.startsWith("z8kerker_");   // (Z7-wezens: the zone-7 raid / dungeon / cave named items)
     }
 
     /** Craft-only (Maatwerk). */
@@ -45,7 +45,7 @@ public final class ZonePools {
             return false;
         }
         String naam = tabelId.substring(prefix(zone).length());
-        return !naam.startsWith("contract_") && !naam.equals("wapens") && !naam.equals("centralewacht");   // (Z7-wezens: the dungeon set is not open-world loot)
+        return !naam.startsWith("contract_") && !naam.equals("wapens") && !naam.equals("centralewacht") && !naam.equals("kroonwacht");   // (Z7-wezens: the dungeon set is not open-world loot)
     }
 
     /** Every base type id of the zone's pool (all classes), in registration-table order. */
@@ -69,7 +69,11 @@ public final class ZonePools {
     /** The pool for a player of class {@code klasse}: the zone's types that are not a weapon of another class. */
     public static List<BasisType> voorZone(int zone, @Nullable String klasse) {
         List<BasisType> l = new ArrayList<>();
-        for (String id : ids(zone)) {
+        Set<String> pool = ids(zone);
+        if (pool.isEmpty() && zone > 1) {
+            pool = ids(zone - 1);   // z8: (no tables of that zone in this build)
+        }
+        for (String id : pool) {
             BasisType t = BasisTypes.van(id);
             if (t != null && (t.slot() != Slot.WAPEN || klasse == null || klasse.equals(t.klasse()))) {
                 l.add(t);

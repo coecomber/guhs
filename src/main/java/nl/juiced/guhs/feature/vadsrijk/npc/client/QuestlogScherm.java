@@ -47,6 +47,12 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             "z6_zijdeland", "z6_bakens", "z6_rijdieren", "z6_steden", "z6_toren",
             // Z7-verhaal: zone 7 (tools/features/vadsrijk_u_z7verhaal.py GIDS)
             "z7_vadswatt", "z7_wijken", "z7_rijdieren", "z7_reizen", "z7_steden", "z7_wijstoren"};
+
+    /** {@link #GIDS} + zone 8's pages (z8, the story slice's list). */
+    static String[] gids() {
+        return java.util.stream.Stream.concat(java.util.Arrays.stream(GIDS), nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Gids.PAGINAS.stream()).toArray(String[]::new);
+    }
+
     private static final String[] TABS = {"quests", "geheimen", "wezens", "gids"};
 
     private CompoundTag data;
@@ -72,8 +78,9 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
         };
         if (tab == 3) {
             boolean z7 = data.toString().contains("z7_");   // Z7-verhaal: zone 7's pages only once a zone-7 quest is in your log (no spoilers while it is closed)
-            for (String g : GIDS) {
-                if (g.startsWith("z7_") && !z7) {
+            boolean z8 = data.toString().contains("z8_");   // z8: likewise
+            for (String g : gids()) {
+                if (g.startsWith("z7_") && !z7 || g.startsWith("z8_") && !z8) {
                     continue;
                 }
                 CompoundTag t = new CompoundTag();

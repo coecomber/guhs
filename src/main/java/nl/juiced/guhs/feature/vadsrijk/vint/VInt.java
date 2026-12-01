@@ -27,6 +27,10 @@ public final class VInt {
     public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek Z7RAID_STREEK =
             new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z7raid_toren", java.util.List.of(), "toren");
 
+    /** z8: the pocket of De Rijdende Burcht (its music is the raid slice's own; no area themes). */
+    public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek Z8RAID_STREEK =
+            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z8raid_burcht", java.util.List.of(), "toren");
+
     private VInt() {
     }
 
@@ -63,6 +67,9 @@ public final class VInt {
         // The Tandwielspin mount roll is the rijdieren slice's RijdierBuit source (z7raid_tandwielspin), asked by Z7RaidHaken.
         nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
                 nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidPlekken.verdieping(x, y, z) >= 0 ? Z7RAID_STREEK : null);
+        nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
+                nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z) ? Z8RAID_STREEK : null);   // z8
+        nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         // u-questrobot's find (z6_s15_oostroute): the tracker pointed every soup bowl at refugee 1; now at the next one without soup
         nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> {

@@ -258,7 +258,7 @@ public final class QuestRobot {
             if (lv >= q.lv() && !Questlog.beschikbaar(p, q) && q.na().stream().anyMatch(n -> n.startsWith("@"))) {
                 return false;   // (the mount gate: wait until a mount is owned; reported at the end when it never opens)
             }
-            if (lv < q.lv()) {
+            if (lv < q.lv() && !(ZONDER_GRIND && Questlog.levelVrij(q))) {
                 if (q.lv() > CAP) {
                     vast(u, "aannemen", "levelpoort lv " + q.lv() + " is hoger dan de cap " + CAP);
                     return false;
@@ -924,6 +924,8 @@ public final class QuestRobot {
 
     // ---- zone flags + airship gates ------------------------------------------------------------------------------------------------
 
+    /** z8: true = a continent quest is played at the level the player has (its level is advice: the "straight from Hoogvads" run). */
+    public static boolean ZONDER_GRIND;
     /** zone -> [flag that the end of the zone sets, the airship line to the NEXT zone]. */
     static final Map<Integer, String[]> ZONES = Map.of(
             1, new String[] {"zone1_klaar", "kandijkom"},
@@ -932,10 +934,11 @@ public final class QuestRobot {
             4, new String[] {"zone4_klaar", "hoogvads"},
             5, new String[] {"zone5_klaar", "zijdeland"},
             6, new String[] {"zone6_klaar", ""},   // (zone 7 Vadswatt is reached on foot over the bridge: no airship line)
-            7, new String[] {"zone7_klaar", ""});   // Z7-verhaal
+            7, new String[] {"zone7_klaar", ""},   // Z7-verhaal
+            8, new String[] {"zone8_klaar", ""});   // z8
 
     private void zoneVlaggen(List<Quest> lijst, Set<Integer> gemeld) {
-        for (int z = 1; z <= 7; z++) {   // Z7-verhaal: was 6
+        for (int z = 1; z <= ZONES.size(); z++) {   // Z7-verhaal: was 6; z8: the table's size
             if (gemeld.contains(z)) {
                 continue;
             }

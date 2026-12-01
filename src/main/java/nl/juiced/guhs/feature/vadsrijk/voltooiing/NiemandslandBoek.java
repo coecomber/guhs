@@ -101,11 +101,14 @@ public final class NiemandslandBoek {
 
     // ---- the split -----------------------------------------------------------------------------------------------------------------
 
-    /** The zone (with a sub-page) whose tile box is nearest to this spot; 0 = there are no sub-pages. */
+    /** The zone (with a sub-page, open on this server) whose tile box is nearest to this spot; 0 = there are no sub-pages. */
     public static int dichtsteZone(double x, double z) {
         int beste = 0;
         double best = Double.MAX_VALUE;
         for (int n : PAGINAS) {
+            if (GrauweNevel.dicht("z" + n)) {
+                continue;   // z8: a later zone takes nothing from the others before it opens
+            }
             VadsrijkZones.Zone zo = VadsrijkZones.Zone.valueOf("Z" + n);
             double dx = Math.max(Math.max(zo.minX - x, x - (zo.maxX + 1)), 0), dz = Math.max(Math.max(zo.minZ - z, z - (zo.maxZ + 1)), 0);
             double d = Math.hypot(dx, dz);

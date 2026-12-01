@@ -261,17 +261,22 @@ public class AmbachtScherm extends EcoScherm {
 
     private void plekken(GuiGraphicsExtractor g) {
         // (U-AMBACHT2: every zone; the zone-4 fishing spots were missing here. 1.11: 4 columns x 2 rows, zone 7 ran into the lines below;
-        // the 8th block = Het Piep Paradijs, once found)
+        // the last block = Het Piep Paradijs, once found; z8: five columns once Het Ridderrijk (zone 8) has spots too)
         ListTag l = data.getListOrEmpty("plekken");
-        int kolommen = 4, kolom = (w - 16) / kolommen, rijH = 64;
+        boolean acht = false;
+        for (int i = 0; i < l.size(); i++) {
+            acht |= l.getCompoundOrEmpty(i).getIntOr("zone", 1) == 8;
+        }
+        int kolommen = acht ? 5 : 4, kolom = (w - 16) / kolommen, rijH = 64;
         int zone = 0, x = left + 8, y = top + 42;
         for (int i = 0; i < l.size(); i++) {
             CompoundTag e = l.getCompoundOrEmpty(i);
             int z = e.getIntOr("zone", 1);
             if (z != zone) {
                 zone = z;
-                x = left + 8 + ((z - 1) % kolommen) * kolom;
-                y = top + 42 + ((z - 1) / kolommen) * rijH;
+                int vak = z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? acht ? 8 : 7 : z - 1;
+                x = left + 8 + (vak % kolommen) * kolom;
+                y = top + 42 + (vak / kolommen) * rijH;
                 g.text(font, (z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")
                         : Component.translatable("vadsrijk.ambacht.boek.zone", z)).withStyle(ChatFormatting.BOLD), x, y, TEKST, false);
                 y += 12;

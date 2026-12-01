@@ -48,12 +48,9 @@ public final class Imkeren {
 
     /** The zone this hive counts for (-1: unknown). */
     static int zoneVan(CompoundTag alle, String id) {
-        int z = alle.getCompoundOrEmpty(id).getIntOr("zone", -1);
-        if (z < 0) {   // (a hive from before 1.10.19: its group knows the zone)
-            AmbachtPlekken.Groep g = groepVan(id);
-            z = g == null ? -1 : g.zone();
-        }
-        return z;
+        // z8: the group first: the stored number of the Paradise's hives is 8 (until 1.11.5), and 8 is Het Ridderrijk now
+        AmbachtPlekken.Groep g = groepVan(id);
+        return g != null ? g.zone() : alle.getCompoundOrEmpty(id).getIntOr("zone", -1);
     }
 
     /** The group of a hive id ({@code <group>_<n>}), or null. */

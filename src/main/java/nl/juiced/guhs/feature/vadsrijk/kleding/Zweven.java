@@ -67,7 +67,7 @@ public final class Zweven {
 
     /** May this player glide here (place rules only)? */
     public static boolean mag(ServerPlayer p) {
-        if (!Vadsrijk.in(p) || p.isSpectator() || RijkScenes.bezig(p)) {
+        if (!Vadsrijk.in(p) || p.isSpectator() || RijkScenes.bezig(p) || nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern.bezig(p)) {
             return false;
         }
         if (Arenas.op(p.getX(), p.getY(), p.getZ()) != null) {

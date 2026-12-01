@@ -78,6 +78,7 @@ public final class Barrieres {
             new Vrij("z5", 2795, -520, 420, 200, 150),
             new Vrij("z6", 3730, -760, 470, 330, -64),            // U-Z6WERELD: Het Zijdeland (the mainland west coast x ~3292; De Roze Kliffen + de Zijdewind across the strait)
             new Vrij("z7", 4000, -2048, 490, 460, -64),           // zone 7 Vadswatt (relocated, continent layout; closed by the gate)
+            new Vrij("z8", 5184, -352, 660, 500, -64),            // zone 8 Het Ridderrijk (only while it is open: GrauweNevel.dicht)
             new Vrij("proeftuin", 3096, 3096, 140, 140, -64));
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */
@@ -108,7 +109,7 @@ public final class Barrieres {
             return true;
         }
         for (Vrij v : VRIJ) {
-            if (v.bevat(x, y, z)) {
+            if (v.bevat(x, y, z) && !GrauweNevel.dicht(v.zone())) {   // (z8: a later zone's free area only counts once the zone is open)
                 return true;
             }
         }
@@ -121,6 +122,9 @@ public final class Barrieres {
         Vrij best = VRIJ.get(1);
         double bd = Double.MAX_VALUE;
         for (Vrij v : VRIJ) {
+            if (GrauweNevel.dicht(v.zone())) {
+                continue;
+            }
             double d = (v.maat(x, z) - 1) * Math.min(v.rx(), v.rz()) + (y < v.vanafY() ? v.vanafY() - y : 0);
             if (d < bd) {
                 bd = d;
@@ -149,7 +153,7 @@ public final class Barrieres {
                 return "vasteland";
             }
         }
-        if (x > 4150 && z > -1250 && z < -300) {          // U-Z6WERELD: east of the Zijdeland (zone 7 later)
+        if (x > 4150 && x < 4288 && z > -1250 && z < -300) {   // (z8: never on the strip to Het Ridderrijk)          // U-Z6WERELD: east of the Zijdeland (zone 7 later)
             return "oostgrens";
         }
         if (x > 3060 && x < 3330 && z > -1150 && z < -360) {   // U-Z6WERELD: the strait between Hoogvads and the Roze Kliffen

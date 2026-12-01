@@ -278,7 +278,7 @@ public final class AmbachtSchermen {
 
     static void plekken(ServerPlayer p, CompoundTag d) {
         ListTag l = new ListTag();
-        for (int zone = 1; zone <= AmbachtPlekken.maxZone(); zone++) {   // U-AMBACHT2: zones 4 and 5 too (the zone-4 fishing spots were missing)
+        for (int zone : AmbachtPlekken.zones()) {   // U-AMBACHT2: zones 4 and 5 too (the zone-4 fishing spots were missing)
             if (zone == PiepHaken.ZONE && !PiepHaken.kent(p)) {
                 continue;   // (the Paradise only once you found it)
             }

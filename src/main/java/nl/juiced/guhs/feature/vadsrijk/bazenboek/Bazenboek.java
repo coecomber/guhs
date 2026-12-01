@@ -189,6 +189,15 @@ public final class Bazenboek {
         z7("z7raid_posterwand", "posterwand", "z7_wijstoren", "raid", "z7raid:posterwand", null);
         z7("z7raid_omroep", "omroep", "z7_wijstoren", "raid", "z7raid:omroep", null);
         z7("z7raid_wijsneus", "wijsneus", "z7_wijstoren", "raid", "z7raid:wijsneus", "z7raid_tandwielspin");
+        // zone 8: Het Ridderrijk (z8-contract; ids from guhs_vw_tools/Z8_IDS.md; a row only when its entity exists in this build)
+        los("z8_reus", 8, "vr_z8_baas_reus", "z8_rijk", null, "z8bazen:reus", null);
+        los("z8_draak", 8, "vr_z8_baas_draak", "z8_rijk", null, "z8bazen:draak", null);
+        los("z8kerker_deurwachters", 8, "vr_z8kerker_baas_deurwachters", "z8_kroonruine", "dungeon", "z8kerker:deurwachters", null);
+        los("z8kerker_kruimels", 8, "vr_z8kerker_baas_kruimels", "z8_kroonruine", "dungeon", "z8kerker:kruimels", null);
+        los("z8kerker_harnas", 8, "vr_z8kerker_baas_harnas", "z8_kroonruine", "dungeon", "z8kerker:harnas", null);
+        los("z8raid_stempel", 8, "vr_z8raid_baas_stempel", "z8_rijdende_burcht", "raid", "z8raid:stempel", null);
+        los("z8raid_streng", 8, "vr_z8raid_baas_streng", "z8_rijdende_burcht", "raid", "z8raid:streng", null);
+        los("z8raid_brie", 8, "vr_z8raid_baas_brie", "z8_rijdende_burcht", "raid", "z8raid:brie", null);
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")
@@ -200,11 +209,19 @@ public final class Bazenboek {
 
     /** Z7-wezens: a zone-7 boss of another slice, only when its entity type {@code guhs:vr_z7_baas_<naam>} is registered. */
     private static void z7(String id, String naam, String gebied, String soort, @Nullable String arena, @Nullable String mount) {
-        String type = "guhs:vr_z7_baas_" + naam;
+        los(id, 7, "vr_z7_baas_" + naam, gebied, soort, arena, mount);
+    }
+
+    /** z8: a boss row of any zone, only when its entity type {@code guhs:<type>} is registered. */
+    private static void los(String id, int zone, String pad, String gebied, @Nullable String soort, @Nullable String arena, @Nullable String mount) {
+        String type = "guhs:" + pad;
         if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.Identifier.parse(type))) {
             return;
         }
-        Baas b = e(id, 7, type).gebied(gebied).soort(soort);
+        Baas b = e(id, zone, type).gebied(gebied);
+        if (soort != null) {
+            b.soort(soort);
+        }
         if (arena != null) {
             b.arena(arena);
         }

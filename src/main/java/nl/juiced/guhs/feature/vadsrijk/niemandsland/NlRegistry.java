@@ -33,6 +33,7 @@ public final class NlRegistry {
         String t = ZoneBoeken.T;
         NiemandslandBoek.pagina(6, BELONING);
         NiemandslandBoek.pagina(7, BELONING);
+        NiemandslandBoek.pagina(8, BELONING);   // z8: the strip Zijdeland - Het Ridderrijk (hidden until the server opens zone 8: Z8VerhaalRegistry)
         NiemandslandBoek.quests(id -> id.startsWith("z7_nl_"), q -> NlPlekken.NPC.get(q.gever()));
         NiemandslandBoek.bron("uitkijk", t + "cat.uitkijk", "minecraft:spyglass", () -> {
             List<WereldPlekken.Uitkijk> uit = new ArrayList<>();

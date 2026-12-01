@@ -383,6 +383,10 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_z7kerker',   # Z7-kerker: Het Hart van de Centrale + De Kopermijn (feature/vadsrijk/zone7/kerker)
             'vadsrijk_pp_wereld',   # piep-wereld: the Paradise's zone-only deco blocks guhs:pp_* (feature/vadsrijk/piep/wereld)
             'vadsrijk_pp_wezens',   # piep-wezens: Het Piep Paradijs, creatures + Knuffelalbum + pets + Pluiseenhoorn (feature/vadsrijk/piep/wezens)
+            # zone 8 Het Ridderrijk: one module per slice (keep at the end: the variant seeds), slice 0 last (the shared tables win)
+            'vadsrijk_z8verhaal', 'vadsrijk_z8wezens', 'vadsrijk_z8kerker', 'vadsrijk_z8raid', 'vadsrijk_z8rijdieren',
+            'vadsrijk_z8spelen', 'vadsrijk_z8wapen', 'vadsrijk_z8beweging', 'vadsrijk_z8leven',
+            'vadsrijk_z8contract',
             ]
 
 

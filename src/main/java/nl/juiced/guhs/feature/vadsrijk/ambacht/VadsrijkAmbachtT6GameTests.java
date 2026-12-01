@@ -49,7 +49,7 @@ public class VadsrijkAmbachtT6GameTests {
     @GuhTest(template = "empty", batch = BATCH)
     public static void groepenT6(GameTestHelper helper) {
         helper.assertTrue(AmbachtXp.MAX_TIER >= 6 && AmbachtXp.tierVoor(48) == 6 && AmbachtXp.tierVoor(47) == 5, "T6 from 48");
-        helper.assertTrue(AmbachtPlekken.maxZone() >= 6, "the book pages go to zone 6 (Z7-ambacht: and 7)");
+        helper.assertTrue(AmbachtPlekken.zones().contains(6) && AmbachtPlekken.zones().contains(7), "the book pages go to zone 6 (Z7-ambacht: and 7)");
         int erts = 0, hout = 0, kruid = 0, vis = 0, korf = 0;
         for (Zone6Haken.Plek z : Zone6Haken.PLEKKEN) {
             Groep g = AmbachtPlekken.groep(z.id());

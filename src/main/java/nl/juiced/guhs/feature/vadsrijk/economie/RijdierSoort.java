@@ -95,6 +95,10 @@ public enum RijdierSoort {
      */
     public enum Eigenschap {
         KLEUREN, ZWEEFT, STEVIG,
+        /** z8 (no mount has it yet, slice rijden): swims fast on water, waddles on land (the Reuzenzwaan; NOT {@link #WATER}: that is the boat's own entity). */
+        ZWEMMER,
+        /** z8 (no mount has it yet, slice rijden): only fast downhill (the Zeepkist). */
+        BERGAF,
         /** T-INT (t-z4boot): sails on water instead of walking (own entity, physics, renderer and looks screen). */
         WATER,
         /** U-TAPIJT: hovers over ground and water and glides with momentum (the flying carpet: tapijt.TapijtEntity). */
