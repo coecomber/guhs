@@ -137,6 +137,10 @@ public final class Recepten {
         POST.put("duikbril", () -> new ItemStack(ModItems.clothingItem(GuhClothes.DUIKBRIL)));
         POST.put("oorstrikje", () -> new ItemStack(ModItems.clothingItem(GuhClothes.OORSTRIKJE_ROZE)));   // Het Piep Paradijs
         POST.put("sterrencape", () -> new ItemStack(ModItems.clothingItem(GuhClothes.STERRENCAPE)));
+        // z8-leven: the knights' deco of Het Ridderrijk (feature/vadsrijk/zone8/leven; ThuisWaren lets it home)
+        for (String d : nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8LevenRegistry.SIER) {
+            POST.put("z8_" + d, () -> nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8LevenRegistry.sier(d));
+        }
         WAREN.put("snelpootjesdrankje", () -> new ItemStack(EcoSpul.SNELPOOTJESDRANKJE.get()));   // 1.10.4: no longer in the shops
         WAREN.put("vahoegdrankje", () -> new ItemStack(EcoSpul.VAHOEGDRANKJE.get()));
 
@@ -255,6 +259,15 @@ public final class Recepten {
         r("post_ballonbril", Ambacht.SMEDEN, 74, 7, "post:ballonbril", 1, i(2, "gloeibrons"), i(2, "ketelhout"), i(2, "smeerhars"));
         r("post_ballonpet", Ambacht.SMEDEN, 76, 7, "post:ballonpet", 1, i(2, "gloeibrons"), i(4, "poetskatoen"), i(1, "ketelhout"));
         r("post_duikbril", Ambacht.SMEDEN, 78, 7, "post:duikbril", 1, i(3, "gloeibrons"), i(2, "smeerhars"), i(1, "tandwielkarper"));
+        // z8-leven: the deco of Het Ridderrijk
+        r("post_z8_vaandel_hert", Ambacht.SMEDEN, 60, 7, "post:z8_vaandel_hert", 1, i(4, "poetskatoen"), i(2, "stoomeikhout"), i(1, "dakmunt"));
+        r("post_z8_vaandel_zwaan", Ambacht.SMEDEN, 60, 7, "post:z8_vaandel_zwaan", 1, i(4, "poetskatoen"), i(2, "stoomeikhout"), i(1, "zijdedraad"));
+        r("post_z8_vaandel_beer", Ambacht.SMEDEN, 60, 7, "post:z8_vaandel_beer", 1, i(4, "poetskatoen"), i(2, "stoomeikhout"), i(1, HONING7));
+        r("post_z8_soepkom", Ambacht.SMEDEN, 65, 7, "post:z8_soepkom", 1, i(5, "vadskoper"), i(2, "dakmunt"));
+        r("post_z8_schild", Ambacht.SMEDEN, 67, 7, "post:z8_schild", 1, i(4, "vadskoper"), i(3, "stoomeikhout"));
+        r("post_z8_wapenrek", Ambacht.SMEDEN, 69, 7, "post:z8_wapenrek", 1, i(6, "stoomeikhout"), i(2, "smeerhars"));
+        r("post_z8_molshoop", Ambacht.SMEDEN, 71, 7, "post:z8_molshoop", 1, i(3, "poetskatoen"), i(3, "dakmunt"), i(1, "stoomeikhout"));
+        r("post_z8_harnasje", Ambacht.SMEDEN, 75, 7, "post:z8_harnasje", 1, i(8, "vadskoper"), i(2, "smeerhars"), i(1, "gloeibrons"));
         r("post_sterrencape", Ambacht.SMEDEN, 80, 7, "post:sterrencape", 1, i(4, "gloeibrons"), i(6, "poetskatoen"), i(4, "glinstergruis"), i(2, "vonkenbloem"));
 
         // ---- U-AMBACHT2: T4 (zone 4, De Lampionkust) and T5 (zone 5, Hoogvads) Koken ------------------------------------------------
