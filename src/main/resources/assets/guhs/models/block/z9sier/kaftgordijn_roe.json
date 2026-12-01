@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "goud": "guhs:block/z9sier/goud",
+    "gordijngoud": "guhs:block/z9sier/gordijngoud",
+    "particle": "guhs:block/z9sier/goud"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        12.4
+      ],
+      "to": [
+        16,
+        15.6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.6
+          ],
+          "texture": "#goud"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.6
+          ],
+          "texture": "#goud"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.6
+          ],
+          "texture": "#goud"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.6
+          ],
+          "texture": "#goud"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.6
+          ],
+          "texture": "#goud"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.6
+          ],
+          "texture": "#goud"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12.6,
+        12.8
+      ],
+      "to": [
+        16,
+        14.2,
+        13.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            16,
+            7
+          ],
+          "texture": "#gordijngoud"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            16,
+            7
+          ],
+          "texture": "#gordijngoud"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.6
+          ],
+          "texture": "#gordijngoud"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.6
+          ],
+          "texture": "#gordijngoud"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#gordijngoud"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#gordijngoud"
+        }
+      }
+    }
+  ]
+}

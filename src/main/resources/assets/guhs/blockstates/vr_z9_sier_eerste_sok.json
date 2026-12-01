@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/z9sier/eerste_sok"
+    },
+    "facing=east": {
+      "model": "guhs:block/z9sier/eerste_sok",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/z9sier/eerste_sok",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/z9sier/eerste_sok",
+      "y": 270
+    }
+  }
+}

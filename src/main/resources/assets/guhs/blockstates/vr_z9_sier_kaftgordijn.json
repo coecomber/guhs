@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "boven": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_roe"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "onder": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_zoom"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "boven": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_roe",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "onder": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_zoom",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "boven": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_roe",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "onder": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_zoom",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "boven": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_roe",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "onder": "true"
+      },
+      "apply": {
+        "model": "guhs:block/z9sier/kaftgordijn_zoom",
+        "y": 270
+      }
+    }
+  ]
+}

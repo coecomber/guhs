@@ -1,0 +1,146 @@
+{
+  "textures": {
+    "hallo": "guhs:item/vr_z9_spullen/hallo",
+    "papier": "guhs:item/vr_z9_spullen/papier",
+    "nietje": "guhs:item/vr_z9_spullen/nietje",
+    "particle": "guhs:item/vr_z9_spullen/hallo"
+  },
+  "elements": [
+    {
+      "from": [
+        3.9,
+        -5.6,
+        5.25
+      ],
+      "to": [
+        8.1,
+        -2.6,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14,
+            10
+          ],
+          "texture": "#hallo"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4.2,
+            3.0
+          ],
+          "texture": "#papier"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.0
+          ],
+          "texture": "#papier"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            3.0
+          ],
+          "texture": "#papier"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.2,
+            0.5
+          ],
+          "texture": "#papier"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.2,
+            0.5
+          ],
+          "texture": "#papier"
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        -2.7,
+        5.15
+      ],
+      "to": [
+        6.4,
+        -2.1,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.6
+          ],
+          "texture": "#nietje"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.6
+          ],
+          "texture": "#nietje"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.6
+          ],
+          "texture": "#nietje"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.6
+          ],
+          "texture": "#nietje"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.5
+          ],
+          "texture": "#nietje"
+        }
+      }
+    }
+  ]
+}

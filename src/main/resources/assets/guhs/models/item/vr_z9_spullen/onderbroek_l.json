@@ -1,0 +1,127 @@
+{
+  "textures": {
+    "hartjes": "guhs:item/vr_z9_spullen/hartjes",
+    "broekband": "guhs:item/vr_z9_spullen/broekband",
+    "particle": "guhs:item/vr_z9_spullen/hartjes"
+  },
+  "elements": [
+    {
+      "from": [
+        5.35,
+        -4.6,
+        5.35
+      ],
+      "to": [
+        9.75,
+        0.2,
+        10.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.7,
+            4.4,
+            7.5
+          ],
+          "texture": "#hartjes"
+        },
+        "south": {
+          "uv": [
+            0,
+            2.7,
+            4.4,
+            7.5
+          ],
+          "texture": "#hartjes"
+        },
+        "west": {
+          "uv": [
+            0,
+            2.7,
+            5.3,
+            7.5
+          ],
+          "texture": "#hartjes"
+        },
+        "east": {
+          "uv": [
+            0,
+            2.7,
+            5.3,
+            7.5
+          ],
+          "texture": "#hartjes"
+        }
+      }
+    },
+    {
+      "from": [
+        5.15,
+        -5.4,
+        5.15
+      ],
+      "to": [
+        9.75,
+        -4.4,
+        10.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            1.0
+          ],
+          "texture": "#broekband"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            1.0
+          ],
+          "texture": "#broekband"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5.7,
+            1.0
+          ],
+          "texture": "#broekband"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5.7,
+            1.0
+          ],
+          "texture": "#broekband"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            5.7
+          ],
+          "texture": "#broekband"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            5.7
+          ],
+          "texture": "#broekband"
+        }
+      }
+    }
+  ]
+}

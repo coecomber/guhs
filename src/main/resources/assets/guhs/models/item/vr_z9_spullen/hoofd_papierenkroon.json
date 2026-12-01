@@ -1,0 +1,2371 @@
+{
+  "textures": {
+    "kroonpapier": "guhs:item/vr_z9_spullen/kroonpapier",
+    "nietje": "guhs:item/vr_z9_spullen/nietje",
+    "particle": "guhs:item/vr_z9_spullen/kroonpapier"
+  },
+  "elements": [
+    {
+      "from": [
+        3.3,
+        6.8,
+        3.2
+      ],
+      "to": [
+        12.7,
+        9.4,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.3,
+        6.8,
+        12.3
+      ],
+      "to": [
+        12.7,
+        9.4,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        6.8,
+        3.2
+      ],
+      "to": [
+        3.7,
+        9.4,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        6.8,
+        3.2
+      ],
+      "to": [
+        12.8,
+        9.4,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.3,
+        9.4,
+        3.2
+      ],
+      "to": [
+        5.5,
+        10.6,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        10.6,
+        3.2
+      ],
+      "to": [
+        4.9,
+        12.0,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.3,
+        9.4,
+        12.3
+      ],
+      "to": [
+        5.5,
+        10.6,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        10.6,
+        12.3
+      ],
+      "to": [
+        4.9,
+        12.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.7,
+        9.4,
+        3.2
+      ],
+      "to": [
+        7.9,
+        10.6,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.3,
+        10.6,
+        3.2
+      ],
+      "to": [
+        7.3,
+        12.0,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.7,
+        9.4,
+        12.3
+      ],
+      "to": [
+        7.9,
+        10.6,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.3,
+        10.6,
+        12.3
+      ],
+      "to": [
+        7.3,
+        12.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        8.1,
+        9.4,
+        3.2
+      ],
+      "to": [
+        10.3,
+        10.6,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        8.7,
+        10.6,
+        3.2
+      ],
+      "to": [
+        9.7,
+        12.0,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        8.1,
+        9.4,
+        12.3
+      ],
+      "to": [
+        10.3,
+        10.6,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        8.7,
+        10.6,
+        12.3
+      ],
+      "to": [
+        9.7,
+        12.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        9.4,
+        3.2
+      ],
+      "to": [
+        12.7,
+        10.6,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        11.1,
+        10.6,
+        3.2
+      ],
+      "to": [
+        12.1,
+        12.0,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.5,
+        9.4,
+        12.3
+      ],
+      "to": [
+        12.7,
+        10.6,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        11.1,
+        10.6,
+        12.3
+      ],
+      "to": [
+        12.1,
+        12.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        9.4,
+        4.8
+      ],
+      "to": [
+        3.7,
+        10.6,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        10.6,
+        5.5
+      ],
+      "to": [
+        3.7,
+        12.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        9.4,
+        4.8
+      ],
+      "to": [
+        12.8,
+        10.6,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        10.6,
+        5.5
+      ],
+      "to": [
+        12.8,
+        12.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        9.4,
+        7.2
+      ],
+      "to": [
+        3.7,
+        10.6,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        10.6,
+        7.9
+      ],
+      "to": [
+        3.7,
+        12.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        9.2,
+        7.4
+      ],
+      "to": [
+        14.5,
+        9.6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            0.5
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        9.4,
+        9.6
+      ],
+      "to": [
+        3.7,
+        10.6,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        10.6,
+        10.3
+      ],
+      "to": [
+        3.7,
+        12.0,
+        11.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        9.4,
+        9.6
+      ],
+      "to": [
+        12.8,
+        10.6,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            1.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.2
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        12.3,
+        10.6,
+        10.3
+      ],
+      "to": [
+        12.8,
+        12.0,
+        11.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            1.4
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.8
+          ],
+          "texture": "#kroonpapier",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.6,
+        7.6,
+        12.7
+      ],
+      "to": [
+        8.8,
+        8.0,
+        12.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#nietje"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.2,
+            0.5
+          ],
+          "texture": "#nietje"
+        }
+      }
+    }
+  ]
+}
