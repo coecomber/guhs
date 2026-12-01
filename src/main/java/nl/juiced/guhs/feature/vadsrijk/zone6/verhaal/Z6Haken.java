@@ -123,6 +123,7 @@ public final class Z6Haken {
         QuestMotor.ACTIES.put("z6_huisdier", (p, a) -> Z6Verhaal.huisdier(p, a));
         QuestMotor.ACTIES.put("z6_sjacheraar", (p, a) -> nl.juiced.guhs.feature.vadsrijk.economie.Cosmetica.geefTitel(p, "vr_sjacheraar"));
         QuestStap.ROUTES.add(Z6Haken::route);
+        Z6Vindbaar.registreer();   // 1.11.6: the finds are objects you click, the places have a mark
     }
 
     // ---- quest helpers -------------------------------------------------------------------------------------------------------------
@@ -617,8 +618,8 @@ public final class Z6Haken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster, boolean mag) {
-        if (!mag) {
-            return;
+        if (!mag || nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.neemtOver(soort)) {
+            return;   // (1.11.6: the quest finds are clicked; the knuffels and treasures stay as they were)
         }
         CompoundTag gevonden = Questlog.map(p, soort);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {

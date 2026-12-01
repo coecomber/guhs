@@ -1,0 +1,174 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "guhs:item/vr_z6_vondst_draad",
+    "draad": "guhs:item/vr_z6_vondst_draad",
+    "zijde": "guhs:item/vr_z6_vondst_zijde"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        2,
+        5.5
+      ],
+      "to": [
+        10.5,
+        12,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zijde"
+        },
+        "south": {
+          "texture": "#zijde"
+        },
+        "east": {
+          "texture": "#zijde"
+        },
+        "west": {
+          "texture": "#zijde"
+        },
+        "up": {
+          "texture": "#zijde"
+        },
+        "down": {
+          "texture": "#zijde"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zijde"
+        },
+        "south": {
+          "texture": "#zijde"
+        },
+        "east": {
+          "texture": "#zijde"
+        },
+        "west": {
+          "texture": "#zijde"
+        },
+        "up": {
+          "texture": "#zijde"
+        },
+        "down": {
+          "texture": "#zijde"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        13.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zijde"
+        },
+        "south": {
+          "texture": "#zijde"
+        },
+        "east": {
+          "texture": "#zijde"
+        },
+        "west": {
+          "texture": "#zijde"
+        },
+        "up": {
+          "texture": "#zijde"
+        },
+        "down": {
+          "texture": "#zijde"
+        }
+      }
+    },
+    {
+      "from": [
+        7.6,
+        13.5,
+        7.6
+      ],
+      "to": [
+        8.4,
+        16,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#draad"
+        },
+        "south": {
+          "texture": "#draad"
+        },
+        "east": {
+          "texture": "#draad"
+        },
+        "west": {
+          "texture": "#draad"
+        },
+        "up": {
+          "texture": "#draad"
+        },
+        "down": {
+          "texture": "#draad"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}
