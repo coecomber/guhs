@@ -675,7 +675,7 @@ def tuinen(W):
         for zz in (CZ + 10, CZ + 19):
             W.vul(xx, y, zz, xx, y + 3, zz, "pale_oak_fence")
         for c in range(CZ + 11, CZ + 19):
-            W.zet(xx, y + 3, c, "guhs:vw_waslijn[axis=z]")
+            W.zet(xx, y + 3, c, "guhs:vadstouw[axis=z]")
             if c % 2 == 0:
                 W.zet(xx, y + 2, c, "white_wool" if c % 4 else "black_wool")
     W.zet(CX + HX + 4, y, CZ + 22, "water_cauldron[level=3]")
