@@ -178,7 +178,7 @@ public final class Z9VerhaalPlekken {
             Map.entry("vondst:z9_bouwkoek:1", new BlockPos(5845, 90, -1298)),
             Map.entry("vondst:z9_bouwkoek:2", new BlockPos(5858, 90, -1253)),
             Map.entry("vondst:z9_bouwkoek:3", new BlockPos(5847, 91, -1212)),
-            Map.entry("vondst:z9_bouwkoek:4", new BlockPos(5748, 95, -1305)),
+            Map.entry("vondst:z9_bouwkoek:4", new BlockPos(5748, 96, -1305)),
             Map.entry("vondst:z9_pompoen:1", new BlockPos(6181, 92, -1356)),
             Map.entry("vondst:z9_pompoen:2", new BlockPos(6152, 92, -1357)),
             Map.entry("vondst:z9_pompoen:3", new BlockPos(6194, 92, -1403)),
