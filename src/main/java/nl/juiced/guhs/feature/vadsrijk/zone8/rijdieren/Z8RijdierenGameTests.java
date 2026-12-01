@@ -310,7 +310,8 @@ public class Z8RijdierenGameTests {
             e.gezien = false;   // (this rider's game is silent again: the server drives)
         });
         helper.succeedWhen(() -> {
-            helper.assertTrue(klaar.get() == 1, "arrived once: " + klaar.get());
+            helper.assertTrue(klaar.get() == 1, "arrived once: " + klaar.get() + "; plek " + Lijnrijder.plek(p) + " of " + (e.baan() == null ? -1 : e.baan().lengte) + ", v " + e.st.v
+                    + ", removed " + e.isRemoved() + ", riding " + (p.getVehicle() == e) + ", gezien " + e.gezien + ", fase " + e.fase() + ", ticks " + e.tickCount);
             helper.assertTrue(Lijnrijder.plek(p) == -1 && p.getVehicle() == null && e.isRemoved(), "off the horse, the horse is gone");
         });
     }

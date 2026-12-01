@@ -31,6 +31,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.lijn.Vastzittend;
 public class SteekpaardEntity extends RijdierEntity implements Vastzittend {
     private static final EntityDataAccessor<Long> DATA_START = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<org.joml.Vector3fc> DATA_VAN = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<net.minecraft.core.BlockPos> DATA_BLOK = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Float> DATA_YAW = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> DATA_SCHILD = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Float> DATA_LANS_YAW = SynchedEntityData.defineId(SteekpaardEntity.class, EntityDataSerializers.FLOAT);
@@ -64,6 +65,7 @@ public class SteekpaardEntity extends RijdierEntity implements Vastzittend {
         super.defineSynchedData(b);
         b.define(DATA_START, -1L);
         b.define(DATA_VAN, new org.joml.Vector3f());
+        b.define(DATA_BLOK, net.minecraft.core.BlockPos.ZERO);
         b.define(DATA_YAW, 0f);
         b.define(DATA_SCHILD, (byte) SteekRit.MIDDEN);
         b.define(DATA_LANS_YAW, 0f);
@@ -84,7 +86,9 @@ public class SteekpaardEntity extends RijdierEntity implements Vastzittend {
     /** Stands at the start of a run, waiting. */
     public void opstellen(Vec3 van, Vec3 heen) {
         entityData.set(DATA_START, -1L);
-        entityData.set(DATA_VAN, new org.joml.Vector3f((float) van.x, (float) van.y, (float) van.z));
+        net.minecraft.core.BlockPos blok = net.minecraft.core.BlockPos.containing(van);
+        entityData.set(DATA_BLOK, blok);
+        entityData.set(DATA_VAN, new org.joml.Vector3f((float) (van.x - blok.getX()), (float) (van.y - blok.getY()), (float) (van.z - blok.getZ())));
         entityData.set(DATA_YAW, SteekVeld.yaw(heen));
         volg();
     }
@@ -128,13 +132,14 @@ public class SteekpaardEntity extends RijdierEntity implements Vastzittend {
 
     private void volg() {
         org.joml.Vector3fc v = entityData.get(DATA_VAN);
-        if (v.x() == 0 && v.y() == 0 && v.z() == 0) {
-            return;
+        net.minecraft.core.BlockPos blok = entityData.get(DATA_BLOK);
+        if (blok.equals(net.minecraft.core.BlockPos.ZERO)) {
+            return;   // (not set up yet)
         }
         float yaw = entityData.get(DATA_YAW);
         double t = rittik(), d = t < 0 ? 0 : SteekRit.afstand(t);
         Vec3 heen = Vec3.directionFromRotation(0, yaw);
-        setPos(v.x() + heen.x * d, v.y(), v.z() + heen.z * d);
+        setPos(blok.getX() + v.x() + heen.x * d, blok.getY() + v.y(), blok.getZ() + v.z() + heen.z * d);
         setYRot(yaw);
         this.yBodyRot = yaw;
         this.yHeadRot = yaw;

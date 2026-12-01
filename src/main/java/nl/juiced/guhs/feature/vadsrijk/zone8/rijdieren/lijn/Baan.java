@@ -33,8 +33,10 @@ public final class Baan {
 
     private Baan(List<Vec3> punten, @Nullable String naam) {
         List<Vec3> p = new ArrayList<>();
-        for (Vec3 v : punten) {   // (floats, like the synced tag, so both sides compute exactly the same)
-            Vec3 f = new Vec3((float) v.x, (float) v.y, (float) v.z);
+        // (the points as floats from a whole-block origin, like the synced tag, so both sides compute exactly the same, also far out)
+        int[] o = punten.isEmpty() ? new int[3] : new int[] {Mth.floor(punten.get(0).x), Mth.floor(punten.get(0).y), Mth.floor(punten.get(0).z)};
+        for (Vec3 v : punten) {
+            Vec3 f = new Vec3(o[0] + (double) (float) (v.x - o[0]), o[1] + (double) (float) (v.y - o[1]), o[2] + (double) (float) (v.z - o[2]));
             if (p.isEmpty() || p.get(p.size() - 1).distanceToSqr(f) > 1e-4) {
                 p.add(f);
             }
@@ -84,10 +86,11 @@ public final class Baan {
         } else {
             int[] d = new int[n * 3];
             for (int i = 0; i < n; i++) {
-                d[i * 3] = Float.floatToIntBits((float) p.get(i).x);
-                d[i * 3 + 1] = Float.floatToIntBits((float) p.get(i).y);
-                d[i * 3 + 2] = Float.floatToIntBits((float) p.get(i).z);
+                d[i * 3] = Float.floatToIntBits((float) (p.get(i).x - o[0]));
+                d[i * 3 + 1] = Float.floatToIntBits((float) (p.get(i).y - o[1]));
+                d[i * 3 + 2] = Float.floatToIntBits((float) (p.get(i).z - o[2]));
             }
+            tag.putIntArray("o", o);
             tag.putIntArray("p", d);
         }
     }
@@ -120,13 +123,13 @@ public final class Baan {
         if (!naam.isEmpty()) {
             return vanNaam(naam);
         }
-        int[] d = t.getIntArray("p").orElse(new int[0]);
-        if (d.length < 6) {
+        int[] d = t.getIntArray("p").orElse(new int[0]), o = t.getIntArray("o").orElse(new int[0]);
+        if (d.length < 6 || o.length != 3) {
             return null;
         }
         List<Vec3> l = new ArrayList<>();
         for (int i = 0; i + 2 < d.length; i += 3) {
-            l.add(new Vec3(Float.intBitsToFloat(d[i]), Float.intBitsToFloat(d[i + 1]), Float.intBitsToFloat(d[i + 2])));
+            l.add(new Vec3(o[0] + (double) Float.intBitsToFloat(d[i]), o[1] + (double) Float.intBitsToFloat(d[i + 1]), o[2] + (double) Float.intBitsToFloat(d[i + 2])));
         }
         return new Baan(l);
     }

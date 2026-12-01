@@ -147,7 +147,8 @@ public class SteekspelGameTests {
         }
         for (SteekpaardEntity e : new SteekpaardEntity[] {w.paard(d), w.paardVanAnder(d)}) {
             if (e != null) {
-                e.tick();   // (far from the plot: those chunks don't tick in a gametest)
+                e.tick();
+                e.getPassengers().forEach(e::positionRider);   // (far from the plot: those chunks don't tick in a gametest)
             }
         }
         int t = w.ritTik();
