@@ -21,15 +21,15 @@ public final class Z9Kast {
     record Pak(String naam, List<List<String>> dingen, int verf) {
     }
 
-    /** In the order of the mirrors. Ids that start with z9_ come from slice spullen; without them the older look is used. */
+    /** In the order of the mirrors. "leen:" = a piece of slice spullen on loan; without that slice the older look behind it is used. */
     static final List<Pak> PAKKEN = List.of(
-            new Pak("keizerlijk", List.of(List.of("kaap:z9_keizer", "kaap:knuffelorde"), List.of("accessoire:z9_papieren_kroon", "accessoire:kristaltiara")), 0xC83A4A),
-            new Pak("kwakkend", List.of(List.of("accessoire:z9_kartonnen_snavel", "accessoire:oortjes"), List.of("vleugel:z9_zwaan", "vleugel:pluis")), 0xF4E06A),
-            new Pak("zwierig", List.of(List.of("kaap:sterren"), List.of("accessoire:z9_guhbins_hoed", "accessoire:feestmuts")), 0x3F6FD0),
-            new Pak("eerlijk", List.of(List.of("accessoire:z9_onderbroek", "accessoire:strikje")), 0xFFC8D8),
+            new Pak("keizerlijk", List.of(List.of("kaap:knuffelorde"), List.of("accessoire:kristaltiara")), 0xC83A4A),
+            new Pak("kwakkend", List.of(List.of("leen:snavel", "accessoire:oortjes"), List.of("leen:zwanenvleugels", "vleugel:pluis")), 0xF4E06A),
+            new Pak("zwierig", List.of(List.of("kaap:sterren"), List.of("leen:guhbinhoed", "accessoire:feestmuts"), List.of("leen:linkerlaarzen")), 0x3F6FD0),
+            new Pak("eerlijk", List.of(List.of("leen:onderbroek", "accessoire:strikje"), List.of("leen:naamkaartje")), 0xFFC8D8),
             new Pak("belegen", List.of(List.of("kaap:honingraat"), List.of("accessoire:honingkroon")), 0xF2C04A),
-            new Pak("geleerd", List.of(List.of("kaap:reis"), List.of("accessoire:lampionspeld")), 0x5A4636),
-            new Pak("kikkerlijk", List.of(List.of("accessoire:z9_papieren_kroon", "accessoire:paddenhoedje"), List.of("kaap:mos")), 0x6CC85A));
+            new Pak("geleerd", List.of(List.of("kaap:reis"), List.of("leen:slaapmuts", "accessoire:lampionspeld")), 0x5A4636),
+            new Pak("kikkerlijk", List.of(List.of("leen:papierenkroon", "accessoire:paddenhoedje"), List.of("kaap:mos")), 0x6CC85A));
 
     private Z9Kast() {
     }

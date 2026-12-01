@@ -56,9 +56,10 @@ T = {
     "nies.best": "Jouw verste nies! Het dagrecord is van %s: %s blokken.",
     "nies.stand": "Het dagrecord van vandaag is van %s: %s blokken.",
     # 02 the hedge and the nap
-    "heg.1": "\"Hihi.\"",
-    "heg.2": "\"Niet dáár. Hihihi.\"",
-    "heg.3": "\"Genoeg! Ga maar! Maar zachtjes, ze slapen.\"",
+    "heg.nog": "De heg slaapt heel vast. Er steekt iemand half uit. Vraag het hem eens.",
+    "heg.1": "Hihi.",
+    "heg.2": "Hihihi.",
+    "heg.3": "Hihihihi. Zachtjes!",
     "heg.uit": "De heg giechelt en laat je eruit.",
     "dutje.nog": "Een kussen. Het kussen van iemand die hier slaapt. Nog even niet.",
     "dutje.begin": "Je gaat even liggen. Heel even maar. Nog vijf minuutjes.",

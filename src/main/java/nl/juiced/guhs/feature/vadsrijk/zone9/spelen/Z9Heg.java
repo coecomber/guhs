@@ -11,7 +11,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Deuren;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.SpelBlok;
@@ -23,7 +22,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Vraag;
 /**
  * Doornguhsje: the hedge and the nap. The hedge has three walls; a feather in it ({@code vr_z9_spel_kietel}) on both sides of each wall. Tickle
  * it and it giggles you to the other side: only you, nothing in the world opens. Going out is ALWAYS free, at every wall, and the feather in the
- * courtyard puts you outside the whole hedge at once: nobody is ever locked in. Meld {@code z9:heg} once per wall per quest.
+ * courtyard puts you outside the whole hedge at once: nobody is ever locked in. Going in: once Geeuw asked you (z9_do1_zzz). The meld
+ * {@code z9:heg} and the hedge's words are of slice verhaal (it hears every click at the hedge); this is only the way through.
  */
 public final class Z9Heg {
     public static final int MUREN = 3, DROMEN = 14;
@@ -54,7 +54,7 @@ public final class Z9Heg {
         for (int k = 1; k <= MUREN; k++) {
             Vec3 a = Z9Plek.van(buiten(k)), b = Z9Plek.van(binnen(k));
             if (a != null && b != null) {
-                Z9Deuren.voeg("z9_heg_" + k, BlockPos.containing(Math.min(a.x, b.x) - 2, a.y, Math.min(a.z, b.z) + 1),
+                Z9Deuren.voeg("z9_doornheg_" + k, BlockPos.containing(Math.min(a.x, b.x) - 2, a.y, Math.min(a.z, b.z) + 1),
                         BlockPos.containing(Math.max(a.x, b.x) + 2, a.y + 2, Math.max(a.z, b.z) - 1), "klik op de veer in de heg (van binnen altijd vrij)", true);
             }
         }
@@ -70,7 +70,6 @@ public final class Z9Heg {
             Z9Taak.balk(p, "afstappen");
             return false;
         }
-        giechel(p);
         if (id.equals("z9_02_uitgang")) {
             naar(p, buiten(1));
             Z9Taak.balk(p, "heg.uit");
@@ -82,9 +81,12 @@ public final class Z9Heg {
             Z9Taak.balk(p, "heg.uit");
             return true;
         }
+        if (!Z9Dag.vanaf(p, "z9_do1_zzz")) {
+            Z9Taak.balk(p, "heg.nog");
+            return false;
+        }
         naar(p, binnen(k));
-        Z9Taak.zeg(p, "heg." + k);
-        tel(p, k);
+        Z9Taak.balk(p, "heg." + k);
         return true;
     }
 
@@ -100,19 +102,6 @@ public final class Z9Heg {
         Z9Taak.level(p).playSound(null, p.blockPosition(), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1f, 1.2f);
         Z9Taak.geluid(p, SoundEvents.NOTE_BLOCK_CHIME, 0.7f, 1.6f + p.getRandom().nextFloat() * 0.3f);
         Z9Taak.level(p).sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1, p.getZ(), 14, 0.5, 0.7, 0.5, 0.02);
-    }
-
-    /** Counts this wall once for the quest. */
-    private static void tel(ServerPlayer p, int k) {
-        if (!Questlog.actief(p, "z9_do1_zzz")) {
-            Z9Dag.data(p).remove("heg");
-            return;
-        }
-        int bits = Z9Dag.data(p).getIntOr("heg", 0);
-        if ((bits >> k & 1) == 0) {
-            Z9Dag.data(p).putInt("heg", bits | 1 << k);
-            Z9Dag.verhaal(p, "heg");
-        }
     }
 
     // ---- the nap ----------------------------------------------------------------------------------------------------------------------

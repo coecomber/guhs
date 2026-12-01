@@ -1,6 +1,7 @@
 package nl.juiced.guhs.feature.vadsrijk.zone9.spelen;
 
 import java.util.List;
+import java.util.function.BiConsumer;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,6 +9,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
 import nl.juiced.guhs.feature.vadsrijk.kleding.KledingPayloads;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Effect;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Stop;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Taak;
@@ -20,12 +22,16 @@ public class Z9Leen extends Z9Effect {
     /** Which cosmetics exist decides itself: of every list the first id the wardrobe knows. */
     private final List<List<String>> dingen;
     private final int verf;
+    private final int seconden;
+    /** Pieces of slice spullen on loan: {@code leen:<id>} in a list, through its quest action. */
+    static final String LEEN = "leen:", ACTIE = "z9_leen";
 
     /** @param verf an RGB for the clothes, -1 = none */
     public Z9Leen(String id, int duur, List<List<String>> dingen, int verf) {
         super(id, duur, true);
         this.dingen = dingen;
         this.verf = verf;
+        this.seconden = duur / 20;
     }
 
     /** The look with the borrowed things over it. */
@@ -33,6 +39,12 @@ public class Z9Leen extends Z9Effect {
         CompoundTag u = Kledingkast.uiterlijk(p).copy();
         for (List<String> kand : dingen) {
             for (String id : kand) {
+                if (id.startsWith(LEEN)) {
+                    if (QuestMotor.ACTIES.containsKey(ACTIE)) {
+                        break;
+                    }
+                    continue;
+                }
                 Cosmetica.Ding d = Cosmetica.van(id);
                 if (d != null) {
                     u.putString(d.soort().keuze(), id);
@@ -48,6 +60,14 @@ public class Z9Leen extends Z9Effect {
 
     @Override
     protected void aan(ServerPlayer p) {
+        BiConsumer<ServerPlayer, String> leen = QuestMotor.ACTIES.get(ACTIE);
+        if (leen != null) {
+            for (List<String> kand : dingen) {
+                if (kand.get(0).startsWith(LEEN)) {
+                    leen.accept(p, kand.get(0).substring(LEEN.length()) + ":" + seconden);
+                }
+            }
+        }
         stuur(p, uiterlijk(p, dingen, verf));
     }
 
@@ -62,6 +82,10 @@ public class Z9Leen extends Z9Effect {
 
     @Override
     protected void uit(ServerPlayer p, Z9Stop r) {
+        BiConsumer<ServerPlayer, String> leen = QuestMotor.ACTIES.get(ACTIE);
+        if (leen != null && dingen.stream().anyMatch(k -> k.get(0).startsWith(LEEN))) {
+            leen.accept(p, "weg");
+        }
         Kledingkast.stuurUiterlijk(p);
     }
 

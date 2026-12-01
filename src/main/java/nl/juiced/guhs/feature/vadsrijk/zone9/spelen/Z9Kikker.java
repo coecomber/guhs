@@ -12,7 +12,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.Guhs;
-import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids;
 import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.SpelBlok;
@@ -27,7 +26,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken;
 
 /**
  * De Kikkerblub: Vang de Bal (three balls drop, ONE giggles: click that one; five times, three right = won) and the daily kiss (a joke and a
- * minute of frog jumps, only round the well; also after the story's kiss, meld {@code z9:kikkerkus}).
+ * minute of frog jumps, only round the well; the story's own kiss has its own jump).
  */
 public final class Z9Kikker {
     public static final int RONDES = 5, NODIG = 3, SPRONG_TICKS = 20 * 60;
@@ -39,11 +38,6 @@ public final class Z9Kikker {
     static void init() {
         SpelBlok.KLIKS.put(SpelBlok.Soort.SCHEPNET, (p, pos, st) -> vang(p));
         SpelBlok.KLIKS.put(SpelBlok.Soort.KUSBEL, (p, pos, st) -> kus(p));
-        NpcApi.MELD.add((p, soort, waarde) -> {
-            if (soort.equals(Z9Ids.MELD) && waarde.equals("kikkerkus")) {
-                sprong(p);
-            }
-        });
     }
 
     // ---- the kiss -------------------------------------------------------------------------------------------------------------------------

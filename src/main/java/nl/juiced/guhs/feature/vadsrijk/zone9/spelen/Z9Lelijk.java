@@ -78,7 +78,7 @@ public final class Z9Lelijk {
             return;
         }
         Z9Effect.stop(p, "pak", nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Stop.ZELF);
-        Z9Effect.start(p, new Z9Leen("zwaan", VLEUGELTIJD, List.of(List.of("vleugel:z9_zwaan", "vleugel:pluis")), -1));
+        Z9Effect.start(p, new Z9Leen("zwaan", VLEUGELTIJD, List.of(List.of("leen:zwanenvleugels", "vleugel:pluis")), -1));
         Z9Taak.balk(p, "zwaan." + p.getRandom().nextInt(3));
         Z9Taak.geluid(p, SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f, 1.4f);
         Z9Taak.vonk(p, ParticleTypes.END_ROD, p.position().add(0, 1.2, 0), 14, 0.6, 0.02);
