@@ -1,0 +1,82 @@
+package nl.juiced.guhs.feature.vadsrijk.zone9.spelen;
+
+import java.util.List;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
+import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
+import nl.juiced.guhs.feature.vadsrijk.kleding.KledingPayloads;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Effect;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Stop;
+import nl.juiced.guhs.feature.vadsrijk.zone9.spelen.kern.Z9Taak;
+
+/**
+ * Borrowed looks: for a while everybody sees this player with other wings, cape, hat or dye (through the wardrobe's own packet). Nothing in the
+ * wardrobe changes, no unlocks, no wing tricks: only what is drawn. Sent again every half second (the wardrobe may send the real look meanwhile).
+ */
+public class Z9Leen extends Z9Effect {
+    /** Which cosmetics exist decides itself: of every list the first id the wardrobe knows. */
+    private final List<List<String>> dingen;
+    private final int verf;
+
+    /** @param verf an RGB for the clothes, -1 = none */
+    public Z9Leen(String id, int duur, List<List<String>> dingen, int verf) {
+        super(id, duur, true);
+        this.dingen = dingen;
+        this.verf = verf;
+    }
+
+    /** The look with the borrowed things over it. */
+    static CompoundTag uiterlijk(ServerPlayer p, List<List<String>> dingen, int verf) {
+        CompoundTag u = Kledingkast.uiterlijk(p).copy();
+        for (List<String> kand : dingen) {
+            for (String id : kand) {
+                Cosmetica.Ding d = Cosmetica.van(id);
+                if (d != null) {
+                    u.putString(d.soort().keuze(), id);
+                    break;
+                }
+            }
+        }
+        if (verf >= 0) {
+            u.putInt("verf", verf);
+        }
+        return u;
+    }
+
+    @Override
+    protected void aan(ServerPlayer p) {
+        stuur(p, uiterlijk(p, dingen, verf));
+    }
+
+    @Override
+    protected boolean mag(ServerPlayer p) {
+        if (!Z9Taak.inRijk(p.level())) {
+            return false;
+        }
+        stuur(p, uiterlijk(p, dingen, verf));
+        return true;
+    }
+
+    @Override
+    protected void uit(ServerPlayer p, Z9Stop r) {
+        Kledingkast.stuurUiterlijk(p);
+    }
+
+    private static void stuur(ServerPlayer p, CompoundTag u) {
+        if (p.level().getServer() == null) {
+            return;
+        }
+        for (ServerPlayer x : p.level().getServer().getPlayerList().getPlayers()) {
+            try {
+                if (x.connection != null) {
+                    PacketDistributor.sendToPlayer(x, new KledingPayloads.Uiterlijk(p.getUUID(), u));
+                }
+            } catch (RuntimeException ex) {
+                // (a test player without a real connection)
+            }
+        }
+    }
+}
