@@ -8,6 +8,7 @@ terugportaal honingtak 1388 167 -525 z terugportaal_honingtak 1390 167 -525 3
 terugportaal lampionhaven 1865 66 -457 z terugportaal_lampionhaven 1863 66 -457 4
 terugportaal hoogvads 2713 219 -518 z terugportaal_hoogvads 2715 219 -518 5
 terugportaal luchthaven 2620 217 -455 x terugportaal_luchthaven 2620 217 -453 5
+terugportaal z9_boekenlegger 5976 69 -980 z terugportaal_boekenlegger 5978 69 -980 9
 terugportaal rozenkloof 3392 69 -720 x terugportaal_rozenkloof 3392 69 -718 6
 terugportaal saffraanpoort 3746 71 -873 x terugportaal_saffraanpoort 3746 71 -871 6
 terugportaal vadswatt 3830 64 -1858 x terugportaal_vadswatt 3830 64 -1860 7

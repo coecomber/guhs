@@ -3117,28 +3117,28 @@
 [
 6196,
 88,
--1065
+-1064
 ],
 135,
-"middle of the fold line, on the page (hinge at y 88, corner leaf at 84); block vr_z9_ezelsoor"
+"the middle of the fold line (block vr_z9_ezelsoor)"
 ],
 "z9_ezelsoor_hoek": [
 [
-6208,
-84,
--1051
+6210,
+87,
+-1050
 ],
 315,
-"the open corner (the word and the 13 are meshes)"
+"the corner (the word and the 13 are meshes)"
 ],
 "z9_ezelsoor_onder": [
 [
-6191,
-84,
--1069
+6188,
+88,
+-1072
 ],
 315,
-"crawl space under the fold: strip, letter, treasure"
+"under the fold: strip, letter, treasure"
 ],
 "z9_garen": [
 [

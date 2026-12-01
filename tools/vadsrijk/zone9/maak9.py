@@ -227,8 +227,6 @@ def bouw(P, zonder=()):
         import margebos
         margebos.bouw(W, letters=lambda x, z: bool(P.letter[int(x) - P9.X1, int(z) - P9.Z1]))
         stap("margebos")
-    for (x, z, e) in ((5882, -1126, 0),):
-        pass
     kanaal(W, P)
     schoon(W, P)
     bezet = W._raak[0].any(axis=1)
@@ -240,6 +238,7 @@ def bouw(P, zonder=()):
         LD.sprieten(W, P, log)
         stap("groen")
     decorblokken(W)
+    andere_slices(W)
     letterproef(W, P)
     stap("klaar")
     return W
@@ -272,19 +271,57 @@ def schoon(W, P):
         W.v[ii[q], j[q], kk[q]] = 0
 
 
+KIJK = {0: "south", 90: "west", 180: "north", 270: "east"}
+
+
 def decorblokken(W):
-    """The anchor blocks of slice decor9 (they exist after its merge): vr_z9_decor[nr], vr_z9_slotbord[nr], vr_z9_ezelsoor."""
+    """The empty blocks of slice decor9 that draw per viewer: decor, board, dog-ear, mirror water. No collision, no item."""
     n = 0
+
+    def zet(p, s):
+        W.zet(*p, s)
+        return 1
     for nr in range(1, 14):
-        for soort in ("decor", "slotbord"):
-            a = W.ankers.get("z9_%02d_%s" % (nr, soort))
-            if a and A.bestaat("guhs:vr_z9_" + soort):
-                W.zet(a["p"][0], a["p"][1], a["p"][2], "guhs:vr_z9_%s[nr=%d]" % (soort, nr), keep=True)
-                n += 1
-    if A.bestaat("guhs:vr_z9_ezelsoor"):
-        p = W.ankers["z9_ezelsoor"]["p"]
-        W.zet(*p, "guhs:vr_z9_ezelsoor", keep=True)
+        a = W.ankers["z9_%02d_decor" % nr]["p"]
+        if not W.leeg(*a):
+            log("decoranker %02d bezet:" % nr, W.get(*a))
+        n += zet(a, "guhs:vr_z9_decor[nr=%d]" % nr)
+        b = W.ankers["z9_%02d_slotbord" % nr]
+        x, y, z = b["p"]
+        f = "east" if nr == 9 else "south"                                # (all boards read from the south; 09 is turned a quarter)
+        for d in (-1, 1):                                                 # 2.5 wide: one free cell on both sides
+            q = (x + d, y, z) if f == "south" else (x, y, z + d)
+            for e in (0, 1):
+                s = W.get(q[0], q[1] + e, q[2])
+                if any(w in s for w in ("spriet", "grass", "tulip", "papiertje", "poppy", "daisy", "dandelion", "allium", "bluet", "fern", "cornflower", "lily_of", "rose")):
+                    W.zet(q[0], q[1] + e, q[2], None)
+                elif not s.endswith(":air"):
+                    log("slotbord %02d: %s naast het bord" % (nr, s), q)
+        if not W.leeg(x, y, z):
+            log("slotbord %02d op:" % nr, W.get(x, y, z))
+        n += zet((x, y, z), "guhs:vr_z9_slotbord[facing=%s,nr=%d]" % (f, nr))
+    n += zet(W.ankers["z9_ezelsoor"]["p"], "guhs:vr_z9_ezelsoor")
+    log("spiegel: onder", W.get(5906, 62, -1117), "hier", W.get(5906, 63, -1117))
+    n += zet((5906, 63, -1117), "guhs:vr_z9_spiegel")
     log("decorblokken", n)
+
+
+def andere_slices(W):
+    """Blocks of other slices, placed by their own lists once they are merged (spelen9: spelplek9; figuren9: dingen9_plek)."""
+    try:
+        import spelplek9
+        spelplek9.plaats(W, {k: dict(p=v["p"], yaw=v["yaw"]) for k, v in W.ankers.items()}, log)
+    except ImportError:
+        log("spelplek9 is er nog niet (slice spelen9)")
+    try:
+        import dingen9_plek
+        n = 0
+        for (x, y, z, s) in dingen9_plek.plaatsen({k: tuple(v["p"]) + (v["yaw"],) for k, v in W.ankers.items()}, W.beweging, W.get):
+            W.zet(x, y, z, None if s == "minecraft:air" else s)
+            n += 1
+        log("dingen9_plek", n)
+    except ImportError:
+        log("dingen9_plek is er nog niet (slice figuren9)")
 
 
 def letterproef(W, P):
@@ -356,6 +393,9 @@ def _main(a):
         W._raak[0] = None
         A.maak_tegels(W, a.uit, tegels=tegels(), na=False)
         del W
+        if a.uit == UIT:                                                  # the return portal of De Boekenlegger (same pass as every zone)
+            import terugportalen
+            terugportalen.main(["--stad", "z9_boekenlegger"])
         if os.environ.get("GUHS_VERBIND_LATER") != "1":
             import verbind
             import vrijpad

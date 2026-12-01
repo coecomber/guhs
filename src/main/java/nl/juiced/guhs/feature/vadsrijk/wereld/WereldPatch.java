@@ -58,7 +58,7 @@ import net.minecraft.world.level.storage.LevelResource;
 public final class WereldPatch {
     private static final Logger LOGGER = LogUtils.getLogger();
     /** The central return portals of the safe towns (tools/vadsrijk/stadsleven/terugportalen.py writes their json). */
-    public static final List<String> PORTALEN = List.of("portaal_zwamzoet", "portaal_knuffelkamp", "portaal_kandijkom", "portaal_kandijkom_dok", "portaal_honingtak",
+    public static final List<String> PORTALEN = List.of("portaal_zwamzoet", "portaal_knuffelkamp", "portaal_kandijkom", "portaal_kandijkom_dok", "portaal_honingtak", "portaal_z9_boekenlegger",   // z9-wereld
             "portaal_lampionhaven", "portaal_hoogvads", "portaal_luchthaven", "portaal_rozenkloof", "portaal_saffraanpoort", "portaal_vadswatt");
     /** 1.10.4: the STAMP patches ({@link WereldStempel}: a region of the map tiles, cell by cell, over several ticks). */
     public static final List<String> AMBACHT = List.of("ambachtseiland", "kamp_pad");

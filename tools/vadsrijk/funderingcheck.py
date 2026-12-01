@@ -39,7 +39,7 @@ TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structu
 JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
 ZONES = {"1": (-11, -11, 11, 18),   # X-Z1GROND: the zone-1 map grid only (wereld/kaart.py TX/TZ; was -20,-16,15,20 = zone 2 too)
           "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5),
-         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -39, 69, -26)}   # zone 7: Vadswatt
+         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -39, 69, -26), "9": (87, -26, 98, -14)}   # zone 7: Vadswatt
 MAX_GAT = 6
 HOOGTE_ZONES = ("1", "2")   # X-Z1GROND: zones checked against the generator's own ground heights (funderingcheck_hoogte.py)
 
@@ -67,6 +67,8 @@ def klasse(s):
     n = s.split("[")[0].split(":")[-1]
     if n in ("water",) or n.endswith("bubble_column"):
         return 3
+    if n.startswith("vr_z9_"):   # zone 9: the pages are its ground
+        return 1 if n in ("vr_z9_papiergras", "vr_z9_papier", "vr_z9_inktletter") else 2 if n.endswith("plaat") or n == "vr_z9_lint" else 0
     if s.split("[")[0] == "minecraft:grass_block" or n in ("knuffelgras", "wolkenweide_gras", "lampiongras"):
         return 1
     if any(w in n for w in TERREIN_ALG) and not any(w in n for w in NIET_TERREIN):
@@ -91,6 +93,8 @@ def steden(zone):
              "7": "zone7/wereld/Z7WereldPlekken.java",
              "8": "zone8/wereld/Z8WereldPlekken.java",
              "9": "zone9/wereld/Z9WereldPlekken.java"}
+    if zone == "9":          # (Z9WereldPlekken has circles and boxes: De Boekenlegger as a box)
+        return [(5968, -1010, 6020, -958)]
     p = os.path.join(JAVA, namen.get(zone, ""))
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:

@@ -190,6 +190,7 @@
 | `z9_03_bouw_2` | 5816, 102, -1239 | bouwplek 2 van het vierde huis (z9:huis_wolf) |
 | `z9_03_bouw_3` | 5813, 102, -1253 | bouwplek 3 van het vierde huis (z9:huis_wolf) |
 | `z9_03_decor` | 5787, 102, -1301 | ankerblok vr_z9_decor, midden van het decor (achter het huis) |
+| `z9_03_hooi_top` | 5749, 108, -1242 | landing on the haystack (spelen9) |
 | `z9_03_hooiberg` | 5756, 102, -1241 | naast de hooiberg (landing: -38, 16, straal 5) |
 | `z9_03_kaas` | 5810, 102, -1257 | Bigguh Kaas voor de deur |
 | `z9_03_kaashuis` | 5808, 102, -1263 | in het kaashuis |
@@ -605,9 +606,9 @@
 | `z9_duim_strook` | 6238, 71, -1477 | strip on the cover's edge north-east |
 | `z9_e_strook` | 5691, 98, -1423 | strip on the golden E |
 | `z9_e_voet` | 5687, 93, -1403 | foot of the golden stair |
-| `z9_ezelsoor` | 6196, 88, -1065 | middle of the fold line, on the page (hinge at y 88, corner leaf at 84); block vr_z9_ezelsoor |
-| `z9_ezelsoor_hoek` | 6208, 84, -1051 | the open corner (the word and the 13 are meshes) |
-| `z9_ezelsoor_onder` | 6191, 84, -1069 | crawl space under the fold: strip, letter, treasure |
+| `z9_ezelsoor` | 6196, 87, -1064 | the middle of the fold line (block vr_z9_ezelsoor) |
+| `z9_ezelsoor_hoek` | 6210, 87, -1050 | the corner (the word and the 13 are meshes) |
+| `z9_ezelsoor_onder` | 6188, 88, -1072 | under the fold: strip, letter, treasure |
 | `z9_garen` | 5999, 69, -967 | Boekbinder Garen (teacher of sewing) |
 | `z9_grens_noord` | 5865, 74, -1664 | where the Noordweg comes in |
 | `z9_grens_west` | 5577, 70, -833 | where the Kantlijnweg comes in |
@@ -627,6 +628,7 @@
 | `z9_kampvuur_boekenlegger` | 5994, 69, -984 | campfire block (De Boekenlegger) |
 | `z9_kampvuur_inktpot` | 6062, 99, -1102 | campfire by the inkpot |
 | `z9_kampvuur_noordlint` | 5968, 65, -1453 | campfire at the head of the ribbon |
+| `z9_kampvuur_vuur` | 6105, 100, -1165 | naast het kampvuurblok (13, 16) |
 | `z9_kantlijn` | 5983, 69, -991 | Bladzijdewachter Kantlijn |
 | `z9_kantlijnbos` | 5663, 88, -1218 | the forest (middle of the path) |
 | `z9_kast` | 6074, 102, -1238 | poi z9_kast: on the carpet before the stairs |

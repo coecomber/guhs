@@ -154,7 +154,19 @@ def inktpot(W, P):
     W.put(sl, m, lambda a, c, d: kl[m], xx, yy, zz)
     W.buis([(cx + 1.0, yt - 2, cz - .9), (cx + .6, yt + 6, cz - .9), (cx - 1.0, yt + 13, cz - .4)], [1.2, .9, .6], "smooth_sandstone")
     cel = H1.klimpad(W, cx, cz, y + 13, yt, 100, 100 - 360 * 4.85, lambda q: 3.6, 2.6, "white_wool", plaat("smooth_quartz"), vrij=4)
-    H1.rand(W, cel, ("white_wool", "pale_oak_fence"), cx=cx, cz=cz, kans=1.0)
+    hoogten = {}
+    for (a, c, k), h in cel.items():
+        hoogten.setdefault((a, c), []).append(h)
+    for (a, c, k), h in cel.items():                                      # railing on the outside (never on a tread, also not of the next turn)
+        d = math.hypot(a + .5 - cx, c + .5 - cz)
+        for (i, j) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (a + i, c + j)
+            if math.hypot(q[0] + .5 - cx, q[1] + .5 - cz) < max(d, 5.2) or any(abs(h2 - h) < 3.5 for h2 in hoogten.get(q, ())):
+                continue
+            v = math.ceil(h - .01)
+            if W.leeg(q[0], v, q[1]):
+                W.zet(q[0], v - 1, q[1], "white_wool", keep=True)
+                W.zet(q[0], v, q[1], "pale_oak_fence", keep=True)
     for (a, c, k), h in cel.items():                                      # barbs carry the treads: spokes to the shaft
         g = math.degrees(math.atan2(c + .5 - cz, a + .5 - cx)) % 30
         if g < 9:
@@ -275,24 +287,10 @@ def rug(W, P):
 
 
 def ezelsoor(W, P):
-    """The dog-ear: the corner lies open on the leaf below (84); under the fold a crawl space of 3 high, 12 deep. The flap itself is a mesh
-    (slice decor9) with its hinge along the fold line at y 88."""
-    U, V = P.U, P.V
-    s = (P9.PB - U) + (P9.PH - V) - P9.OOR
-    e = (P9.PB - U) - (P9.PH - V)
-    m = P.oorom & (s >= 0) & (s < 13) & (np.abs(e) < 26)
-    for (i, k) in np.argwhere(m):
-        x, z = i + P9.X1, k + P9.Z1
-        for y in (84, 85, 86):
-            W.zet(x, y, z, None)
-        W.zet(x, 83, z, PAPIER)
-        W.zet(x, 87, z, PAPIER, keep=True)
-    for a in (-18, -6, 6, 18):                                            # light from the edge of the leaf
-        x, z = P9.CX + P9.PB - (P9.OOR + a) / 2 - 6, P9.CZ + P9.PH - (P9.OOR - a) / 2 - 6
-        W.zet(math.floor(x), 83, math.floor(z), "shroomlight")
-    W.anker("z9_ezelsoor", 6196, 88, -1065, 135, "middle of the fold line, on the page (hinge at y 88, corner leaf at 84); block vr_z9_ezelsoor")
-    W.anker("z9_ezelsoor_onder", 6191, 84, -1069, 315, "crawl space under the fold: strip, letter, treasure")
-    W.anker("z9_ezelsoor_hoek", 6208, 84, -1051, 315, "the open corner (the word and the 13 are meshes)")
+    """The dog-ear is a mesh per viewer (slice decor9): here only an empty square of 58, its corner half a block lower."""
+    W.anker("z9_ezelsoor", 6196, 88, -1064, 135, "the middle of the fold line (block vr_z9_ezelsoor)")
+    W.anker("z9_ezelsoor_onder", 6188, 88, -1072, 315, "under the fold: strip, letter, treasure")
+    W.anker("z9_ezelsoor_hoek", 6210, 87, -1050, 315, "the corner (the word and the 13 are meshes)")
 
 
 def oplichten(W, P):
@@ -387,7 +385,7 @@ def vrij_plek(P, x, z, r=14, veld=False):
     """Nearest open page cell (grass or paper, no letter within 2, outside every circle + 6) round (x, z)."""
     i, k = math.floor(x) - P9.X1, math.floor(z) - P9.Z1
     sl = (slice(i - r, i + r + 1), slice(k - r, k + r + 1))
-    ok = np.isin(P.mat[sl], (P9.GRAS, P9.PAPIER)) & (P.letterd[sl] > 2.2) & (P.dplek[sl] > 6) & P.blad[sl] & ~P.vrij[sl] & ~P.half[sl] & (P.ink[sl] == 0)
+    ok = np.isin(P.mat[sl], (P9.GRAS, P9.PAPIER)) & ~P.oor[sl] & (P.letterd[sl] > 2.2) & (P.dplek[sl] > 6) & P.blad[sl] & ~P.vrij[sl] & ~P.half[sl] & (P.ink[sl] == 0)
     q = np.argwhere(ok)
     if not len(q):
         return None
@@ -476,7 +474,7 @@ def bomen(W, P, bezet):
 def sprieten(W, P, log=print):
     """Blades, flowers and small paper things on every page cell nobody built on."""
     X, Z = P.X, P.Z
-    ok0 = P.blad & np.isin(P.mat, (P9.GRAS, P9.PAPIER)) & (P.ink == 0)
+    ok0 = P.blad & np.isin(P.mat, (P9.GRAS, P9.PAPIER)) & (P.ink == 0) & ~P.oor
     xi, zi = np.floor(X).astype(int), np.floor(Z).astype(int)
     h = [hash3(xi, n, zi, 71 + n) for n in range(5)]
     veld = vnoise(X, Z, 17, 33) * .5 + .5

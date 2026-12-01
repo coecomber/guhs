@@ -44,7 +44,7 @@ HERNOEM = {"z9_12_links": "z9_12_laarzenmaker"}
 TELLERS = {"klit": (1, "klit", 3), "pannenkoek": (2, "pannenkoek", 3), "pompoen": (5, "pompoen", 4), "kruimel": (6, "kruimel", 6), "pion_spoor": (11, "spoor", 3)}
 EIGEN = {"z9_02_pad": (5699, 91, -1051, "before the outer hedge wall (no path)"), "z9_03_pad": (5791, 102, -1213, "end of the path"), "z9_04_pad": (5810, 103, -1106, "end of the path"),
          "z9_11_pad": (6162, 95, -1196, "end of the path"), "z9_12_pad": (6088, 99, -1332, "end of the path"), "z9_13_pad": (6086, 100, -1151, "end of the path")}
-GEEN_STAND = ("z9_kampvuur_",)
+GEEN_STAND = ("z9_kampvuur_", "z9_ezelsoor", "z9_13_vuurblok", "z9_03_hooi_top")
 GEEN_STAND_EIND = ("_decor", "_slotbord")
 VERPLICHT = ("slotbord", "decor", "pad", "strook_1", "strook_2")
 # areas: id, shape, numbers, biome, min level, max level, town, safe
@@ -129,6 +129,9 @@ def verzamel():
         for q in range(1, aantal + 1):
             alle["z9_%s_%d" % (t, q)] = alle["z9_%02d_%s_%d" % (nn, s, q)]
     alle["z9_terugportaal"] = alle["z9_anker_terugportaal"]
+    alle["z9_kampvuur_vuur"] = alle["z9_13_vuurblok"]
+    h = alle["z9_03_hooiberg"][0]
+    alle["z9_03_hooi_top"] = ((h[0] - 7, h[1] + 6, h[2] - 1), 90, "landing on the haystack (spelen9)")
     for nn in range(1, 14):
         for s in VERPLICHT:
             assert "z9_%02d_%s" % (nn, s) in alle, ("ontbreekt", nn, s)
@@ -138,6 +141,8 @@ def verzamel():
 
 
 def stand(k):
+    if k == "z9_ezelsoor_onder":
+        return True
     return not (k.startswith(GEEN_STAND + ("z9_anker_", "z9_terugportaal")) or k.endswith(GEEN_STAND_EIND))
 
 

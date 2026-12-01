@@ -45,7 +45,7 @@ TALEN = [("toren", 1, 5782, 101, -1364, 30, "lila"), ("doorn", 2, 5702, 91, -108
 LEGGER = (5994, 69, -984, 26)
 POT = (6080, -1108)                                                      # the inkpot, flat (radius 17) on its own height
 E_VAK = (CX - PB + 16, CZ - PH + 12, 66, 74)                            # frame of the golden E (x0, z0, width, depth)
-OOR, OOR_BLAD, OOR_LAAG = 58, 88, 84                                    # dog-ear: size, height of the folded part, height of the leaf under it
+OOR, OOR_BLAD, OOR_LAAG = 58, 88, 87.5                                    # dog-ear: size, height of the folded part, height of the corner (half a block lower)
 LINT = [(5952, -1492), (5957, -1462), (5956, -1400), (5961, -1330), (5955, -1250), (5961, -1170), (5956, -1100), (5960, -1040), (5962, -1008),
         (5946, -972), (5918, -936)]
 BEEK = [(5675, -838), (5675, -853), (5728, -900), (5800, -940), (5880, -968), (5928, -1002), (5940, -1036), (5937, -1100), (5943, -1170), (5937, -1250), (5943, -1330),
@@ -291,10 +291,7 @@ def land(log=print):
     om = blad & (a < OOR) & (c < OOR) & (a + c >= OOR)
     P.oor, P.oorhoek, P.oorom = hoek | om, hoek, om
     vast[om] = OOR_BLAD
-    stijg = np.clip(OOR_LAAG + .5 * np.floor(a + c - OOR + 5), OOR_LAAG, OOR_BLAD)
     vast[hoek] = OOR_LAAG
-    rnd = (hoek | om) & ((c < 4.5) | (a < 4.5)) & (a + c > OOR - 6) & (a + c < OOR + 8)
-    vast[rnd] = stijg[rnd]
     # Het Lelijke Guhje: the box in the fold
     sa, sc = np.abs(X - 5906) / 25.5, np.abs(Z + 1140) / 35.0
     s = ((sa ** 4 + sc ** 4) ** .25 - 1) * 30
@@ -305,7 +302,7 @@ def land(log=print):
     P.dplek = np.minimum(P.dplek, s)
     # ---- slope limit on the pages
     nat = Db <= r
-    reg = blad & ~lel & ~nat & ~hoek
+    reg = blad & ~lel & ~nat
     oever = 63.0 + np.maximum(0, Db - r - 1.2) * .48
     wens = np.minimum(p, oever)
     vk = reg & ~np.isnan(vast)
@@ -337,7 +334,6 @@ def land(log=print):
     h = np.where(blad, p, h)
     h = np.where(reg, hp, h)
     h = np.where(lel, 63, h)
-    h = np.where(hoek, vast, h)
     P.h = h
     # brook: outside the pages a soft valley, then the bed
     bu = nieuw & ~lel
@@ -743,7 +739,7 @@ def _stroom(P, doel):
 def afmaken(P):
     """Last slope limit round the ribbon and paths, rounding to halves, surfaces on steep parts."""
     h = P.h
-    boek = P.blad & ~P.beekbed & ~P.lel & ~P.oorhoek
+    boek = P.blad & ~P.beekbed & ~P.lel
     klif = boek & (P.lels < 12) & (P.U < 0)
     reg = boek & ~klif
     vast = reg & (P.veld > 0)
