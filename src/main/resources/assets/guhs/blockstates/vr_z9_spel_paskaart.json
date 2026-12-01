@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/z9/vr_z9_spel_paskaart"
+    },
+    "facing=east": {
+      "model": "guhs:block/z9/vr_z9_spel_paskaart",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/z9/vr_z9_spel_paskaart",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/z9/vr_z9_spel_paskaart",
+      "y": 270
+    }
+  }
+}

@@ -2862,3 +2862,41 @@ UITLEG["pp_kaasmolentje"] = dict(
        "\n"
        "Right-click it to turn. After six turns a Piepkaasje rolls out; then the milk has to curdle for you for a minute. The cook "
        "turns Piepkaasjes into a Piepkaasfondue.")
+
+# zone 9, Het Opengeslagen Boek: the clickable game blocks (Java feature/vadsrijk/zone9/spelen/kern/SpelBlok; they only stand in the world)
+for _id, _nl, _en in (
+    ("koord", "Een gouden trekkoord met een rode kwast. Trek eraan en je gaat op pad: langs de vlecht van Vlechtje omlaag (en weer omhoog als ze je kent), "
+              "aan de kabel van de vrolijke bende, in het elastieken muiltje, aan de wijzer van de pompoenklok of langs het meetlint van de Kledingkast. Sluipen is loslaten.",
+     "A golden pull rope with a red tassel. Pull it and off you go: down Vlechtje's braid (and up again once she knows you), along the merry band's cable, into the "
+     "elastic shoe, on the hand of the pumpkin clock or down the tape measure of the wardrobe. Sneak to let go."),
+    ("kietel", "Een veer in de heg van Doornguhsje. Kietel de heg en hij giechelt je naar de andere kant. Van binnen naar buiten mag altijd.",
+     "A feather in Doornguhsje's hedge. Tickle the hedge and it giggles you to the other side. Going out is always allowed."),
+    ("dutkussen", "Het kussen aan het voeteneind. Klik erop voor een dutje: elke dag een andere droom.", "The cushion at the foot of the bed. Click it for a nap: another dream every day."),
+    ("nieskruis", "Het kruis van de niesbaan. Ga erop staan, klik erop en spring precies op HATSJOE: hoe beter je springt, hoe verder de wolf je niest.",
+     "The cross of the sneeze track. Stand on it, click it and jump exactly at HATSJOE: the better your jump, the further the wolf sneezes you."),
+    ("geefmand", "De geefmand van de bende. Klik erop met iets gewoons te eten: je legt het erin en krijgt wat iemand anders erin legde. Een keer per dag.",
+     "The band's give-basket. Click it with some plain food: you put it in and get what somebody else put in. Once a day."),
+    ("soeplepel", "De lepel bij de soepketel. Klik erop en kook soep voor de wolf in bed. Luister wat hij eraan mist.",
+     "The spoon beside the soup kettle. Click it and cook soup for the wolf in bed. Listen to what he misses in it."),
+    ("schepnet", "Het schepnet in de ballenkelder. Klik erop: er vallen steeds drie ballen, en je klikt de bal aan die giechelt.",
+     "The net in the ball cellar. Click it: three balls drop each time, and you click the one that giggles."),
+    ("kusbel", "De bel van het Kusloket. Klik erop voor de kus van vandaag; daarna spring je een minuut lang als een kikker.",
+     "The bell of the Kiss Counter. Click it for today's kiss; after that you jump like a frog for a minute."),
+    ("broedei", "Een ei in het nest. Klik erop en blijf zitten tot het uitkomt. Elke dag zit er iets anders in.", "An egg in the nest. Click it and stay seated until it hatches. Something else every day."),
+    ("paskaart", "Een paskaartje bij een passpiegel. Klik erop en je draagt dat pak vijf minuten. Nog een keer klikken is uitdoen. Je eigen kleren veranderen niet.",
+     "A fitting card by a fitting mirror. Click it and you wear that outfit for five minutes. Click again to take it off. Your own clothes don't change."),
+    ("klimvlag", "Het begin van het klimparcours in de Kledingkast. Klik erop en de tijd loopt: langs de hoedendoos naar het einde van het lint.",
+     "The start of the climbing course in the wardrobe. Click it and the clock runs: past the hat box to the end of the ribbon."),
+    ("drankje", "DRINK MIJ. Klik erop en je wordt klein; nog een keer en je bent weer gewoon. Het werkt alleen onder de boom.", "DRINK ME. Click it and you get small; once more and you are normal again. It only works under the tree."),
+    ("sleutel", "De reuzensleutel op de tafel. Als je klein bent kun je hem duwen: vijf keer en hij rolt eraf.", "The giant key on the table. When you are small you can push it: five times and it rolls off."),
+    ("theebel", "De bel van het theekransje. Klik erop en ga achter de glinsterende stoel staan. Roept er iemand OPSCHUIVEN, schuif dan op; roept er iets anders, blijf dan staan.",
+     "The bell of the tea party. Click it and stand behind the sparkling chair. When somebody calls OPSCHUIVEN (move up), move to the next one; when they call anything else, stay."),
+    ("schaakbord", "Het schaaktafeltje van Grootmeester Remise. Klik erop voor de puzzel van vandaag, een nieuwe of een oude. Klik daarna op het grote bord een stuk aan en dan het vakje. "
+                   "De stukken staan er alleen voor jou en je groep.",
+     "Grandmaster Remise's little chess table. Click it for today's puzzle, a new one or an old one. Then click a piece on the giant board and the square it goes to. "
+     "The pieces are only there for you and your party."),
+    ("naammuur", "De muur met foute namen. Klik erop en lees welke foute namen jij al geraden hebt.", "The wall of wrong names. Click it to read the wrong names you guessed."),
+    ("laarzenkist", "Een kist met linkerlaarzen. Klik erop voor het rondje Linksom: je stappen trekken naar links en je moet binnen een minuut de ring rond.",
+     "A box of left boots. Click it for the Linksom lap: your steps pull to the left and you have a minute to walk round the ring."),
+):
+    UITLEG["vr_z9_spel_" + _id] = dict(nl=_nl, en=_en)
