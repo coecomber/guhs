@@ -73,6 +73,9 @@ public final class StadsMuziekSpeler {
         if (mc.level == null || p == null || !Vadsrijk.in(mc.level)) {
             return null;
         }
+        if (nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.plekStreek(p.getX(), p.getY(), p.getZ()) != null) {
+            return null;   // z8-leven: a dungeon under a town (De Kroonruine under the tournament field)
+        }
         String s = StadsMuziek.stadOp(p.getX(), p.getY(), p.getZ());
         return StadsMuziek.VADSWATT.equals(s) ? StadsMuziek.vadswattStemming(vadswattLicht) : s;   // Z7-ambacht: the town's mood
     }

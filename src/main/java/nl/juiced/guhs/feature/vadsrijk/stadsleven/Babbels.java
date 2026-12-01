@@ -32,6 +32,10 @@ final class Babbels {
     static MutableComponent kletsregel(Steden.Stad stad, RandomSource r) {
         int k = r.nextInt(20);
         if (k < 9) {
+            String eigen = nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.roddel(stad.id(), r);   // z8-leven: gossip per order
+            if (eigen != null) {
+                return Component.translatable(eigen);
+            }
             return regel("roddel.z" + Math.max(1, Math.min(9, stad.zone())), ROD, r);
         }
         if (k < 16) {

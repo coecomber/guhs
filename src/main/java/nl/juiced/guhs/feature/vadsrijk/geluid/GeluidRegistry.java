@@ -90,6 +90,11 @@ public final class GeluidRegistry {
         // Z7-ambacht: the Wijstoren raid's non-boss ids (its boss ids are read as our themes: GeluidPlan.alias)
         geluid("vr.z7raid.muziek.mo");
         geluid("vr.z7raid.muziek.wachtzaal");
+        // z8-leven: Ridder Brie out of tune, the raid's gallop (stop 1) and the finale film (zone8.leven.client plays the last two)
+        geluid(GeluidPlan.baasId(GeluidPlan.BRIE_VALS));
+        geluid("vr.z8raid.muziek.achtervolging");
+        geluid("vr.z8leven.film.finale");
+        geluid("vr.z8leven.juich");
     }
 
     private GeluidRegistry() {

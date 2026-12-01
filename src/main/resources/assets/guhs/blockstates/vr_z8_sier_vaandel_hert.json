@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vr_z8_sier_vaandel_hert"
+    },
+    "facing=east": {
+      "model": "guhs:block/vr_z8_sier_vaandel_hert",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vr_z8_sier_vaandel_hert",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vr_z8_sier_vaandel_hert",
+      "y": 270
+    }
+  }
+}
