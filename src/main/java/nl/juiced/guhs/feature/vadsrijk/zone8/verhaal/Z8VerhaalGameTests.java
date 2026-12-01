@@ -28,6 +28,14 @@ import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.NiemandslandBoek;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing;
 import nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids;
+import nl.juiced.guhs.feature.vadsrijk.zone8.bazen.NachtSchaap;
+import nl.juiced.guhs.feature.vadsrijk.zone8.bazen.Z8Baas;
+import nl.juiced.guhs.feature.vadsrijk.zone8.bazen.Z8BazenGameTests;
+import nl.juiced.guhs.feature.vadsrijk.zone8.bazen.Z8BazenRegistry;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Lintjes;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Potje;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.SpelSoort;
+import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern;
 import nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken;
 import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
 import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig;
@@ -67,6 +75,8 @@ public class Z8VerhaalGameTests {
         Praat.vergeet(p);
         QuestMotor.vergeet(p);
         Spelers.data(p).extra.remove("z8raid");
+        Spelers.data(p).extra.remove(Lintjes.SLICE);
+        Spelers.data(p).extra.remove(NachtSchaap.DATA);
         Spelers.zetLevel(p, 1);
     }
 
@@ -151,7 +161,10 @@ public class Z8VerhaalGameTests {
         helper.succeed();
     }
 
-    /** All 43 quests through their real hooks, with none of the other zone-8 slices (only creatures, the games and the banner are counted by hand). */
+    /**
+     * All 43 quests through their real hooks, with the actions of the other zone-8 slices taken away (scenes, rides, dungeon, raid: our
+     * stand-ins finish those steps). Field bosses are the real ones; only creatures, the games and the banner are counted by hand.
+     */
     @GuhTest(template = "empty", batch = B, timeoutTicks = 1200)
     public static void allesZonderAndereSlices(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
@@ -336,6 +349,9 @@ public class Z8VerhaalGameTests {
                     }
                 }
             }
+            helper.assertTrue(new java.util.HashSet<>(cats).size() == cats.size(), "every category once: " + cats);
+            List<String> dingen = Voltooiing.categorieen(z).stream().flatMap(c -> c.dingen().stream()).map(Voltooiing.Ding::id).toList();
+            helper.assertTrue(new java.util.HashSet<>(dingen).size() == dingen.size(), "every thing counts once: " + dingen);
             helper.assertTrue(Voltooiing.tel(p, z).klaar() == 0, "a new player has nothing: " + Voltooiing.tel(p, z).klaar());
             for (Quest q : z8()) {
                 klaarQuest(p, q.id());
@@ -348,9 +364,18 @@ public class Z8VerhaalGameTests {
             Z8VerhaalPlekken.POSTEN.keySet().forEach(k -> op(helper, p, Z8WereldPlekken.plek(k)));
             op(helper, p, Z8WereldPlekken.plek("z8_nl_tapijtrust"));
             op(helper, p, Z8WereldPlekken.plek("z8_nl_schildknaap"));
-            for (String m : List.of("steek:ster1", "taart:ster3", "boog:ster1", "zeepkist:ster1", "pension:gast", "wapen:gemaakt")) {
-                NpcApi.meld(p, Z8Ids.MELD_SPEL, m);
+            // the games: a real match with a real result, just good enough for one star (the bow for the shooting); the coat of arms
+            Vec3 was = p.position();
+            for (String spel : List.of("steek", "taart", "boog", "zeepkist", "pension")) {
+                SpelSoort s = Z8SpelKern.soort(spel);
+                Potje w = s == null ? null : Z8SpelKern.nieuw(s, helper.getLevel(), List.of(p), false);
+                helper.assertTrue(w != null, "a match of " + spel);
+                w.winVoorTest(s.grenzen()[0]);
+                helper.assertTrue(!Z8SpelKern.bezig(p) && Lintjes.ster(p, spel) == 1, spel + ": over, one star: " + Lintjes.ster(p, spel));
+                p.setPos(was.x, was.y, was.z);
+                Praat.vergeet(p);
             }
+            NpcApi.meld(p, Z8Ids.MELD_SPEL, "wapen:gemaakt");
             Questlog.zetVlag(p, Z8Ids.VLAG_BRIE_OM, true);
             Z8VerhaalPlekken.UITKIJK_IDS.forEach(u -> Spelers.data(p).gezien.add("vr_w_uitkijk_" + u));
             for (Voltooiing.ZoneBoek b : List.of(z, nl)) {
@@ -565,6 +590,15 @@ public class Z8VerhaalGameTests {
                 p.setShiftKeyDown(true);
                 op(helper, p, Z8VerhaalPlekken.poi("z8_steiger"));
                 p.setShiftKeyDown(false);
+            }
+            case "reus", "draak" -> {   // (the real boss: standing at his spot counts for nothing, cheering him up does)
+                op(helper, p, Z8VerhaalPlekken.poi(d.plek().substring(4)));
+                helper.assertTrue(Z8Haken.wil(p, d.doel()), m + ": not by walking up to him");
+                Z8Baas b = m.equals("reus") ? Z8BazenGameTests.zet(helper.getLevel(), Z8BazenRegistry.REUS.get(), p.position(), 78, p)
+                        : Z8BazenGameTests.zet(helper.getLevel(), Z8BazenRegistry.DRAAK.get(), p.position(), 77, p);
+                b.bijdragen().schade(p.getUUID(), 100);
+                b.verslagen(p);
+                b.discard();
             }
             case "stille_boom" -> {
                 BlockPos b = Z8VerhaalPlekken.poi("z8_stilleboom");
