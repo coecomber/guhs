@@ -137,9 +137,10 @@ public class TapijtEntity extends RijdierEntity {
             hopWacht = 12;
             springLos = false;
             if (level().isClientSide()) {
-                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 0.7f, 1.5f, false);
+                level().playLocalSound(getX(), getY(), getZ(), boek() ? SoundEvents.BOOK_PAGE_TURN : SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 0.7f,
+                        boek() ? 0.9f : 1.5f, false);
                 for (int i = 0; i < 6; i++) {
-                    level().addParticle(ParticleTypes.CLOUD, getX() + (random.nextDouble() - 0.5) * 1.6, getY(), getZ() + (random.nextDouble() - 0.5) * 1.6,
+                    level().addParticle(boek() ? ParticleTypes.ENCHANT : ParticleTypes.CLOUD, getX() + (random.nextDouble() - 0.5) * 1.6, getY(), getZ() + (random.nextDouble() - 0.5) * 1.6,
                             0, -0.04, 0);
                 }
             }
@@ -267,7 +268,7 @@ public class TapijtEntity extends RijdierEntity {
         roll = t[0];
         pitch = t[1];
         vorigeSnelheid = v;
-        if (v > 0.18 && tickCount % 3 == 0) {
+        if (v > 0.18 && tickCount % 3 == 0 && !boek()) {   // (z9-rijden: the book loses letters instead: zone9.rijdieren.client)
             double a = random.nextBoolean() ? 1 : -1;
             level().addParticle(ParticleTypes.END_ROD, getX() - f[0] * 1.3 + f[1] * a * 0.8, getY() + 0.1, getZ() - f[1] * 1.3 - f[0] * a * 0.8,
                     0, -0.01, 0);
@@ -321,7 +322,19 @@ public class TapijtEntity extends RijdierEntity {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
         // the rider sits cross-legged in the middle, a little toward the back (+z = forward here)
-        return new Vec3(0, soort().zit, -0.1).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        double[] z = zitPlek();
+        return new Vec3(0, z[0], z[1]).yRot(-getYRot() * Mth.DEG_TO_RAD);
+    }
+
+    /** Where the rider sits: {height, z (forward = +)}; z9-rijden: the Voorleesboek's saddle is at the back of its cover. */
+    public double[] zitPlek() {
+        double[] z = nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.zit(soort(), uiterlijk());
+        return z != null ? z : new double[] {soort().zit, -0.1};
+    }
+
+    /** z9-rijden: the Voorleesboek (same movement, its own sounds and sparkles). */
+    private boolean boek() {
+        return soort() == nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort.VOORLEESBOEK;
     }
 
     // ---- GeckoLib ---------------------------------------------------------------------------------------------------------------

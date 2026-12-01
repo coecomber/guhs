@@ -90,7 +90,12 @@ public enum RijdierSoort {
     /** The Reuzenzwaan: very fast on water ({@link #ZWEM_TOP}), waddles on land (165 %, no continent bonus). Veerman Zwanendrift. */
     REUZENZWAAN(0.165, 0.50, 0, 1.25, "quest", 1.5f, 1.9f, Eigenschap.ZWEMMER),
     /** The Zeepkist: walking pace on the flat, up to x{@link #BERGAF_MAX} downhill, x{@link #BERGOP_MIN} uphill; a horn and a brake. */
-    ZEEPKIST(0.10, 0.30, 0, 0.52, "quest", 1.4f, 1.3f, Eigenschap.BERGAF);
+    ZEEPKIST(0.10, 0.30, 0, 0.52, "quest", 1.4f, 1.3f, Eigenschap.BERGAF),
+    // z9-rijden (1.12 Het Opengeslagen Boek): zone9.rijdieren.Z9Rijdieren (sources, the quest action "z9_rijdier:<id>")
+    /** The Pompoenkoets: a pumpkin on cheese wheels (335 %, a ~1.4-block hop); the mice run along. Toverpeettante Poef. */
+    POMPOENKOETS(0.335, 0.45, 0, 1.17, "quest", 1.6f, 2.4f),
+    /** The Voorleesboek: moves exactly like the {@link #TAPIJT} (same numbers, same physics). Only after all thirteen closing lines. */
+    VOORLEESBOEK(0.36, 0.40, 0, 0.56, "quest", 2.0f, 0.5f, Eigenschap.GLIJDT);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
