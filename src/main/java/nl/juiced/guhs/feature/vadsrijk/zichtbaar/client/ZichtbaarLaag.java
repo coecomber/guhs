@@ -32,6 +32,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
 import nl.juiced.guhs.feature.vadsrijk.kern.loot.Slot;
 import nl.juiced.guhs.feature.vadsrijk.kleding.client.KledingCache;
 import nl.juiced.guhs.feature.vadsrijk.zichtbaar.Looks;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.client.WapenCache;
 
 /**
  * U-ZICHTBAAR: the gear of the virtual slots on the player model (Vadsrijk only).
@@ -84,7 +85,7 @@ public class ZichtbaarLaag extends RenderLayer<AvatarRenderState, PlayerModel> {
         }
         // the cape (vanilla layer)
         String cape = Looks.van(looks, Slot.CAPE);
-        if (Looks.statCapeTonen(!cape.isEmpty(), KledingCache.kaap(u) != null, KledingCache.vleugel(u) != null)) {
+        if (Looks.statCapeTonen(!cape.isEmpty(), KledingCache.kaap(u) != null || WapenCache.tekent(u), KledingCache.vleugel(u) != null)) {
             String tex = Looks.kaapTextuur(cape);
             PlayerSkin s = state.skin;
             state.skin = new PlayerSkin(s.body(), new ClientAsset.ResourceTexture(Guhs.id(tex.substring("textures/".length(), tex.length() - 4)),
