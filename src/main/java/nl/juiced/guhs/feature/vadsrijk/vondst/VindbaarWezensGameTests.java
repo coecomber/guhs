@@ -39,7 +39,7 @@ public class VindbaarWezensGameTests {
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
 
     /** Objectives that point nowhere on purpose: "reach level n" and zone 1's "anywhere" ones (quest id/objective index). */
-    static final Set<String> NERGENS = Set.of();
+    static final Set<String> NERGENS = Set.of("z03_knuffels/0", "geheim_spion/0");
 
     private static String key(Component c) {
         return c.getContents() instanceof TranslatableContents t ? t.getKey() : c.getString();

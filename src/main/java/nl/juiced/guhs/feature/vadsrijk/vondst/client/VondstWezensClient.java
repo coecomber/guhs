@@ -77,7 +77,7 @@ public final class VondstWezensClient {
         if (!luistert) {
             luistert = true;
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (RenderNameTagEvent.CanRender e) -> {
-                if (!merken.isEmpty() && e.getCanRender() != TriState.FALSE && e.getEntity() instanceof VadsrijkMob m && merken.containsKey(m.getId())) {
+                if (!merken.isEmpty() && e.canRender() != TriState.FALSE && e.getEntity() instanceof VadsrijkMob m && merken.containsKey(m.getId())) {
                     PLAATJE.put(m.getId(), tik);
                 }
             });

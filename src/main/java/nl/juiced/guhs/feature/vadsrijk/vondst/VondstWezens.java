@@ -117,11 +117,12 @@ public final class VondstWezens {
      *
      * @param pos    a spot of the spawner's circle inside {@code gebied} (its centre when that lies in it)
      * @param vast   is pos.y about the real floor height (a narrow cave / room spawner)? else the ground is looked up when it is loaded
+     * @param midden the spawner's centre lies in this area (else only the edge of its circle does)
      * @param leider always an elite (an area leader, a landmark elite)
      * @param zwak   only when nothing else is known: a cave pack, a leader (too strong for "cheer up 8")
      * @param nacht  only spawns at night
      */
-    public record Spot(String spawner, String type, EntityType<?> soort, BlockPos pos, boolean vast, String gebied, int minLevel, boolean leider, boolean zwak,
+    public record Spot(String spawner, String type, EntityType<?> soort, BlockPos pos, boolean vast, boolean midden, String gebied, int minLevel, boolean leider, boolean zwak,
             boolean nacht) {
     }
 
@@ -149,7 +150,8 @@ public final class VondstWezens {
             EntityType<?> t = s.type().get();
             boolean leider = s.eliteKans() >= 1;
             boolean grot = s.id().startsWith("grot:") || s.id().contains(":grot_");
-            gebieden(s).forEach((g, b) -> l.add(new Spot(s.id(), type(t), t, b, s.grot() && s.maxY() - s.minY() <= 32, g, s.minLevel(), leider,
+            gebieden(s).forEach((g, b) -> l.add(new Spot(s.id(), type(t), t, b, s.grot() && s.maxY() - s.minY() <= 32,
+                    b.equals(s.centrum()), g, s.minLevel(), leider,
                     leider || grot, s.id().contains("_nacht"))));
         }
         alle = List.copyOf(l);
@@ -206,6 +208,7 @@ public final class VondstWezens {
         }
         boolean elite = d.type() == Quest.Doel.Type.ELITE;
         l = liefst(l, s -> elite ? s.leider() && !s.spawner().startsWith("grot:") : !s.zwak());
+        l = liefst(l, Spot::midden);   // (not the edge of the next area's, much stronger, creatures)
         Map<String, Spot> per = new LinkedHashMap<>();   // (one per spawner: the area nearest to its centre)
         l.forEach(s -> per.putIfAbsent(s.spawner(), s));
         return List.copyOf(per.values());
@@ -328,10 +331,8 @@ public final class VondstWezens {
         }
         boolean nacht = !sl.isBrightOutside();
         l = liefst(l, s -> nacht || !s.nacht());
-        if ("*".equals(mobs(d))) {   // "any creature": not the far stronger ones
-            int lv = Math.max(Spelers.level(p), q.lv()) + 3;
-            l = liefst(l, s -> s.minLevel() <= lv);
-        }
+        int lv = Math.max(Spelers.level(p), q.lv()) + 4;   // (not the far stronger ones: "any creature", the border of an area)
+        l = liefst(l, s -> s.minLevel() <= lv);
         long nu = sl.getGameTime();
         k.leeg.values().removeIf(t -> t <= nu || t > nu + LEEG);
         l = liefst(l, s -> !k.leeg.containsKey(s.spawner()));
@@ -353,8 +354,12 @@ public final class VondstWezens {
             return null;
         }
         k.spawner = uit.spawner();
-        if (afstand(p, uit) <= ER) {
-            k.leeg.put(uit.spawner(), nu + LEEG);   // (there, and nothing alive in sight: next time another spot)
+        if (afstand(p, uit) <= ER) {   // there, and nothing alive in sight: next time another spot (and not the other kind of this camp)
+            for (Spot s : l) {
+                if (afstand(p, s) <= ER) {
+                    k.leeg.put(s.spawner(), nu + LEEG);
+                }
+            }
         }
         return uit;
     }
