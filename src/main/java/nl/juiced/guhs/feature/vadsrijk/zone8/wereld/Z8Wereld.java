@@ -27,11 +27,9 @@ import nl.juiced.guhs.feature.vadsrijk.kern.VadsrijkCommando;
  * from tools/vadsrijk/zone8 ({@code maak_kaart.py --zone 8}). The zone gate keeps zone 8 closed until {@code zones open 8}.
  */
 public final class Z8Wereld {
-    /**
-     * The zone's biome ids (without "vadsrijk_"), appended to VadsrijkBiomen.IDS. EMPTY until the wereld slice adds the biome json's
-     * (data/guhs/worldgen/biome/vadsrijk_ridderrijk*.json); then {@link #biome} answers and kieszone A's placeholder biome is gone here.
-     */
-    public static final List<String> BIOMEN = List.of();
+    /** The zone's biome ids (without "vadsrijk_"), appended to VadsrijkBiomen.IDS; tools/vadsrijk/zone8/biomen8.py writes the json's and names. */
+    public static final List<String> BIOMEN = List.of("ridderrijk_hert", "ridderrijk_zwaan", "ridderrijk_beer", "ridderrijk_das", "ridderrijk_veld", "ridderrijk_kroonheuvel",
+            "ridderrijk_jachtbos", "ridderrijk_hertenbos", "ridderrijk_dassenland", "ridderrijk_kust", "ridderrijk_velden", "ridderrijk");
 
     private Z8Wereld() {
     }
@@ -49,12 +47,9 @@ public final class Z8Wereld {
         }
     }
 
-    /** The zone-8 biome id at block x/z, or null outside the zone / while its biomes do not exist yet (VadsrijkBiomen asks). */
+    /** The zone-8 biome id at block x/z, or null outside the zone (VadsrijkBiomen asks). */
     @Nullable
     public static String biome(int x, int z) {
-        if (BIOMEN.isEmpty()) {
-            return null;
-        }
         Z8WereldPlekken.Gebied g = Z8WereldPlekken.gebied(x + 0.5, z + 0.5);
         return g != null && BIOMEN.contains(g.biome()) ? g.biome() : null;
     }

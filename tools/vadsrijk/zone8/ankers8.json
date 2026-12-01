@@ -1,1827 +1,18 @@
 {
-"z8_keuken": [
+"anker_z8_ei": [
 [
-4854,
-80,
--74
-],
-0,
-"burchtkeuken op het middelste terras"
-],
-"z8_bouillon_plek": [
-[
-4852,
-80,
--76
-],
-0,
-"Tante Bouillon"
-],
-"z8_beer_toren_w": [
-[
-4823,
-133,
--98
-],
-180,
-"torenkamer naast de donjon"
-],
-"z8_beer_toren_o": [
-[
-4877,
-133,
--98
-],
-180,
-"torenkamer naast de donjon"
-],
-"z8_vaandel_beer_3": [
-[
-4862,
-109,
--116
-],
-90,
-"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
-],
-"z8_vaandel_beer_4": [
-[
-4838,
-109,
--117
-],
-270,
-"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
-],
-"z8_beer_zaal": [
-[
-4850,
-104,
--102
-],
-180,
-"grote zaal in de berenkop-donjon (z8_bram op z8_bram_plek)"
-],
-"z8_bram_plek": [
-[
-4850,
-104,
--114
-],
-0,
-"Hertog Bolle Bram, voor zijn troon"
-],
-"z8_bertus_plek": [
-[
-4853,
-104,
--102
-],
-90,
-"Oom Bertus, naast (half onder) de oosttafel"
-],
-"z8_beer_ketel_boven": [
-[
-4847,
-104,
--99
-],
-180,
-"waar de reuzenketel aankomt (z8_be3)"
-],
-"z8_beer_slaapzaal": [
-[
-4853,
-118,
--104
-],
-180,
-"slaapzaal van de ridders (1e verdieping)"
-],
-"z8_beer_kop": [
-[
-4850,
-130,
--102
-],
-0,
-"hertogskamer achter de ogen van de berenkop"
-],
-"z8_beer_dak": [
-[
-4865,
-151,
--99
-],
-0,
-"weergang om het dak van de donjon (uitkijk over de haven)"
-],
-"z8_beer_bank": [
-[
-4889,
-104,
--128
-],
-180,
-"deur van de Berenbank"
-],
-"z8_beer_herberg": [
-[
-4791,
-104,
--88
-],
-180,
-"deur van herberg De Dikke Pot"
-],
-"z8_beer_herberg_binnen": [
-[
-4791,
-104,
--94
-],
-180,
-"gelagkamer"
-],
-"z8_beer_herberg_waard": [
-[
-4795,
-104,
--97
-],
-0,
-"achter de toog"
-],
-"z8_beer_smid": [
-[
-4909,
-104,
--97
-],
-180,
-"smid van de Beer"
-],
-"z8_beer_stal": [
-[
-4898,
-104,
--71
-],
-180,
-"stal"
-],
-"z8_beer_markt": [
-[
-4809,
-104,
--88
-],
-180,
-"markt op het westplein"
-],
-"z8_kampvuur_beer": [
-[
-4894,
-104,
--92
-],
-180,
-"kampvuurplek van De Berenkuil (het vuur zelf op z -94)"
-],
-"z8_beer": [
-[
-4850,
-104,
--82
-],
-0,
-"bovenstad, plein tussen de donjon en de trappen"
-],
-"z8_beer_poort": [
-[
-4852,
-104,
--158
-],
-0,
-"landpoort (in de doorgang)"
-],
-"z8_vaandel_beer_1": [
-[
-4849,
-108,
--157
-],
-270,
-"eigen vaandel, in de poortdoorgang (hangt, geen staplek)"
-],
-"z8_vaandel_beer_2": [
-[
-4855,
-108,
--157
-],
-90,
-"eigen vaandel, in de poortdoorgang (hangt, geen staplek)"
-],
-"z8_beer_poort_buiten": [
-[
-4852,
-104,
--166
-],
-180,
-"voor de landpoort"
-],
-"z8_omhelm_plek": [
-[
-4855,
-104,
--150
-],
-180,
-"Knuffelsergeant Omhelm"
-],
-"z8_beer_plein": [
-[
-4850,
-104,
--84
-],
-0,
-"plein voor de donjon"
-],
-"z8_bastion_w": [
-[
-4794,
-92,
-34
-],
-270,
-"brugzaal van het bastion"
-],
-"z8_bastion_w_dak": [
-[
-4793,
-111,
-37
-],
-180,
-"dak van het bastion (uitkijk)"
-],
-"z8_bastion_o": [
-[
-4906,
-92,
-34
-],
-90,
-"brugzaal van het bastion"
-],
-"z8_bastion_o_dak": [
-[
-4913,
-111,
-37
-],
-180,
-"dak van het bastion (uitkijk)"
-],
-"z8_kettingbrug": [
-[
-4850,
-84,
-34
-],
-90,
-"midden van de kettingbrug"
-],
-"z8_ketting_plek": [
-[
-4799,
-92,
-36
-],
-270,
-"Brugmeester Ketting, aan de westkant van de brug"
-],
-"z8_vuurtoren": [
-[
-4850,
-69,
--23
-],
-0,
-"ingang (rug) van de reuzenbeer-vuurtoren"
-],
-"z8_branding_plek": [
-[
-4850,
-72,
--5
-],
-180,
-"Vuurtorenwachter Branding in zijn honingpot"
-],
-"z8_vuurtoren_top": [
-[
-4852,
-96,
--14
-],
-180,
-"op de kroon (uitkijk)"
-],
-"z8_katrol_1": [
-[
-4865,
-66,
--52
-],
-0,
-"bij de katrol van terras 1"
-],
-"z8_katrol_2": [
-[
-4844,
-80,
--64
-],
-0,
-"bij de katrol van terras 2"
-],
-"z8_katrol_3": [
-[
-4797,
-92,
--44
-],
-0,
-"bij de katrol van terras 3"
-],
-"z8_zoutbaard_plek": [
-[
-4830,
-66,
--48
-],
-270,
-"Schipper Zoutbaard op de kade"
-],
-"z8_haven": [
-[
-4841,
-65,
--35
-],
-0,
-"steigers in de kom"
-],
-"z8_beer_knuffel_1": [
-[
-4811,
-66,
--25
-],
-0,
-"beer om te omhelzen (terras 66)"
-],
-"z8_beer_knuffel_2": [
-[
-4837,
-66,
--51
-],
-0,
-"beer om te omhelzen (terras 66)"
-],
-"z8_beer_knuffel_3": [
-[
-4882,
-66,
--37
-],
-0,
-"beer om te omhelzen (terras 66)"
-],
-"z8_beer_knuffel_4": [
-[
-4806,
-80,
--39
-],
-0,
-"beer om te omhelzen (terras 80)"
-],
-"z8_beer_knuffel_5": [
-[
-4846,
-80,
--63
-],
-0,
-"beer om te omhelzen (terras 80)"
-],
-"z8_beer_knuffel_6": [
-[
-4888,
-80,
--45
-],
-0,
-"beer om te omhelzen (terras 80)"
-],
-"z8_beer_knuffel_7": [
-[
-4800,
-92,
--47
-],
-0,
-"beer om te omhelzen (terras 92)"
-],
-"z8_beer_knuffel_8": [
-[
-4848,
-92,
--73
-],
-0,
-"beer om te omhelzen (terras 92)"
-],
-"z8_das_thee": [
-[
-5627,
-85,
--290
-],
-270,
-"theezaaltje (Ridder Recht op z8_recht_plek)"
-],
-"z8_recht_plek": [
-[
-5631,
-85,
--291
-],
-0,
-"Ridder Recht"
-],
-"z8_das": [
-[
-5630,
-85,
--267
-],
-90,
-"onderste dek: ontvangsthal"
-],
-"z8_das_eetzaal": [
-[
-5627,
-85,
--254
-],
-180,
-"eetzaal"
-],
-"z8_das_poetskamer": [
-[
-5654,
-85,
--248
-],
-180,
-"poetskamer (smid van de Das)"
-],
-"z8_das_slaapzaal": [
-[
-5638,
-98,
--284
-],
-0,
-"slaapzaal"
-],
-"z8_das_oefenzaal": [
-[
-5649,
-98,
--253
-],
-0,
-"oefenzaal lui zijn"
-],
-"z8_das_medaillezaal": [
-[
-5646,
-112,
--278
-],
-0,
-"medaillezaal"
-],
-"z8_das_kamer_brie": [
-[
-5646,
-126,
--269
-],
-90,
-"kamer van Ridder Brie (leeg: hij is op het veld)"
-],
-"z8_das_top": [
-[
-5647,
-151,
--270
-],
-90,
-"troonpaviljoen op het bovenste dek"
-],
-"z8_das_achter": [
-[
-5692,
+5324,
 76,
--268
-],
-90,
-"achterkant: stutten, verfpotten, bordje"
-],
-"z8_elf_plek": [
-[
-5691,
-76,
--276
-],
-90,
-"Nummer Elf (voor de onthulling)"
-],
-"z8_das_raar_4": [
-[
-5690,
-76,
--269
-],
-90,
-"raar ding: HIER KIJKT NIEMAND, sporen en grasmat"
-],
-"z8_modder_3": [
-[
-5725,
-76,
--267
-],
-90,
-"modderplas voor het dassenjong (z8_da4)"
-],
-"z8_das_tuin": [
-[
-5593,
-76,
--298
+-784
 ],
 0,
-"tuin met vierkante perkjes"
+""
 ],
-"z8_grasmat_plek": [
+"anker_z8_kampvuur_driesprong": [
 [
-5596,
-76,
--298
-],
-0,
-"Tuinman Grasmat"
-],
-"z8_das_raar_1": [
-[
-5594,
-76,
--293
-],
-270,
-"raar ding: vogeltje op een stokje"
-],
-"z8_das_raar_2": [
-[
-5650,
-76,
--239
-],
-180,
-"raar ding: de gestreepte rok hangt net boven het gras"
-],
-"z8_das_raar_3": [
-[
-5625,
-76,
--237
-],
-180,
-"raar ding: bult met geraniums"
-],
-"z8_das_raar_5": [
-[
-5707,
-76,
--239
-],
-270,
-"raar ding: het boekje Lui zijn in tien stappen"
-],
-"z8_das_vogelhuisje": [
-[
-5604,
-76,
--258
-],
-90,
-"nepvogelhuisje (brief hobby)"
-],
-"z8_das_was": [
-[
-5693,
-76,
--255
-],
-90,
-"de was (kom soep voor een knecht)"
-],
-"z8_opstelplaats": [
-[
-5576,
-76,
--290
-],
-90,
-"midden van de hoefijzercirkel (straal 3)"
-],
-"z8_stijgbeugel_plek": [
-[
-5581,
-76,
--292
-],
-90,
-"Wachtmeester Stijgbeugel"
-],
-"z8_toeter_plek": [
-[
-5581,
-76,
--288
-],
-90,
-"Toeter"
-],
-"z8_das_wacht_1": [
-[
-5591,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_2": [
-[
-5591,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_wacht_3": [
-[
-5587,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_4": [
-[
-5587,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_wacht_5": [
-[
-5583,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_6": [
-[
-5583,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_wacht_7": [
-[
-5579,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_8": [
-[
-5579,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_wacht_9": [
-[
-5575,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_10": [
-[
-5575,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_wacht_11": [
-[
-5571,
-76,
--275
-],
-0,
-"wachter langs de laan"
-],
-"z8_das_wacht_12": [
-[
-5571,
-76,
--265
-],
-180,
-"wachter langs de laan"
-],
-"z8_das_poort": [
-[
-5589,
-76,
--270
-],
-270,
-"voor de poorttrap"
-],
-"z8_das_poort_boven": [
-[
-5618,
-85,
--270
-],
-270,
-"in de poort"
-],
-"z8_keurig_plek": [
-[
-5591,
-76,
--268
-],
-90,
-"Ridder Keurig"
-],
-"z8_streng_plek": [
-[
-5591,
-76,
--273
-],
-90,
-"Sergeant Streng (voor de onthulling)"
-],
-"z8_hert": [
-[
-4754,
-88,
--582
-],
-142,
-"plein voor de kop"
-],
-"kampvuur_z8_hert": [
-[
-4763,
-88,
--593
-],
-19,
-"vrije plek 3x3 voor het kampvuur"
-],
-"z8_hert_kopdeur": [
-[
-4750,
-88,
--587
-],
-142,
-"poort onder de kin"
-],
-"z8_twijg": [
-[
-4747,
-88,
--587
-],
-317,
-"Jonker Twijg, poort onder de kin"
-],
-"z8_hert_hal": [
-[
-4740,
-88,
--600
-],
-322,
-"grote hal"
-],
-"z8_hert_oogkamer": [
-[
-4740,
-116,
--596
-],
-341,
-"oogkamer: uitkijken door de ogen"
-],
-"z8_hert_zolder": [
-[
-4740,
-128,
--600
-],
-322,
-"zolder, deuren naar de oren"
-],
-"z8_hert_oor_links": [
-[
-4756,
-131,
--611
-],
-322,
-"platform op het oor"
-],
-"z8_hert_p1_links": [
-[
-4750,
-146,
--620
-],
-315,
-"platform 1"
-],
-"z8_hert_p2_links": [
-[
-4759,
-158,
--626
-],
-323,
-"platform 2"
-],
-"z8_glij_links": [
-[
-4768,
-158,
--625
-],
-322,
-"instap glijbaan"
-],
-"z8_hert_oor_rechts": [
-[
-4725,
-131,
--587
-],
-322,
-"platform op het oor"
-],
-"z8_hert_p1_rechts": [
-[
-4718,
-146,
--595
-],
-329,
-"platform 1"
-],
-"z8_hert_p2_rechts": [
-[
-4710,
-158,
--587
-],
-321,
-"platform 2"
-],
-"z8_glij_rechts": [
-[
-4708,
-158,
--579
-],
-322,
-"instap glijbaan"
-],
-"z8_hert_schietvloer": [
-[
-4764,
-146,
--622
-],
-314,
-"schietvloer (platform 1, linkergewei)"
-],
-"z8_mikpunt": [
-[
-4764,
-146,
--624
-],
-312,
-"Boogmeester Mikpunt"
-],
-"z8_hert_zaal": [
-[
-4764,
-172,
--633
-],
-289,
-"geweizaal (platform 3, linkergewei)"
-],
-"z8_loof": [
-[
-4771,
-172,
--637
-],
-15,
-"Heer Loof, naast de levende tak"
-],
-"z8_vliegbaan_1": [
-[
-4710,
-172,
--585
-],
-232,
-"vliegbaan van top naar top: opstap rechtergewei"
-],
-"z8_vliegbaan_1_uit": [
-[
-4762,
-172,
--626
-],
-232,
-"aankomst linkergewei, deur van de geweizaal"
-],
-"z8_vliegbaan_2": [
-[
-4768,
-158,
--625
-],
-322,
-"glijbaan linkerwang"
-],
-"z8_vliegbaan_3": [
-[
-4708,
-158,
--579
-],
-322,
-"glijbaan rechterwang"
-],
-"z8_vliegbaan_2_uit": [
-[
-4764,
-88,
--585
-],
-359,
-"uitstap glijbaan links"
-],
-"z8_vliegbaan_3_uit": [
-[
-4749,
-88,
--573
-],
-285,
-"uitstap glijbaan rechts"
-],
-"z8_lange_baan": [
-[
-4712,
-172,
--575
-],
-291,
-"begin van de Lange Baan (rechtergewei, top)"
-],
-"z8_suizebol": [
-[
-4706,
-172,
--576
-],
-299,
-"Baanmeester Suizebol, top van het rechtergewei"
-],
-"z8_puzzel_hert": [
-[
-4710,
-172,
--575
-],
-306,
-"tegengewichten z8:puzzel_hert"
-],
-"z8_stilleboom": [
-[
-4763,
-88,
--607
-],
-155,
-"zitplek bij de Stille Boom"
-],
-"z8_nootje": [
-[
-4781,
-80,
--561
-],
-134,
-"Eekhoornpost Nootje, stam bij de poort"
-],
-"z8_hert_poort": [
-[
-4798,
-80,
--561
-],
-306,
-"poort zuidoost"
-],
-"z8_hertwacht_1": [
-[
-4804,
-80,
--559
-],
-306,
-"wachter Mos, Varen of Schors"
-],
-"z8_hertwacht_2": [
-[
-4801,
-80,
--555
-],
-306,
-"wachter Mos, Varen of Schors"
-],
-"z8_hertwacht_3": [
-[
-4791,
-80,
--560
-],
-306,
-"wachter Mos, Varen of Schors"
-],
-"z8_hert_poort_west": [
-[
-4668,
-80,
--598
-],
-88,
-"poort west"
-],
-"z8_hert_weergang": [
-[
-4800,
-86,
--633
-],
-0,
-"weergang op de palissade"
-],
-"z8_eikelknabbel_1": [
-[
-4706,
-146,
--594
-],
-259,
-"groene glinster: touwwerkplaats"
-],
-"z8_eikelknabbel_2": [
-[
-4755,
-146,
--630
-],
-27,
-"groene glinster: schietvloer"
-],
-"z8_eikelknabbel_3": [
-[
-4697,
-158,
--582
-],
-247,
-"groene glinster: rechts 2"
-],
-"z8_eikelknabbel_4": [
-[
-4761,
-158,
--638
-],
-30,
-"groene glinster: links 2"
-],
-"z8_eikelknabbel_5": [
-[
-4710,
-172,
--583
-],
-239,
-"groene glinster: station rechts"
-],
-"z8_hert_herberg": [
-[
-4790,
-80,
--598
-],
-270,
-"deur: herberg_0"
-],
-"z8_hert_bakker": [
-[
-4724,
-80,
--555
-],
-0,
-"deur: bakker_4"
-],
-"z8_hert_winkel": [
-[
-4695,
-80,
--625
-],
-90,
-"deur: winkel_8"
-],
-"z8_hert_smid": [
-[
-4730,
-80,
--647
-],
-180,
-"deur: smid_10"
-],
-"z8_zwaan": [
-[
-5542,
+5191,
 68,
--677
-],
-4,
-"plein, kampvuur ernaast"
-],
-"kampvuur_z8_zwaan": [
-[
-5540,
-68,
--672
-],
-344,
-"vrije plek 3x3 voor het kampvuur"
-],
-"z8_zwaan_poort": [
-[
-5540,
-68,
--640
-],
-16,
-"poort in de flank"
-],
-"z8_zwaan_brug": [
-[
-5529,
-69,
--604
-],
-16,
-"midden op de zuidbrug"
-],
-"z8_satijn": [
-[
-5535,
-68,
--629
-],
-15,
-"Hofdame Satijn, begin van de brug bij de poort"
-],
-"z8_zwaan_zaal": [
-[
-5573,
-70,
--670
-],
-106,
-"zwanenzaal"
-],
-"z8_odette": [
-[
-5582,
-70,
--667
-],
-106,
-"Hertogin Odette, voor de troon"
-],
-"z8_rijm": [
-[
-5579,
-70,
--674
-],
-196,
-"schrijftafel (z8:rijm): sta voor de lessenaar"
-],
-"z8_schelpenstoel": [
-[
-5580,
-70,
--663
-],
-16,
-"lege stoel van schelpen"
-],
-"z8_dichterszaal": [
-[
-5577,
-86,
--670
-],
-100,
-"dichterszaal boven de zwanenzaal"
-],
-"z8_komma": [
-[
-5556,
-68,
--683
-],
-66,
-"Dichter Komma op het bankje bij de fontein"
-],
-"z8_hals_deur": [
-[
-5525,
-68,
--684
-],
-106,
-"deur van de hals"
-],
-"z8_hals_keuken": [
-[
-5489,
-142,
--694
-],
-106,
-"keukenraam in de snavel"
-],
-"z8_hals": [
-[
-5497,
-158,
--696
-],
-196,
-"uitkijk op de kroon"
-],
-"z8_zwaan_staart": [
-[
-5624,
-96,
--629
-],
-291,
-"uitkijk aan het eind van de weergang (zuid)"
-],
-"z8_weergang_z": [
-[
-5549,
-68,
--648
-],
-16,
-"deur naar de weergang op de zuidvleugel"
-],
-"z8_weergang_n": [
-[
-5564,
-68,
--700
-],
-196,
-"deur naar de weergang op de noordvleugel"
-],
-"z8_steiger": [
-[
-5486,
-64,
--582
-],
-106,
-"kop van de steiger: opstappen"
-],
-"z8_veerman": [
-[
-5490,
-64,
--581
-],
-106,
-"Veerman Zwanendrift"
-],
-"z8_pirouet": [
-[
-5504,
-66,
--530
-],
-180,
-"Balletmeester Pirouet op de oever (grond van plan8)"
-],
-"z8_puzzel_zwaan": [
-[
-5521,
-66,
--576
-],
-0,
-"bordes op de eilandvoet voor z8:puzzel_zwaan"
-],
-"z8_zwaan_smid": [
-[
-5553,
-68,
--701
-],
-0,
-"open smidse"
-],
-"z8_zwaan_herberg": [
-[
-5537,
-68,
--661
-],
-90,
-"deur van de herberg"
-],
-"z8_tuin_1": [
-[
-5485,
-63,
--595
-],
-0,
-"halte op de rondvaartbaan (water)"
-],
-"z8_tuin_2": [
-[
-5439,
-63,
--708
-],
-0,
-"halte op de rondvaartbaan (water)"
-],
-"z8_tuin_3": [
-[
-5616,
-63,
--760
-],
-0,
-"halte op de rondvaartbaan (water)"
-],
-"z8_tuin_4": [
-[
-5704,
-63,
--632
-],
-0,
-"halte op de rondvaartbaan (water)"
-],
-"z8_zwaan_rond": [
-[
-5553,
-63,
--576
-],
-0,
-"keerpunt van de rondvaart"
-],
-"z8_lijst": [
-[
-5117,
-64,
--355
-],
-0,
-""
-],
-"z8_lijstbaan_w": [
-[
-5085,
-64,
--385
-],
-0,
-""
-],
-"z8_lijstbaan_o": [
-[
-5143,
-64,
--319
-],
-0,
-""
-],
-"z8_trompetje_lijst": [
-[
-5120,
-64,
--357
-],
-0,
-""
-],
-"z8_mol_boven": [
-[
-5110,
-64,
--348
-],
-0,
-""
-],
-"z8_taart_midden": [
-[
-5180,
-77,
--402
-],
-0,
-""
-],
-"anker_z8_taart_kers": [
-[
-5180,
-78,
--405
-],
-0,
-""
-],
-"z8_bavarois": [
-[
-5183,
-64,
--428
-],
-0,
-""
-],
-"z8_taart_team_1": [
-[
-5197,
-64,
--388
-],
-0,
-""
-],
-"z8_taart_team_2": [
-[
-5163,
-64,
--388
-],
-0,
-""
-],
-"z8_taart_team_3": [
-[
-5163,
-64,
--422
-],
-0,
-""
-],
-"z8_taart_team_4": [
-[
-5197,
-64,
--422
-],
-0,
-""
-],
-"z8_taart_bruidstaart": [
-[
-5177,
-77,
--406
-],
-0,
-""
-],
-"z8_schietbaan_1": [
-[
-5116,
-64,
--422
-],
-0,
-""
-],
-"z8_schietbaan_2": [
-[
-5121,
-64,
--422
-],
-0,
-""
-],
-"z8_schietbaan_3": [
-[
-5126,
-64,
--422
-],
-0,
-""
-],
-"z8_schietbaan_4": [
-[
-5131,
-64,
--422
-],
-0,
-""
-],
-"z8_schietbaan_5": [
-[
-5136,
-64,
--422
-],
-0,
-""
-],
-"z8_schietbaan": [
-[
-5126,
-64,
--419
-],
-0,
-""
-],
-"z8_mispoes": [
-[
-5122,
-64,
--418
-],
-0,
-""
-],
-"z8_valkplatform": [
-[
-5107,
-66,
--432
-],
-0,
-""
-],
-"z8_parade": [
-[
-5224,
-65,
--442
-],
-0,
-""
-],
-"z8_das_arena": [
-[
-5226,
-64,
--369
-],
-0,
-""
-],
-"z8_zeephelling": [
-[
-5181,
-68,
--524
-],
-0,
-""
-],
-"z8_badkuip": [
-[
-5184,
-68,
--525
-],
-0,
-""
-],
-"z8_zeepkist_start": [
-[
-5189,
-113,
--553
-],
-0,
-""
-],
-"z8_zeepkist_top": [
-[
-5180,
-113,
--527
-],
-0,
-""
-],
-"anker_z8_zeepkist_lift_onder": [
-[
-5180,
-68,
--537
-],
-0,
-""
-],
-"anker_z8_zeepkist_lift_boven": [
-[
-5180,
-113,
--537
-],
-0,
-""
-],
-"z8_zeepkist_lift_in": [
-[
-5180,
-68,
--534
-],
-0,
-""
-],
-"z8_zeepkist_lift_uit": [
-[
-5180,
-113,
--534
-],
-0,
-""
-],
-"z8_finish": [
-[
-5320,
-71,
--419
-],
-0,
-""
-],
-"anker_z8_schuimbad": [
-[
-5338,
-71,
--419
-],
-0,
-""
-],
-"z8_zeepkist_jury": [
-[
-5328,
-71,
--429
-],
-0,
-""
-],
-"z8_scorebord": [
-[
-5170,
-64,
--428
-],
-0,
-""
-],
-"z8_uilke": [
-[
-5172,
-64,
--430
-],
-0,
-""
-],
-"z8_brie_n": [
-[
-5168,
-64,
--430
-],
-0,
-""
-],
-"z8_beker": [
-[
-5184,
-64,
--428
-],
-0,
-""
-],
-"z8_lintjeskraam": [
-[
-5154,
-64,
--416
+-235
 ],
 0,
 ""
@@ -1835,20 +26,20 @@
 0,
 ""
 ],
-"z8_veld": [
+"anker_z8_mol_touw": [
 [
-5206,
-64,
--405
+5038,
+69,
+-504
 ],
 0,
 ""
 ],
-"z8_rij_van_eer": [
+"anker_z8_mol_troon": [
 [
-5180,
-64,
--379
+5035,
+60,
+-549
 ],
 0,
 ""
@@ -1856,6 +47,33 @@
 "anker_z8_rij_van_eer_1": [
 [
 5199,
+65,
+-385
+],
+0,
+""
+],
+"anker_z8_rij_van_eer_10": [
+[
+5166,
+65,
+-381
+],
+0,
+""
+],
+"anker_z8_rij_van_eer_11": [
+[
+5163,
+65,
+-383
+],
+0,
+""
+],
+"anker_z8_rij_van_eer_12": [
+[
+5161,
 65,
 -385
 ],
@@ -1934,29 +152,38 @@
 0,
 ""
 ],
-"anker_z8_rij_van_eer_10": [
+"anker_z8_schuimbad": [
 [
-5166,
-65,
--381
+5338,
+71,
+-419
 ],
 0,
 ""
 ],
-"anker_z8_rij_van_eer_11": [
+"anker_z8_slagboom": [
 [
-5163,
-65,
--383
+5472,
+69,
+-329
 ],
 0,
 ""
 ],
-"anker_z8_rij_van_eer_12": [
+"anker_z8_taart_kers": [
 [
-5161,
-65,
--385
+5180,
+78,
+-405
+],
+0,
+""
+],
+"anker_z8_terugportaal": [
+[
+5201,
+68,
+-261
 ],
 0,
 ""
@@ -1970,41 +197,1589 @@
 0,
 ""
 ],
-"z8_tribune_beer": [
+"anker_z8_vijfde_schild": [
 [
-5079,
+5333,
 68,
--302
+-314
 ],
 0,
 ""
 ],
-"z8_tribune_zwaan": [
+"anker_z8_zeepkist_lift_boven": [
 [
-5250,
-68,
--476
+5180,
+113,
+-537
 ],
 0,
 ""
 ],
-"z8_tribune_hert": [
+"anker_z8_zeepkist_lift_onder": [
+[
+5180,
+68,
+-537
+],
+0,
+""
+],
+"anker_z8_zwaard_heft": [
+[
+5060,
+98,
+-650
+],
+0,
+""
+],
+"kampvuur_z8_hert": [
+[
+4763,
+88,
+-593
+],
+19,
+"vrije plek 3x3 voor het kampvuur"
+],
+"kampvuur_z8_zwaan": [
+[
+5540,
+68,
+-672
+],
+344,
+"vrije plek 3x3 voor het kampvuur"
+],
+"z8_atelier": [
+[
+5210,
+68,
+-252
+],
+0,
+""
+],
+"z8_babbel": [
+[
+5167,
+68,
+-269
+],
+0,
+""
+],
+"z8_babbel_raam": [
+[
+5170,
+68,
+-269
+],
+0,
+""
+],
+"z8_badkuip": [
+[
+5184,
+68,
+-525
+],
+0,
+""
+],
+"z8_badkuip_draak": [
+[
+5341,
+74,
+-770
+],
+0,
+""
+],
+"z8_bakkerij": [
+[
+5208,
+68,
+-272
+],
+0,
+""
+],
+"z8_bank": [
+[
+5162,
+68,
+-250
+],
+0,
+""
+],
+"z8_bastion_o": [
+[
+4906,
+92,
+34
+],
+90,
+"brugzaal van het bastion"
+],
+"z8_bastion_o_dak": [
+[
+4913,
+111,
+37
+],
+180,
+"dak van het bastion (uitkijk)"
+],
+"z8_bastion_w": [
+[
+4794,
+92,
+34
+],
+270,
+"brugzaal van het bastion"
+],
+"z8_bastion_w_dak": [
+[
+4793,
+111,
+37
+],
+180,
+"dak van het bastion (uitkijk)"
+],
+"z8_bavarois": [
+[
+5183,
+64,
+-428
+],
+0,
+""
+],
+"z8_beer": [
+[
+4850,
+104,
+-82
+],
+0,
+"bovenstad, plein tussen de donjon en de trappen"
+],
+"z8_beer_bank": [
+[
+4889,
+104,
+-128
+],
+180,
+"deur van de Berenbank"
+],
+"z8_beer_dak": [
+[
+4865,
+151,
+-99
+],
+0,
+"weergang om het dak van de donjon (uitkijk over de haven)"
+],
+"z8_beer_herberg": [
+[
+4791,
+104,
+-88
+],
+180,
+"deur van herberg De Dikke Pot"
+],
+"z8_beer_herberg_binnen": [
+[
+4791,
+104,
+-94
+],
+180,
+"gelagkamer"
+],
+"z8_beer_herberg_waard": [
+[
+4795,
+104,
+-97
+],
+0,
+"achter de toog"
+],
+"z8_beer_ketel_boven": [
+[
+4847,
+104,
+-99
+],
+180,
+"waar de reuzenketel aankomt (z8_be3)"
+],
+"z8_beer_knuffel_1": [
+[
+4811,
+66,
+-25
+],
+0,
+"beer om te omhelzen (terras 66)"
+],
+"z8_beer_knuffel_2": [
+[
+4837,
+66,
+-51
+],
+0,
+"beer om te omhelzen (terras 66)"
+],
+"z8_beer_knuffel_3": [
+[
+4882,
+66,
+-37
+],
+0,
+"beer om te omhelzen (terras 66)"
+],
+"z8_beer_knuffel_4": [
+[
+4806,
+80,
+-39
+],
+0,
+"beer om te omhelzen (terras 80)"
+],
+"z8_beer_knuffel_5": [
+[
+4846,
+80,
+-63
+],
+0,
+"beer om te omhelzen (terras 80)"
+],
+"z8_beer_knuffel_6": [
+[
+4888,
+80,
+-45
+],
+0,
+"beer om te omhelzen (terras 80)"
+],
+"z8_beer_knuffel_7": [
+[
+4800,
+92,
+-47
+],
+0,
+"beer om te omhelzen (terras 92)"
+],
+"z8_beer_knuffel_8": [
+[
+4848,
+92,
+-73
+],
+0,
+"beer om te omhelzen (terras 92)"
+],
+"z8_beer_kop": [
+[
+4850,
+130,
+-102
+],
+0,
+"hertogskamer achter de ogen van de berenkop"
+],
+"z8_beer_markt": [
+[
+4809,
+104,
+-88
+],
+180,
+"markt op het westplein"
+],
+"z8_beer_plein": [
+[
+4850,
+104,
+-84
+],
+0,
+"plein voor de donjon"
+],
+"z8_beer_poort": [
+[
+4852,
+104,
+-158
+],
+0,
+"landpoort (in de doorgang)"
+],
+"z8_beer_poort_buiten": [
+[
+4852,
+104,
+-166
+],
+180,
+"voor de landpoort"
+],
+"z8_beer_slaapzaal": [
+[
+4853,
+118,
+-104
+],
+180,
+"slaapzaal van de ridders (1e verdieping)"
+],
+"z8_beer_smid": [
+[
+4909,
+104,
+-97
+],
+180,
+"smid van de Beer"
+],
+"z8_beer_stal": [
+[
+4898,
+104,
+-71
+],
+180,
+"stal"
+],
+"z8_beer_toren_o": [
+[
+4877,
+133,
+-98
+],
+180,
+"torenkamer naast de donjon"
+],
+"z8_beer_toren_w": [
+[
+4823,
+133,
+-98
+],
+180,
+"torenkamer naast de donjon"
+],
+"z8_beer_zaal": [
+[
+4850,
+104,
+-102
+],
+180,
+"grote zaal in de berenkop-donjon (z8_bram op z8_bram_plek)"
+],
+"z8_beker": [
+[
+5184,
+64,
+-428
+],
+0,
+""
+],
+"z8_bertus_plek": [
+[
+4853,
+104,
+-102
+],
+90,
+"Oom Bertus, naast (half onder) de oosttafel"
+],
+"z8_bouillon_plek": [
+[
+4852,
+80,
+-76
+],
+0,
+"Tante Bouillon"
+],
+"z8_bram_plek": [
+[
+4850,
+104,
+-114
+],
+0,
+"Hertog Bolle Bram, voor zijn troon"
+],
+"z8_branding_plek": [
+[
+4850,
+72,
+-5
+],
+180,
+"Vuurtorenwachter Branding in zijn honingpot"
+],
+"z8_brie_n": [
+[
+5168,
+64,
+-430
+],
+0,
+""
+],
+"z8_brood_proef": [
+[
+5059,
+75,
+-642
+],
+0,
+""
+],
+"z8_das": [
+[
+5630,
+85,
+-267
+],
+90,
+"onderste dek: ontvangsthal"
+],
+"z8_das_achter": [
+[
+5692,
+76,
+-268
+],
+90,
+"achterkant: stutten, verfpotten, bordje"
+],
+"z8_das_arena": [
+[
+5226,
+64,
+-369
+],
+0,
+""
+],
+"z8_das_eetzaal": [
+[
+5627,
+85,
+-254
+],
+180,
+"eetzaal"
+],
+"z8_das_kamer_brie": [
+[
+5646,
+126,
+-269
+],
+90,
+"kamer van Ridder Brie (leeg: hij is op het veld)"
+],
+"z8_das_medaillezaal": [
+[
+5646,
+112,
+-278
+],
+0,
+"medaillezaal"
+],
+"z8_das_oefenzaal": [
+[
+5649,
+98,
+-253
+],
+0,
+"oefenzaal lui zijn"
+],
+"z8_das_poetskamer": [
+[
+5654,
+85,
+-248
+],
+180,
+"poetskamer (smid van de Das)"
+],
+"z8_das_poort": [
+[
+5589,
+76,
+-270
+],
+270,
+"voor de poorttrap"
+],
+"z8_das_poort_boven": [
+[
+5618,
+85,
+-270
+],
+270,
+"in de poort"
+],
+"z8_das_raar_1": [
+[
+5594,
+76,
+-293
+],
+270,
+"raar ding: vogeltje op een stokje"
+],
+"z8_das_raar_2": [
+[
+5650,
+76,
+-239
+],
+180,
+"raar ding: de gestreepte rok hangt net boven het gras"
+],
+"z8_das_raar_3": [
+[
+5625,
+76,
+-237
+],
+180,
+"raar ding: bult met geraniums"
+],
+"z8_das_raar_4": [
+[
+5690,
+76,
+-269
+],
+90,
+"raar ding: HIER KIJKT NIEMAND, sporen en grasmat"
+],
+"z8_das_raar_5": [
+[
+5707,
+76,
+-239
+],
+270,
+"raar ding: het boekje Lui zijn in tien stappen"
+],
+"z8_das_slaapzaal": [
+[
+5638,
+98,
+-284
+],
+0,
+"slaapzaal"
+],
+"z8_das_thee": [
+[
+5627,
+85,
+-290
+],
+270,
+"theezaaltje (Ridder Recht op z8_recht_plek)"
+],
+"z8_das_top": [
+[
+5647,
+151,
+-270
+],
+90,
+"troonpaviljoen op het bovenste dek"
+],
+"z8_das_tuin": [
+[
+5593,
+76,
+-298
+],
+0,
+"tuin met vierkante perkjes"
+],
+"z8_das_vogelhuisje": [
+[
+5604,
+76,
+-258
+],
+90,
+"nepvogelhuisje (brief hobby)"
+],
+"z8_das_wacht_1": [
+[
+5591,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_wacht_10": [
+[
+5575,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_11": [
+[
+5571,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_wacht_12": [
+[
+5571,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_2": [
+[
+5591,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_3": [
+[
+5587,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_wacht_4": [
+[
+5587,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_5": [
+[
+5583,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_wacht_6": [
+[
+5583,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_7": [
+[
+5579,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_wacht_8": [
+[
+5579,
+76,
+-265
+],
+180,
+"wachter langs de laan"
+],
+"z8_das_wacht_9": [
+[
+5575,
+76,
+-275
+],
+0,
+"wachter langs de laan"
+],
+"z8_das_was": [
+[
+5693,
+76,
+-255
+],
+90,
+"de was (kom soep voor een knecht)"
+],
+"z8_deukje": [
+[
+5186,
+68,
+-224
+],
+0,
+""
+],
+"z8_dichterszaal": [
+[
+5577,
+86,
+-670
+],
+100,
+"dichterszaal boven de zwanenzaal"
+],
+"z8_donker": [
+[
+5040,
+59,
+-544
+],
+0,
+""
+],
+"z8_driesprong": [
+[
+5192,
+68,
+-239
+],
+0,
+""
+],
+"z8_ei": [
+[
+5324,
+74,
+-782
+],
+0,
+""
+],
+"z8_eikelknabbel_1": [
+[
+4706,
+146,
+-594
+],
+259,
+"groene glinster: touwwerkplaats"
+],
+"z8_eikelknabbel_2": [
+[
+4755,
+146,
+-630
+],
+27,
+"groene glinster: schietvloer"
+],
+"z8_eikelknabbel_3": [
+[
+4697,
+158,
+-582
+],
+247,
+"groene glinster: rechts 2"
+],
+"z8_eikelknabbel_4": [
+[
+4761,
+158,
+-638
+],
+30,
+"groene glinster: links 2"
+],
+"z8_eikelknabbel_5": [
+[
+4710,
+172,
+-583
+],
+239,
+"groene glinster: station rechts"
+],
+"z8_elf_plek": [
+[
+5691,
+76,
+-276
+],
+90,
+"Nummer Elf (voor de onthulling)"
+],
+"z8_finish": [
+[
+5320,
+71,
+-419
+],
+0,
+""
+],
+"z8_gastenboek": [
+[
+5328,
+74,
+-782
+],
+0,
+""
+],
+"z8_glij_links": [
+[
+4768,
+158,
+-625
+],
+322,
+"instap glijbaan"
+],
+"z8_glij_rechts": [
+[
+4708,
+158,
+-579
+],
+322,
+"instap glijbaan"
+],
+"z8_gloei": [
+[
+5332,
+74,
+-791
+],
+0,
+""
+],
+"z8_graafgraaf": [
+[
+5037,
+59,
+-547
+],
+0,
+""
+],
+"z8_grasmat_plek": [
+[
+5596,
+76,
+-298
+],
+0,
+"Tuinman Grasmat"
+],
+"z8_grensheuvel": [
+[
+5722,
+76,
+-556
+],
+0,
+"De Grensheuvel, viewpoint"
+],
+"z8_hals": [
+[
+5497,
+158,
+-696
+],
+196,
+"uitkijk op de kroon"
+],
+"z8_hals_deur": [
+[
+5525,
+68,
+-684
+],
+106,
+"deur van de hals"
+],
+"z8_hals_keuken": [
+[
+5489,
+142,
+-694
+],
+106,
+"keukenraam in de snavel"
+],
+"z8_haven": [
+[
+4841,
+65,
+-35
+],
+0,
+"steigers in de kom"
+],
+"z8_haverbuik": [
+[
+5166,
+68,
+-232
+],
+0,
+""
+],
+"z8_herautpost": [
+[
+5187,
+68,
+-235
+],
+0,
+""
+],
+"z8_herberg": [
+[
+5194,
+68,
+-275
+],
+0,
+""
+],
+"z8_herberg_bed": [
+[
+5192,
+73,
+-278
+],
+0,
+""
+],
+"z8_hert": [
+[
+4754,
+88,
+-582
+],
+142,
+"plein voor de kop"
+],
+"z8_hert_bakker": [
+[
+4724,
+80,
+-555
+],
+0,
+"deur: bakker_4"
+],
+"z8_hert_boom": [
+[
+5083,
+89,
+-487
+],
+0,
+""
+],
+"z8_hert_hal": [
+[
+4740,
+88,
+-600
+],
+322,
+"grote hal"
+],
+"z8_hert_herberg": [
+[
+4790,
+80,
+-598
+],
+270,
+"deur: herberg_0"
+],
+"z8_hert_kopdeur": [
+[
+4750,
+88,
+-587
+],
+142,
+"poort onder de kin"
+],
+"z8_hert_oogkamer": [
+[
+4740,
+116,
+-596
+],
+341,
+"oogkamer: uitkijken door de ogen"
+],
+"z8_hert_oor_links": [
+[
+4756,
+131,
+-611
+],
+322,
+"platform op het oor"
+],
+"z8_hert_oor_rechts": [
+[
+4725,
+131,
+-587
+],
+322,
+"platform op het oor"
+],
+"z8_hert_p1_links": [
+[
+4750,
+146,
+-620
+],
+315,
+"platform 1"
+],
+"z8_hert_p1_rechts": [
+[
+4718,
+146,
+-595
+],
+329,
+"platform 1"
+],
+"z8_hert_p2_links": [
+[
+4759,
+158,
+-626
+],
+323,
+"platform 2"
+],
+"z8_hert_p2_rechts": [
+[
+4710,
+158,
+-587
+],
+321,
+"platform 2"
+],
+"z8_hert_poort": [
+[
+4798,
+80,
+-561
+],
+306,
+"poort zuidoost"
+],
+"z8_hert_poort_west": [
+[
+4668,
+80,
+-598
+],
+88,
+"poort west"
+],
+"z8_hert_schietvloer": [
+[
+4764,
+146,
+-622
+],
+314,
+"schietvloer (platform 1, linkergewei)"
+],
+"z8_hert_smid": [
+[
+4730,
+80,
+-647
+],
+180,
+"deur: smid_10"
+],
+"z8_hert_weergang": [
+[
+4800,
+86,
+-633
+],
+0,
+"weergang op de palissade"
+],
+"z8_hert_winkel": [
+[
+4695,
+80,
+-625
+],
+90,
+"deur: winkel_8"
+],
+"z8_hert_zaal": [
+[
+4764,
+172,
+-633
+],
+289,
+"geweizaal (platform 3, linkergewei)"
+],
+"z8_hert_zolder": [
+[
+4740,
+128,
+-600
+],
+322,
+"zolder, deuren naar de oren"
+],
+"z8_hertwacht_1": [
+[
+4804,
+80,
+-559
+],
+306,
+"wachter Mos, Varen of Schors"
+],
+"z8_hertwacht_2": [
+[
+4801,
+80,
+-555
+],
+306,
+"wachter Mos, Varen of Schors"
+],
+"z8_hertwacht_3": [
+[
+4791,
+80,
+-560
+],
+306,
+"wachter Mos, Varen of Schors"
+],
+"z8_hinkepoot": [
+[
+5211,
+68,
+-234
+],
+0,
+""
+],
+"z8_juich": [
+[
+5074,
+75,
+-648
+],
+0,
+""
+],
+"z8_kamer_1": [
+[
+5319,
+74,
+-790
+],
+0,
+""
+],
+"z8_kamer_2": [
+[
+5325,
+74,
+-790
+],
+0,
+""
+],
+"z8_kamer_3": [
+[
+5331,
+74,
+-790
+],
+0,
+""
+],
+"z8_kamer_4": [
+[
+5337,
+74,
+-790
+],
+0,
+""
+],
+"z8_kamer_5": [
+[
+5343,
+74,
+-790
+],
+0,
+""
+],
+"z8_kamer_6": [
+[
+5319,
+74,
+-782
+],
+0,
+""
+],
+"z8_kamer_7": [
+[
+5341,
+74,
+-782
+],
+0,
+""
+],
+"z8_kamer_8": [
+[
+5319,
+80,
+-791
+],
+0,
+""
+],
+"z8_kampvuur_beer": [
+[
+4894,
+104,
+-92
+],
+180,
+"kampvuurplek van De Berenkuil (het vuur zelf op z -94)"
+],
+"z8_kampvuur_grensheuvel": [
+[
+5711,
+78,
+-553
+],
+0,
+"campfire"
+],
+"z8_kantelaar": [
+[
+5198,
+68,
+-260
+],
+0,
+""
+],
+"z8_katrol_1": [
+[
+4865,
+66,
+-52
+],
+0,
+"bij de katrol van terras 1"
+],
+"z8_katrol_2": [
+[
+4844,
+80,
+-64
+],
+0,
+"bij de katrol van terras 2"
+],
+"z8_katrol_3": [
+[
+4797,
+92,
+-44
+],
+0,
+"bij de katrol van terras 3"
+],
+"z8_kerker_ingang": [
+[
+5330,
+68,
+-292
+],
+0,
+""
+],
+"z8_kerker_schacht": [
+[
+5331,
+60,
+-303
+],
+0,
+""
+],
+"z8_ketting_plek": [
+[
+4799,
+92,
+36
+],
+270,
+"Brugmeester Ketting, aan de westkant van de brug"
+],
+"z8_kettingbrug": [
+[
+4850,
+84,
+34
+],
+90,
+"midden van de kettingbrug"
+],
+"z8_keuken": [
+[
+4854,
+80,
+-74
+],
+0,
+"burchtkeuken op het middelste terras"
+],
+"z8_keurig_plek": [
+[
+5591,
+76,
+-268
+],
+90,
+"Ridder Keurig"
+],
+"z8_kleedkamer_beer": [
+[
+5050,
+72,
+-374
+],
+0,
+""
+],
+"z8_kluit": [
+[
+5029,
+59,
+-543
+],
+0,
+""
+],
+"z8_komma": [
+[
+5556,
+68,
+-683
+],
+66,
+"Dichter Komma op het bankje bij de fontein"
+],
+"z8_koningsplank": [
+[
+5322,
+68,
+-310
+],
+0,
+""
+],
+"z8_korstje": [
+[
+5069,
+75,
+-641
+],
+0,
+""
+],
+"z8_kroonruine": [
+[
+5330,
+68,
+-278
+],
+0,
+""
+],
+"z8_kroonruine_luik": [
+[
+5329,
+68,
+-294
+],
+0,
+""
+],
+"z8_lange_baan": [
+[
+4712,
+172,
+-575
+],
+291,
+"begin van de Lange Baan (rechtergewei, top)"
+],
+"z8_leermeester_kok": [
+[
+5160,
+68,
+-220
+],
+0,
+""
+],
+"z8_leermeester_naai": [
+[
+5166,
+68,
+-220
+],
+0,
+""
+],
+"z8_leermeesters": [
+[
+5165,
+68,
+-218
+],
+0,
+""
+],
+"z8_lijst": [
 [
 5117,
-68,
--481
+64,
+-355
 ],
 0,
 ""
 ],
-"z8_tribune_das": [
+"z8_lijstbaan_o": [
 [
-5253,
-68,
--337
+5143,
+64,
+-319
 ],
 0,
 ""
+],
+"z8_lijstbaan_w": [
+[
+5085,
+64,
+-385
+],
+0,
+""
+],
+"z8_lintjeskraam": [
+[
+5154,
+64,
+-416
+],
+0,
+""
+],
+"z8_loof": [
+[
+4771,
+172,
+-637
+],
+15,
+"Heer Loof, naast de levende tak"
+],
+"z8_markt": [
+[
+5190,
+68,
+-251
+],
+0,
+""
+],
+"z8_marshmallow": [
+[
+5339,
+74,
+-759
+],
+0,
+""
+],
+"z8_mikpunt": [
+[
+4764,
+146,
+-624
+],
+312,
+"Boogmeester Mikpunt"
 ],
 "z8_minnestreel": [
 [
@@ -2015,11 +1790,101 @@
 0,
 ""
 ],
-"z8_schat_tribune": [
+"z8_mispoes": [
 [
-5070,
+5122,
 64,
--306
+-418
+],
+0,
+""
+],
+"z8_modder_3": [
+[
+5725,
+76,
+-267
+],
+90,
+"modderplas voor het dassenjong (z8_da4)"
+],
+"z8_mol_bel": [
+[
+5038,
+68,
+-501
+],
+0,
+""
+],
+"z8_mol_boven": [
+[
+5110,
+64,
+-348
+],
+0,
+""
+],
+"z8_mol_deur": [
+[
+5035,
+68,
+-501
+],
+0,
+""
+],
+"z8_mol_hal": [
+[
+5035,
+68,
+-511
+],
+0,
+""
+],
+"z8_mol_slaap": [
+[
+5035,
+59,
+-561
+],
+0,
+""
+],
+"z8_mol_steekspel": [
+[
+5038,
+52,
+-505
+],
+0,
+""
+],
+"z8_mol_voorraad": [
+[
+5035,
+59,
+-575
+],
+0,
+""
+],
+"z8_mol_zaal": [
+[
+5037,
+59,
+-542
+],
+0,
+""
+],
+"z8_molgang": [
+[
+5035,
+52,
+-490
 ],
 0,
 ""
@@ -2033,6 +1898,60 @@
 0,
 ""
 ],
+"z8_nest_1": [
+[
+5314,
+74,
+-764
+],
+0,
+""
+],
+"z8_nest_2": [
+[
+5326,
+74,
+-755
+],
+0,
+""
+],
+"z8_nest_3": [
+[
+5346,
+74,
+-752
+],
+0,
+""
+],
+"z8_nootje": [
+[
+4781,
+80,
+-561
+],
+134,
+"Eekhoornpost Nootje, stam bij de poort"
+],
+"z8_odette": [
+[
+5582,
+70,
+-667
+],
+106,
+"Hertogin Odette, voor de troon"
+],
+"z8_omhelm_plek": [
+[
+4855,
+104,
+-150
+],
+180,
+"Knuffelsergeant Omhelm"
+],
 "z8_opslag_das": [
 [
 5269,
@@ -2042,20 +1961,758 @@
 0,
 ""
 ],
-"z8_kleedkamer_beer": [
+"z8_opstelplaats": [
 [
-5050,
-72,
--374
+5576,
+76,
+-290
+],
+90,
+"midden van de hoefijzercirkel (straal 3)"
+],
+"z8_oven": [
+[
+5046,
+75,
+-655
 ],
 0,
 ""
 ],
-"z8_hert_boom": [
+"z8_paard_gerust": [
 [
-5083,
-89,
+5163,
+68,
+-232
+],
+0,
+""
+],
+"z8_parade": [
+[
+5224,
+65,
+-442
+],
+0,
+""
+],
+"z8_pension": [
+[
+5330,
+74,
+-774
+],
+0,
+""
+],
+"z8_pension_erf": [
+[
+5332,
+74,
+-764
+],
+0,
+""
+],
+"z8_pension_poort": [
+[
+5330,
+74,
+-741
+],
+0,
+""
+],
+"z8_pirouet": [
+[
+5504,
+66,
+-530
+],
+180,
+"Balletmeester Pirouet op de oever (grond van plan8)"
+],
+"z8_poortboog": [
+[
+4575,
+69,
+-642
+],
+270,
+"the gate arch"
+],
+"z8_post": [
+[
+5208,
+68,
+-234
+],
+0,
+""
+],
+"z8_post_boomhut": [
+[
+4779,
+74,
+-393
+],
+0,
+""
+],
+"z8_post_boomhut_bewoner": [
+[
+4775,
+108,
+-399
+],
+0,
+""
+],
+"z8_post_boomhut_dek": [
+[
+4770,
+87,
+-393
+],
+0,
+""
+],
+"z8_post_boomhut_glijbaan": [
+[
+4761,
+87,
+-400
+],
+0,
+""
+],
+"z8_post_boomhut_landing": [
+[
+4778,
+74,
+-386
+],
+0,
+""
+],
+"z8_post_boomhut_uitkijk": [
+[
+4773,
+108,
+-396
+],
+0,
+""
+],
+"z8_post_boot": [
+[
+5763,
+64,
+-668
+],
+0,
+""
+],
+"z8_post_boot_bewoner": [
+[
+5753,
+65,
+-667
+],
+0,
+""
+],
+"z8_post_boot_instap": [
+[
+5747,
+63,
+-666
+],
+0,
+""
+],
+"z8_post_boot_steiger": [
+[
+5730,
+65,
+-663
+],
+0,
+""
+],
+"z8_post_honing": [
+[
+4960,
+78,
+-255
+],
+0,
+""
+],
+"z8_post_honing_bewoner": [
+[
+4955,
+78,
+-255
+],
+0,
+""
+],
+"z8_post_honing_binnen": [
+[
+4965,
+78,
+-263
+],
+0,
+""
+],
+"z8_post_honing_lepel": [
+[
+4968,
+78,
+-262
+],
+0,
+""
+],
+"z8_post_kapel": [
+[
+4897,
+72,
+-664
+],
+0,
+""
+],
+"z8_post_kapel_bewoner": [
+[
+4899,
+72,
+-667
+],
+0,
+""
+],
+"z8_post_kapel_binnen": [
+[
+4896,
+72,
+-677
+],
+0,
+""
+],
+"z8_post_kapel_wens": [
+[
+4899,
+72,
+-663
+],
+0,
+""
+],
+"z8_post_schildwacht": [
+[
+5606,
+70,
+-454
+],
+0,
+""
+],
+"z8_post_schildwacht_bewoner": [
+[
+5601,
+70,
+-461
+],
+0,
+""
+],
+"z8_post_schildwacht_dienblad": [
+[
+5608,
+70,
+-457
+],
+0,
+""
+],
+"z8_post_schildwacht_streep": [
+[
+5606,
+70,
+-461
+],
+0,
+""
+],
+"z8_post_thee": [
+[
+5354,
+64,
+-674
+],
+0,
+""
+],
+"z8_post_thee_bewoner": [
+[
+5379,
+65,
+-681
+],
+0,
+""
+],
+"z8_post_thee_kopje": [
+[
+5376,
+65,
+-681
+],
+0,
+""
+],
+"z8_post_thee_steiger": [
+[
+5396,
+65,
+-676
+],
+0,
+""
+],
+"z8_post_tol": [
+[
+5474,
+67,
+-329
+],
+0,
+""
+],
+"z8_post_tol_bewoner": [
+[
+5474,
+67,
+-330
+],
+0,
+""
+],
+"z8_post_tol_binnen": [
+[
+5473,
+67,
+-336
+],
+0,
+""
+],
+"z8_post_tol_loket": [
+[
+5473,
+67,
+-330
+],
+0,
+""
+],
+"z8_post_wacht": [
+[
+5046,
+90,
+-52
+],
+0,
+""
+],
+"z8_post_wacht_bel": [
+[
+5036,
+90,
+-56
+],
+0,
+""
+],
+"z8_post_wacht_bewoner": [
+[
+5050,
+90,
+-52
+],
+0,
+""
+],
+"z8_post_wacht_kamer": [
+[
+5046,
+102,
+-62
+],
+0,
+""
+],
+"z8_post_wacht_mand": [
+[
+5046,
+90,
+-53
+],
+0,
+""
+],
+"z8_puzzel_hert": [
+[
+4710,
+172,
+-575
+],
+306,
+"tegengewichten z8:puzzel_hert"
+],
+"z8_puzzel_zwaan": [
+[
+5521,
+66,
+-576
+],
+0,
+"bordes op de eilandvoet voor z8:puzzel_zwaan"
+],
+"z8_recht_plek": [
+[
+5631,
+85,
+-291
+],
+0,
+"Ridder Recht"
+],
+"z8_rechtdoor": [
+[
+5035,
+52,
 -487
+],
+0,
+""
+],
+"z8_rij_1": [
+[
+5074,
+75,
+-646
+],
+0,
+""
+],
+"z8_rij_2": [
+[
+5074,
+75,
+-650
+],
+0,
+""
+],
+"z8_rij_3": [
+[
+5074,
+75,
+-652
+],
+0,
+""
+],
+"z8_rij_4": [
+[
+5074,
+75,
+-654
+],
+0,
+""
+],
+"z8_rij_5": [
+[
+5071,
+75,
+-659
+],
+0,
+""
+],
+"z8_rij_6": [
+[
+5070,
+75,
+-664
+],
+0,
+""
+],
+"z8_rij_van_eer": [
+[
+5180,
+64,
+-379
+],
+0,
+""
+],
+"z8_rijm": [
+[
+5579,
+70,
+-674
+],
+196,
+"schrijftafel (z8:rijm): sta voor de lessenaar"
+],
+"z8_satijn": [
+[
+5535,
+68,
+-629
+],
+15,
+"Hofdame Satijn, begin van de brug bij de poort"
+],
+"z8_schat_tribune": [
+[
+5070,
+64,
+-306
+],
+0,
+""
+],
+"z8_schatkist": [
+[
+5158,
+68,
+-250
+],
+0,
+""
+],
+"z8_schelpenstoel": [
+[
+5580,
+70,
+-663
+],
+16,
+"lege stoel van schelpen"
+],
+"z8_schietbaan": [
+[
+5126,
+64,
+-419
+],
+0,
+""
+],
+"z8_schietbaan_1": [
+[
+5116,
+64,
+-422
+],
+0,
+""
+],
+"z8_schietbaan_2": [
+[
+5121,
+64,
+-422
+],
+0,
+""
+],
+"z8_schietbaan_3": [
+[
+5126,
+64,
+-422
+],
+0,
+""
+],
+"z8_schietbaan_4": [
+[
+5131,
+64,
+-422
+],
+0,
+""
+],
+"z8_schietbaan_5": [
+[
+5136,
+64,
+-422
+],
+0,
+""
+],
+"z8_schilden": [
+[
+5330,
+68,
+-312
+],
+0,
+""
+],
+"z8_schubje": [
+[
+5330,
+74,
+-785
+],
+0,
+""
+],
+"z8_schuimkraag": [
+[
+5192,
+68,
+-278
+],
+0,
+""
+],
+"z8_scorebord": [
+[
+5170,
+64,
+-428
+],
+0,
+""
+],
+"z8_smidse": [
+[
+5185,
+68,
+-226
+],
+0,
+""
+],
+"z8_snuffel_1": [
+[
+5307,
+74,
+-749
+],
+0,
+""
+],
+"z8_snuffel_2": [
+[
+5328,
+74,
+-748
+],
+0,
+""
+],
+"z8_snuffel_3": [
+[
+5353,
+74,
+-747
+],
+0,
+""
+],
+"z8_snuffel_4": [
+[
+5355,
+74,
+-774
+],
+0,
+""
+],
+"z8_stal": [
+[
+5169,
+68,
+-232
+],
+0,
+""
+],
+"z8_steiger": [
+[
+5486,
+64,
+-582
+],
+106,
+"kop van de steiger: opstappen"
+],
+"z8_stijgbeugel_plek": [
+[
+5581,
+76,
+-292
+],
+90,
+"Wachtmeester Stijgbeugel"
+],
+"z8_stilleboom": [
+[
+4763,
+88,
+-607
+],
+155,
+"zitplek bij de Stille Boom"
+],
+"z8_stokbrood": [
+[
+5208,
+68,
+-275
+],
+0,
+""
+],
+"z8_streng_plek": [
+[
+5591,
+76,
+-273
+],
+90,
+"Sergeant Streng (voor de onthulling)"
+],
+"z8_suizebol": [
+[
+4706,
+172,
+-576
+],
+299,
+"Baanmeester Suizebol, top van het rechtergewei"
+],
+"z8_taart_bruidstaart": [
+[
+5177,
+77,
+-406
 ],
 0,
 ""
@@ -2312,353 +2969,56 @@
 0,
 ""
 ],
-"z8_kroonruine": [
+"z8_taart_midden": [
 [
-5330,
-68,
--278
+5180,
+77,
+-402
 ],
 0,
 ""
 ],
-"z8_kroonruine_luik": [
+"z8_taart_team_1": [
 [
-5329,
-68,
--294
+5197,
+64,
+-388
 ],
 0,
 ""
 ],
-"z8_kerker_ingang": [
-[
-5330,
-68,
--292
-],
-0,
-""
-],
-"z8_kerker_schacht": [
-[
-5331,
-60,
--303
-],
-0,
-""
-],
-"z8_schilden": [
-[
-5330,
-68,
--312
-],
-0,
-""
-],
-"z8_koningsplank": [
-[
-5322,
-68,
--310
-],
-0,
-""
-],
-"anker_z8_vijfde_schild": [
-[
-5333,
-68,
--314
-],
-0,
-""
-],
-"z8_driesprong": [
-[
-5192,
-68,
--239
-],
-0,
-""
-],
-"z8_schuimkraag": [
-[
-5192,
-68,
--278
-],
-0,
-""
-],
-"z8_herberg": [
-[
-5194,
-68,
--275
-],
-0,
-""
-],
-"z8_herberg_bed": [
-[
-5192,
-73,
--278
-],
-0,
-""
-],
-"z8_stokbrood": [
-[
-5208,
-68,
--275
-],
-0,
-""
-],
-"z8_bakkerij": [
-[
-5208,
-68,
--272
-],
-0,
-""
-],
-"z8_atelier": [
-[
-5210,
-68,
--252
-],
-0,
-""
-],
-"z8_verfje": [
-[
-5214,
-68,
--252
-],
-0,
-""
-],
-"z8_hinkepoot": [
-[
-5211,
-68,
--234
-],
-0,
-""
-],
-"z8_post": [
-[
-5208,
-68,
--234
-],
-0,
-""
-],
-"z8_deukje": [
-[
-5186,
-68,
--224
-],
-0,
-""
-],
-"z8_smidse": [
-[
-5185,
-68,
--226
-],
-0,
-""
-],
-"z8_schatkist": [
-[
-5158,
-68,
--250
-],
-0,
-""
-],
-"z8_bank": [
-[
-5162,
-68,
--250
-],
-0,
-""
-],
-"z8_haverbuik": [
-[
-5166,
-68,
--232
-],
-0,
-""
-],
-"z8_stal": [
-[
-5169,
-68,
--232
-],
-0,
-""
-],
-"z8_paard_gerust": [
+"z8_taart_team_2": [
 [
 5163,
-68,
--232
+64,
+-388
 ],
 0,
 ""
 ],
-"z8_babbel": [
+"z8_taart_team_3": [
 [
-5167,
-68,
--269
+5163,
+64,
+-422
 ],
 0,
 ""
 ],
-"z8_babbel_raam": [
+"z8_taart_team_4": [
 [
-5170,
-68,
--269
+5197,
+64,
+-422
 ],
 0,
 ""
 ],
-"z8_leermeester_kok": [
+"z8_thee_ketel": [
 [
-5160,
-68,
--220
-],
-0,
-""
-],
-"z8_leermeester_naai": [
-[
-5166,
-68,
--220
-],
-0,
-""
-],
-"z8_leermeesters": [
-[
-5165,
-68,
--218
-],
-0,
-""
-],
-"z8_kantelaar": [
-[
-5198,
-68,
--260
-],
-0,
-""
-],
-"z8_vaandelkramer": [
-[
-5188,
-68,
--255
-],
-0,
-""
-],
-"z8_markt": [
-[
-5190,
-68,
--251
-],
-0,
-""
-],
-"z8_herautpost": [
-[
-5187,
-68,
--235
-],
-0,
-""
-],
-"anker_z8_terugportaal": [
-[
-5201,
-68,
--261
-],
-0,
-""
-],
-"anker_z8_kampvuur_driesprong": [
-[
-5191,
-68,
--235
-],
-0,
-""
-],
-"z8_zwaard": [
-[
-5060,
-75,
--637
-],
-0,
-""
-],
-"z8_zwaard_trek": [
-[
-5060,
-83,
--648
-],
-0,
-""
-],
-"z8_korstje": [
-[
-5069,
-75,
--641
-],
-0,
-""
-],
-"z8_brood_proef": [
-[
-5059,
-75,
--642
+5335,
+74,
+-783
 ],
 0,
 ""
@@ -2668,78 +3028,6 @@
 5055,
 75,
 -639
-],
-0,
-""
-],
-"z8_juich": [
-[
-5074,
-75,
--648
-],
-0,
-""
-],
-"z8_rij_1": [
-[
-5074,
-75,
--646
-],
-0,
-""
-],
-"z8_rij_2": [
-[
-5074,
-75,
--650
-],
-0,
-""
-],
-"z8_rij_3": [
-[
-5074,
-75,
--652
-],
-0,
-""
-],
-"z8_rij_4": [
-[
-5074,
-75,
--654
-],
-0,
-""
-],
-"z8_rij_5": [
-[
-5071,
-75,
--659
-],
-0,
-""
-],
-"z8_rij_6": [
-[
-5070,
-75,
--664
-],
-0,
-""
-],
-"z8_oven": [
-[
-5046,
-75,
--655
 ],
 0,
 ""
@@ -2771,6 +3059,465 @@
 0,
 ""
 ],
+"z8_toeter_plek": [
+[
+5581,
+76,
+-288
+],
+90,
+"Toeter"
+],
+"z8_tolbrug": [
+[
+5438,
+72,
+-342
+],
+270,
+"the toll bridge"
+],
+"z8_tribune_beer": [
+[
+5079,
+68,
+-302
+],
+0,
+""
+],
+"z8_tribune_das": [
+[
+5253,
+68,
+-337
+],
+0,
+""
+],
+"z8_tribune_hert": [
+[
+5117,
+68,
+-481
+],
+0,
+""
+],
+"z8_tribune_zwaan": [
+[
+5250,
+68,
+-476
+],
+0,
+""
+],
+"z8_trompetje_lijst": [
+[
+5120,
+64,
+-357
+],
+0,
+""
+],
+"z8_trompetje_poort": [
+[
+4569,
+69,
+-637
+],
+90,
+"Heraut Trompetje"
+],
+"z8_tuin_1": [
+[
+5485,
+63,
+-595
+],
+0,
+"halte op de rondvaartbaan (water)"
+],
+"z8_tuin_2": [
+[
+5439,
+63,
+-708
+],
+0,
+"halte op de rondvaartbaan (water)"
+],
+"z8_tuin_3": [
+[
+5616,
+63,
+-760
+],
+0,
+"halte op de rondvaartbaan (water)"
+],
+"z8_tuin_4": [
+[
+5704,
+63,
+-632
+],
+0,
+"halte op de rondvaartbaan (water)"
+],
+"z8_twijg": [
+[
+4747,
+88,
+-587
+],
+317,
+"Jonker Twijg, poort onder de kin"
+],
+"z8_uilke": [
+[
+5172,
+64,
+-430
+],
+0,
+""
+],
+"z8_vaandel_beer_1": [
+[
+4849,
+108,
+-157
+],
+270,
+"eigen vaandel, in de poortdoorgang (hangt, geen staplek)"
+],
+"z8_vaandel_beer_2": [
+[
+4855,
+108,
+-157
+],
+90,
+"eigen vaandel, in de poortdoorgang (hangt, geen staplek)"
+],
+"z8_vaandel_beer_3": [
+[
+4862,
+109,
+-116
+],
+90,
+"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
+],
+"z8_vaandel_beer_4": [
+[
+4838,
+109,
+-117
+],
+270,
+"eigen vaandel, wand van de grote zaal (hangt, geen staplek)"
+],
+"z8_vaandelkramer": [
+[
+5188,
+68,
+-255
+],
+0,
+""
+],
+"z8_valkenklif": [
+[
+5414,
+76,
+-786
+],
+270,
+"viewpoint on all four castles"
+],
+"z8_valkplatform": [
+[
+5107,
+66,
+-432
+],
+0,
+""
+],
+"z8_veerman": [
+[
+5490,
+64,
+-581
+],
+106,
+"Veerman Zwanendrift"
+],
+"z8_veld": [
+[
+5206,
+64,
+-405
+],
+0,
+""
+],
+"z8_verfje": [
+[
+5214,
+68,
+-252
+],
+0,
+""
+],
+"z8_vliegbaan_1": [
+[
+4710,
+172,
+-585
+],
+232,
+"vliegbaan van top naar top: opstap rechtergewei"
+],
+"z8_vliegbaan_1_uit": [
+[
+4762,
+172,
+-626
+],
+232,
+"aankomst linkergewei, deur van de geweizaal"
+],
+"z8_vliegbaan_2": [
+[
+4768,
+158,
+-625
+],
+322,
+"glijbaan linkerwang"
+],
+"z8_vliegbaan_2_uit": [
+[
+4764,
+88,
+-585
+],
+359,
+"uitstap glijbaan links"
+],
+"z8_vliegbaan_3": [
+[
+4708,
+158,
+-579
+],
+322,
+"glijbaan rechterwang"
+],
+"z8_vliegbaan_3_uit": [
+[
+4749,
+88,
+-573
+],
+285,
+"uitstap glijbaan rechts"
+],
+"z8_vuurtoren": [
+[
+4850,
+69,
+-23
+],
+0,
+"ingang (rug) van de reuzenbeer-vuurtoren"
+],
+"z8_vuurtoren_top": [
+[
+4852,
+96,
+-14
+],
+180,
+"op de kroon (uitkijk)"
+],
+"z8_weegschaal": [
+[
+4567,
+69,
+-648
+],
+180,
+"the scales of the vadskeuring (slab)"
+],
+"z8_weergang_n": [
+[
+5564,
+68,
+-700
+],
+196,
+"deur naar de weergang op de noordvleugel"
+],
+"z8_weergang_z": [
+[
+5549,
+68,
+-648
+],
+16,
+"deur naar de weergang op de zuidvleugel"
+],
+"z8_zeephelling": [
+[
+5181,
+68,
+-524
+],
+0,
+""
+],
+"z8_zeepkist_jury": [
+[
+5328,
+71,
+-429
+],
+0,
+""
+],
+"z8_zeepkist_lift_in": [
+[
+5180,
+68,
+-534
+],
+0,
+""
+],
+"z8_zeepkist_lift_uit": [
+[
+5180,
+113,
+-534
+],
+0,
+""
+],
+"z8_zeepkist_start": [
+[
+5189,
+113,
+-553
+],
+0,
+""
+],
+"z8_zeepkist_top": [
+[
+5180,
+113,
+-527
+],
+0,
+""
+],
+"z8_zoutbaard_plek": [
+[
+4830,
+66,
+-48
+],
+270,
+"Schipper Zoutbaard op de kade"
+],
+"z8_zwaan": [
+[
+5542,
+68,
+-677
+],
+4,
+"plein, kampvuur ernaast"
+],
+"z8_zwaan_brug": [
+[
+5529,
+69,
+-604
+],
+16,
+"midden op de zuidbrug"
+],
+"z8_zwaan_herberg": [
+[
+5537,
+68,
+-661
+],
+90,
+"deur van de herberg"
+],
+"z8_zwaan_poort": [
+[
+5540,
+68,
+-640
+],
+16,
+"poort in de flank"
+],
+"z8_zwaan_rond": [
+[
+5553,
+63,
+-576
+],
+0,
+"keerpunt van de rondvaart"
+],
+"z8_zwaan_smid": [
+[
+5553,
+68,
+-701
+],
+0,
+"open smidse"
+],
+"z8_zwaan_staart": [
+[
+5624,
+96,
+-629
+],
+291,
+"uitkijk aan het eind van de weergang (zuid)"
+],
+"z8_zwaan_zaal": [
+[
+5573,
+70,
+-670
+],
+106,
+"zwanenzaal"
+],
+"z8_zwaard": [
+[
+5060,
+75,
+-637
+],
+0,
+""
+],
 "z8_zwaard_neer": [
 [
 5058,
@@ -2780,695 +3527,11 @@
 0,
 ""
 ],
-"anker_z8_zwaard_heft": [
+"z8_zwaard_trek": [
 [
 5060,
-98,
--650
-],
-0,
-""
-],
-"z8_pension": [
-[
-5330,
-74,
--774
-],
-0,
-""
-],
-"z8_schubje": [
-[
-5330,
-74,
--785
-],
-0,
-""
-],
-"z8_gastenboek": [
-[
-5328,
-74,
--782
-],
-0,
-""
-],
-"z8_ei": [
-[
-5324,
-74,
--782
-],
-0,
-""
-],
-"z8_thee_ketel": [
-[
-5335,
-74,
--783
-],
-0,
-""
-],
-"z8_pension_poort": [
-[
-5330,
-74,
--741
-],
-0,
-""
-],
-"z8_kamer_1": [
-[
-5319,
-74,
--790
-],
-0,
-""
-],
-"z8_kamer_2": [
-[
-5325,
-74,
--790
-],
-0,
-""
-],
-"z8_kamer_3": [
-[
-5331,
-74,
--790
-],
-0,
-""
-],
-"z8_kamer_4": [
-[
-5337,
-74,
--790
-],
-0,
-""
-],
-"z8_kamer_5": [
-[
-5343,
-74,
--790
-],
-0,
-""
-],
-"z8_kamer_6": [
-[
-5319,
-74,
--782
-],
-0,
-""
-],
-"z8_kamer_7": [
-[
-5341,
-74,
--782
-],
-0,
-""
-],
-"z8_kamer_8": [
-[
-5319,
-80,
--791
-],
-0,
-""
-],
-"z8_badkuip_draak": [
-[
-5341,
-74,
--770
-],
-0,
-""
-],
-"z8_nest_1": [
-[
-5314,
-74,
--764
-],
-0,
-""
-],
-"z8_nest_2": [
-[
-5326,
-74,
--755
-],
-0,
-""
-],
-"z8_nest_3": [
-[
-5346,
-74,
--752
-],
-0,
-""
-],
-"z8_marshmallow": [
-[
-5339,
-74,
--759
-],
-0,
-""
-],
-"z8_snuffel_1": [
-[
-5307,
-74,
--749
-],
-0,
-""
-],
-"z8_snuffel_2": [
-[
-5328,
-74,
--748
-],
-0,
-""
-],
-"z8_snuffel_3": [
-[
-5353,
-74,
--747
-],
-0,
-""
-],
-"z8_snuffel_4": [
-[
-5355,
-74,
--774
-],
-0,
-""
-],
-"z8_gloei": [
-[
-5332,
-74,
--791
-],
-0,
-""
-],
-"z8_pension_erf": [
-[
-5332,
-74,
--764
-],
-0,
-""
-],
-"anker_z8_ei": [
-[
-5324,
-76,
--784
-],
-0,
-""
-],
-"z8_post_honing": [
-[
-4960,
-76,
--255
-],
-0,
-""
-],
-"z8_post_honing_bewoner": [
-[
-4955,
-76,
--255
-],
-0,
-""
-],
-"z8_post_honing_lepel": [
-[
-4968,
-76,
--262
-],
-0,
-""
-],
-"z8_post_honing_binnen": [
-[
-4965,
-76,
--263
-],
-0,
-""
-],
-"z8_post_wacht": [
-[
-5046,
-89,
--52
-],
-0,
-""
-],
-"z8_post_wacht_bewoner": [
-[
-5050,
-89,
--52
-],
-0,
-""
-],
-"z8_post_wacht_bel": [
-[
-5036,
-89,
--56
-],
-0,
-""
-],
-"z8_post_wacht_mand": [
-[
-5046,
-89,
--53
-],
-0,
-""
-],
-"z8_post_wacht_kamer": [
-[
-5046,
-101,
--62
-],
-0,
-""
-],
-"z8_post_thee": [
-[
-5354,
-64,
--674
-],
-0,
-""
-],
-"z8_post_thee_bewoner": [
-[
-5379,
-65,
--681
-],
-0,
-""
-],
-"z8_post_thee_kopje": [
-[
-5376,
-65,
--681
-],
-0,
-""
-],
-"z8_post_thee_steiger": [
-[
-5396,
-65,
--676
-],
-0,
-""
-],
-"z8_post_boot": [
-[
-5763,
-64,
--668
-],
-0,
-""
-],
-"z8_post_boot_bewoner": [
-[
-5753,
-65,
--667
-],
-0,
-""
-],
-"z8_post_boot_instap": [
-[
-5747,
-63,
--666
-],
-0,
-""
-],
-"z8_post_boot_steiger": [
-[
-5730,
-65,
--663
-],
-0,
-""
-],
-"z8_post_boomhut": [
-[
-4779,
-74,
--393
-],
-0,
-""
-],
-"z8_post_boomhut_bewoner": [
-[
-4775,
-108,
--399
-],
-0,
-""
-],
-"z8_post_boomhut_uitkijk": [
-[
-4773,
-108,
--396
-],
-0,
-""
-],
-"z8_post_boomhut_dek": [
-[
-4770,
-87,
--393
-],
-0,
-""
-],
-"z8_post_boomhut_glijbaan": [
-[
-4761,
-87,
--400
-],
-0,
-""
-],
-"z8_post_boomhut_landing": [
-[
-4778,
-74,
--386
-],
-0,
-""
-],
-"z8_post_kapel": [
-[
-4897,
-72,
--664
-],
-0,
-""
-],
-"z8_post_kapel_bewoner": [
-[
-4899,
-72,
--667
-],
-0,
-""
-],
-"z8_post_kapel_wens": [
-[
-4899,
-72,
--663
-],
-0,
-""
-],
-"z8_post_kapel_binnen": [
-[
-4896,
-72,
--677
-],
-0,
-""
-],
-"z8_post_tol": [
-[
-5474,
-67,
--329
-],
-0,
-""
-],
-"z8_post_tol_bewoner": [
-[
-5474,
-67,
--330
-],
-0,
-""
-],
-"z8_post_tol_binnen": [
-[
-5473,
-67,
--336
-],
-0,
-""
-],
-"z8_post_tol_loket": [
-[
-5473,
-67,
--330
-],
-0,
-""
-],
-"z8_post_schildwacht": [
-[
-5606,
-70,
--454
-],
-0,
-""
-],
-"z8_post_schildwacht_bewoner": [
-[
-5601,
-70,
--461
-],
-0,
-""
-],
-"z8_post_schildwacht_streep": [
-[
-5606,
-70,
--461
-],
-0,
-""
-],
-"z8_post_schildwacht_dienblad": [
-[
-5608,
-70,
--457
-],
-0,
-""
-],
-"anker_z8_slagboom": [
-[
-5472,
-69,
--329
-],
-0,
-""
-],
-"z8_mol_deur": [
-[
-5035,
-68,
--501
-],
-0,
-""
-],
-"z8_mol_bel": [
-[
-5038,
-68,
--501
-],
-0,
-""
-],
-"z8_mol_hal": [
-[
-5035,
-68,
--511
-],
-0,
-""
-],
-"z8_mol_zaal": [
-[
-5037,
-59,
--542
-],
-0,
-""
-],
-"z8_graafgraaf": [
-[
-5037,
-59,
--547
-],
-0,
-""
-],
-"z8_kluit": [
-[
-5029,
-59,
--543
-],
-0,
-""
-],
-"z8_donker": [
-[
-5040,
-59,
--544
-],
-0,
-""
-],
-"z8_rechtdoor": [
-[
-5035,
-52,
--487
-],
-0,
-""
-],
-"z8_molgang": [
-[
-5035,
-52,
--490
-],
-0,
-""
-],
-"z8_mol_slaap": [
-[
-5035,
-59,
--561
-],
-0,
-""
-],
-"z8_mol_voorraad": [
-[
-5035,
-59,
--575
-],
-0,
-""
-],
-"z8_mol_steekspel": [
-[
-5038,
-52,
--505
-],
-0,
-""
-],
-"anker_z8_mol_troon": [
-[
-5035,
-60,
--549
-],
-0,
-""
-],
-"anker_z8_mol_touw": [
-[
-5038,
-69,
--504
+83,
+-648
 ],
 0,
 ""
