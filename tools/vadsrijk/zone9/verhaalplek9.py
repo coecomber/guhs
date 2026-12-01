@@ -4,9 +4,9 @@ anchor and written into the GENERATED block of src/main/java/nl/juiced/guhs/feat
 Anchors (later wins): the numbers in Z9WereldPlekken.java; verhaal9_ankers.json (the builders' spots of geb1..geb4, names z9_<nn>_<place>,
 taken from their branches on 2026-12-01); --ankers <file> (the world slice's own alias table, same names). A spec is
 "<anchor>[+dx,dz[,dy]]" with alternatives after '|': the first anchor that exists wins.
-Wave 2 (the real map): --cache <npz> (v, pal, b as in zones 7/8) snaps every spot onto a stand block. "!" at the end: keep the place
-(water, a prop, a roof edge).
-From the project root:   python tools/vadsrijk/zone9/verhaalplek9.py [--droog] [--ankers f] [--cache f]
+Wave 2 (the real map): --tegels (or --cache: maak9's _cache/z9_wereld.npz) snaps every spot onto a place you can walk to and reports who
+stands in something or cannot be reached. "!" at the end: keep the place (water, a prop, a roof edge).
+From the project root:   python tools/vadsrijk/zone9/verhaalplek9.py [--droog] [--ankers f] [--tegels | --cache]
 """
 import json
 import os
@@ -32,6 +32,7 @@ for _nn, _l in TALE.items():
 NPC.update({
     "z9_geeuw": "z9_02_geeuw_buiten|z9_02_geeuw", "z9_guhbin": "z9_guhbin_guhbin|z9_04_guhbin_npc|z9_04_guhbin+3,9", "z9_koor": "z9_09_koor_3|z9_09_koor",
     "z9_links": "z9_12_laarzenmaker", "z9_nogmeer_bezoek": "z9_12_nogmeer",
+    "z9_wolf": "z9_03_wolf+-1,0", "z9_guheizer": "z9_10_guheizer+0,1",   # (head clear of the lantern; off the throne)
 })
 
 POI = {   # quest places (the builders' spots; the world's own spots are looked up by id in Z9WereldPlekken)
@@ -58,9 +59,9 @@ POI = {   # quest places (the builders' spots; the world's own spots are looked 
     "z9_spin": "z9_13_spin", "z9_vuur": "z9_13_vuur|z9_vuur", "z9_raad": "z9_13_repelguhtje",
     "z9_toren_top": "z9_01_uitkijk|z9_toren_top", "z9_laars_hoed": "z9_12_hoed|z9_laars_hoed",
     "z9_cam_1": "anker_z9_10_cam_1!", "z9_cam_2": "anker_z9_10_cam_2!",
-    "z9_vuurblok": "z9_13_vuur+0,-2!", "z9_noordvuur": "z9_kampvuur_noordlint|z9_noordlint",
+    "z9_vuurblok": "z9_kampvuur_vuur|z9_13_vuur+0,-2!", "z9_noordvuur": "z9_kampvuur_noordlint|z9_noordlint!",
     # where the tracker points for a hunt (outside every circle + 8; a game test checks it)
-    "z9_jacht_haag": "z9_doorn+0,28", "z9_jacht_inkt": "z9_inktpot+-40,0", "z9_jacht_vouw": "z9_brug_2+21,-58", "z9_jacht_links": "z9_guhbin+44,-69",
+    "z9_jacht_haag": "z9_doorn+0,47", "z9_jacht_inkt": "z9_inktpot+-40,0", "z9_jacht_vouw": "z9_brug_2+21,-58", "z9_jacht_links": "z9_guhbin+44,-69",
     "z9_jacht_rechts": "z9_kast+-52,-70", "z9_jacht_linkerrand": "z9_blubs+-56,-55,-8", "z9_jacht_rechterrand": "z9_theetafel+75,-90,-10",
 }
 VONDST = {   # find kind -> spots (only while their quest runs: Z9VerhaalPlekken.VONDST_QUEST)
@@ -100,41 +101,65 @@ def ankers(extra):
 
 
 class Wereld:
-    """Wave 2: the stand blocks of the real map (npz with v, pal, b like zone 7's cache)."""
-    def __init__(self, pad):
+    """Wave 2: the real tiles (or, --cache, maak9's npz): who can stand where, and what you can walk to."""
+    # where you come in: the ribbon, and the places only a moment brings you to (the hedge of Doornguhsje, the fall in Guhland)
+    START = [(5956, 65, -1400)]
+    BINNEN = ("z9_02_heg_1_binnen", "z9_02_heg_2_binnen", "z9_02_heg_3_binnen", "z9_11_landing")
+    Y1, Y2 = 52, 180
+
+    def __init__(self, npz, A):
+        import ctypes
         import numpy as np
-        sys.path.insert(0, os.path.join(HIER, ".."))
-        sys.path.insert(0, os.path.join(HIER, "..", "zone7"))
-        import loopcheck as LC
-        self.LC = LC
-        d = np.load(pad)
-        self.v, pal, self.b = d["v"], [str(s) for s in d["pal"]], d["b"]
-        k = []
-        for s in pal:
-            naam, _, rest = s.partition("[")
-            props = dict(kv.split("=", 1) for kv in rest.rstrip("]").split(",") if "=" in kv) if rest else {}
-            k.append(LC.PASS if naam in ("minecraft:air", "minecraft:cave_air") else LC.klasse(naam, props))
-        self.k = np.array(k, np.int8)
-        self.nat = np.array([s.startswith("minecraft:water") or "_door[" in s for s in pal], bool)
-        self.geen = np.array([any(w in s for w in ("leaves", "chain", "lantern")) for s in pal], bool)
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import breadth_first_order
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+        sys.path.insert(0, HIER)
+        import tegelwereld9 as TW
+        W = TW.Npz(self.Y1, self.Y2) if npz else TW.Tegels(y1=self.Y1, y2=self.Y2)
+        W.v = np.ascontiguousarray(W.v)
+        self.W, self.KE = W, TW.KE
+        L = self.L = TW.KE.Lopen(W)
+        N = len(L.n)
+        Gj = coo_matrix((np.ones(len(L.a) + len(L.ja), np.int8), (np.r_[L.a, L.ja], np.r_[L.b, L.jb])), shape=(N, N)).tocsr()
+        self.ren, self.spr = np.zeros(N, bool), np.zeros(N, bool)
+        for p in self.START + [A[k] for k in self.BINNEN]:
+            n = L.node(p, 3)
+            if n < 0:
+                print("no start at", p)
+                continue
+            self.ren |= L.lab == L.lab[n]
+            self.spr[breadth_first_order(Gj, n, return_predecessors=False)] = True
+        self.spr |= self.ren
+        lucht = np.array([x in ("minecraft:air", "minecraft:cave_air") or x.startswith("minecraft:light[") or "_carpet" in x for x in W.pal], bool)
+        nat = np.array(["water" in x and "waterlogged=false" not in x for x in W.pal], bool)
+        i, j, k = L.n.T
+        hier, op = W.v[i, j, k], W.v[i, np.minimum(j + 1, W.s[1] - 1), k]
+        half = L.half[i, j, k]
+        self.vrij = (lucht[hier] | half) & lucht[op] & ~nat[hier]   # nothing grows or lies where you stand
+        self.kist = self.vrij & lucht[hier] & ~half & self.ren   # (an empty cell: SchatKistjes puts a chest there)
 
-    def staan(self, x, y, z):
-        i, j, k = int(x - self.b[0]), int(y - self.b[1]), int(z - self.b[2])
-        X, Y, Z = self.v.shape
-        if not (0 <= i < X and 2 <= j < Y - 2 and 0 <= k < Z):
-            return False
-        c = self.v[i, j - 1:j + 2, k]
-        kl, LC = self.k[c], self.LC
-        return (kl[0] in (LC.SOLID, LC.HALF, LC.STAIR, LC.DIRT_PATH) and kl[1] == LC.PASS and kl[2] == LC.PASS and not self.nat[c].any()
-                and not self.geen[c[0]])
+    def naast(self, p, r, dy, masker):
+        """The nearest node of masker within r / dy (None = none)."""
+        import numpy as np
+        L, o = self.L, self.W.o
+        i, j, k = (int(p[q]) - o[q] for q in range(3))
+        NX, NY, NZ = L.k.shape
+        a, b, c = max(0, i - r), max(0, j - dy), max(0, k - r)
+        box = L.ids[a:min(NX, i + r + 1), b:min(NY, j + dy + 1), c:min(NZ, k + r + 1)]
+        ii = np.argwhere(box >= 0)
+        if not len(ii):
+            return None
+        n = box[ii[:, 0], ii[:, 1], ii[:, 2]]
+        m = masker[n]
+        if not m.any():
+            return None
+        ii, n = ii[m], n[m]
+        d = (ii[:, 0] + a - i) ** 2 + (ii[:, 2] + c - k) ** 2 + 1.5 * (ii[:, 1] + b - j) ** 2
+        q = ii[int(d.argmin())]
+        return (int(q[0] + a + o[0]), int(q[1] + b + o[1]), int(q[2] + c + o[2]))
 
-    def snap(self, x, y, z, r=6, dy=5):
-        offs = sorted(((a, b, c) for a in range(-r, r + 1) for c in range(-r, r + 1) for b in range(-dy, dy + 1)),
-                      key=lambda t: (max(abs(t[0]), abs(t[2])) + 1.5 * abs(t[1]), abs(t[0]) + abs(t[2])))
-        for a, b, c in offs:
-            if self.staan(x + a, y + b, z + c):
-                return (x + a, y + b, z + c)
-        return None
+    def blok(self, x, y, z):
+        return self.W.get(x, y, z)
 
 
 def main():
@@ -142,9 +167,40 @@ def main():
         return sys.argv[sys.argv.index(naam) + 1] if naam in sys.argv else None
 
     A = ankers(optie("--ankers"))
-    cache = optie("--cache")
-    W = Wereld(cache) if cache else None
-    uit, mis, terugval = {}, [], []
+    W = Wereld("--cache" in sys.argv, A) if "--cache" in sys.argv or "--tegels" in sys.argv else None
+    uit, mis, terugval, rapport = {}, [], [], {}
+
+    def zet(pid, p):
+        """An NPC: a free place to stand at most 2 away (its own high chair, bed or branch is left alone), a reachable place next to it to
+        talk from. Anything else: the nearest place you can walk to (rather running than jumping)."""
+        soort = pid.split(":")[0]
+        if soort == "npc":
+            bereik = W.naast(p, 4, 4, W.ren) or W.naast(p, 4, 4, W.spr)
+            q = W.naast(p, 2, 2, W.vrij & W.spr) or W.naast(p, 1, 1, W.vrij)
+            if not bereik:
+                rapport.setdefault("npc without a place to talk from", []).append((pid, p))
+            if q is None:
+                rapport.setdefault("npc without a free place to stand", []).append((pid, p, W.blok(*p), W.blok(p[0], p[1] - 1, p[2])))
+                return p
+            if max(abs(q[i] - p[i]) for i in range(3)) > 0:
+                rapport.setdefault("npc moved", []).append((pid, p, q, W.blok(*p)))
+            return q
+        if soort == "schat":
+            q = W.naast(p, 8, 4, W.kist)
+            if q:
+                return q
+        for r, dy in ((2, 2), (4, 4), (8, 6)) + (((30, 20),) if "jacht" in pid else ()):
+            q = W.naast(p, r, dy, W.ren) or W.naast(p, r, dy, W.spr)
+            if q:
+                n = W.L.node(q, 0)
+                if not W.ren[n]:
+                    rapport.setdefault("only by jumping", []).append((pid, q))
+                if r > 2:
+                    rapport.setdefault("moved more than 2", []).append((pid, p, q))
+                return q
+        rapport.setdefault("UNREACHABLE", []).append((pid, p))
+        mis.append(pid)
+        return p
 
     def plaats(pid, spec):
         vast = spec.endswith("!")
@@ -154,12 +210,8 @@ def main():
                 continue
             dd = [int(v) for v in d.split(",")] if d else [0, 0]
             x, y, z = A[a][0] + dd[0], A[a][1] + (dd[2] if len(dd) > 2 else 0), A[a][2] + dd[1]
-            if W and not vast:
-                q = W.snap(x, y, z) or W.snap(x, y, z, 14, 14)
-                if q is None:
-                    mis.append(pid)
-                else:
-                    x, y, z = q
+            if W and not vast and not a.startswith("anker_"):
+                x, y, z = zet(pid, (x, y, z))
             if nr or not a.startswith(("z9_", "anker_")) or d:
                 terugval.append(pid)
             uit[pid] = (x, y, z)
@@ -181,9 +233,16 @@ def main():
         plaats("brief:" + k, s)
     regels = [f'            Map.entry("{k}", new BlockPos({v[0]}, {v[1]}, {v[2]})),' for k, v in uit.items()]
     regels[-1] = regels[-1].rstrip(",")
-    for k in mis:
-        print("not snapped:", k, uit[k])
-    print(f"{len(uit)} spots, {len(mis)} not snapped, {len(A)} anchors, {'snapped' if W else 'NOT snapped (no --cache)'}; by offset or fallback: {terugval}")
+    for k, l in rapport.items():
+        print(f"{k}: {len(l)}")
+        for x in l:
+            print("   ", *x)
+    npc = [(k, v) for k, v in uit.items() if k.startswith("npc:")]
+    for i, (k, v) in enumerate(npc):
+        for k2, v2 in npc[:i]:
+            if max(abs(v[0] - v2[0]), abs(v[2] - v2[2])) < 2 and abs(v[1] - v2[1]) < 3:
+                print("NPCs in each other:", k, v, k2, v2)
+    print(f"{len(uit)} spots, {len(mis)} not snapped, {len(A)} anchors, {'snapped' if W else 'NOT snapped (no --tegels)'}; by offset or fallback: {terugval}")
     if "--droog" in sys.argv:
         print("\n".join(regels))
         return
