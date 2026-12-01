@@ -33,6 +33,7 @@ import nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity;
 import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
 import nl.juiced.guhs.feature.vadsrijk.rijdier.RijdierExtraRegistry;
 import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk;
+import nl.juiced.guhs.feature.vadsrijk.zone8.wapen.client.WapenBotten;
 
 /**
  * T-RIJDIER, client: the look of a mount on top of its normal render (added to economie's RijdierRenderer):
@@ -91,7 +92,8 @@ public final class UiterlijkLaag extends GeoRenderLayer<RijdierEntity, Void, Liv
         return tuig.equals("lampionnetjes");
     }
 
-    private record Laag(String soort, String vacht, String patroon, String tuig, boolean donker, @Nullable ItemStackRenderState item) {
+    private record Laag(String soort, String vacht, String patroon, String tuig, boolean donker, @Nullable ItemStackRenderState item,
+            @Nullable java.util.UUID drager) {
     }
 
     private static final DataTicket<Laag> LAAG = DataTicket.create("guhs_vr_rijdier_uiterlijk", Laag.class);
@@ -131,7 +133,8 @@ public final class UiterlijkLaag extends GeoRenderLayer<RijdierEntity, Void, Liv
         if (soort.kleuren()) {
             vacht = "";   // (the Pluimguh's colour is its PluimKleur; the pattern tint uses the swatch of that)
         }
-        state.addGeckolibData(LAAG, new Laag(soort.id(), soort.kleuren() ? r.kleur().id() : vacht, d[1], d[2], r.silhouet, item));
+        state.addGeckolibData(LAAG, new Laag(soort.id(), soort.kleuren() ? r.kleur().id() : vacht, d[1], d[2], r.silhouet, item,
+                r.silhouet ? null : WapenBotten.drager(r)));   // z8-wapen: whose arms are on the cloth (the first passenger's)
     }
 
     private int tint(Laag l) {
@@ -150,6 +153,18 @@ public final class UiterlijkLaag extends GeoRenderLayer<RijdierEntity, Void, Liv
         int g = (int) (((a >> 8) & 255) * (1 - f) + ((b >> 8) & 255) * f);
         int bl = (int) ((a & 255) * (1 - f) + (b & 255) * f);
         return 0xFF000000 | r << 16 | g << 8 | bl;
+    }
+
+    /** z8-wapen: not beyond 64 blocks. */
+    @Nullable
+    private static java.util.UUID drager(RenderPassInfo<LivingEntityRenderState> info) {
+        Laag l = info.getGeckolibData(LAAG);
+        return l == null || info.renderState().distanceToCameraSq > GuhRenderer.VER_SQ ? null : l.drager();
+    }
+
+    @Override
+    public void preRender(RenderPassInfo<LivingEntityRenderState> info, SubmitNodeCollector collector) {
+        WapenBotten.verberg(info, drager(info));
     }
 
     @Override
@@ -171,6 +186,7 @@ public final class UiterlijkLaag extends GeoRenderLayer<RijdierEntity, Void, Liv
 
     @Override
     public void addPerBoneRender(RenderPassInfo<LivingEntityRenderState> info, BiConsumer<GeoBone, PerBoneRender<LivingEntityRenderState>> consumer) {
+        WapenBotten.teken(info, drager(info), consumer);
         Laag l = info.getGeckolibData(LAAG);
         if (l == null || l.donker() || l.item() == null || l.item().isEmpty() || !info.willRender()) {
             return;

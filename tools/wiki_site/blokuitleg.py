@@ -2862,3 +2862,20 @@ UITLEG["pp_kaasmolentje"] = dict(
        "\n"
        "Right-click it to turn. After six turns a Piepkaasje rolls out; then the milk has to curdle for you for a minute. The cook "
        "turns Piepkaasjes into a Piepkaasfondue.")
+
+# z8-wapen: the banner with your own coat of arms (Het Ridderrijk)
+UITLEG["vr_z8_wapenvaandel"] = dict(
+    nl="Een vaandel met een zelfgetekend wapenschild. Je vindt het alleen in Het Ridderrijk, en iedereen ziet er zijn eigen wapen op.\n"
+       "\n"
+       "- Bij de poort van een burcht hangt jouw vaandel zodra die burcht je tot ridder heeft geslagen.\n"
+       "- In de zaal hang je het zelf op: rechtsklik op de lege stang, of hurk eronder.\n"
+       "- Op het Grote Toernooiveld staat de rij van eer, met de wapens van alle ridders van de server. Rechtsklik om te zien van wie een wapen is.\n"
+       "\n"
+       "Nog geen wapen? Teken het bij Schilderes Verfje op De Driesprong.",
+    en="A banner with a self-drawn coat of arms. You only find it in Het Ridderrijk, and everyone sees their own arms on it.\n"
+       "\n"
+       "- By a castle gate your banner hangs as soon as that castle has knighted you.\n"
+       "- In the hall you hang it yourself: right-click the empty rod, or crouch under it.\n"
+       "- On the tournament field stands the row of honour, with the arms of all knights of the server. Right-click to see whose arms they are.\n"
+       "\n"
+       "No arms yet? Draw them with Schilderes Verfje in De Driesprong.")

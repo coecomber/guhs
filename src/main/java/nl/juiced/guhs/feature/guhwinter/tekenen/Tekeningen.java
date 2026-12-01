@@ -57,6 +57,9 @@ public final class Tekeningen {
 
     /** As {@link #openEditor(ServerPlayer, Doel, UUID)}, plus a callback for this one session (called after a successful save). */
     public static void openEditor(ServerPlayer speler, Doel doel, @Nullable UUID bestaande, @Nullable Consumer<Tekening> klaar) {
+        if (doel == Doel.WAPEN) {
+            throw new IllegalArgumentException("a coat of arms is zone8.wapen.Z8Wapens' own");
+        }
         MinecraftServer server = speler.level().getServer();
         TekeningenData data = TekeningenData.get(server);
         if (doel == Doel.KERSTBOOM && bestaande == null) {
@@ -169,7 +172,8 @@ public final class Tekeningen {
                 : new TekenPayloads.Data(id, t.makerNaam(), TekenPixels.pak(t.pixels())));
     }
 
-    private static boolean magOpslaan(UUID speler) {
+    /** The save tempo (one per 2 s, 20 per 10 minutes); counts this one when it is allowed. z8-wapen uses the same. */
+    public static boolean magOpslaan(UUID speler) {
         long nu = System.currentTimeMillis();
         Deque<Long> d = OPSLAGEN.computeIfAbsent(speler, k -> new ArrayDeque<>());
         while (!d.isEmpty() && nu - d.peekFirst() > OPSLAAN_VENSTER_MS) {

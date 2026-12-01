@@ -14,12 +14,15 @@ import net.minecraft.server.level.ServerPlayer;
  * time a player saves a drawing for it, and {@link #magOpslaan} may refuse a save (a deadline, a full Grote Boek...).
  * <ul>
  *   <li>{@link #LOOTJE}: the drawing for your lootje (slice lootjes: it keeps the id and gives the item after pakjesavond);</li>
- *   <li>{@link #KERSTBOOM}: your one drawing in the kerstboom (this slice: {@link KerstboomTekeningen}).</li>
+ *   <li>{@link #KERSTBOOM}: your one drawing in the kerstboom (this slice: {@link KerstboomTekeningen});</li>
+ *   <li>{@link #WAPEN}: the Ridderrijk coat of arms (zone8.wapen).</li>
  * </ul>
  */
 public enum Doel {
     LOOTJE("lootje"),
-    KERSTBOOM("kerstboom");
+    KERSTBOOM("kerstboom"),
+    /** z8-wapen: a coat of arms, 32 x 32. Only the editor is shared: storage and payloads are zone8.wapen's own. */
+    WAPEN("wapen", 32);
 
     /** May this player save a drawing for this purpose now? {@code bestaande} is the drawing being edited (or null). */
     @FunctionalInterface
@@ -30,11 +33,22 @@ public enum Doel {
     }
 
     private final String id;
+    private final int maat;
     private final List<BiConsumer<ServerPlayer, Tekening>> luisteraars = new CopyOnWriteArrayList<>();
     private final List<Regel> regels = new CopyOnWriteArrayList<>();
 
     Doel(String id) {
+        this(id, TekenPixels.W);
+    }
+
+    Doel(String id, int maat) {
         this.id = id;
+        this.maat = maat;
+    }
+
+    /** The width (= height) of the canvas. */
+    public int maat() {
+        return maat;
     }
 
     public String id() {

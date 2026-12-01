@@ -46,8 +46,8 @@ public final class TekenPixels {
     }
 
     public static byte[] pak(int[] px) {
-        byte[] raw = new byte[BYTES];
-        for (int i = 0; i < N; i++) {
+        byte[] raw = new byte[px.length * 4];
+        for (int i = 0; i < px.length; i++) {
             int p = schoon(px[i]);
             raw[i * 4] = (byte) (p >>> 24);
             raw[i * 4 + 1] = (byte) (p >>> 16);
@@ -73,26 +73,33 @@ public final class TekenPixels {
     /** The pixels of a packed drawing, or null when it is not exactly one valid 64x64 drawing (too big, too small, broken). */
     @Nullable
     public static int[] pakUit(@Nullable byte[] data) {
+        return pakUit(data, N);
+    }
+
+    /** z8-wapen: the same for a picture of exactly {@code n} pixels (a coat of arms: 32 x 32). */
+    @Nullable
+    public static int[] pakUit(@Nullable byte[] data, int n) {
+        int bytes = n * 4;
         if (data == null || data.length == 0 || data.length > MAX_PAK) {
             return null;
         }
         Inflater inf = new Inflater();
         try {
             inf.setInput(data);
-            byte[] raw = new byte[BYTES + 1];   // one more: a bigger stream is refused, not cut off
-            int n = 0;
-            while (!inf.finished() && n < raw.length) {
-                int k = inf.inflate(raw, n, raw.length - n);
+            byte[] raw = new byte[bytes + 1];   // one more: a bigger stream is refused, not cut off
+            int len = 0;
+            while (!inf.finished() && len < raw.length) {
+                int k = inf.inflate(raw, len, raw.length - len);
                 if (k == 0 && (inf.needsInput() || inf.needsDictionary())) {
                     break;
                 }
-                n += k;
+                len += k;
             }
-            if (n != BYTES || !inf.finished()) {
+            if (len != bytes || !inf.finished()) {
                 return null;
             }
-            int[] px = new int[N];
-            for (int i = 0; i < N; i++) {
+            int[] px = new int[n];
+            for (int i = 0; i < n; i++) {
                 int p = (raw[i * 4] & 0xFF) << 24 | (raw[i * 4 + 1] & 0xFF) << 16 | (raw[i * 4 + 2] & 0xFF) << 8 | raw[i * 4 + 3] & 0xFF;
                 px[i] = schoon(p);
             }
