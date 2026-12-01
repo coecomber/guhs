@@ -182,6 +182,7 @@ def banen():
             if k in d["ankers"]:
                 a = d["ankers"][k]
                 uit["plekken"][k] = list(a["p"]) + [a["yaw"]]
+    uit["plekken"]["z8_lange_baan_eind"] = [5056, 70, -440, 247]   # wereld's flat 9 x 9 (poi8), facing the field
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "banen.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(uit, f, separators=(",", ":"))
