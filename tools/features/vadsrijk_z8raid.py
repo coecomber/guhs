@@ -157,16 +157,6 @@ def a_ridder():
     })
 
 
-def a_paard():
-    b = 0.46
-    return {"galop": anim(b, {
-        "leg_fl": rot((0, (38, 0, 0)), (b * .5, (-42, 0, 0)), (b, (38, 0, 0))), "leg_fr": rot((0, (20, 0, 0)), (b * .35, (40, 0, 0)), (b * .85, (-42, 0, 0)), (b, (20, 0, 0))),
-        "leg_bl": rot((0, (-40, 0, 0)), (b * .5, (40, 0, 0)), (b, (-40, 0, 0))), "leg_br": rot((0, (-20, 0, 0)), (b * .35, (-42, 0, 0)), (b * .85, (40, 0, 0)), (b, (-20, 0, 0))),
-        "body": samen({"body": rot((0, (4, 0, 0)), (b * .5, (-4, 0, 0)), (b, (4, 0, 0)))}, {"body": pos((0, O), (b * .5, (0, 3, 0)), (b, O))})["body"],
-        "nek": rot((0, (-6, 0, 0)), (b * .5, (8, 0, 0)), (b, (-6, 0, 0))), "tail": rot((0, (-24, 0, 0)), (b * .5, (-38, 0, 0)), (b, (-24, 0, 0))),
-        "kleed": rot((0, (0, 0, 0)), (b * .5, (0, 0, 0)))}), "idle": anim(2.0, adem("body", 2.0, 1.015))}
-
-
 def a_decor():
     t = 0.36
     return {"idle": anim(2.0, {"root": rot((0, O))}),
@@ -180,9 +170,9 @@ ANIMS = {"brie": (a_brie, True), "streng": (a_streng, True), "stempel": (a_stemp
          "kanon": (lambda: doel("root", {"idle": anim(2.0, {"loop": rot((0, O))}), "schiet": een(0.6, {"loop": samen({"loop": rot((0, O), (0.1, (-14, 0, 0)), (0.6, O))},
                                                                                                              {"loop": pos((0, O), (0.1, (0, 0, 4)), (0.6, O))})["loop"]})}), False),
          "loper": (a_loper, False), "ridder": (a_ridder, False), "sprong": (lambda: doel("root", {"idle": anim(2.4, {"root": pos((0, O), (1.2, (0, 1, 0)), (2.4, O))})}), False),
-         "paard": (a_paard, False), "decor": (a_decor, False)}
+         "decor": (a_decor, False)}
 MODELLEN = ["brie", "brie_masker", "streng", "stempel", "knecht", "loper", "wiel", "wiel_geel", "hendel", "hendel_wandel", "kanon", "ridder", "zwaan", "kabelpaal", "bram",
-            "paard"] + ["decor_" + d for d in DECOR]
+            ] + ["decor_" + d for d in DECOR]
 TEXTUREN = [m for m in MODELLEN if m != "ridder"] + ["ridder_hert", "ridder_zwaan", "ridder_beer", "ridder_mika"]
 #: the model the animations of an id are checked against
 PROEF = {"brie": ["brie", "brie_masker"], "wiel": ["wiel", "wiel_geel"], "hendel": ["hendel", "hendel_wandel"], "sprong": ["zwaan", "kabelpaal", "bram"], "decor": ["decor_guh"]}
@@ -363,7 +353,8 @@ TEKSTEN = {
     R + "start.tel": "Blijf op het hoefijzer staan... (%s op het hoefijzer)",
     R + "start.bouwt": "De burcht wordt nog even van stal gehaald. Een paar tellen geduld.",
     R + "open": "De raid De Rijdende Burcht is voor je open (aanbevolen lv 80, 1-10 spelers). Ga naar De Opstelplaats bij de Dassenburcht.",
-    R + "party.niet_open": "Niet iedereen in je party heeft De Rijdende Burcht al open (eerst de Ronde Tafel).",
+    R + "toegang.nog": "Een hoefijzer van ijzer, netjes in het gras. Hier gebeurt nog niets. (Eerst het verhaal van Het Ridderrijk.)",
+    R + "party.niet_open": "Niet iedereen in je party heeft deze raid al open (eerst het verhaal van Het Ridderrijk).",
     R + "rij.erin": "De burcht is onderweg met een andere groep. Jullie staan in de rij: plek %s. Na u, hoor.",
     R + "rij.beurt": "Jullie zijn aan de beurt! Kom binnen een minuut naar De Opstelplaats.",
     R + "wacht.vrij": "De burcht staat klaar: ga met 1-10 spelers 3 tellen op het hoefijzer staan.",
@@ -537,7 +528,7 @@ TEKSTEN = {
     R + "hud.weg": "weg",
     R + "hud.flauw": "flauw",
     R + "hud.buiten": "buiten",
-    R + "hud.voorbeeld": "Raidframes (De Rijdende Burcht)",
+    R + "hud.voorbeeld": "Raidframes (Het Ridderrijk)",
     R + "hud.wielen": "Wielen eraf %s%%",
     R + "hud.veld": "Weg naar het veld %s%%",
     R + "hud.springen": "Spring aan boord!",

@@ -1,57 +1,73 @@
 package nl.juiced.guhs.feature.vadsrijk.zone8.raid;
 
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.GeckoLibUtil;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
+import nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.lijn.Vastzittend;
 
 /**
- * Z8-RAID stop 1: the borrowed knight's horse ({@link RaidRit}). It gallops west all the time (the world runs past); the rider moves it
- * round the castle with the walk keys (the way he looks), jumps with space and slowly falls behind when he does nothing. It stays within
- * the width of its line and never touches a block. Nobody else's: it is gone when its rider is.
+ * Z8-RAID stop 1: the horse of the chase ({@link RaidRit}): the rider's own Ridderpaard (his look, his coat of arms), or a pony of the
+ * stable when he has none. It gallops west all the time (the world runs past); the rider moves it round the castle with the walk keys (the
+ * way he looks), jumps with space and slowly falls behind when he does nothing. It stays within the width of its line and never touches a
+ * block; no sneaking off ({@link Vastzittend}). Not a mount of the collection: no owner, no xp, never saved, gone when its rider is.
  */
-public class Raidpaard extends Entity implements GeoEntity {
+public class Raidpaard extends RijdierEntity implements Vastzittend {
     static final double TOP = 0.55, ACC = 0.07, DRIFT = 0.05;
-    private static final RawAnimation GALOP = RawAnimation.begin().thenLoop("galop");
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final InterpolationHandler interpolatie = new InterpolationHandler(this, 3);
+    private static final RawAnimation GALOP = RawAnimation.begin().thenLoop("ren");
     private double vx, vy, vz;
     private int stil, leeg;
-    /** (server) the ground height, the line it may not leave (null = free). */
+    /** (server) the ground height, the line it may not leave (null = free); may the rider get off now. */
     double grond = Double.NaN;
     RaidRit.Rit rit;
+    boolean uit;
     /** Gametests: these keys instead of the client's (forward, strafe left = +1, jump). */
     public float[] testToetsen;
 
-    public Raidpaard(EntityType<? extends Raidpaard> type, Level level) {
+    public Raidpaard(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
-        noPhysics = true;
         setNoGravity(true);
+        setNoAi(true);
+        this.noPhysics = true;
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder b) {
+    public RijdierSoort soort() {
+        return RijdierSoort.RIDDERPAARD;
+    }
+
+    @Override
+    public boolean magAf() {
+        return uit;
+    }
+
+    @Override
+    protected boolean opSpoor() {
+        return true;
+    }
+
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return null;   // (the server moves it by the rider's keys)
     }
 
     /** Ran into something: thrown back and slow for a moment. */
@@ -73,7 +89,6 @@ public class Raidpaard extends Entity implements GeoEntity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            interpolatie.interpolate();
             if (tickCount % 3 == 0) {
                 level().addParticle(ParticleTypes.DUST_PLUME, getX() + 1.4, getY() + 0.1, getZ() + (random.nextDouble() - 0.5), 0.35, 0.03, 0);
             }
@@ -85,6 +100,7 @@ public class Raidpaard extends Entity implements GeoEntity {
         ServerPlayer p = getFirstPassenger() instanceof ServerPlayer sp ? sp : null;
         if (p == null) {
             if (++leeg > 40) {
+                uit = true;
                 discard();
             }
             return;
@@ -144,24 +160,19 @@ public class Raidpaard extends Entity implements GeoEntity {
             vy -= 0.055;
         }
         y = Math.max(grond, y + vy);
+        setDeltaMovement(Vec3.ZERO);
         setPos(x, y, z);
-        setYRot(90 + (float) Mth.clamp(-vz * 60, -35, 35));
+        float kijk = 90 + (float) Mth.clamp(-vz * 60, -35, 35);
+        setYRot(kijk);
+        this.yBodyRot = kijk;
+        this.yHeadRot = kijk;
+        resetFallDistance();
         p.resetFallDistance();
-    }
-
-    @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        return new Vec3(0, 1.95, 0.1).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         return passenger instanceof Player && getPassengers().isEmpty();
-    }
-
-    @Override
-    public InterpolationHandler getInterpolation() {
-        return interpolatie;
     }
 
     @Override
@@ -190,20 +201,31 @@ public class Raidpaard extends Entity implements GeoEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput out) {
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return true;
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput in) {
+    public boolean canBeCollidedWith(@javax.annotation.Nullable Entity other) {
+        return false;
+    }
+
+    @Override
+    public boolean isAttackable() {
+        return false;
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public void checkDespawn() {
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<Raidpaard>("loop", 4, state -> state.setAndContinue(GALOP)));
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
+        controllers.add(new AnimationController<Raidpaard>("loop", 4, state -> state.setAndContinue(GALOP)));   // (it stands still in the world: always galloping)
     }
 }

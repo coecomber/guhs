@@ -21,12 +21,13 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.feature.vadsrijk.economie.RijdierSoort;
+import nl.juiced.guhs.feature.vadsrijk.economie.client.EconomieClient;
 import nl.juiced.guhs.feature.vadsrijk.hud.client.HudIndeling;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.Brie;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.BurchtKnecht;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.RaidDecor;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.RaidDoel;
-import nl.juiced.guhs.feature.vadsrijk.zone8.raid.Raidpaard;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.Stempel;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.Streng;
 import nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidRegistry;
@@ -157,7 +158,12 @@ public final class Z8RaidClient {
         });
         e.registerEntityRenderer(Z8RaidRegistry.SPRONG.get(), ctx -> new Ding(ctx, model("sprong", new String[] {"zwaan", "kabelpaal", "bram"},
                 new String[] {"zwaan", "kabelpaal", "bram"}), 1.2f, 6));
-        e.registerEntityRenderer(Z8RaidRegistry.PAARD.get(), ctx -> new Los<Raidpaard>(ctx, model("paard"), 1f, 0.9f, 2));
+        e.registerEntityRenderer(Z8RaidRegistry.PAARD.get(), ctx -> new EconomieClient.RijdierRenderer(ctx, RijdierSoort.RIDDERPAARD) {
+            @Override
+            protected AABB getBoundingBoxForCulling(nl.juiced.guhs.feature.vadsrijk.economie.RijdierEntity e2) {
+                return super.getBoundingBoxForCulling(e2).inflate(2);
+            }
+        });
         String[] decor = new String[RaidDecor.SOORTEN.length];
         for (int i = 0; i < decor.length; i++) {
             decor[i] = "decor_" + RaidDecor.SOORTEN[i];

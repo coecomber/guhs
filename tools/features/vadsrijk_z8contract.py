@@ -44,7 +44,7 @@ TEKSTEN = {
     # raid, games
     "vadsrijk.z8raid.toegang.dicht": "De burcht staat nog op de handrem. Eerst de Ronde Tafel, dan de raid.",
     "vadsrijk.z8spelen.bezig": "Je zit midden in een spel. Eerst even uitspelen!",
-    "vadsrijk.uhud.deel.z8raid": "Raid De Rijdende Burcht",
+    "vadsrijk.uhud.deel.z8raid": "Raid van Het Ridderrijk",
     # "Nerd": only once the whole continent exists
     "gui.guhs.titels.hint.vr_kenner_van_het_continent": "Komt later: voor wie straks echt alles op het hele vasteland heeft gedaan, tot en met de Keizerzone.",
     "vadsrijk.voltooiing.nerd_later": "De titel Nerd is even opgeborgen: hij is voor wie straks het hele vasteland af heeft, tot en met de Keizerzone. Tot dan heeft niemand hem. Je boekpagina's blijven gewoon van jou.",

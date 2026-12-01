@@ -26,13 +26,14 @@ Aanbevolen lv 80, geen minimum, 1-10 spelers, solo kan. Vier delen in zes haltes
 - Toegang: vlag `zone8_klaar` of actie `z8_raid:open`; nooit een level. `extra("z8raid")`: clear, clears, fase (1-4), scenes (boolean: nog te spelen).
 - Na de eerste clear: een aanroep `z8_scene:medaille+brief+knabbel+troonzaal8` (beweging), na 6 s, ook na uitloggen.
 - Muziek: geleend van de Wijstoren (`Z8RaidMuziek.GELEEND` leegmaken als slice leven `vr.z8raid.muziek.*` levert).
-- Lijnrijder: raid gebruikt `RaidRit` (zelfde drie methodes) met een eigen paard: vrij rond de burcht rijden, niet vooruit geduwd. Het paard van rijden past hier niet (dat rijdt vanzelf).
+- Lijnrijder: raid gebruikt bewust `RaidRit` (zelfde drie methodes) met een eigen paard: vrij rond de burcht rijden, niet vooruit geduwd. Het paard van rijden past hier niet (dat rijdt vanzelf).
 - Wachtkamer = De Opstelplaats zelf (rij, plek in de rij in beeld).
 
 ## Niet gezien door een mens
 Alles: geen client gedraaid. Vooral bekijken: draairichting van de wielen, rennend decor (vloeiend?), zithoogte op het paard, friemel- en staartanimatie van Brie, licht in de dekken.
 
-## Na de merge
-- Draai `-Pgt=Z8RaidGameTests,Z8Contract,BazenboekGameTests,VadsrijkZ7RaidGameTests`: de laatste drie reparaties + de nieuwe test `burchtSjablonen` zijn alleen los gecompileerd (javac), nog niet gedraaid (geen gradle-slot, 2,5 uur gewacht).
-- `RaidRit` naar `Lijnrijder` (120-z8-rijden): niet klein. Lijnrijder rijdt vanzelf vooruit langs een lijn; hier sta je stil ten opzichte van de burcht en rijd je vrij rond (heen, terug, om de burcht heen). Voorstel: zo laten. Wel klein: het uiterlijk van het eigen Ridderpaard op `Raidpaard`.
-- `Z8RaidBaas.hogeZone()` staat aan; de HP van raidbazen loopt via `VadsrijkBaas.levenFactor` (baasZone 8 = x5), zoals zone 6 en 7.
+## Na de merge (2026-12-01 avond)
+- Tests groen op de samengevoegde boom: 33/33 (`Z8RaidGameTests,Z8Contract,BazenboekGameTests,VadsrijkZ7RaidGameTests`).
+- Geheim tot `z8_onthuld`: Bazen-tab (`Bazenboek.PAS_NA`), gesloten-regel (`Z8Raid.dichtTekst`), HUD-editor, partyregel; FTB (achter `vr_ftb_zone8`), gids, Verkenningsboek waren al goed. Test `geenNaamVoorDeOnthulling`.
+- `RaidRit` blijft (akkoord). `Raidpaard` = het eigen Ridderpaard van de ruiter (`Z8Rijdieren.paardLook`), anders de stalpony.
+- Achtervolging: tijd groeit met LevelKloof van de groep (`Z8Schaal.tijd(n, levels)`, hoogstens 45 min); wielen blijven even zwaar.
