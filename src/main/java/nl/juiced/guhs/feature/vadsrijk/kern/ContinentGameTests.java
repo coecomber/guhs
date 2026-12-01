@@ -33,7 +33,7 @@ public class ContinentGameTests {
         helper.assertTrue(RijdierSoort.VADSFIETS.snelheidOp(1, true) > wolf * 1.4, "the Vadsfiets on a road: very fast (540 %)");
         double gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
         for (RijdierSoort s : RijdierSoort.values()) {
-            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
+            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water() && !s.traag()) {   // z8-rijden VERZOEK (+ traag)
                 helper.assertTrue(gras < s.snelheidOp(1, false), "off the road slower than " + s.id());
             }
         }
@@ -50,7 +50,7 @@ public class ContinentGameTests {
         for (RijdierSoort s : RijdierSoort.values()) {
             if (s != RijdierSoort.VADSFIETS && !s.water()) {
                 helper.assertTrue(fietsWegC > s.snelheidOp(1, false, true), "continent, on a road: the Vadsfiets beats " + s.id());
-                if (s != RijdierSoort.SLAKKIE) {
+                if (s != RijdierSoort.SLAKKIE && !s.traag()) {   // z8-rijden VERZOEK (+ traag)
                     helper.assertTrue(fietsGrasC < s.snelheidOp(1, false, true), "continent, off the road: slower than " + s.id());
                 }
             }

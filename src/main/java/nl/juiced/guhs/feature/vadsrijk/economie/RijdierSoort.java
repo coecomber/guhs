@@ -82,7 +82,15 @@ public enum RijdierSoort {
      * ({@code piep.wezens.PpWezens}, action {@code pp_rijdier:eenhoorn}). A neat all-rounder between the Pluimguh and the Knuffelhert
      * (340 %, ~3.8-block jump; not the best at anything) with a cosmetic trail of flowers.
      */
-    PLUISEENHOORN(0.34, 0.78, 0, 1.34, "quest", 1.4f, 1.9f);
+    PLUISEENHOORN(0.34, 0.78, 0, 1.34, "quest", 1.4f, 1.9f),
+    // z8-rijdieren (1.12 Het Ridderrijk): three mounts, each with a B model as a coat (zone8.rijdieren.Z8Rijdieren: looks, sources, the
+    // quest action "z8_rijdier:<id>"). None is better across the board.
+    /** The Ridderpaard: an armoured war horse (345 %, a ~3.4-block hop) that shrugs off the first hit. Stalmeester Haverbuik. */
+    RIDDERPAARD(0.345, 0.74, 0, 2.05, "quest", 1.4f, 2.4f, Eigenschap.STEVIG),
+    /** The Reuzenzwaan: very fast on water ({@link #ZWEM_TOP}), waddles on land (165 %, no continent bonus). Veerman Zwanendrift. */
+    REUZENZWAAN(0.165, 0.50, 0, 1.25, "quest", 1.5f, 1.9f, Eigenschap.ZWEMMER),
+    /** The Zeepkist: walking pace on the flat, up to x{@link #BERGAF_MAX} downhill, x{@link #BERGOP_MIN} uphill; a horn and a brake. */
+    ZEEPKIST(0.10, 0.30, 0, 0.52, "quest", 1.4f, 1.3f, Eigenschap.BERGAF);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
@@ -95,9 +103,9 @@ public enum RijdierSoort {
      */
     public enum Eigenschap {
         KLEUREN, ZWEEFT, STEVIG,
-        /** z8 (no mount has it yet, slice rijden): swims fast on water, waddles on land (the Reuzenzwaan; NOT {@link #WATER}: that is the boat's own entity). */
+        /** z8: swims fast on water, waddles on land (the Reuzenzwaan; NOT {@link #WATER}: that is the boat's own entity). */
         ZWEMMER,
-        /** z8 (no mount has it yet, slice rijden): only fast downhill (the Zeepkist). */
+        /** z8: only fast downhill (the Zeepkist: {@link RijdierSoort#rolFactor}). */
         BERGAF,
         /** T-INT (t-z4boot): sails on water instead of walking (own entity, physics, renderer and looks screen). */
         WATER,
@@ -133,9 +141,30 @@ public enum RijdierSoort {
         return snelheidOp(level, opWeg) + (continent ? continentBonus() : 0);
     }
 
+    /** z8: slow on plain land on purpose (the swan waddles, the soapbox wants a slope): no continent bonus there. */
+    public boolean traag() {
+        return heeft(Eigenschap.ZWEMMER) || heeft(Eigenschap.BERGAF);
+    }
+
+    /** z8: the Reuzenzwaan's top speed on water (blocks per tick) at level 1; it grows with the level like every speed. */
+    public static final double ZWEM_TOP = 0.95;
+    /** z8: the Zeepkist's speed factor on the steepest slope down / up. */
+    public static final double BERGAF_MAX = 5.0, BERGOP_MIN = 0.4;
+
+    /** z8: the Zeepkist's speed factor on this slope (blocks up per block; down = negative): 1 flat, x5 from 0.4 down, x0.4 from 0.4 up. */
+    public static double rolFactor(double helling) {
+        double h = Math.max(-0.4, Math.min(0.4, helling)) / 0.4;
+        return h < 0 ? 1 - h * (BERGAF_MAX - 1) : 1 - h * (1 - BERGOP_MIN);
+    }
+
+    /** z8: the Reuzenzwaan's speed on water at this level (blocks per tick). */
+    public double zwemSnelheid(int level) {
+        return heeft(Eigenschap.ZWEMMER) ? ZWEM_TOP * snelheid(level) / snelheid : 0;
+    }
+
     /** Round 3: the continent's flat +100 points for this mount; Slakkie is slow on purpose and gets none (user, 2026-11-28). */
     public double continentBonus() {
-        return this == SLAKKIE ? 0.0 : nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS;
+        return this == SLAKKIE || traag() ? 0.0 : nl.juiced.guhs.feature.vadsrijk.indeling.Continent.RIJDIER_BONUS;
     }
     /** Z7-rijdieren: the Stoomstapper's step height (blocks). */
     public static final double HOOG_STAP = 3.0;
@@ -147,7 +176,7 @@ public enum RijdierSoort {
 
     /** Z7-rijdieren: how many blocks this mount steps up without jumping. */
     public double stap() {
-        return heeft(Eigenschap.HOOGSTAP) ? HOOG_STAP : STAP;
+        return heeft(Eigenschap.HOOGSTAP) ? HOOG_STAP : heeft(Eigenschap.BERGAF) ? 1.0 : STAP;   // (z8: wheels climb one block)
     }
 
     /** Z7-rijdieren: the Stoompony's speed factor after {@code ticks} of riding on (0 = just started). */

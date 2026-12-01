@@ -76,6 +76,10 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
      * Common code holds only the list; the client registers into it.
      */
     public static final java.util.List<java.util.function.Consumer<RijdierEntity>> CLIENT_TIK = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** z8: the Zeepkist's rolling factor now (1 = flat), kept by whoever moves it; true = the Reuzenzwaan swims this tick. */
+    private double rol = 1;
+    private boolean zwemt;
+    private int zwemTik;
     /** Z7-rijdieren: the Stoompony's wind-up (ticks ridden on) and the Tandwielspin's last ground height and climbing state. */
     private int opwind, stilTicks;
     private double grondY = Double.NaN;
@@ -235,6 +239,9 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
         float vooruit = player.zza <= 0 ? player.zza * 0.35f : player.zza;
+        if (soort().heeft(RijdierSoort.Eigenschap.BERGAF)) {   // z8: S = the brake; downhill it rolls by itself
+            vooruit = player.zza < 0 ? (rol > 1.15 ? 0.5f : -0.5f) : Math.max(player.zza, rol > 1.25 ? 0.85f : 0);
+        }
         return new Vec3(player.xxa * 0.5f, 0, vooruit);
     }
 
@@ -249,6 +256,9 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         }
         if (soort().heeft(RijdierSoort.Eigenschap.OPWIND)) {
             v *= RijdierSoort.opwind(opwind);   // Z7-rijdieren: the Stoompony winds up while you keep riding
+        }
+        if (soort().heeft(RijdierSoort.Eigenschap.BERGAF)) {
+            v *= rol;   // z8: the Zeepkist
         }
         return (float) (v + continentBonus());   // round 3: the continent's flat +100 points on top of the terrain rules
     }
@@ -299,9 +309,106 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         return muur;
     }
 
+    /** z8: the Zeepkist's rolling factor (tests, HUD, sounds). */
+    public double rol() {
+        return rol;
+    }
+
+    /** z8: the Reuzenzwaan is on the water now (animation, tests). */
+    public boolean zwemt() {
+        return zwemt;
+    }
+
+    /** z8: the ground height under (x, z), looked for from a bit above to 5 below this y; NaN = nothing near. */
+    private double grondOnder(double x, double z) {
+        net.minecraft.core.BlockPos.MutableBlockPos bp = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int y = Mth.floor(getY() + 2.2); y >= Mth.floor(getY()) - 5; y--) {
+            bp.set(Mth.floor(x), y, Mth.floor(z));
+            net.minecraft.world.phys.shapes.VoxelShape vorm = level().getBlockState(bp).getCollisionShape(level(), bp);
+            if (!vorm.isEmpty()) {
+                return y + vorm.max(net.minecraft.core.Direction.Axis.Y);
+            }
+        }
+        return Double.NaN;
+    }
+
+    /** z8: the slope the Zeepkist is on, over 2 blocks behind to 3 ahead (blocks up per block; down = negative). */
+    public double helling() {
+        Vec3 kijk = Vec3.directionFromRotation(0, getYRot());
+        double voor = grondOnder(getX() + kijk.x * 3, getZ() + kijk.z * 3), achter = grondOnder(getX() - kijk.x * 2, getZ() - kijk.z * 2);
+        if (Double.isNaN(voor) || Double.isNaN(achter) || voor - getY() > 1.6) {
+            return Double.isNaN(voor) && !Double.isNaN(achter) ? -0.2 : 0;   // (over an edge: a bit of speed; a wall ahead: none)
+        }
+        return (voor - achter) / 5.0;
+    }
+
+    /** z8: per tick: the Zeepkist winds up downhill, keeps rolling a while on the flat, and brakes hard on S. */
+    private void rolTik() {
+        Player r = eigenRuiter();
+        double doel = r == null ? 1 : RijdierSoort.rolFactor(helling());
+        if (r != null && r.zza < 0) {
+            rol = Math.max(Math.min(1, doel), rol * 0.86);
+        } else if (doel > rol) {
+            rol = Math.min(doel, rol + 0.07);
+        } else {
+            rol = Math.max(doel, rol - (rol > 1 ? 0.035 : 0.08));
+        }
+        if (r != null && horizontalCollision) {
+            rol = Math.min(rol, 1);
+        }
+    }
+
+    /** z8: the top of the water the Reuzenzwaan floats on here (also just above its feet), or NaN. */
+    public double waterTop() {
+        net.minecraft.core.BlockPos.MutableBlockPos bp = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int dy = 2; dy >= -1; dy--) {
+            bp.set(getBlockX(), Mth.floor(getY() + 0.1) + dy, getBlockZ());
+            net.minecraft.world.level.material.FluidState f = level().getFluidState(bp);
+            if (f.is(net.minecraft.tags.FluidTags.WATER)) {
+                double top = bp.getY() + f.getHeight(level(), bp);
+                return getY() - top < 0.35 ? top : Double.NaN;
+            }
+        }
+        return Double.NaN;
+    }
+
+    /** z8: the Reuzenzwaan on the water: it floats on the surface and glides with momentum; at a bank it hops out. */
+    private void zwem(Vec3 input, double top) {
+        Vec3 dm = getDeltaMovement();
+        double max = soort().zwemSnelheid(rijLevel());
+        Vec3 kijk = Vec3.directionFromRotation(0, getYRot()), zij = new Vec3(kijk.z, 0, -kijk.x);
+        Vec3 wens = kijk.scale(input.z).add(zij.scale(input.x * 0.6));
+        double l = wens.horizontalDistance();
+        if (l > 1) {
+            wens = wens.scale(1 / l);
+        }
+        double f = l > 0.05 ? 0.10 : 0.06;
+        double vx = dm.x + (wens.x * max - dm.x) * f, vz = dm.z + (wens.z * max - dm.z) * f;
+        double vy = Mth.clamp((top - 0.2 - getY()) * 0.3, -0.12, 0.22);
+        if (horizontalCollision && l > 0.05) {
+            vy = 0.34;   // the bank: out of the water
+        }
+        setDeltaMovement(vx, vy, vz);
+        move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+        resetFallDistance();
+        if (level().isClientSide() && vx * vx + vz * vz > 0.05 && tickCount % 2 == 0) {
+            Vec3 a = kijk.scale(-0.9);
+            for (int k = -1; k <= 1; k += 2) {
+                level().addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, getX() + a.x + zij.x * k * 0.7, top + 0.05, getZ() + a.z + zij.z * k * 0.7, 0, 0.1, 0);
+            }
+        }
+    }
+
     /** Z7-rijdieren: per tick on both sides (the riding client moves the mount): wind-up, ground height, climbing. */
     private void z7Tik() {
         RijdierSoort s = soort();
+        if (s.heeft(RijdierSoort.Eigenschap.BERGAF)) {
+            rolTik();   // z8
+        }
+        if (s.heeft(RijdierSoort.Eigenschap.ZWEMMER)) {   // z8 (both sides: the animation; a few ticks of grace against flicker)
+            zwemTik = Double.isNaN(waterTop()) ? Math.max(0, zwemTik - 1) : 6;
+            zwemt = zwemTik > 0;
+        }
         if (s.heeft(RijdierSoort.Eigenschap.OPWIND)) {
             Player r = eigenRuiter();
             double dx = getX() - xo, dz = getZ() - zo;
@@ -381,6 +488,13 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             super.travel(input);
             return;
         }
+        if (soort().heeft(RijdierSoort.Eigenschap.ZWEMMER)) {   // z8: the Reuzenzwaan on water (also without a rider: it just floats)
+            double top = waterTop();
+            if (!Double.isNaN(top)) {
+                zwem(getControllingPassenger() instanceof Player ? input : Vec3.ZERO, top);
+                return;
+            }
+        }
         if (soort().vliegt() && isNoGravity()) {
             setNoGravity(false);   // (nobody steering: it lands)
         }
@@ -424,6 +538,10 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, net.minecraft.world.entity.EntityDimensions dimensions, float partialTick) {
         if (soort().zitplaatsen() > 1 && passenger != getControllingPassenger() && getPassengers().size() > 1) {
             return new Vec3(0, soort().zit - 0.12, 0.85).yRot(-getYRot() * Mth.DEG_TO_RAD);   // U-Z6WEZENS: the seat behind (tandem)
+        }
+        double[] zit = nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.zit(soort(), uiterlijk());   // z8: a coat with its own model sits elsewhere
+        if (zit != null) {
+            return new Vec3(0, zit[0], zit[1]).yRot(-getYRot() * Mth.DEG_TO_RAD);
         }
         return new Vec3(0, soort().zit, soort() == RijdierSoort.SLAKKIE ? -0.28 : soort().zitplaatsen() > 1 ? -0.25 : 0).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
@@ -552,6 +670,13 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation HUP = RawAnimation.begin().thenLoop("hop");
     private static final RawAnimation LUCHT = RawAnimation.begin().thenLoop("sprong");
     private static final RawAnimation REN = RawAnimation.begin().thenLoop("ren");
+    /** z8: the Reuzenzwaan on water. */
+    private static final RawAnimation ZWEM = RawAnimation.begin().thenLoop("zwem"), ZWEMSNEL = RawAnimation.begin().thenLoop("zwemsnel");
+
+    /** z8: this mount drives itself along a line (zone8 lijn/steekpaard/kist): no "in the air" pose from its changing height. */
+    protected boolean opSpoor() {
+        return false;
+    }
 
     /** Horizontal speed (blocks per tick) from the last tick's movement: walk vs run. */
     private double tempo() {
@@ -565,7 +690,10 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             if (voorbeeld) {
                 return state.setAndContinue(STIL);
             }
-            boolean lucht = !onGround() && !isInWater() && (soort().vliegt() || Math.abs(getY() - yo) > 0.02);   // (Vahoegje: flaps while it hovers)
+            if (zwemt) {   // z8
+                return state.setAndContinue(tempo() > 0.35 ? ZWEMSNEL : ZWEM);
+            }
+            boolean lucht = !opSpoor() && !onGround() && !isInWater() && (soort().vliegt() || Math.abs(getY() - yo) > 0.02);   // (Vahoegje: flaps while it hovers)
             double v = tempo();
             return state.setAndContinue(lucht ? LUCHT : v > 0.2 ? REN : v > 0.015 || state.isMoving() ? HUP : STIL);
         }));
