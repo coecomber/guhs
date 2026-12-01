@@ -263,16 +263,17 @@ public class VindbaarAmbachtGameTests {
         return Z5WezensPlekken.LUIKEN.stream().filter(l -> l.id().equals(id)).findFirst().orElseThrow();
     }
 
-    /** On the real map tiles: no mark is buried (a free block in or beside the clicked one) and a lift sets you down on a floor, in the open. */
+    /** On the real map tiles: no mark is inside a wall (the fins' lifts stood in the whale's belly wall). */
     @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 600)
     public static void luikenOpDeKaart(GameTestHelper helper) {
         TegelBlokken t = new TegelBlokken(helper.getLevel());
         List<String> fout = new ArrayList<>();
         for (Z5WezensPlekken.Luik l : Z5WezensPlekken.LUIKEN) {
-            boolean vrij = false;
-            for (BlockPos b : BlockPos.betweenClosed(l.klik().offset(-1, 0, -1), l.klik().offset(1, 1, 1))) {
-                vrij |= t.staat(b).getCollisionShape(helper.getLevel(), BlockPos.ZERO).isEmpty();
-            }
+            VondstLook look = VondstLook.van(Z5LuikMerken.doel(l.id()));
+            double mx = l.klik().getX() + 0.5 + look.dx(), my = l.klik().getY() + look.hoog(), mz = l.klik().getZ() + 0.5 + look.dz();
+            // (the diamond floats 1.4 above its spot, the box you look at starts there)
+            boolean vrij = t.staat(BlockPos.containing(mx, my + 1.4, mz)).getCollisionShape(helper.getLevel(), BlockPos.ZERO).isEmpty()
+                    && !t.staat(BlockPos.containing(mx, my + 0.4, mz)).isCollisionShapeFullBlock(helper.getLevel(), BlockPos.ZERO);
             StringBuilder sb = new StringBuilder("LUIK " + l.id());
             for (Map.Entry<String, BlockPos> e : Map.of("klik", l.klik(), "naar", l.naar()).entrySet()) {
                 sb.append(' ').append(e.getKey()).append(' ').append(e.getValue().toShortString());

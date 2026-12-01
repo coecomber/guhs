@@ -4,10 +4,10 @@
   "z5luik:nest_in": {"item": "", "stand": "zweef", "kleur": "FFC94A", "schaal": 1.2},
   "z5luik:nest_uit": {"item": "", "stand": "zweef", "kleur": "FFC94A", "schaal": 1.2},
   "z5luik:zuidvin_af": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
-  "z5luik:zuidvin_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
+  "z5luik:zuidvin_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6, "dx": -1.0},
   "z5luik:noordvin_af": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
-  "z5luik:noordvin_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
+  "z5luik:noordvin_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6, "dx": -1.0},
   "z5luik:staart_af": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
-  "z5luik:staart_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6},
+  "z5luik:staart_op": {"item": "", "stand": "zweef", "kleur": "FF6FB5", "schaal": 1.6, "hoog": -0.6},
   "z5luik:wolkwaldroom_uit": {"item": "", "stand": "zweef", "kleur": "FFC94A", "schaal": 1.2}
 }
