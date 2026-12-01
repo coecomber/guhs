@@ -356,7 +356,7 @@ MODELLEN = {
              ((10, 0, 2), (12, 2, 6), "light_gray_wool"), ((7, 2, 11), (9, 4, 12.5), "white_wool")],
     "parcourspaal": [((7, 0, 7), (9, 4, 9), "white_concrete"), ((7, 4, 7), (9, 8, 9), "pink_concrete"), ((7, 8, 7), (9, 12, 9), "white_concrete"),
                      ((7, 12, 7), (9, 15, 9), "pink_concrete"), ((6.5, 15, 6.5), (9.5, 16, 9.5), "gold_block"), ((9, 10, 7.8), (15, 14, 8.2), "pink_wool"),
-                     ((6, 0, 6), (10, 1, 10), "smooth_quartz")],
+                     ((6, 0, 6), (10, 1, 10), "quartz_block_bottom")],
 }
 
 # 1.11.6 "Vindbaar": the tips ("Rechtsklik: <tip>") and the names of the spots, objective -> tip / {spot id: place}. Looks: vondsten/z5.json

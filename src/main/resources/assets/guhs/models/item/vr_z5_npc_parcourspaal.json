@@ -6,7 +6,7 @@
     "pink_concrete": "minecraft:block/pink_concrete",
     "gold_block": "minecraft:block/gold_block",
     "pink_wool": "minecraft:block/pink_wool",
-    "smooth_quartz": "minecraft:block/smooth_quartz"
+    "quartz_block_bottom": "minecraft:block/quartz_block_bottom"
   },
   "elements": [
     {
@@ -436,7 +436,7 @@
             10,
             16
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         },
         "south": {
           "uv": [
@@ -445,7 +445,7 @@
             10,
             16
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         },
         "west": {
           "uv": [
@@ -454,7 +454,7 @@
             10,
             16
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         },
         "east": {
           "uv": [
@@ -463,7 +463,7 @@
             10,
             16
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         },
         "up": {
           "uv": [
@@ -472,7 +472,7 @@
             10,
             10
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         },
         "down": {
           "uv": [
@@ -481,7 +481,7 @@
             10,
             10
           ],
-          "texture": "#smooth_quartz"
+          "texture": "#quartz_block_bottom"
         }
       }
     }
