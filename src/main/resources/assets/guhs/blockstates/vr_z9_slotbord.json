@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "guhs:block/z9/slotbord"
+    },
+    "facing=west": {
+      "model": "guhs:block/z9/slotbord",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "guhs:block/z9/slotbord",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "guhs:block/z9/slotbord",
+      "y": 270
+    }
+  }
+}
