@@ -295,11 +295,14 @@ def land(log=print):
         ax, az, aw, ad = q[:4]
         return np.hypot(np.maximum(np.maximum(ax - rand - X, X - ax - aw - rand), 0), np.maximum(np.maximum(az - rand - Z, Z - az - ad - rand), 0))
     hv = ndimage.gaussian_filter(G.h, 5)
+    pads = np.ones(X.shape)                                  # the outposts' own pads stay as they are
+    for n, (px, pz) in BP.PLEK.items():
+        pads = pads * glad(BP.RUIMTE[n] + 1, BP.RUIMTE[n] + 10, np.hypot(X - px, Z - pz))
     for n, q in enumerate(AKKERS):                           # mostly level; on a slope a few wide terraces are left (as in the render)
         ax, az, aw, ad, soort = q
         y = float(np.median(hv[ax - X1:ax - X1 + aw, az - Z1:az - Z1 + ad]))
         d = afstand(q)
-        ff = (1 - glad(0, 26, d)) * ~P.wegc
+        ff = (1 - glad(0, 26, d)) * ~P.wegc * np.where(d > 0, pads, 1)
         for q2 in AKKERS:
             if q2 is not q:
                 ff = ff * glad(0, 14, afstand(q2))

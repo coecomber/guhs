@@ -54,7 +54,7 @@ public final class Z8WereldPlekken {
             Map.entry("z8_akker_6", new BlockPos(5251, 80, -166)),
             Map.entry("z8_akker_7", new BlockPos(4896, 77, -358)),
             Map.entry("z8_akker_8", new BlockPos(5433, 71, -480)),
-            Map.entry("z8_akkers", new BlockPos(4986, 75, -250)),
+            Map.entry("z8_akkers", new BlockPos(4986, 77, -250)),
             Map.entry("z8_anker_ei", new BlockPos(5324, 76, -784)),
             Map.entry("z8_anker_kampvuur_driesprong", new BlockPos(5191, 68, -235)),
             Map.entry("z8_anker_lint", new BlockPos(5154, 64, -419)),

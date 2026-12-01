@@ -36,7 +36,7 @@ NPC = {
     "z8_hertwacht_2": "z8_hertwacht_2|z8_hert_poort+2,4", "z8_hertwacht_3": "z8_hertwacht_3|z8_hert_poort+-4,2",
     # Zwaan
     "z8_odette": "z8_odette|z8_zwaan_zaal", "z8_satijn": "z8_satijn|z8_zwaan_brug+3,-3", "z8_pirouet": "z8_pirouet|z8_zwaan_oever+4,2",
-    "z8_komma": "z8_komma|z8_zwaan+4,-4", "z8_veerman": "z8_veerman|z8_steiger+3,0", "z8_waterlelie": "z8_steiger+4,2",
+    "z8_komma": "z8_komma|z8_zwaan+4,-4", "z8_veerman": "z8_veerman|z8_steiger+3,0", "z8_waterlelie": "z8_steiger+9,3",
     # Beer
     "z8_bram": "z8_bram_plek|z8_beer_zaal+0,-3", "z8_omhelm": "z8_omhelm_plek|z8_beer_poort+3,6", "z8_bouillon": "z8_bouillon_plek|z8_keuken+-2,-2",
     "z8_ketting": "z8_ketting_plek|z8_bastion_w+4,2", "z8_zoutbaard": "z8_zoutbaard_plek|z8_haven+-6,-4", "z8_branding": "z8_branding_plek|z8_vuurtoren+0,6",
@@ -71,7 +71,7 @@ POI = {   # own spots (the world's spots are looked up by id in Z8WereldPlekken)
     "z8_paard_gerust": "z8_paard_gerust|z8_stal+2,0", "z8_brood_proef": "z8_brood_proef|z8_zwaard+0,3", "z8_zwaard_trek": "z8_zwaard_trek|z8_zwaard",
     "z8_thee_schenk": "z8_thee_schenk|z8_zwaard+-4,2", "z8_kom_1": "z8_tent_das+2,-2", "z8_kom_2": "z8_tolbrug+3,5", "z8_kom_3": "z8_das_was+1,1",
     "z8_tak_1": "z8_valkenklif+-9,6", "z8_tak_2": "z8_valkenklif+-16,12", "z8_tak_3": "z8_valkenklif+-6,16",
-    "z8_streep": "z8_post_schildwacht_streep|z8_post_schildwacht", "z8_nl_vuur": "z8_nl_tapijtrust+3,3",
+    "z8_streep": "z8_post_schildwacht_streep|z8_post_schildwacht", "z8_nl_vuur": "z8_nl_vuur!",
     "z8_draak": "z8_draak|z8_pension+-94,34", "z8_lepel": "z8_post_honing_lepel|z8_post_honing", "z8_jacht_bos": "z8_post_kapel+-34,110", "z8_jacht_helling": "z8_beer_poort_buiten+0,-34|z8_beer_poort+0,-42",
     "z8_jacht_das": "z8_tolbrug+46,40",
 }
