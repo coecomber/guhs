@@ -205,6 +205,39 @@ def _json(pad, obj):
         f.write("\n")
 
 
+def zuinig(img, n=250):
+    """The same picture with a palette (the concept's fur grain does not compress): a quarter of the size, no visible difference."""
+    a = np.asarray(img.convert("RGBA"))
+    rgb = a[..., :3][a[..., 3] > 0]
+    uniek, aantal = np.unique(rgb >> 2, axis=0, return_counts=True)   # (rare colours count too: the eyes are a few pixels)
+    lijst = np.repeat((uniek << 2) + 2, np.ceil(aantal ** 0.4).astype(int), axis=0).astype(np.uint8)
+    pal_img = Image.fromarray(lijst[None]).quantize(n, method=Image.MEDIANCUT, kmeans=2)
+    q = img.convert("RGB").quantize(palette=pal_img, dither=Image.NONE)
+    if a[..., 3].min() == 255:
+        return q
+    uit = np.dstack([np.asarray(q.convert("RGB")), a[..., 3]])
+    uit[a[..., 3] == 0] = 0
+    im = Image.fromarray(uit)
+    if set(np.unique(a[..., 3]).tolist()) <= {0, 255}:         # one fully see-through palette entry
+        idx = np.asarray(q).copy()
+        pal = q.getpalette()[:n * 3]
+        idx[a[..., 3] == 0] = n
+        p = Image.fromarray(idx)
+        p.putpalette(pal + [0] * (n * 3 - len(pal)) + [0, 0, 0])
+        p.info["transparency"] = n
+        return p
+    return im
+
+
+def _png(pad, img, n=250):
+    os.makedirs(os.path.dirname(pad), exist_ok=True)
+    p = zuinig(img, n)
+    if "transparency" in p.info:
+        p.save(pad, optimize=True, transparency=p.info["transparency"])
+    else:
+        p.save(pad, optimize=True)
+
+
 def gloed_van(img, wie):
     """The glowing pixels of a texture (the rest black): red eyes of the knechten, the lilac eyes of the Harnasje, the little lantern."""
     a = np.asarray(img).astype(int)
@@ -895,11 +928,11 @@ def modellen(a):
         assert kubussen(m) < 100, f"{naam}: {kubussen(m)} boxes"
         g, img = pak(m)
         _json(os.path.join(geo, *SUB.split("/"), naam + ".geo.json"), g)
-        vw._png(os.path.join(tex, naam + ".png"), img)
-        vw._png(os.path.join(tex, naam + "_elite.png"), vw.elite_gloed(img))
+        _png(os.path.join(tex, naam + ".png"), img)
+        _png(os.path.join(tex, naam + "_elite.png"), vw.elite_gloed(img), 32)
         _json(os.path.join(ani, *SUB.split("/"), naam + ".animation.json"), anim_bestand(anims))
         if naam in KNECHTEN or naam == "harnasje":
-            vw._png(os.path.join(tex, naam + "_gloed.png"), gloed_van(img, "knecht" if naam in KNECHTEN else "harnas"))
+            _png(os.path.join(tex, naam + "_gloed.png"), gloed_van(img, "knecht" if naam in KNECHTEN else "harnas"))
         regel = f"{naam}: {kubussen(m)} boxes, {img.size}"
         if maak_blij:
             mb = maak_blij()
@@ -907,7 +940,7 @@ def modellen(a):
             assert kubussen(mb) < 100, f"{naam}_blij: {kubussen(mb)} boxes"
             g, img = pak(mb)
             _json(os.path.join(geo, *SUB.split("/"), naam + "_blij.geo.json"), g)
-            vw._png(os.path.join(tex, naam + "_blij.png"), img)
+            _png(os.path.join(tex, naam + "_blij.png"), img)
             regel += f" / blij {kubussen(mb)}, {img.size}"
         print("  ", regel)
         n += 1
@@ -917,13 +950,13 @@ def modellen(a):
         controleer(pet, m, anims)
         g, img = pak(m)
         _json(os.path.join(geo, *SUB.split("/"), "huisdier_" + pet + ".geo.json"), g)
-        vw._png(os.path.join(tex, "huisdier_" + pet + ".png"), img)
+        _png(os.path.join(tex, "huisdier_" + pet + ".png"), img)
         _json(os.path.join(ani, *SUB.split("/"), "huisdier_" + pet + ".animation.json"), anim_bestand(anims))
         if pet == "hertenkalfje":
             gl = gloed_van(img, "lantaarn")
             ga = np.asarray(gl).copy()
             ga[..., 3] = np.where(ga[..., :3].sum(-1) > 0, 255, 0)
-            vw._png(os.path.join(tex, "huisdier_" + pet + "_glowmask.png"), Image.fromarray(ga))
+            _png(os.path.join(tex, "huisdier_" + pet + "_glowmask.png"), Image.fromarray(ga))
         print("   pet", pet, kubussen(m), img.size)
     for look, bron in NPCS.items():
         m = m_npc(look, bron)
@@ -931,7 +964,7 @@ def modellen(a):
         controleer(look, m, anims)
         g, img = pak(m)
         _json(os.path.join(geo, *NSUB.split("/"), look + ".geo.json"), g)
-        vw._png(os.path.join(ntex, look + ".png"), img)
+        _png(os.path.join(ntex, look + ".png"), img)
         _json(os.path.join(ani, *NSUB.split("/"), look + ".animation.json"), anim_bestand(anims))
         print("   npc", look, kubussen(m), img.size)
     return n
