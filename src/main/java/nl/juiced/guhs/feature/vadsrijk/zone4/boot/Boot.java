@@ -128,6 +128,9 @@ public final class Boot {
             return s;
         }
         if (opWater) {
+            if (s != null && s.heeft(RijdierSoort.Eigenschap.ZWEMMER)) {
+                return s;   // z8-rijden VERZOEK: the Reuzenzwaan chosen: on the water it is the swan you mean
+            }
             return RijdierSoort.ZEILBOOTJE;
         }
         if (s != RijdierSoort.ZEILBOOTJE) {
