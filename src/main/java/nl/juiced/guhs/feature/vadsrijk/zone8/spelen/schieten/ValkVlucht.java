@@ -8,8 +8,8 @@ import net.minecraft.world.phys.Vec3;
  * short and fast; he stays in his box. Balloons: {@link #ballon} says where number i of wave n floats.
  */
 public final class ValkVlucht {
-    public static final double SNEL = 0.56, DUIK = 1.0, BOCHT = 6, BOX = 24, LAAG = 3, HOOG = 17, VANG = 1.3, KIJK = 28;
-    public static final int DUIK_TICKS = 18, DUIK_WACHT = 60, EET = 60, BALLONNEN = 6;
+    public static final double SNEL = 0.5, DUIK = 1.0, BOCHT = 6, BOX = 24, LAAG = 3, HOOG = 17, VANG = 1.2, KIJK = 28;
+    public static final int DUIK_TICKS = 18, DUIK_WACHT = 60, EET = 60, BALLONNEN = 7;
 
     public Vec3 pos;
     public Vec3 richting = new Vec3(0, 0, -1);
@@ -55,14 +55,18 @@ public final class ValkVlucht {
             naar = naar.normalize();
             double hoek = Math.toDegrees(Math.acos(Mth.clamp(richting.dot(naar), -1, 1)));
             scherp = hoek;
-            double f = hoek <= BOCHT ? 1 : BOCHT / hoek;
-            Vec3 r = richting.scale(1 - f).add(naar.scale(f));
-            if (r.lengthSqr() < 1e-4) {   // (exactly the other way: start turning to the right)
-                r = new Vec3(-richting.z * 0.1 + richting.x, richting.y, richting.x * 0.1 + richting.z);
+            Vec3 r = naar;
+            if (hoek > BOCHT) {
+                Vec3 dwars = naar.subtract(richting.scale(richting.dot(naar)));
+                if (dwars.lengthSqr() < 1e-6) {   // (exactly the other way: over the right)
+                    dwars = new Vec3(-richting.z, 0, richting.x).add(0, 1e-4, 0);
+                }
+                double b = Math.toRadians(BOCHT);
+                r = richting.scale(Math.cos(b)).add(dwars.normalize().scale(Math.sin(b)));
             }
             richting = r.normalize();
         }
-        double v = SNEL * (1 - 0.8 * Mth.clamp((scherp - 20) / 70, 0, 1));   // (he brakes in a sharp bend, so he never keeps circling round a point)
+        double v = SNEL * (1 - 0.6 * Mth.clamp((scherp - 20) / 70, 0, 1));   // (he brakes in a sharp bend, so he never keeps circling round a point)
         if (duik > 0) {
             duik--;
             v = DUIK;

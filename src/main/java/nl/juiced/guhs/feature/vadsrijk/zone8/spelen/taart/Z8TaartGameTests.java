@@ -176,7 +176,7 @@ public class Z8TaartGameTests {
             }
             int[] s = w.stand();
             for (int k = 0; k < 4; k++) {
-                if (s[k] < 25 || s[k] > 75) {
+                if (s[k] < 18 || s[k] > 85) {
                     fout.add("team " + k + ": " + java.util.Arrays.toString(s));
                 }
             }

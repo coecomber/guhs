@@ -27,7 +27,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern;
  * flies his own falcon among the same balloons; who is first has it.
  */
 public class ValkPotje extends Potje {
-    public static final int DUUR = 60 * 20, RIJTJE = 5, RIJTJE_BONUS = 3, RIJTJE_TIJD = 50;
+    public static final int DUUR = 60 * 20, RIJTJE = 5, RIJTJE_BONUS = 3, RIJTJE_TIJD = 50, TERUG = 240, EXTRA = 4;
 
     static final class Valk {
         ValkVlucht vlucht = new ValkVlucht(Vec3.ZERO);
@@ -38,8 +38,9 @@ public class ValkPotje extends Potje {
         boolean uitKraam = true;
     }
 
-    private final SpelProp[] ballon = new SpelProp[ValkVlucht.BALLONNEN];
-    private final int[] beurt = new int[ValkVlucht.BALLONNEN], sinds = new int[ValkVlucht.BALLONNEN];
+    /** More players, more balloons; a caught one comes up elsewhere after {@link #TERUG} ticks. */
+    private SpelProp[] ballon = new SpelProp[0];
+    private int[] beurt = new int[0], sinds = new int[0];
     final Vec3 m;
 
     public ValkPotje(SpelSoort soort, ServerLevel level, long seed) {
@@ -61,7 +62,11 @@ public class ValkPotje extends Potje {
 
     @Override
     protected void klaarzetten() {
-        for (int i = 0; i < ballon.length; i++) {
+        int n = ValkVlucht.BALLONNEN + EXTRA * (Math.max(1, deelnemers().size()) - 1);
+        ballon = new SpelProp[n];
+        beurt = new int[n];
+        sinds = new int[n];
+        for (int i = 0; i < n; i++) {
             zetBallon(i);
         }
         for (int k = 0; k < 2; k++) {
@@ -70,7 +75,6 @@ public class ValkPotje extends Potje {
     }
 
     private void zetBallon(int i) {
-        sinds[i] = tikken();
         boolean goud = ValkVlucht.goud(seed, i, beurt[i]);
         weg(ballon[i]);
         ballon[i] = maak(SpelProp.nieuw(level, waar(i), 0, "vr_z8_spel_ballon", "textures/vadsrijk/z8spelen/" + (goud ? "ballon_goud" : "ballon") + ".png", "", 1f));
@@ -109,6 +113,12 @@ public class ValkPotje extends Potje {
     @Override
     protected void tik(int t) {
         for (int i = 0; i < ballon.length; i++) {
+            if (t < sinds[i]) {
+                continue;
+            }
+            if (ballon[i] == null) {
+                zetBallon(i);
+            }
             if (ballon[i] != null) {
                 Vec3 w = waar(i);
                 ballon[i].setPos(w.x, w.y, w.z);
@@ -157,7 +167,7 @@ public class ValkPotje extends Potje {
             v.reeks = 0;
         }
         for (int i = 0; i < ballon.length; i++) {
-            if (waar(i).add(0, 0.4, 0).distanceToSqr(v.vlucht.pos) < ValkVlucht.VANG * ValkVlucht.VANG) {
+            if (t >= sinds[i] && waar(i).add(0, 0.4, 0).distanceToSqr(v.vlucht.pos) < ValkVlucht.VANG * ValkVlucht.VANG) {
                 vang(d, p, v, i, t);
             }
         }
@@ -168,6 +178,9 @@ public class ValkPotje extends Potje {
         Vec3 oog = p.getEyePosition(), k = p.getLookAngle(), beste = oog.add(k.scale(ValkVlucht.KIJK));
         double bd = Math.cos(Math.toRadians(6));
         for (int i = 0; i < ballon.length; i++) {
+            if (tikken() < sinds[i]) {
+                continue;
+            }
             Vec3 naar = waar(i).add(0, 0.4, 0);
             double c = naar.subtract(oog).normalize().dot(k);
             if (c > bd) {
@@ -196,7 +209,9 @@ public class ValkPotje extends Potje {
         level.playSound(null, w.x, w.y, w.z, SoundEvents.CHICKEN_EGG, SoundSource.PLAYERS, 0.6f, 1.7f);
         geluid(p, SoundEvents.NOTE_BLOCK_BELL, 0.8f, goud ? 1.8f : 1.0f + 0.1f * Math.min(8, v.reeks));
         beurt[i]++;
-        zetBallon(i);
+        sinds[i] = t + TERUG;
+        weg(ballon[i]);
+        ballon[i] = null;
     }
 
     @Override
@@ -219,11 +234,12 @@ public class ValkPotje extends Potje {
 
     /** (tests) where the balloon nearest to a point is. */
     Vec3 dichtst(Vec3 bij) {
-        Vec3 beste = waar(0);
-        for (int i = 1; i < ballon.length; i++) {
-            Vec3 w = waar(i);
-            if (w.distanceToSqr(bij) < beste.distanceToSqr(bij)) {
-                beste = w;
+        Vec3 beste = m.add(0, 8, 0);
+        double bd = 1e9;
+        for (int i = 0; i < ballon.length; i++) {
+            if (tikken() >= sinds[i] && waar(i).distanceToSqr(bij) < bd) {
+                beste = waar(i);
+                bd = beste.distanceToSqr(bij);
             }
         }
         return beste.add(0, 0.4, 0);

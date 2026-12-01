@@ -170,7 +170,7 @@ public class Z8SchietenGameTests {
                 Vec3 was = v.richting;
                 v.stap(doel, m);
                 er = v.pos.distanceTo(doel) < 3.2;
-                if (Math.toDegrees(Math.acos(Math.min(1, was.dot(v.richting)))) > ValkVlucht.BOCHT + 0.6) {
+                if (Math.toDegrees(Math.acos(Math.min(1, was.dot(v.richting)))) > ValkVlucht.BOCHT + 0.05) {
                     fout.add("too sharp a turn");
                 }
                 if (v.pos.subtract(m).horizontalDistance() > ValkVlucht.BOX + 0.01) {
@@ -197,7 +197,7 @@ public class Z8SchietenGameTests {
                 }
             }
         }
-        helper.assertTrue(fout.size() <= 15, fout.size() + ": " + (fout.isEmpty() ? "" : String.join("; ", fout.subList(0, Math.min(6, fout.size())))));
+        helper.assertTrue(fout.isEmpty(), fout.size() + ": " + (fout.isEmpty() ? "" : String.join("; ", fout.subList(0, Math.min(6, fout.size())))));
         helper.succeed();
     }
 

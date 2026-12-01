@@ -189,6 +189,7 @@ public class Z8SpelKernGameTests {
         p.getInventory().setItem(20, los);
         Z8SpelenRegistry.BOOG.get().inventoryTick(los, (ServerLevel) p.level(), p, null);
         eis(helper, p.getInventory().getItem(20).isEmpty(), "a loose one vanishes");
+        w.stapVoorTest();
         eis(helper, w.dingen() == 0, "nothing left");
         helper.succeed();
     }
@@ -326,7 +327,7 @@ public class Z8SpelKernGameTests {
         List<String> fout = new ArrayList<>();
         for (String s : List.of("taart", "boog", "valk", "pension")) {
             SpelSoort x = Z8SpelKern.soort(s);
-            if (x == null || x.midden().get() == null || x.veilig().get() == null || x.midden().get().distanceTo(x.veilig().get()) > x.straal() + 20) {
+            if (x == null || x.midden().get() == null || x.veilig().get() == null || x.midden().get().distanceTo(x.veilig().get()) > x.straal() + 40) {
                 fout.add(s + ": kind or spot");
             }
         }

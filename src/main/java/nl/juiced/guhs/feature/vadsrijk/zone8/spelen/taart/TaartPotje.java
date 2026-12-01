@@ -691,7 +691,7 @@ public class TaartPotje extends Potje {
         } else {
             v.taarten--;
         }
-        v.gooi = t + 32 + rnd.nextInt(34) + (v.soort == Soort.SNOEPER ? 20 : 0);
+        v.gooi = t + 44 + rnd.nextInt(42) + (v.soort == Soort.SNOEPER ? 20 : 0);
     }
 
     // ---- the score -----------------------------------------------------------------------------------------------------------------
