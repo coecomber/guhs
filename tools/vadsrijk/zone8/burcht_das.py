@@ -447,7 +447,7 @@ def binnen(W):
         W.zet(CX + a, y, CZ + 26, m)
     for a in range(CX - 6, CX + 12, 3):
         W.zet(a, y, CZ + 18, "iron_block")
-        W.zet(a, y + 1, CZ + 18, "carved_pumpkin[facing=north]")
+        W.zet(a, y + 1, CZ + 18, "pumpkin")
     W.bord(CX + 4, y + 5, CZ + 9, ["Poetskamer", "Harnassen hier", "Deuken verboden"], hout="pale_oak", muur="north")
     lampen(W, CX - 6, CZ + 14, CX + 10, CZ + 22, y + 11, 8)
     W.anker("z8_das", CX - 20, y, CZ + 3, 90, "onderste dek: ontvangsthal")

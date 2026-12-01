@@ -69,7 +69,7 @@ def akkers(W, P):
         W.zet(cx + 2, yy + 1, cz, "hay_block[axis=y]")
         W.zet(cx + 1, yy + 1, cz, "spruce_fence")
         W.zet(cx + 3, yy + 1, cz, "spruce_fence")
-        W.zet(cx + 2, yy + 2, cz, "carved_pumpkin[facing=north]")
+        W.zet(cx + 2, yy + 2, cz, "pumpkin")
         for q, (dx, hh) in enumerate(((4, 1), (5, 2), (7, 1), (-5, 1))):
             xx, zz = cx + dx, az - 4
             yt = int(P.top[xx - P8.X1, zz - P8.Z1])
