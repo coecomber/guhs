@@ -157,7 +157,7 @@ public final class Banen {
                 b.getAsJsonArray("masten").forEach(x -> m.add(v(x)));
             }
             if (e.getKey().equals("lange_baan")) {   // the last bit: from the last mast down to the landing on the field's rim
-                BlockPos eind = Z8WereldPlekken.plek("z8_lange_baan_eind");
+                BlockPos eind = plek("z8_lange_baan_eind");
                 Vec3 laatst = p.get(p.size() - 1);
                 if (eind != null && Math.hypot(eind.getX() - laatst.x, eind.getZ() - laatst.z) < 90) {
                     Vec3 doel = Vec3.atBottomCenterOf(eind).add(0, HANG + 0.3, 0);
