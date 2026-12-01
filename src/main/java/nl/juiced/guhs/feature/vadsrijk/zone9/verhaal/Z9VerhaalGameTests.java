@@ -28,6 +28,7 @@ import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids;
 import nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand;
 import nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken;
+import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
 import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig;
 import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.gametest.GuhMockPlayer;
@@ -52,12 +53,15 @@ public class Z9VerhaalGameTests {
         Questlog.wisAlles(p);
         Z9VerhaalRegistry.vergeet(p);
         ZonePoortConfig.TEST = 9;
+        ZonePoort.TEST_STRENG = true;   // (a closed zone is closed for the mock player too)
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         Voltooiing.ververs();
         return p;
     }
 
     private static void klaar(ServerPlayer p) {
         ZonePoortConfig.TEST = null;
+        ZonePoort.TEST_STRENG = false;
         Voltooiing.ververs();
         Z9VerhaalRegistry.vergeet(p);
         Questlog.wisAlles(p);
