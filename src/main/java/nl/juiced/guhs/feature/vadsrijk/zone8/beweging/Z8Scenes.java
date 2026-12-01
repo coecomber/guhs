@@ -26,6 +26,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids;
 import nl.juiced.guhs.feature.verhaal.Cutscene;
 import nl.juiced.guhs.feature.verhaal.Cutscenes;
 import nl.juiced.guhs.feature.verhaal.Praat;
+import nl.juiced.guhs.feature.verhaal.VerhaalPayloads;
 
 /**
  * Z8-BEWEGING: the scenes of zone 8, quest action {@code z8_scene:<id>} (several in a row: {@code z8_scene:medaille+brief+knabbel}).
@@ -144,7 +145,7 @@ public final class Z8Scenes {
     /** The film; false: it can not play here and now. */
     private static boolean film(ServerPlayer p, Loopt l) {
         Cutscene c = Cutscene.van(l.d.film());
-        if (c == null || !(Z8Banen.test || Vadsrijk.in(p)) || Cutscenes.bezig(p)) {
+        if (c == null || Cutscenes.bezig(p) || !testFilm && !(Vadsrijk.in(p) && kanKijken(p))) {
             return false;
         }
         BlockPos anker = l.d.plek() == null ? BlockPos.containing(p.getX(), Math.min(p.level().getMaxY() - 24, p.getY() + 150), p.getZ())
@@ -161,6 +162,14 @@ public final class Z8Scenes {
         }
         SceneLaden.film(p, b.bouw());
         return true;
+    }
+
+    /** Gametests: play films in the test level, for a player without a client. */
+    static boolean testFilm;
+
+    /** Does this player have a client that shows films? (the quest robot and other stand-ins get the text) */
+    private static boolean kanKijken(ServerPlayer p) {
+        return p.connection != null && p.connection.hasChannel(VerhaalPayloads.Speel.TYPE);
     }
 
     /** As text: the title card, then the pages. */

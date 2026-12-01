@@ -181,7 +181,11 @@ public final class Banen {
         RITTEN.add(new Rit("zwaan_rond", z, 0, z.lengte() - 4, ZWAAN_SNEL, 0));
         for (int i = 1; i <= 4; i++) {   // board at garden-swan stop i, sail on to the jetty
             int[] t = PLEKKEN.get("z8_tuin_" + i);
-            RITTEN.add(new Rit("tuin_" + i, z, z.bij(t[0] + 0.5, t[2] + 0.5), z.lengte() - 4, ZWAAN_SNEL, 0));
+            double van = z.bij(t[0] + 0.5, t[2] + 0.5);
+            if (z.lengte() - van < 80) {   // (stop 1 lies where the lane starts and ends: a whole round from there)
+                van = 0;
+            }
+            RITTEN.add(new Rit("tuin_" + i, z, van, z.lengte() - 4, ZWAAN_SNEL, 0));
         }
     }
 

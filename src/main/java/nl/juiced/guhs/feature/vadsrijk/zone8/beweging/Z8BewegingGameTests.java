@@ -330,12 +330,17 @@ public class Z8BewegingGameTests {
             }
         };
         NpcApi.MELD.add(haak);
+        Z8Scenes.speel(p, "troonzaal8");
+        helper.assertTrue(!Z8Scenes.isFilm(p) && "troonzaal8".equals(Z8Scenes.bezigMet(p)), "a player without a client gets the text");
+        Praat.antwoord(p, null, -1);
+        Z8Scenes.testFilm = true;
         Z8Scenes.speel(p, "burcht_schuift+finale+troonzaal8");
         helper.assertTrue(Z8Scenes.isFilm(p) && "burcht_schuift".equals(Z8Scenes.bezigMet(p)), "the first film is on");
-        for (int k = 1; k < 10; k++) {
-            helper.runAfterDelay(k * 6, () -> Praat.antwoord(p, null, -1));   // (one that fell back to text is read)
+        for (int k = 1; k < 20; k++) {   // (a mock player is not ticked by the server)
+            helper.runAfterDelay(k * 5, () -> net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(p)));
         }
         helper.runAfterDelay(120, () -> {
+            Z8Scenes.testFilm = false;
             NpcApi.MELD.remove(haak);
             helper.assertTrue(!Z8Scenes.bezig(p) && melds.equals(List.of("burcht_schuift", "finale")), "all films ended, each with one meld: " + melds + " still " + Z8Scenes.bezigMet(p));
             helper.assertTrue(p.position().distanceTo(thuis) < 4, "the viewer never moved");
