@@ -472,6 +472,32 @@ public class Z9VerhaalGameTests {
         helper.succeed();
     }
 
+    /** Zone 8 about the book: the ferryman after your first closing line, the guard at once and after all of them; each once, never while zone 9 is closed. */
+    @GuhTest(template = "empty", batch = B)
+    public static void zone8PraatErover(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        Language t = Language.getInstance();
+        try {
+            ZonePoortConfig.TEST = 8;
+            klik(helper, p, "z8_nergens", 0);
+            helper.assertTrue(!Z9Haken.gehad(p, "extra_nergens"), "closed: nothing");
+            ZonePoortConfig.TEST = 9;
+            klik(helper, p, "z8_nergens", 1);
+            klik(helper, p, "z8_veerman", 2);
+            helper.assertTrue(Z9Haken.gehad(p, "extra_nergens") && !Z9Haken.gehad(p, "extra_veerman"), "open: the guard; the ferryman waits");
+            Z9Ids.SPROOKJES.forEach(s -> Z9Stand.zetSlot(p, s, true));
+            klik(helper, p, "z8_nergens", 3);
+            klik(helper, p, "z8_veerman", 4);
+            helper.assertTrue(Z9Haken.gehad(p, "extra_nergens.uit") && Z9Haken.gehad(p, "extra_veerman"), "both");
+            for (String k : List.of("nergens", "nergens.uit", "veerman")) {
+                helper.assertTrue(t.has(Z9Verhaal.Z + "extra." + k), k);
+            }
+        } finally {
+            klaar(p);
+        }
+        helper.succeed();
+    }
+
     /** The page: every row has texts and can be done; done everything = nothing left; travel only once you walked there. */
     @GuhTest(template = "empty", batch = B)
     public static void boekTotHonderd(GameTestHelper helper) {

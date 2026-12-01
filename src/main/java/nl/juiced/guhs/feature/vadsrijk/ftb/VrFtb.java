@@ -25,12 +25,12 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  * keeps his trophies).
  * <ul>
  *   <li>{@code vr_ftb_rekruut}: the Knuffelkamp training is done ({@link #REKRUUT_QUEST}).</li>
- *   <li>{@code vr_ftb_zone<N>}: the last main quest of zone N is handed in ({@link #eindQuest}).</li>
+ *   <li>{@code vr_ftb_zone<N>}: the last main quest of zone N is handed in ({@link #eindQuest}); zone 9: all thirteen closing lines.</li>
  *   <li>{@code vr_ftb_raid}: the first clear of De Sterrendovende Toren (raid hook, or the raid's own "clear" flag).</li>
  *   <li>{@code vr_ftb_geheimen<N>}: every secret, lost knuffel and puzzle on the zone's Verkenningsboek page ({@link #GEHEIM_CATS}).</li>
  *   <li>{@code vr_ftb_raid7} (Z7-verhaal): the first clear of De Wijstoren (zone 7's raid, its "clear" flag).</li>
  *   <li>{@code vr_ftb_raid8} (z8): the first clear of De Rijdende Burcht (zone 8's raid, its "clear" flag).</li>
- *   <li>{@code vr_ftb_poort<N>} (N = 2..8): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
+ *   <li>{@code vr_ftb_poort<N>} (N = 2..9): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
  *       Quests (hide_until_deps_complete), so they only appear once the zone is open.</li>
  * </ul>
  * Checked on every hand-in (NpcApi.QUEST_KLAAR), on the raid clear, at login and every {@link #INTERVAL} ticks (secrets, the gate,
@@ -39,7 +39,7 @@ import nl.juiced.guhs.quest.GuhAdvancements;
 public final class VrFtb {
     public static final String REKRUUT_QUEST = "hq05_klodderreus";
     /** The categories of a zone page that count as "geheimpjes". */
-    public static final Set<String> GEHEIM_CATS = Set.of("geheim", "knuffel", "puzzel");
+    public static final Set<String> GEHEIM_CATS = Set.of("geheim", "knuffel", "puzzel", "strookjes", "schat", "brieven");
     public static final int INTERVAL = 200;
     /** Gametests: how many advancements were granted by this class (new ones only). */
     public static int verleend;
@@ -79,6 +79,9 @@ public final class VrFtb {
     }
 
     public static boolean zoneKlaar(ServerPlayer p, int zone) {
+        if (zone == 9) {   // z9: no main line: the thirteen closing lines
+            return nl.juiced.guhs.feature.vadsrijk.zone9.Z9Stand.alle(p);
+        }
         String eind = eindQuest(zone);
         return eind != null && Questlog.klaar(p, eind);
     }
@@ -132,8 +135,18 @@ public final class VrFtb {
         return true;
     }
 
-    /** The highest zone of the chapter (z8: 8 = Het Ridderrijk). */
-    public static final int ZONES = 8;
+    /** z9: De Grote Boze Wolf cheered up once (first-kill key, by string). */
+    public static boolean z9Wolf(ServerPlayer p) {
+        return Spelers.data(p).gezien.contains("baaskill:guhs:vr_z9_baas_wolf");
+    }
+
+    /** z9: the 2 pets of the book (an id that is not in the tree is simply never owned). */
+    public static boolean z9Huisdieren(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone9.Z9Ids.HUISDIEREN.stream().allMatch(h -> nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.heeft(p, h));
+    }
+
+    /** The highest zone of the chapter (z9: 9 = Het Opengeslagen Boek). */
+    public static final int ZONES = 9;
 
     /** {found, total} of the secret categories of zone N's Verkenningsboek page ({0, 0} when that page is not there). */
     public static int[] geheimen(ServerPlayer p, int zone) {
@@ -192,6 +205,12 @@ public final class VrFtb {
         }
         if (z8Huisdieren(p)) {
             n += geef(p, "vr_ftb_z8_huisdieren");
+        }
+        if (z9Wolf(p)) {
+            n += geef(p, "vr_ftb_z9_wolf");
+        }
+        if (z9Huisdieren(p)) {
+            n += geef(p, "vr_ftb_z9_huisdieren");
         }
         n += poorten(p);
         return n;
@@ -265,6 +284,8 @@ public final class VrFtb {
         l.add("vr_ftb_raid8");
         l.add("vr_ftb_z8_veldbazen");
         l.add("vr_ftb_z8_huisdieren");
+        l.add("vr_ftb_z9_wolf");
+        l.add("vr_ftb_z9_huisdieren");
         for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_geheimen" + z);
         }

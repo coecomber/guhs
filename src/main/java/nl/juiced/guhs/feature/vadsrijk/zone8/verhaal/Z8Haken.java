@@ -565,7 +565,8 @@ public final class Z8Haken {
 
     /** Between the Ridderrijk and the rest of the mainland you walk, both ways (never an airship): also asked by zone 6's and 7's routes. */
     public static boolean teVoet(ServerPlayer p, BlockPos d) {
-        return (Z8VerhaalPlekken.hier(p.getX(), p.getY(), p.getZ()) || Z8VerhaalPlekken.hier(d.getX() + 0.5, d.getY(), d.getZ() + 0.5))
+        return nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Haken.teVoet(p, d)   // z9-verhaal: the book too
+                || (Z8VerhaalPlekken.hier(p.getX(), p.getY(), p.getZ()) || Z8VerhaalPlekken.hier(d.getX() + 0.5, d.getY(), d.getZ() + 0.5))
                 && vasteland(p.getX(), p.getY(), p.getZ()) && vasteland(d.getX(), d.getY(), d.getZ());
     }
 

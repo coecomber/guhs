@@ -95,6 +95,11 @@
   "quest.4755482AC415BB2D.quest_desc": [
     "De Knuffelorde vliegt nu ook naar &dHet Ridderrijk&r. De quests van zone 8 staan nu in dit hoofdstuk.",
   ],
+  "task.47554855BDFB0009.title": "Zone 9 is open",
+  "quest.475548DDB5733CAF.title": "Zone 9 is open!",
+  "quest.475548DDB5733CAF.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dHet Opengeslagen Boek&r. De quests van zone 9 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 completed",
   "quest.475548E2FE540C4D.title": "Zone 1 Completed",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -151,6 +156,13 @@
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
+  "task.47554815EDA26DBD.title": "Zone 9 uitgespeeld",
+  "quest.47554875CB7EF1F9.title": "Zone 9 uitgespeeld",
+  "quest.47554875CB7EF1F9.quest_desc": [
+    "Breng in &dHet Opengeslagen Boek&r alle dertien slotregels terug. Elk sprookje een einde, in elke volgorde. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
   "task.4755487987156EB0.title": "The Tower defeated",
   "quest.475548C298F61A92.title": "The Stardousing Tower Defeated",
   "quest.475548C298F61A92.quest_desc": [
@@ -196,6 +208,16 @@
   "quest.47554888D9489987.title": "Het Ridderrijk: alle huisdieren",
   "quest.47554888D9489987.quest_desc": [
     "Verzamel de vijf huisdieren van het Ridderrijk: het Schildknaapje, het Zwaankuiken, het Berenwelpje, het Hertenkalfje en het Dassenjong. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.475548622E25C2C8.title": "De wolf ruikt weer",
+  "quest.4755486609CE6037.title": "De Grote Boze Wolf",
+  "quest.4755486609CE6037.quest_desc": [
+    "Vrolijk &dDe Grote Boze Wolf&r op, op het veld bij de drie huizen in Het Opengeslagen Boek. Zijn neus zit dicht. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.475548049176A7FC.title": "Twee huisdieren van Het Opengeslagen Boek",
+  "quest.47554867AF4934BB.title": "Het Opengeslagen Boek: de huisdieren",
+  "quest.47554867AF4934BB.quest_desc": [
+    "Verzamel de twee huisdieren van Het Opengeslagen Boek: het Boekenwurmpje (alle strookjes) en het Schaakpionnetje (het reuzenschaakbord). Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
   ],
   "task.4755489DA6B6D04B.title": "Little secrets of zone 1",
   "quest.475548B8A404DCB1.title": "Every Little Secret of Zone 1",
@@ -250,6 +272,13 @@
   "quest.475548BC731257D8.title": "Alle geheimpjes van zone 8",
   "quest.475548BC731257D8.quest_desc": [
     "Vind in &dHet Ridderrijk&r alle geheimen, verloren knuffels en puzzels. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548374165BB75.title": "Geheimpjes van zone 9",
+  "quest.475548DDB381F715.title": "Alle geheimpjes van zone 9",
+  "quest.475548DDB381F715.quest_desc": [
+    "Vind in &dHet Opengeslagen Boek&r alle geheimen, schatten, brieven en verloren strookjes. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],

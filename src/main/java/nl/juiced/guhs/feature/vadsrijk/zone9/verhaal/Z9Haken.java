@@ -89,6 +89,10 @@ public final class Z9Haken {
     static void registreer() {
         Haken.GEBIED_BETREDEN.add(Z9Haken::gebied);
         NpcHaken.EIGEN_POI.add(id -> id.startsWith("z9_"));   // (our spots are counted here, with their moment)
+        QuestMotor.KLIK_VOOR.add(0, (p, g) -> {   // (first: zone 8 may answer the click itself)
+            zone8(p, g.npcId());
+            return false;
+        });
         QuestMotor.KLIK_VOOR.add(Z9Haken::klikVoor);
         QuestRobot.PLEK_HAKEN.add((p, sl) -> {   // the quest robot / Questlopen: the spot triggers
             if (Z9VerhaalPlekken.zone9(p.getX(), p.getY(), p.getZ())) {
@@ -407,6 +411,17 @@ public final class Z9Haken {
             case "z9_reiger" -> Questlog.vlag(p, Z8Ids.VLAG_ZWAAN) && Questlog.klaar(p, "z9_le2_spiegelwater") ? "reiger" : null;
             default -> null;
         };
+        if (k != null && eenmalig(p, "extra_" + k)) {
+            Z9Verhaal.zegt(p, id, "extra." + k);
+        }
+    }
+
+    /** VERHAAL9 10: two people of zone 8 about the book behind their hills (each line once, in chat; nothing while zone 9 is closed). */
+    static void zone8(ServerPlayer p, String id) {
+        if (!id.equals("z8_veerman") && !id.equals("z8_nergens") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.serverDicht(p, Z9Ids.ZONE)) {
+            return;
+        }
+        String k = id.equals("z8_veerman") ? Z9Stand.aantal(p) > 0 ? "veerman" : null : Z9Stand.alle(p) ? "nergens.uit" : "nergens";
         if (k != null && eenmalig(p, "extra_" + k)) {
             Z9Verhaal.zegt(p, id, "extra." + k);
         }
