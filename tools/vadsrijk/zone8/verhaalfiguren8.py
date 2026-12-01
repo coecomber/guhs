@@ -16,6 +16,9 @@ import sys
 from PIL import Image
 
 HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HIER, ".."))
+import geckodraai  # noqa: E402  (concept models turn X*Y*Z, GeckoLib Z*Y*X: once, in bouw())
+
 ROOT = os.path.abspath(os.path.join(HIER, "..", "..", ".."))
 BRON = os.path.join(ROOT, "..", "renders-ridders", "wezens", "_bron", "modellen")
 GUHS = os.path.join(ROOT, "src", "main", "resources", "assets", "guhs")
@@ -119,12 +122,13 @@ def bouw(fid, model):
                                    "uv": {z: {"uv": [n * 8.0 + 2, th + 2.0], "uv_size": [2.0, 2.0]} for z in ("north", "south", "east", "west", "up", "down")}})
         img = extra
     geo, pak = vul(geo, img)
+    geckodraai.geo(geo)
     geo["description"]["identifier"] = "geometry.vr_z8_npc_" + fid
     bones = {b["name"] for b in geo["bones"]}
     m = os.path.join(GUHS, "geckolib", "models", "entity", f"vr_z8_npc_{fid}.geo.json")
     schrijf(m, json.dumps({"format_version": "1.12.0", "minecraft:geometry": [geo]}, separators=(",", ":")) + "\n")
     schrijf(os.path.join(GUHS, "geckolib", "animations", "entity", f"vr_z8_npc_{fid}.animation.json"),
-            json.dumps({"format_version": "1.8.0", "animations": animaties(bones)}, indent=1) + "\n")
+            json.dumps({"format_version": "1.8.0", "animations": geckodraai.anims(animaties(bones), geo["bones"])}, indent=1) + "\n")
     buf = io.BytesIO()
     pak.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True)
     p = os.path.join(GUHS, "textures", "entity", f"vr_z8_npc_{fid}.png")

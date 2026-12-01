@@ -39,6 +39,8 @@ except ImportError:                                   # (run as a script from th
     from features.vadsrijk_z2_systemen import kruisboog
     from features.vadsrijk_z3_systemen import knots
 
+from vadsrijk import geckodraai   # concept models turn X*Y*Z, GeckoLib Z*Y*X: once, in pak()
+
 kf, anim, anim_bestand = vw.kf, vw.anim, vw.anim_bestand
 SUB = "vadsrijk/zone8/wezens"
 NSUB = "vadsrijk/zone8/npc"
@@ -195,6 +197,7 @@ def pak(m):
         "description": {"identifier": "geometry.guhs_z8_" + m["uit"], "texture_width": W // D, "texture_height": H // D,
                         "visible_bounds_width": int(breed / 16 + 2), "visible_bounds_height": int(hoog / 16 + 2), "visible_bounds_offset": [0, 1, 0]},
         "bones": bones}]}
+    geckodraai.geo(geo)
     return geo, Image.fromarray(img)
 
 
@@ -998,7 +1001,8 @@ def modellen(a):
         _json(os.path.join(geo, *SUB.split("/"), naam + ".geo.json"), g)
         _png(os.path.join(tex, naam + ".png"), img)
         _png(os.path.join(tex, naam + "_elite.png"), vw.elite_gloed(img), 32)
-        _json(os.path.join(ani, *SUB.split("/"), naam + ".animation.json"), anim_bestand(anims))
+        ook = pak(maak_blij())[0]["minecraft:geometry"][0]["bones"] if maak_blij else None
+        _json(os.path.join(ani, *SUB.split("/"), naam + ".animation.json"), anim_bestand(geckodraai.anims(anims, g["minecraft:geometry"][0]["bones"], ook=ook)))
         if naam in KNECHTEN or naam == "harnasje":
             _png(os.path.join(tex, naam + "_gloed.png"), gloed_van(img, "knecht" if naam in KNECHTEN else "harnas"))
         regel = f"{naam}: {kubussen(m)} boxes, {img.size}"
@@ -1019,7 +1023,7 @@ def modellen(a):
         g, img = pak(m)
         _json(os.path.join(geo, *SUB.split("/"), "huisdier_" + pet + ".geo.json"), g)
         _png(os.path.join(tex, "huisdier_" + pet + ".png"), img)
-        _json(os.path.join(ani, *SUB.split("/"), "huisdier_" + pet + ".animation.json"), anim_bestand(anims))
+        _json(os.path.join(ani, *SUB.split("/"), "huisdier_" + pet + ".animation.json"), anim_bestand(geckodraai.anims(anims, g["minecraft:geometry"][0]["bones"])))
         if pet == "hertenkalfje":
             gl = gloed_van(img, "lantaarn")
             ga = np.asarray(gl).copy()
@@ -1033,7 +1037,7 @@ def modellen(a):
         g, img = pak(m)
         _json(os.path.join(geo, *NSUB.split("/"), look + ".geo.json"), g)
         _png(os.path.join(ntex, look + ".png"), img)
-        _json(os.path.join(ani, *NSUB.split("/"), look + ".animation.json"), anim_bestand(anims))
+        _json(os.path.join(ani, *NSUB.split("/"), look + ".animation.json"), anim_bestand(geckodraai.anims(anims, g["minecraft:geometry"][0]["bones"])))
         print("   npc", look, kubussen(m), img.size)
     return n
 

@@ -23,6 +23,8 @@ BRON = os.path.join(ROOT, "..", "renders-ridders", "wezens", "_bron")
 UIT = os.path.join(HIER, "modellen")
 sys.path.insert(0, os.path.abspath(BRON))
 import stijl as S  # noqa: E402
+sys.path.insert(0, os.path.join(HIER, "..", ".."))
+import geckodraai  # noqa: E402  (the kit turns X*Y*Z, GeckoLib Z*Y*X: once, in schrijf(); the files in modellen/ are in GeckoLib's order)
 from stijl import M, metaal, pluche, strepen, rand, planken, combi, gezicht, embleem, GOUD, STAAL, HOUT, HOUT_D, LEER, WIT, ROZE, ORDE, licht  # noqa: E402
 import g_baas as GB  # noqa: E402
 import g_brie as GR  # noqa: E402
@@ -37,6 +39,7 @@ def schrijf(m, naam=None, geo=True):
     if geo:
         g = m.geo()
         g["minecraft:geometry"][0]["description"]["identifier"] = "geometry." + n
+        geckodraai.geo(g)
         with open(os.path.join(UIT, n + ".geo.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(g, f, separators=(",", ":"))
     im = Image.fromarray(np.clip(m.textuur(), 0, 255).astype(np.uint8), "RGBA")
