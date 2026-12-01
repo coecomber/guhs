@@ -65,6 +65,8 @@ public final class Vondsten {
     public record Soort(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist, @Nullable Vind vind) {
     }
 
+    /** Quest id prefixes ("z7_") whose one-place objectives only count in story order: those show no mark before it is their turn. */
+    public static final java.util.Set<String> IN_VOLGORDE = ConcurrentHashMap.newKeySet();
     private static final Map<String, Soort> SOORTEN = new ConcurrentHashMap<>();
     /** Player -> objective -> game time of the last find (or of the first time the tracker asked). */
     private static final Map<UUID, Map<String, Long>> LAATST = new ConcurrentHashMap<>();
@@ -240,12 +242,17 @@ public final class Vondsten {
     /** Every (quest, objective, spot) this player can do now. */
     private static void elk(ServerPlayer p, Bezoek b) {
         for (Quest q : Questlog.actieve(p)) {
+            boolean wacht = false;   // (an earlier objective of a story-order quest is still open)
             for (int i = 0; i < q.doelen().size(); i++) {
                 Quest.Doel d = q.doelen().get(i);
                 VondstLook look = VondstLook.van(d.doel());
-                if (look != null && !Questlog.doelKlaar(p, q, i)) {
+                if (Questlog.doelKlaar(p, q, i)) {
+                    continue;
+                }
+                if (look != null && (!wacht || SOORTEN.containsKey(d.doel()))) {
                     mist(p, d).forEach((id, pos) -> b.bezoek(q, d, look, id, pos));
                 }
+                wacht |= IN_VOLGORDE.stream().anyMatch(q.id()::startsWith);
             }
         }
     }

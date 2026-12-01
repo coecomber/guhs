@@ -202,7 +202,7 @@ public final class StadPlekken {
 
     /** Where a console/pillar stands (saved), or null. */
     @Nullable
-    static BlockPos waar(MinecraftServer server, String id) {
+    public static BlockPos waar(MinecraftServer server, String id) {
         return Data.get(server).plekken.get(id);
     }
 
