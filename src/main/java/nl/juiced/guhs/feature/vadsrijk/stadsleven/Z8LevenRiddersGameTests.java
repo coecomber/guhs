@@ -32,6 +32,22 @@ public class Z8LevenRiddersGameTests {
         helper.succeed();
     }
 
+    /** Nobody walks through the joust, the cake or the shooting lanes; the stands themselves are town. */
+    @GuhTest(template = "empty", batch = B)
+    public static void nietOpHetSpeelveld(GameTestHelper helper) {
+        for (String s : new String[] {"z8_lijst", "z8_lijstbaan_w", "z8_lijstbaan_o", "z8_schietbaan_1", "z8_bavarois", "z8_parade", "z8_das_arena"}) {
+            BlockPos p = nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.plek(s);
+            helper.assertTrue(p != null && Ridders.speelveld(net.minecraft.world.phys.Vec3.atBottomCenterOf(p)), s + " is a playing field");
+        }
+        for (Ridders.Tribune t : Ridders.TRIBUNES) {
+            BlockPos z = t.zitje((t.van() + t.tot()) / 2, 4);
+            var v = net.minecraft.world.phys.Vec3.atBottomCenterOf(z);
+            helper.assertTrue(!Ridders.speelveld(v), "the stand of the " + t.orde() + " is not a playing field");
+            helper.assertTrue(Steden.op(v) != null && Steden.op(v).id().equals("z8_veld"), "the stand of the " + t.orde() + " lies in the town: " + Steden.op(v));
+        }
+        helper.succeed();
+    }
+
     /** A guard bows once a minute for the same knight, per castle. */
     @GuhTest(template = "empty", batch = B)
     public static void buigenMetMate(GameTestHelper helper) {

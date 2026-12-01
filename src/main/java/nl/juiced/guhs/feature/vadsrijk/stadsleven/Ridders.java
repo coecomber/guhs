@@ -91,6 +91,21 @@ final class Ridders {
         return new Tribune(orde, 5180 + ver * 1.22 * Math.cos(a), -405 + ver * Math.sin(a), straal, Math.toRadians(van), Math.toRadians(tot));
     }
 
+    /** On a playing field of the tournament: the four arena floors, the giant cake, the shooting lanes, the soap-box finish. */
+    static boolean speelveld(Vec3 p) {
+        for (Tribune t : TRIBUNES) {
+            double dx = p.x - t.x(), dz = p.z - t.z();
+            if (p.y < Tribune.VLOER + 1.5 && dx * dx + dz * dz < (t.straal() + 0.5) * (t.straal() + 0.5)) {
+                return true;
+            }
+        }
+        return bij(p, 5180.5, -404.5, 27) || bij(p, 5338, -419, 26) || p.x > 5104 && p.x < 5144 && p.z > -470 && p.z < -420;
+    }
+
+    private static boolean bij(Vec3 p, double x, double z, double r) {
+        return (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z) < r * r;
+    }
+
     /** A seat that can be sat on: wool below, room for a guh. */
     static boolean zitplaats(ServerLevel sl, BlockPos p) {
         return sl.hasChunkAt(p) && sl.getBlockState(p.below()).is(BlockTags.WOOL) && sl.getBlockState(p).isAir() && sl.getBlockState(p.above()).isAir();

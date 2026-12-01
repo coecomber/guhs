@@ -136,7 +136,7 @@ public final class StadsLeven {
                     continue;   // (113-kerkerfix: in a dungeon/raid pocket under a town: no town life round you)
                 }
                 ogen.add(p.position());
-                Steden.Stad s = Steden.op(p.position());
+                Steden.Stad s = Steden.kijker(p.position());
                 if (s != null) {
                     kijkers.add(new Kijker(p.position(), s, niveau(p)));
                 }
