@@ -26,8 +26,9 @@ public class TapijtRenderer extends EconomieClient.RijdierRenderer {
     /** {roll, pitch, bob} */
     private static final DataTicket<float[]> KANTEL = DataTicket.create("guhs_vr_tapijt_kantel", float[].class);
 
-    public TapijtRenderer(EntityRendererProvider.Context context) {
-        super(context, RijdierSoort.TAPIJT);
+    /** @param soort the carpet, or another species that glides (z9-rijden: the Voorleesboek) */
+    public TapijtRenderer(EntityRendererProvider.Context context, RijdierSoort soort) {
+        super(context, soort);
         this.shadowRadius = 1.1f;
     }
 

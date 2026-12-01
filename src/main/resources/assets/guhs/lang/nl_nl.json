@@ -57626,5 +57626,21 @@
   "block.guhs.vadsrijk_trofee_geheim9.lore": "Beloning: alle geheimpjes van zone 9 van Het Vadsrijk gevonden",
   "vadsrijk.z9verhaal.extra.veerman": "Dus daar ligt een boek, zeg je, dik en breed?\nDan weet ik waar mijn stroom die nieuwe inkt van heeft.",
   "vadsrijk.z9verhaal.extra.nergens": "Dat, daar in het noorden? Dat is een boek. Ik heb het niet uit. Niemand.",
-  "vadsrijk.z9verhaal.extra.nergens.uit": "Je hebt het uit? En? Nee, niet zeggen. Ik ben bij bladzijde nul."
+  "vadsrijk.z9verhaal.extra.nergens.uit": "Je hebt het uit? En? Nee, niet zeggen. Ik ben bij bladzijde nul.",
+  "entity.guhs.vr_eco_pompoenkoets": "Pompoenkoets",
+  "vadsrijk.economie.rijdier.pompoenkoets": "Pompoenkoets",
+  "item.guhs.vr_item_zadel_pompoenkoets": "Zitje van de Pompoenkoets",
+  "vadsrijk.economie.rijdier.eigen.pompoenkoets": "Een pompoen op vier kaaswielen. De muizen hoeven niet te trekken: ze rennen mee omdat ze anders iets missen. De klok achterop staat op twaalf, dus het is altijd tijd om naar huis te gaan.",
+  "vadsrijk.economie.stal.nog_niet.pompoenkoets": "Help Toverpeettante Poef in Het Opengeslagen Boek, nadat Guhcinderella eindelijk twaalf uur heeft.",
+  "vadsrijk.rijdier.bron.api.z9_pompoenkoets": "Quest: Toverpeettante Poef (Het Opengeslagen Boek).",
+  "entity.guhs.vr_eco_voorleesboek": "Voorleesboek",
+  "vadsrijk.economie.rijdier.voorleesboek": "Voorleesboek",
+  "item.guhs.vr_item_zadel_voorleesboek": "Leeslint van het Voorleesboek",
+  "vadsrijk.economie.rijdier.eigen.voorleesboek": "Het heeft honderden verhalen verteld, en jij was de eerste die er een terugvertelde. Het zweeft, het glijdt, het klappert met zijn bladzijden en het ritselt als het landt. Pas op je staart als het dichtslaat.",
+  "vadsrijk.economie.stal.nog_niet.voorleesboek": "Vind alle dertien slotregels van Het Opengeslagen Boek en praat dan met Bladzijdewachter Kantlijn in De Boekenlegger.",
+  "vadsrijk.rijdier.bron.api.z9_voorleesboek": "Quest: Bladzijdewachter Kantlijn, na alle dertien slotregels (Het Opengeslagen Boek).",
+  "vadsrijk.z9rijdier.tip.pompoenkoets": "Pompoenkoets: de muizen houden je wel bij. De klok achterop staat op twaalf en loopt dus twee keer per dag precies goed.",
+  "vadsrijk.z9rijdier.tip.voorleesboek": "Voorleesboek: het zweeft net als een tapijt. W = vaart maken, loslaten = uitglijden, S = remmen, A/D = opzij, spatie = hupje. Kijk eens naar beneden: je kunt lezen!",
+  "vadsrijk.z9rijdier.nog_slotregels": "Het boek wil nog niet open. Je kent %s van de %s slotregels.",
+  "vadsrijk.z9rijdier.bong": "BONG! Twaalf uur. De klok achterop heeft gelijk!"
 }

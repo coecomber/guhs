@@ -59,7 +59,11 @@ public final class EconomieClient {
                     continue;   // T-Z4BOOT: the Zeilbootje has its own renderer (zone4.boot.client.BootClient)
                 }
                 if (s.glijdt()) {   // U-TAPIJT: the flying carpet (banking, bob) on top of the normal mount renderer
-                    e.registerEntityRenderer(EcoSpul.type(s), nl.juiced.guhs.feature.vadsrijk.tapijt.client.TapijtRenderer::new);
+                    e.registerEntityRenderer(EcoSpul.type(s), c -> new nl.juiced.guhs.feature.vadsrijk.tapijt.client.TapijtRenderer(c, s));
+                    continue;
+                }
+                if (s == RijdierSoort.POMPOENKOETS) {   // z9-rijden: the mice beside the coach
+                    e.registerEntityRenderer(EcoSpul.type(s), nl.juiced.guhs.feature.vadsrijk.zone9.rijdieren.client.KoetsRenderer::new);
                     continue;
                 }
                 e.registerEntityRenderer(EcoSpul.type(s), c -> new RijdierRenderer(c, s));

@@ -111,7 +111,7 @@ public final class Tapijt {
             GESTUURD.put(p.getUUID(), v);
             TapijtPayloads.stuur(p);
         }
-        if (p.getVehicle() instanceof TapijtEntity) {
+        if (p.getVehicle() instanceof TapijtEntity t && t.soort() == SOORT) {   // (z9-rijden: the Voorleesboek has its own tip)
             Tips.toon(p, "vadsrijk.tapijt.tip.rijden");
         }
     }

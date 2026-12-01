@@ -34,7 +34,7 @@ import nl.juiced.guhs.feature.vadsrijk.tapijt.TapijtFysica;
 public final class TapijtClient {
     /** On a rider's render state: sits cross-legged on a carpet. */
     public static final ContextKey<Boolean> ZIT = new ContextKey<>(Guhs.id("vr_tapijt_zit"));
-    /** On a rider's render state: {roll, pitch, carpet yaw, bob, seat height} of the carpet below. */
+    /** On a rider's render state: {roll, pitch, carpet yaw, bob, seat height, seat z (forward = +)} of the carpet below. */
     static final ContextKey<float[]> KANTEL = new ContextKey<>(Guhs.id("vr_tapijt_kantel"));
     private static final ContextKey<Boolean> GEKANTELD = new ContextKey<>(Guhs.id("vr_tapijt_gekanteld"));
 
@@ -53,7 +53,7 @@ public final class TapijtClient {
                     float pt = state.partialTick;
                     state.setRenderData(ZIT, Boolean.TRUE);
                     state.setRenderData(KANTEL, new float[] {t.roll(pt), t.pitch(pt), Mth.rotLerp(pt, t.yRotO, t.getYRot()),
-                            TapijtRenderer.bob(t, pt), (float) t.soort().zit});
+                            TapijtRenderer.bob(t, pt), (float) t.zitPlek()[0], (float) t.zitPlek()[1]});
                 }
             }
         }));
@@ -69,12 +69,12 @@ public final class TapijtClient {
         }
         PoseStack ps = event.getPoseStack();
         ps.pushPose();
-        ps.translate(0, k[3] - k[4], 0);
         ps.mulPose(Axis.YP.rotationDegrees(180f - k[2]));
+        ps.translate(0, k[3] - k[4], k[5]);   // (from the rider to the carpet's middle; its front is -z here)
         ps.mulPose(Axis.ZP.rotationDegrees(-k[0]));
         ps.mulPose(Axis.XP.rotationDegrees(-k[1]));
+        ps.translate(0, k[4], -k[5]);
         ps.mulPose(Axis.YP.rotationDegrees(-(180f - k[2])));
-        ps.translate(0, k[4], 0);
         event.getRenderState().setRenderData(GEKANTELD, Boolean.TRUE);
     }
 
