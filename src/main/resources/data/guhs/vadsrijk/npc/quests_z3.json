@@ -472,7 +472,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_zeppelinwerf"
+          "plek": "poi:z3_dok_1"
         },
         {
           "soort": "meld",
@@ -480,7 +480,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_zeppelinwerf"
+          "plek": "poi:z3_dok_2"
         },
         {
           "soort": "meld",
@@ -488,7 +488,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_zeppelinwerf"
+          "plek": "poi:z3_dok_3"
         },
         {
           "soort": "gebied",
@@ -781,7 +781,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_hart"
+          "plek": "poi:z3_hartzaal_wortelwurger"
         },
         {
           "soort": "meld",
@@ -789,7 +789,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_hart"
+          "plek": "poi:z3_hartzaal_nestwachter"
         },
         {
           "soort": "meld",
@@ -797,7 +797,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "baas:z3_hart"
+          "plek": "poi:z3_hartzaal_bleu"
         },
         {
           "soort": "meld",
@@ -1307,7 +1307,7 @@
           "n": 5,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:z3_raattrossen"
+          "plek": "gebied:z3_honingtak"
         },
         {
           "soort": "meld",

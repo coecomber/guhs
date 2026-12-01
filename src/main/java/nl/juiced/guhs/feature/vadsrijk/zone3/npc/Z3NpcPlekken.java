@@ -222,6 +222,9 @@ public final class Z3NpcPlekken {
         poi("z3_kaaspost_3", w("kaasschutterpost_3", 2232, 212, 107));
         poi("z3_werf", w("werf_ingang", 2505, 161, -206));
         poi("z3_kajuit", w("roquefort_kajuit", 2591, 224, -251));
+        poi("z3_dok_1", w("arena_taleggio", 2511, 168, -245));   // 1.11.6: the boss objectives point at the dock itself
+        poi("z3_dok_2", w("arena_brokkel", 2551, 192, -291));
+        poi("z3_dok_3", w("arena_roquefort", 2588, 224, -245));
         // Schorsstad
         poi("z3_spiraalpoort", w("spiraal_poort_176", 2300, 167, 45));
         poi("z3_lantaarntoren", w("lantaarnring_1", 2303, 93, 0));
@@ -244,6 +247,9 @@ public final class Z3NpcPlekken {
         }
         poi("z3_hartpoort", w("hart_poort", 2223, 31, 0));
         poi("z3_nestkamer", w("hart_nestkamer", 2309, 21, 0));
+        poi("z3_hartzaal_wortelwurger", w("arena_wortelwurger", 2307, 29, 111));   // 1.11.6: only used inside the ring of halls (Z3Haken.vindbaar)
+        poi("z3_hartzaal_nestwachter", w("arena_nestwachter", 2377, 29, 80));
+        poi("z3_hartzaal_bleu", w("arena_baron_bleu", 2411, 29, 11));
         // lookouts (side quest "Lusje's kaartjes")
         poi("z3_uitkijk_kroon", w("uitkijk_kroon", 2365, 270, 46));
         poi("z3_uitkijk_takpunt", w("uitkijk_takpunt", 2163, 217, -55));
