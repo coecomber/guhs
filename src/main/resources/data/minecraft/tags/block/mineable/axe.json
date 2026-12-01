@@ -370,6 +370,8 @@
     "guhs:vw_gevelconsole_hout",
     "guhs:vw_watertank",
     "guhs:vw_regenton",
-    "guhs:vw_sproeibloembak"
+    "guhs:vw_sproeibloembak",
+    "guhs:vr_z9_sier_boekensteun",
+    "guhs:vr_z9_sier_groepsfoto"
   ]
 }

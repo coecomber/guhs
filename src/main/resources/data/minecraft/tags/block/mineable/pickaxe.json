@@ -881,6 +881,10 @@
     "guhs:vk_liftknop",
     "guhs:vk_sluisdeur",
     "guhs:vk_vadspoort",
-    "guhs:vk_ophaalbrug"
+    "guhs:vk_ophaalbrug",
+    "guhs:vr_z9_sier_peperkoekmuur",
+    "guhs:vr_z9_sier_wafelmuur",
+    "guhs:vr_z9_sier_inktpotlamp",
+    "guhs:vr_z9_sier_handspiegeltje"
   ]
 }

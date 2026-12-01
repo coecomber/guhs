@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gordijngoud": "guhs:block/z9sier/gordijngoud",
+    "particle": "guhs:block/z9sier/gordijngoud"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.6,
+        12.9
+      ],
+      "to": [
+        16,
+        3.4,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            16,
+            8
+          ],
+          "texture": "#gordijngoud"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            8
+          ],
+          "texture": "#gordijngoud"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.8
+          ],
+          "texture": "#gordijngoud"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            2.8
+          ],
+          "texture": "#gordijngoud"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#gordijngoud"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#gordijngoud"
+        }
+      }
+    }
+  ]
+}

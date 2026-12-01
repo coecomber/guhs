@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lint_rood": "guhs:block/z9sier/lint_rood",
+    "goud": "guhs:block/z9sier/goud",
+    "particle": "guhs:block/z9sier/lint_rood"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0.6,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.6
+          ],
+          "texture": "#lint_rood"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.6
+          ],
+          "texture": "#lint_rood"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.6
+          ],
+          "texture": "#lint_rood"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.6
+          ],
+          "texture": "#lint_rood"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lint_rood"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lint_rood"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        0.7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            8
+          ],
+          "texture": "#goud"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            8
+          ],
+          "texture": "#goud"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12.6,
+        0.7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#goud"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            8
+          ],
+          "texture": "#goud"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            8
+          ],
+          "texture": "#goud"
+        }
+      }
+    }
+  ]
+}

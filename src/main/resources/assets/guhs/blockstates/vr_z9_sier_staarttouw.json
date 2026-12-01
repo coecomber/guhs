@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "guhs:block/z9sier/staarttouw"
+    },
+    "axis=z": {
+      "model": "guhs:block/z9sier/staarttouw",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "guhs:block/z9sier/staarttouw",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

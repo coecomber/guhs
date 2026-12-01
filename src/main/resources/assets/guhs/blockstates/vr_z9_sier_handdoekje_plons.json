@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/z9sier/handdoekje_plons"
+    },
+    "facing=east": {
+      "model": "guhs:block/z9sier/handdoekje_plons",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/z9sier/handdoekje_plons",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/z9sier/handdoekje_plons",
+      "y": 270
+    }
+  }
+}

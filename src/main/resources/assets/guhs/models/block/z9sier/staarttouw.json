@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "touw": "guhs:block/z9sier/touw",
+    "lint_roze": "guhs:block/z9sier/lint_roze",
+    "particle": "guhs:block/z9sier/touw"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#touw"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#touw"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#touw"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#touw"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#touw"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#touw"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        1,
+        5.2
+      ],
+      "to": [
+        10.8,
+        5.6,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            5.6
+          ],
+          "texture": "#touw"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            5.6
+          ],
+          "texture": "#touw"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        9,
+        5.2
+      ],
+      "to": [
+        10.8,
+        13.6,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#touw"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            5.6
+          ],
+          "texture": "#touw"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            5.6
+          ],
+          "texture": "#touw"
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        6.4,
+        5.0
+      ],
+      "to": [
+        11.0,
+        8.2,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            1.8
+          ],
+          "texture": "#lint_roze"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            1.8
+          ],
+          "texture": "#lint_roze"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            1.8
+          ],
+          "texture": "#lint_roze"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            1.8
+          ],
+          "texture": "#lint_roze"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            6.0
+          ],
+          "texture": "#lint_roze"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6.0,
+            6.0
+          ],
+          "texture": "#lint_roze"
+        }
+      }
+    }
+  ]
+}
