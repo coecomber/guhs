@@ -42,7 +42,7 @@ ANKERS = os.path.join(HIER, "ankers9.json")
 LIJSTEN = os.path.join(HIER, "lijsten9.json")
 Y1, Y2 = 0, 250
 ZANDMIX = Mix(("sand", 60), ("sandstone", 4), ("gravel", 12), ("smooth_sandstone", 3), seed=3, vlek=6)
-LEER = Mix(("red_terracotta", 6), ("red_concrete", 1), ("guhs:pastelbaksteen_framboos", 1), seed=6, vlek=5)
+LEER = Mix(("red_terracotta", 14), ("mangrove_planks", 2), ("red_concrete", .6), seed=6, vlek=3)
 KRUL = Mix(("guhs:pastelbaksteen_framboos", 2), ("moss_block", 1), seed=2, vlek=5)
 TABK = [None] + ["guhs:pleister_" + q[4] for q in P9.OPGANGEN]
 
@@ -100,6 +100,7 @@ def vul(W, P):
     meng = A.glad(0, 46, P.randd + 14 * vnoise(X, Z, 24, 31)) * (P.randd > 1)
     opp_i = np.where(hash3(X, 0 * X, Z, 32) > meng, P.basis["opp"], eigen)
     opp_i = np.where((P.rf < 34 + 18 * vnoise(X, Z, 22, 41)) & (P.basis["soort"] != 1) & (P.randd > 4), PL.O["grass_block"], opp_i)
+    opp_i = np.where((opp_i == PL.O["calcite"]) & (P.randd > 14 + 12 * vnoise(X, Z, 9, 43)), PL.O["grass_block"], opp_i)
     opp = vl[opp_i]
     onder = on[opp_i]
     z_ = np.asarray(ZANDMIX.ids(W, xi, yi, zi)).astype(np.uint16)
@@ -131,7 +132,7 @@ def vul(W, P):
     lint = W.id("guhs:vr_z9_lint")
     nd = np.maximum(0, top - np.minimum.reduce([np.roll(top, 1, 0), np.roll(top, -1, 0), np.roll(top, 1, 1), np.roll(top, -1, 1)]))
     # lines in the page edges: some leaves are a little darker (only where a cliff shows them)
-    streep = [W.id("stripped_birch_log[axis=x]"), W.id("stripped_birch_log[axis=z]"), W.id("smooth_sandstone")]
+    streep = [W.id("guhs:vr_z9_papier[as=z]"), W.id("guhs:vr_z9_papier[as=x]"), W.id("smooth_sandstone")]
     kops = (np.abs(P.V) - P9.PH) > (np.abs(P.U) - P9.PB)
     golf = np.floor(vnoise(X, Z, 40, 12) * 2.4 + .5).astype(int)
     for j in range(W.s[1]):
@@ -149,7 +150,7 @@ def vul(W, P):
             zicht = b & (top - y <= nd) & (y < top - 1)
             if zicht.any():
                 r = (y + golf) % 6
-                laag[zicht & (r == 2)] = streep[2]
+                laag[zicht & (r == 2) & (hash3(np.floor(np.where(kops, X, Z) / 13), y, 0 * X, 15) < .3)] = streep[2]
                 q = zicht & (r == 5) & (hash3(np.floor(np.where(kops, X, Z) / 9), y, 0 * X, 14) < .7)
                 laag[q & kops] = streep[0]
                 laag[q & ~kops] = streep[1]
@@ -173,7 +174,7 @@ def vul(W, P):
     ii, kk = np.nonzero(half)
     pl = {P9.GRAS: None, P9.PAPIER: LD.PAPIER_P, P9.LETTER: "guhs:vr_z9_inktletter_plaat[licht=false,type=bottom,waterlogged=false]", P9.PADM: F.plaat("mud_brick"), P9.WEG: F.plaat("mud_brick"),
           P9.LINTM: "guhs:vr_z9_lint_plaat[type=bottom,waterlogged=false]", P9.LINTR: LD.GOUD_P, P9.LIJST: LD.GOUD_P, P9.GOUD: LD.GOUD_P, P9.KRUL: F.plaat("guhs:pastelbaksteen_framboos_plaat"),
-          P9.LEER: F.plaat("guhs:pastelbaksteen_framboos_plaat"), P9.DUIM: "guhs:vr_z9_inktletter_plaat[licht=false,type=bottom,waterlogged=false]", P9.NATUUR: F.plaat("guhs:pastelbaksteen_pistache_plaat")}
+          P9.LEER: F.plaat("mangrove"), P9.DUIM: "guhs:vr_z9_inktletter_plaat[licht=false,type=bottom,waterlogged=false]", P9.NATUUR: F.plaat("guhs:pastelbaksteen_pistache_plaat")}
     for i, k in zip(ii, kk):
         m = int(mt[i, k])
         j = top[i, k] - W.o[1]

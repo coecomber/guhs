@@ -113,7 +113,8 @@
     ],
     "axis": "x",
     "angle": 45
-   }
+   },
+   "shade": false
   },
   {
    "from": [

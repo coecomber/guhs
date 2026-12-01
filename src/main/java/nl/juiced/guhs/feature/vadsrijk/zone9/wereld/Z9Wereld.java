@@ -27,12 +27,10 @@ import nl.juiced.guhs.feature.vadsrijk.kern.VadsrijkCommando;
  * from tools/vadsrijk/zone9. The zone gate keeps zone 9 closed until {@code zones open 9}.
  */
 public final class Z9Wereld {
-    /**
-     * The zone's biome ids (without "vadsrijk_"), appended to VadsrijkBiomen.IDS. EMPTY until the wereld slice adds the biome json's
-     * (data/guhs/worldgen/biome/vadsrijk_boek*.json: boek, boek_inkt, boek_vouw, boek_kaft, boek_doorn, boek_legger); then {@link #biome}
-     * answers and the Kleine Zone's placeholder biome is gone here.
-     */
-    public static final List<String> BIOMEN = List.of();
+    /** The zone's biome ids (without "vadsrijk_"), appended to VadsrijkBiomen.IDS; tools/vadsrijk/zone9/biomen9.py writes the json's and names. */
+    public static final List<String> BIOMEN = List.of("boek", "boek_inkt", "boek_vouw", "boek_kaft", "boek_doorn", "boek_legger");
+    /** Half the width of the strip along an ink stream that has the ink's water colour. */
+    private static final double INKT_BREED = 6;
 
     private Z9Wereld() {
     }
@@ -40,6 +38,7 @@ public final class Z9Wereld {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent e) -> gebieden());
         NeoForge.EVENT_BUS.addListener(Z9Wereld::commandos);
+        Z9Wegen.ALLE.forEach((naam, w) -> nl.juiced.guhs.feature.vadsrijk.kern.mob.Spawners.registreerPad("z9:" + naam, w.punten(), w.breedte()));
     }
 
     static void gebieden() {
@@ -49,14 +48,38 @@ public final class Z9Wereld {
         }
     }
 
-    /** The zone-9 biome id at block x/z, or null outside the zone / while its biomes do not exist yet (VadsrijkBiomen asks). */
+    /**
+     * The zone-9 biome id at block x/z, or null outside the zone (VadsrijkBiomen asks). The inkpot and a strip along both ink streams have the
+     * ink's biome (the water there is ink), never the brook in the fold.
+     */
     @Nullable
     public static String biome(int x, int z) {
-        if (BIOMEN.isEmpty()) {
-            return null;
-        }
         Z9WereldPlekken.Gebied g = Z9WereldPlekken.gebied(x + 0.5, z + 0.5);
+        if (g != null && x >= 5952 && inkt(x + 0.5, z + 0.5)) {
+            return "boek_inkt";
+        }
         return g != null && BIOMEN.contains(g.biome()) ? g.biome() : null;
+    }
+
+    private static boolean inkt(double x, double z) {
+        if (x < 5940 || x > 6232 || z < -1200 || z > -1060) {
+            return false;
+        }
+        double dx = x - 6080.5, dz = z + 1107.5;
+        if (dx * dx + dz * dz <= 22 * 22) {
+            return true;
+        }
+        for (int[][] s : Z9Wegen.INKTSTROMEN) {
+            for (int i = 1; i < s.length; i++) {
+                double ax = s[i - 1][0], az = s[i - 1][1], bx = s[i][0] - ax, bz = s[i][1] - az, l = bx * bx + bz * bz;
+                double t = l == 0 ? 0 : Math.clamp(((x - ax) * bx + (z - az) * bz) / l, 0, 1);
+                double ex = x - ax - bx * t, ez = z - az - bz * t;
+                if (ex * ex + ez * ez <= INKT_BREED * INKT_BREED) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> dev(String naam) {

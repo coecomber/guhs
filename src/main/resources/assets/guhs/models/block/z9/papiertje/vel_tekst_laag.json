@@ -37,7 +37,8 @@
       16
      ]
     }
-   }
+   },
+   "shade": false
   },
   {
    "from": [
@@ -78,7 +79,8 @@
     ],
     "axis": "z",
     "angle": 22.5
-   }
+   },
+   "shade": false
   },
   {
    "from": [
@@ -119,7 +121,8 @@
     ],
     "axis": "z",
     "angle": -22.5
-   }
+   },
+   "shade": false
   }
  ]
 }

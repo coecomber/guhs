@@ -74,6 +74,7 @@ def doos(a, b, t, rot=None, alleen=None):
 def blad(a, b, t, rot=None, vol=True):
     """Thin sheet, both sides."""
     e = doos(a, b, t, rot, ("up", "down"))
+    e["shade"] = False                                                    # thin paper is never dark underneath
     if vol:
         for q in e["faces"].values():
             q["uv"] = [0, 0, 16, 16]

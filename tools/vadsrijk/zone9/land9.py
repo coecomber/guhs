@@ -137,19 +137,24 @@ def inktpot(W, P):
     W.omw(cx, cz, y + 5, [3.0] * 8, None)
     W.buis([as_(t) for t in np.linspace(0, 1, 30)], np.linspace(1.7, 1.2, 30), Mix(("smooth_sandstone", 3), ("bone_block[axis=y]", 2), ("white_terracotta", 1), seed=1))
     rng = np.random.RandomState(4)
-    b = W.box(cx - 17, y + 20, cz - 4, cx + 17, y + 74, cz + 4)
+    b = W.box(cx - 16, y + 19, cz - 16, cx + 16, y + 77, cz + 16)
     sl, xx, yy, zz = b
-    t = (yy + .5 - y - 20) / 54.0
-    br = 14.0 * np.sin(np.pi * np.clip(t * .93 + .07, 0, 1)) ** .62
-    u = xx + .5 - cx
-    zl = cz + 1.6 * np.sin(u / 7.0) * (u / 10)                            # the vane curls a little
-    barb = np.mod(yy * 1.0 - np.abs(u) * .62, 6.0)                        # slots between the barbs
-    naad = hash3(np.floor((yy - np.abs(u) * .62) / 6), np.sign(u), 0 * u, 5) < .30
-    m = (np.abs(u) < br) & (np.abs(zz + .5 - zl) < .8) & ~((barb < 1.3) & naad & (np.abs(u) > br * .45)) & (t < 1)
-    W.put(sl, m, lambda a, c, d: np.where(np.mod(c * 1.0 - np.abs(a + .5 - cx) * .62, 6) < 1.0, W.id("light_gray_wool"), np.where(a + .5 > cx, W.id("white_concrete"), W.id("white_wool"))).astype(np.uint16), xx, yy, zz)
+    t = (yy + .5 - y - 19) / 57.0
+    u = ((xx + .5 - cx) + (zz + .5 - cz)) / 1.4142                        # along the vane (north-west to south-east)
+    w = ((xx + .5 - cx) - (zz + .5 - cz)) / 1.4142                        # across it: the broad side looks south-west
+    br = np.where(u > 0, 17.5, 14.5) * np.sin(np.pi * np.clip(t * .90 + .10, 0, 1)) ** .70
+    kr = 1.5 * np.sin(u / 6.0) * np.clip(np.abs(u) / 9, 0, 1.3)            # the vane curls a little
+    lijn = yy - np.abs(u) * .75                                           # the barbs slant upwards
+    spleet = hash3(np.floor(lijn / 7), np.sign(u), 0 * u, 5) < .34
+    m = (np.abs(u) < br + 1.2 * (hash3(np.floor(lijn / 2), np.sign(u), 0 * u, 6) - .5)) & (np.abs(w - kr) < .95) & (t < 1) & ~((np.mod(lijn, 7) < 1.4) & spleet & (np.abs(u) > br * .5))
+    grijs = np.mod(lijn, 5) < 1.1
+    LG, WC, WW, BL = W.id("light_gray_wool"), W.id("white_concrete"), W.id("white_wool"), W.id("light_blue_wool")
+    kl = np.where(grijs, LG, np.where(u > 0, WC, WW))
+    kl = np.where((t < .12) & (hash3(xx, yy, zz, 7) < .5 - t * 3), BL, kl).astype(np.uint16)
+    W.put(sl, m, lambda a, c, d: kl[m], xx, yy, zz)
     W.buis([(cx + 1.0, yt - 2, cz - .9), (cx + .6, yt + 6, cz - .9), (cx - 1.0, yt + 13, cz - .4)], [1.2, .9, .6], "smooth_sandstone")
     cel = H1.klimpad(W, cx, cz, y + 13, yt, 100, 100 - 360 * 4.85, lambda q: 3.6, 2.6, "white_wool", plaat("smooth_quartz"), vrij=4)
-    H1.rand(W, cel, ("white_wool", "birch_fence"), cx=cx, cz=cz, kans=1.0)
+    H1.rand(W, cel, ("white_wool", "pale_oak_fence"), cx=cx, cz=cz, kans=1.0)
     for (a, c, k), h in cel.items():                                      # barbs carry the treads: spokes to the shaft
         g = math.degrees(math.atan2(c + .5 - cz, a + .5 - cx)) % 30
         if g < 9:
@@ -170,7 +175,7 @@ def inktpot(W, P):
         if (q[0], q[1], 4) in cel or (q[0], q[1], 3) in cel and cel[(q[0], q[1], 3)] > yt - 4 or ((hk(q[0] + .5, q[1] + .5) - eind) % 360) < 40:
             continue
         W.zet(q[0], yt - 1, q[1], "white_wool", keep=True)
-        W.zet(q[0], yt, q[1], "birch_fence", keep=True)
+        W.zet(q[0], yt, q[1], "pale_oak_fence", keep=True)
     g = math.radians(eind - 60)
     ank = (math.floor(cx + 4.6 * math.cos(g)), yt, math.floor(cz + 4.6 * math.sin(g)))
     W.anker("z9_inktpot_top", *ank, 180, "the quill: lookout, strip, reading spot 1")

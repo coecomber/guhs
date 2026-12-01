@@ -106,7 +106,8 @@
       16
      ]
     }
-   }
+   },
+   "shade": false
   },
   {
    "from": [
@@ -147,7 +148,8 @@
     ],
     "axis": "y",
     "angle": 45
-   }
+   },
+   "shade": false
   },
   {
    "from": [
@@ -256,7 +258,8 @@
     ],
     "axis": "z",
     "angle": 22.5
-   }
+   },
+   "shade": false
   }
  ]
 }
