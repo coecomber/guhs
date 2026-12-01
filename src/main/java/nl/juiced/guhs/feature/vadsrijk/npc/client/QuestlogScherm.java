@@ -80,7 +80,7 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             boolean z7 = data.toString().contains("z7_");   // Z7-verhaal: zone 7's pages only once a zone-7 quest is in your log (no spoilers while it is closed)
             boolean z8 = data.toString().contains("z8_");   // z8: likewise
             for (String g : gids()) {
-                if (g.startsWith("z7_") && !z7 || g.startsWith("z8_") && !z8) {
+                if (g.startsWith("z7_") && !z7 || g.startsWith("z8_") && (!z8 || !nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Gids.zichtbaar(g, data.toString()))) {   // z8-verhaal VERZOEK
                     continue;
                 }
                 CompoundTag t = new CompoundTag();
