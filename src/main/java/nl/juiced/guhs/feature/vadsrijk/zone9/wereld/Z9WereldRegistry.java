@@ -10,6 +10,7 @@ public final class Z9WereldRegistry {
 
     public static void register(IEventBus modBus) {
         Z9Blokken.register(modBus);
+        Z9Papiertje.register(modBus);
         Z9Wereld.register();
         Z9Stand.register(modBus);
     }

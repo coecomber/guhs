@@ -52,13 +52,13 @@ BEEK = [(5675, -838), (5675, -853), (5728, -900), (5800, -940), (5880, -968), (5
         (5936, -1400), (5941, -1466), (5972, -1506), (6030, -1548), (6088, -1616), (6098, -1640)]
 BRUGGEN = {"z9_brug_1": -1320, "z9_brug_2": -1192, "z9_brug_3": -1082}
 WEGEN = {                                                                # id -> (points, width, {pin index: height})
-    "kantlijn": ([(5577, -833), (5596, -852), (5617, -870), (5660, -893), (5694, -889)], 4, {0: None, -1: 67}),
-    "kantlijn_oost": ([(5736, -885), (5770, -880), (5790, -874), (5812, -868)], 4, {0: 67}),
+    "kantlijn": ([(5577, -833), (5596, -852), (5617, -870), (5660, -893), (5680, -891), (5688, -889.5)], 4, {0: None, -1: 67}),
+    "kantlijn_oost": ([(5743, -884), (5770, -880), (5790, -874), (5812, -868)], 4, {0: 67}),
     "boekweg": ([(5918, -936), (5905, -920), (5862, -900), (5812, -868), (5801, -850), (5796, -834)], 4, {-1: None}),
-    "noordweg": ([(5865, -1664), (5874, -1640), (5882, -1616), (5916, -1566), (5944, -1530), (5950, -1508)], 4, {0: None, -1: 67}),
+    "noordweg": ([(5865, -1664), (5874, -1640), (5882, -1616), (5916, -1566), (5944, -1530), (5950, -1509)], 4, {0: None, -1: 67}),
 }
 # the six ascents: (id, side, coordinate of the top along the side, direction of the way down, colour)
-OPGANGEN = [("w", "west", -1250, 1, "framboos"), ("o", "oost", -1256, 1, "hemelsblauw"), ("nw", "noord", 5672, 1, "boter"), ("no", "noord", 6186, -1, "mint"),
+OPGANGEN = [("w", "west", -1250, 1, "framboos"), ("o", "oost", -1256, 1, "hemelsblauw"), ("nw", "noord", 5672, 1, "boter"), ("no", "noord", 6186, -1, "pistache"),
             ("zw", "zuid", 5668, 1, "lavendel"), ("zo", "zuid", 6188, 1, "perzik")]
 PADDOEL = {                                                              # path -> goal cell (the builder's own entrance)
     "lelijk": (5918, -1174), "guheizer": (6050, -1236), "repel": (6086, -1150), "laars": (6088, -1331), "bigguhs": (5791, -1212), "toren": (5784, -1333),
@@ -69,6 +69,8 @@ TINTEN = ["creme", "creme2", "lila", "roze", "geel", "mint", "perzik", "blauw"]
 NATUUR, ZAND, WEG, GRAS, PAPIER, LETTER, LIJST, KRUL, LINTM, LINTR, PADM, LEER, GOUD, INKT, TAB, DUIM = 0, 2, 3, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
 LETTERS = os.path.join(HIER, "letters9.json")
 STAP = .4999
+NOORDVUUR = (5968, -1453)                                               # campfire at the head of the ribbon
+POTVUUR = (6062, -1102)
 NAUW = (3, 6, 7)
 
 
@@ -231,7 +233,7 @@ def land(log=print):
     hg = np.where(zee, h0, hg + (glads - hg) * m)
     # ---- the ground round the book
     rf = np.maximum(d - PB, av - PH) - KR                                  # > 0: outside the cover
-    vlak = GROND + .8 * vnoise(X, Z, 40, 77) * glad(14, 34, rf)
+    vlak = GROND + .8 * vnoise(X, Z, 40, 77) * glad(16, 34, rf)
     hg = np.where((rf < 70) & ~zee, hg + (vlak - hg) * (1 - glad(0, 70, rf)) * m, hg)
     P.blad = blad = (d < PB) & (av < PH)
     P.kaft = kaft = (rf < 0) & (d > 22) & ~blad
@@ -279,7 +281,10 @@ def land(log=print):
     qp = np.hypot(X - POT[0] - .5, Z - POT[1] - .5)
     P.qpot = qp
     P.poty = int(round(float(np.median(p[qp < 16]))))
-    vast[qp < 19] = P.poty
+    vast[qp < 22.5] = P.poty
+    for (fx, fz) in (NOORDVUUR,):
+        vast[np.hypot(X - fx - .5, Z - fz - .5) < 5.5] = 65
+        P.vrij |= np.hypot(X - fx - .5, Z - fz - .5) < 6
     # dog-ear
     a, c = PB - U, PH - V
     hoek = blad & (a > 0) & (c > 0) & (a + c < OOR)
@@ -316,7 +321,7 @@ def land(log=print):
     hp = np.where(vk, vast, hp)
     P.lo, P.hi = lo, hi
     # ---- behind the box the page ends in a paper cliff with one broad ledge
-    klif = reg & (s < 9) & (U < 0) & (hp > 63 + 7)
+    klif = reg & (s < 6.5) & (U < 0) & (hp > 63 + 7)
     richel = np.round(63 + (hp - 63) * .5)
     hp = np.where(klif, np.minimum(hp, richel), hp)
     # ---- put it together
@@ -629,7 +634,8 @@ def inkt(P):
     vrij = P.blad & (P.letterd > 1.4) & (P.dplek > 3) & np.isin(P.mat, (GRAS, PAPIER)) & ~P.oor & ~P.beekbed
     ruim = vrij & ndimage.minimum_filter(vrij, 3)
     q = P.qpot + 2.2 * vnoise(X, Z, 10, 95) + 1.2 * vnoise(X, Z, 4, 96)
-    plas = (q < 16) & (P.qpot < 17) & ruim
+    hk = np.degrees(np.arctan2(Z - POT[1] - .5, X - POT[0] - .5)) % 360
+    plas = (q < 16) & (P.qpot < 17) & ruim & ~((hk > 158) & (hk < 200))      # (dry ground at the foot of the paper stair)
     y = P.poty - 1
     P.ink[plas] = y
     P.stroom = {}
@@ -749,22 +755,18 @@ def afmaken(P):
     reg = buiten & ~weg_
     P.h = np.where(reg, omlaag(P.h, reg), P.h)
     hf = np.floor(P.h * 2 + 1e-6) / 2
-    natuur = (P.mat == NATUUR) & ~P.boekgrond
+    natuur = np.isin(P.mat, (NATUUR, ZAND))                               # nature keeps whole blocks; everything built is in halves
     top = np.where(natuur | (P.water > 0), np.floor(P.h + .5), np.floor(hf)).astype(int)
     half = ~natuur & ~(P.water > 0) & (hf - np.floor(hf) > .25)
-    # ink and its rims are level
-    nat = P.ink > 0
+    nat = P.ink > 0                                                       # ink and its rims are level
     top = np.where(nat, P.ink + 1, top)
     half &= ~nat
     top = np.where(P.inkrand, np.maximum(top, P.inkh), top)
     half &= ~(P.inkrand & (P.inkh >= top))
     top = np.where(P.rand0, P.h0.astype(int), top)
     half &= ~P.rand0
-    half &= ~((P.mat == NATUUR) | (P.mat == ZAND) & ~P.boekgrond) | P.boekgrond
-    half &= ~(P.mat == ZAND)
     P.top, P.half = top, half
     P.hf = top + .5 * half
-    P.zandvol = P.mat == ZAND
 
 
 def klimcheck(P, log=print):
