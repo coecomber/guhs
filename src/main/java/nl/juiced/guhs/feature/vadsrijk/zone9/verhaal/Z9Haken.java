@@ -1049,8 +1049,27 @@ public final class Z9Haken {
         }
     }
 
+    /** (the quest robot, Questlopen) The wolf only sits there sniffing until somebody clicks him: wakes the ones near by; how many. */
+    static int wekWolf(ServerPlayer p, ServerLevel sl) {
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : sl.getEntities(p, p.getBoundingBox().inflate(32))) {
+            if (BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("guhs:vr_z9_baas_wolf")) {
+                try {
+                    e.getClass().getMethod("maakWakker", ServerPlayer.class).invoke(e, p);
+                    n++;
+                } catch (ReflectiveOperationException ex) {
+                    org.slf4j.LoggerFactory.getLogger("guhs/z9verhaal").warn("the wolf does not wake up", ex);
+                }
+            }
+        }
+        return n;
+    }
+
     /** (the quest robot) What you do on the way to the target spot, not at it. */
     private static void robot(ServerPlayer p) {
+        if (wachtOp(p, "z9:wolf") && bij(p, "z9_wolfveld", 20) && p.level() instanceof ServerLevel sl) {
+            wekWolf(p, sl);
+        }
         if (wachtOp(p, "z9:pakje")) {
             for (int i = 1; i <= 3; i++) {
                 eenmalig(p, "pakje_" + i);
