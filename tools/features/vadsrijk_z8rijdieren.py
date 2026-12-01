@@ -288,8 +288,6 @@ TEKSTEN = {
     Z_ + "glij": "Draaitol!",
     Z_ + "kip": "Tok tok TOK!",
     Z_ + "applaus": "Applaus! Duwtje erbij",
-    Z_ + "hup": "Hup!",
-    Z_ + "landing": "Mooi geland!",
     Z_ + "finish": "Finish! Plek %s, in %s",
     Z_ + "schuim": "PLOF! Recht in het schuimbad.",
     Z_ + "record": "Nieuw eigen record!",
