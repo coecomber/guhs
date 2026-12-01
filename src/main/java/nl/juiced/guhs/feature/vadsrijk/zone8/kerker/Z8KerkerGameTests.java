@@ -281,6 +281,7 @@ public class Z8KerkerGameTests {
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, -6), true);
         Deurwachters d = zet(sl, Z8KerkerRegistry.DEURWACHTERS.get(), c, 79, p);
+        d.zetThuis(c.add(0, 0, -8));   // (they stand 8 blocks south of the middle: in the test's own, ticking chunk)
         d.samenDoor(sl);
         helper.runAfterDelay(Deurwachters.OPGEVEN + 60, () -> {
             helper.assertTrue(!d.aanDeDeur(), "they gave up by themselves");

@@ -93,7 +93,7 @@ public class DraakHeimwee extends Z8Baas {
 
     @Override
     protected double hp(int level) {
-        return 15000 + 480 * level;
+        return 13000 + 410 * level;
     }
 
     @Override
@@ -217,7 +217,9 @@ public class DraakHeimwee extends Z8Baas {
             if (afstand > (p != null ? 1.8 : 0.3)) {
                 Vec3 stap = weg.normalize().scale(Math.min(p != null ? 0.3 : 0.16, afstand));
                 Vec3 v = RoestigeReus.opVloer(sl, new Vec3(nu.x + stap.x, nu.y, nu.z + stap.z));
-                d.zetPlek(new Vec3(v.x, nu.y + Math.max(-0.5, Math.min(0.5, v.y - nu.y)), v.z));
+                Vec3 n = new Vec3(v.x, nu.y + Math.max(-0.5, Math.min(0.5, v.y - nu.y)), v.z);
+                d.zetPlek(n);
+                d.setPos(n.x, n.y, n.z);
                 d.kijk((float) Math.toDegrees(Math.atan2(-stap.x, stap.z)));
             }
             if (d.position().subtract(hek).multiply(1, 0, 1).length() <= 3.5) {

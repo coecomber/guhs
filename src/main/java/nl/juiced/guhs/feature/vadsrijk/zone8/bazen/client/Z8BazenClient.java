@@ -104,6 +104,11 @@ public final class Z8BazenClient {
             state.addGeckolibData(BITS, r.gesmeerdBits() | (h == RoestigeReus.BUIGT || h == RoestigeReus.LIGT || h == RoestigeReus.ZIT ? 1 << 10 : 0));
         }
 
+        @Override
+        protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(RoestigeReus r) {
+            return r.getBoundingBox().inflate(9, 4, 9);   // (his arms, and the length of him when he lies)
+        }
+
         private static final String[] PUNTEN = {"knie_l", "knie_r", "schouder_l", "schouder_r", "nek_l", "nek_r", "nek_achter"};
 
         @Override
@@ -151,6 +156,11 @@ public final class Z8BazenClient {
             withScale(schaal);
             withRenderLayer(new AutoGlowingGeoLayer<T, Void, LivingEntityRenderState>(this));
             this.shadowRadius = 1.2f;
+        }
+
+        @Override
+        protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T b) {
+            return b.getBoundingBox().inflate(4);   // (loose pieces, halberds)
         }
 
         @Override

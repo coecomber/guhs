@@ -169,7 +169,7 @@ public class RoestigeReus extends Z8Baas {
 
     @Override
     protected double hp(int level) {
-        return 16000 + 500 * level;
+        return 14000 + 430 * level;
     }
 
     @Override

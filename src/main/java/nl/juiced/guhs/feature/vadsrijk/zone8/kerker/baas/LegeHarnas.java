@@ -129,7 +129,7 @@ public class LegeHarnas extends Z8KerkerBaas {
 
     @Override
     protected double hp(int level) {
-        return 13500 + 430 * level;
+        return 12000 + 380 * level;
     }
 
     @Override
@@ -540,11 +540,6 @@ public class LegeHarnas extends Z8KerkerBaas {
         if (uiteen() && wakker() && strijders().isEmpty() && !geplofd()) {
             setDeltaMovement(Vec3.ZERO);   // (nobody left: the empty arena resets it)
         }
-    }
-
-    @Override
-    public boolean magIntro(ServerPlayer p) {
-        return super.magIntro(p);
     }
 
     // ---- defeat ------------------------------------------------------------------------------------------------------------------------------

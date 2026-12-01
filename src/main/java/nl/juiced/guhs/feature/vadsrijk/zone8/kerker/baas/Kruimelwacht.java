@@ -76,7 +76,7 @@ public class Kruimelwacht extends Z8KerkerBaas {
 
     @Override
     protected double hp(int level) {
-        return 9000 + 310 * level;
+        return 7800 + 270 * level;
     }
 
     @Override

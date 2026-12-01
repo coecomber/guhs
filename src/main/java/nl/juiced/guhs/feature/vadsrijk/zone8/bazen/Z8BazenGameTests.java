@@ -177,11 +177,11 @@ public class Z8BazenGameTests {
             r.krijgSchade(r.vads() - r.maxVads() * 0.32, p);
             helper.assertTrue(r.fase() == 3, "phase 3: " + r.fase());
         });
-        helper.runAfterDelay(270, () -> {
+        helper.runAfterDelay(290, () -> {
             helper.assertTrue(r.houding() == RoestigeReus.STAAT, "stands again: " + r.houding());
             r.val(sl, p);
         });
-        helper.runAfterDelay(335, () -> {
+        helper.runAfterDelay(355, () -> {
             helper.assertTrue(r.houding() == RoestigeReus.LIGT && r.doelen(Z8BazenRegistry.SMEERPUNT.get()).size() == 2, "he lies: the neck in reach: " + r.houding() + " "
                     + r.doelen(Z8BazenRegistry.SMEERPUNT.get()).size());
             r.krijgSchade(r.maxVads(), p);
@@ -192,7 +192,7 @@ public class Z8BazenGameTests {
             r.krijgSchade(r.maxVads(), p);
             helper.assertTrue(r.geplofd() && r.houding() == RoestigeReus.ZIT && r.doelen.isEmpty(), "cheered up: he sits, everything tidied");
         });
-        helper.runAfterDelay(420, () -> {
+        helper.runAfterDelay(440, () -> {
             helper.assertTrue(!r.isRemoved() && r.isPickable() && r.position().distanceTo(c) < 8, "he stays sitting");
             p.snapTo(r.getX(), r.getY(), r.getZ() + 4);
             p.stopRiding();
@@ -345,7 +345,11 @@ public class Z8BazenGameTests {
         r.maakWakker(p);
         r.krijgSchade(1000, p);
         helper.assertTrue(r.vads() < r.maxVads(), "in a fight");
-        p.snapTo(c.x + 400, c.y, c.z);
+        for (ServerPlayer q : sl.players()) {   // (also the mock players earlier tests left here)
+            if (q.position().distanceTo(c) < 64) {
+                q.snapTo(c.x + 400, c.y, c.z);
+            }
+        }
         List<Z3Doel> kan = r.doelen(Z8BazenRegistry.OLIEKAN.get());
         helper.assertTrue(kan.size() == 4, "cans");
         helper.runAfterDelay(720, () -> {

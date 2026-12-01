@@ -89,7 +89,7 @@ public class Deurwachters extends Z8KerkerBaas {
 
     @Override
     protected double hp(int level) {
-        return 8500 + 300 * level;
+        return 7500 + 265 * level;
     }
 
     @Override
