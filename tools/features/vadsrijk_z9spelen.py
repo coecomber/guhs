@@ -49,6 +49,13 @@ VORM = {
                   + [(2.4, 10.2, 2.4, 4, 13, 4, WIT), (11.9, 10.2, 11.9, 13.5, 14, 13.5, LICHTPAARS), (5.6, 10.2, 8.9, 7.2, 12.4, 10.5, WIT)],
     "naammuur": [(1, 1, 7, 15, 15, 9, EIK)] + [(2 + 4.4 * i, 2 + 4.4 * j, 6.7, 5.4 + 4.4 * i, 5 + 4.4 * j, 7, (PAPIER, GEEL, ROZE)[(i + 2 * j) % 3]) for i in range(3) for j in range(3)]
                 + [(2, 0, 7.4, 3.2, 1, 8.6, EIK), (12.8, 0, 7.4, 14, 1, 8.6, EIK)],
+    "muziek": [(7.4, 0, 7.4, 8.6, 9, 8.6, GOUD), (5, 0, 5, 11, 1, 11, GOUD), (3, 9, 8, 13, 16, 9, HOUT, (-22.5, "x", (8, 9, 8))), (3, 8.6, 6.6, 13, 9.6, 9, HOUT),
+               (3.6, 9.8, 7.6, 7.6, 15, 8, PAPIER, (-22.5, "x", (8, 9, 8))), (8.4, 9.8, 7.6, 12.4, 15, 8, PAPIER, (-22.5, "x", (8, 9, 8))),
+               (4.4, 12, 7.4, 6.8, 12.6, 7.6, ZWART, (-22.5, "x", (8, 9, 8))), (9.2, 13, 7.4, 11.6, 13.6, 7.6, ZWART, (-22.5, "x", (8, 9, 8)))],
+    "boogrek": [(2, 0, 7, 3.4, 14, 9, DONKER), (12.6, 0, 7, 14, 14, 9, DONKER), (2, 12, 7.2, 14, 13.4, 8.8, DONKER), (2, 3, 7.2, 14, 4.4, 8.8, DONKER),
+                (5, 2, 5.8, 5.8, 15, 6.8, HOUT), (5.8, 1.4, 5.8, 7.2, 3, 6.8, HOUT), (5.8, 14, 5.8, 7.2, 15.6, 6.8, HOUT), (7.2, 2.4, 6.2, 7.5, 14.6, 6.4, WIT),
+                (9, 2, 5.8, 9.8, 15, 6.8, HOUT), (9.8, 1.4, 5.8, 11.2, 3, 6.8, HOUT), (9.8, 14, 5.8, 11.2, 15.6, 6.8, HOUT), (11.2, 2.4, 6.2, 11.5, 14.6, 6.4, WIT)],
+    "bord": None,                                             # (zone 8's board model)
     "laarzenkist": [(2, 0, 2, 14, 7, 14, DONKER), (1.6, 6.4, 1.6, 14.4, 7.6, 14.4, HOUT), (3.5, 7, 4, 6, 12, 7, BRUIN), (3.5, 7, 2.6, 6, 9, 4, BRUIN), (8, 7, 7, 10.5, 12, 10, ROOD), (8, 7, 5.4, 10.5, 9, 7, ROOD),
                     (5, 7, 10, 7.5, 11, 13, GROEN), (5, 7, 8.6, 7.5, 9, 10, GROEN)],
 }
@@ -83,6 +90,9 @@ def _doos(d, sleutel):
 def blokken():
     for soort, dozen in VORM.items():
         tex, el = {}, []
+        if dozen is None:
+            _blokstaat("vr_z9_spel_" + soort, "guhs:block/vr_z8_spelbord")
+            continue
         for d in dozen:
             k = next((k for k, v in tex.items() if v == d[6]), None)
             if k is None:
@@ -92,9 +102,13 @@ def blokken():
         tex["particle"] = dozen[0][6]
         naam = "vr_z9_spel_" + soort
         _schrijf(os.path.join(A, "models", "block", "z9", naam + ".json"), {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": tex, "elements": el})
-        m = "guhs:block/z9/" + naam
-        _schrijf(os.path.join(A, "blockstates", naam + ".json"),
-                 {"variants": {"facing=" + f: ({"model": m, "y": y} if y else {"model": m}) for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+        _blokstaat(naam, "guhs:block/z9/" + naam)
+    _schrijf(os.path.join(A, "items", "vr_z9_leenboog.json"), {"model": {"type": "minecraft:model", "model": "guhs:item/vr_z8_leenboog"}})
+
+
+def _blokstaat(naam, m):
+    _schrijf(os.path.join(A, "blockstates", naam + ".json"),
+             {"variants": {"facing=" + f: ({"model": m, "y": y} if y else {"model": m}) for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
 
 
 def texturen():
@@ -124,7 +138,7 @@ def _direct():
         p = os.path.join(A, "lang", taal + ".json")
         with open(p, encoding="utf-8") as f:
             data = json.load(f)
-        for k in [k for k in data if k.startswith("vadsrijk.z9spelen.")]:
+        for k in [k for k in data if k.startswith("vadsrijk.z9spelen.") and k not in t]:
             del data[k]
         data.update(t)
         with open(p, "w", encoding="utf-8", newline="\n") as f:

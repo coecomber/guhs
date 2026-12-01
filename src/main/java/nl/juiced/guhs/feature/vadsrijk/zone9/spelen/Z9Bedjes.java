@@ -169,6 +169,7 @@ public final class Z9Bedjes {
             HUP.remove(p.getUUID());
             int duur = nu - h[1];
             Z9Dag.gespeeld(p, "bedjes");
+            nl.juiced.guhs.feature.vadsrijk.zone9.spelen.potje.Borden.zet(p, "bedjes", duur);
             boolean best = Z9Dag.record(p, "bedjes", duur, true);
             Z9Taak.zeg(p, best ? "bedjes.best" : "bedjes.klaar", Z9Taak.tijd(duur), Z9Taak.tijd(Z9Dag.best(p, "bedjes")));
             Z9Taak.geluid(p, SoundEvents.PLAYER_LEVELUP, 0.6f, 1.4f);

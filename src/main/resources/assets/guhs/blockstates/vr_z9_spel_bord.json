@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vr_z8_spelbord"
+    },
+    "facing=east": {
+      "model": "guhs:block/vr_z8_spelbord",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vr_z8_spelbord",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vr_z8_spelbord",
+      "y": 270
+    }
+  }
+}

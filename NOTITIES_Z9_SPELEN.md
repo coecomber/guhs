@@ -17,5 +17,9 @@ Alles in `zone9/spelen/**`, TF `vadsrijk_z9spelen.py` + `_tekst.py`, `TV/zone9/{
 - spullen9: leenkleren en zwanenvleugels via actie `z9_leen` (als die er is), anders een bestaande look.
 - figuren9: springbedden, skippybal en schaakstukken tekent spelen zelf; losse decorballen blijven van figuren.
 
-## Deel B (na merge 120-z8-spelen)
-dansvloer (12 tegels, `RitmeSpel`), koor (8 klanktegels, meld `z9:koor`), spinnen (6 tegels, `z9:spin`), appelschieten (`z9:appelschot`, `BoogPotje`/`LeenItem`), dansen bij het vuur op de maat, borden (`SpelBord`) voor niesbaan / linksom / bedjes / klim, en die vier als `SpelSoort` met sterren als dat gewenst is. Nooit `zone8/spelen/kern` wijzigen.
+## Deel B (pakket `potje`, op zone8/spelen/kern, niets gekopieerd of gewijzigd)
+- `Z9Potje` (op `Potje`, gestart met `Z8SpelKern.nieuw`, niet geregistreerd: de toernooilijst kent ze niet). Eindigt met een eigen uitslag en daarna `Z8SpelKern.stop(p, KLAAR)`, dus geen lintjes, beker of Uilke.
+- `Ritme9` (op `RitmeSpel`): koor (`z9:koor`, Alle eendjes), dansvloer, spinnewiel (`z9:spin`), vuurdans. Regel: sta op de tegel die oplicht als de tel valt; een verkeerde tegel kost niets.
+- `Appels` (op `LeenItem`, `SpelProp`, `Schoten`): zes pijlen, eerst Tukjes appel (`z9:appelschot`).
+- `Borden`: niesbaan, linksom, bedjes, klim op `Z8SpelData` / `SpelBord.open` onder eigen ids `z9_*`.
+- Blokken erbij: `vr_z9_spel_muziek` (4x), `_boogrek`, `_bord` (4x, model van zone 8); item `vr_z9_leenboog`. Spelnamen staan onder `vadsrijk.z8spelen.spel.z9_*` (de kern leest daar).
