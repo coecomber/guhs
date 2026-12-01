@@ -125,6 +125,7 @@ def vul(W, P):
     for n in range(1, len(TABK)):
         opp = np.where((mt == P9.TAB) & (P.tab == n), W.id(TABK[n]), opp)
     opp = np.where(P.inkrand & np.isin(mt, (P9.GRAS, P9.PAPIER)), pid, opp)
+    opp = np.where(half & np.isin(mt, (P9.GRAS, P9.PAPIER, P9.LETTER, P9.DUIM)), pid, opp)      # under a slab: paper (a letter column has ONE letter block)
     opp = opp.astype(np.uint16)
     onder = onder.astype(np.uint16)
     boek = P.blad | P.kaft

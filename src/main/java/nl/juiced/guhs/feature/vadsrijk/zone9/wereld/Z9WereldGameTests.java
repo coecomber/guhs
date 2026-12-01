@@ -44,7 +44,11 @@ public class Z9WereldGameTests {
         int tx = Math.floorDiv(plek.getX(), 64), tz = Math.floorDiv(plek.getZ(), 64);
         int lcx = Math.floorMod(plek.getX(), 64) / 16, lcz = Math.floorMod(plek.getZ(), 64) / 16;
         StructureTemplate t = KaartFeature.tegel(sl, tx, tz).orElseThrow();
-        sl.getChunk(cx, cz);
+        for (int a = -1; a <= 1; a++) {             // (a carved pumpkin looks round itself when it is placed)
+            for (int b = -1; b <= 1; b++) {
+                sl.getChunk(cx + a, cz + b);
+            }
+        }
         int x0 = cx * 16, z0 = cz * 16;
         StructurePlaceSettings s = new StructurePlaceSettings().setBoundingBox(new BoundingBox(x0, sl.getMinY(), z0, x0 + 15, sl.getMaxY(), z0 + 15)).setIgnoreEntities(true).setKnownShape(true);
         BlockPos hoek = new BlockPos(x0 - lcx * 16, 0, z0 - lcz * 16);
@@ -123,7 +127,7 @@ public class Z9WereldGameTests {
             BlockPos h = geplaatst.get(sleutel);
             if (h == null) {
                 h = zet(sl, p, cx, 21040);
-                cx += 2;
+                cx += 3;
                 geplaatst.put(sleutel, h);
             }
             BlockPos q = h.offset(Math.floorMod(p.getX(), 16), p.getY(), Math.floorMod(p.getZ(), 16));
