@@ -1,0 +1,156 @@
+{
+ "ridderpaard": [
+  {
+   "bone": "wapen_r",
+   "vlak": "east",
+   "uv": [
+    0.0,
+    0.0
+   ],
+   "uv_size": [
+    13.0,
+    13.0
+   ],
+   "textuur": [
+    160,
+    200
+   ]
+  },
+  {
+   "bone": "wapen_l",
+   "vlak": "west",
+   "uv": [
+    13.0,
+    0.0
+   ],
+   "uv_size": [
+    13.0,
+    13.0
+   ],
+   "textuur": [
+    160,
+    200
+   ]
+  }
+ ],
+ "ridderpaard_dikke_pony": [
+  {
+   "bone": "wapen_r",
+   "vlak": "east",
+   "uv": [
+    0.0,
+    0.0
+   ],
+   "uv_size": [
+    9.5,
+    9.5
+   ],
+   "textuur": [
+    160,
+    208
+   ]
+  },
+  {
+   "bone": "wapen_l",
+   "vlak": "west",
+   "uv": [
+    9.5,
+    0.0
+   ],
+   "uv_size": [
+    9.5,
+    9.5
+   ],
+   "textuur": [
+    160,
+    208
+   ]
+  }
+ ],
+ "zeepkist": [
+  {
+   "bone": "wapen_vlag_l",
+   "vlak": "west",
+   "uv": [
+    0.0,
+    0.0
+   ],
+   "uv_size": [
+    10.0,
+    10.0
+   ],
+   "textuur": [
+    160,
+    96
+   ]
+  },
+  {
+   "bone": "wapen_vlag_r",
+   "vlak": "east",
+   "uv": [
+    10.0,
+    0.0
+   ],
+   "uv_size": [
+    10.0,
+    10.0
+   ],
+   "textuur": [
+    160,
+    96
+   ]
+  }
+ ],
+ "zeepkist_badkuip": [
+  {
+   "bone": "wapen_vlag_l",
+   "vlak": "west",
+   "uv": [
+    0.0,
+    0.0
+   ],
+   "uv_size": [
+    10.0,
+    10.0
+   ],
+   "textuur": [
+    160,
+    112
+   ]
+  },
+  {
+   "bone": "wapen_vlag_r",
+   "vlak": "east",
+   "uv": [
+    10.0,
+    0.0
+   ],
+   "uv_size": [
+    10.0,
+    10.0
+   ],
+   "textuur": [
+    160,
+    112
+   ]
+  }
+ ],
+ "steekschild": [
+  {
+   "bone": "wapen_schild",
+   "vlak": "north",
+   "uv": [
+    0.0,
+    0.0
+   ],
+   "uv_size": [
+    8.0,
+    8.0
+   ],
+   "textuur": [
+    64,
+    20
+   ]
+  }
+ ]
+}
