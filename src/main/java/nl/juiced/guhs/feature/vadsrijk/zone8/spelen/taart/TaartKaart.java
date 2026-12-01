@@ -15,10 +15,12 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class TaartKaart {
     /** Ring radius and height per floor: the dish, layer 1, layer 2, the top. */
-    public static final double[] RING = {21.3, 15.4, 10.4, 4.9};
+    public static final double[] RING = {21.3, 15.15, 10.15, 4.9};
     public static final double[] HOOGTE = {0, 5, 9, 13};
     /** The layers' own radius (the edge you fall off). */
     public static final double[] RAND = {17, 11.9, 6.8};
+    /** How far up a staircase they go before they step onto the layer. */
+    private static final double OP = 0.97;
     private static final int[] PUNTEN = {6, 10, 8, 4};
     private static final double[] FASE = {.3, .25, .2, .75};
     public static final double SCHOTEL_MIN = 19.8, SCHOTEL_MAX = 24.5;
@@ -99,9 +101,9 @@ public final class TaartKaart {
             ring.add(new ArrayList<>(eigen));
         }
         for (Trap t : TRAPPEN) {
-            int voet = punt(t.r, t.a0, t.y0, t.laag, true), top = punt(t.r, t.a0 + t.boog, t.y1, t.laag + 1, true);
-            kant(voet, top, t.boog);
-            int rv = punt(RING[t.laag], t.a0, t.y0, t.laag, false), rt = punt(RING[t.laag + 1], t.a0 + t.boog, t.y1, t.laag + 1, false);
+            int voet = punt(t.r, t.a0, t.y0, t.laag, true), top = punt(t.r, t.a0 + t.boog * OP, t.y1 - 0.5, t.laag + 1, true);
+            kant(voet, top, t.boog * OP);
+            int rv = punt(RING[t.laag], t.a0, t.y0, t.laag, false), rt = punt(RING[t.laag + 1], t.a0 + t.boog * OP, t.y1, t.laag + 1, false);
             ring.get(t.laag).add(rv);
             ring.get(t.laag + 1).add(rt);
             kant(rv, voet, 0);
@@ -156,7 +158,8 @@ public final class TaartKaart {
         Punt p = PUNT.get(k.van), q = PUNT.get(k.naar);
         double a = p.a + k.da * f, r = p.r + (q.r - p.r) * f, y = p.y + (q.y - p.y) * f;
         if (p.trap && q.trap) {
-            y = Math.ceil(y * 2 - 1e-6) / 2;   // (half steps)
+            double laag = Math.min(p.y, q.y), hoog = Math.max(p.y, q.y) + 0.5, deel = p.y < q.y ? f : 1 - f;
+            y = Math.floor((laag + (hoog - laag) * deel * OP) * 2 + 1e-6) / 2;   // (half steps, exactly as the stairs are built)
         }
         return midden.add(r * Math.cos(a), y, r * Math.sin(a));
     }

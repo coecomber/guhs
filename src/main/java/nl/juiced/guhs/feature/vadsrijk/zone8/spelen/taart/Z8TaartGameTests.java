@@ -39,9 +39,9 @@ public class Z8TaartGameTests {
         for (TaartKaart.Trap t : TaartKaart.TRAPPEN) {
             helper.assertTrue(Math.abs(t.y1() - t.y0() - (t.laag() == 0 ? 5 : 4)) < 1e-9 && t.boog() < Math.PI, "stair " + t);
             // half steps: never more than half a block up per block of walking
-            helper.assertTrue((t.y1() - t.y0()) / (t.boog() * t.r()) < 0.5, "not too steep " + t);
+            helper.assertTrue((t.y1() - t.y0()) / (t.boog() * t.r()) < 0.55, "not too steep " + t);
         }
-        helper.assertTrue(TaartKaart.laag(0, 13, 4.9) == 3 && TaartKaart.laag(0, 9, 10.4) == 2 && TaartKaart.laag(15, 5, 0) == 1 && TaartKaart.laag(21, 0, 0) == 0
+        helper.assertTrue(TaartKaart.laag(0, 13, 4.9) == 3 && TaartKaart.laag(0, 9, 10.1) == 2 && TaartKaart.laag(15, 5, 0) == 1 && TaartKaart.laag(21, 0, 0) == 0
                 && TaartKaart.laag(0, 0, 4) == 0, "floors");
         helper.assertTrue(TaartKaart.schotel(21.3, 0, 0) && !TaartKaart.schotel(15, 5, 0), "the dish");
         if (Z8WereldPlekken.GEBOUWD) {

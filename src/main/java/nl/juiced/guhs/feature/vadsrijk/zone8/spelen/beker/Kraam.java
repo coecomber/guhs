@@ -23,6 +23,8 @@ import nl.juiced.guhs.feature.vadsrijk.kleding.Cosmetica;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Garderobe;
 import nl.juiced.guhs.feature.vadsrijk.kleding.Kledingkast;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
+import nl.juiced.guhs.feature.vadsrijk.rijdier.Aankleden;
+import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.Z8SpelenRegistry;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Lintjes;
 import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Potje;
@@ -66,6 +68,9 @@ public final class Kraam {
         Cosmetica.registreer(new Cosmetica.Ding(SPOOR, Cosmetica.Soort.SPOOR, "geheim:z8_lintjes", null, 0, Garderobe.VERBORGEN));
         cosmetisch("plof_slagroom", 40, PLOF);
         cosmetisch("spoor_lintjes", 60, SPOOR);
+        vacht("vacht_moorkop", 80, "vacht:ridderpaard:moorkop");   // (slice rijden's coats; not there = not for sale)
+        vacht("vacht_goudvos", 80, "vacht:ridderpaard:goudvos");
+        vacht("vacht_zuurstok", 60, "vacht:zeepkist:zuurstok");
         for (int i = 0; i < Z8SpelenRegistry.DECO.size(); i++) {
             var blok = Z8SpelenRegistry.DECO.get(i);
             voegToe(new Waar(blok.getId().getPath().replace("vr_z8_deco_", "deco_"), Z8SpelenRegistry.DECO_PRIJS[i], null, p -> {
@@ -80,6 +85,13 @@ public final class Kraam {
 
     private static void cosmetisch(String id, int prijs, String ding) {
         voegToe(new Waar(id, prijs, p -> Kledingkast.heeft(p, ding), p -> Kledingkast.ontgrendel(p, ding, true)));
+    }
+
+    private static void vacht(String id, int prijs, String sleutel) {
+        voegToe(new Waar(id, prijs, p -> {
+            var v = Uiterlijk.vanSleutel(sleutel);
+            return v == null || Aankleden.heeft(p, v);
+        }, p -> Aankleden.geef(p, sleutel)));
     }
 
     /** What this player can still buy. */

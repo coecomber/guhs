@@ -109,6 +109,8 @@ T = {
     "kraam.plof_slagroom": "Slagroomplof: wezens ploffen in slagroom (40 lintjes)", "kraam.spoor_lintjes": "Lintjesspoor achter je pootjes (60 lintjes)",
     "kraam.deco_beker": "Kleine Knabbelbeker voor thuis (50 lintjes)", "kraam.deco_schijf": "Schietschijf voor thuis (25 lintjes)",
     "kraam.deco_taart": "Taart van de Kers voor thuis (25 lintjes)", "kraam.deco_valk": "Houten Duikje voor thuis (35 lintjes)",
+    "kraam.vacht_moorkop": "Vacht Moorkop voor je Ridderpaard (80 lintjes)", "kraam.vacht_goudvos": "Vacht Goudvos voor je Ridderpaard (80 lintjes)",
+    "kraam.vacht_zuurstok": "Zuurstokverf voor je Zeepkist (60 lintjes)",
     "kraam.tekort": "Dat kost %s lintjes. Jij hebt er %s. Speel nog een potje, schat.", "kraam.post": "Madam Lint doet er een strik om en geeft het mee aan de post naar huis.",
     # ---- the Verkenningsboek ------------------------------------------------------------------------------------------------------------
     "boek.cat": "Het Toernooi", "boek.cat_later": "Het Toernooi: meesters",

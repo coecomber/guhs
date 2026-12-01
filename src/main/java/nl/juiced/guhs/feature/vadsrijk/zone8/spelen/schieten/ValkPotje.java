@@ -27,7 +27,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern;
  * flies his own falcon among the same balloons; who is first has it.
  */
 public class ValkPotje extends Potje {
-    public static final int DUUR = 60 * 20, RIJTJE = 5, RIJTJE_BONUS = 3, RIJTJE_TIJD = 70;
+    public static final int DUUR = 60 * 20, RIJTJE = 5, RIJTJE_BONUS = 3, RIJTJE_TIJD = 50;
 
     static final class Valk {
         ValkVlucht vlucht = new ValkVlucht(Vec3.ZERO);

@@ -43,6 +43,9 @@ public final class ThuisWaren {
                 return true;
             }
         }
+        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).toString().equals("guhs:vr_z8_oliekannetje")) {   // z8-spelen: the Reus's oil can (slice bazen)
+            return true;
+        }
         if (i == ModBlocks.GUH_STOEL.get().asItem() || i == ModBlocks.GUH_TAFEL.get().asItem() || i == ModBlocks.GUH_BANK.get().asItem()) {
             return true;
         }

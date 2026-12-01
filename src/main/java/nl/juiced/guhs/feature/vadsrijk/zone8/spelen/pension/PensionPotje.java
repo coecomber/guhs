@@ -350,6 +350,14 @@ public class PensionPotje extends Potje {
         }
     }
 
+    /** (tests) clicks the dull spot of now. */
+    void vlekVoorTest(Deelnemer d, ServerPlayer p) {
+        if (vlek != null) {
+            d.invoer = true;
+            klikDing(d, p, vlek);
+        }
+    }
+
     // ---- burping (rhythm) ----------------------------------------------------------------------------------------------------------
 
     private void boertje(ServerPlayer p) {

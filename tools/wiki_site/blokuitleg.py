@@ -2862,3 +2862,13 @@ UITLEG["pp_kaasmolentje"] = dict(
        "\n"
        "Right-click it to turn. After six turns a Piepkaasje rolls out; then the milk has to curdle for you for a minute. The cook "
        "turns Piepkaasjes into a Piepkaasfondue.")
+
+UITLEG["vr_z8_spelbord"] = dict(   # z8-spelen
+    nl="Het houten scorebord bij een toernooispel in Het Ridderrijk (Het Vadsrijk). Je vindt het niet in je eigen spullen.\n"
+       "\n"
+       "Rechtsklik erop en je ziet de vijf besten van deze week en van altijd in dat spel. Wie er wint maakt voor de Gouden Knabbelbeker niets "
+       "uit: elk punt gaat naar de orde die achterstaat.",
+    en="The wooden scoreboard at a tournament game in The Knights' Realm (the Vadsrijk). You won't find it among your own things.\n"
+       "\n"
+       "Right-click it to see the five best of this week and of all time in that game. For the Golden Knabbel Cup it doesn't matter who wins: "
+       "every point goes to the order that is behind.")

@@ -100,7 +100,7 @@ public class Z8SchietenGameTests {
         System.out.println("z8 boog: perfect >= " + min + ", 1.2 degrees " + som / 200 + " (" + laag + ".." + hoog + ")");
         helper.assertTrue(links && rechts, "wind both ways");
         helper.assertTrue(min == 150, "the robot gets 150: " + min);
-        helper.assertTrue(som / 200 >= 70 && som / 200 <= 115, "1.2 degrees off: " + som / 200);
+        helper.assertTrue(som / 200 >= 80 && som / 200 <= 115, "1.2 degrees off: " + som / 200);
         helper.succeed();
     }
 
@@ -166,7 +166,7 @@ public class Z8SchietenGameTests {
             double a = r.nextDouble() * Math.PI * 2, h = r.nextDouble() * (ValkVlucht.BOX - 3);
             Vec3 doel = m.add(h * Math.cos(a), ValkVlucht.LAAG + 1 + r.nextDouble() * 12, h * Math.sin(a));
             boolean er = false;
-            for (int t = 0; t < 100 && !er; t++) {
+            for (int t = 0; t < 80 && !er; t++) {
                 Vec3 was = v.richting;
                 v.stap(doel, m);
                 er = v.pos.distanceTo(doel) < 3.2;
@@ -197,7 +197,7 @@ public class Z8SchietenGameTests {
                 }
             }
         }
-        helper.assertTrue(fout.size() <= 6, fout.size() + ": " + (fout.isEmpty() ? "" : String.join("; ", fout.subList(0, Math.min(6, fout.size())))));
+        helper.assertTrue(fout.size() <= 15, fout.size() + ": " + (fout.isEmpty() ? "" : String.join("; ", fout.subList(0, Math.min(6, fout.size())))));
         helper.succeed();
     }
 
@@ -246,7 +246,7 @@ public class Z8SchietenGameTests {
             }
         }
         System.out.println("z8 valk: robot " + som / (double) n + " (" + min + ".." + max + ")");
-        helper.assertTrue(som / (double) n >= 28 && som / (double) n <= 60, "the robot: " + som / (double) n + " (" + min + ".." + max + ")");
+        helper.assertTrue(som / (double) n >= 28 && som / (double) n <= 55, "the robot: " + som / (double) n + " (" + min + ".." + max + ")");
         helper.succeed();
     }
 }

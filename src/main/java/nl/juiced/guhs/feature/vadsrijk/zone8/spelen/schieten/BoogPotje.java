@@ -93,7 +93,7 @@ public class BoogPotje extends Potje {
             return;
         }
         String m = model(Schijf.doel(b.pijl).vorm());
-        b.schijf = maak(SpelProp.nieuw(level, b.plek, 180, "vr_z8_spel_" + m, "textures/vadsrijk/z8spelen/" + m + ".png", "", 1f));
+        b.schijf = maak(SpelProp.nieuw(level, b.plek, 0, "vr_z8_spel_" + m, "textures/vadsrijk/z8spelen/" + m + ".png", "", 1f));
         volg(b);
     }
 
