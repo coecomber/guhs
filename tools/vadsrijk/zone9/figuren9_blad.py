@@ -20,6 +20,36 @@ import b_npc as B                                             # noqa: E402
 import toon as T                                              # noqa: E402
 import mountkit as K                                          # noqa: E402
 
+
+
+def _rotm(rot):
+    """GeckoLib's own order (Z * Y * X): what the game draws."""
+    rx, ry, rz = (K.math.radians(v) for v in rot)
+    return K._rz(rz) @ K._ry(-ry) @ K._rx(-rx)
+
+
+def _mats(m, pose=None):
+    """Bones as GeckoLib: rest turn, then the animation's turn on top of it (not the sum of the angles)."""
+    pose = pose or {}
+    bones = {b["name"]: b for b in m["g"]["bones"]}
+    W = {}
+
+    def get(n):
+        if n not in W:
+            b = bones[n]
+            P = get(b["parent"]) if b.get("parent") else K.np.eye(4)
+            pv = K.np.array([-b["pivot"][0], b["pivot"][1], b["pivot"][2]])
+            p = pose.get(n, {})
+            pos = p.get("pos", [0, 0, 0])
+            W[n] = P @ K.T((-pos[0], pos[1], pos[2])) @ K.T(pv) @ K.M4(_rotm(b.get("rotation", [0, 0, 0]))) @ K.M4(_rotm(p.get("rot", [0, 0, 0]))) @ K.T(-pv)
+        return W[n]
+    for n in bones:
+        get(n)
+    return W
+
+
+K.rotm = _rotm
+K.bone_mats = _mats
 UIT = os.path.join(WERK, "guhs_vw_tools", "z9_figuren_beelden")
 T.KLAD = os.path.join(UIT, "klad")
 os.makedirs(T.KLAD, exist_ok=True)
@@ -102,8 +132,57 @@ BLADEN = {
     "beweging_1": ("idle op 2,8 s (1)", G1 + G2, dict(t=2.8)), "beweging_2": ("idle op 2,8 s (2)", G3 + G4, dict(t=2.8)), "beweging_3": ("idle op 2,0 s (3)", G5, dict(t=2.0)),
     "blij": ("blij op 0,3 s", G1 + G3, dict(anim="blij", t=.3)), "praat": ("praat op 0,9 s", G2 + G5, dict(anim="praat", t=.9)),
 }
+DINGEN = ["paard", "pannenkoek", "ontbijttoren", "gooikussen", "klokwijzers", "muiltje", "muis", "bedje_nat", "bedje_plons", "bedje_drup", "bedje_handdoek", "gouden_bal", "emmer",
+          "schepnet", "eierbed", "eierbed_klein", "spiegelzwaan", "windvaan", "eendje", "hanger", "theekop", "stoel", "sleutel", "reuzenguh", "schaak_pion_wit", "schaak_toren_wit",
+          "schaak_paard_wit", "schaak_loper_wit", "schaak_dame_wit", "schaak_koning_wit", "schaak_pion_zwart", "schaak_paard_zwart", "schaak_koning_zwart", "laars_bruin",
+          "laars_rood", "laars_groen", "kasteelmuur", "groot_wiel", "haarsliert", "vlecht"]
+PAK = ["pak_keizerlijk", "pak_kwakkend", "pak_zwierig", "pak_eerlijk", "pak_belegen", "pak_geleerd", "pak_kikkerlijk"]
+
+
+def ding(n):
+    naam = "vr_z9_ding_" + n
+    m = K.laad(os.path.join(E, "geckolib", "models", "block", naam + ".geo.json"), os.path.join(E, "textures", "entity", naam + ".png"))
+    for b in m["g"]["bones"]:
+        for c in b.get("cubes", []):
+            if isinstance(c["uv"], list):                      # (the double: box uv)
+                u, v = c["uv"]
+                x, y, z = c["size"]
+                c["uv"] = {"north": {"uv": [u + z, v + z], "uv_size": [x, y]}, "east": {"uv": [u, v + z], "uv_size": [z, y]}, "west": {"uv": [u + z + x, v + z], "uv_size": [z, y]},
+                           "south": {"uv": [u + z + x + z, v + z], "uv_size": [x, y]}, "up": {"uv": [u + z, v], "uv_size": [x, z]}, "down": {"uv": [u + z + x, v], "uv_size": [x, z]}}
+                if "smal" in b["name"] or "inflate" in c:
+                    c["uv"] = {}
+    return m
+
+
+def dingblad():
+    from PIL import Image, ImageDraw
+    kol, kw, kh = 8, 230, 260
+    lijst = [(n, [(ding(n), 0, 0, 180, 1.0)]) for n in DINGEN] + [(n, [(ding("dubbel"), 0, 0, 180, .9375), (ding(n), 0, 0, 180, .9375, None, .9375)]) for n in PAK]
+    r = (len(lijst) + kol - 1) // kol
+    b = Image.new("RGB", (kol * kw + 20, r * kh + 70), (252, 247, 240))
+    d = ImageDraw.Draw(b)
+    d.text((16, 12), "Zone 9: losse modellen (echte bestanden)", font=T.font(34), fill=(96, 52, 70))
+    for i, (n, spul) in enumerate(lijst):
+        P = T.np.vstack([e[0] for e in K.quads(spul[0][0], K.base_mat((0, 0, 0), 0, 1))])
+        groot = float((P.max(0) - P.min(0)).max())
+        mid = -float(P[:, 1].min()) if P[:, 1].min() < -.2 else 0
+        spul = [tuple(list(s[:5]) + [None, (s[6] if len(s) > 6 else 0) + mid]) for s in spul]
+        im = B.kaart("d_" + n, spul, (max(1, min(6, int(groot)) + 1),) * 2, "gras", sc=min(150, 260 / max(groot, 1.2)), yaw=24, pitch=20 if n not in ("vlecht",) else 8)
+        x, y = 10 + i % kol * kw, 64 + i // kol * kh
+        s = min((kw - 20) / im.width, (kh - 40) / im.height)
+        im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+        d.rounded_rectangle((x + 4, y + 2, x + kw - 4, y + kh - 6), 12, fill=(255, 255, 255), outline=(228, 196, 150), width=2)
+        b.paste(im, (int(x + kw / 2 - im.width / 2), y + kh - 12 - im.height), im)
+        d.text((x + kw / 2, y + 15), n, font=T.font(14), fill=(140, 56, 78), anchor="mm")
+    p = os.path.join(UIT, "losse_modellen.png")
+    b.save(p)
+    print(p, b.size, flush=True)
+
+
 if __name__ == "__main__":
     kies = [a for a in sys.argv[1:] if a != "snel"]
     for n, (ti, ids, kw) in BLADEN.items():
         if not kies or n in kies:
             blad(n, ti, ids, **kw)
+    if not kies or "dingen" in kies:
+        dingblad()
