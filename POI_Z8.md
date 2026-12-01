@@ -213,8 +213,20 @@
 | `z8_katrol_1` | 4865, 66, -52 | bij de katrol van terras 1 |
 | `z8_katrol_2` | 4844, 80, -64 | bij de katrol van terras 2 |
 | `z8_katrol_3` | 4797, 92, -44 | bij de katrol van terras 3 |
+| `z8_kerker_deur_a_achter` | 5285, 49, -297 |  |
+| `z8_kerker_deur_a_voor` | 5285, 49, -302 |  |
+| `z8_kerker_deur_b_achter` | 5300, 40, -257 |  |
+| `z8_kerker_deur_b_voor` | 5295, 40, -257 |  |
 | `z8_kerker_ingang` | 5330, 68, -292 |  |
+| `z8_kerker_lift` | 5330, 30, -320 |  |
+| `z8_kerker_luik_lift` | 5336, 60, -315 |  |
+| `z8_kerker_poort_achter` | 5323, 60, -312 |  |
+| `z8_kerker_poort_voor` | 5328, 60, -312 |  |
 | `z8_kerker_schacht` | 5331, 60, -303 |  |
+| `z8_kerker_tafel` | 5330, 30, -290 |  |
+| `z8_kerker_wachtrij` | 5330, 30, -266 |  |
+| `z8_kerker_zaal_a` | 5296, 49, -312 |  |
+| `z8_kerker_zaal_b` | 5285, 40, -268 |  |
 | `z8_ketting_plek` | 4799, 92, 36 | Brugmeester Ketting, aan de westkant van de brug |
 | `z8_kettingbrug` | 4850, 84, 34 | midden van de kettingbrug |
 | `z8_keuken` | 4854, 80, -74 | burchtkeuken op het middelste terras |
@@ -336,7 +348,7 @@
 | `z8_rij_van_eer` | 5180, 64, -379 |  |
 | `z8_rijm` | 5579, 70, -674 | schrijftafel (z8:rijm): sta voor de lessenaar |
 | `z8_riviermond` | 5390, 63, -66 | mouth of the Zijdebeek |
-| `z8_ronde_tafel` | 5330, 30, -300 | the Round Table (kerker owns it) |
+| `z8_ronde_tafel` | 5330, 30, -292 |  |
 | `z8_satijn` | 5535, 68, -629 | Hofdame Satijn, begin van de brug bij de poort |
 | `z8_schat_tribune` | 5070, 64, -306 |  |
 | `z8_schatkist` | 5158, 68, -250 |  |

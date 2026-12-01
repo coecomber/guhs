@@ -1565,6 +1565,42 @@
 0,
 "bij de katrol van terras 3"
 ],
+"z8_kerker_deur_a_achter": [
+[
+5285,
+49,
+-297
+],
+0,
+""
+],
+"z8_kerker_deur_a_voor": [
+[
+5285,
+49,
+-302
+],
+0,
+""
+],
+"z8_kerker_deur_b_achter": [
+[
+5300,
+40,
+-257
+],
+0,
+""
+],
+"z8_kerker_deur_b_voor": [
+[
+5295,
+40,
+-257
+],
+0,
+""
+],
 "z8_kerker_ingang": [
 [
 5330,
@@ -1574,11 +1610,83 @@
 0,
 ""
 ],
+"z8_kerker_lift": [
+[
+5330,
+30,
+-320
+],
+0,
+""
+],
+"z8_kerker_luik_lift": [
+[
+5336,
+60,
+-315
+],
+0,
+""
+],
+"z8_kerker_poort_achter": [
+[
+5323,
+60,
+-312
+],
+0,
+""
+],
+"z8_kerker_poort_voor": [
+[
+5328,
+60,
+-312
+],
+0,
+""
+],
 "z8_kerker_schacht": [
 [
 5331,
 60,
 -303
+],
+0,
+""
+],
+"z8_kerker_tafel": [
+[
+5330,
+30,
+-290
+],
+0,
+""
+],
+"z8_kerker_wachtrij": [
+[
+5330,
+30,
+-266
+],
+0,
+""
+],
+"z8_kerker_zaal_a": [
+[
+5296,
+49,
+-312
+],
+0,
+""
+],
+"z8_kerker_zaal_b": [
+[
+5285,
+40,
+-268
 ],
 0,
 ""
@@ -2536,6 +2644,15 @@
 ],
 196,
 "schrijftafel (z8:rijm): sta voor de lessenaar"
+],
+"z8_ronde_tafel": [
+[
+5330,
+30,
+-292
+],
+0,
+""
 ],
 "z8_satijn": [
 [
