@@ -30,6 +30,9 @@ public final class ThuisWaren {
             return false;
         }
         Item i = s.getItem();
+        if (nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.is(i)) {   // z9-spullen VERZOEK: the deco of Het Opengeslagen Boek
+            return true;
+        }
         if (i instanceof GuhClothingItem || i == Materialen.VLIEGER.get() || i == ModBlocks.VLAGGETJES.get().asItem()) {
             return true;
         }
