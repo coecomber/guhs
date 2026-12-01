@@ -1,0 +1,10 @@
+# NOTITIES z9 decor (wat per speler opengaat)
+
+- **Vier lege blokken** (`zone9/decor/Z9DecorBlok`): `vr_z9_decor[nr]`, `vr_z9_slotbord[facing,nr]`, `vr_z9_ezelsoor`, `vr_z9_spiegel`. Geen botsing, geen item, geen tik, geen klik. De server weet verder niets; er verandert nooit een blok.
+- **Stand van de kijker** = `Z9DecorStand` (geen clientklassen, dus getest): alleen gevoed door `Z9Stand.Client`. Inloggen of personage wisselen = meteen goed; een enkele nieuwe slotregel speelt: 40 tikken vleugels (per deel een paar tikken later), vanaf tik 46 een letter per tik op het bord. Is de kijker verder dan 110 weg, dan wacht het. Na de dertiende de waaier van gouden sterren achter alle dertien; het ezelsoor met zijn vlag (110 tikken, dan het woord in 60).
+- **Delen** = `assets/guhs/vadsrijk/z9/decor_<nn>.vox` uit `tools/vadsrijk/zone9/decor_vox.py` (daar staat ook de vorm van het bestand; plaatjes: `decor_beeld.py`). Scharnier op de achterkant van de vaste plaat: dicht = 178 graden omgeklapt (hangt achter de plaat, van achteren zie je hem, van voren niet), open = rechtop. Anders dan BOUWPLAN9 4 (plat op de grond erachter): dan lag een zon van 15 hoog op de tekst en op de buren. Delen met een laag scharnier (< 8) worden dicht niet getekend.
+- **Tekenen** = `contra/client/Z9Vox` (Mesh/Tekenaar onaangeroerd; het splitst de Bouwer zelf in voor-, achter- en randvlakken en stuurt alleen de kant die je ziet) + `zone9/decor/client`. Zicht 160 (bord 48, poel 32), kader op de echte delen.
+- **Het woord** staat als platte vakjes in `ezelsoor.vox`, nergens anders. `Z9DecorStand.woord` is 0 zonder alle dertien EN open ezelsoor; dan worden de vakjes niet eens gemaakt (test `geenWoord`, alle dertien manieren om er een te missen).
+- **Ezelsoor:** hoogtes van de echte grond (elke 200 tikken opnieuw), dus past op elke bladzijde. Flap 3,4 tot 5,1 boven de bladzijde (kruipruimte).
+- Verandert een vaste plaat (`VAST`) of een kring, draai dan `decor_vox.py` opnieuw en kijk naar de plaatjes.
+- Testen in een client: `/guhs vadsrijk z9decor zet decor 5` naast je (buiten 96 blokken van de echte plek tekent hij vanaf het blok zelf), dan `... slot balzaal true`.
