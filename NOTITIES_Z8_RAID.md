@@ -31,3 +31,8 @@ Aanbevolen lv 80, geen minimum, 1-10 spelers, solo kan. Vier delen in zes haltes
 
 ## Niet gezien door een mens
 Alles: geen client gedraaid. Vooral bekijken: draairichting van de wielen, rennend decor (vloeiend?), zithoogte op het paard, friemel- en staartanimatie van Brie, licht in de dekken.
+
+## Na de merge
+- Draai `-Pgt=Z8RaidGameTests,Z8Contract,BazenboekGameTests,VadsrijkZ7RaidGameTests`: de laatste drie reparaties + de nieuwe test `burchtSjablonen` zijn alleen los gecompileerd (javac), nog niet gedraaid (geen gradle-slot, 2,5 uur gewacht).
+- `RaidRit` naar `Lijnrijder` (120-z8-rijden): niet klein. Lijnrijder rijdt vanzelf vooruit langs een lijn; hier sta je stil ten opzichte van de burcht en rijd je vrij rond (heen, terug, om de burcht heen). Voorstel: zo laten. Wel klein: het uiterlijk van het eigen Ridderpaard op `Raidpaard`.
+- `Z8RaidBaas.hogeZone()` staat aan; de HP van raidbazen loopt via `VadsrijkBaas.levenFactor` (baasZone 8 = x5), zoals zone 6 en 7.
