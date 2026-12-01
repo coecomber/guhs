@@ -115,6 +115,31 @@ public final class Uiterlijk {
     public static void zonderGarderobe(RijdierSoort s) {
         ZONDER_GARDEROBE.add(s);
     }
+    /**
+     * z8: coats with their OWN MODEL ("soort:vacht", e.g. "ridderpaard:dikke_pony"): vr_eco_<soort>_<vacht>.geo.json, the same animation
+     * file, the same bone names. Value = where the rider sits: {height, z} (blocks; z > 0 = forward). "soort:" = the normal model's seat.
+     */
+    private static final java.util.Map<String, double[]> EIGEN_MODEL = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void eigenModel(RijdierSoort s, String vacht, double zitY, double zitZ) {
+        EIGEN_MODEL.put(s.id() + ":" + vacht, new double[] {zitY, zitZ});
+    }
+
+    /** Has this coat its own model? */
+    public static boolean heeftEigenModel(RijdierSoort s, String vacht) {
+        return !vacht.isEmpty() && !vacht.equals(NATUREL) && EIGEN_MODEL.containsKey(s.id() + ":" + vacht);
+    }
+
+    /** The seat of this look {height, z}, or null = the species' own ({@code RijdierSoort.zit}). */
+    @Nullable
+    public static double[] zit(RijdierSoort s, String look) {
+        if (EIGEN_MODEL.isEmpty()) {
+            return null;
+        }
+        String vacht = delen(look)[0];
+        return EIGEN_MODEL.get(s.id() + ":" + (heeftEigenModel(s, vacht) ? vacht : ""));
+    }
+
     private static final List<Variant> ALLE = Collections.synchronizedList(new ArrayList<>());
 
     // ---- patterns (every land mount) ------------------------------------------------------------------------------------------------

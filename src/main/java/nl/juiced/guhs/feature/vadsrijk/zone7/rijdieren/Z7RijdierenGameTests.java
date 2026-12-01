@@ -93,7 +93,7 @@ public class Z7RijdierenGameTests {
         double weg = RijdierSoort.VADSFIETS.snelheidOp(1, true), gras = RijdierSoort.VADSFIETS.snelheidOp(1, false);
         helper.assertTrue(weg > wolf * 1.4, "the Vadsfiets on a road: much faster than the Guhwolf (" + weg + ")");
         for (RijdierSoort s : RijdierSoort.values()) {
-            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water()) {
+            if (s != RijdierSoort.VADSFIETS && s != RijdierSoort.SLAKKIE && !s.water() && !s.traag()) {   // z8-rijden VERZOEK (+ traag)
                 helper.assertTrue(gras < s.snelheidOp(1, false), "off the road the Vadsfiets is slower than " + s.id() + " (" + gras + ")");
             }
         }

@@ -13,8 +13,10 @@ public final class Z8SpelenRegistry {
     }
 
     public static void register(IEventBus modBus) {
+        nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Z8SpelKern.init();   // (branch 120-z8-rijden only: take slice spelen's version)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
+        nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.SpelPayloads.register(registrar);   // (branch 120-z8-rijden only)
     }
 }
