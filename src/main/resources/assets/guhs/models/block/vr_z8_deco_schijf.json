@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "vlak": "minecraft:block/target_top",
+    "zij": "minecraft:block/target_side",
+    "stam": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/target_top"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        8
+      ],
+      "to": [
+        9,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stam"
+        },
+        "south": {
+          "texture": "#stam"
+        },
+        "east": {
+          "texture": "#stam"
+        },
+        "west": {
+          "texture": "#stam"
+        },
+        "up": {
+          "texture": "#stam"
+        },
+        "down": {
+          "texture": "#stam"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        7
+      ],
+      "to": [
+        12,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stam"
+        },
+        "south": {
+          "texture": "#stam"
+        },
+        "east": {
+          "texture": "#stam"
+        },
+        "west": {
+          "texture": "#stam"
+        },
+        "up": {
+          "texture": "#stam"
+        },
+        "down": {
+          "texture": "#stam"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        6
+      ],
+      "to": [
+        13,
+        15,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vlak"
+        },
+        "south": {
+          "texture": "#vlak"
+        },
+        "east": {
+          "texture": "#zij"
+        },
+        "west": {
+          "texture": "#zij"
+        },
+        "up": {
+          "texture": "#zij"
+        },
+        "down": {
+          "texture": "#zij"
+        }
+      }
+    }
+  ]
+}
