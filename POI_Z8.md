@@ -27,12 +27,12 @@
 | `z8_akker_1` | 5021, 73, -262 | field 4994,-284 56 x 44 |
 | `z8_akker_2` | 4953, 78, -308 | field 4926,-328 56 x 40 |
 | `z8_akker_3` | 5066, 87, -166 | field 5040,-186 54 x 40 |
-| `z8_akker_4` | 4998, 101, -176 | field 4972,-196 54 x 40 |
+| `z8_akker_4` | 4998, 99, -176 | field 4972,-196 54 x 40 |
 | `z8_akker_5` | 5289, 71, -205 | field 5262,-222 56 x 34 |
 | `z8_akker_6` | 5251, 80, -166 | field 5226,-184 52 x 36 |
 | `z8_akker_7` | 4896, 77, -358 | field 4872,-380 50 x 44 |
 | `z8_akker_8` | 5433, 71, -480 | field 5404,-500 60 x 40 |
-| `z8_akkers` | 4986, 77, -250 | middle of the farmland |
+| `z8_akkers` | 4998, 78, -225 | middle of the farmland, on the road |
 | `z8_anker_ei` | 5324, 76, -784 |  |
 | `z8_anker_kampvuur_driesprong` | 5191, 68, -235 |  |
 | `z8_anker_lint` | 5154, 64, -419 |  |
@@ -253,7 +253,7 @@
 | `z8_mikpunt` | 4764, 146, -624 | Boogmeester Mikpunt |
 | `z8_minnestreel` | 5059, 67, -333 |  |
 | `z8_mispoes` | 5122, 64, -418 |  |
-| `z8_modder_1` | 5457, 65, -350 | mud pool by the toll bridge |
+| `z8_modder_1` | 5457, 68, -350 | mud pool by the toll bridge |
 | `z8_modder_2` | 5310, 75, -140 | mud pool in Het Jachtbos |
 | `z8_modder_3` | 5725, 76, -267 | modderplas voor het dassenjong (z8_da4) |
 | `z8_mol_bel` | 5038, 68, -501 |  |

@@ -202,6 +202,10 @@ def modder(W, P, code):
             xx, zz = i - 8 + a + X1, k - 8 + b + Z1
             W.vul(xx, y, zz, xx, int(P.top[xx - X1, zz - Z1]) + 2, zz, None)
             W.vul(xx, y - 3, zz, xx, y - 1, zz, "mud")
+        for (a, b) in zip(*np.nonzero(m)):                    # a half step out of the pool wherever the rim is one higher
+            ii, jj = i - 8 + a, k - 8 + b
+            if any(int(P.top[ii + dx, jj + dz]) == y + 1 and P.G.mat[ii + dx, jj + dz] != code for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                W.zet(ii + X1, y, jj + Z1, "mud_brick_slab[type=bottom,waterlogged=false]", keep=True)
 
 
 def mand(W, x, z):
