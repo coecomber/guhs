@@ -728,7 +728,8 @@ def schrijf_log(cellen, map_=VB.UIT):
 def naloop(tegels=None, map_=VB.UIT, praat=True, droog=False, rapport=False, zones=None, met_bereik=True, verbind_na=True):
     t0 = time.time()
     TG = VB._Tegels(map_)
-    alle = [(tx, tz) for tx, tz, _ in TG.TL.tegels(map_)]
+    a9, b9, c9, d9 = IN.TEGELS["z9"]                # z9-wereld: built in half steps by its own builders (zone9/loopcheck9.py proves it)
+    alle = [(tx, tz) for tx, tz, _ in TG.TL.tegels(map_) if not (a9 <= tx <= c9 and b9 <= tz <= d9)]
     lijst = alle if tegels is None else [t for t in tegels if t in set(alle)]
     if zones:
         z = tegels_van_zones(zones, alle)

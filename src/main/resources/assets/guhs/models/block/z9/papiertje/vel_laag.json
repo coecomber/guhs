@@ -1,0 +1,128 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "a": "guhs:block/z9/papiertje/papier",
+  "b": "guhs:block/z9/papiertje/papier",
+  "particle": "guhs:block/z9/papiertje/papier"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    -7.75,
+    3
+   ],
+   "to": [
+    11,
+    -7.7,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    11,
+    -7.75,
+    3
+   ],
+   "to": [
+    14.4,
+    -7.7,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      3.4,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      3.4,
+      10
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     11,
+     -7.75,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    0.6,
+    -7.75,
+    3
+   ],
+   "to": [
+    2,
+    -7.7,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      1.4,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      1.4,
+      10
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     2,
+     -7.75,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   },
+   "shade": false
+  }
+ ]
+}

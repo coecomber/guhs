@@ -1,0 +1,33 @@
+{
+  "attributes": {
+    "minecraft:visual/fog_color": "#f8f2e0",
+    "minecraft:visual/sky_color": "#a8d4fc",
+    "minecraft:visual/water_fog_color": "#4aa2c8"
+  },
+  "has_precipitation": false,
+  "temperature": 0.7,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#62b4e0",
+    "foliage_color": "#86b858",
+    "grass_color": "#98c868"
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": [],
+  "features": [
+    [
+      "guhs:vr_kaart"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

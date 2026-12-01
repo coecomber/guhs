@@ -57611,5 +57611,12 @@
   "vadsrijk.loot.z8raid_medaille.flavour.0": "\"Voor wie deze vindt. Zelfgemaakt. Sorry.\"",
   "vadsrijk.bazen.effect.z8raid_medaille": "Guhddelijke ketting uit De Rijdende Burcht",
   "item.guhs.vr_z8raid_stempelreplica": "Stempelreplica (gildetrofee)",
-  "item.guhs.vr_z8raid_keizersring": "Keizersring van de Lange Vinger"
+  "item.guhs.vr_z8raid_keizersring": "Keizersring van de Lange Vinger",
+  "biome.guhs.vadsrijk_boek": "Het Vadsrijk - Het Opengeslagen Boek",
+  "biome.guhs.vadsrijk_boek_inkt": "Het Vadsrijk - De inkt",
+  "biome.guhs.vadsrijk_boek_vouw": "Het Vadsrijk - De vouw",
+  "biome.guhs.vadsrijk_boek_kaft": "Het Vadsrijk - De kaft",
+  "biome.guhs.vadsrijk_boek_doorn": "Het Vadsrijk - Het Doornslot",
+  "biome.guhs.vadsrijk_boek_legger": "Het Vadsrijk - De Boekenlegger",
+  "block.guhs.vr_z9_papiertje": "Los papiertje"
 }

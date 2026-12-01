@@ -1,0 +1,454 @@
+{
+ "variants": {
+  "facing=north,laag=false,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel"
+  },
+  "facing=east,laag=false,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel_laag"
+  },
+  "facing=east,laag=true,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=vel": {
+   "model": "guhs:block/z9/papiertje/vel_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst"
+  },
+  "facing=east,laag=false,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst_laag"
+  },
+  "facing=east,laag=true,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=vel_tekst": {
+   "model": "guhs:block/z9/papiertje/vel_tekst_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop"
+  },
+  "facing=east,laag=false,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop_laag"
+  },
+  "facing=east,laag=true,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=prop": {
+   "model": "guhs:block/z9/papiertje/prop_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje"
+  },
+  "facing=east,laag=false,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje_laag"
+  },
+  "facing=east,laag=true,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=vliegtuigje": {
+   "model": "guhs:block/z9/papiertje/vliegtuigje_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip"
+  },
+  "facing=east,laag=false,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip_laag"
+  },
+  "facing=east,laag=true,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=paperclip": {
+   "model": "guhs:block/z9/papiertje/paperclip_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood"
+  },
+  "facing=east,laag=false,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood_laag"
+  },
+  "facing=east,laag=true,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=punaise_rood": {
+   "model": "guhs:block/z9/papiertje/punaise_rood_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood"
+  },
+  "facing=east,laag=false,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood_laag"
+  },
+  "facing=east,laag=true,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=potlood_rood": {
+   "model": "guhs:block/z9/papiertje/potlood_rood_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw"
+  },
+  "facing=east,laag=false,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw_laag"
+  },
+  "facing=east,laag=true,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=punaise_blauw": {
+   "model": "guhs:block/z9/papiertje/punaise_blauw_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw"
+  },
+  "facing=east,laag=false,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw_laag"
+  },
+  "facing=east,laag=true,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=potlood_blauw": {
+   "model": "guhs:block/z9/papiertje/potlood_blauw_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze"
+  },
+  "facing=east,laag=false,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze_laag"
+  },
+  "facing=east,laag=true,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bloem_roze": {
+   "model": "guhs:block/z9/papiertje/bloem_roze_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel"
+  },
+  "facing=east,laag=false,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel_laag"
+  },
+  "facing=east,laag=true,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bloem_geel": {
+   "model": "guhs:block/z9/papiertje/bloem_geel_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw"
+  },
+  "facing=east,laag=false,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw_laag"
+  },
+  "facing=east,laag=true,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bloem_blauw": {
+   "model": "guhs:block/z9/papiertje/bloem_blauw_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila"
+  },
+  "facing=east,laag=false,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila_laag"
+  },
+  "facing=east,laag=true,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bloem_lila": {
+   "model": "guhs:block/z9/papiertje/bloem_lila_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit"
+  },
+  "facing=east,laag=false,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit_laag"
+  },
+  "facing=east,laag=true,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bloem_wit": {
+   "model": "guhs:block/z9/papiertje/bloem_wit_laag",
+   "y": 270
+  },
+  "facing=north,laag=false,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje"
+  },
+  "facing=east,laag=false,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje",
+   "y": 90
+  },
+  "facing=south,laag=false,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje",
+   "y": 180
+  },
+  "facing=west,laag=false,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje",
+   "y": 270
+  },
+  "facing=north,laag=true,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje_laag"
+  },
+  "facing=east,laag=true,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje_laag",
+   "y": 90
+  },
+  "facing=south,laag=true,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje_laag",
+   "y": 180
+  },
+  "facing=west,laag=true,soort=bootje": {
+   "model": "guhs:block/z9/papiertje/bootje_laag",
+   "y": 270
+  }
+ }
+}

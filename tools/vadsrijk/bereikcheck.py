@@ -480,6 +480,8 @@ class Zones:
         for zn, (x0, z0, x1, z1), y0, y1 in self.g:
             if zn and x0 <= x <= x1 and z0 <= z <= z1 and y0 <= y <= y1:
                 return zn
+        if 5568 <= x <= 6335 and -1664 <= z <= -833:            # zone 9 Het Opengeslagen Boek (indeling.TEGELS)
+            return 9
         if x < 660 and z > -700:
             return 1
         if x < 1150:
