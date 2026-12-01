@@ -84,6 +84,16 @@ public class Z9WezensGameTests {
         }
     }
 
+    /** The test's chunks and their neighbours keep ticking (the fight leaves the test's own chunk). */
+    private static void chunks(GameTestHelper helper, boolean aan) {
+        BlockPos c = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                helper.getLevel().setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, aan);
+            }
+        }
+    }
+
     private static Vec3 op(GameTestHelper helper, int x, int z) {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(x, 2, z)));
     }
@@ -146,6 +156,7 @@ public class Z9WezensGameTests {
     public static void gevecht(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 10);
+        chunks(helper, true);
         Vec3 c = op(helper, 1, 1);
         ServerPlayer p = speler(helper, c.add(0, 0, 3)), q = speler(helper, c.add(6, 0, 3)), r = speler(helper, c.add(-6, 0, 3));
         BoekWezens.Slaapmutswolf wolf = maak(helper, "slaapmutswolf", c, 0);
@@ -178,6 +189,7 @@ public class Z9WezensGameTests {
         helper.runAfterDelay(125, () -> {
             helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.kern.Schade.LAATSTE.get(p.getUUID()) != null, "they hit");
             sl.getEntitiesOfClass(Z9Wezen.class, p.getBoundingBox().inflate(20)).forEach(Entity::discard);
+            chunks(helper, false);
             helper.succeed();
         });
     }

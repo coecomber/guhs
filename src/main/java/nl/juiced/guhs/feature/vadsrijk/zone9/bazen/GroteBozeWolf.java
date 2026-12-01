@@ -416,7 +416,7 @@ public class GroteBozeWolf extends Z9Baas {
         if (arena() == null || naar.lengthSqr() < 1 || naar.lengthSqr() > 60 * 60) {
             naar = new Vec3(0, 0, -1);
         }
-        Vec3 plek = Z9BazenPlekken.opVloer(sl, m.add(naar.normalize().scale(Math.max(4, zStraal() - 1))));
+        Vec3 plek = Z9BazenPlekken.opVloer(sl, m.add(naar.normalize().scale(Math.max(4, Math.min(12, zStraal() - 1)))));
         zSpring(plek, 22, 4);
         later(24, () -> {
             wolk(sl);

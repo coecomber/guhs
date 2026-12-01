@@ -67,6 +67,16 @@ public class Z9WolfGameTests {
         }
     }
 
+    /** The test's chunks and their neighbours keep ticking (the fight leaves the test's own chunk). */
+    private static void chunks(GameTestHelper helper, boolean aan) {
+        BlockPos c = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                helper.getLevel().setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, aan);
+            }
+        }
+    }
+
     private static Vec3 midden(GameTestHelper helper) {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
     }
@@ -144,6 +154,7 @@ public class Z9WolfGameTests {
     public static void blazer(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 16);
+        chunks(helper, true);
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, 4), true);
         GroteBozeWolf w = zet(sl, c, p);
@@ -196,6 +207,7 @@ public class Z9WolfGameTests {
     public static void oma(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 16);
+        chunks(helper, true);
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, 5), true), q = speler(helper, c.add(3, 0, 5), true);
         GroteBozeWolf w = zet(sl, c, p, q);
@@ -240,6 +252,7 @@ public class Z9WolfGameTests {
             w.krijgSchade(1000, p);
             helper.assertTrue(voor - w.vads() > 1300, "... and takes more: " + (voor - w.vads()));
             w.discard();
+            chunks(helper, false);
             helper.succeed();
         });
     }
@@ -249,6 +262,7 @@ public class Z9WolfGameTests {
     public static void uitgeblazen(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 16);
+        chunks(helper, true);
         Vec3 c = midden(helper);
         ServerPlayer p = speler(helper, c.add(0, 0, 5), false);
         GroteBozeWolf w = zet(sl, c, p);
@@ -276,6 +290,7 @@ public class Z9WolfGameTests {
         helper.runAfterDelay(GroteBozeWolf.VERKLEED_TICKS + GroteBozeWolf.ZAKDOEK_TICKS + 100, () -> {
             helper.assertFalse(w.isRemoved(), "he stays sitting for a while");
             w.discard();
+            chunks(helper, false);
             helper.succeed();
         });
     }
