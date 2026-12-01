@@ -229,8 +229,8 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
     /** Routes other zones add (zone 2: out of the Kandijkom geode through a gate first); applied after the airship hop. */
     public static final List<java.util.function.BiFunction<ServerPlayer, QuestStap, QuestStap>> ROUTES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
-    /** The target is on the other side of the sea (camp island vs. mainland): first the airship. */
-    private static QuestStap reis(ServerPlayer p, QuestStap s) {
+    /** The target is on the other side of the sea (camp island vs. mainland): first the airship. (1.11.6: public, for other tracker lines) */
+    public static QuestStap reis(ServerPlayer p, QuestStap s) {
         QuestStap r = reis0(p, s);
         for (java.util.function.BiFunction<ServerPlayer, QuestStap, QuestStap> f : ROUTES) {
             r = f.apply(p, r);

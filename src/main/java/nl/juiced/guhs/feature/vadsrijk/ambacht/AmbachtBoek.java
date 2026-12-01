@@ -56,7 +56,11 @@ public final class AmbachtBoek {
                     String id = g.id();
                     d.add(new Ding(id, "vadsrijk.ambacht.groep." + id, "", T + "hint.plek", g.soort().naamKey(), id.contains("druipmeer") || id.contains("ijsgrot")
                             || PiepHaken.is(g),
-                            p -> AmbachtData.heeft(p, "plekken", id) ? Staat.KLAAR : Staat.NIETS, null));
+                            p -> switch (PlekGids.staat(p, g)) {   // 1.11.6: been there = busy (one harvest to go)
+                                case PlekGids.KLAAR -> Staat.KLAAR;
+                                case PlekGids.GEWEEST -> Staat.BEZIG;
+                                default -> Staat.NIETS;
+                            }, null));
                 }
             }
             l.add(new Categorie("plekken_" + zone, T + "cat.plekken." + zone, switch (zone) {

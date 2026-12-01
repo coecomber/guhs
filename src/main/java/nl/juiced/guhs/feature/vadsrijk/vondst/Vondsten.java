@@ -90,6 +90,22 @@ public final class Vondsten {
         SOORTEN.put(doel, new Soort(doel, mist, null));
     }
 
+    /** Marks that are there without a quest (the cloud lifts of zone 5): spots per player, the click (null = the thing there is clicked). */
+    private record Altijd(Function<ServerPlayer, Map<String, BlockPos>> plekken, @Nullable Vind klik) {
+    }
+
+    /** Those marks show within this distance (blocks). */
+    public static final int ALTIJD_ZICHT = 24;
+    private static final Map<String, Altijd> ALTIJD = new ConcurrentHashMap<>();
+
+    /**
+     * Something a player must be able to see without any quest: a mark + tip (its look and {@code vadsrijk.vondst.tip.<doel>} as for an
+     * objective) within {@link #ALTIJD_ZICHT}, for the spots {@code plekken} gives this player; a right-click on it runs {@code klik}.
+     */
+    public static void altijd(String doel, Function<ServerPlayer, Map<String, BlockPos>> plekken, @Nullable Vind klik) {
+        ALTIJD.put(doel, new Altijd(plekken, klik));
+    }
+
     private static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
         CompoundTag g = Questlog.map(p, map);
         Map<String, BlockPos> m = new LinkedHashMap<>();
@@ -235,23 +251,7 @@ public final class Vondsten {
     }
 
     static void sync(ServerPlayer p, ServerLevel sl, boolean altijd) {
-        ListTag l = new ListTag();
-        elk(p, (q, d, look, id, pos) -> {
-            if (pos.distToCenterSqr(p.position()) > ZICHT * ZICHT) {
-                return;
-            }
-            CompoundTag t = new CompoundTag();
-            Soort s = SOORTEN.get(d.doel());
-            t.putString("doel", d.doel());
-            t.putString("id", id);
-            t.putBoolean("klik", s != null && s.vind() != null && !look.vanzelf());
-            Vec3 v = plaats(sl, look, id, pos);
-            t.putDouble("x", v.x);
-            t.putDouble("y", v.y);
-            t.putDouble("z", v.z);
-            look.schrijf(t, id);
-            l.add(t);
-        });
+        ListTag l = lijst(p, sl);
         CompoundTag c = new CompoundTag();
         c.put("l", l);
         CompoundTag vorige = VERSTUURD.get(p.getUUID());
@@ -259,6 +259,44 @@ public final class Vondsten {
             VERSTUURD.put(p.getUUID(), c);
             VondstPayloads.stuur(p, c);
         }
+    }
+
+    /** What this player sees now (also for tests): the targets of the active quests + the {@link #altijd} marks near them. */
+    public static ListTag lijst(ServerPlayer p, ServerLevel sl) {
+        ListTag l = new ListTag();
+        elk(p, (q, d, look, id, pos) -> {
+            if (pos.distToCenterSqr(p.position()) > ZICHT * ZICHT) {
+                return;
+            }
+            Soort s = SOORTEN.get(d.doel());
+            l.add(ding(sl, d.doel(), look, id, pos, s != null && s.vind() != null && !look.vanzelf()));
+        });
+        ALTIJD.forEach((doel, a) -> {
+            VondstLook look = VondstLook.van(doel);
+            if (look != null) {
+                a.plekken().apply(p).forEach((id, pos) -> {
+                    if (pos.distToCenterSqr(p.position()) <= ALTIJD_ZICHT * ALTIJD_ZICHT) {
+                        CompoundTag t = ding(sl, doel, look, id, pos, a.klik() != null);
+                        t.putBoolean("altijd", true);
+                        l.add(t);
+                    }
+                });
+            }
+        });
+        return l;
+    }
+
+    private static CompoundTag ding(ServerLevel sl, String doel, VondstLook look, String id, BlockPos pos, boolean klik) {
+        CompoundTag t = new CompoundTag();
+        t.putString("doel", doel);
+        t.putString("id", id);
+        t.putBoolean("klik", klik);
+        Vec3 v = plaats(sl, look, id, pos);
+        t.putDouble("x", v.x);
+        t.putDouble("y", v.y);
+        t.putDouble("z", v.z);
+        look.schrijf(t, id);
+        return t;
     }
 
     /** Where the object stands (before its own dx/hoog/dz): on the floor of its column, or exactly at the spot. */
@@ -289,6 +327,15 @@ public final class Vondsten {
         }
         Soort s = SOORTEN.get(doel);
         VondstLook look = VondstLook.van(doel);
+        Altijd a = ALTIJD.get(doel);
+        if (a != null && a.klik() != null && look != null) {
+            BlockPos b = a.plekken().apply(p).get(id);
+            if (b == null || p.getEyePosition().distanceToSqr(plaats(sl, look, id, b)) > BEREIK * BEREIK) {
+                return false;
+            }
+            a.klik().vind(p, sl, id, b);
+            return true;
+        }
         if (s == null || s.vind() == null || look == null || look.vanzelf()) {
             return false;
         }

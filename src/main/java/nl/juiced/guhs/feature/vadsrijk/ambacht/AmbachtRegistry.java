@@ -67,6 +67,7 @@ public final class AmbachtRegistry {
         Grondstoffen.register(modBus);   // 1.10.4: the real gathering blocks (vr_grondstof_*)
         Maatwerk.basisTypes();
         AmbachtBoek.registreer();
+        PlekGids.registreer();   // 1.11.6: the spots you can find (book rows, the tracker's arrow)
         Spelers.EXTRA_STATS.add(Eten::stats);
         Spelers.XP_FACTOR.add(Eten::gevechtXp);
         nl.juiced.guhs.feature.vadsrijk.kern.Schade.VOOR_KLAP.add(Maatwerk::voorKlap);

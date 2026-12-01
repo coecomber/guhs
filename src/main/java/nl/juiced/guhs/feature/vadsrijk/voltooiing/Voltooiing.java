@@ -165,6 +165,17 @@ public final class Voltooiing {
         GEBOUWD.keySet().removeIf(x -> x.id().equals(zone));
     }
 
+    /** 1.11.6: adds live fields to a row of the screen data of one book. */
+    @FunctionalInterface
+    public interface RijHaak {
+        void rij(ServerPlayer p, Categorie c, Ding d, CompoundTag rij);
+    }
+
+    /** 1.11.6: book id -> its row hook (add-only; e.g. the gathering spots: level, state, map point). */
+    public static final Map<String, RijHaak> RIJ_HAAK = new java.util.concurrent.ConcurrentHashMap<>();
+    /** 1.11.6: "book id/category id" -> may this player see that category? (only for categories that do not count: "later") */
+    public static final Map<String, java.util.function.Predicate<ServerPlayer>> CATEGORIE_ZICHTBAAR = new java.util.concurrent.ConcurrentHashMap<>();
+
     // ---- counting ----------------------------------------------------------------------------------------------------------
 
     public static Staat staat(ServerPlayer p, Ding d) {
@@ -415,6 +426,10 @@ public final class Voltooiing {
             ListTag cl = new ListTag();
             int k = 0, t = 0;
             for (Categorie c : categorieen(z)) {
+                java.util.function.Predicate<ServerPlayer> toon = CATEGORIE_ZICHTBAAR.get(z.id() + "/" + c.id());
+                if (toon != null && !toon.test(p)) {
+                    continue;   // 1.11.6
+                }
                 CompoundTag ct = new CompoundTag();
                 ct.putString("id", c.id());
                 ct.putString("naam", c.naamKey());
@@ -440,6 +455,14 @@ public final class Voltooiing {
                         dt.putBoolean("l", true);   // (shown, not counted in the zone total)
                         los++;
                         losK += s == Staat.KLAAR ? 1 : 0;
+                    }
+                    RijHaak haak = RIJ_HAAK.get(z.id());
+                    if (haak != null) {
+                        try {
+                            haak.rij(p, c, d, dt);   // 1.11.6
+                        } catch (RuntimeException e) {
+                            com.mojang.logging.LogUtils.getLogger().error("boek: rij {}", d.id(), e);   // (never breaks the book)
+                        }
                     }
                     dl.add(dt);
                     if (s == Staat.KLAAR) {
