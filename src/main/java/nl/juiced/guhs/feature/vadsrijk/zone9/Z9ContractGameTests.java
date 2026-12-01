@@ -134,7 +134,7 @@ public class Z9ContractGameTests {
             }
             eis(fout, "craft screen: the Paradise never on a zone's block", vakken.add(PiepHaken.vak(PiepHaken.ZONE, true)) && PiepHaken.vak(PiepHaken.ZONE, true) == 9
                     && PiepHaken.vak(PiepHaken.ZONE, false) == 7);
-            eis(fout, "music", "z9".equals(id(GeluidPlan.streekOp(5787, 102, -1258))) && "z9".equals(id(GeluidPlan.streekOp(5600, 70, -1600))));
+            eis(fout, "music", "z9_bigguhs".equals(id(GeluidPlan.streekOp(5787, 102, -1258))) && "z9_boek".equals(id(GeluidPlan.streekOp(5600, 70, -1600))));   // (z9-leven: every area has its own streek)
             eis(fout, "boss theme (the general one until the leven slice adds it)", List.of("wolf", "algemeen").contains(GeluidPlan.baasThema("vr_z9_baas_wolf")));
             eis(fout, "no no-man's-land page 9", !NiemandslandBoek.paginas().contains(9));
             eis(fout, "quest numbers", ZoneBoeken.zoneVan("z9_vl1_gered") == 9);
@@ -180,7 +180,7 @@ public class Z9ContractGameTests {
                         }
                     }
                 }
-                eis(fout, open + ": music", GeluidPlan.streekOp(5700, 70, -850) == null || !"z9".equals(id(GeluidPlan.streekOp(5700, 70, -850))));
+                eis(fout, open + ": music", GeluidPlan.streekOp(5700, 70, -850) == null || !id(GeluidPlan.streekOp(5700, 70, -850)).startsWith("z9"));
             }
             int paal8 = NiemandslandBoek.dichtsteZone(5859, -1665), vuur8 = NiemandslandBoek.dichtsteZone(5788, -1786);
             poort(9);
