@@ -137,4 +137,54 @@ public class ContinentGameTests {
         helper.assertTrue(!w.tik(true, 1, 20), "a key held over a screen is not a press");
         helper.succeed();
     }
+
+    /** 1.11.5: up to 3 levels under a creature is free, every level below that is x 0.9 of the level above it (never zero). */
+    @GuhTest(template = "empty", batch = BATCH + "_waar")
+    public static void levelKloofSchade(GameTestHelper helper) {
+        helper.assertTrue(LevelKloof.factor(70, 60) == 1 && LevelKloof.factor(70, 70) == 1 && LevelKloof.factor(67, 70) == 1, "3 levels under it: normal damage");
+        helper.assertTrue(Math.abs(LevelKloof.factor(66, 70) - 0.9) < 1e-9 && Math.abs(LevelKloof.factor(65, 70) - 0.81) < 1e-9, "4 and 5 levels under it");
+        helper.assertTrue(Math.abs(LevelKloof.factor(60, 70) - Math.pow(0.9, 7)) < 1e-9 && LevelKloof.factor(1, 100) > 0, "10 under it 48 %, never zero");
+        helper.assertTrue(LevelKloof.kleur(70, 73) == net.minecraft.ChatFormatting.YELLOW && LevelKloof.kleur(70, 74) == net.minecraft.ChatFormatting.GOLD
+                && LevelKloof.kleur(70, 78) == net.minecraft.ChatFormatting.RED, "yellow, orange from 4, red from 8");
+        helper.succeed();
+    }
+
+    /** 1.11.5: no quest of the continent asks for a level, and none of its zones waits for another one. */
+    @GuhTest(template = "empty", batch = BATCH + "_waar")
+    public static void continentVrijVoorIedereen(GameTestHelper helper) {
+        java.util.List<String> fout = new java.util.ArrayList<>();
+        int n = 0;
+        for (nl.juiced.guhs.feature.vadsrijk.npc.Quest q : nl.juiced.guhs.feature.vadsrijk.npc.Quests.alle().values()) {
+            int zone = nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(q.id());
+            if (zone < 6) {
+                helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.npc.Questlog.levelVrij(q), q.id() + ": the islands keep their levels");
+                continue;
+            }
+            n++;
+            if (!nl.juiced.guhs.feature.vadsrijk.npc.Questlog.levelVrij(q)) {
+                fout.add(q.id() + " asks for a level");
+            }
+            for (String na : q.na()) {
+                int z = nl.juiced.guhs.feature.vadsrijk.npc.Quests.van(na) == null ? zone : nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(na);
+                if (z >= 6 && z != zone) {
+                    fout.add(q.id() + " waits for " + na + " of another continent zone");
+                }
+            }
+        }
+        helper.assertTrue(n > 60 && fout.isEmpty(), n + " continent quests: " + fout);
+        net.minecraft.server.level.ServerPlayer p = nl.juiced.guhs.gametest.GuhMockPlayer.of(helper);
+        boolean was = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.TEST_STRENG;
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.TEST_STRENG = true;
+        try {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, 5);
+            helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.toegang(p, 7), "Hoogvads not done: the continent is closed");
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, 6);
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.toegang(p, 6) && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.toegang(p, 7),
+                    "on the continent: Vadswatt is open without the Zijdeland's story");
+        } finally {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.TEST_STRENG = was;
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, 1);
+        }
+        helper.succeed();
+    }
 }

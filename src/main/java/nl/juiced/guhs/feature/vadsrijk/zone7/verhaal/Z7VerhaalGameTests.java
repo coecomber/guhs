@@ -54,7 +54,7 @@ public class Z7VerhaalGameTests {
         helper.assertTrue(hoofd == 5 && z7.size() >= 30, "zone 7: 5 main quests + ward chains, mount and side quests: " + hoofd + "/" + z7.size());
         List<Quest> alle = new ArrayList<>(Quests.alle().values());
         helper.assertTrue(alle.indexOf(Quests.van(Z7Haken.EERSTE)) > alle.indexOf(Quests.van(Z7Haken.Z6_LAATSTE)), "zone 7 comes after zone 6");
-        helper.assertTrue(Quests.van(Z7Haken.EERSTE).na().contains(Z7Haken.Z6_LAATSTE), "step 1 follows zone 6's last main quest");
+        helper.assertTrue(Quests.van(Z7Haken.EERSTE).na().equals(List.of("z5_hq10_stormrand")), "1.11.5: step 1 only asks for Hoogvads, not for zone 6");
         helper.assertTrue(Z7VerhaalPlekken.NPC.size() >= 50, "about 55 NPCs: " + Z7VerhaalPlekken.NPC.size());
         for (String id : Z7VerhaalPlekken.NPC.keySet()) {
             NpcDef d = Npcs.van(id);

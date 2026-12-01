@@ -159,8 +159,8 @@ public class Z6VerhaalGameTests {
         helper.assertTrue(QuestMotor.reisSlot(p, "zijdeland") == null && QuestMotor.reisDoelen(p, "z5_havenmeester").contains("zijdeland")
                 && Luchtschepen.SLOT.get(Z6Lijn.ID).apply(p, true) == null, "lv 60: line E and the travel map are open");
         helper.assertTrue(QuestMotor.reisDoelen(p, "z6_zandloper").contains("hoogvads"), "Zandloper flies back to Hoogvads");
-        Spelers.zetLevel(p, 59);
-        helper.assertTrue(QuestMotor.reisSlot(p, "zijdeland") != null && Luchtschepen.SLOT.get(Z6Lijn.ID).apply(p, true) != null, "below lv 60: closed");
+        Spelers.zetLevel(p, 50);   // 1.11.5: no level for the continent any more (it was lv 60), only Hoogvads
+        helper.assertTrue(QuestMotor.reisSlot(p, "zijdeland") == null && Luchtschepen.SLOT.get(Z6Lijn.ID).apply(p, true) == null, "lv 50: line E is open too");
         // the first landing at Rozenkloof (line E's arrival hook) plays the arrival film and counts the arrival
         Spelers.zetLevel(p, 60);
         Luchtschepen.AANKOMST.accept(p, Z6Lijn.ROZENKLOOF);

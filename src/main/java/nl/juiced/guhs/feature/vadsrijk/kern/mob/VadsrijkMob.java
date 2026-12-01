@@ -499,6 +499,11 @@ public abstract class VadsrijkMob extends Monster {
 
     /** The nameplate text: [element letter] (Elite) name Lv n and a coloured HP bar (or a heart after the plof). */
     public Component plaatje() {
+        return plaatje(0);
+    }
+
+    /** {@code speler} = the level of who looks (0 = unknown): on the continent the level turns orange / red when it is far above yours. */
+    public Component plaatje(int speler) {
         Element e = element();
         MutableComponent n = e.icoon();   // (fix round 1: a small coloured element icon instead of the "[W]" letter; GEEN = nothing)
         if (elite()) {
@@ -506,7 +511,8 @@ public abstract class VadsrijkMob extends Monster {
         }
         Component naam = hasCustomName() ? getCustomName() : getType().getDescription();
         n.append(naam.copy().withStyle(geplofd() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.WHITE));
-        n.append(Component.literal(" Lv" + mobLevel()).withStyle(ChatFormatting.YELLOW));
+        n.append(Component.literal(" Lv" + mobLevel()).withStyle(speler > 0 && nl.juiced.guhs.feature.vadsrijk.kern.LevelKloof.geldt(this)
+                ? nl.juiced.guhs.feature.vadsrijk.kern.LevelKloof.kleur(speler, mobLevel()) : ChatFormatting.YELLOW));
         if (geplofd()) {
             n.append(Component.literal(" ♥").withStyle(ChatFormatting.LIGHT_PURPLE));
         } else {

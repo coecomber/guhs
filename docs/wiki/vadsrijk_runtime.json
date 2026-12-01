@@ -33987,9 +33987,9 @@
       "id": "knuffelridder",
       "naam_key": "vadsrijk.kern.klasse.knuffelridder",
       "wapens": [
+        "knots",
         "hamer",
-        "zwaard",
-        "knots"
+        "zwaard"
       ],
       "per_level": {
         "1": {
@@ -34046,9 +34046,9 @@
       "id": "pluisjager",
       "naam_key": "vadsrijk.klassen.klasse.pluisjager",
       "wapens": [
+        "kruisboog",
         "boog",
-        "katapult",
-        "kruisboog"
+        "katapult"
       ],
       "per_level": {
         "1": {
@@ -34117,9 +34117,9 @@
       "id": "vadsmagier",
       "naam_key": "vadsrijk.klassen.klasse.vadsmagier",
       "wapens": [
+        "toverstok",
         "staf",
-        "boek",
-        "toverstok"
+        "boek"
       ],
       "per_level": {
         "1": {

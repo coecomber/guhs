@@ -78,7 +78,7 @@ public final class Z6Verhaal {
     /** Rewards that wait for their slice (the species / the looks are not in the tree yet): retried every 5 s. */
     static final String VLAG_BULTGUH = "z6_bultguh_verdiend", VLAG_TAPIJT = "z6_tapijt_verdiend";
     static final String V = "nl.juiced.guhs.feature.vadsrijk.";
-    /** Level for line E (and the Zijdeland on the travel map). */
+    /** The advised level of the Zijdeland (1.11.5: no longer asked for). */
     public static final int MIN_LEVEL = 60;
 
     /** A scene: duration, the text lines (lang keys under Z) and when they come, title timing, colours, darkness, its particles. */
@@ -132,7 +132,7 @@ public final class Z6Verhaal {
     }
 
     public static boolean magNaarZijdeland(ServerPlayer p) {
-        return magZien(p) && Spelers.level(p) >= MIN_LEVEL;
+        return magZien(p);   // 1.11.5: no level for the continent (it was lv 60)
     }
 
     /** Null when line E is open, else the lang key of why not (QuestMotor.reisSlot "zijdeland", Z6Lijn's SLOT). */

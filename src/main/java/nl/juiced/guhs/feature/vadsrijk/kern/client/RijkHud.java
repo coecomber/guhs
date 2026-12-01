@@ -44,6 +44,12 @@ public final class RijkHud {
             VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND, VanillaGuiLayers.VEHICLE_HEALTH);
     @Nullable
     private static KernPayloads.Hud hud;
+
+    /** Your own (generic) level as the HUD knows it; 0 = not known yet. */
+    static int level() {
+        return hud == null ? 0 : hud.generiek();
+    }
+
     private static long hudTijd;
     @Nullable
     private static KernPayloads.BaasBalk baas;

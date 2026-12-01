@@ -97,7 +97,7 @@ public final class KernClient {
                 boolean dichtbij = mc.player != null && mc.player.distanceToSqr(m) < 32 * 32;
                 e.setCanRender(dichtbij ? net.minecraft.util.TriState.TRUE : net.minecraft.util.TriState.FALSE);
                 if (dichtbij) {
-                    e.setContent(m.plaatje());
+                    e.setContent(m.plaatje(RijkHud.level()));
                 }
             }
         });

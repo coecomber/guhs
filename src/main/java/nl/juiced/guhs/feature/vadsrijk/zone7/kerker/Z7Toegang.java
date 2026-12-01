@@ -13,8 +13,8 @@ import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
  * <ul>
  *   <li>{@code z7_kerker:open} (main step 4 accepted): the hatch in the Asput opens for this player (flag {@code z7kerker:open} in
  *       {@code SpelerData.gezien}); {@code z7_kerker:dicht} takes it away again (dev/tests);</li>
- *   <li>{@code z7_grot:open} (side quest Kopermijn accepted): marks De Kopermijn open for this player; it is ALSO open by level from
- *       {@link #MIJN_LV} (the quest only marks it);</li>
+ *   <li>{@code z7_grot:open} (side quest Kopermijn accepted): marks De Kopermijn open for this player; since 1.11.5 it is open for everybody
+ *       ({@link #MIJN_LV} is advice; the quest only marks it);</li>
  *   <li>OP (gamemaster) and creative players may always.</li>
  * </ul>
  */
@@ -34,7 +34,7 @@ public final class Z7Toegang {
     }
 
     public static boolean grot(ServerPlayer p) {
-        return beheerder(p) || Spelers.data(p).gezien.contains(GROT) || Spelers.level(p) >= MIJN_LV;
+        return true;   // 1.11.5: nothing on the continent asks for a level (it was lv 66 or the quest); MIJN_LV is the advised level
     }
 
     public static void zetKerker(ServerPlayer p, boolean open) {

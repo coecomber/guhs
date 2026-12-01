@@ -153,7 +153,7 @@ public final class Questlog {
     public static boolean beschikbaar(ServerPlayer p, Quest q) {
         // g-klassen: a class quest (job advancement) looks at that CLASS level, any other quest at the generic level; you are
         // always all 3 classes, so every class's quest can be offered (no 'current class' check any more)
-        if (status(p, q.id()) != 0 || lvVoor(p, q) < q.lv()) {
+        if (status(p, q.id()) != 0 || !levelVrij(q) && lvVoor(p, q) < q.lv()) {
             return false;
         }
         if (nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.questDicht(p, q)) {   // X-ZONE1: a quest of a closed zone
@@ -174,6 +174,11 @@ public final class Questlog {
     }
 
     /** g-klassen: the level a quest compares with: its class's level for a class quest, else the generic level. */
+    /** 1.11.5: a quest of the continent (zone 6 and on, no-man's-land, the Paradise) has no level lock: its level is advice only. */
+    public static boolean levelVrij(Quest q) {
+        return q.klasse() == null && nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken.zoneVan(q.id()) >= 6;
+    }
+
     public static int lvVoor(ServerPlayer p, Quest q) {
         return q.klasse() != null ? Spelers.level(p, q.klasse()) : Spelers.level(p);
     }

@@ -75,6 +75,13 @@ public final class ZonePoort {
     public static final int CAP_EXTRA = 2;
     /** The highest zone that exists (zone 7 Vadswatt; the server gate keeps it closed until {@code openZones} = 7). */
     public static final int MAX_ZONE = 7;
+    /** 1.11.5: the first zone of the continent. Its door is the only one: every later zone is open with it. */
+    public static final int CONTINENT = 6;
+
+    /** The zone whose story and book open {@code zone}: the one before it, for the whole continent zone 5. */
+    static int voorwaarde(int zone) {
+        return Math.max(1, Math.min(zone, CONTINENT) - 1);
+    }
 
     /** 1.10.4 (xp brake for quests and exploration): the top level of a zone (1..6; anything else counts as zone 1). */
     public static int zoneTop(int zone) {
@@ -128,6 +135,12 @@ public final class ZonePoort {
     public static boolean toegang(ServerPlayer p, int zone) {
         if (zone <= 1) {
             return true;
+        }
+        if (zone >= CONTINENT && nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(p)) {
+            return true;   // 1.11.5: he stands on it
+        }
+        if (zone > CONTINENT) {
+            return toegang(p, CONTINENT);   // 1.11.5: one door for the whole continent (Hoogvads done); its zones are free, in any order
         }
         CompoundTag b = bank(Spelers.data(p));
         if (b.getIntOr("toegang", 0) >= zone && (hoogste(p) >= zone || ambachtOk(p, zone - 1))) {
@@ -283,6 +296,10 @@ public final class ZonePoort {
         CompoundTag b = bankLees(p);
         int h = hoogsteLees(p), uit = 1;
         for (int zone = 2; zone <= open; zone++) {
+            if (zone > CONTINENT) {
+                uit = open;   // 1.11.5: the whole continent with it
+                break;
+            }
             int n = zone - 1;
             boolean amb = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, n)[0]
                     >= nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.tellingLees(p, n)[1];
@@ -348,7 +365,7 @@ public final class ZonePoort {
      * done, total.
      */
     public static Object[] eisArgs(ServerPlayer p, int zone) {
-        int n = Math.max(1, zone - 1);
+        int n = voorwaarde(zone);
         boolean boek = boekOk(p, n);
         int[] amb = nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtVerhaal.telling(p, n);
         return new Object[] {zoneNaam(zone), vink(verhaalKlaar(p, n)), zoneNaam(n), vink(boek), boekProcent(p, n), ZonePoortConfig.boek(),
@@ -482,7 +499,7 @@ public final class ZonePoort {
         }
         int z = ZoneBoeken.zoneVan(q.id());
         if (!serverDicht(p, z)) {   // 1.10.2: the server has it open, the player not yet: explore zone z-1 to the book %
-            int n = Math.max(1, z - 1);
+            int n = voorwaarde(z);
             if (!verhaalKlaar(p, n)) {
                 return null;   // (the story itself is the next step)
             }

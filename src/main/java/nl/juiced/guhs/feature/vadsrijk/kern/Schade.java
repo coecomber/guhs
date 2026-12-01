@@ -192,6 +192,13 @@ public final class Schade {
                 n = nl.juiced.guhs.feature.vadsrijk.items.NieuweStats.naAanval(n, s, doel, ef, negeren);
             }
         }
+        if (bron instanceof ServerPlayer bp && doel instanceof VadsrijkMob m && n > 0 && LevelKloof.geldt(m)) {   // 1.11.5: far under its level = less damage (continent)
+            double kloof = LevelKloof.factor(Spelers.level(bp), m.mobLevel());
+            if (kloof < 1) {
+                n *= kloof;
+                Tips.toon(bp, LevelKloof.TIP);
+            }
+        }
         double voorAanpassers = n;   // T-ITEMS
         for (Aanpasser a : VOOR_KLAP) {
             n = a.pas(k, n);

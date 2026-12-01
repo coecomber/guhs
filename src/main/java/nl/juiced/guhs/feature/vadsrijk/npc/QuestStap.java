@@ -58,7 +58,7 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         Component titel = Component.translatable(q.titelKey());
         int lv = Questlog.lvVoor(p, q);   // (g-klassen: class quests by class level, the rest by generic level)
         if (Questlog.actief(p, q.id())) {
-            Component extra = q.lv() > lv ? Component.translatable(P + "aanrader", q.lv(), lv) : null;
+            Component extra = q.lv() <= lv ? null : Questlog.levelVrij(q) ? aanbevolen(p, q) : Component.translatable(P + "aanrader", q.lv(), lv);
             if (Questlog.allesKlaar(p, q)) {
                 return reis(p, new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "inleveren", naam(q.inleveren())), npcPlek(q.inleveren()),
                         npcPos(p, q.inleveren()), extra));
@@ -73,13 +73,24 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
             return new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "af"), Component.empty(), null, null);
         }
         // not taken yet: go to the giver (first the level, when it is too low)
-        if (lv < q.lv()) {
+        if (lv < q.lv() && !Questlog.levelVrij(q)) {
             return reis(p, new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "level", q.lv(), lv),
                     Component.translatable(P + "daarna", naam(q.gever()), npcPlek(q.gever())), npcPos(p, q.gever()),
                     Component.translatable(P + "level.tip", levelPlek(q.lv()))));
         }
         return reis(p, new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "praat", naam(q.gever())), npcPlek(q.gever()),
-                npcPos(p, q.gever()), null));
+                npcPos(p, q.gever()), aanbevolen(p, q)));
+    }
+
+    /** 1.11.5: "Aanbevolen: level 69 (jij bent level 60)" for a quest of the continent, orange / red when you are far under it; else null. */
+    @Nullable
+    public static Component aanbevolen(ServerPlayer p, Quest q) {
+        if (!Questlog.levelVrij(q) || q.lv() <= 1) {
+            return null;
+        }
+        int lv = Questlog.lvVoor(p, q);
+        net.minecraft.ChatFormatting k = nl.juiced.guhs.feature.vadsrijk.kern.LevelKloof.kleur(lv, q.lv());
+        return Component.translatable(P + "aanbevolen", q.lv(), lv).withStyle(k == net.minecraft.ChatFormatting.YELLOW ? net.minecraft.ChatFormatting.GRAY : k);
     }
 
     /** T-DIALOOG: the first step of a quest you have not taken yet (the talking screen's "if you say yes" line). */
@@ -87,7 +98,7 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         if (q.doelen().isEmpty()) {
             return van(p, q);
         }
-        return reis(p, doel(p, q, 0, Component.translatable(q.titelKey()), null));
+        return reis(p, doel(p, q, 0, Component.translatable(q.titelKey()), aanbevolen(p, q)));
     }
 
     /** V-INT: may swap an objective's explicit target for this player (add-only), e.g. the next refugee without soup (z6_s15). */

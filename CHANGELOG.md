@@ -3,6 +3,13 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.11.5 — Minecraft 26.1.2
+
+- **The continent is free:** whoever may come there (Hoogvads done) may enter every zone and take every quest, in any order; no level lock on quests, the airship line or De Kopermijn. Levels are advice ("Aanbevolen: level 69"). Quests that follow another quest of the same zone still do.
+- **Far under a creature's level** (continent only, dungeons and raids included): up to 3 levels is normal damage, every level below that x 0.9 of the level above it. The level on the nameplate turns orange from 4 and red from 8 levels above yours; a one-time tip explains it.
+- The full-album message of the Paradise names the right guh (Burgemuis Kaasje).
+- Website: Fingers of zones that are not open yet have no name.
+
 ## 1.11.4 — Minecraft 26.1.2
 
 - **Het Raderstation** (zone 7, main quest): the gear springs drop from Poetsers and Bezorgers wherever they are (60 %). They asked for a creature beaten in `z7_vadswatt`, but nothing spawns in the safe town: the silent streets are areas of their own, so the quest could not be done (only in the dungeon behind it).

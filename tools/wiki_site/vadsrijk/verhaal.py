@@ -13,6 +13,8 @@ chapter, Ringeling and Moeder Bron carry data-zone="6" (Ringeling's ending in th
 import os
 import shutil
 
+import re
+
 from .pages import ESC, t, p, spoiler
 
 BRON = ("docs", "wiki", "vadsrijk_verhaal")
@@ -139,13 +141,14 @@ PERSONEN = [
      "De oase wordt leeggepompt naar het oosten. Vrolijk Moeder Bron op en ze wijst de sterrenweg weer.", False),
 ]
 def _vinger_zone(z):
-    """1.10.18: a Finger of a zone that exists in the game (<= 6) carries its own zone, so --open-zones 5 does not publish Ringeling."""
-    nr = int(z.split()[-1])
-    return f' data-zone="{nr}"' if 5 < nr <= 6 else ""
+    """1.10.18: a Finger of a zone that exists in the game carries its own zone, so --open-zones 5 does not publish Ringeling."""
+    m = re.search(r"\d+$", z)
+    return f' data-zone="{m[0]}"' if m and int(m[0]) > 5 else ""
 
 
-VINGERS = [("De Pink", "Graaf Piepvel", "zone 3"), ("De Ringvinger", "Hertogin Ringeling", "zone 6"), ("De Lange Vinger", "Generaal Brie van Bluf", "zone 9"),
-           ("De Wijsvinger", "Kanselier Wijsneus", "zone 12"), ("De Duim", "Maarschalk Drukduim", "zone 16")]
+# (1.11.5) a Finger of a zone that is not open yet has no name here: who it is, is that zone's surprise
+VINGERS = [("De Pink", "Graaf Piepvel", "zone 3"), ("De Ringvinger", "Hertogin Ringeling", "zone 6"), ("De Wijsvinger", "Kanselier Wijsneus", "zone 7"),
+           ("De Lange Vinger", "?", "?"), ("De Duim", "?", "?")]
 
 # the world's timeline: (zone nr, when en, when nl, title en, title nl, text en, text nl, spoiler)
 TIJD = [
