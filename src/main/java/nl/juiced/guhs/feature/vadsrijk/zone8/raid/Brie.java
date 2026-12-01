@@ -225,7 +225,7 @@ public class Brie extends Z8RaidBaas {
         getNavigation().stop();
         anim("roep");
         zegGroep("vadsrijk.z8raid.brie.kondig." + z.id());
-        kaart("vadsrijk.z8raid.brie.zet." + z.id(), GOUD);
+        zeg("vadsrijk.z8raid.brie.zet." + z.id(), ChatFormatting.GOLD);   // (over the hotbar: a title card would hide his paws)
         sl.playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.HOSTILE, 1.5f, 0.8f);
     }
 
@@ -427,7 +427,7 @@ public class Brie extends Z8RaidBaas {
     public void eerlijk(ServerLevel sl, int kant) {
         eerlijk++;
         zegGroep("vadsrijk.z8raid.brie.eerlijk." + kant);
-        kaart("vadsrijk.z8raid.brie.kant." + kant, GOUD);
+        zeg("vadsrijk.z8raid.brie.kant." + kant, ChatFormatting.GOLD);
         Vec3 m = zMidden();
         double dx = kant == 2 ? -1 : kant == 3 ? 1 : 0, dz = kant == 0 ? -1 : kant == 1 ? 1 : 0;
         Vec3 van = m.add(dx * 15, 0, dz * 15), naar = m.subtract(dx * 4, 0, dz * 4);

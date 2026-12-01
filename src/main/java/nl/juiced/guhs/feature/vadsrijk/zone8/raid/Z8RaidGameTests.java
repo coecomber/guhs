@@ -286,6 +286,51 @@ public class Z8RaidGameTests {
         });
     }
 
+    /** The castle's pieces are in the jar, and the spots the code counts on are really there (portcullises, cardboard, floors). */
+    @GuhTest(template = "empty", batch = BATCH + "_bouw")
+    public static void burchtSjablonen(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        Z8RaidPlekken.testAnker = null;
+        Set<BlockPos> tralies = new java.util.HashSet<>(), karton = new java.util.HashSet<>(), vloer = new java.util.HashSet<>();
+        var s = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        int n = 0;
+        for (int i = 0; i < Z8RaidBouw.NX * Z8RaidBouw.NZ; i++) {
+            var id = nl.juiced.guhs.Guhs.id("vadsrijk/zone8/raid/burcht_" + i / Z8RaidBouw.NZ + "_" + i % Z8RaidBouw.NZ);
+            var t = sl.getStructureManager().get(id);
+            if (t.isEmpty()) {
+                continue;
+            }
+            n++;
+            BlockPos hoek = Z8RaidPlekken.anker().offset(Z8RaidBouw.MIN).offset(i / Z8RaidBouw.NZ * Z8RaidBouw.STUK, 0, i % Z8RaidBouw.NZ * Z8RaidBouw.STUK);
+            t.get().filterBlocks(hoek, s, Blocks.IRON_BARS).forEach(b -> tralies.add(b.pos()));
+            t.get().filterBlocks(hoek, s, Blocks.WHITE_TERRACOTTA).forEach(b -> karton.add(b.pos()));
+            for (var blok : List.of(Blocks.SMOOTH_QUARTZ, Blocks.POLISHED_BLACKSTONE, Blocks.DARK_OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.POLISHED_ANDESITE, Blocks.ANDESITE,
+                    Blocks.SMOOTH_STONE, Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT)) {
+                t.get().filterBlocks(hoek, s, blok).forEach(b -> vloer.add(b.pos()));
+            }
+            sl.getStructureManager().remove(id);
+        }
+        helper.assertTrue(n >= 20, "the pieces are in the jar: " + n);
+        for (int h = 2; h <= 5; h++) {
+            for (BlockPos b : Z8RaidPlekken.poort(h)) {
+                helper.assertTrue(tralies.contains(b), "portcullis " + h + " at " + b);
+            }
+        }
+        BlockPos a = Z8RaidPlekken.anker();
+        for (int y = Z8RaidPlekken.KARTON_Y0; y <= Z8RaidPlekken.KARTON_Y1; y++) {
+            for (int z = -Z8RaidPlekken.KARTON_Z; z <= Z8RaidPlekken.KARTON_Z; z++) {
+                helper.assertTrue(karton.contains(a.offset(Z8RaidPlekken.KARTON_X, y, z)), "cardboard at y " + y + " z " + z);
+            }
+        }
+        for (int h = 1; h <= Z8RaidPlekken.HALTES; h++) {
+            helper.assertTrue(vloer.contains(Z8RaidPlekken.landing(h).below()) && (h == 1 || vloer.contains(Z8RaidPlekken.midden(h).below())), "a floor under the landing and the middle of stop " + h);
+        }
+        for (int i = 0; i < 3; i++) {
+            helper.assertTrue(vloer.contains(BlockPos.containing(Z8RaidPlekken.sprong(i)).below()), "grass under bridge " + i);
+        }
+        helper.succeed();
+    }
+
     // ---- stop 1 -----------------------------------------------------------------------------------------------------------------
 
     @GuhTest(template = "empty", batch = BATCH + "_jacht", timeoutTicks = 300)
