@@ -60,7 +60,7 @@ import nl.juiced.guhs.world.ModDimensions;
 public class VadsrijkFtbGameTests {
     private static final String BATCH = "vadsrijk_ftb";
     static final Map<Integer, String> EIND = Map.of(1, "hq12_schaduw", 2, "z2_hq12_hartsplinter", 3, "z3_hq15_hoogvads",
-            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase", 7, "z7_hq05_wijstoren");
+            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase", 7, "z7_hq05_wijstoren", 8, "z8_hq05_ronde_tafel");
 
     private static ServerPlayer speler(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -276,7 +276,7 @@ public class VadsrijkFtbGameTests {
     public static void decoBlokken(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
         JsonObject nl = lang("nl_nl");
-        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 17 && VrFtbRegistry.ITEMS_PER_ID.size() == 17, "17 trophies (Z7-verhaal: + zone 7, raid 7, secrets 7)");
+        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 20 && VrFtbRegistry.ITEMS_PER_ID.size() == 20, "20 trophies (z8: + zone 8, raid 8, secrets 8)");
         ServerLevel vr = Vadsrijk.level(helper.getLevel().getServer());
         int x = 0;
         for (Map.Entry<String, DeferredBlock<TrofeeBlock>> e : VrFtbRegistry.TROFEEEN.entrySet()) {
