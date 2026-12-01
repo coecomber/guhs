@@ -609,11 +609,11 @@ def a_ezel():
 
 
 def a_letter():
-    """Walks backwards (the renderer turns him round); throws type. Happy: waves with both hands."""
+    """Walks backwards (turned round while he walks); throws type. Happy: waves with both hands."""
     return {
         "idle": anim(2.0, {"body": RP([(0, N0), (0.5, (0, 0, 4)), (1.0, N0), (1.5, (0, 0, -4)), (2.0, N0)], [(0, N0), (1.0, (0, 0.6, 0)), (2.0, N0)]),
                            "arm_l": zwaai(8, 2.0, 2), "arm_r": zwaai(-8, 2.0, 2)}),
-        "loop": anim(0.6, {"leg_l": zwaai(34, 0.6), "leg_r": zwaai(-34, 0.6), "arm_l": zwaai(-20, 0.6), "arm_r": zwaai(20, 0.6),
+        "loop": anim(0.6, {"root": R((0, (0, 180, 0)), (0.6, (0, 180, 0))), "leg_l": zwaai(34, 0.6), "leg_r": zwaai(-34, 0.6), "arm_l": zwaai(-20, 0.6), "arm_r": zwaai(20, 0.6),
                            "body": RP([(0, (0, 0, -7)), (0.3, (0, 0, 7)), (0.6, (0, 0, -7))], [(0, N0), (0.15, (0, 1, 0)), (0.3, N0), (0.45, (0, 1, 0)), (0.6, N0)])}),
         "aanval": eens(0.5, {"body": R((0, N0), (0.15, (14, 0, 0)), (0.28, (-18, 0, 0)), (0.5, N0)), "arm_l": R((0, N0), (0.15, (60, 0, 0)), (0.28, (-90, 0, 0)), (0.5, N0)),
                              "arm_r": R((0, N0), (0.15, (60, 0, 0)), (0.28, (-90, 0, 0)), (0.5, N0))}),
