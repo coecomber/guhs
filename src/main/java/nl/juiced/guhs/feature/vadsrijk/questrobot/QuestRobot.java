@@ -175,6 +175,52 @@ public final class QuestRobot {
         return robot.r;
     }
 
+    /**
+     * z8: plays only this zone, from the only thing the continent asks for (the main story of zones 1-5 done) and at this level (its
+     * quests' levels are advice: no grinding). Quest state, level and inventory are wiped like in {@link #speel}.
+     */
+    public static Rapport speelZone(ServerPlayer p, int zone, int level) {
+        init();
+        QuestRobot robot = new QuestRobot(p);
+        robot.r.totZone = zone;
+        robot.alleenZone = zone;
+        robot.beginLevel = level;
+        boolean was = ZONDER_GRIND;
+        ZONDER_GRIND = true;
+        ACTIEF.put(p.getUUID(), robot);
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.BOEK_VRIJ.add(p.getUUID());
+        try {
+            robot.alles(zone);
+        } finally {
+            ZONDER_GRIND = was;
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.BOEK_VRIJ.remove(p.getUUID());
+            ACTIEF.remove(p.getUUID());
+            for (RijkGuh g : robot.invallers.values()) {
+                g.discard();
+            }
+            Praat.vergeet(p);
+            QuestMotor.vergeet(p);
+        }
+        return robot.r;
+    }
+
+    private int alleenZone, beginLevel;
+
+    /** (speelZone) The main quests of zones 1-5 done, without their rewards. */
+    private void beginZone() {
+        CompoundTag qs = new CompoundTag();
+        for (Quest q : Quests.alle().values()) {
+            if (q.hoofd() && ZoneBoeken.zoneVan(q.id()) <= 5) {
+                CompoundTag t = new CompoundTag();
+                t.putInt("s", Questlog.KLAAR);
+                qs.put(q.id(), t);
+            }
+        }
+        Questlog.data(p).put("q", qs);
+        Spelers.zetLevel(p, beginLevel);
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, alleenZone);
+    }
+
     // ---- the run -----------------------------------------------------------------------------------------------------------------
 
     private void alles(int totZone) {
@@ -184,9 +230,12 @@ public final class QuestRobot {
         p.getInventory().clearContent();
         Spelers.zetLevel(p, 1);
         nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zetHoogste(p, Math.min(6, totZone));   // 1.10.2 (see speel)
+        if (alleenZone > 0) {
+            beginZone();
+        }
         List<Quest> lijst = new ArrayList<>();
         for (Quest q : Quests.alle().values()) {
-            if (ZoneBoeken.zoneVan(q.id()) <= totZone) {
+            if (alleenZone > 0 ? ZoneBoeken.zoneVan(q.id()) == alleenZone : ZoneBoeken.zoneVan(q.id()) <= totZone) {
                 lijst.add(q);
                 r.quests.put(q.id(), new Uitslag(q));
             }
