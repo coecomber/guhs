@@ -209,7 +209,8 @@ public final class Vondsten {
             if (p.isSpectator() || RijkScenes.bezig(p)) {
                 continue;
             }
-            sync(p, sl, false);
+            // (every 5 s once more: the client drops them on a level change, and the list may be the same when you come back)
+            sync(p, sl, server.getTickCount() % 100 == 3 && VERSTUURD.containsKey(p.getUUID()));
             if (p.isPassenger()) {
                 rijdend(p, sl);
             }

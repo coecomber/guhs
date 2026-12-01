@@ -46,6 +46,9 @@ public final class VondstClient {
     private static final double MERK = 32, GLOED = 24, REIK = 5;
     private static final Map<String, Ding> DINGEN = new HashMap<>();
     private static int volgnummer = -5_200_000;
+    /** The level the objects are in (a new one: start again). */
+    @Nullable
+    private static ClientLevel van;
 
     /** One object. */
     private static final class Ding {
@@ -118,6 +121,10 @@ public final class VondstClient {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             return;
+        }
+        if (van != level) {
+            wis();
+            van = level;
         }
         ListTag l = data.getListOrEmpty("l");
         Map<String, CompoundTag> nieuw = new HashMap<>();
@@ -199,7 +206,7 @@ public final class VondstClient {
         if (mc.player == null || mc.level == null || DINGEN.isEmpty()) {
             return;
         }
-        if (!Vadsrijk.in(mc.player)) {
+        if (!Vadsrijk.in(mc.player) || van != mc.level) {
             wis();
             return;
         }
