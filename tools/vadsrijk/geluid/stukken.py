@@ -522,4 +522,6 @@ def alle():
     l += zijdeland.alle()
     import vadswatt   # Z7-ambacht: zone 7, Vadswatt (area + town themes silent/half/lit, bosses with phases + fanfares, 2 stingers)
     l += vadswatt.alle()
+    import ridderrijk   # Z8-leven: zone 8, Het Ridderrijk (area + town themes, bosses with phases + fanfares, the raid's gallop, the finale film)
+    l += ridderrijk.alle()
     return l
