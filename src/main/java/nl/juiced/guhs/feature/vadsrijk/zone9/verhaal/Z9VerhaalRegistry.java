@@ -14,8 +14,10 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,6 +40,7 @@ import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.entity.GuhEntity;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtSchermen;
+import nl.juiced.guhs.feature.vadsrijk.economie.Winkels;
 import nl.juiced.guhs.feature.vadsrijk.huizen.Menus;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
@@ -89,7 +92,10 @@ public final class Z9VerhaalRegistry {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GUH.get(), GuhEntity.createAttributes().build()));
-        modBus.addListener((FMLCommonSetupEvent e) -> Z9Zicht.verbind());
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            Z9Zicht.verbind();
+            drukker();
+        }));
         Z9Npcs.init();
         Z9Haken.registreer();
         Z9Keuze.registreer();
@@ -124,6 +130,7 @@ public final class Z9VerhaalRegistry {
     /** De Boekenlegger: bank, Knuffelkwartier, the teachers' workshops, the inn's bed, Kantlijn who knows which tales have no end yet. */
     private static void diensten() {
         Bank.bankier("z9_hoofdletter");
+        optie("z9_zetfout", Z9Verhaal.Z + "drukker.optie", p -> Winkels.winkel(DRUKKER) != null, p -> Winkels.open(p, DRUKKER));
         optie("z9_kolom", "vadsrijk.huizen.optie.naar_wijk", p -> true, p -> Menus.poort(p, p.level() instanceof ServerLevel sl ? Npcs.levend(sl, "z9_kolom") : null));
         optie("z9_garen", "vadsrijk.ambacht.optie.werk", p -> true, p -> AmbachtSchermen.werkplaats(p, Ambacht.SMEDEN, "z9_leermeester_naaien"));
         optie("z9_leeslamp", "vadsrijk.ambacht.optie.werk", p -> true, p -> AmbachtSchermen.werkplaats(p, Ambacht.KOKEN, "z9_leermeester_koken"));
@@ -163,6 +170,26 @@ public final class Z9VerhaalRegistry {
             l.add(new Praat.Regel(null, naam, verborgen ? Z + "wijs.verborgen" : Z + "wijs." + s));
         }
         return l;
+    }
+
+    /** Drukker Zetfout's second counter: the walls of the bigguhs (blocks of the slice spullen, sent home by the Post); nothing without it. */
+    static final String DRUKKER = "z9_drukker";
+    static final List<String> MUREN = List.of("wafelmuur", "peperkoekmuur", "kaasmuur");
+    static final int MUUR_AANTAL = 16;
+    static final long MUUR_PRIJS = 1500;
+
+    private static void drukker() {
+        List<Winkels.Waar> waren = new ArrayList<>();
+        for (String m : MUREN) {
+            Identifier id = Guhs.id("vr_z9_sier_" + m);
+            if (BuiltInRegistries.ITEM.containsKey(id)) {
+                Item i = BuiltInRegistries.ITEM.getValue(id);
+                waren.add(new Winkels.Waar(m, Winkels.Soort.POST, MUUR_PRIJS, () -> new ItemStack(i, MUUR_AANTAL), ""));
+            }
+        }
+        if (!waren.isEmpty()) {
+            Winkels.registreer(new Winkels.Winkel(DRUKKER, false, List.copyOf(waren)));
+        }
     }
 
     static void optie(String npc, String tekst, Predicate<ServerPlayer> zichtbaar, Consumer<ServerPlayer> doe) {

@@ -641,7 +641,10 @@ public final class Z9Haken {
     private static void bijPlek(ServerPlayer p, String poi) {
         switch (poi) {
             case "z9_ballenkelder" -> Z9Verhaal.zeg(p, "kelder", ChatFormatting.GREEN);
-            case "z9_spiegelwater" -> Z9Verhaal.zegt(p, "z9_reiger", "spiegelwater");
+            case "z9_spiegelwater" -> {
+                Z9Verhaal.zegt(p, "z9_reiger", "spiegelwater");
+                Z9Verhaal.doe(p, "z9_leen:zwanenvleugels:60");   // (slice spullen: a minute of swan wings, only to look at)
+            }
             case "z9_hol_landing" -> Z9Verhaal.zegt(p, "z9_alice", "landing");
             case "z9_doorn_kamer" -> Z9Verhaal.zeg(p, "doornkamer", ChatFormatting.LIGHT_PURPLE);
             case "z9_winkel" -> Z9Verhaal.zegt(p, "z9_niks", "winkel");

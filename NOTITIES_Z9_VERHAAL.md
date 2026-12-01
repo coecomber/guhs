@@ -19,6 +19,8 @@
 - **Herberg:** Leeslamp vult je vads (zelfde als een rustpunt). Leermeesters: Garen (smidse/naaien), Leeslamp (koken/brouwen).
 - **Doornguhsje in het boek:** vier rijen "???: Zzz" (slotregel, twee quests, het dutje) en het geheim; nooit een plek.
 
+- **Winkel:** Drukker Zetfout verkoopt naast de gewone winkel de drie muurblokken van spullen9 (16 voor 1500, per Post naar huis; verschijnt zodra die items bestaan). Spiegelwater: `z9_leen:zwanenvleugels:60`.
+
 ## Deel B (na de merge van zone 8)
 1. FTB hoofdstuk 9 (`ftb/**`, `vadsrijk_y_ftb.py`, `make_ftbquests.py`, CHAPTER_VERSION +1), `WACHT` van Z9Contract: "ftb" weg.
 2. Questrobot: `QuestRobot.speelZone(p, 9, 78 en 60)` in `Z9TrackerGameTests` (de haken `Z9Haken.robot` staan klaar; `alleenZone`), verwacht zonder wezens: 7 quests wachten op wezens.

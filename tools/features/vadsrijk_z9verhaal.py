@@ -289,6 +289,7 @@ OVERIG = {
     Z + "wijs.geen": "Allemaal af. Alle dertien. Ik heb het drie keer nageteld en één keer gehuild.",
     Z + "wijs.verborgen": "En eentje die niet in de inhoud staat. Ik weet niet waar. Ik hoor alleen iemand snurken.",
     Z + "herberg.optie": "Even liggen (je vads wordt weer vol)", Z + "herberg": "Eén hoofdstuk dutten. Zo. Je ziet er weer uit als een nieuwe bladzijde.",
+    Z + "drukker.optie": "Gedrukte muren (wafel, peperkoek, kaas)", "vadsrijk.economie.winkel.z9_drukker": "De muren van Drukker Zetfout",
     Z + "zegt": "%s: %s",
     # extra lines for who saw more of the continent
     Z + "extra.guhbin": "Jij was het! Van de soep! Iemand die weggeeft zonder te stelen. Kan dat zomaar?",
