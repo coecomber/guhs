@@ -80,6 +80,12 @@ public record VondstLook(String item, String stand, int kleur, float schaal, flo
         return (o != null && o.has("stand") ? o.get("stand").getAsString() : stand).equals("grond");
     }
 
+    /** Where the object is drawn, from its spot. */
+    net.minecraft.world.phys.Vec3 verschuiving(String id) {
+        JsonObject o = plek.getOrDefault(id, new JsonObject());
+        return new net.minecraft.world.phys.Vec3(f(o, "dx", dx), f(o, "hoog", hoog), f(o, "dz", dz));
+    }
+
     /** Writes this look for one spot into a sync tag (the spot's own values win). */
     void schrijf(CompoundTag t, String id) {
         JsonObject o = plek.getOrDefault(id, new JsonObject());

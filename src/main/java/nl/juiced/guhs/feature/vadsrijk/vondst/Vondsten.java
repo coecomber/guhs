@@ -312,6 +312,13 @@ public final class Vondsten {
         return new Vec3(pos.getX() + 0.5, y, pos.getZ() + 0.5);
     }
 
+    /** Close enough to click: to the spot or to the object itself (a poster may hang up to 5 blocks beside its spot). */
+    private static boolean inBereik(ServerPlayer p, ServerLevel sl, VondstLook look, String id, BlockPos b) {
+        Vec3 v = plaats(sl, look, id, b);
+        double r = BEREIK * BEREIK;
+        return p.getEyePosition().distanceToSqr(v) <= r || p.getEyePosition().distanceToSqr(v.add(look.verschuiving(id))) <= r;
+    }
+
     private static void rijdend(ServerPlayer p, ServerLevel sl) {
         List<Runnable> doe = new ArrayList<>();
         elk(p, (q, d, look, id, pos) -> {
@@ -350,7 +357,7 @@ public final class Vondsten {
             for (int i = 0; i < q.doelen().size(); i++) {
                 Quest.Doel d = q.doelen().get(i);
                 BlockPos b = d.doel().equals(doel) && !Questlog.doelKlaar(p, q, i) ? s.mist().apply(p).get(id) : null;
-                if (b != null && p.getEyePosition().distanceToSqr(plaats(sl, look, id, b)) <= BEREIK * BEREIK) {
+                if (b != null && inBereik(p, sl, look, id, b)) {
                     vind(p, sl, q, d, s, id, b);
                     return true;
                 }
