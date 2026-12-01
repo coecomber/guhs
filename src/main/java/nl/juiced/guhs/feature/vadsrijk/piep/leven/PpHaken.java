@@ -54,6 +54,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.KampvuurReizen;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing;
 import nl.juiced.guhs.quest.GuhAdvancements;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 
 /**
  * The hooks of Het Piep Paradijs (slice leven): finding it (the first time: a title card, "sst... lief zijn"), the spots of the little
@@ -84,6 +85,16 @@ public final class PpHaken {
     }
 
     static void registreer() {
+        // 1.11.6 "Vindbaar": the finds are objects you click; spots in order and "one of these" for the tracker
+        PpLevenPlekken.VONDST.forEach((teller, plekken) -> Vondsten.vondst(teller, plekken, (p, sl, id, b) -> vind(p, sl, teller, id, b)));
+        for (int i = 1; i <= 3; i++) {
+            eerst("pp_deurtje_" + i);
+        }
+        eerst("pp_bellendraaknest");
+        Vondsten.doelwit("pp:rust_hangmat", p -> {
+            BlockPos a = PpLevenPlekken.poi("pp_hangmat_1"), b = PpLevenPlekken.poi("pp_hangmat_2");
+            return a.distToCenterSqr(p.position()) <= b.distToCenterSqr(p.position()) ? Map.of("hangmat_1", a) : Map.of("hangmat_2", b);
+        });
         NpcHaken.EIGEN_POI.add(id -> id.startsWith("pp_"));
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add(PpHaken::stap);
         QuestStap.ROUTES.add(0, PpHaken::route);   // (before the zones' airship hops: they bring you to the mainland first)
@@ -102,6 +113,11 @@ public final class PpHaken {
                 .add(new QuestMotor.ExtraOptie(Z + "optie.koortje", p -> !PpKoortje.bezig(p), PpKoortje::begin));
         Kampvuren.KLEEDJES.addAll(PpLevenPlekken.KLEEDJES.values());
         Flauwvallen.CHECKPOINT_KIEZER.add(PpHaken::wakker);
+    }
+
+    /** A spot objective: only marked while it is the one to do. */
+    private static void eerst(String poi) {
+        Vondsten.doelwit("poi:" + poi, p -> wachtOp(p, "poi:" + poi) ? Map.of(poi, PpLevenPlekken.poi(poi)) : Map.of());
     }
 
     static boolean meldGedaan(ServerPlayer p, String... events) {
@@ -291,6 +307,9 @@ public final class PpHaken {
             "pp_lampjes", 0xFFF09A);
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort) {
+        if (Vondsten.neemtOver(soort)) {
+            return;   // (1.11.6: an object you click)
+        }
         CompoundTag gevonden = Questlog.map(p, soort);
         ParticleOptions glinster = new DustParticleOptions(KLEUR.getOrDefault(soort, 0xFFFFFF), 1.3f);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
@@ -301,16 +320,30 @@ public final class PpHaken {
             double y = p.level() == sl && sl.isLoaded(b) ? Npcs.vloer(sl, b) : b.getY();   // (the glitter lies on the floor of its own column)
             sl.sendParticles(p, glinster, false, false, b.getX() + 0.5, y + 0.7, b.getZ() + 0.5, 3, 0.25, 0.3, 0.25, 0.01);
             if (NpcHaken.bij(p, BlockPos.containing(b.getX(), y, b.getZ()), PpLevenPlekken.VIND_STRAAL, PpLevenPlekken.VIND_HOOGTE)) {
-                gevonden.putBoolean(e.getKey(), true);
-                p.level().playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.5f);
-                p.sendSystemMessage(Component.translatable(Z + "vondst." + soort, gevonden.size(), plekken.size()).withStyle(ChatFormatting.LIGHT_PURPLE));
-                if (soort.equals("pp_herinnering")) {
-                    p.sendSystemMessage(Component.translatable(Z + "herinnering." + e.getKey()).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
-                }
-                Questlog.tel(p, Quest.Doel.Type.GEHEIM, d -> d.doel().equals("teller:" + soort), 1);
-                Questlog.kijkLive(p);
+                vind(p, sl, soort, e.getKey(), b);
             }
         }
+    }
+
+    /** One of a quest's finds. */
+    static void vind(ServerPlayer p, ServerLevel sl, String soort, String id, BlockPos b) {
+        CompoundTag gevonden = Questlog.map(p, soort);
+        if (gevonden.getBooleanOr(id, false)) {
+            return;
+        }
+        gevonden.putBoolean(id, true);
+        p.level().playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.5f);
+        p.sendSystemMessage(Component.translatable(Z + "vondst." + soort, gevonden.size(), PpLevenPlekken.VONDST.get(soort).size())
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (soort.equals("pp_herinnering")) {
+            p.sendSystemMessage(Component.translatable(Z + "herinnering." + id).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+        } else if (soort.equals("pp_lampjes")) {   // (it burns)
+            double y = sl.isLoaded(b) ? Npcs.vloer(sl, b) : b.getY();
+            p.level().playSound(null, b, SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.8f, 1.3f);
+            sl.sendParticles(ParticleTypes.END_ROD, b.getX() + 0.5, y + 0.7, b.getZ() + 0.5, 12, 0.25, 0.3, 0.25, 0.02);
+        }
+        Questlog.tel(p, Quest.Doel.Type.GEHEIM, d -> d.doel().equals("teller:" + soort), 1);
+        Questlog.kijkLive(p);
     }
 
     // ---- the Kraamkamer ---------------------------------------------------------------------------------------------------------------

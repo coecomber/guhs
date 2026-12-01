@@ -177,6 +177,7 @@ public final class PpBewoners {
         VORIGE.remove(p.getUUID());
         SNEL.remove(p.getUUID());
         KALM.remove(p.getUUID());
+        PpPlonsje.vergeet(p);
     }
 
     @Nullable
@@ -543,6 +544,46 @@ public final class PpBewoners {
     static int bellen(ServerLevel sl) {
         BELLEN.removeIf(PpZeepbel::isRemoved);
         return (int) BELLEN.stream().filter(b -> b.level() == sl).count();
+    }
+
+    /** (1.11.6, the tracker) the nearest one of these near you that shows itself, else (not for the night ones) its nearest home. */
+    static Map<String, BlockPos> dichtst(ServerPlayer p, PpSoort s, boolean thuis) {
+        BlockPos beste = null;
+        double d = Double.MAX_VALUE;
+        for (Groep g : GROEPEN) {
+            if (g.level != p.level()) {
+                continue;
+            }
+            for (Lid l : g.leden) {
+                double a = l.d.distanceToSqr(p);
+                if (l.d.soort() == s && !l.d.isRemoved() && a < d && PpPlaatsen.inBekken(l.d.getX(), l.d.getZ())) {
+                    d = a;
+                    beste = l.d.blockPosition();
+                }
+            }
+        }
+        if (beste == null && thuis) {
+            for (PpPlaatsen.Thuis t : PpPlaatsen.ALLE) {
+                double a = t.plek().distToCenterSqr(p.position());
+                if (t.soort() == s && a < d) {
+                    d = a;
+                    beste = t.plek();
+                }
+            }
+        }
+        return beste == null ? Map.of() : Map.of(s.id(), beste);
+    }
+
+    /** (1.11.6, the tracker) the nearest soap bubble, else the creature that blows them (only by day, with you close to it). */
+    static Map<String, BlockPos> dichtsteBel(ServerPlayer p) {
+        PpZeepbel beste = null;
+        for (PpZeepbel b : BELLEN) {
+            if (!b.isRemoved() && b.level() == p.level() && PpPlaatsen.inBekken(b.getX(), b.getZ())
+                    && (beste == null || b.distanceToSqr(p) < beste.distanceToSqr(p))) {
+                beste = b;
+            }
+        }
+        return beste != null ? Map.of("bel", beste.blockPosition()) : dichtst(p, PpSoort.BELLENDRAAKJE, false);
     }
 
     static void bel(PpZeepbel b) {

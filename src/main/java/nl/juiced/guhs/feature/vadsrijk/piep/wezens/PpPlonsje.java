@@ -1,5 +1,9 @@
 package nl.juiced.guhs.feature.vadsrijk.piep.wezens;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 import javax.annotation.Nullable;
 
 import net.minecraft.ChatFormatting;
@@ -14,8 +18,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.feature.vadsrijk.ambacht.Eten;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
+import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
+import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 
 /**
  * Plonsje, the shy creature of the lake (piep-wezens). One at a time: it hides under water, comes up at a random deep spot round
@@ -61,8 +70,45 @@ final class PpPlonsje {
             return false;
         }
         String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+        Consumable c = s.get(DataComponents.CONSUMABLE);
         return !id.contains("parelkoi") && (s.has(DataComponents.FOOD) || id.equals("kaas_knabbels") || id.equals("kelp") || id.equals("seagrass")
-                || id.endsWith("piepkaasje") || id.endsWith("piepkers"));
+                || id.endsWith("piepkaasje") || id.endsWith("piepkers") || id.endsWith("paradijshoning")
+                || s.getItem() instanceof Eten.EtenItem || c != null && c.animation() == ItemUseAnimation.EAT);   // (1.11.6: everything players cook)
+    }
+
+    /** How often it says what it likes (ticks). */
+    private static final int LUST_PAUZE = 50;
+    static final int LUST_REGELS = 3;
+    private static final Map<UUID, Long> GEZEGD = new ConcurrentHashMap<>();
+
+    /** Is feeding Plonsje an open objective of one of this player's quests? */
+    static boolean moetVoeren(ServerPlayer p) {
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                if (q.doelen().get(i).doel().equals("pp:plonsje_gevoerd") && !Questlog.doelKlaar(p, q, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Right-clicked with something it does not eat while you should feed it: a line with what it does like. True when it said so. */
+    static boolean lustNiet(ServerPlayer p) {
+        ItemStack s = p.getMainHandItem();
+        long nu = p.level().getGameTime();
+        Long vorige = GEZEGD.get(p.getUUID());
+        if (s.isEmpty() || lekkers(s) || !moetVoeren(p) || vorige != null && nu >= vorige && nu - vorige < LUST_PAUZE) {
+            return false;
+        }
+        GEZEGD.put(p.getUUID(), nu);
+        p.sendSystemMessage(Component.translatable("vadsrijk.pp_wezens.plonsje.bah." + (1 + p.getRandom().nextInt(LUST_REGELS)), s.getHoverName())
+                .withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    static void vergeet(ServerPlayer p) {
+        GEZEGD.remove(p.getUUID());
     }
 
     /** Right-click with something tasty: one bite. */

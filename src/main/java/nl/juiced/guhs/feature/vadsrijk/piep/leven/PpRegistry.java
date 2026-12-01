@@ -52,11 +52,20 @@ public final class PpRegistry {
             () -> EntityType.Builder.<PpKijker>of(PpKijker::new, MobCategory.MISC).sized(0.9f, 0.8f).eyeHeight(0.55f).clientTrackingRange(10)
                     .noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_pp_kijker"))));
 
+    /** The quest objects you see lying about (1.11.6, VondstLook): only looks, nobody ever has one. */
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Guhs.MODID);
+    static {
+        for (String id : java.util.List.of("vr_pp_herinnering", "vr_pp_spaak", "vr_pp_kopje", "vr_pp_hoefje", "vr_pp_lampje", "vr_pp_eitje")) {
+            ITEMS.registerSimpleItem(id, () -> new net.minecraft.world.item.Item.Properties());
+        }
+    }
+
     private PpRegistry() {
     }
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
+        ITEMS.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(MUIS.get(), GuhEntity.createAttributes().build());
             e.put(BLUB.get(), GuhEntity.createAttributes().build());

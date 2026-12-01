@@ -44,6 +44,7 @@ import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk;
 import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.As;
 import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.Bron;
 import nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.Variant;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 
 /**
  * Het Piep Paradijs, slice WEZENS: the creatures of the basin ({@link PpBewoners}, {@link PpDier}), the Knuffelalbum ({@link PpAlbum}),
@@ -117,6 +118,12 @@ public final class PpWezens {
         ENTITIES.register(modBus);
         DEELTJES.register(modBus);
         registreer();
+        // 1.11.6 "Vindbaar": the tracker goes to the creature a quest asks for
+        for (PpSoort s : List.of(PpSoort.WOLKENSCHAAPJE, PpSoort.PLUISEENHOORNTJE, PpSoort.BELLENDRAAKJE, PpSoort.GLIMFEETJE)) {
+            boolean thuis = s == PpSoort.WOLKENSCHAAPJE || s == PpSoort.PLUISEENHOORNTJE;   // (the dragon's nest is for you to find; the fairies: at night)
+            Vondsten.doelwit("pp:geaaid_" + s.id(), p -> PpBewoners.dichtst(p, s, thuis));
+        }
+        Vondsten.doelwit("pp:bel_geplopt", PpBewoners::dichtsteBel);
         QuestMotor.ACTIES.put("pp_huisdier", PpWezens::huisdier);
         NpcRollen.koppelMet("pp_huisdier", PpWezens::huisdier);
         QuestMotor.ACTIES.put("pp_rijdier", PpWezens::rijdier);

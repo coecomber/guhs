@@ -7,6 +7,9 @@ import net.neoforged.bus.api.IEventBus;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.NiemandslandBoek;
 import nl.juiced.guhs.feature.vadsrijk.voltooiing.ZoneBoeken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import nl.juiced.guhs.Guhs;
 
 /**
  * Round 3, slice leven: life in no-man's-land between Het Zijdeland and Vadswatt ({@link NlNpcs}, {@link NlHaken},
@@ -18,10 +21,19 @@ public final class NlRegistry {
     /** Vadsmunten for a full no-man's-land page. */
     static final long BELONING = 20000;
 
+    /** The quest objects you see lying about (1.11.6, VondstLook): only looks, nobody ever has one. */
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Guhs.MODID);
+    static {
+        for (String id : List.of("vr_nl_dobber", "vr_nl_veertje", "vr_nl_bloemetjes")) {
+            ITEMS.registerSimpleItem(id, () -> new Item.Properties());
+        }
+    }
+
     private NlRegistry() {
     }
 
     public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
         NlNpcs.init();
         NlHaken.registreer();
         boek();

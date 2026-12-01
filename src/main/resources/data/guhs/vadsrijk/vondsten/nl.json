@@ -1,0 +1,46 @@
+{
+  "teller:z7_nl_dobber": {
+    "item": "guhs:vr_nl_dobber",
+    "kleur": "FF5050",
+    "schaal": 0.8
+  },
+  "teller:z7_nl_bloemen": {
+    "item": "guhs:vr_nl_bloemetjes",
+    "kleur": "FF9AC8"
+  },
+  "teller:z7_nl_veren": {
+    "item": "guhs:vr_nl_veertje",
+    "kleur": "FFFFFF"
+  },
+  "poi:z7_nl_kist": {
+    "item": "minecraft:chest",
+    "kleur": "FFC860",
+    "schaal": 1.5,
+    "hoog": -0.56
+  },
+  "poi:z7_nl_uitkijktoren": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_nl_baan_1": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AFF9A"
+  },
+  "poi:z7_nl_baan_2": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AFF9A"
+  },
+  "poi:z7_nl_baan_3": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AFF9A"
+  },
+  "poi:z7_nl_baan_4": {
+    "item": "",
+    "stand": "grond",
+    "kleur": "9AFF9A"
+  }
+}

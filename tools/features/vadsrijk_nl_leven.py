@@ -24,9 +24,9 @@ JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "v
 _RUST = "bij de karavaanrustplaats waar de roze woestijn groen wordt, aan de weg van het Zijdeland naar Vadswatt"
 _BRUG = "bij het brugwachtershuisje aan de grote brug over De Vadsstroom, op de weg naar Vadswatt"
 _STEIGER = "bij de steiger aan De Vadsstroom, oostelijk van de grote brug"
-_WEIDE = "op de bloemenweide met de bijenkorf, ten zuiden van de brug naar Vadswatt"
+_WEIDE = "op de bloemenweide met de bijenkorf, ten noordwesten van de grote brug naar Vadswatt"
 _TOREN = "bij de vervallen uitkijktoren, ten oosten van de weg naar Vadswatt"
-_STAL = "bij de Pluimguh-stal aan de weg van het Zijdeland naar Vadswatt, waar het zand groen wordt (ten zuidwesten van de karavaanrustplaats, het zandpaadje 'stalpad' af)"
+_STAL = "bij de Pluimguh-stal aan de weg van het Zijdeland naar Vadswatt, waar het zand groen wordt (ten noordwesten van de karavaanrustplaats, het zandpaadje 'stalpad' af)"
 
 NPCS = {
     "nl_karavaanguh": ("Karavaanguh Kameelhaar", [
@@ -99,7 +99,7 @@ NPCS = {
 
 PLEK_POI = {
     "z7_nl_karavaanrust": _RUST,
-    "z7_nl_kist": "bij de oever onder de grote brug over De Vadsstroom, aan de zuidkant (de kist ligt tussen het riet)",
+    "z7_nl_kist": "op het zandstrandje aan de zuidoever van De Vadsstroom, links naast de grote brug",
     "z7_nl_uitkijktoren": "boven op de vervallen uitkijktoren ten oosten van de weg naar Vadswatt",
     "z7_nl_steiger": _STEIGER,
     "z7_nl_pluimguhstal": _STAL,
@@ -134,7 +134,7 @@ def Q(id, gever, titel, tekst, doelen, aanbod, bezig, klaar, munten=0, lv=62, in
 Q("z7_nl_kist", "nl_karavaanguh", "De verloren kist",
   "Bij de grote brug over De Vadsstroom viel er een kist van de karavaan. Kameelhaar zag het te laat: de bultguh was al aan het grazen. "
   "In de kist zitten dadels voor de markt van Vadswatt.",
-  [D("gebied", "poi:z7_nl_kist", 1, "Zoek de kist bij de oever onder de grote brug over De Vadsstroom (tussen het riet)", plek="poi:z7_nl_kist"),
+  [D("gebied", "poi:z7_nl_kist", 1, "Pak de kist op (rechtsklik): op het zandstrandje aan de zuidoever, links naast de grote brug", plek="poi:z7_nl_kist"),
    D("praat", "z7_veerkracht", 1, "Breng de kist naar Marktkoopman Veerkracht in de Overdekte Markt van Vadswatt", plek="npc:z7_veerkracht")],
   [("npc", "Mijn kist! Ergens bij de brug is hij van de bultguh gegleden. Ze was aan het grazen. Ze graast altijd."),
    ("npc", "Wil jij hem naar Vadswatt brengen? Naar Marktkoopman Veerkracht, in de markt. Hij wacht op mijn dadels.")],
@@ -144,7 +144,7 @@ Q("z7_nl_kist", "nl_karavaanguh", "De verloren kist",
   munten=8000)
 Q("z7_nl_tol", "nl_brugwachter", "Tol in knabbels",
   "Tolguh Knabbeltol bewaakt de grote brug naar Vadswatt. Hij vraagt tol. In knabbels. Of in iets anders, als je lief kijkt.",
-  [D("meld", "z7_nl:tol", 1, "Betaal Tolguh Knabbeltol de tol bij zijn huisje aan de grote brug", plek="npc:nl_brugwachter")],
+  [D("meld", "z7_nl:tol", 1, "Betaal de tol: klik nog eens op Tolguh Knabbeltol, bij zijn huisje aan de grote brug", plek="npc:nl_brugwachter")],
   [("npc", "Tol! Eén knabbel. Of twee. Of een knuffel. Ik neem ook knuffels aan."),
    ("npc", "Klik nog eens op me, dan betaal je. Ik heb een bakje.")],
   "De tol betalen bij Knabbeltol.",
@@ -153,16 +153,16 @@ Q("z7_nl_tol", "nl_brugwachter", "Tol in knabbels",
   munten=3000, xp=500)
 Q("z7_nl_dobber", "nl_visser", "Het rode dobbertje",
   "Visser Dobber is zijn rode dobber kwijt. Hij dreef weg op De Vadsstroom en spoelde ergens aan.",
-  [D("geheim", "teller:z7_nl_dobber", 1, "Zoek het rode dobbertje langs de oever bij de steiger: zoek de rode glinster", plek="poi:z7_nl_steiger")],
+  [D("geheim", "teller:z7_nl_dobber", 1, "Raap het rode dobbertje op (rechtsklik): aangespoeld op het strandje oostelijk van de steiger", plek="poi:z7_nl_steiger")],
   [("npc", "Mijn dobbertje! Rood met een wit puntje. Hij dreef weg. Ik durfde niet te zwemmen. De otterguh keek."),
-   ("npc", "Hij ligt vast ergens langs de oever. Rood glinstert mooi in de zon.")],
-  "Het rode dobbertje langs de oever.",
+   ("npc", "Hij ligt vast ergens op het strandje naast de steiger. Rood zie je van ver.")],
+  "Het rode dobbertje op het strandje naast de steiger.",
   [("npc", "Dat is hem! Je bent een held. Een natte held, misschien, maar een held."),
    ("npc", "Neem dit mee. Een visverhaal. Het is gratis. Ze zijn altijd gratis.")],
   munten=5000)
 Q("z7_nl_picknick", "nl_slaper", "Bloemen voor de picknick",
   "Dutje ligt al drie dagen te slapen op zijn picknickkleed. In zijn slaap mompelt hij iets over bloemen.",
-  [D("geheim", "teller:z7_nl_bloemen", 3, "Pluk 3 bloemetjes op de bloemenweide en leg ze bij het picknickkleed: zoek de roze glinsters",
+  [D("geheim", "teller:z7_nl_bloemen", 3, "Pluk 3 bosjes bloemetjes (rechtsklik) op de bloemenweide rond Dutjes picknickkleed",
      plek="poi:z7_nl_weide")],
   [("npc", "...zzz... de picknick... er moeten bloemen bij... drie... zzz..."),
    ("npc", "...zzz... niet wakker maken... zzz...")],
@@ -189,7 +189,7 @@ Q("z7_nl_geruchten", "nl_reiziger_1", "Geruchten over het Paradijs",
                             ("npc", "Er staat een oude wegwijzer, half onder de ranken. Er staat iets op als 'P..p P..rad..s'. Dan ben je dichtbij.")]})
 Q("z7_nl_uitkijk", "nl_kampvuurguh", "De vervallen uitkijktoren",
   "Grapjesguh Giechel zegt dat je vanaf de vervallen uitkijktoren zowel het Zijdeland als Vadswatt kunt zien. En hij wil weten of het waar is.",
-  [D("gebied", "poi:z7_nl_uitkijktoren", 1, "Klim boven op de vervallen uitkijktoren", plek="poi:z7_nl_uitkijktoren")],
+  [D("gebied", "poi:z7_nl_uitkijktoren", 1, "Klim binnen in de vervallen uitkijktoren naar boven en ga op de bovenste vloer staan", plek="poi:z7_nl_uitkijktoren")],
   [("npc", "Daarboven zie je alles. Zeggen ze. Ik ben er nooit geweest. Ik heb hoogtevrees. Haha. Nee echt."),
    ("npc", "Klim jij? Dan vertel je mij wat je ziet. Dan hoef ik niet.")],
   "Boven op de uitkijktoren.",
@@ -201,7 +201,7 @@ Q("z7_nl_uitkijk", "nl_kampvuurguh", "De vervallen uitkijktoren",
 Q("z7_nl_pluim1", "nl_pluimmeester", "Pluimguh-stal: veertjes overal",
   "In de Pluimguh-stal hebben de Pluimguhs zich uitgeschud. Overal liggen veertjes. Stalmeester Pluimpaard wil ze terug: een Pluimguh "
   "zonder al zijn veren rent scheef.",
-  [D("geheim", "teller:z7_nl_veren", 3, "Raap 3 losgeschudde pluimveertjes op rond de Pluimguh-stal: zoek de witte glinsters",
+  [D("geheim", "teller:z7_nl_veren", 3, "Raap 3 witte pluimveertjes op (rechtsklik): in en achter de Pluimguh-stal",
      plek="poi:z7_nl_pluimguhstal")],
   [("npc", "Hatsjoe! Pardon. De Pluimguhs hebben zich uitgeschud. Hier ligt een veer, daar ligt een veer, in mijn thee ligt een veer."),
    ("npc", "Raap er drie op, dan steek ik ze terug. Voorzichtig. Ze kriebelen.")],
@@ -225,7 +225,7 @@ Q("z7_nl_pluim2", "nl_pluimmeester", "Pluimguh-stal: de oefenbaan",
   munten=5000, lv=62, xp=900)
 Q("z7_nl_pluim3", "nl_pluimmeester", "Pluimguh-stal: de veerkeuring",
   "De laatste stap: Stalmeester Pluimpaard keurt de veren van je Pluimguh. Goedgekeurd? Dan loopt hij voortaan overal een stuk harder.",
-  [D("meld", "z7_nl:keuring", 1, "Laat Stalmeester Pluimpaard je Pluimguh keuren, bij de staldeur", plek="npc:nl_pluimmeester")],
+  [D("meld", "z7_nl:keuring", 1, "Klik nog eens op Stalmeester Pluimpaard bij de staldeur: hij keurt je Pluimguh", plek="npc:nl_pluimmeester")],
   [("npc", "De veerkeuring! Elke veer bekijk ik. Elke. Veer. Dat duurt even. Ga maar vast zitten."),
    ("npc", "Klik nog eens op me als je klaar bent. Met je Pluimguh erbij, natuurlijk.")],
   "De veerkeuring bij Pluimpaard.",
@@ -250,7 +250,20 @@ OVERIG = {
     Z + "pluim.wacht": "(De extra snelheid voor je Pluimguh staat klaar. Hij komt zodra de training in het spel zit.)",
 }
 
-EN = {}
+Q_ = P + "q.z7_nl_"
+# real English for the texts of 1.11.6 (the rest of no-man's-land is still Dutch in en_us)
+EN = {
+    Q_ + "kist.doel.0": "Pick up the chest (right-click): on the sandy bank on the south side, left of the big bridge",
+    Q_ + "tol.doel.0": "Pay the toll: click Tolguh Knabbeltol once more, at his cottage by the big bridge",
+    Q_ + "dobber.doel.0": "Pick up the red float (right-click): washed ashore on the little beach east of the jetty",
+    Q_ + "dobber.aanbod.1": "It must be on the little beach next to the jetty. You can see red from far away.",
+    Q_ + "dobber.bezig": "The red float on the little beach next to the jetty.",
+    Q_ + "picknick.doel.0": "Pick 3 bunches of flowers (right-click) on the meadow round Dutje's picnic blanket",
+    Q_ + "uitkijk.doel.0": "Climb up inside the ruined lookout tower and stand on the top floor",
+    Q_ + "pluim1.doel.0": "Pick up 3 white plume feathers (right-click): in and behind the Plumeguh stable",
+    Q_ + "pluim3.doel.0": "Click Stable Master Pluimpaard at the stable door once more: he inspects your Plumeguh",
+    P + "plek.poi.z7_nl_kist": "on the sandy south bank of De Vadsstroom, left of the big bridge",
+}
 
 
 def _java_ids():
