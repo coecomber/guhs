@@ -87,6 +87,12 @@ public final class Z8WezensPlekken {
         LEIDERS.add(new Leider(naam, soort, lv, bodem, c));
     }
 
+    /** Draak met heimwee (its spot id comes with the bazen slice; until then the agreed place). */
+    private static BlockPos draak() {
+        BlockPos b = Z8WereldPlekken.plek("z8_draak");
+        return b != null ? b : new BlockPos(5236, 74, -726);
+    }
+
     private static void veilig(String plek, int straal) {
         BlockPos b = Z8WereldPlekken.plek(plek);
         if (b != null) {
@@ -157,6 +163,7 @@ public final class Z8WezensPlekken {
         veilig("z8_pension", 36);
         veilig("z8_zwaard", 18);
         veilig("z8_reus", 36);
+        VEILIG.add(new Veilig("z8_draak", draak(), 30));   // (slice kerker/bazen: nothing within 26 of either field boss)
         veilig("z8_opstelplaats", 30);
         veilig("z8_kroonruine", 14);
         veilig("z8_jachtbos_mand", 6);

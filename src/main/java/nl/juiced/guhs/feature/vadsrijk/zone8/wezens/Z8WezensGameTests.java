@@ -349,6 +349,14 @@ public class Z8WezensGameTests {
                 fout.add(veilig + " is not safe");
             }
         }
+        for (double[] baas : new double[][] {{5140.5, -769.5}, {5236.5, -725.5}}) {   // (nothing within 26 blocks of a field boss)
+            for (int h = 0; h < 360; h += 15) {
+                double x = baas[0] + Math.cos(Math.toRadians(h)) * 25, z = baas[1] + Math.sin(Math.toRadians(h)) * 25;
+                if (!Z8WereldPlekken.GEBOUWD && !Z8WezensPlekken.veiligPlek(x, z)) {
+                    fout.add("spawns near the field boss at " + (int) x + "," + (int) z);
+                }
+            }
+        }
         helper.assertTrue(Z8WezensSpawners.goedeBodem(Blocks.FARMLAND.defaultBlockState(), Z8WezensPlekken.Bodem.AKKER)
                 && !Z8WezensSpawners.goedeBodem(Blocks.STONE_BRICKS.defaultBlockState(), Z8WezensPlekken.Bodem.AKKER)
                 && !Z8WezensSpawners.goedeBodem(Blocks.OAK_PLANKS.defaultBlockState(), Z8WezensPlekken.Bodem.GRAS)
