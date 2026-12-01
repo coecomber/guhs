@@ -60,7 +60,7 @@ def main():
     Gt = Gj.T.tocsr()
     terug[breadth_first_order(Gt, s0[0], return_predecessors=False)] = True
     print("staplekken %d, rennend %d, springend %d, in de val (heen wel, terug niet) %d" % (N, hoofd.sum(), spr.sum(), (spr & ~terug).sum()))
-    alle = poi8.verzamel()
+    alle = {m[0]: (tuple(int(v) for v in m[1:]), "") for m in re.findall(r'entry\("(\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)', open(poi8.JAVA, encoding="utf-8").read())}
     vp = os.path.join(os.path.dirname(os.path.dirname(poi8.JAVA)), "verhaal", "Z8VerhaalPlekken.java")
     for m in re.findall(r'entry\("((?:npc|poi|vondst|knuffel|schat|brief):[\w:]+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)', open(vp, encoding="utf-8").read()):
         q = tuple(int(v) for v in m[1:])

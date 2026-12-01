@@ -77,9 +77,9 @@ POI = {   # own spots (the world's spots are looked up by id in Z8WereldPlekken)
 }
 VONDST = {   # find kind -> spots (only while their quest runs: Z8VerhaalPlekken.VONDST_QUEST)
     "z8_dichtregels": ["z8_tuin_1!", "z8_tuin_2!", "z8_tuin_3!", "z8_tuin_4!"],
-    "z8_theebloem": ["z8_theebloem_1|z8_zwaard+-12,4", "z8_theebloem_2|z8_zwaard+8,-14", "z8_theebloem_3|z8_zwaard+14,6", "z8_zwaard+-28,10"],
+    "z8_theebloem": ["z8_theebloem_1|z8_zwaard+-12,4", "z8_theebloem_2|z8_zwaard+8,-14", "z8_theebloem_3|z8_zwaard+14,6", "z8_zwaard+-10,7"],
     "z8_eikelknabbel": [f"z8_eikelknabbel_{i}|z8_hert_top+{i * 2 - 6},{3 - i}" for i in range(1, 6)],
-    "z8_zwanenveer": ["z8_zwaan_oever+-6,3", "z8_zwaan_oever+10,4", "z8_zwaan_oever+-18,8", "z8_zwaan_oever+24,9", "z8_zwaan_oever+2,-6"],
+    "z8_zwanenveer": ["z8_zwaan_oever+-6,3", "z8_zwaan_oever+10,4", "z8_zwaan_oever+-18,8", "z8_zwaan_oever+11,-1", "z8_zwaan_oever+2,-6"],
     "z8_das_raar": [f"z8_das_raar_{i}|{a}" for i, a in enumerate(("z8_das_tuin+2,2", "z8_das_poort+-2,12", "z8_das_tuin+6,10", "z8_das_achter+0,2",
                                                                     "z8_das_achter+4,18"), 1)],
     "z8_molvlag": ["z8_akker_7+6,4", "z8_molvlag_tribune|z8_tribune_das", "z8_zwaan_bad"],
