@@ -331,7 +331,7 @@ public class Z8KerkerGameTests {
     }
 
     /** Asleep until somebody taps it; sit together (one chair each); three misses and it finds itself; the meld and the key at the end. */
-    @GuhTest(template = "empty", batch = B + "_harnas", timeoutTicks = 300)
+    @GuhTest(template = "empty", batch = B + "_harnas", timeoutTicks = 400)
     public static void legeHarnas(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         vloer(helper, 18);
@@ -339,8 +339,10 @@ public class Z8KerkerGameTests {
         ServerPlayer p = speler(helper, c.add(0, 0, -9), true);
         LegeHarnas h = zet(sl, Z8KerkerRegistry.HARNAS.get(), c, 80, p);
         Spelers.data(p).gezien.remove(Z8KerkerToegang.KLAAR);
-        helper.runAfterDelay(10, () -> {
+        helper.runAfterDelay(130, () -> {
             helper.assertTrue(!h.wakker() && h.wacht() && !h.magIntro(p), "it waits: coming to sit is safe");
+            helper.assertTrue(h.messen + h.handen + h.laarzen + h.helmen + h.knabbels + h.aanvallenGedaan == 0 && h.position().distanceTo(c) < 0.5,
+                    "asleep it does nothing and goes nowhere: " + h.position());
             double voor = h.vads();
             h.krijgSchade(5000, p);
             helper.assertTrue(h.vads() == voor, "no hits before it is tapped");
@@ -371,8 +373,10 @@ public class Z8KerkerGameTests {
             h.helm(sl, p);
             h.knabbel(sl, p);
         });
-        helper.runAfterDelay(160, () -> {
-            helper.assertTrue(h.messen == 1 && h.handen == 1 && h.laarzen == 1 && h.helmen == 1 && h.knabbels == 1, "moves");
+        helper.runAfterDelay(280, () -> {
+            // (awake it also picks moves of its own in these ticks, when its spot lies in a ticking chunk: at least one of each)
+            helper.assertTrue(h.messen >= 1 && h.handen >= 1 && h.laarzen >= 1 && h.helmen >= 1 && h.knabbels >= 1, "moves: " + h.messen + "/" + h.handen + "/"
+                    + h.laarzen + "/" + h.helmen + "/" + h.knabbels);
             h.krijgSchade(h.vads() - h.maxVads() * 0.32, p);
             helper.assertTrue(h.fase() == 3 && h.uiteen(), "33 %: again: " + h.fase());
             Vec3 s = h.stoel(h.stoelenNu().get(0));
