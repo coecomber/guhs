@@ -195,7 +195,7 @@
 | `z9_03_kaas` | 5810, 102, -1257 | Bigguh Kaas voor de deur |
 | `z9_03_kaashuis` | 5808, 102, -1263 | in het kaashuis |
 | `z9_03_kaaszolder` | 5810, 108, -1268 | boven in het kaashuis (begin glijbaan) |
-| `z9_03_kruis` | 5779, 102, -1241 | kruis van de niesbaan (kijkt naar de hooiberg, 30 blokken) |
+| `z9_03_kruis` | 5779, 103, -1241 | kruis van de niesbaan (kijkt naar de hooiberg, 30 blokken) |
 | `z9_03_pad` | 5791, 102, -1213 | end of the path |
 | `z9_03_peperkoek` | 5785, 102, -1261 | Bigguh Peperkoek voor de deur |
 | `z9_03_peperkoekhuis` | 5784, 102, -1267 | in het peperkoekhuis |
@@ -535,6 +535,7 @@
 | `z9_13_strook_2` | 6090, 100, -1189 | strookje: op de muur met foute namen |
 | `z9_13_vlasje` | 6094, 100, -1192 | Vlasje aan haar spinnewiel (model, 2 x 2 vrij) |
 | `z9_13_vlasje_tuin` | 6088, 100, -1169 | Vlasje later in de tuin |
+| `z9_13_vuur` | 6103, 100, -1163 | het geheime kampvuur (kampvuurblok 2 noord hiervan) |
 | `z9_13_vuurblok` | 6105, 100, -1165 | naast het kampvuurblok (13, 16) |
 | `z9_aankomst` | 5812, 66, -870 | the edge of the book: arrival text |
 | `z9_anker_01_paard` | 5771, 101, -1347 | his white horse, grey from waiting (figure) |
@@ -614,6 +615,7 @@
 | `z9_grens_west` | 5577, 70, -833 | where the Kantlijnweg comes in |
 | `z9_grens_zuid` | 5796, 65, -834 | where zone 8's road arrives |
 | `z9_guhbin` | 5808, 103, -1131 | in het boomkamp |
+| `z9_guhbin_guhbin` | 5811, 103, -1122 | Guhbin Hood |
 | `z9_herberg` | 5994, 69, -1004 | in front of the bar (quest and rest spot) |
 | `z9_herberg_bed_1` | 5988, 74, -1006 | foot end of bed 1 |
 | `z9_herberg_bed_2` | 5991, 74, -1006 | foot end of bed 2 |
@@ -628,7 +630,7 @@
 | `z9_kampvuur_boekenlegger` | 5994, 69, -984 | campfire block (De Boekenlegger) |
 | `z9_kampvuur_inktpot` | 6062, 99, -1102 | campfire by the inkpot |
 | `z9_kampvuur_noordlint` | 5968, 65, -1453 | campfire at the head of the ribbon |
-| `z9_kampvuur_vuur` | 6105, 100, -1165 | naast het kampvuurblok (13, 16) |
+| `z9_kampvuur_vuur` | 6103, 100, -1165 | campfire block of the secret fire |
 | `z9_kantlijn` | 5983, 69, -991 | Bladzijdewachter Kantlijn |
 | `z9_kantlijnbos` | 5663, 88, -1218 | the forest (middle of the path) |
 | `z9_kast` | 6074, 102, -1238 | poi z9_kast: on the carpet before the stairs |

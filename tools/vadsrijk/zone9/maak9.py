@@ -388,7 +388,7 @@ def _main(a):
         json.dump(d, f, ensure_ascii=False, default=lambda q: q.item() if hasattr(q, "item") else str(q))
     if a.npz:
         os.makedirs(CACHE, exist_ok=True)
-        np.savez(os.path.join(CACHE, "z9_wereld.npz"), v=W.v, pal=np.array(W.pal), o=np.array(W.o))
+        np.savez(os.path.join(CACHE, "z9_wereld.npz"), v=W.v, pal=np.array(W.pal), o=np.array(W.o), b=np.array(W.o))
         log("npz")
     if not a.geen_tegels:
         W._raak[0] = None

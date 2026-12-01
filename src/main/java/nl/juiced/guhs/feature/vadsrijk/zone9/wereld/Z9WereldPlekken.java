@@ -176,7 +176,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_03_kaas", new BlockPos(5810, 102, -1257)),
             Map.entry("z9_03_kaashuis", new BlockPos(5808, 102, -1263)),
             Map.entry("z9_03_kaaszolder", new BlockPos(5810, 108, -1268)),
-            Map.entry("z9_03_kruis", new BlockPos(5779, 102, -1241)),
+            Map.entry("z9_03_kruis", new BlockPos(5779, 103, -1241)),
             Map.entry("z9_03_pad", new BlockPos(5791, 102, -1213)),
             Map.entry("z9_03_peperkoek", new BlockPos(5785, 102, -1261)),
             Map.entry("z9_03_peperkoekhuis", new BlockPos(5784, 102, -1267)),
@@ -516,6 +516,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_13_strook_2", new BlockPos(6090, 100, -1189)),
             Map.entry("z9_13_vlasje", new BlockPos(6094, 100, -1192)),
             Map.entry("z9_13_vlasje_tuin", new BlockPos(6088, 100, -1169)),
+            Map.entry("z9_13_vuur", new BlockPos(6103, 100, -1163)),
             Map.entry("z9_13_vuurblok", new BlockPos(6105, 100, -1165)),
             Map.entry("z9_aankomst", new BlockPos(5812, 66, -870)),
             Map.entry("z9_anker_01_paard", new BlockPos(5771, 101, -1347)),
@@ -595,6 +596,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_grens_west", new BlockPos(5577, 70, -833)),
             Map.entry("z9_grens_zuid", new BlockPos(5796, 65, -834)),
             Map.entry("z9_guhbin", new BlockPos(5808, 103, -1131)),
+            Map.entry("z9_guhbin_guhbin", new BlockPos(5811, 103, -1122)),
             Map.entry("z9_herberg", new BlockPos(5994, 69, -1004)),
             Map.entry("z9_herberg_bed_1", new BlockPos(5988, 74, -1006)),
             Map.entry("z9_herberg_bed_2", new BlockPos(5991, 74, -1006)),
@@ -609,7 +611,7 @@ public final class Z9WereldPlekken {
             Map.entry("z9_kampvuur_boekenlegger", new BlockPos(5994, 69, -984)),
             Map.entry("z9_kampvuur_inktpot", new BlockPos(6062, 99, -1102)),
             Map.entry("z9_kampvuur_noordlint", new BlockPos(5968, 65, -1453)),
-            Map.entry("z9_kampvuur_vuur", new BlockPos(6105, 100, -1165)),
+            Map.entry("z9_kampvuur_vuur", new BlockPos(6103, 100, -1165)),
             Map.entry("z9_kantlijn", new BlockPos(5983, 69, -991)),
             Map.entry("z9_kantlijnbos", new BlockPos(5663, 88, -1218)),
             Map.entry("z9_kast", new BlockPos(6074, 102, -1238)),
@@ -679,7 +681,7 @@ public final class Z9WereldPlekken {
 
     @Nullable
     public static BlockPos plek(@Nullable String id) {
-        return id == null ? null : ALLE.get(id);
+        return id == null ? null : ALLE.get(id.startsWith("anker_z9_") ? "z9_anker_" + id.substring(9) : id);   // (a builder's anchor without a floor)
     }
 
     /** The area at x/y/z (first match), or null outside them. */

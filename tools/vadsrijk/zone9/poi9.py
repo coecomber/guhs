@@ -129,7 +129,10 @@ def verzamel():
         for q in range(1, aantal + 1):
             alle["z9_%s_%d" % (t, q)] = alle["z9_%02d_%s_%d" % (nn, s, q)]
     alle["z9_terugportaal"] = alle["z9_anker_terugportaal"]
-    alle["z9_kampvuur_vuur"] = alle["z9_13_vuurblok"]
+    x, y, z = alle["z9_vuur"][0]                                          # the secret fire: exactly 2 north of its spot
+    alle["z9_kampvuur_vuur"] = ((x, y, z - 2), 0, "campfire block of the secret fire")
+    alle["z9_13_vuur"] = alle["z9_vuur"]
+    alle["z9_guhbin_guhbin"] = alle["z9_04_guhbin"]
     h = alle["z9_03_hooiberg"][0]
     alle["z9_03_hooi_top"] = ((h[0] - 7, h[1] + 6, h[2] - 1), 90, "landing on the haystack (spelen9)")
     for nn in range(1, 14):
@@ -249,6 +252,7 @@ public final class Z9Aliassen {
 """ % (m(npc), m(poi), ",\n".join('            Map.entry("%s", %d)' % (k, alle[n][1] % 360) for k, n in sorted(npc.items())))
     open(os.path.join(JMAP, "Z9Aliassen.java"), "w", encoding="utf-8", newline="").write(src)
     if os.path.isdir(TOOLS):
+        json.dump({k: dict(p=list(v[0]), yaw=v[1] % 360) for k, v in sorted(alle.items())}, open(os.path.join(TOOLS, "Z9_ANKERS.json"), "w", encoding="utf-8", newline=""), indent=0)
         json.dump({"npc": {k: dict(anker=n, p=list(alle[n][0]), yaw=alle[n][1] % 360) for k, n in sorted(npc.items())},
                    "poi": {k: dict(anker=n, p=list(alle[n][0])) for k, n in sorted(poi.items())}}, open(os.path.join(TOOLS, "Z9_ALIAS.json"), "w", encoding="utf-8", newline=""), indent=1)
 
