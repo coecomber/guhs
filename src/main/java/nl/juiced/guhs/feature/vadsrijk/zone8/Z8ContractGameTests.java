@@ -53,6 +53,8 @@ public class Z8ContractGameTests {
     private static final String B = "z8_contract";
     /** Still to come: loot (wezens), biomen (wereld), bazen (kerker/raid). */
     private static final java.util.Set<String> WACHT = java.util.Set.of("loot", "biomen", "bazen");
+    /** Still to come: boek (verhaal), ftb (verhaal), loot (wezens), biomen (wereld), quests (verhaal), bazen (kerker/raid). */
+    private static final java.util.Set<String> WACHT = java.util.Set.of("boek", "ftb", "biomen", "quests", "bazen");
 
     private static void poort(int open) {
         ZonePoortConfig.TEST = open;
