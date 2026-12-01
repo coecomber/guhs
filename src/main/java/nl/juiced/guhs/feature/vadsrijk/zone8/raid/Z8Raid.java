@@ -151,6 +151,11 @@ public final class Z8Raid {
         return !TEST_STRENG && (p.isCreative() || p.isSpectator() || p.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
     }
 
+    /** Why it is closed: before the reveal (flag {@code z8_onthuld}) nothing about a castle that drives. */
+    public static String dichtTekst(ServerPlayer p) {
+        return Questlog.vlag(p, Z8Ids.VLAG_ONTHULD) ? "vadsrijk.z8raid.toegang.dicht" : "vadsrijk.z8raid.toegang.nog";
+    }
+
     /** The quest action {@code z8_raid:open} / {@code z8_raid:dicht}. */
     static void actie(ServerPlayer p, String arg) {
         if ("dicht".equals(arg)) {
@@ -235,6 +240,7 @@ public final class Z8Raid {
         if (sl == null) {
             return;
         }
+        RaidRit.stop(p);
         if (p.isPassenger()) {
             p.stopRiding();
         }
@@ -278,7 +284,7 @@ public final class Z8Raid {
             if (!open(p)) {
                 if (nu - DICHT_BERICHT.getOrDefault(p.getUUID(), -1000L) > 100) {
                     DICHT_BERICHT.put(p.getUUID(), nu);
-                    Z8RaidBaas.meld(p, "vadsrijk.z8raid.toegang.dicht", ChatFormatting.GRAY);
+                    Z8RaidBaas.meld(p, dichtTekst(p), ChatFormatting.GRAY);
                 }
                 continue;
             }

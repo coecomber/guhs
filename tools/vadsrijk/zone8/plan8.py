@@ -83,6 +83,14 @@ WEGEN = {
     "reus": ([(5062, -686), (5082, -716), (5108, -742), (5124, -756), (5137, -767)], 3, {-1: 84}),
     "thee": ([(5342, -676), (5322, -688), (5290, -700)], 3, {}),
     "mand": ([(5326, -128), (5310, -138)], 3, {}),
+    "modder": ([(5458, -335), (5457, -341), (5456, -346)], 3, {}),
+    # into the fields, to the scarecrow (straight: half steps row by row, so a steeper slope is fine)
+    "akker_1": ([(5021.5, -223), (5021.5, -236), (5021.5, -261)], 2, {}),
+    "akker_3": ([(5066.5, -217), (5066.5, -190), (5066.5, -166)], 2, {}),
+    "akker_4": ([(4998.5, -228), (4998.5, -200), (4998.5, -176)], 2, {}),
+    "akker_5": ([(5289.5, -240), (5289.5, -226), (5289.5, -205)], 2, {}),
+    "akker_6": ([(5246, -227), (5251.5, -205), (5251.5, -188), (5251.5, -166)], 2, {}),
+    "akker_8": ([(5433.5, -541), (5433.5, -504), (5433.5, -480)], 2, {}),
 }
 LANEN = (("hert_toernooi", "oak"), ("toernooi_beer", "oak"), ("toernooi_zwaan", "cherry"), ("brug_das", "birch"), ("tunnel", "oak"), ("toernooi_das", "birch"))
 # fields: corner x, z, width, depth, crop (moved a little from the render where a farm pad or an arena's rim lay under them)
@@ -173,7 +181,8 @@ def weg(P, naam, pts, br, pins, zijde=10):
         elif j == 0:
             for q in range(3):
                 vast[q] = float(y)
-    g = .27
+    g = .49 if naam.startswith("akker") else .27
+    zijde = 4 if naam.startswith("akker") else zijde
     for _ in range(8):
         for rij in (range(1, n), range(n - 2, -1, -1)):
             for j, y in vast.items():
@@ -182,6 +191,10 @@ def weg(P, naam, pts, br, pins, zijde=10):
                 if j not in vast:
                     q = ph[j - rij.step]
                     ph[j] = min(max(ph[j], q - g), q + g)
+    if naam.startswith("akker"):                             # (steep: the rounded rows may not jump either)
+        ph = np.round(ph * 2) / 2
+        for j in range(1, n):
+            ph[j] = min(max(ph[j], ph[j - 1] - .5), ph[j - 1] + .5)
     fout = {j: (round(ph[j - 1], 1), round(ph[j], 1)) for j in range(1, n) if abs(ph[j] - ph[j - 1]) > .55}
     if fout:
         P.log.append("weg %s: te steil bij %s" % (naam, {(int(p[j][0]), int(p[j][1])): v for j, v in list(fout.items())[:4]}))
@@ -227,7 +240,7 @@ def land(log=print):
     h = heuvel(h, X, Z, 4850, -118, 98, 48, 103.6, 190)
     k = glad(-2, 46, P.zeeaf)
     h = 63.2 + (h - 63.2) * k
-    ml = meer(X, Z) + .022 * vnoise(X, Z, 15, 29)                        # (no straight shore)
+    ml = meer(X, Z) + .03 * vnoise(X, Z, 15, 29) + .012 * vnoise(X, Z, 8, 27)                        # (no straight shore)
     P.meer = ml
     h = np.where(ml < 1.6, 64 + (h - 64) * glad(1.0, 1.6, ml), h)
     h = np.where(ml < 1.0, np.minimum(h, 62.3 - 14 * np.clip(1 - ml, 0, 1) ** .7), h)
@@ -295,15 +308,19 @@ def land(log=print):
         ax, az, aw, ad = q[:4]
         return np.hypot(np.maximum(np.maximum(ax - rand - X, X - ax - aw - rand), 0), np.maximum(np.maximum(az - rand - Z, Z - az - ad - rand), 0))
     hv = ndimage.gaussian_filter(G.h, 5)
+    pads = np.ones(X.shape)                                  # the outposts' own pads stay as they are
+    for n, (px, pz) in BP.PLEK.items():
+        pads = pads * glad(BP.RUIMTE[n] + 1, BP.RUIMTE[n] + 10, np.hypot(X - px, Z - pz))
     for n, q in enumerate(AKKERS):                           # mostly level; on a slope a few wide terraces are left (as in the render)
         ax, az, aw, ad, soort = q
         y = float(np.median(hv[ax - X1:ax - X1 + aw, az - Z1:az - Z1 + ad]))
         d = afstand(q)
-        ff = (1 - glad(0, 26, d)) * ~P.wegc
+        ff = (1 - glad(0, 26, d)) * ~P.wegc * np.where(d > 0, pads, 1)
         for q2 in AKKERS:
             if q2 is not q:
                 ff = ff * glad(0, 14, afstand(q2))
-        G.h = G.h + ((y + (hv - y) * .3) - G.h) * ff
+        y = round(y) if n < 2 else y                         # (the two haver fields are quite level)
+        G.h = G.h + ((y + (hv - y) * (0 if n < 2 else .3)) - G.h) * ff
         G.vrij |= d < 2
         binnen = (X > ax) & (X < ax + aw) & (Z > az) & (Z < az + ad)
         G.mat[binnen & ~P.wegc] = AKKER if soort == "tarwe" else AKKER2

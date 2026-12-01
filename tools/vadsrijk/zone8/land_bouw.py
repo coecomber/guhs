@@ -202,6 +202,10 @@ def modder(W, P, code):
             xx, zz = i - 8 + a + X1, k - 8 + b + Z1
             W.vul(xx, y, zz, xx, int(P.top[xx - X1, zz - Z1]) + 2, zz, None)
             W.vul(xx, y - 3, zz, xx, y - 1, zz, "mud")
+        for (a, b) in zip(*np.nonzero(m)):                    # a half step out of the pool wherever the rim is one higher
+            ii, jj = i - 8 + a, k - 8 + b
+            if any(int(P.top[ii + dx, jj + dz]) == y + 1 and P.G.mat[ii + dx, jj + dz] != code for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                W.zet(ii + X1, y, jj + Z1, "mud_brick_slab[type=bottom,waterlogged=false]", keep=True)
 
 
 def mand(W, x, z):
@@ -312,6 +316,31 @@ def vaandelplekken(W):
                 W.anker("z8_vaandel_%s_%d" % (orde, nr + i), p[0], p[1], p[2], yw, "own banner spot (hangs)")
 
 
+def herbergborden(W, log=print):
+    """Name signs of the inns in Het Gewei and the Zwanenburcht (the other two have theirs in their builders)."""
+    for k, deur, naam, hout in (("z8_hert_herberg", "z8_hert_herberg_0", "De Halve Fluister", "spruce"), ("z8_zwaan_herberg", "z8_zwaan_herberg", "De Laatste Regel", "birch")):
+        d = next((q["p"] for q in W.deuren if q["id"] == deur), None)
+        if d is None or k not in W.ankers:
+            log("geen herbergdeur", k)
+            continue
+        p = W.ankers[k]["p"]
+        dx, dz = p[0] - d[0], p[2] - d[2]
+        dx, dz = (int(math.copysign(1, dx)), 0) if abs(dx) >= abs(dz) else (0, int(math.copysign(1, dz)))
+        f = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}[(dx, dz)]
+        gedaan = False
+        for diep in (0, 1, -1):
+            for yy in (2, 1, 3):
+                for zij in (1, -1, 2, -2, 3, -3):
+                    x, y, z = d[0] + dx * (1 + diep) + abs(dz) * zij, d[1] + yy, d[2] + dz * (1 + diep) + abs(dx) * zij
+                    achter = W.get(x - dx, y, z - dz)
+                    if not gedaan and W.leeg(x, y, z) and W.leeg(x + dx, y, z + dz) and A.vol_blok(achter):
+                        W.bord(x, y, z, ["Herberg", naam.rsplit(" ", 1)[0], naam.rsplit(" ", 1)[1]], hout=hout, muur=f)
+                        log("bord", naam, (x, y, z), f)
+                        gedaan = True
+        if not gedaan:
+            log("GEEN PLEK voor bord", naam)
+
+
 def haken(W, log=print):
     """Blocks of other slices, only when they exist in this tree (the integrator runs maak8 again after the merges)."""
     import adapter as A
@@ -331,7 +360,7 @@ def haken(W, log=print):
                 W.zet(x, y, z, "guhs:vr_z8_wapenvaandel[rotation=%d,soort=%s%s]" % (int(round(yaw / 22.5)) & 15, soort, extra))
                 n += 1
     if A.bestaat("guhs:vr_z8_spelbord"):
-        for k in ("z8_bavarois", "z8_mispoes", "z8_trompetje_lijst", "z8_badkuip", "z8_uilke", "z8_schubje"):
+        for k in ("z8_bavarois", "z8_mispoes", "z8_trompetje_lijst", "z8_badkuip", "z8_uilke"):
             if k in W.ankers:
                 x, y, z = W.ankers[k]["p"]
                 for (dx, dz) in ((2, 0), (-2, 0), (0, 2), (0, -2), (2, 1), (-2, 1)):

@@ -57,7 +57,7 @@ public final class Z8RaidHeraut {
 
     public static void leg(ServerPlayer p) {
         if (!Z8Raid.open(p)) {
-            p.sendSystemMessage(Component.translatable("vadsrijk.z8raid.toegang.dicht").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.translatable(Z8Raid.dichtTekst(p)).withStyle(ChatFormatting.GRAY));
             return;
         }
         for (int i = 1; i <= 3; i++) {

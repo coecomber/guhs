@@ -61,6 +61,8 @@ def akkers(W, P):
         for zz in range(az - 2, cz + 1):
             for xx in (cx - 1, cx):
                 yy = int(P.top[xx - P8.X1, zz - P8.Z1])
+                if P.wegc[xx - P8.X1, zz - P8.Z1]:
+                    continue
                 W.zet(xx, yy, zz, None)
                 W.zet(xx, yy - 1, zz, "coarse_dirt")
         yy = int(P.top[cx + 2 - P8.X1, cz - P8.Z1])

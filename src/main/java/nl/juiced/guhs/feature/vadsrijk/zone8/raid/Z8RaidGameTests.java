@@ -143,6 +143,17 @@ public class Z8RaidGameTests {
             vorigK = k;
         }
         helper.assertTrue(Z8Schaal.banden(1) == 2 && Z8Schaal.tijd(1) > Z8Schaal.tijd(2) && Z8Schaal.enrageFactor(1) > 1, "solo: fewer treadmills, a slower castle");
+        // the chase is possible at any level: more time, not softer wheels (the wheel's Vads do not look at levels)
+        helper.assertTrue(Z8Schaal.tijd(1, List.of(80)) == 330 && Z8Schaal.tijd(1, List.of(77)) == 330 && Z8Schaal.tijd(4, List.of(80, 80, 79, 78)) == 240, "at the raid's level: as it was");
+        int vorigT = 0;
+        for (int lv = 80; lv >= 60; lv--) {
+            int t = Z8Schaal.tijd(1, List.of(lv));
+            // a geared lv-80 rider does about 1500 a second to a wheel; four wheels of 44k, plus 60 s of riding round
+            double kan = 1500 * LevelKloof.factor(lv, 80) * Math.pow(0.96, Math.max(0, 77 - lv)), nodigS = 4 * 44000 / kan + 60;
+            helper.assertTrue(t >= vorigT && t <= Z8Schaal.TIJD_MAX && (t >= nodigS * 1.15 || lv < 64), "lv " + lv + " alone: limit " + t + " s, needs about " + Math.round(nodigS) + " s");
+            vorigT = t;
+        }
+        helper.assertTrue(Z8Schaal.tijd(4, List.of(80, 80, 80, 60)) < Z8Schaal.tijd(4, List.of(70, 70, 70, 70)), "the group's mean counts");
         ServerLevel sl = helper.getLevel();
         BlockPos c = helper.absolutePos(new BlockPos(1, 2, 1));
         vloer(sl, c, 4);
@@ -286,6 +297,37 @@ public class Z8RaidGameTests {
         });
     }
 
+    /** The reveal: no row of the Bazen tab, no area name, no closed line that gives the driving castle away before z8_onthuld. */
+    @GuhTest(template = "empty", batch = BATCH + "_geheim")
+    public static void geenNaamVoorDeOnthulling(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        Integer oud = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST;
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST = 8;
+        try {
+            var taal = net.minecraft.locale.Language.getInstance();
+            String voor = nl.juiced.guhs.feature.vadsrijk.bazenboek.Bazenboek.scherm(p).toString();
+            helper.assertTrue(voor.contains("z8kerker_harnas") && !voor.contains("z8raid") && !voor.contains("z8_rijdende_burcht"), "before: zone 8's other bosses, none of the raid");
+            helper.assertTrue(Z8Raid.dichtTekst(p).equals("vadsrijk.z8raid.toegang.nog"), "a neutral closed line");
+            // whatever a player can see before the reveal names nobody
+            for (String k : List.of("vadsrijk.z8raid.toegang.nog", "vadsrijk.z8raid.party.niet_open", "vadsrijk.z8raid.hud.voorbeeld", "vadsrijk.uhud.deel.z8raid", "vadsrijk.z8raid.bord.titel",
+                    "vadsrijk.z8raid.bord.1", "gui.guhs.titels.hint.z8raid_blufdoorziener", "gui.guhs.titels.hint.z8raid_ongedeukt", "vadsrijk.npc.naam.z8raid_toeter",
+                    "vadsrijk.npc.praat.z8raid_toeter.1", "vadsrijk.npc.praat.z8raid_toeter.2", "vadsrijk.npc.praat.z8raid_toeter.3", "vadsrijk.npc.naam.z8raid_stijgbeugel",
+                    "vadsrijk.npc.praat.z8raid_stijgbeugel.1", "vadsrijk.npc.praat.z8raid_stijgbeugel.2", "vadsrijk.npc.praat.z8raid_stijgbeugel.3", "vadsrijk.npc.optie.rol.z8raid_heraut",
+                    "vadsrijk.npc.plek.npc.z8raid_toeter", "vadsrijk.npc.plek.npc.z8raid_stijgbeugel")) {
+                String t = taal.getOrDefault(k);
+                helper.assertTrue(!t.equals(k) && !t.matches("(?is).*(brie|bluf|vinger|generaal|rijdende|handrem|wielen).*"), k + " = " + t);
+            }
+            helper.assertTrue(Z8RaidHeraut.ROL != null && !Z8Raid.TEST_STRENG, "set up");
+            Questlog.zetVlag(p, Z8Ids.VLAG_ONTHULD, true);
+            String na = nl.juiced.guhs.feature.vadsrijk.bazenboek.Bazenboek.scherm(p).toString();
+            helper.assertTrue(na.contains("z8raid_stempel") && na.contains("z8raid_streng") && na.contains("z8raid_brie") && na.contains("z8_rijdende_burcht"), "after the reveal: all three rows");
+            helper.assertTrue(Z8Raid.dichtTekst(p).equals("vadsrijk.z8raid.toegang.dicht"), "and the handbrake");
+        } finally {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST = oud;
+        }
+        helper.succeed();
+    }
+
     /** The castle's pieces are in the jar, and the spots the code counts on are really there (portcullises, cardboard, floors). */
     @GuhTest(template = "empty", batch = BATCH + "_bouw")
     public static void burchtSjablonen(GameTestHelper helper) {
@@ -346,6 +388,8 @@ public class Z8RaidGameTests {
                 tikken(sl, j, 20);
                 helper.assertTrue(j.begonnen() && RaidRit.rijdt(p) && p.getVehicle() instanceof Raidpaard, "on the borrowed horse");
                 Raidpaard e = RaidRit.paard(p);
+                helper.assertTrue(e.uiterlijk().equals(nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.Z8Rijdieren.paardLook(p)) && e.eigenaar() == null && !e.magAf(),
+                        "his own Ridderpaard's look (none: the stable's pony), no owner, no sneaking off");
                 // a ride: west, towards the castle: never off the lane
                 e.testToetsen = new float[] {1, 0, 0};
                 p.setYRot(90);

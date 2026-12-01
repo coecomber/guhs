@@ -66,6 +66,25 @@ public final class Z8Schaal {
         return n(spelers) == 1 ? 330 : 240;
     }
 
+    /** The longest the chase can last (seconds). */
+    public static final int TIJD_MAX = 2700;
+
+    /**
+     * ... for a group of these levels: no minimum level, so who is far below the raid's level gets more time instead of softer wheels. The
+     * limit grows with what LevelKloof takes off (the mean of the group), and 4 % per level for the weaker gear below 77.
+     */
+    public static int tijd(int spelers, java.util.Collection<Integer> levels) {
+        if (levels.isEmpty()) {
+            return tijd(spelers);
+        }
+        double deel = 0;
+        for (int l : levels) {
+            int tekort = Math.max(0, Z8RaidBaas.LEVEL - nl.juiced.guhs.feature.vadsrijk.kern.LevelKloof.VRIJ - l);
+            deel += nl.juiced.guhs.feature.vadsrijk.kern.LevelKloof.factor(l, Z8RaidBaas.LEVEL) * Math.pow(0.96, tekort);
+        }
+        return (int) Math.round(Math.min(TIJD_MAX, tijd(spelers) / Math.max(0.05, deel / levels.size())));
+    }
+
     /** Stop 2: treadmills that run at once. */
     public static int banden(int spelers) {
         int n = n(spelers);

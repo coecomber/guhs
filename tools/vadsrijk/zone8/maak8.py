@@ -197,6 +197,7 @@ def bouw(P, zonder=(), klok=True):
                     W.v[a_, b_, c_], W.v[a_, q, c_] = 0, i
                     log("kampvuur gezakt", a_ + W.o[0], q + W.o[1], c_ + W.o[2])
     LB.vaandelplekken(W)
+    LB.herbergborden(W, log)
     LB.haken(W, log)
     LB.vanen(W, P)
     LB.wegwijzers(W, P)
@@ -210,8 +211,28 @@ def bouw(P, zonder=(), klok=True):
         LG.alles(W, P, bezet, log)
         stap("groen")
     weggras(W, P)
+    npcgras(W)
     stap("klaar")
     return W
+
+
+PLANT = ("short_grass", "tall_grass", "fern", "tulip", "poppy", "dandelion", "daisy", "allium", "cornflower", "bluet", "mushroom", "lily_of", "dead_bush")
+
+
+def npc_plekken():
+    import re
+    p = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone8", "verhaal", "Z8VerhaalPlekken.java")
+    return [tuple(int(v) for v in m) for m in re.findall(r'entry\("npc:\w+", new BlockPos\((-?\d+), (-?\d+), (-?\d+)', open(p, encoding="utf-8").read())]
+
+
+def npcgras(W):
+    """No plant in the nine cells round an npc's feet (a click must reach him)."""
+    for (x, y, z) in npc_plekken():
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                s = W.get(x + dx, y, z + dz).split("[")[0]
+                if any(q in s for q in PLANT) and "potted" not in s and not s.endswith("_block"):
+                    W.zet(x + dx, y, z + dz, None)
 
 
 def weggras(W, P):
