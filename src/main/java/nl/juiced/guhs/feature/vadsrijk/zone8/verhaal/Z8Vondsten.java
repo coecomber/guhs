@@ -32,10 +32,7 @@ final class Z8Vondsten {
     /** The letters of z8_s07_postgeheim (its text: Das garden, Het Jachtbos, under the toll bridge, the Grensheuvel). */
     static final List<String> BRIEVEN = List.of("hobby", "verslag", "bestelling", "duim");
     static final String BRIEF_QUEST = "z8_s07_postgeheim";
-    /**
-     * Objectives that may be done in any order (Z8Haken.LOS): quest -> objective indexes. For {@code Vondsten.groep} of the final
-     * core (not in a2825c3b8): {@code GROEP.forEach((q, i) -> Vondsten.groep(q, i))}.
-     */
+    /** Objectives that may be done in any order (Z8Haken.LOS): quest -> objective indexes ({@link Vondsten#groep}). */
     static final Map<String, Integer[]> GROEP = Map.of("z8_he2_proefrit", new Integer[] {0, 1, 2});
 
     private Z8Vondsten() {
@@ -53,6 +50,7 @@ final class Z8Vondsten {
 
     static void registreer() {
         Vondsten.IN_VOLGORDE.add("z8_");
+        GROEP.forEach(Vondsten::groep);
         Z8VerhaalPlekken.VONDST.forEach((soort, plekken) -> Vondsten.vondst(doel(soort), soort, plekken, (p, sl, id, b) -> Z8Haken.vind(p, sl, soort, id, b)));
         Map<String, BlockPos> brief = new LinkedHashMap<>();
         BRIEVEN.forEach(id -> brief.put(id, Z8VerhaalPlekken.BRIEF.get(id)));

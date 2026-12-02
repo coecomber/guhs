@@ -52,6 +52,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
 import nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 import nl.juiced.guhs.feature.vadsrijk.wereld.Uitkijken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
 import nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids;
@@ -861,8 +862,8 @@ public final class Z8Haken {
         zoek(p, sl, Z8VerhaalPlekken.KNUFFEL, KNUFFELS, ParticleTypes.HEART);
         zoek(p, sl, Z8VerhaalPlekken.SCHAT, SCHATTEN, ParticleTypes.WAX_ON);
         for (Map.Entry<String, BlockPos> e : Z8VerhaalPlekken.BRIEF.entrySet()) {
-            if (Z8Vondsten.BRIEVEN.contains(e.getKey()) && actief(p, Z8Vondsten.BRIEF_QUEST)) {
-                continue;   // 1.11.6: while z8_s07 runs these are objects you click (Z8Vondsten); else they stay a secret
+            if (Z8Vondsten.BRIEVEN.contains(e.getKey()) && Vondsten.neemtOver(p, "teller:" + BRIEVEN)) {
+                continue;   // 1.11.6: while z8_s07 wants them these are objects you click (Z8Vondsten); else they stay a secret
             }
             if (Z8Verhaal.briefOpen(p, e.getKey()) && !Questlog.map(p, BRIEVEN).getBooleanOr(e.getKey(), false)) {
                 glinster(p, sl, e.getValue(), new DustParticleOptions(0x8A8A9A, 1.2f));

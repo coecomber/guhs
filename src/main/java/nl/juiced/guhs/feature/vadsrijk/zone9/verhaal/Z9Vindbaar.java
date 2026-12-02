@@ -22,7 +22,7 @@ import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
  */
 final class Z9Vindbaar {
     static final Map<String, String> DOEL = Map.of("z9_appel", "guhs:vr_z9_npc_appel");
-    /** Any order (Z9Haken.LOS), for {@code Vondsten.groep} of the final core (not in a2825c3b8). */
+    /** Objectives that may be done in any order (Z9Haken.LOS): quest -> objective indexes ({@link Vondsten#groep}). */
     static final Map<String, Integer[]> GROEP = Map.of("z9_bi1_huizen", new Integer[] {0, 1, 2});
 
     private Z9Vindbaar() {
@@ -40,6 +40,7 @@ final class Z9Vindbaar {
 
     static void registreer() {
         Vondsten.IN_VOLGORDE.add("z9_");
+        GROEP.forEach(Vondsten::groep);
         Z9VerhaalPlekken.VONDST.forEach((soort, plekken) -> Vondsten.vondst(doel(soort), soort, plekken, (p, sl, id, b) -> Z9Vondsten.vind(p, sl, soort, id, b)));
         plekken("z9:heg", "z9_heg_", 3, "heg_");
         plekken("z9:huis_wolf", "z9_bouw_", 3, "bouw_");
