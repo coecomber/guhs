@@ -316,16 +316,20 @@ public final class Vondsten {
     private static void elk(ServerPlayer p, Bezoek b) {
         for (Quest q : Questlog.actieve(p)) {
             boolean wacht = false;   // (an earlier objective of a story-order quest is still open)
+            List<Integer> vrij = List.of();   // (the group of the first open objective: those may be done in any order, so none of them waits)
             for (int i = 0; i < q.doelen().size(); i++) {
                 Quest.Doel d = q.doelen().get(i);
                 VondstLook look = VondstLook.van(d.doel());
                 if (Questlog.doelKlaar(p, q, i)) {
                     continue;
                 }
-                if (look != null && (!wacht || SOORTEN.containsKey(d.doel()))) {
+                if (look != null && (!wacht || vrij.contains(i) || SOORTEN.containsKey(d.doel()))) {
                     mist(p, d).forEach((id, pos) -> b.bezoek(q, d, look, id, pos));
                 }
-                wacht |= IN_VOLGORDE.stream().anyMatch(q.id()::startsWith);
+                if (!wacht && IN_VOLGORDE.stream().anyMatch(q.id()::startsWith)) {
+                    wacht = true;
+                    vrij = groepVan(q, i);
+                }
             }
         }
     }
