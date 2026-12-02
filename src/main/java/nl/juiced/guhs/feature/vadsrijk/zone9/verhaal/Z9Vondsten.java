@@ -58,7 +58,9 @@ public final class Z9Vondsten {
             if (e.getKey().equals("z9_appel") && Questlog.map(p, "z9_appel").size() >= e.getValue().size() && Z9Haken.wil(p, "guhs:vr_z9_npc_appel")) {
                 Questlog.data(p).remove("z9_appel");   // (lost on the way: they grow back)
             }
-            zoek(p, sl, e.getValue(), e.getKey(), kleur(e.getKey()));
+            if (!Z9Vindbaar.klik(e.getKey())) {   // 1.11.6: objects you click (Z9Vindbaar)
+                zoek(p, sl, e.getValue(), e.getKey(), kleur(e.getKey()));
+            }
         }
         strookjes(p, sl);
         zoek(p, sl, Z9VerhaalPlekken.SCHAT, Z9Haken.SCHATTEN, ParticleTypes.WAX_ON);

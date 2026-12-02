@@ -1,0 +1,304 @@
+{
+  "teller:z8_dichtregels": {
+    "item": "minecraft:paper",
+    "kleur": "FFFFFF",
+    "stand": "zweef",
+    "hoog": 1.2,
+    "vanzelf": true
+  },
+  "teller:z8_theebloem": {
+    "item": "minecraft:dandelion",
+    "kleur": "FFE060",
+    "schaal": 1.0
+  },
+  "teller:z8_eikelknabbel": {
+    "item": "guhs:einde2_geest_spel_knabbelkoor_eikel",
+    "kleur": "7ADC5A",
+    "schaal": 1.0
+  },
+  "teller:z8_zwanenveer": {
+    "item": "guhs:vr_nl_veertje",
+    "kleur": "FFFFFF",
+    "schaal": 1.0,
+    "draai": 40
+  },
+  "teller:z8_das_raar": {
+    "item": "",
+    "kleur": "FFFFFF"
+  },
+  "teller:z8_molvlag": {
+    "item": "guhs:golf_vlaggetje",
+    "kleur": "FF3030",
+    "schaal": 0.6
+  },
+  "guhs:vr_z8_npc_haver": {
+    "item": "minecraft:hay_block",
+    "kleur": "FFC840",
+    "schaal": 0.5
+  },
+  "teller:z8_sporen": {
+    "item": "minecraft:red_carpet",
+    "kleur": "FF6A6A",
+    "schaal": 0.6,
+    "puzzel": true,
+    "plek": {
+      "sporen_2": {
+        "item": "guhs:vr_z8_npc_boterham",
+        "schaal": 0.8
+      },
+      "sporen_3": {
+        "item": "minecraft:leather_boots",
+        "schaal": 0.9
+      }
+    }
+  },
+  "teller:z8_onderdelen": {
+    "item": "guhs:molen_tandwiel",
+    "kleur": "C0C8D0",
+    "schaal": 0.6,
+    "plek": {
+      "onderdelen_3": {
+        "item": "guhs:vr_z9_npc_kaaswiel",
+        "schaal": 1.0
+      },
+      "onderdelen_4": {
+        "item": "minecraft:goat_horn",
+        "schaal": 1.0
+      }
+    }
+  },
+  "teller:z8_gasten": {
+    "item": "guhs:vr_z8_baas_trofee_draak",
+    "kleur": "FF8A3A",
+    "schaal": 1.0
+  },
+  "teller:z8_schaapjes": {
+    "item": "guhs:wolkenschaapje_item",
+    "kleur": "FFFFFF",
+    "schaal": 1.0
+  },
+  "teller:z8_brieven": {
+    "item": "guhs:vr_z7_vd_grauwe_brief",
+    "kleur": "B8B8D0",
+    "schaal": 1.0,
+    "draai": 20
+  },
+  "z8:katrol": {
+    "item": "",
+    "kleur": "FFB04A"
+  },
+  "z8:modder": {
+    "item": "",
+    "kleur": "8A5A3A"
+  },
+  "z8:voer_knecht": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:mol_stamp": {
+    "item": "",
+    "kleur": "C08A5A"
+  },
+  "z8spel:wapen:vaandel": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:omhelzing": {
+    "item": "",
+    "kleur": "FF8AC8",
+    "hoog": 1.0
+  },
+  "z8:knabbeltest": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8:vadskeuring": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:vier_tenten": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:stille_boom": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_vliegbaan_1": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_vliegbaan_2": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_vliegbaan_3": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_steiger": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:rijm": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:kettingbrug": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:paard_gerust": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "poi:z8_lijst": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8spel:wapen:gemaakt": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8spel:steek:gespeeld": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8spel:taart:gespeeld": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8spel:boog:gespeeld": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8spel:zeepkist:gespeeld": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8:burcht_schuift": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:finale": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "poi:z8_kroonruine": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:kerker_klaar": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:tafel": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:zwaard_trek": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:brood_proef": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:thee_schenk": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:zwaard_los": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:puzzel_hert": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_lange_baan_eind": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:puzzel_zwaan": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_tuin_4": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:zwaan_groet": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_zwaan_rond": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_riviermond": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:puzzel_beer": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_das_poort": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:puzzel_das": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z8:draak": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:reus": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_tak_1": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_tak_2": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_tak_3": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_valkenklif": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_jachtbos_mand": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:mol_bel": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z8_mol_zaal": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z8:mol_boven": {
+    "item": "",
+    "kleur": "FFD24A"
+  }
+}

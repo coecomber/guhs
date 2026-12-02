@@ -89,6 +89,7 @@ public final class Z8VerhaalRegistry {
         Z8Figuren.register(modBus);
         Z8Npcs.init();
         Z8Haken.registreer();
+        Z8Vondsten.registreer();   // 1.11.6 Vindbaar
         Z8Keuze.registreer();
         Z8Verhaal.registreerActies();
         Z8Reizen.registreer();

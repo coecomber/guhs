@@ -621,10 +621,10 @@ public class Z9VerhaalGameTests {
             case PRAAT -> klik(helper, p, d.doel(), x);
             case GEBIED -> op(helper, p, Z9VerhaalPlekken.poi(d.doel().substring(4)));
             case MELD -> meld(helper, p, d, x);
-            case GEHEIM -> Z9VerhaalPlekken.VONDST.get(d.doel().substring(7)).values().forEach(b -> op(helper, p, b));
+            case GEHEIM -> pak(helper, p, d.doel(), Z9VerhaalPlekken.VONDST.get(d.doel().substring(7)));
             case VERZAMEL -> {
                 if (d.kans() == 0) {
-                    Z9VerhaalPlekken.VONDST.get("z9_appel").values().forEach(b -> op(helper, p, b));
+                    pak(helper, p, d.doel(), Z9VerhaalPlekken.VONDST.get("z9_appel"));
                 } else {
                     Questlog.geef(p, new ItemStack(Questlog.item(d.doel()), d.n()));   // (a drop)
                 }
@@ -712,6 +712,21 @@ public class Z9VerhaalGameTests {
     }
 
     /** Stands the player at b for one check of the zone-9 hooks, then back. */
+    /** 1.11.6: a find is clicked (Vondsten.pak, next to it); what is still found by walking the old way. */
+    private static void pak(GameTestHelper helper, ServerPlayer p, String doel, Map<String, BlockPos> plekken) {
+        Vec3 was = p.position();
+        for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
+            p.setPos(Vec3.atBottomCenterOf(e.getValue()));
+            nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes.vergeet(p);   // (no click during a scene: the robot does it all in one tick)
+            if (!nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, doel, e.getKey())) {
+                op(helper, p, e.getValue());
+            }
+            Z9Verhaal.spoel(p);
+            Praat.vergeet(p);
+        }
+        p.setPos(was.x, was.y, was.z);
+    }
+
     private static void op(GameTestHelper helper, ServerPlayer p, BlockPos b) {
         Vec3 was = p.position();
         Praat.vergeet(p);

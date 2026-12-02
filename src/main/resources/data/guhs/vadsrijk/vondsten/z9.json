@@ -1,0 +1,265 @@
+{
+  "teller:z9_klit": {
+    "item": "minecraft:bee_nest",
+    "kleur": "7ADC5A",
+    "schaal": 0.5,
+    "plek": {
+      "klit_2": {
+        "item": "minecraft:chest",
+        "schaal": 0.5
+      },
+      "klit_3": {
+        "item": "guhs:theepotje",
+        "schaal": 0.8
+      }
+    }
+  },
+  "teller:z9_pannenkoek": {
+    "item": "minecraft:bundle",
+    "kleur": "FFE8B0",
+    "schaal": 1.0,
+    "plek": {
+      "pannenkoek_2": {
+        "item": "minecraft:honey_bottle"
+      },
+      "pannenkoek_3": {
+        "item": "minecraft:egg",
+        "schaal": 0.8
+      }
+    }
+  },
+  "teller:z9_bouwkoek": {
+    "item": "guhs:vr_z9_sier_wafelmuur",
+    "kleur": "FFD84A",
+    "schaal": 0.5,
+    "plek": {
+      "bouwkoek_2": {
+        "item": "guhs:vr_z9_sier_peperkoekmuur"
+      },
+      "bouwkoek_3": {
+        "item": "guhs:vr_z9_sier_kaasmuur"
+      },
+      "bouwkoek_4": {
+        "item": "minecraft:bell",
+        "schaal": 0.6
+      }
+    }
+  },
+  "teller:z9_pompoen": {
+    "item": "minecraft:pumpkin",
+    "kleur": "FF8A1E",
+    "schaal": 0.6,
+    "plek": {
+      "pompoen_3": {
+        "item": "minecraft:carved_pumpkin"
+      }
+    }
+  },
+  "teller:z9_kruimel": {
+    "item": "minecraft:bread",
+    "kleur": "FFD84A",
+    "schaal": 0.5,
+    "plek": {
+      "kruimel_2": {
+        "schaal": 0.65
+      },
+      "kruimel_3": {
+        "schaal": 0.8
+      },
+      "kruimel_4": {
+        "schaal": 1.0
+      },
+      "kruimel_5": {
+        "schaal": 1.25
+      },
+      "kruimel_6": {
+        "item": "minecraft:pumpkin_pie",
+        "schaal": 1.5
+      }
+    }
+  },
+  "guhs:vr_z9_npc_appel": {
+    "item": "guhs:vr_z9_npc_appel",
+    "kleur": "E0322A",
+    "schaal": 1.0
+  },
+  "teller:z9_pion_spoor": {
+    "item": "",
+    "kleur": "FFFFFF"
+  },
+  "teller:z9_bordje": {
+    "item": "",
+    "kleur": "FFFFFF"
+  },
+  "z9:heg": {
+    "item": "",
+    "kleur": "FF8AC8"
+  },
+  "z9:huis_wolf": {
+    "item": "",
+    "kleur": "FFD84A"
+  },
+  "z9:mandje": {
+    "item": "",
+    "kleur": "FFD84A"
+  },
+  "z9:handdoek": {
+    "item": "",
+    "kleur": "7ADCFF",
+    "hoog": 1.0
+  },
+  "z9:voorlezen": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_toren_kamer": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:vlecht": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:roetsj": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_doorn_kamer": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:wekker": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:kus": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:pannenkoek": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:wolf": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:wolf_soep": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "poi:z9_guhbin_plateau": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:appelschot": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:muiltje": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_klok": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:wijzer": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_boekenlegger": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:soep": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:appeltaart": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:complimenten": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_ballenkelder": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:ballen": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:kikkerkus": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 1.0
+  },
+  "z9:koor": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:oversteken": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_spiegelwater": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_winkel": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:pakje": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:sleep": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_hol_landing": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:klein": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:opschuiven": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9spel:schaak:opgelost": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:linksom": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:muur": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:spin": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z9_vuur": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:nietluisteren": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z9:raad": {
+    "item": "",
+    "kleur": "FFD24A"
+  }
+}
