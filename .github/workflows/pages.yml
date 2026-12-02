@@ -70,7 +70,7 @@ jobs:
           du -sh docs/site
 
       - name: Vadsrijk release check (nothing of closed zones may be published)
-        run: python tools/wiki_site/vadsrijk/zone1check.py --release --open-zones 7 --dir docs/site/vadsrijk
+        run: python tools/wiki_site/vadsrijk/zone1check.py --release --open-zones 9 --dir docs/site/vadsrijk
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
