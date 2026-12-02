@@ -67,6 +67,9 @@ public final class Z6VerhaalRegistry {
                 "badeendje", "dadels", "zoutkreeftje", "tablet", "ring"}) {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z6_npc_" + id, () -> new Item.Properties().stacksTo(16)));
         }
+        for (String id : new String[] {"cocon", "kwastje", "badeendje", "dadels", "honingpot", "meelzak", "brievenbus", "zoutkreeftje", "tablet"}) {
+            ITEMS.registerSimpleItem("vr_z6_vondst_" + id);   // 1.11.6: only what a quest find looks like (tools/vadsrijk/zone6/vondst6.py); nobody gets one
+        }
     }
 
     public static final List<String> GEBIEDEN_Z6 = List.of("z6_rozenkloof", "z6_saffraanpoort", "z6_roze_duinen", "z6_palmenkloven", "z6_zoutvlakte",
