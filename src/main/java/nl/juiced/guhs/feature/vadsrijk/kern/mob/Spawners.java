@@ -503,7 +503,7 @@ public final class Spawners {
      * Open-air ground: from the heightmap down, the first standing spot on real ground (not a mushroom cap, leaves, a roof...):
      * under a giant mushroom that is the forest floor below its cap. MIN_VALUE when nothing within 48 below the top.
      */
-    static int grond(ServerLevel sl, int x, int z) {
+    public static int grond(ServerLevel sl, int x, int z) {
         int top = sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int onder = Math.max(sl.getMinY() + 1, top - 48);
@@ -537,7 +537,7 @@ public final class Spawners {
     }
 
     /** The first standing spot searching down from maxY to minY (solid floor, 2 free blocks, no fluid), or MIN_VALUE. */
-    static int vloer(ServerLevel sl, int x, int z, int minY, int maxY) {
+    public static int vloer(ServerLevel sl, int x, int z, int minY, int maxY) {
         return vloer(sl, x, z, minY, maxY, null);
     }
 

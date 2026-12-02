@@ -53281,5 +53281,8 @@
   "item.guhs.vr_z6_vondst_tablet": "Stone Tablet",
   "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_1": "Unchonked Graphite",
   "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_2": "Unchonked Grit",
-  "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_3": "Unchonked Slate"
+  "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_3": "Unchonked Slate",
+  "vadsrijk.vondst.wezen.bij": "at the nearest %s, %s",
+  "vadsrijk.vondst.wezen.vlakbij": "close by: %s",
+  "vadsrijk.vondst.wezen.elite": "at the nearest %s, %s (look for one with Elite in front of its name)"
 }

@@ -53281,5 +53281,8 @@
   "item.guhs.vr_z6_vondst_tablet": "Stenen tablet",
   "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_1": "Uitgevadste Grafiet",
   "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_2": "Uitgevadste Gruis",
-  "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_3": "Uitgevadste Leisteen"
+  "vadsrijk.vondst.plek.z6_soep.kom.z6_vluchteling_3": "Uitgevadste Leisteen",
+  "vadsrijk.vondst.wezen.bij": "bij een %s %s",
+  "vadsrijk.vondst.wezen.vlakbij": "vlakbij: %s",
+  "vadsrijk.vondst.wezen.elite": "bij een %s %s (zoek er een met Elite voor zijn naam)"
 }
