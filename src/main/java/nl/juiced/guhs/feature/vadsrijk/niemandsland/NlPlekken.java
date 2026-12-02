@@ -27,11 +27,11 @@ public final class NlPlekken {
             Map.entry("poi:z7_nl_karavaanrust", new BlockPos(3698, 65, -1236)),
             // the bridge keeper (nl_brugwachter 3905, -1362; the bridge 3880, -1390)
             Map.entry("npc:nl_brugwachter", new BlockPos(3890, 66, -1361)),
-            Map.entry("poi:z7_nl_kist", new BlockPos(3872, 65, -1374)),
+            Map.entry("poi:z7_nl_kist", new BlockPos(3872, 65, -1365)),   // (1.11.6: was -1374, in the river beside the bridge; now the sand of the south bank)
             // the jetty at De Vadsstroom (nl_vissersplek 4000, -1428)
             Map.entry("npc:nl_visser", new BlockPos(4008, 65, -1434)),
             Map.entry("poi:z7_nl_steiger", new BlockPos(4008, 65, -1440)),
-            Map.entry("vondst:z7_nl_dobber:1", new BlockPos(4014, 65, -1446)),
+            Map.entry("vondst:z7_nl_dobber:1", new BlockPos(4019, 64, -1435)),   // (1.11.6: was (4014, -1446), up on the grass; now washed ashore east of the jetty)
             // the flower meadow with the picnic blanket (nl_bloemenweide 3760, -1505)
             Map.entry("npc:nl_slaper", new BlockPos(3759, 66, -1504)),
             Map.entry("poi:z7_nl_weide", new BlockPos(3760, 66, -1505)),

@@ -186,6 +186,7 @@ public final class Z5WezensRegistry {
                 Z5Bouw.tick(sl);
             }
         });
+        Z5LuikMerken.registreer();   // 1.11.6: their marks
         NeoForge.EVENT_BUS.addListener(Z5Bouw::luik);
         NeoForge.EVENT_BUS.addListener(Z5WezensCommando::register);
     }

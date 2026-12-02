@@ -60,6 +60,11 @@ public final class Z7VerhaalRegistry {
                 "eerste_guhrad"}) {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z7_npc_" + id, () -> new Item.Properties().stacksTo(16)));
         }
+        // 1.11.6: the 3D objects you see in the world (vondst.VondstLook, data vondsten/z7.json); never given to a player
+        for (String id : new String[] {"hoed", "poster", "aanplakbord", "brief", "grauwe_brief", "bladmuziek", "schroot", "propeller", "stuurklep", "fluitje",
+                "theepot", "mengketel", "gereedschap", "vliegpak"}) {
+            ITEMS.registerSimpleItem("vr_z7_vd_" + id);
+        }
     }
 
     /** Teachers -> their craft (they open t-ambacht's workshop like the other towns: QuestMotor.EXTRA). */
@@ -79,6 +84,7 @@ public final class Z7VerhaalRegistry {
         ITEMS.register(modBus);
         Z7Npcs.init();
         Z7Haken.registreer();
+        Z7Vondsten.registreer();
         reizen();
         diensten();
         Voltooiing.registreer(new Voltooiing.ZoneBoek("zone7", "vadsrijk.voltooiing.zone.zone7", "vr_kenner_van_vadswatt", 140000,

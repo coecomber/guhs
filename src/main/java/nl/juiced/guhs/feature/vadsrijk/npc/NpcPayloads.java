@@ -144,7 +144,7 @@ public final class NpcPayloads {
     public record Volg(boolean aan, boolean straal, List<VolgRegel> regels) implements CustomPacketPayload {
         public static final Type<Volg> TYPE = new Type<>(Guhs.id("vr_npc_volg"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Volg> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Volg::aan,
-                ByteBufCodecs.BOOL, Volg::straal, VolgRegel.STREAM_CODEC.apply(ByteBufCodecs.list(4)), Volg::regels, Volg::new);
+                ByteBufCodecs.BOOL, Volg::straal, VolgRegel.STREAM_CODEC.apply(ByteBufCodecs.list(16)), Volg::regels, Volg::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

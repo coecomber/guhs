@@ -206,6 +206,9 @@ public final class PpAlbum {
         PpBewoners.geaaid(p, d);
         geef(p, s.id());
         meld(p, s.id(), sl.getGameTime());
+        if (s == PpSoort.PLONSJE) {
+            PpPlonsje.lustNiet(p);   // (petted all the same; tells what it would like to eat)
+        }
     }
 
     /** The happy moment: animation, hearts, its sound. */

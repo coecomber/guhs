@@ -59,8 +59,9 @@ POI = {
     "z7_klokspits": ("klokspits", 0, 0), "z7_luchtschiphaven": ("luchtschiphaven", 0, 0),
     # ward chains
     "z7_oven": ("gieterij", 4, -2), "z7_gieterij": ("gieterij", 0, 0), "z7_gietersplein": ("plein_gietersplein", 0, 0),
-    "z7_sluis": ("sluis", 0, 0), "z7_kraan_1": ("plein_kraanplein", 0, 0), "z7_kraan_2": ("binnenhaven", 0, -6),
-    "z7_kraan_3": ("binnenhaven", -8, 4), "z7_binnenhaven": ("binnenhaven", 0, 0),
+    "z7_sluis": ("sluis", 0, 0), # (1.11.6: at the feet of the three real cranes of the harbour)
+    "z7_kraan_1": ("@", 3700, -1766, 64), "z7_kraan_2": ("@", 3718, -1743, 64),
+    "z7_kraan_3": ("@", 3647, -1771, 64), "z7_binnenhaven": ("binnenhaven", 0, 0),
     "z7_proeftuin": ("academie_proeftuin", 0, 0), "z7_zeppelinwrak": ("zeppelinwrak", 0, 0), "z7_wrak_brief": ("zeppelinwrak", 5, 4),
     "z7_prototype": ("academie", -3, -2), "z7_academie": ("academie", 0, 0),
     "z7_buispostkantoor": ("buispostkantoor", 0, 0), "z7_stationswijk": ("plein_buispostplein", 0, 0),
@@ -69,13 +70,14 @@ POI = {
     # side quests
     "z7_bakkerij": ("koekjesbakkerij", 0, 0), "z7_koek_1": ("klokspits", 3, 4), "z7_koek_2": ("raderstation", -4, 4),
     "z7_koek_3": ("academie", 3, 4), "z7_hoedenplein": ("plein_hoedenplein", 0, 0),
-    # the dakterras route (roofs found with the cache: flat stand spots 9-25 above the street), ending on the Centrale's top
-    "z7_dak_1": ("@", 3882, -1738, 85), "z7_dak_2": ("@", 3898, -1826, 73), "z7_dak_3": ("@", 3790, -1840, 90),
+    # the dakterras route (1.11.6: the old roofs had NO way up: no ladder, no stairs): the alley under the roof terrace, then the glass
+    # roof of the Raderstation (the stairs in the Radertoren) and the platform on top
+    "z7_dak_1": ("@", 3882, -1741, 64), "z7_dak_2": ("@", 3911, -1809, 78), "z7_dak_3": ("@", 3950, -1851, 78),
     "z7_kopermijn": ("kopermijn_ingang", 0, 0), "z7_eerste_guhrad": ("kopermijn_kamer", 0, 0, "vast"), "z7_stoomwals": ("stoomwals_1", 0, 0),
     "z7_teslatoren": ("teslatoren", 0, 0), "z7_noordhaven": ("noordhaven", 0, 0), "z7_vadsschip": ("noordhaven", 4, 6),
     "z7_vuurtoren": ("noordhaven_vuurtoren", 0, 0), "z7_markt": ("markt", 0, 0),
     # lookouts
-    "z7_uitkijk_centrale": ("@", 3842, -1956, 149), "z7_uitkijk_zuidoever": ("uitkijk_zuidoever", 0, 0),
+    "z7_uitkijk_centrale": ("@", 3925, -1828, 108), "z7_uitkijk_zuidoever": ("uitkijk_zuidoever", 0, 0),
     "z7_uitkijk_weerheuvel": ("@", 4043, -2307, 108), "z7_uitkijk_vuurtoren": ("@", 3845, -2487, 108),
 }
 VONDST = {   # find kind -> (anchor, dx, dz) per find

@@ -23,6 +23,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
  *   buff {id, tot, vads}      gezellig long (ms)                 korven {spot: {sinds, laatst}}
  *   plekken [spot ids found]  vissen [species]  honing [kinds]  gemaakt [recipe ids]   verhaal {ambacht: step}
  *   bestel {...} (Bestelbord) oogsten long (total gathers)
+ *   bezocht [group ids]       streken [areas]   wijs group id (1.11.6, PlekGids)
  * </pre>
  * Times are real time ({@link #KLOK}, tests swap it).
  */
