@@ -24,6 +24,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import time
 import zipfile
@@ -45,6 +46,7 @@ MC_JAR = os.path.join(os.environ.get("APPDATA", ""), "PrismLauncher", "libraries
 T = 256
 ZOOMS = (0, -1, -2, -3, -4)
 MIST = 8             # blocks per pixel of mist.webp
+MAX_ZONE = 9         # (poort.MAX_ZONE: mist_<n>.webp for n = 6 .. MAX_ZONE - 1)
 ZEERAND = 40         # water fades into the page's sea colour over this many blocks where the map tiles end
 ZEE = (31, 72, 142)  # that sea colour (stijl.py: #kaart background)
 
@@ -339,16 +341,16 @@ def maskeer(img, diep, vol, D, x0, z0):
     return img
 
 
-def mistlaag(nv):
+def mistlaag(nv, n=99):
     """mist.webp: a grey-white cloud over the mainland that lies behind the nevel (blurred: at most a hint of land).
-    -> (RGBA image, [x0, z0, x1, z1])."""
+    n (120-wiki): the map with zones 1..n open (poort.py's continent gate uses mist_<n>.webp). -> (RGBA image, [x0, z0, x1, z1])."""
     from scipy import ndimage
     bx0, bz0, bx1, bz1 = (int(v) for v in nv.doos)
     bx0 -= 128
     X, Z = np.meshgrid(np.arange(bx0, bx1, MIST) + MIST / 2, np.arange(bz0, bz1, MIST) + MIST / 2)
     d = np.zeros(X.shape)
     for k in range(0, len(X), 64):
-        d[k:k + 64] = nv.kaartdiepte(X[k:k + 64], Z[k:k + 64])
+        d[k:k + 64] = nv.kaartdiepte(X[k:k + 64], Z[k:k + 64], n)
     land = nv.land(X, Z).astype(np.float32)
     wolk = np.clip(ndimage.gaussian_filter(land, 14) * 1.35, 0, 1)                     # ~110 blocks of blur: no coast, no zones
     # the wall itself (like the game: only at the mainland, not out on the open sea)
@@ -431,11 +433,15 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     X, Z = np.meshgrid(bx0 + (np.arange(W // CEL) + 0.5) * CEL, z0 + (np.arange(H // CEL) + 0.5) * CEL)
     land = grond & zicht
     gb = Bron(root).gebieden()
-    ring_ids = ("z6_zijdeland", "z7_land")
+    ring_ids = ("z6_zijdeland", "z7_land", "z8_rijk", "z9_boek")
     zone = np.zeros(land.shape, np.int8)
-    for nr in (6, 7):
-        pol = np.array(PV.vorm(str(nr)))
-        m = NV.in_veelhoek(X, Z, pol[:, 0], pol[:, 1])
+    for nr in (6, 7, 8, 9):
+        if nr <= 7:
+            pol = np.array(PV.vorm(str(nr)))
+            m = NV.in_veelhoek(X, Z, pol[:, 0], pol[:, 1])
+        else:   # 120-wiki: zone 8 and 9 fill their own box (VadsrijkZones; their own playable part of the nevel)
+            bx = nv.zones[f"Z{nr}"]
+            m = (X >= bx[0]) & (X <= bx[2] + 1) & (Z >= bx[1]) & (Z <= bx[3] + 1)
         for g in gb:
             if g["id"].startswith(f"z{nr}_") and not g.get("laag") and g["id"] not in ring_ids:
                 b = g["doos"]
@@ -446,7 +452,7 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     zone[over & (Z > -1000) & (X < 4330)] = 6
     zone[over & (Z < -1601) & (X < 4480)] = 7
     uit = {}
-    for nr, naam in ((6, "zone6"), (7, "zone7"), (0, "niemandsland")):
+    for nr, naam in ((6, "zone6"), (7, "zone7"), (8, "zone8"), (9, "zone9"), (0, "niemandsland")):
         m = land & (zone == nr)
         if nr == 0:
             m = ndimage.binary_opening(m, iterations=4)   # (no outline round the road strips into the nevel)
@@ -454,7 +460,8 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     # areas: the first match wins, like the game
     bezet = np.zeros(land.shape, bool)
     for g in gb:
-        nr = 6 if g["id"].startswith("z6_") else 7 if g["id"].startswith("z7_") else 0
+        mz = re.match(r"z([6-9])_", g["id"])
+        nr = int(mz[1]) if mz else 0
         if not nr or g.get("laag") or g["id"] in ring_ids:
             continue
         b = g["doos"]
@@ -531,6 +538,15 @@ def paradijslaag(map_, uit):
     print(f"paradise layer -> {uit}: {n} tiles from {len(lijst)} map tiles, {info['x0']}..{info['x1']}, {info['z0']}..{info['z1']}")
 
 
+def zichtvak(img, nv, x0, z0, n, stap=16):
+    """The visible part of the map with zones 1..n open: the box of the opaque pixels where kaartdiepte(n) shows the world."""
+    a = img[::stap, ::stap, 3] > 128
+    X, Z = np.meshgrid(x0 + np.arange(a.shape[1]) * stap + 0.5, z0 + np.arange(a.shape[0]) * stap + 0.5)
+    a &= (X < nv.doos[0]) | (nv.kaartdiepte(X, Z, n) > 0)
+    zi, xi = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]
+    return [int(x0 + xi[0] * stap), int(z0 + zi[0] * stap), int(x0 + (xi[-1] + 1) * stap), int(z0 + (zi[-1] + 1) * stap)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tegels", default=TEGELS)
@@ -557,6 +573,11 @@ def main(argv=None):
     os.makedirs(a.uit)
     n, grenzen = knip(img, x0, z0, os.path.join(a.uit, "tegels"))
     Image.fromarray(mist, "RGBA").save(os.path.join(a.uit, "mist.webp"), "WEBP", quality=70, method=6)
+    zicht_per = {}
+    for nz in range(6, MAX_ZONE):   # 120-wiki: the site with only some zones of the mainland open (poort._tegels_continent)
+        mn, _ = mistlaag(nv, nz)
+        Image.fromarray(mn, "RGBA").save(os.path.join(a.uit, f"mist_{nz}.webp"), "WEBP", quality=70, method=6)
+        zicht_per[str(nz)] = zichtvak(img, nv, x0, z0, nz)
     # the overview: sea, mist, map (1 px = 8 blocks), the whole frame
     fx0, fz0, fx1, fz1 = min(x0, mv[0]), min(z0, mv[1]), max(x0 + W, mv[2]), max(z0 + H, mv[3])
     ov = Image.new("RGBA", ((fx1 - fx0) // 8, (fz1 - fz0) // 8), ZEE + (255,))
@@ -568,7 +589,7 @@ def main(argv=None):
     xi = np.nonzero((img[..., 3] > 128).any(0))[0]
     info = dict(x0=fx0, z0=fz0, x1=fx1, z1=fz1, zicht=[int(x0 + xi[0]), int(z0 + zi[0]), int(x0 + xi[-1] + 1), int(z0 + zi[-1] + 1)],
                 zooms=list(ZOOMS), tegel=T, grenzen=grenzen, mist=mv, paradijs_open=bool(nv.paradijs_open),
-                omtrek=omtrek, tegels=len(lijst), gemaakt=time.strftime("%Y-%m-%d %H:%M"))
+                omtrek=omtrek, tegels=len(lijst), gemaakt=time.strftime("%Y-%m-%d %H:%M"), zicht_per=zicht_per)
     with open(os.path.join(a.uit, "kaart.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, separators=(",", ":"))
     size = sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(a.uit) for x in fs)

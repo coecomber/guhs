@@ -26,7 +26,10 @@ from html.parser import HTMLParser
 
 from . import stijl
 
-MAX_ZONE = 7   # 113-wiki: the highest zone the site knows (bron.ZONES); --open-zones 6 no longer publishes zone 7
+MAX_ZONE = 9   # 113-wiki: the highest zone the site knows (bron.ZONES); 120-wiki: + zone 8 Het Ridderrijk and zone 9 Het Opengeslagen Boek
+# 120-wiki: Het Piep Paradijs (zone "?", data-zone 99) is published from --open-zones 7 on (it lies between zone 6 and 7 and was part
+# of the full site when 7 was the last zone); later zones (8, 9) are filtered out around it.
+PP_VANAF = 7
 TEASER_NL = "Binnenkort: nieuwe zones"
 TEASER_EN = "Coming soon: new zones"
 
@@ -44,7 +47,10 @@ OOK_VANAF = {
     "De Zwevende Stad": (3, "the title of the zone-3 finale quest z3_hq15"),
     "Sterretje": (3, "inside 'Sterretjes', a mount pattern (Pluimstal, zone 3), besides the zone-5 thing"),
     "Lampionnetje": (3, "inside 'Lampionnetjes', a mount tack (Pluimstal, zone 3), besides the zone-4 thing"),
+    "Kampvuur aan de Saffraanweg": (7, "120-wiki: a no-man's-land campfire that is live since 1.11 (zone 7's book page); with 1.12 it lies by zone 8's gate arch"),
 }
+# 120-wiki: names of zone 8/9 things that are plain words (or hide in one: "De kus" in "De kust"): they never tag a text
+GEWOON = {"De kus", "Inschrijving", "Trekken", "Grauwe brief", "De legende", "Weken", "Zitplek", "Decor", "Zitje", "Speelding", "Landschap", "Toestel", "Baanding", "Mandje"}
 GIDS_ZONE = {"rijdieren": 3}
 RIJDIER_ZONE = 3   # the first mount is chosen in the Pluimstal (zone 3)   # guide topics without a zN_ prefix that talk about a later zone (same as pages.GIDS_ZONE)
 
@@ -56,8 +62,22 @@ def znr(z):
     return int(m[1]) if m else 1
 
 
+def is_open(z, n):
+    """Is zone z (an id like "zone4", "zone_piep" or a number) published with --open-zones n? (the Paradise: from PP_VANAF on)"""
+    nr = znr(z) if not isinstance(z, int) else z
+    return nr <= n or (nr == stijl.PARADIJS and n >= PP_VANAF)
+
+
+def boek_zone(zid):
+    """The site zone of a Verkenningsboek page id: zoneN, zoneN_niemandsland (follows zone max(7, N): boekspiegel._site_zone)."""
+    m = re.match(r"zone(\d+)(_niemandsland)?$", zid)
+    if not m:
+        return None
+    return max(7, int(m[1])) if m[2] else int(m[1])
+
+
 def gids_zone(g):
-    m = re.match(r"z([2-7])_", g["id"])
+    m = re.match(r"z([2-9])_", g["id"])
     return int(m[1]) if m else GIDS_ZONE.get(g["id"], 1)
 
 
@@ -66,15 +86,17 @@ def _namen(full):
     """(zone-1 names, {later name: zone}) from every named thing in the data."""
     lager, hoger = {}, {}
 
-    def zet(n, zn):
+    def zet(n, zn, kaal=False):
         n = (n or "").strip()
-        if len(n) < 5:
+        if len(n) < 5 or n in GEWOON:
+            return
+        if kaal and zn >= 8 and n[:1].islower():   # (120-wiki: "De finale" stays a name, "finale" is just a word)
             return
         lager[n] = min(lager.get(n, 99), zn)
         hoger[n] = max(hoger.get(n, 0), zn)
         m = re.match(r"^(De|Het|de|het|The|the) (.{5,})$", n)   # "De Lampionkust" is also written "de Lampionkust" / "Lampionkust"
         if m:
-            zet(m[2], zn)
+            zet(m[2], zn, True)
     for k, veld in (("zones", "naam"), ("zones", "naam_en"), ("gebieden", "naam"), ("bazen", "naam"), ("wezens", "naam"), ("items", "naam"),
                     ("npcs", "naam"), ("quests", "titel"), ("lore", "titel"), ("geheimen_lijst", "naam"), ("punten", "naam")):
         for x in full.get(k, []):
@@ -88,7 +110,7 @@ def _namen(full):
     for x in (full.get("puzzels") or {}).get("lijst", []):
         zet(x.get("naam"), znr(x.get("zone")))
     for g in full.get("gids", []):
-        if re.match(r"z[2-7]_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
+        if re.match(r"z[2-9]_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
             zet(g.get("titel"), gids_zone(g))
     for s in full.get("sets", []):
         zs = [znr(i.get("zone")) for i in full.get("items", []) if i["id"] in s.get("stukken", [])]
@@ -110,7 +132,7 @@ def _namen(full):
 def later_namen(full, n=1):
     """{name: 'what (zone M)'} of every thing that only exists beyond zone n (minus the allowed zone-1 story names)."""
     lager, hoger = _namen(full)
-    vroeg = {x for x, z in lager.items() if z <= n}
+    vroeg = {x for x, z in lager.items() if is_open(z, n)}
     uit = {}
     for x, z in lager.items():
         if z > n and x not in vroeg and not any(x in a for a in vroeg) and not _vrij(x, n):
@@ -163,7 +185,7 @@ def filter_data(full, n):
     if n >= MAX_ZONE:
         return d
     lager, hoger = _namen(full)
-    vroeg = {x for x, z in lager.items() if z <= n}
+    vroeg = {x for x, z in lager.items() if is_open(z, n)}
     nz = {x: z for x, z in lager.items() if z > n and x not in vroeg and not any(x in a for a in vroeg) and not _vrij(x, n)}
     streng = {x: z for x, z in lager.items() if z > n and x not in vroeg and not any(x in a for a in vroeg) and _vanaf(x) > n}   # incl. the story names
     spat = patroon(streng)
@@ -171,8 +193,8 @@ def filter_data(full, n):
 
     def tz(*t):
         return tekst_zone(pat, nz, *t)
-    ok = lambda x: znr(x.get("zone")) <= n  # noqa: E731
-    d["zones"] = [z for z in d["zones"] if z["nr"] <= n]
+    ok = lambda x: is_open(x.get("zone"), n)  # noqa: E731
+    d["zones"] = [z for z in d["zones"] if is_open(z["nr"], n)]
     d["gebieden"] = [g for g in d["gebieden"] if ok(g)]
     gids_ = {g["id"] for g in d["gebieden"]}
     for z in d["zones"]:
@@ -180,16 +202,24 @@ def filter_data(full, n):
     for k in ("punten", "npcs", "quests", "wezens", "items", "bazen", "geheimen_lijst", "lore"):
         d[k] = [x for x in d.get(k, []) if ok(x)]
     d["punten"] = [p for p in d["punten"] if tz(p.get("naam")) <= n]
-    d["geheimen"] = {k: v for k, v in d["geheimen"].items() if k in gids_ or (k.startswith("zone") and znr(k) <= n)}
-    d["boek"] = [z for z in d.get("boek", []) if re.fullmatch(r"zone\d", z["zone"]) and znr(z["zone"]) <= n]   # 1.10.3: the Verkenningsboek mirror (zone pages only; the Ambachten book mixes all zones)
-    d["routes"] = [r for r in d["routes"] if max(znr(r.get("za")), znr(r.get("zb"))) <= n]
+    d["geheimen"] = {k: v for k, v in d["geheimen"].items() if k in gids_ or (k.startswith("zone") and is_open(k, n))}
+    # 1.10.3: the Verkenningsboek mirror (zone pages only; the Ambachten book mixes all zones). 120-wiki: no-man's-land pages follow
+    # their zone (boek_zone), the Ambachten book and the Paradise's page stay as on the full site from PP_VANAF on
+    d["boek"] = [z for z in d.get("boek", []) if (boek_zone(z["zone"]) or 99) <= n or (boek_zone(z["zone"]) is None and n >= PP_VANAF)]
+    for z in d["boek"]:   # (the Ambachten book mixes the zones: its rows of closed zones go, "Plekken zone 9" with them)
+        if boek_zone(z["zone"]) is None:
+            for c in z.get("categorieen", []):
+                c["dingen"] = [e for e in c.get("dingen", []) if is_open(int((re.match(r"z(\d+)_", e.get("id") or "") or [0, 1])[1]), n)]
+            z["categorieen"] = [c for c in z.get("categorieen", []) if c["dingen"] and not re.search(r"zone (\d+)$", c.get("naam") or "") or
+                                c["dingen"] and is_open(int(re.search(r"zone (\d+)$", c["naam"])[1]), n)]
+    d["routes"] = [r for r in d["routes"] if is_open(r.get("za"), n) and is_open(r.get("zb"), n)]
     d["gids"] = [g for g in d["gids"] if gids_zone(g) <= n and tz(g["titel"], g["tekst"]) <= n]
     items = {i["id"] for i in d["items"]}
     d["sets"] = [s for s in d["sets"] if all(x in items for x in s["stukken"])]
     d["raid"] = {} if n < 6 else d.get("raid")
     d["kristallen"] = [k for k in d.get("kristallen", []) if (3 if "z3" in k["item"] else 2) <= n]
     for k, velden in (("huisdieren", ("naam", "tekst", "bron")), ("rijdieren", ("naam", "tekst", "bron")), ("krachten", ("naam", "tekst"))):
-        d[k] = [x for x in d.get(k, []) if tz(*(str(x.get(v) or "") for v in velden)) <= n]
+        d[k] = [x for x in d.get(k, []) if tz(*(str(x.get(v) or "") for v in velden)) <= n and (not x.get("zone") or is_open(x["zone"], n))]
     if n < RIJDIER_ZONE:   # the first mount (the Pluimguh) is chosen in zone 3: no mounts before that
         d["rijdieren"] = []
         d["rij_uiterlijk"] = {}
@@ -198,7 +228,8 @@ def filter_data(full, n):
             x["praat"] = [r for r in x["praat"] if not (isinstance(r, str) and spat and spat.search(r))]
     am = d.get("ambachten") or {}
     if am:
-        am["recepten"] = [r for r in am.get("recepten", []) if tz(r.get("naam"), " ".join(str(x[1]) for x in r.get("in_", []))) <= n]
+        am["recepten"] = [r for r in am.get("recepten", []) if tz(r.get("naam"), " ".join(str(x[1]) for x in r.get("in_", []))) <= n
+                          and (not r.get("zone") or is_open(r["zone"], n))]
         am["plekken"] = {a: {t: v for t, v in tiers.items() if int(t) <= n and tz(" ".join(v)) <= n} for a, tiers in am.get("plekken", {}).items()}
         am["plekken"] = {a: v for a, v in am["plekken"].items() if v}
     pz = d.get("puzzels") or {}
@@ -206,14 +237,14 @@ def filter_data(full, n):
         pz["lijst"] = [x for x in pz.get("lijst", []) if ok(x) and tz(x.get("naam"), x.get("uitleg")) <= n]
     kl = d.get("kleding") or {}
     if isinstance(kl.get("dingen"), list):
-        kl["dingen"] = [x for x in kl["dingen"] if tz(x.get("naam"), x.get("bron")) <= n]
+        kl["dingen"] = [x for x in kl["dingen"] if tz(x.get("naam"), x.get("bron")) <= n and (not x.get("zone") or is_open(x["zone"], n))]
     ru = d.get("rij_uiterlijk") or {}
     rij = {r["id"] for r in d["rijdieren"]}
     for k in ("vacht", "patroon", "tuig"):
         if isinstance(ru.get(k), dict):
             ru[k] = {r: v for r, v in ru[k].items() if r in rij and tz(r, " ".join(map(str, v))) <= n}
     if isinstance(ru.get("prestaties"), list):
-        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone [2-7]", x)]
+        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone [2-9]", x)]
     # nested references to removed things (item sources, boss loot, NPC quest lists, ...)
     weg = set()
     for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen"):
@@ -222,7 +253,7 @@ def filter_data(full, n):
 
     def schoon(x):
         if isinstance(x, list):
-            return [schoon(y) for y in x if not (isinstance(y, str) and y in weg) and not (isinstance(y, dict) and (y.get("id") in weg or znr(y.get("zone")) > n))]
+            return [schoon(y) for y in x if not (isinstance(y, str) and y in weg) and not (isinstance(y, dict) and (y.get("id") in weg or not is_open(y.get("zone"), n)))]
         if isinstance(x, dict):
             return {k: schoon(v) for k, v in x.items() if k not in weg}
         return x
@@ -236,13 +267,14 @@ def filter_data(full, n):
             continue
         if k.startswith("arena:") and not any((b.get("arena") or {}).get("id") == k[6:] for b in d["bazen"]):
             continue
-        if k.startswith("zone:") and znr(k[5:]) > n:
+        if k.startswith("zone:") and not is_open(k[5:], n):
             continue
-        if re.search(r"(^|[._:])z[2-7][a-z]*([._]|$)", k) or tz(str(v)) > n or (spat and spat.search(str(v))):
+        if re.search(r"(^|[._:])z[2-9][a-z]*([._]|$)", k) or tz(str(v)) > n or (spat and spat.search(str(v))):
             continue
         vt[k] = v
     d["vertaal"] = vt
-    d.pop("paradijs", None)
+    if n < PP_VANAF:
+        d.pop("paradijs", None)
     d["meta"] = dict(d.get("meta") or {}, open_zones=n)
     return d
 
@@ -269,7 +301,7 @@ class _Knip(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         z = a.get("data-zone")
-        weg = bool(z and z.isdigit() and int(z) > self.n)
+        weg = bool(z and z.isdigit() and not is_open(int(z), self.n))
         start = self.off()
         if tag in VOID:
             if weg and not any(w for _, w, _ in self.stack):
@@ -280,7 +312,7 @@ class _Knip(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         a = dict(attrs)
         z = a.get("data-zone")
-        if z and z.isdigit() and int(z) > self.n and not any(w for _, w, _ in self.stack):
+        if z and z.isdigit() and not is_open(int(z), self.n) and not any(w for _, w, _ in self.stack):
             s = self.off()
             self.knip.append((s, self.tekst.index(">", s) + 1))
 
@@ -342,7 +374,7 @@ def kaart_vlakken(full, n, rand=24):
         b = g["doos"]
         if b[2] < x0 or b[0] > x1 or b[3] < z0 or b[1] > z1:
             continue   # far away (e.g. an instanced valley): not on the map
-        (open_ if znr(g["zone"]) <= n else dicht).append(b)
+        (open_ if is_open(g["zone"], n) else dicht).append(b)
     open_ = [[b[0] - rand, b[1] - rand, b[2] + rand, b[3] + rand] for b in open_]
     return open_, dicht
 
@@ -360,6 +392,8 @@ def tegels(src, dst, kaart, full, n):
     from PIL import Image
     from . import nevel
     nv = nevel.Nevel()
+    if n >= stijl.CONTINENT:
+        return _tegels_continent(src, dst, kaart, n, nv)
     open_, dicht = kaart_vlakken(dict(full, _kaart=kaart), n)
     if not open_:
         return None
@@ -396,9 +430,58 @@ def tegels(src, dst, kaart, full, n):
                 d = os.path.join(dst, zs, xs)
                 os.makedirs(d, exist_ok=True)
                 Image.fromarray(a, "RGBA").save(os.path.join(d, f), "WEBP", quality=82, method=5)
-    omtrek = {k: v for k, v in (kaart.get("omtrek") or {}).items()
-              if (znr(k) if k.startswith("zone") else int(k[1]) if re.match(r"z\d", k) else MAX_ZONE) <= n}
-    return dict(x0=int(bx0), z0=int(bz0), x1=int(bx1), z1=int(bz1), zicht=None, mist=None, omtrek=omtrek)
+    return dict(x0=int(bx0), z0=int(bz0), x1=int(bx1), z1=int(bz1), zicht=None, mist=None, omtrek=_omtrek(kaart, n))
+
+
+def _omtrek(kaart, n):
+    """The outlines of the open zones (zoneN, zN_<area>; no-man's-land opens with zone 7 like nevel.VANAF_OVERIG)."""
+    def zn(k):
+        if k.startswith("zone"):
+            return znr(k)
+        m = re.match(r"z(\d+)", k)
+        return int(m[1]) if m else 7
+    return {k: v for k, v in (kaart.get("omtrek") or {}).items() if zn(k) <= n}
+
+
+def _tegels_continent(src, dst, kaart, n, nv):
+    """120-wiki: n >= 6 (the mainland is open, but not every zone of it): every tile, faded out like kaart.py does where the map with
+    zones 1..n hides the world (nevel.kaartdiepte(n)), and the mist of that n (mist_<n>.webp of kaart.py). The frame stays."""
+    import numpy as np
+    from PIL import Image
+    from . import nevel
+    T = kaart.get("tegel", 256)
+    for zs in os.listdir(src):
+        s = 2.0 ** int(zs)
+        for xs in os.listdir(os.path.join(src, zs)):
+            ix = int(xs)
+            for f in os.listdir(os.path.join(src, zs, xs)):
+                iy = int(f.split(".")[0])
+                d = os.path.join(dst, zs, xs)
+                tx0, tz0 = ix * T / s, iy * T / s
+                if (ix + 1) * T / s < nv.doos[0]:   # (the island sea: as it is)
+                    os.makedirs(d, exist_ok=True)
+                    shutil.copyfile(os.path.join(src, zs, xs, f), os.path.join(d, f))
+                    continue
+                g = (np.arange(0, T, 4) + 2) / s
+                X, Z = np.meshgrid(tx0 + g, tz0 + g)
+                fd = nevel.fade(nv.kaartdiepte(X, Z, n))
+                if fd.max() <= 0:
+                    continue
+                im = Image.open(os.path.join(src, zs, xs, f)).convert("RGBA")
+                a = np.array(im)
+                if fd.min() < 1:
+                    f4 = np.repeat(np.repeat(fd, 4, 0), 4, 1)[:T, :T]
+                    a[..., 3] = (a[..., 3] * f4).astype(np.uint8)
+                    a[a[..., 3] == 0] = 0
+                if a[..., 3].max() == 0:
+                    continue
+                os.makedirs(d, exist_ok=True)
+                Image.fromarray(a, "RGBA").save(os.path.join(d, f), "WEBP", quality=82, method=5)
+    mist = os.path.join(os.path.dirname(src), f"mist_{n}.webp")
+    if os.path.exists(mist):
+        shutil.copy(mist, os.path.join(os.path.dirname(dst), "mist.webp"))
+    zicht = (kaart.get("zicht_per") or {}).get(str(n))
+    return dict(zicht=zicht, mist=kaart.get("mist") if os.path.exists(mist) else None, omtrek=_omtrek(kaart, n))
 
 
 # ---- pictures ---------------------------------------------------------------------------------------------------------------
@@ -452,9 +535,12 @@ def filter_wiki(site, root, n):
     and the sitemap follow, and links to dropped pages are removed from the pages that stay. Checked by
     zone1check --release --dir docs/site/wiki. Returns the dropped page ids.
     Which pages: id with vr_/vadsrijk (zone = vr_zN, a later name in the title/text, or a later slug in the id), or any page
-    whose id names a later zone/area ("hoogvads_vaandel")."""
+    whose id names a later zone/area ("hoogvads_vaandel").
+    120-wiki: at every n, also the pages that would give a zone-8/9 reveal away (the raid's things, Generaal Brie, Doornguhsje's
+    things, the weavers: onthulling.wiki_weg)."""
+    from . import onthulling
     if n >= MAX_ZONE:
-        return []
+        return _wiki_weg(site, onthulling.wiki_weg(site))
     from .bron import Bron
     full = Bron(root).build()
     nz = {x: znr(z) for x, z in later_namen(full, n).items()}
@@ -473,7 +559,7 @@ def filter_wiki(site, root, n):
             if zx > n:
                 for i in (x.get("id"), x.get("kort")):
                     if i and len(i) >= 6:
-                        slugs.setdefault(_sl(re.sub(r"^z[2-7]_", "", i)), zx)
+                        slugs.setdefault(_sl(re.sub(r"^z[2-9]_", "", i)), zx)
     plek = {}
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (g.get("naam") or "").lower())): znr(g["zone"]) for g in full["gebieden"] if znr(g["zone"]) > n})
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (z.get(k) or "").lower())): z["nr"] for z in full["zones"] if z["nr"] > n for k in ("naam", "naam_en")})
@@ -492,10 +578,10 @@ def filter_wiki(site, root, n):
         low = _sl(pid.split("/", 1)[-1])
         z = max(in_id(plek, low) or [0])
         if "vr_" in pid.lower() or "vadsrijk" in pid.lower():
-            m = re.search(r"vr_z([2-7])", pid.lower())
+            m = re.search(r"vr_z([2-9])", pid.lower())
             z = max(z, int(m[1]) if m else 1, max(in_id(slugs, low) or [1]))
             # Y-INT: the FTB pronkstukken of round Y (vadsrijk_trofee_zoneN / _geheimN, _raid = zone 6): their names carry zone names
-            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim)([1-7])", pid.lower())
+            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim)([1-9])", pid.lower())
             z = max(z, int(mt[1]) if mt else 1, 6 if "vadsrijk_trofee_raid" in pid.lower() else 1)
             tekst = " ".join([pg.title or "", pg.title_en or "", pg.lead_nl or "", pg.lead_en or ""]
                              + [str(v) for _, _, v in pg.infobox] + [x[3] for x in pg.sections])
@@ -507,8 +593,13 @@ def filter_wiki(site, root, n):
                     z = max(z, min(ta))
         if z > n:
             weg.append(pid)
+    return _wiki_weg(site, sorted(set(weg) | set(onthulling.wiki_weg(site))))
+
+
+def _wiki_weg(site, weg):
+    """Drops these wiki pages and every link to them (lists, infoboxes, related pages, parents)."""
     for pid in weg:
-        del site.pages[pid]
+        site.pages.pop(pid, None)
     if weg:
         alt = "|".join(re.escape(p) for p in weg)
         rx_li = re.compile(r'<li[^>]*>\s*<a href="@@(?:' + alt + r')@@"[^>]*>.*?</a>[^<]*</li>', re.S)

@@ -11,6 +11,8 @@ The real site (what tools/make_wiki_site.py --vadsrijk does): live data from liv
 X-SITE: --open-zones N (default 1) publishes only the tutorial + zones 1..N (the server's zone gate); --open-zones 6 = everything.
 113-wiki: zone 7 (Vadswatt) exists in the data now: --open-zones 6 leaves it out, --open-zones 7 = everything (Het Piep Paradijs, zone
 "?" behind the spoiler step "Continent met geheimen", included while it is open in the game: GrauweNevel.PARADIJS_OPEN, see paradijs.py).
+120-wiki: zone 8 (Het Ridderrijk) and zone 9 (Het Opengeslagen Boek): --open-zones 7 leaves both out, 8 leaves zone 9 out, 9 = everything.
+Their story reveals (the raid, who the Das really is, the hidden fairy tale, the word under the dog-ear) follow onthulling.py.
 
 Inputs (all in the repo): quests*.json, lang, POI_*.md, tools/features/vadsrijk*_npc_wiki.py, docs/patchnotes/*.md,
 docs/wiki/vadsrijk_runtime.json (the mod's WikiExport dump) and docs/wiki/vadsrijk_kaart/ (the map tiles of
@@ -40,7 +42,7 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
          open_zones=None, komt_eraan=None):
     """Builds the section into `out`; returns (pages written, notes). Used by make_wiki_site.py too.
     X-SITE: open_zones (default OPEN_ZONES = 1): only the tutorial + zones 1..N are published (pages, data, map, pictures);
-    later zones are one "Binnenkort: nieuwe zones" card. poort.MAX_ZONE (7) = the full site; 6 = everything up to Het Zijdeland."""
+    later zones are one "Binnenkort: nieuwe zones" card. poort.MAX_ZONE (9) = the full site; 6 = everything up to Het Zijdeland."""
     from wiki_site.vadsrijk import poort
     n_open = max(1, min(poort.MAX_ZONE, int(open_zones if open_zones is not None else OPEN_ZONES)))
     t0 = time.time()
@@ -73,7 +75,8 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
         raam = poort.tegels(os.path.join(kaart_bron, "tegels"), os.path.join(out, "kaart", "tegels"), kaart, volledig, n_open)
         if raam:   # (115-kaart: also without the mist, the first view and the outlines of closed zones)
             kaart = dict(kaart, **raam)
-            kaart.pop("grenzen", None)
+            if "x0" in raam:   # (120-wiki: the continent gate keeps the frame and its tile bounds)
+                kaart.pop("grenzen", None)
     else:
         bron.notes.append("no map tiles (docs/wiki/vadsrijk_kaart): run python tools/wiki_site/vadsrijk/kaart.py")
     live_url = live_url or LIVE_URL   # W-SITE: no sample data any more; the real endpoint (friendly empty state when unreachable)
@@ -109,7 +112,7 @@ def main():
     ap.add_argument("--live-url", default=None, help="where the live JSON is (default https://live.guhs.nl/)")
     ap.add_argument("--echt", action="store_true", help="the real site: no drafts, no preview banner, indexable")
     ap.add_argument("--open-zones", type=int, default=OPEN_ZONES,
-                    help=f"publish the tutorial + zones 1..N only (default {OPEN_ZONES}, like the server's zone gate; 6 = everything)")
+                    help=f"publish the tutorial + zones 1..N only (default {OPEN_ZONES}, like the server's zone gate; 9 = everything)")
     ap.add_argument("--noindex", action="store_true", help="robots noindex + the preview banner, also with --echt")
     ap.add_argument("--komt-eraan", default=None, metavar="VERSIE",
                     help="SITE-LIVE: with --echt, the real indexable site before the mod is out: a 'komt eraan in Guhs VERSIE' banner, "

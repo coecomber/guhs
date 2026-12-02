@@ -81,7 +81,7 @@ def lees(map_, concepten=False, open_zones=6):
         if meta.get("concept") and not concepten:
             continue
         body = zone_filter(body, open_zones)   # X-SITE
-        if open_zones < 6 and meta.get("samenvatting_open"):
+        if open_zones < int(meta.get("zones_nodig") or 6) and meta.get("samenvatting_open"):   # (120-wiki: zones_nodig = the zones it talks about)
             meta["samenvatting"] = meta["samenvatting_open"]
         beelden = [dict(pad=_pad(b)) for b in re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", body)]
         out.append(dict(versie=str(meta.get("versie", f[:-3])), datum=str(meta.get("datum", "")), titel=str(meta.get("titel", f[:-3])),

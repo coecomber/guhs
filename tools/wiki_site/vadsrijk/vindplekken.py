@@ -21,9 +21,9 @@ from . import javaplek, paradijs
 from .pages import ESC, t, p, slug, zl, ztok, is_nl, nlbadge, filterbalk, zbadge, ZONE_NR
 
 KLASSE = {"zone1": "NpcPlekken", "zone2": "Z2NpcPlekken", "zone3": "Z3NpcPlekken", "zone4": "Z4VerhaalPlekken", "zone5": "Z5VerhaalPlekken",
-          "zone6": "Z6VerhaalPlekken"}
+          "zone6": "Z6VerhaalPlekken", "zone8": "Z8VerhaalPlekken", "zone9": "Z9VerhaalPlekken"}   # 120-wiki: + zones 8, 9
 NS = {"zone1": "vadsrijk.npc", "zone2": "vadsrijk.z2npc", "zone3": "vadsrijk.z3npc", "zone4": "vadsrijk.z4verhaal", "zone5": "vadsrijk.z5verhaal",
-      "zone6": "vadsrijk.z6verhaal", paradijs.ZONE: "vadsrijk.pp_leven"}
+      "zone6": "vadsrijk.z6verhaal", "zone8": "vadsrijk.z8verhaal", "zone9": "vadsrijk.z9verhaal", paradijs.ZONE: "vadsrijk.pp_leven"}
 
 # (zone, kind id, Java map ("VONDST:<soort>" = Z6VerhaalPlekken.VONDST[soort]; "POI:<prefix>" = a numbered POI series), the quest counter
 #  ("teller:<x>" / zone 1's bare "knuffel"/"aanwijzing"), lang sub-namespace for names/texts, also on the Geheimen page?, en, nl)
@@ -70,7 +70,17 @@ SOORTEN = [
     ("zone6", "zoutkreeft", "VONDST:z6_zoutkreeft", "teller:z6_zoutkreeft", None, False, "Salt crayfish", "Zoutkreeftjes"),
     ("zone6", "tabletten", "VONDST:z6_tabletten", "teller:z6_tabletten", "tablet", True, "Stone tablets", "Stenen tabletten"),
     ("zone6", "cocons", "VONDST:z6_cocons", "teller:z6_cocons", None, False, "Silk cocoons", "Zijdecocons"),
-] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
+] + [(z, k[3:], "VONDST:" + k, "teller:" + k, None, False, en, nl) for z, k, en, nl in (   # 120-wiki: the counted finds of zones 8 and 9
+    ("zone8", "z8_haver", "Oats for the horse", "Haver voor het paard"), ("zone8", "z8_dichtregels", "Lines of the poem", "Dichtregels"),
+    ("zone8", "z8_theebloem", "Tea flowers", "Theebloemen"), ("zone8", "z8_eikelknabbel", "Acorn snacks", "Eikelknabbels"),
+    ("zone8", "z8_zwanenveer", "Swan feathers", "Zwanenveren"), ("zone8", "z8_das_raar", "Odd things in the Das garden", "Rare dingen in de Dassentuin"),
+    ("zone8", "z8_onderdelen", "Soapbox parts", "Zeepkistonderdelen"), ("zone8", "z8_gasten", "Guests of room three", "Gasten van kamer drie"),
+    ("zone8", "z8_schaapjes", "Little sheep", "Schaapjes"), ("zone8", "z8_molvlag", "Mole flags", "Mollenvlaggetjes"),
+    ("zone8", "z8_sporen", "Tracks", "Sporen"),
+    # (zone 9 without Doornguhsje's pancakes: the hidden fairy tale stays ??? on the site, see onthulling.py)
+    ("zone9", "z9_klit", "Tangles", "Klitten"), ("zone9", "z9_bouwkoek", "Building biscuits", "Bouwkoeken"),
+    ("zone9", "z9_pompoen", "Pumpkins", "Pompoenen"), ("zone9", "z9_kruimel", "Crumbs", "Kruimels"), ("zone9", "z9_appel", "Apples", "Appels"),
+    ("zone9", "z9_pion_spoor", "Pawn tracks", "Pionsporen"), ("zone9", "z9_bordje", "Signs", "Bordjes"))] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
 # a counted event that happens at a series of places: event -> ("poi"|"npc", id prefix)
 MELD_REEKS = {"z3_lantaarn:ring": ("poi", "z3_ring_"), "z3_grotlantaarn:aan": ("poi", "z3_grotlantaarn_"),
               "z5_soep:kom": ("npc", "z5_vluchteling_"), "z6_soep:kom": ("npc", "z6_vluchteling_")}
@@ -80,6 +90,64 @@ GEEN_NL = {"level": "Gewoon levelen: dat kan overal.", "overal": "Overal in de z
 
 def _lijst(p):
     return [int(p[0]), int(p[1]), int(p[2])] if p else None
+
+
+def _z89_statics(root, z, st):
+    """120-wiki: Z8VerhaalPlekken / Z9VerhaalPlekken's static block (a switch over ALLE's "kind:id" keys, the GEBIED_DOEL switch and the
+    campfire pairs) done in Python on the evaluated ALLE + the generated Z?WereldPlekken (javaplek has no switch statement)."""
+    import os
+    nr = z[-1]
+    base = os.path.join(root, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", f"zone{nr}")
+    try:
+        bron = open(os.path.join(base, "verhaal", f"Z{nr}VerhaalPlekken.java"), encoding="utf-8").read()
+        wereld_j = open(os.path.join(base, "wereld", f"Z{nr}WereldPlekken.java"), encoding="utf-8").read()
+    except OSError:
+        return st
+    wereld = {m[1]: (int(m[2]), int(m[3]), int(m[4])) for m in re.finditer(r'Map\.entry\("([\w.]+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', wereld_j)}
+    uit = dict(st)
+    NPC, POI, VONDST = {}, {}, {}
+    los = {k: {} for k in ("KNUFFEL", "SCHAT", "BRIEF", "STROOK")}
+    m = re.search(r"WERELD_POI = List\.of\(([^)]*)\)", bron)
+    for pid in re.findall(r'"(\w+)"', m[1] if m else ""):
+        if pid in wereld:
+            POI[pid] = wereld[pid]
+    alle = st.get("ALLE") or {}
+    for k in sorted(alle):
+        b, d = alle[k], k.split(":")
+        if not isinstance(b, tuple):
+            continue
+        if d[0] == "npc":
+            NPC[d[1]] = b
+        elif d[0] == "poi":
+            POI[d[1]] = b
+        elif d[0] == "vondst" and len(d) > 2:
+            VONDST.setdefault(d[1], {})[d[1][3:] + "_" + d[2]] = b
+        elif d[0].upper() in los:
+            los[d[0].upper()][d[1]] = b
+
+    def poi(pid):
+        return POI.get(pid) or wereld.get(pid)
+    uit.update(NPC=NPC, POI=dict(wereld, **POI), VONDST=VONDST, **{k: v for k, v in los.items() if v})
+    gebieden = re.findall(r'"(\w+)"', (re.search(r"List<String> GEBIEDEN = List\.of\(([^)]*)\)", bron) or [None, ""])[1])
+    hub = wereld.get(f"z{nr}_driesprong") if nr == "8" else wereld.get("z9_boekenlegger")
+    doel = {}
+    if nr == "8":
+        sw = re.search(r"String p = switch \(g\) \{(.*?)\};", bron, re.S)
+        kaart = {}
+        for c in re.finditer(r'case ((?:"\w+"(?:, )?)+) -> "(\w+)";', sw[1] if sw else ""):
+            for g in re.findall(r'"(\w+)"', c[1]):
+                kaart[g] = c[2]
+        for g in gebieden:
+            doel[g] = poi(kaart.get(g, g)) or hub
+    else:
+        for g in gebieden:
+            doel[g] = poi(g if g == "z9_boekenlegger" else "z9_jacht_" + g[3:]) or hub
+    vuur = {}
+    for a, b in re.findall(r'\{"(z\d_\w+)", "(z\d_\w+)"\}', bron):
+        if poi(b):
+            vuur[a] = poi(b)
+    uit.update(GEBIED_DOEL=doel, KAMPVUUR=vuur)
+    return uit
 
 
 class Gids:
@@ -94,6 +162,9 @@ class Gids:
             if kl:
                 kl.init()
                 self.k[z] = kl.statics
+                if z in ("zone8", "zone9"):   # 120-wiki: javaplek has no switch; their static block is rebuilt here from ALLE
+                    self.k[z] = _z89_statics(bron.root, z, kl.statics)
+                    continue
                 if len(kl.fouten) > 12:
                     bron.notes.append(f"vindplekken: {naam}: {len(kl.fouten)} static members not evaluated (first: {kl.fouten[0]})")
             else:
@@ -166,7 +237,7 @@ class Gids:
         if not g:
             return None
         # (1.11.4: not the trash of the locked dungeon under the town: "the middle of the creatures" pointed behind its closed hatch)
-        pts = [s["centrum"] for s in self._spawners if not s["id"].startswith("z7kerker:") and self.bron.in_gebied(g, s["centrum"][0], s["centrum"][1] if s.get("grot") else None, s["centrum"][2])
+        pts = [s["centrum"] for s in self._spawners if not s["id"].startswith(("z7kerker:", "z8kerker:", "z8raid:")) and self.bron.in_gebied(g, s["centrum"][0], s["centrum"][1] if s.get("grot") else None, s["centrum"][2])
                and not s["type"].endswith(("proefklodder", "proefkloddertje"))]
         if not pts:
             return None
