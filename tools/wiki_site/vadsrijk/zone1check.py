@@ -113,7 +113,7 @@ def release(argv):
         make_vadsrijk_site.bouw(a.root, site, echt=False, open_zones=a.open_zones, stil=True)
     full = Bron(a.root).build()
     namen = poort.later_namen(full, a.open_zones)
-    vol = a.open_zones >= poort.MAX_ZONE
+    vol = a.open_zones >= poort.PP_VANAF   # (120-wiki: published from zone 7 on, also while zone 8/9 are still closed)
     if vol:   # (Het Piep Paradijs is published behind its own spoiler step: paradijslek checks that)
         namen = {x: w for x, w in namen.items() if w != "zone99"}
     pat = poort.patroon(namen)
@@ -128,7 +128,9 @@ def release(argv):
             if poort.znr(x.get("zone")) > a.open_zones and not (vol and x.get("zone") == poort.stijl.PARADIJS_ZONE):
                 for i in (x.get("id"), x.get("kort")):
                     if i and len(i) >= 6:
-                        vroeg = any(i == (y.get("id") or "") or i == (y.get("kort") or "") for kk in ("bazen", "wezens", "items", "npcs", "quests")
+                        # (120-wiki: also an open thing's id without its zone prefix: zone 5's NPC z5_inktvlek is not zone 9's Inktvlek)
+                        vroeg = any(i in (y.get("id") or "", y.get("kort") or "", re.sub(r"^z\d_", "", y.get("id") or ""))
+                                    for kk in ("bazen", "wezens", "items", "npcs", "quests")
                                     for y in full.get(kk, []) if poort.znr(y.get("zone")) <= a.open_zones)
                         if not vroeg:
                             slugs.setdefault(_slug(i), (i, f"{k} id zone{poort.znr(x.get('zone'))}"))
@@ -159,7 +161,13 @@ def release(argv):
         print("  NAME", rel, "|", x, slugs[x][1])
     lek_kaart = kaartlek(site, a.root, a.open_zones)
     lek_pp = paradijslek(site, a.root, full)
-    return 1 if (lek_tekst or lek_naam or lek_kaart or lek_pp) else 0
+    # 120-wiki: the reveals of zone 8 and 9 (onthulling.py): never readable without a click, never in a data file
+    from wiki_site.vadsrijk import onthulling
+    lek_o = onthulling.lek(site)
+    for rel, g in lek_o[:60]:
+        print("  REVEAL LEAK", rel, "|", ", ".join(f"{w} ({k})" for w, k in g))
+    print(f"  reveals (zone 8 raid/Brie, Doornguhsje, the weavers, the dog-ear's word, the page text): {len(lek_o)} files with a leak")
+    return 1 if (lek_tekst or lek_naam or lek_kaart or lek_pp or lek_o) else 0
 
 
 # ---- Het Piep Paradijs -------------------------------------------------------------------------------------------------------

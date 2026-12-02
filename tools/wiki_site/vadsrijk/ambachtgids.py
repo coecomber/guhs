@@ -26,7 +26,7 @@ P = "ambachten/index.html"
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk")
 POI_BESTANDEN = {1: "wereld/WereldPlekken.java", 2: "zone2/wereld/Z2WereldPlekken.java", 3: "zone3/wereld/Z3WereldPlekken.java",
                  4: "zone4/wereld/Z4WereldPlekken.java", 5: "zone5/wereld/Z5WereldPlekken.java", 6: "zone6/wereld/Z6WereldPlekken.java",
-                 7: "zone7/wereld/Z7WereldPlekken.java"}   # Z7-ambacht
+                 7: "zone7/wereld/Z7WereldPlekken.java", 8: "zone8/wereld/Z8WereldPlekken.java", 9: "zone9/wereld/Z9WereldPlekken.java"}   # Z7-ambacht; 120-wiki: + 8, 9
 PLEKKEN_JSON = os.path.join("docs", "wiki", "vadsrijk_ambacht_plekken.json")
 AMBACHTEN = [("verzamelen", "Gathering", "Verzamelen"), ("vissen", "Fishing", "Vissen"), ("smeden", "Smithing", "Smeden"), ("koken", "Cooking", "Koken")]
 AMB_EN = {a: en for a, en, _ in AMBACHTEN}
@@ -171,6 +171,9 @@ class Bron:
         for z, rel in POI_BESTANDEN.items():
             out[z] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
                       for m in re.finditer(r'Map\.entry\("([\w.]+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, rel))}
+        for z in (8, 9):   # 120-wiki: Zone8Haken/Zone9Haken's own anchors (natural cliffs, the middle of a wood) win over the world spots
+            out[z].update({m[1]: [int(m[2]), int(m[3]), int(m[4])]
+                           for m in re.finditer(r'"(z\d_amb_\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)', _java(self.root, f"ambacht/Zone{z}Haken.java"))})
         out["nl"] = {m[1]: [int(m[2]), int(m[3]), int(m[4])]
                      for m in re.finditer(r'PLEKKEN\.put\("(\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)\)', _java(self.root, "ambacht/NiemandslandHaken.java"))}
         # Het Piep Paradijs: the layout's fallback, then wereld's own spots on top (PiepGebied.plek)
@@ -241,6 +244,12 @@ class Bron:
             voeg(m[1], 7, m[3], m[2], t7, int(m[4]), int(m[5]), level=int(m[6]))
         for m in re.finditer(r'"(z7_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)", "(\d+)"\}', z7):
             voeg(m[1], 7, m[2], "KORF", t7, 4, 36, honing=m[3], level=int(m[4]))
+        for zn in (8, 9):   # 120-wiki: zone 8 (Het Ridderrijk) and zone 9 (Het Opengeslagen Boek): T6/T7 materials, spots of level 60-80
+            zj = _java(self.root, f"ambacht/Zone{zn}Haken.java")
+            for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d+), (\d+)\)', zj):
+                voeg(m[1], zn, m[3], m[2], int(m[4]), int(m[5]), int(m[6]), level=int(m[7]))
+            for m in re.finditer(r'"(z\d_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)", "(\d+)"\}', zj):
+                voeg(m[1], zn, m[2], "KORF", 7, 4, 32, honing=m[3], level=int(m[4]))
         nls = _java(self.root, "ambacht/NiemandslandHaken.java")   # the no-man's-land groups (they count for the nearest zone)
         h6 = (re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1]
         for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d), (\d+)\)', nls):
@@ -261,7 +270,7 @@ class Bron:
             voeg(m[1], 8, m[2], "KORF", 6, int(m[3]), int(m[4]), honing=ppm(m[6]), bron="pp", level=int(m[5]))
         if self.paradijs and not any(g["bron"] == "pp" for g in out):
             self.notes.append("ambachtgids: no Piep Paradijs spots parsed from PiepHaken.java")
-        for zone in (6, 7):
+        for zone in (6, 7, 8, 9):
             if not any(g["zone"] == zone and g["level"] for g in out):
                 self.notes.append(f"ambachtgids: no spot levels parsed for zone {zone}")
         gd = _java(self.root, "grotten/GrotData.java")
@@ -862,7 +871,7 @@ class Gids:
         for r in self.recepten(aid):
             z = max(r["tier"], self.b.tekst_zone(self.br.nl_("vadsrijk.ambacht.recept." + r["id"], "")))
             waar, wz = self.waar_maken(aid, r["tier"])
-            zz = max(z, wz, PP_ZONE if self.pp_recept(r) else 1)
+            zz = max(z, wz, PP_ZONE if self.pp_recept(r) else 1, int(r["zone"][4:]) if re.fullmatch(r"zone\d", str(r.get("zone"))) else 1)   # (120-wiki: + the zone-8/9 recipes)
             extra = (f'<br><small class="muted">{t("only while its story step asks for it", "alleen tijdens de verhaalstap die erom vraagt")}</small>' if r["soort"] == "verhaal" else "")
             aantal = f' x{r["aantal"]}' if r.get("aantal", 1) > 1 else ""
             nl_naam = self.br.nl_("vadsrijk.ambacht.recept." + r["id"], r["id"])

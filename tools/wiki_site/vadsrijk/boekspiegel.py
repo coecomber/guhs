@@ -16,8 +16,12 @@ NIEMANDSLAND = "_niemandsland"   # (the game's BoekIndeling.NIEMANDSLAND: "zone6
 
 
 def _site_zone(zid):
-    """The site zone of a book page: no-man's-land follows zone 7's gate (like its NPCs and quests, see pages.is_nl)."""
-    return "zone7" if zid.endswith(NIEMANDSLAND) else zid
+    """The site zone of a book page: no-man's-land follows zone 7's gate (like its NPCs and quests, see pages.is_nl); 120-wiki: the
+    no-man's-land page of a later zone (zone8_niemandsland: De Trompetheuvels strip) follows that zone's gate."""
+    if zid.endswith(NIEMANDSLAND):
+        m = re.match(r"zone(\d+)", zid)
+        return f"zone{max(7, int(m[1]))}" if m else "zone7"
+    return zid
 
 
 def _fmt(sjabloon, args):
@@ -245,6 +249,13 @@ def pagina(b):
               "Puzzle solutions are never on this site.")
     sub_nl = ("Klik op een zone om hem open te klappen. Op de kaart staan de geheimen in de laag \"Geheimen tonen (spoilers!)\", die "
               "standaard uit staat. Oplossingen van puzzels staan nergens op deze site.")
+    # 120-wiki (BOUWPLAN 2.4): the continent title Nerd can not be earned yet (only once the whole mainland exists, Keizerzone included)
+    nerd_en = ("The title Nerd (the whole continent at 100 %) can not be earned yet: it is for whoever finishes the whole mainland later, "
+               "up to and including the Keizerzone. Until then nobody has it; your book pages stay yours.")
+    nerd_nl = ("De titel Nerd (het hele continent op 100 %) is nog niet te verdienen: hij is voor wie straks het hele vasteland af heeft, "
+               "tot en met de Keizerzone. Tot dan heeft niemand hem; je boekpagina's blijven gewoon van jou.")
+    nerd = (f'<p class="note" data-zone="8">{t(nerd_en, nerd_nl)}</p>'
+            if any(z["nr"] == 8 for z in b.d["zones"]) else "")
     main = (f'<h1>{t("Secrets and the Verkenningsboek", "Geheimen en het Verkenningsboek")}</h1>' + p(uitleg_en, uitleg_nl)
-            + f'<p class="muted">{t(sub_en, sub_nl)}</p>' + "".join(delen))
+            + f'<p class="muted">{t(sub_en, sub_nl)}</p>' + nerd + "".join(delen))
     b.schrijf(P, "Geheimen", "Secrets", main, P, beschrijving="Het Verkenningsboek per zone met elk geheim en zijn plek, elk achter een spoilerklik.")

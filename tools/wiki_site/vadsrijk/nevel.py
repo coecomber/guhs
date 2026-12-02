@@ -264,7 +264,7 @@ def controle(root=ROOT):
     p = np.array(ref["punten"], float)
     X, Z = p[:, 0], p[:, 1]
     fout = []
-    if Nevel(root).paradijs_open != ref["paradijs_open"]:
+    if Nevel(root).spel_open != ref["paradijs_open"]:   # (120-wiki: the game's flag; paradijs_open is the site's, see SITE_TOONT_PARADIJS)
         fout.append("PARADIJS_OPEN differs from the reference: run with --java")
     for i, (naam, d) in enumerate((("diepte", nv.diepte(X, Z)), ("diepte (paradise open)", nvo.diepte(X, Z)))):
         j = p[:, 2 + i]

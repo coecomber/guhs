@@ -455,9 +455,12 @@ class Bouwer:
         # favicon: the guh face coin / the wiki's own guh picture
         from PIL import Image
         # U-SITE round 3: zone 6 has no FTB header yet -> a 1024x160 band cut from the story concept picture (Rozenkloof)
-        kop7 = os.path.join(self.root, "docs", "wiki", "vadsrijk_kop_zone7.webp")   # 113-wiki: zone 7's band, cut once from renders-vadswatt/skyline_duinen.png
-        if os.path.exists(kop7):
-            shutil.copyfile(kop7, os.path.join(img, "kop_zone7.webp"))
+        # 113-wiki: zone 7's band, cut once from renders-vadswatt/skyline_duinen.png; 120-wiki: zone 8 (renders-ridders/toernooiveld_a_ooghoogte)
+        # and zone 9 (renders-sprookjes/_zone/boek2_ooghoogte_1), 1024 x 160 each
+        for zn in (7, 8, 9):
+            kop = os.path.join(self.root, "docs", "wiki", f"vadsrijk_kop_zone{zn}.webp")
+            if os.path.exists(kop):
+                shutil.copyfile(kop, os.path.join(img, f"kop_zone{zn}.webp"))
         for zn, naam in ((6, "zijdeland.webp"),):
             kop6, bron6 = os.path.join(img, f"kop_zone{zn}.webp"), os.path.join(self.root, "docs", "wiki", "vadsrijk_verhaal", naam)
             if not os.path.exists(kop6) and os.path.exists(bron6):
@@ -617,7 +620,7 @@ class Bouwer:
         vt = dict(d["vertaal"])
         for z in d["zones"]:
             vt["zone:" + z["id"]] = z["naam"]
-            if z["nr"] in (6, 7):   # (the book's no-man's-land sub-pages, NiemandslandBoek)
+            if z["nr"] in (6, 7, 8):   # (the book's no-man's-land sub-pages, NiemandslandBoek; 120-wiki: + zone 8)
                 vt["zone:" + z["id"] + "_niemandsland"] = "Niemandsland bij " + z["naam"]
         if self.met_pp():   # (a player's profile only lists it once he found it: WebExport; the row itself waits for the spoiler step)
             vt["zone:" + paradijs.ZONE] = self.zone_naam(paradijs.ZONE)
@@ -628,7 +631,7 @@ class Bouwer:
         with open(os.path.join(dmap, "vertaal.js"), "w", encoding="utf-8", newline="\n") as f:
             f.write("window.VR_VERTAAL=" + json.dumps(vt, ensure_ascii=False, separators=(",", ":")) + ";\n")
         with open(os.path.join(dmap, "vadsrijk.json"), "w", encoding="utf-8", newline="\n") as f:
-            json.dump({k: v for k, v in d.items() if k != "vertaal"}, f, ensure_ascii=False, indent=1)
+            json.dump({k: v for k, v in d.items() if k not in ("vertaal", "onthulling")}, f, ensure_ascii=False, indent=1)   # (120-wiki: the reveal card is HTML only)
 
     # ---- pages -------------------------------------------------------------------------------------------------------------
     def alles(self):
@@ -673,7 +676,7 @@ class Bouwer:
         if self.open_zones < 6:   # X-SITE: one card for every zone that is not published yet
             from .poort import teaser
             zk += teaser(t)
-        zeven_en, zeven_nl = ("seven", "zeven") if self.open_zones >= 7 else ("six", "zes")
+        zeven_en, zeven_nl = {9: ("nine", "negen"), 8: ("eight", "acht"), 7: ("seven", "zeven")}.get(min(self.open_zones, 9), ("six", "zes"))   # 120-wiki
         snel = [("gids.html", "New here? The guide", "Nieuw? De gids", "Your first hour, step by step.", "Je eerste uur, stap voor stap."),
                 ("kaart.html", "The world map", "De wereldkaart", "Zones, levels, campfires, bosses, airships.", "Zones, levels, kampvuren, bazen, luchtschepen."),
                 ("quests/index.html", "Quests", "Quests", "Every quest with a walkthrough (spoiler button).", "Elke quest met een walkthrough (spoilerknop)."),
@@ -822,6 +825,9 @@ class Bouwer:
         if z["id"] == "zone6":   # U-SITE round 3
             from . import raid
             bz += raid.kaartje(self, P)
+        if z["id"] == "zone8":   # 120-wiki: the raid of Het Ridderrijk, behind the reveal (one spoiler card)
+            from . import onthulling
+            bz += onthulling.kaartje(self, P)
         ws = [w for w in self.d["wezens"] if w["zone"] == z["id"] and not w["critter"]]
         qs = [q for q in self.d["quests"] if q["zone"] == z["id"]]
         hq = [q for q in qs if q["soort"] == "hoofd" and not is_nl(q["id"])]
@@ -1151,6 +1157,9 @@ class Bouwer:
                 continue
             from . import raid
             rk = raid.kaartje(self, P) if z["id"] == "zone6" else ""   # U-SITE round 3: the raid card
+            if z["id"] == "zone8":   # 120-wiki: the raid of Het Ridderrijk, behind the reveal
+                from . import onthulling
+                rk = onthulling.kaartje(self, P)
             delen.append(self.zonevak(z, '<div class="grid">' + "".join(self._baas_kaartje(b, P) for b in bz) + rk + "</div>", f'{len(bz)} {t("bosses", "bazen")}' + (" + raid" if rk else "")))
         regels = p("Every boss: a fight for everyone nearby. Your loot is personal: everyone who did at least 5% of the work gets their own chest. Fainted? You wake up at the arena door. Bosses get stronger with more players.",
                    "Elke baas: een gevecht voor iedereen in de buurt. Buit is persoonlijk: iedereen die minstens 5% van het werk deed krijgt een eigen kist. Flauwgevallen? Je wordt wakker bij de arenadeur. Bazen worden sterker met meer spelers.")
