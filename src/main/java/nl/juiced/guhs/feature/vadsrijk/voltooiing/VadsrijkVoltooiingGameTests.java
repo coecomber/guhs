@@ -369,15 +369,24 @@ public class VadsrijkVoltooiingGameTests {
     public static void niemandslandPerZone(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
         schoon(p);
+        // (which sub-page a thing is on follows the open zones, and the pages are built once: a test elsewhere that opened zone 8/9 with
+        // ZonePoortConfig.TEST may have left them built that way. Build them again for the gate as it is now.)
+        Voltooiing.ververs();
         double ox = p.getX(), oy = p.getY(), oz = p.getZ();
         ZoneBoek n6 = Voltooiing.zone("zone6_niemandsland"), n7 = Voltooiing.zone("zone7_niemandsland"), z7 = Voltooiing.zone("zone7");
         try {
             helper.assertTrue(NiemandslandBoek.paginas().equals(List.of(6, 7, 8)), "the sub-pages");
             List<String> orde = Voltooiing.zones().stream().map(ZoneBoek::id).toList();
             helper.assertTrue(orde.indexOf("zone6_niemandsland") == orde.indexOf("zone6") + 1, "sorted after its zone");
+            // (the Saffraanweg campfire lies nearer to zone 8 than to zone 6: once zone 8 is open it is on zone 8's sub-page)
+            boolean z8open = !nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.dicht("z8");
+            List<String> vuur6 = z8open ? List.of("vuur_3698,65,-1236") : List.of("vuur_3698,65,-1236", "vuur_4566,69,-622");
+            if (z8open) {
+                helper.assertTrue(ids(Voltooiing.zone(NiemandslandBoek.id(8)), "kampvuur").contains("vuur_4566,69,-622"), "zone 8 open: the Saffraanweg campfire on its page");
+            }
             java.util.Map<String, List<String>> w6 = java.util.Map.of(
                     "zij", List.of("z7_nl_geruchten", "z7_nl_kist", "z7_nl_pluim1", "z7_nl_pluim2", "z7_nl_pluim3", "z7_nl_tol", "z7_nl_uitkijk"),
-                    "uitkijk", List.of("z7_nl_uitkijktoren"), "kampvuur", List.of("vuur_3698,65,-1236", "vuur_4566,69,-622"), "knuffel", List.of(),
+                    "uitkijk", List.of("z7_nl_uitkijktoren"), "kampvuur", vuur6, "knuffel", List.of(),
                     "grenspaal", List.of("nl_grenspaal_saffraanweg"),
                     "plekje", List.of("nl_brugwachter", "nl_karavaanrust", "nl_pluimguhstal", "nl_wegwijzer_kruispunt", "nl_wegwijzer_saffraan"));
             java.util.Map<String, List<String>> w7 = java.util.Map.of(
@@ -404,7 +413,7 @@ public class VadsrijkVoltooiingGameTests {
             k.putInt("s", Questlog.KLAAR);
             q.put("z7_nl_dobber", k);
             Questlog.data(p).put("q", q);
-            Haken.KAMPVUUR.forEach(h -> h.accept(p, new BlockPos(4566, 69, -623)));
+            Haken.KAMPVUUR.forEach(h -> h.accept(p, new BlockPos(3698, 65, -1237)));   // (zone 6's own side whatever is open)
             helper.assertTrue(cat(p, n6, "kampvuur") == 1 && cat(p, n7, "zij") == 1, "the campfire (snapped) and the quest");
             helper.assertTrue(Voltooiing.tel(p, n6).klaar() == 2 && Voltooiing.tel(p, n7).klaar() == 1 && Voltooiing.tel(p, z7).klaar() == z7klaar,
                     "the sub-pages have their own count");
