@@ -385,8 +385,8 @@ PLEK_POI = {
     "z7_markt": _MARKT,
     "z7_uitkijk_centrale": "boven op het perron van de Radertoren (Het Raderstation), met uitzicht op De Grote Vadscentrale",
     "z7_uitkijk_zuidoever": "op de Zuidoever tegenover de stad, aan het kanaal ten westen van de ophaalbrug",
-    "z7_uitkijk_weerheuvel": "op de top van de weerheuvel ten noorden van de stad",
-    "z7_uitkijk_vuurtoren": "boven in de vuurtoren van de Noordhaven",
+    "z7_uitkijk_weerheuvel": "op de grasheuvel naast de koepel van de Weerheuvel, ten noorden van de stad",
+    "z7_uitkijk_vuurtoren": "op de groene heuvel boven de Noordhaven, met zicht op de vuurtoren",
 }
 PLEK_GEBIED = {
     "z7_land": "in Het Vadswattse Land, ten noorden van het Zijdeland (over de brug over De Vadsstroom)",
@@ -419,7 +419,7 @@ UITKIJKEN = {
     "z7_uitkijk_centrale": "Het perron van de Radertoren",
     "z7_uitkijk_zuidoever": "De Zuidoever",
     "z7_uitkijk_weerheuvel": "De Weerheuvel",
-    "z7_uitkijk_vuurtoren": "De Noordvuurtoren",
+    "z7_uitkijk_vuurtoren": "Zicht op de Noordvuurtoren",
 }
 
 # ---------------------------------------------------------------------------------------------------------------------------

@@ -130,8 +130,8 @@ public final class Z7VerhaalPlekken {
             Map.entry("poi:z7_markt", new BlockPos(3878, 64, -1814)),
             Map.entry("poi:z7_uitkijk_centrale", new BlockPos(3925, 108, -1828)),
             Map.entry("poi:z7_uitkijk_zuidoever", new BlockPos(3770, 64, -1620)),
-            Map.entry("poi:z7_uitkijk_weerheuvel", new BlockPos(4043, 108, -2307)),
-            Map.entry("poi:z7_uitkijk_vuurtoren", new BlockPos(3845, 108, -2487)),
+            Map.entry("poi:z7_uitkijk_weerheuvel", new BlockPos(4032, 83, -2333)),   // (was 4043 108 -2307, on the dome: unreachable)
+            Map.entry("poi:z7_uitkijk_vuurtoren", new BlockPos(3868, 81, -2432)),   // (was 3845 108 -2487, the lantern: unreachable)
             Map.entry("vondst:z7_schroot:1", new BlockPos(3756, 64, -2029)),
             Map.entry("vondst:z7_schroot:2", new BlockPos(3694, 64, -2077)),
             Map.entry("vondst:z7_schroot:3", new BlockPos(3631, 64, -2037)),
