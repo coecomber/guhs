@@ -58,7 +58,7 @@ jobs:
 
       - name: Build the landing page + wiki + Het Vadsrijk (uses the committed images, no re-render)
         # --open-zones N = the server's Vadsrijk zone gate: only the tutorial + zones 1..N are published (raise it with the server)
-        run: python tools/make_wiki_site.py --base-url https://guhs.nl/wiki/ --landing docs/site --out docs/site/wiki --vadsrijk --live-url https://live.guhs.nl/ --open-zones 7
+        run: python tools/make_wiki_site.py --base-url https://guhs.nl/wiki/ --landing docs/site --out docs/site/wiki --vadsrijk --live-url https://live.guhs.nl/ --open-zones 9
 
       - name: Check the site exists
         run: |

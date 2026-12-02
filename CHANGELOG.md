@@ -3,6 +3,21 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.0 — Minecraft 26.1.2
+
+- **Zone 8, Het Ridderrijk** (lv 74-82): four castle towns (the Hert, Zwaan, Beer and Das orders), Het Grote Toernooiveld, eight outposts, a hidden fifth castle; 43 quests (7 main), 92 NPC looks, 10 creatures, 5 pets, 3 mounts with two looks each (Ridderpaard, Reuzenzwaan, Zeepkist), field bosses De Roestige Reus and the homesick dragon, the dungeon under De Kroonruïne with three bosses and the Ronde Tafel, the raid for 1-10 players, four tournament games (joust, cake fight, archery with a falcon, soapbox race), the dragon guesthouse, the Gouden Knabbelbeker, your own coat of arms (32x32) on cloak, shield, mount, lance and banners, music, town life and gathering spots.
+- **Zone 9, Het Opengeslagen Boek** (lv 79-86): a 606 x 466 open book with thirteen fairy tales and no main line; 32 quests, 67 NPCs, closing lines and pop-up scenery that open per player, 32 lost strips, 7 creatures, the wolf field boss in three phases, 2 pets, the Pompoenkoets and the Voorleesboek (moves like the flying carpet), clothes and deco, chess puzzles and rhythm games, De Boekenlegger rest stop, music and gathering spots.
+- **Both zones** are open to whoever finished Hoogvads; levels are advice. Never-visited land of the new zones is generated fresh.
+- **Quests you can find:** every "find n" quest in zones 1-7 and the no-man's-land has a real object for each find (posters on walls, hats, letters, feathers, scrap...), visible only to you while you have the quest, with a soft glow and a floating mark. Right-click to pick it up ("Rechtsklik: poster afscheuren"); riding past picks it up by itself, and finds under water still go by themselves.
+- **Tracker:** points at the nearest find you still miss ("Volgende: Geiserplein") and lists the rest ("Nog: Klokplein, Tweelinghof"); every find shows what is left. Puzzle quests (the detective trails) show the area first and the exact spot after 5 minutes without a find. Objectives that may be done in any order: the nearest first.
+- **Creatures:** for "cheer up" and "collect" objectives the tracker points at the nearest place where those creatures really are, and the creatures your quest still needs get a small mark above their head.
+- **Things to click** (valves, cranes, soup bowls, lanterns, levers...): a mark and a tip; multi-place objectives go to the nearest one left.
+- **Gathering spots** (Ambachten book, Plekken tab and Verkenningsboek, every zone): the real name once you know the area, the craft and level it needs (red when you are too low), "nog niet geweest / je was hier, nog 1x oogsten / gevonden", coordinates, and a click points the tracker arrow at the nearest full spot. Hidden areas stay hidden.
+- **Hoogvads:** the cloud lifts and hatches have a visible mark and tip; the fin ladders reach the floor again (the world was already repaired on the live server).
+- **Quest texts** checked against the real places in every zone: wrong directions, places that do not exist (waterfalls, balconies, a table), "zoek de glinsters" replaced by what to do and where.
+- **Zone 7 fixes:** the roof route (Station ward and De dakterrasroute) and the crane quest pointed at spots you could not reach: moved to real reachable spots. The Weerheuvel and Noordvuurtoren lookouts stood on a dome and in the lantern of the lighthouse: moved to spots you can stand on (whoever had them keeps them).
+- Fixed: the Wardrobe no longer shows clothes of closed zones to players who found Het Piep Paradijs; walking from the Zijdeland to a new zone no longer sends you by airship.
+
 ## 1.11.5 — Minecraft 26.1.2
 
 - **The continent is free:** whoever may come there (Hoogvads done) may enter every zone and take every quest, in any order; no level lock on quests, the airship line or De Kopermijn. Levels are advice ("Aanbevolen: level 69"). Quests that follow another quest of the same zone still do.
