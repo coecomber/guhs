@@ -41,6 +41,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.quest.GuhAdvancements;
 
@@ -74,6 +75,7 @@ public final class Z3Haken {
     }
 
     static void registreer() {
+        vindbaar();
         Haken.VERSLAGEN.add(Z3Haken::verslagen);
         Haken.GEBIED_BETREDEN.add(Z3Haken::gebied);
         QuestMotor.KLIK_VOOR.add(Z3Haken::klikVoor);
@@ -99,6 +101,61 @@ public final class Z3Haken {
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> stap(p, sl, 0));   // U-QUESTROBOT: the spot triggers
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.SPOEL.add(p -> Z3Verhaal.spoel(p, p.level().getServer()));   // U-QUESTROBOT
         nl.juiced.guhs.feature.vadsrijk.questlopen.QlHaken.SCENE.add(Z3Verhaal::bezig);   // U-QUESTLOPEN
+    }
+
+    /**
+     * 1.11.6 "Vindbaar": the find quests (clicked objects) and the objectives with several places (looks: {@code vondsten/z3.json}).
+     * Every place here is the spot the hooks below already check, and a place only shows when it can be done now.
+     */
+    static void vindbaar() {
+        Vondsten.vondst(KUIKENS, Z3NpcPlekken.KUIKEN, (p, sl, id, b) -> vind(p, sl, KUIKENS, id, b));
+        Vondsten.vondst(LICHTJES, Z3NpcPlekken.LICHTJE, (p, sl, id, b) -> vind(p, sl, LICHTJES, id, b));
+        Vondsten.vondst(AANWIJZINGEN, Z3NpcPlekken.AANWIJZING, (p, sl, id, b) -> vind(p, sl, AANWIJZINGEN, id, b));
+        // the rings go from the bottom up: only the next one
+        Vondsten.doelwit("z3_lantaarn:ring", p -> {
+            Quest q = Quests.van(HQ10);
+            int n = q == null ? 8 : Questlog.waarde(p, q, 0) + 1;
+            return n > 7 ? Map.of() : Map.of("ring_" + n, Z3NpcPlekken.poi("z3_ring_" + n));
+        });
+        Vondsten.doelwit("z3_grotlantaarn:aan", p -> {
+            CompoundTag m = Questlog.map(p, GROT);
+            Map<String, BlockPos> l = new java.util.LinkedHashMap<>();
+            for (int i = 1; i <= 4; i++) {
+                if (!m.getBooleanOr("z3_grotlantaarn_" + i, false)) {
+                    l.put("lantaarn_" + i, Z3NpcPlekken.poi("z3_grotlantaarn_" + i));
+                }
+            }
+            return l;
+        });
+        // story spots that only open up after an earlier step
+        Vondsten.doelwit("poi:z3_capespeld", p -> doelKlaar(p, HQ10, 2) ? Map.of("speld", Z3NpcPlekken.poi("z3_capespeld")) : Map.of());
+        Vondsten.doelwit("z3:ei", p -> doelKlaar(p, HQ13, 0) && doelKlaar(p, HQ13, 1) && doelKlaar(p, HQ13, 2)
+                ? Map.of("ei", Z3NpcPlekken.poi("z3_nestkamer")) : Map.of());
+        Vondsten.doelwit("z3_imker:verslagen", p -> Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.imker.ImkerVerhaal.OPEN)
+                ? Map.of("luik", nl.juiced.guhs.feature.vadsrijk.imker.ImkerVerhaal.luik()) : Map.of());
+        // inside the ring of halls the tracker points at the hall itself (from outside: at the gate, the only way in)
+        nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> plek.startsWith("baas:z3_hartzaal_") && !inHartring(p) ? "baas:z3_hart" : plek);
+    }
+
+    /** In the ring of halls round the root hall (the Wortelgang also passes there, but higher). */
+    static boolean inHartring(ServerPlayer p) {
+        double r = Math.hypot(p.getX() - Z3NpcPlekken.TX, p.getZ() - Z3NpcPlekken.TZ);
+        return r >= 80 && r < 150 && p.getY() > 14 && p.getY() < 40;
+    }
+
+    /** A clue / chick / light the player's quest asks for now: clicked, not found by walking. Outside its quest the old finder stays. */
+    static boolean vraagtKlik(ServerPlayer p, String soort) {
+        if (!Vondsten.neemtOver(soort)) {
+            return false;
+        }
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                if (q.doelen().get(i).doel().equals("teller:" + soort) && !Questlog.doelKlaar(p, q, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     // ---- NPC clicks ----------------------------------------------------------------------------------------------------------------
@@ -477,7 +534,7 @@ public final class Z3Haken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster, boolean mag) {
-        if (!mag) {
+        if (!mag || vraagtKlik(p, soort)) {
             return;
         }
         CompoundTag gevonden = Questlog.map(p, soort);
