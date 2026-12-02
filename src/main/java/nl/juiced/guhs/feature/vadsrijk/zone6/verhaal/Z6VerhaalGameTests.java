@@ -280,9 +280,10 @@ public class Z6VerhaalGameTests {
                 Z6Verhaal.spoel(p);   // (a scene the spot started)
             }
             case MELD -> meld(helper, p, q, d, x);
-            case GEHEIM -> {   // the finds of a kind ("teller:z6_cocons"): walk past each
-                for (BlockPos b : Z6VerhaalPlekken.VONDST.get(d.doel().substring(7)).values()) {
-                    op(helper, p, b);
+            case GEHEIM -> {   // the finds of a kind ("teller:z6_cocons"): click each (1.11.6: walking past finds nothing)
+                for (var e : Z6VerhaalPlekken.VONDST.get(d.doel().substring(7)).entrySet()) {
+                    op(helper, p, e.getValue());
+                    helper.assertTrue(pak(p, d.doel(), e.getKey(), e.getValue()), d.doel() + " " + e.getKey() + ": picked up by a click");
                 }
             }
             case VERZAMEL -> nl.juiced.guhs.feature.vadsrijk.npc.Questlog.geef(p, new net.minecraft.world.item.ItemStack(nl.juiced.guhs.feature.vadsrijk.npc.Questlog.item(d.doel()), d.n()));   // 1.10.4: craft gather steps
@@ -354,6 +355,16 @@ public class Z6VerhaalGameTests {
         p.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
         Z6Haken.stap(p, helper.getLevel());
         p.setPos(was.x, was.y, was.z);
+    }
+
+    /** 1.11.6: clicks a find from right beside it. */
+    private static boolean pak(ServerPlayer p, String doel, String id, BlockPos b) {
+        Vec3 was = p.position();
+        Praat.vergeet(p);
+        p.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+        boolean ok = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, doel, id);
+        p.setPos(was.x, was.y, was.z);
+        return ok;
     }
 
     private static RijkGuh guh(GameTestHelper helper, String id, int x) {

@@ -1,0 +1,22 @@
+{
+  "teller:z4_tijknuffels": {"item": "", "stand": "zweef", "kleur": "FF9AD0", "schaal": 1.15},
+  "poi:z4_grote_knuffel_1": {"item": "guhs:knuffel_mager", "stand": "grond", "kleur": "FF9AD0", "schaal": 2.0, "hoog": -0.25, "draai": 180},
+  "poi:z4_grote_knuffel_2": {"item": "guhs:knuffel_mager", "stand": "grond", "kleur": "FF9AD0", "schaal": 2.0, "hoog": -0.25, "draai": 90},
+  "poi:z4_grote_knuffel_3": {"item": "guhs:knuffel_mager", "stand": "grond", "kleur": "FF9AD0", "schaal": 2.0, "hoog": -0.25, "draai": 0},
+  "poi:z4_grote_knuffel_4": {"item": "guhs:knuffel_mager", "stand": "grond", "kleur": "FF9AD0", "schaal": 2.0, "hoog": -0.25, "draai": 270},
+  "teller:z4_wrakknuffels": {"item": "guhs:knuffel_pinguh", "stand": "grond", "kleur": "FF9AD0", "hoog": -0.125, "plek": {"wrak_2": {"item": "guhs:knuffel_wolk", "draai": 90}}},
+  "teller:z4_vliegerspul": {"item": "guhs:vr_z4_vondst_lat", "stand": "grond", "kleur": "FFD54A", "schaal": 1.1, "plek": {"vliegerspul_2": {"item": "guhs:vr_z4_vondst_stof"}, "vliegerspul_3": {"item": "guhs:vr_z4_vondst_touw"}, "vliegerspul_4": {"item": "guhs:vr_z4_vondst_lint"}}},
+  "teller:z4_parels": {"item": "guhs:reuzenschelp", "stand": "water", "kleur": "BFF0FF", "schaal": 1.6, "hoog": -0.5, "vanzelf": true},
+  "teller:z4_schelpen": {"item": "guhs:vr_z4_vondst_schelp", "stand": "grond", "kleur": "FFE0A8", "schaal": 0.8},
+  "teller:z4_bijtjes": {"item": "guhs:vr_z4_vondst_bijtje", "stand": "zweef", "kleur": "FFD54A", "schaal": 0.8, "hoog": 0.6},
+  "teller:z4_bloemen": {"item": "guhs:vr_z4_vondst_bloem", "stand": "grond", "kleur": "FF9AD0", "schaal": 1.1},
+  "teller:z4_lampionhaken": {"item": "guhs:vr_z4_vondst_haak", "stand": "grond", "kleur": "FFD54A", "schaal": 1.25},
+  "teller:z4_mistbrieven": {"item": "guhs:vr_z4_vondst_briefje", "stand": "grond", "kleur": "D8E4F0"},
+  "z4:zeilboot": {"item": "", "stand": "zweef", "kleur": "7FD8FF", "hoog": 0.9, "schaal": 1.6},
+  "z4:volleybal": {"item": "", "stand": "zweef", "kleur": "FFD54A", "hoog": 0.9, "schaal": 1.6},
+  "z4_vis:gevangen": {"item": "", "stand": "zweef", "kleur": "7FD8FF"},
+  "z4:vliegerwedstrijd": {"item": "", "stand": "zweef", "kleur": "FFD54A", "hoog": 0.6},
+  "z4:lens": {"item": "", "stand": "zweef", "kleur": "FFF27A", "dx": 1.6, "dz": 1.6, "schaal": 1.5},
+  "z4:dans": {"item": "", "stand": "zweef", "kleur": "FF9AD0", "hoog": 0.6},
+  "z4:feest": {"item": "", "stand": "zweef", "kleur": "FF9AD0"}
+}

@@ -1295,6 +1295,9 @@ def teksten():
         t[P + "gids." + id + ".tekst"] = tekst
     for k, v in t.items():
         assert "%" not in v.replace("%s", ""), f"stray % in {k}"
+    # 1.11.6 "Vindbaar": what / which action / where of every zone-6 objective, the tips and the place names (this table wins)
+    with open(os.path.join("tools", "vadsrijk", "zone6", "vindbaar6.json"), encoding="utf-8") as f:
+        t.update(json.load(f))
     return t
 
 

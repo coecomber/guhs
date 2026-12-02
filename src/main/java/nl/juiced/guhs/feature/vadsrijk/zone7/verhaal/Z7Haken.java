@@ -39,6 +39,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.QuestStap;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 import nl.juiced.guhs.feature.vadsrijk.wereld.Uitkijken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
 import nl.juiced.guhs.feature.verhaal.Praat;
@@ -493,7 +494,7 @@ public final class Z7Haken {
         zoek(p, sl, Z7VerhaalPlekken.SCHAT, SCHATTEN, ParticleTypes.WAX_ON);
         for (Map.Entry<String, Map<String, BlockPos>> e : Z7VerhaalPlekken.VONDST.entrySet()) {
             String quest = Z7VerhaalPlekken.VONDST_QUEST.get(e.getKey());
-            if (quest != null && actief(p, quest)) {
+            if (quest != null && actief(p, quest) && !Vondsten.neemtOver(e.getKey())) {   // 1.11.6: objects you click (Z7Vondsten)
                 zoek(p, sl, e.getValue(), e.getKey(), glinster(e.getKey()));
             }
         }

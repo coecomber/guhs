@@ -150,7 +150,8 @@
           "doel": "quiz:elementen",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "npc:trainer_magier"
         }
       ],
       "beloning": {
@@ -191,14 +192,16 @@
           "doel": "opruimen:verkocht",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "npc:kok"
         },
         {
           "soort": "meld",
           "doel": "opruimen:ontmanteld",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "npc:rekruteerder"
         }
       ],
       "beloning": {
@@ -238,7 +241,8 @@
           "doel": "knuffelkamp",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:kampplein"
         },
         {
           "soort": "praat",
@@ -379,7 +383,8 @@
           "doel": "poi:litteken_weide",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:litteken_weide"
         },
         {
           "soort": "opvrolijk",
@@ -433,7 +438,8 @@
           "doel": "poi:litteken_woud",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:litteken_woud"
         },
         {
           "soort": "opvrolijk",
@@ -556,7 +562,8 @@
           "doel": "poi:tempelpoort",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:tempelpoort"
         },
         {
           "soort": "praat",
@@ -603,7 +610,8 @@
           "doel": "zwamtempel:deur",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:tempelpoort"
         },
         {
           "soort": "opvrolijk",
@@ -705,7 +713,8 @@
           "doel": "poi:dobberhoed",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:dobberhoed"
         }
       ],
       "beloning": {
@@ -1031,7 +1040,8 @@
           "doel": "poi:litteken_weide",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:litteken_weide"
         },
         {
           "soort": "opvrolijk",
@@ -1081,7 +1091,8 @@
           "doel": "poi:tuba",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:tuba"
         }
       ],
       "beloning": {
@@ -1159,7 +1170,8 @@
           "doel": "poi:kristalkamer",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:kristalkamer"
         },
         {
           "soort": "verzamel",
@@ -1395,21 +1407,24 @@
           "doel": "klodderweide",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:kampvuur_weide_1"
         },
         {
           "soort": "kampvuur",
           "doel": "sporenwoud",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:kampvuur_woud_1"
         },
         {
           "soort": "kampvuur",
           "doel": "druipgrotten",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:grotkamp"
         }
       ],
       "beloning": {
@@ -1690,21 +1705,24 @@
           "doel": "poi:hert_lantaarn_1",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:hert_lantaarn_1"
         },
         {
           "soort": "gebied",
           "doel": "poi:hert_lantaarn_2",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:hert_lantaarn_2"
         },
         {
           "soort": "gebied",
           "doel": "poi:hert_lantaarn_3",
           "n": 1,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "poi:hert_lantaarn_3"
         },
         {
           "soort": "meld",
@@ -1874,7 +1892,8 @@
           "doel": "aanwijzing",
           "n": 5,
           "bron": "",
-          "kans": 0.0
+          "kans": 0.0,
+          "plek": "gebied:zwamzoet"
         },
         {
           "soort": "meld",

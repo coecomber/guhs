@@ -65,7 +65,9 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
             }
             for (int i = 0; i < q.doelen().size(); i++) {
                 if (!Questlog.doelKlaar(p, q, i)) {
-                    return reis(p, doel(p, q, i, titel, extra));
+                    int k = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.kies(p, q, i);   // (objectives in any order: the nearest)
+                    Component nog = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.nogGroep(p, q, k);
+                    return reis(p, doel(p, q, k, titel, nog != null ? nog : extra));
                 }
             }
         }
@@ -101,6 +103,11 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         return reis(p, doel(p, q, 0, Component.translatable(q.titelKey()), aanbevolen(p, q)));
     }
 
+    /** 1.11.6 (the "what is still vague" check): the step of objective i, without the travel routes. */
+    public static QuestStap van(ServerPlayer p, Quest q, int i) {
+        return doel(p, q, i, Component.translatable(q.titelKey()), null);
+    }
+
     /** V-INT: may swap an objective's explicit target for this player (add-only), e.g. the next refugee without soup (z6_s15). */
     public static final java.util.List<java.util.function.BiFunction<ServerPlayer, String, String>> PLEK_KIEZER =
             new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -113,6 +120,14 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         }
         Component waar;
         BlockPos pos;
+        // 1.11.6: an objective with several spots: the nearest one you still miss, and which are left
+        nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.Volgende vv = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.volgende(p, d);
+        if (vv == null) {   // ... and creatures: the nearest living one, else the nearest place where they spawn
+            vv = nl.juiced.guhs.feature.vadsrijk.vondst.VondstWezens.volgende(p, q, i);
+        }
+        if (vv != null) {
+            return new QuestStap(q.id(), q.hoofd(), titel, wat, vv.waar(), vv.pos(), vv.nog() != null ? vv.nog() : extra);
+        }
         // (integration, zone 2) an explicit target on the objective wins (QuestPlek: "npc:"/"poi:"/"gebied:"/"baas:")
         // 1.10.27 (Luc, z5_s07_kadet): NOT for an escort. Its target moves: first the NPC to pick up, then (a copy follows you) the
         // destination. The fixed "npc:z5_kadet_dons" kept the tracker and the beam on Kadet Dons' pier after the pick-up, so the
@@ -224,8 +239,8 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
     /** Routes other zones add (zone 2: out of the Kandijkom geode through a gate first); applied after the airship hop. */
     public static final List<java.util.function.BiFunction<ServerPlayer, QuestStap, QuestStap>> ROUTES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
-    /** The target is on the other side of the sea (camp island vs. mainland): first the airship. */
-    private static QuestStap reis(ServerPlayer p, QuestStap s) {
+    /** The target is on the other side of the sea (camp island vs. mainland): first the airship. (1.11.6: public, for other tracker lines) */
+    public static QuestStap reis(ServerPlayer p, QuestStap s) {
         QuestStap r = reis0(p, s);
         for (java.util.function.BiFunction<ServerPlayer, QuestStap, QuestStap> f : ROUTES) {
             r = f.apply(p, r);

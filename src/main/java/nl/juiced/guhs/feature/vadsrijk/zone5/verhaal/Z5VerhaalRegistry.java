@@ -58,7 +58,8 @@ public final class Z5VerhaalRegistry {
     public static final Map<String, DeferredItem<Item>> QUEST_ITEMS = new LinkedHashMap<>();
     static {
         QUEST_ITEMS.put("speurdersboekje", ITEMS.registerItem("vr_z5_npc_speurdersboekje", Z5Speurwerk.Boekje::new, () -> new Item.Properties().stacksTo(1)));
-        for (String id : new String[] {"bladzijde", "bevelbrief", "grauwe_brief", "wolkbes", "wolbol", "brieven", "flap", "kaasje"}) {
+        for (String id : new String[] {"bladzijde", "bevelbrief", "grauwe_brief", "wolkbes", "wolbol", "brieven", "flap", "kaasje",
+                "wolkbesstruik", "parcourspaal"}) {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z5_npc_" + id, () -> new Item.Properties().stacksTo(16)));
         }
     }
@@ -79,6 +80,7 @@ public final class Z5VerhaalRegistry {
         Z5Npcs.init();
         Z5Haken.registreer();
         Z5Speurwerk.init();
+        Z5Haken.vondsten();
         reizen();
         Voltooiing.registreer(new Voltooiing.ZoneBoek("zone5", "vadsrijk.voltooiing.zone.zone5", "vr_kenner_van_hoogvads", 90000, Z5VerhaalRegistry::boek));
         nl.juiced.guhs.world.TikWacht.post("Z5VerhaalRegistry:84", e -> {

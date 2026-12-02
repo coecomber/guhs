@@ -19,7 +19,7 @@ import nl.juiced.guhs.feature.vadsrijk.economie.client.EcoScherm;
 /**
  * The Ambachten book (key Y, the collection tab, the board guhs): tabs Overzicht (9 tiles with level + xp bar, the food buff and
  * your rest), Recepten (per ambacht: what you know, what comes next as grey lines), Bestellingen (the Bestelbord), Ranglijst (the
- * Ambachtsbord: top 10 + your place) and Plekken (found spots per zone, fish, honey, recipes made).
+ * Ambachtsbord: top 10 + your place) and Plekken (the spots per zone with level, state, map point and arrow; fish, honey, recipes made).
  */
 public class AmbachtScherm extends EcoScherm {
     private static final String[] TABS = {"overzicht", "recepten", "bestel", "opdracht", "winkel", "rang", "plekken"};
@@ -83,7 +83,7 @@ public class AmbachtScherm extends EcoScherm {
             case "recepten" -> recepten(g, mx, my);
             case "bestel" -> bestel(g, mx, my);
             case "rang" -> rang(g, mx, my);
-            case "plekken" -> plekken(g);
+            case "plekken" -> plekken(g, mx, my);
             case "opdracht" -> opdracht(g, mx, my);
             case "winkel" -> winkel(g, mx, my);
             default -> overzicht(g, mx, my);
@@ -259,40 +259,113 @@ public class AmbachtScherm extends EcoScherm {
                 : Component.translatable("vadsrijk.ambacht.rang.geen"), left + 8, top + h - 26, ZACHT, false);
     }
 
-    private void plekken(GuiGraphicsExtractor g) {
-        // (U-AMBACHT2: every zone; the zone-4 fishing spots were missing here. 1.11: 4 columns x 2 rows, zone 7 ran into the lines below;
-        // the last block = Het Piep Paradijs, once found; z8, z9: five columns once zone 8 or 9 has spots too: PiepHaken.vak)
-        ListTag l = data.getListOrEmpty("plekken");
-        boolean vijf = false;
-        for (int i = 0; i < l.size(); i++) {
-            int n = l.getCompoundOrEmpty(i).getIntOr("zone", 1);
-            vijf |= n == 8 || n == 9;
-        }
-        int kolommen = vijf ? 5 : 4, kolom = (w - 16) / kolommen, rijH = 64;
-        int zone = 0, x = left + 8, y = top + 42;
+    /** 1.11.6: the zone shown in the Plekken tab (0 = not chosen yet: the one you stand in). */
+    private int plekZone;
+
+    /**
+     * The Plekken tab: the zones on the left (found / total) with the collections under them, on the right the spots of the chosen zone
+     * (scrolls): name, craft + level, state and map point; a click points the tracker's arrow at one (again = off).
+     */
+    private void plekken(GuiGraphicsExtractor g, int mx, int my) {
+        ListTag l = data.getListOrEmpty("plekken"), alle = data.getListOrEmpty("groepen");
+        java.util.Map<Integer, int[]> zones = new java.util.TreeMap<>();
+        List<Component> soorten = new java.util.ArrayList<>();
         for (int i = 0; i < l.size(); i++) {
             CompoundTag e = l.getCompoundOrEmpty(i);
-            int z = e.getIntOr("zone", 1);
-            if (z != zone) {
-                zone = z;
-                int vak = nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.vak(z, vijf);
-                x = left + 8 + (vak % kolommen) * kolom;
-                y = top + 42 + (vak / kolommen) * rijH;
-                g.text(font, (z == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")
-                        : Component.translatable("vadsrijk.ambacht.boek.zone", z)).withStyle(ChatFormatting.BOLD), x, y, TEKST, false);
-                y += 12;
-            }
-            int gev = e.getIntOr("gevonden", 0), tot = e.getIntOr("totaal", 1);
-            g.text(font, Component.translatable("vadsrijk.ambacht.soort." + e.getStringOr("soort", "erts")).append(": " + gev + "/" + tot), x, y,
-                    gev >= tot ? GROEN : TEKST, false);
-            y += 10;
+            int[] n = zones.computeIfAbsent(e.getIntOr("zone", 1), k -> new int[2]);
+            n[0] += e.getIntOr("gevonden", 0);
+            n[1] += e.getIntOr("totaal", 0);
         }
-        int b = top + 42 + 2 * rijH + 4;
-        g.text(font, Component.translatable("vadsrijk.ambacht.boek.vissen", data.getIntOr("vissen", 0), data.getIntOr("vissenTot", 9)), left + 8, b, TEKST, false);
-        g.text(font, Component.translatable("vadsrijk.ambacht.boek.honing", data.getIntOr("honing", 0), data.getIntOr("honingTot", 3)), left + 8, b + 11, TEKST, false);
-        g.text(font, Component.translatable("vadsrijk.ambacht.boek.recepten", data.getIntOr("recepten", 0), data.getIntOr("receptenTot", 1)), left + 8, b + 22, TEKST,
-                false);
-        g.text(font, Component.translatable("vadsrijk.ambacht.boek.meer"), left + 8, b + 36, ZACHT, false);
+        if (zones.isEmpty()) {
+            return;
+        }
+        if (!zones.containsKey(plekZone)) {
+            int hier = data.getIntOr("hier", 1);
+            plekZone = zones.containsKey(hier) ? hier : zones.keySet().iterator().next();
+        }
+        // the zones
+        int lw = 124, lx = left + 8, y = top + 42, onder = top + h - 30;
+        g.fill(lx - 2, y - 2, lx + lw, onder, 0xFFFFF4FA);
+        for (java.util.Map.Entry<Integer, int[]> z : zones.entrySet()) {
+            int nr = z.getKey();
+            boolean sel = nr == plekZone, hover = binnen(mx, my, lx - 2, y, lw + 2, 12);
+            if (sel || hover) {
+                g.fill(lx - 2, y, lx + lw, y + 12, sel ? HOVER : RIJ_A);
+            }
+            Component naam = nr == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")
+                    : Component.translatable("vadsrijk.ambacht.boek.zone", nr);
+            g.text(font, naam, lx + 2, y + 2, TEKST, false);
+            String tel = z.getValue()[0] + "/" + z.getValue()[1];
+            g.text(font, tel, lx + lw - 4 - font.width(tel), y + 2, z.getValue()[0] >= z.getValue()[1] ? GROEN : ZACHT, false);
+            klikvlak(lx - 2, y, lw + 2, 12, () -> {
+                plekZone = nr;
+                scroll = 0;
+            });
+            y += 12;
+        }
+        y += 6;
+        klein(g, Component.translatable("vadsrijk.ambacht.boek.vissen", data.getIntOr("vissen", 0), data.getIntOr("vissenTot", 9)), lx + 2, y, TEKST);
+        klein(g, Component.translatable("vadsrijk.ambacht.boek.honing", data.getIntOr("honing", 0), data.getIntOr("honingTot", 3)), lx + 2, y + 9, TEKST);
+        klein(g, Component.translatable("vadsrijk.ambacht.boek.recepten", data.getIntOr("recepten", 0), data.getIntOr("receptenTot", 1)), lx + 2, y + 18, TEKST);
+        // the spots of the chosen zone
+        for (int i = 0; i < l.size(); i++) {
+            CompoundTag e = l.getCompoundOrEmpty(i);
+            if (e.getIntOr("zone", 1) == plekZone) {
+                int gev = e.getIntOr("gevonden", 0), tot = e.getIntOr("totaal", 1);
+                soorten.add(Component.translatable("vadsrijk.ambacht.soort." + e.getStringOr("soort", "erts")).append(" " + gev + "/" + tot)
+                        .withColor(gev >= tot ? GROEN & 0xFFFFFF : ZACHT & 0xFFFFFF));
+            }
+        }
+        int rx = lx + lw + 8, rr = left + w - 8, rb = rr - rx - 10;
+        var kop = Component.empty();
+        for (int i = 0; i < soorten.size(); i++) {
+            kop.append(i > 0 ? "   " : "").append(soorten.get(i));
+        }
+        int ry = top + 42;
+        klein(g, kop, rx, ry, ZACHT);
+        ry += 10;
+        List<CompoundTag> rijen = new java.util.ArrayList<>();
+        for (int i = 0; i < alle.size(); i++) {
+            CompoundTag e = alle.getCompoundOrEmpty(i);
+            if (e.getIntOr("zone", 0) == plekZone) {
+                rijen.add(e);
+            }
+        }
+        int hoog = PlekRij.HOOG, zicht = Math.max(1, (onder - ry) / hoog), max = Math.max(0, rijen.size() - zicht);
+        scroll = Math.max(0, Math.min(scroll, max));
+        for (int i = scroll; i < rijen.size() && i < scroll + zicht; i++) {
+            CompoundTag e = rijen.get(i);
+            int yy = ry + (i - scroll) * hoog;
+            boolean hover = PlekRij.klikbaar(e) && binnen(mx, my, rx, yy, rb, hoog);
+            g.fill(rx, yy, rx + rb, yy + hoog - 1, PlekRij.wijst(e) ? HOVER : hover ? 0xFFFFC8E4 : i % 2 == 0 ? RIJ_A : RIJ_B);
+            int st = e.getIntOr("st", 0);
+            g.text(font, nl.juiced.guhs.feature.vadsrijk.items.client.SmidTabs.kort(font, Component.literal((i + 1) + ". ").append(PlekRij.naam(e)), rb - 8), rx + 4, yy + 2,
+                    PlekRij.dicht(e) ? ZACHT : st == nl.juiced.guhs.feature.vadsrijk.ambacht.PlekGids.KLAAR ? GROEN : TEKST, false);
+            Component onderRegel = PlekRij.onder(e), punt = PlekRij.punt(e);
+            klein(g, onderRegel, rx + 4, yy + 12, ZACHT);
+            int pb = (int) (font.width(punt) * 0.75f);
+            if (pb > 0 && (int) (font.width(onderRegel) * 0.75f) + 8 + pb <= rb - 8) {
+                klein(g, punt, rx + rb - 4 - pb, yy + 12, ZACHT);
+            }
+            tip(mx, my, rx, yy, rb, hoog, PlekRij.tip(e));
+            if (PlekRij.klikbaar(e)) {
+                klikvlak(rx, yy, rb, hoog, () -> PlekRij.klik(e, "plekken"));
+            }
+        }
+        if (max > 0) {   // (a little scroll bar, like the Verkenningsboek's)
+            int sh = zicht * hoog, bh = Math.max(8, sh * zicht / rijen.size()), by = ry + (sh - bh) * scroll / max;
+            g.fill(rr - 5, ry, rr - 3, ry + sh, 0xFFF0D8E4);
+            g.fill(rr - 5, by, rr - 3, by + bh, RAND);
+        }
+        g.text(font, Component.translatable("vadsrijk.ambacht.boek.meer"), left + 8, top + h - 26, ZACHT, false);
+    }
+
+    private void klein(GuiGraphicsExtractor g, Component c, int x, int y, int kleur) {
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(0.75f, 0.75f);
+        g.text(font, c, 0, 0, kleur, false);
+        g.pose().popMatrix();
     }
 
     // ---- U-AMBACHT2: the Opdrachtenbord (player crafting orders) -------------------------------------------------------------------

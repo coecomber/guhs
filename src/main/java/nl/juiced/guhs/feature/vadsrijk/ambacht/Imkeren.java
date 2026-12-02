@@ -173,6 +173,7 @@ public final class Imkeren {
         double xp = AmbachtXp.verzamel(AmbachtXp.tierVoor(lv), lv) * raten * (1 + 0.1 * q);
         AmbachtData.geefXp(p, Ambacht.VERZAMELEN, Math.round(xp), true);
         AmbachtData.voegToe(p, "plekken", s.groep().id());
+        PlekGids.geoogst(p, s.groep());   // 1.11.6
         Bestelbord.verzameld(p, Ambacht.VERZAMELEN, raten);
         if (p.level() instanceof ServerLevel sl) {
             Verzamelen.effect(p, sl, Verzamelen.positie(p, s), NodeSoort.KORF, q, false);

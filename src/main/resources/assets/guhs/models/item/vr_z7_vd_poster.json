@@ -1,0 +1,126 @@
+{
+  "textures": {
+    "t": "guhs:item/vadsrijk/vondst/z7_poster",
+    "particle": "guhs:item/vadsrijk/vondst/z7_poster"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        7.8
+      ],
+      "to": [
+        14,
+        16,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            9.0,
+            14.0
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            9.0,
+            14.0
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            0,
+            0.0,
+            0.25,
+            2.0
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            0,
+            0.0,
+            0.25,
+            2.0
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            0,
+            0.0,
+            3.0,
+            0.125
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            0,
+            0.0,
+            3.0,
+            0.125
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

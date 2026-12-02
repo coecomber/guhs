@@ -313,9 +313,9 @@ Q("hq03e_verzamelen", "hq03d_knutsel", "meester_knutsel",
    "Kiezelgroeve, kruiden pluk je in de Bloemenwei. Vis daarna een visje in de Visvijver. Op het eiland groeit alles extra snel terug.",
    "Master Tinker's lesson one: Gathering and Fishing. Right-click a glittering spot and play the little game: you tap ore in the "
    "Pebble Quarry and pick herbs in the Flower Meadow. Then catch a fish in the Fish Pond. On the island everything grows back extra fast."),
-  [D("meld", "ambacht_oogst:erts", 2, "Tik 2 keer erts in de Kiezelgroeve", "Tap ore twice in the Pebble Quarry", plek="poi:ambacht_groeve"),
-   D("meld", "ambacht_oogst:kruid", 1, "Pluk kruiden in de Bloemenwei", "Pick herbs in the Flower Meadow", plek="poi:ambacht_bloemenwei"),
-   D("meld", "ambacht_oogst:vis", 1, "Vang een vis in de Visvijver", "Catch a fish in the Fish Pond", plek="poi:ambacht_visvijver")],
+  [D("meld", "ambacht_oogst:erts", 2, "Tik 2 keer erts (rechtsklik op glinsterend erts) in de Kiezelgroeve", "Tap ore twice (right-click glittering ore) in the Pebble Quarry", plek="poi:ambacht_groeve"),
+   D("meld", "ambacht_oogst:kruid", 1, "Pluk kruiden (rechtsklik op een glinsterend plekje) in de Bloemenwei", "Pick herbs (right-click a glittering spot) in the Flower Meadow", plek="poi:ambacht_bloemenwei"),
+   D("meld", "ambacht_oogst:vis", 1, "Vang een vis (rechtsklik op een borrelplek) in de Visvijver", "Catch a fish (right-click a bubbling spot) in the Fish Pond", plek="poi:ambacht_visvijver")],
   [("npc", ("Les één! Verzamelen. Zie je die glinsterende plekjes? Rechtsklik erop. Erts: tik op het glinsterende. Kruiden: houd vast en "
             "laat los in het groen. Niet te vroeg, niet te laat. Precies vads.",
             "Lesson one! Gathering. See those glittering spots? Right-click them. Ore: tap the glittering bit. Herbs: hold and let go in "
@@ -343,8 +343,8 @@ Q("hq03f_maken", "hq03e_verzamelen", "meester_knutsel",
    "Smidguh Vonkje en kies 'Werkplaats') en kook een Klein Vadsdrankje in de Keuken (bij Kok Proefje). Kom dan terug bij hem.",
    "Master Tinker's lesson two: Smithing and Cooking. He gave you some ore, wood and herbs. Forge a ring in the Smithy (click "
    "Smithguh Sparky and choose 'Workshop') and cook a Small Vads Potion in the Kitchen (at Cook Nibbles). Then come back to him."),
-  [D("meld", "ambacht_maak:sieraad_ring", 1, "Smeed een ring in de Smederij", "Forge a ring in the Smithy", plek="poi:ambacht_smederij"),
-   D("meld", "ambacht_maak:klein_vadsdrankje", 1, "Kook een Klein Vadsdrankje in de Keuken", "Cook a Small Vads Potion in the Kitchen",
+  [D("meld", "ambacht_maak:sieraad_ring", 1, "Smeed een ring in de Smederij (klik op Smidguh Vonkje, kies Werkplaats)", "Forge a ring in the Smithy (click Smithguh Sparky, choose Workshop)", plek="poi:ambacht_smederij"),
+   D("meld", "ambacht_maak:klein_vadsdrankje", 1, "Kook een Klein Vadsdrankje in de Keuken (klik op Kok Proefje, kies Werkplaats)", "Cook a Small Vads Potion in the Kitchen (click Cook Nibbles, choose Workshop)",
      plek="poi:ambacht_keuken")],
   [("npc", ("Les twee! Maken. Hier: vijf pluisijzer, een zwamsteeltje en wat klodderklaver. Uit mijn eigen voorraadje. Niet tegen de "
             "bijen zeggen.",

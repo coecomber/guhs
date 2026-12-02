@@ -1,0 +1,259 @@
+{
+  "teller:z7_hoeden": {
+    "item": "guhs:vr_z7_vd_hoed",
+    "kleur": "FF8AC8",
+    "schaal": 1.0,
+    "draai": 30
+  },
+  "teller:z7_posters": {
+    "item": "guhs:vr_z7_vd_poster",
+    "stand": "muur",
+    "kleur": "C8B8FF",
+    "schaal": 1.25,
+    "hoog": 1.5,
+    "plek": {
+      "posters_1": {
+        "item": "guhs:vr_z7_vd_aanplakbord",
+        "stand": "grond",
+        "schaal": 2.0,
+        "hoog": 0.0,
+        "draai": 56
+      },
+      "posters_2": {
+        "dx": -2.46,
+        "dz": -1.0,
+        "draai": -90
+      },
+      "posters_3": {
+        "dx": 0.46,
+        "draai": 90
+      },
+      "posters_4": {
+        "item": "guhs:vr_z7_vd_aanplakbord",
+        "stand": "grond",
+        "schaal": 2.0,
+        "hoog": 0.0,
+        "draai": -135
+      },
+      "posters_5": {
+        "dx": 4.46,
+        "dz": 2.0,
+        "draai": 90
+      },
+      "posters_6": {
+        "dx": 0.46,
+        "draai": 90
+      },
+      "posters_7": {
+        "item": "guhs:vr_z7_vd_aanplakbord",
+        "stand": "grond",
+        "schaal": 2.0,
+        "hoog": 0.0,
+        "draai": 51
+      },
+      "posters_8": {
+        "dz": 0.46,
+        "draai": 180
+      }
+    }
+  },
+  "teller:z7_brieven": {
+    "item": "guhs:vr_z7_vd_brief",
+    "kleur": "FFFFFF",
+    "schaal": 0.9,
+    "draai": 20
+  },
+  "teller:z7_schroot": {
+    "item": "guhs:vr_z7_vd_schroot",
+    "kleur": "FF9A4A",
+    "schaal": 1.0
+  },
+  "teller:z7_noten": {
+    "item": "guhs:vr_z7_vd_bladmuziek",
+    "kleur": "FF7AC0",
+    "schaal": 1.0,
+    "draai": -25
+  },
+  "teller:z7_wrakdelen": {
+    "item": "guhs:vr_z7_vd_propeller",
+    "kleur": "7ADCFF",
+    "schaal": 1.2,
+    "plek": {
+      "wrakdelen_2": {
+        "item": "guhs:vr_z7_vd_stuurklep"
+      },
+      "wrakdelen_3": {
+        "item": "guhs:vr_z7_vd_fluitje"
+      },
+      "wrakdelen_4": {
+        "item": "guhs:vr_z7_vd_theepot"
+      }
+    }
+  },
+  "z7:puzzel_ambacht": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:puzzel_haven": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:puzzel_uitvinder": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:puzzel_station": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:puzzel_platteland": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:tramrit": {
+    "item": "",
+    "kleur": "FF8AC8"
+  },
+  "poi:z7_bevelposter": {
+    "item": "guhs:vr_z7_vd_aanplakbord",
+    "kleur": "C8B8FF",
+    "schaal": 3.0
+  },
+  "z7:bevel": {
+    "item": "guhs:vr_z7_vd_aanplakbord",
+    "kleur": "C8B8FF",
+    "schaal": 3.0
+  },
+  "poi:z7_gietersplein": {
+    "item": "guhs:vr_z7_vd_mengketel",
+    "kleur": "FFD24A",
+    "schaal": 1.5,
+    "dx": 0.0
+  },
+  "poi:z7_kraan_1": {
+    "item": "guhs:vr_z7_vd_gereedschap",
+    "kleur": "FFB04A",
+    "schaal": 1.0
+  },
+  "poi:z7_kraan_2": {
+    "item": "guhs:vr_z7_vd_gereedschap",
+    "kleur": "FFB04A",
+    "schaal": 1.0
+  },
+  "poi:z7_kraan_3": {
+    "item": "guhs:vr_z7_vd_gereedschap",
+    "kleur": "FFB04A",
+    "schaal": 1.0
+  },
+  "poi:z7_prototype": {
+    "item": "guhs:vr_z7_vd_vliegpak",
+    "kleur": "7ADCFF",
+    "schaal": 2.0
+  },
+  "poi:z7_wrak_brief": {
+    "item": "guhs:vr_z7_vd_grauwe_brief",
+    "kleur": "B8B8D0",
+    "schaal": 1.0
+  },
+  "z7:brug_omlaag": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_oven": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_sluis": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_molen_1": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_molen_2": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_molen_3": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_schuur": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_koek_1": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_koek_2": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_koek_3": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_dak_1": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_dak_2": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_dak_3": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_uitkijk_centrale": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_kerker": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:kerker_klaar": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_wijstoren": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:verzegeld": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:omroep": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:grot_klaar": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_kopermijn": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:eerste_guhrad": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_vadsschip": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "poi:z7_raderstation": {
+    "item": "",
+    "kleur": "FFD24A"
+  },
+  "z7:stoomstapper": {
+    "item": "",
+    "kleur": "FFD24A",
+    "hoog": 0.8
+  }
+}

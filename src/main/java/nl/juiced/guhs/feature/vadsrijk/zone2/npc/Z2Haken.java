@@ -87,6 +87,8 @@ public final class Z2Haken {
         QuestMotor.ACTIES.put("z2_cliffhanger", (p, a) -> Z2Verhaal.cliffhanger(p));
         // (fix round 2) the haven pilot's line to Kandijkom is one of QuestMotor's travel choices now (QuestMotor.REIZEN)
         Praat.luister(SLEUTEL_PILOOT, Z2Haken::pilootAntwoord);
+        nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vondst(KNUFFELS, Z2NpcPlekken.KNUFFEL, (p, sl, id, b) -> vind(p, sl, KNUFFELS, id, b));
+        nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vondst(AANWIJZINGEN, Z2NpcPlekken.AANWIJZING, (p, sl, id, b) -> vind(p, sl, AANWIJZINGEN, id, b));
         kamers();
         nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.ROUTES.add(Z2Haken::geodePoort);
     }
@@ -311,6 +313,9 @@ public final class Z2Haken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster) {
+        if (nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.neemtOver(p, "teller:" + soort)) {
+            return;   // 1.11.6: with its quest active it is an object you click (without the quest: as always)
+        }
         CompoundTag gevonden = Questlog.map(p, soort);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
             if (gevonden.getBooleanOr(e.getKey(), false)) {

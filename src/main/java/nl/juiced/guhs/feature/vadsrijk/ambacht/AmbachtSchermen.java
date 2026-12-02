@@ -95,6 +95,14 @@ public final class AmbachtSchermen {
                 }
             }
             case "korf_wissel" -> Imkeren.wissel(p, a.getStringOr("weg", ""), a.getStringOr("spot", ""));   // "Korf verplaatsen"
+            case "wijs" -> {   // 1.11.6: a click on a spot row: the tracker points at it (again = off)
+                PlekGids.wijs(p, a.getStringOr("groep", ""));
+                if (a.getStringOr("terug", "").equals("boek")) {
+                    nl.juiced.guhs.feature.vadsrijk.voltooiing.VoltooiingRegistry.open(p);
+                } else {
+                    boek(p, "plekken", null, "", "");
+                }
+            }
             case "dicht" -> Imkeren.vergeet(p.getUUID());   // (a closed swap window can no longer be confirmed)
             default -> {
             }
@@ -310,6 +318,17 @@ public final class AmbachtSchermen {
             }
         }
         d.put("plekken", l);
+        ListTag groepen = new ListTag();   // 1.11.6: every group as a row (a hidden one only says why)
+        for (AmbachtPlekken.Groep g : AmbachtPlekken.GROEPEN) {
+            if (!PiepHaken.is(g) || PiepHaken.kent(p)) {
+                CompoundTag e = PlekGids.rij(p, g);
+                e.putInt("zone", g.zone());
+                groepen.add(e);
+            }
+        }
+        d.put("groepen", groepen);
+        d.putInt("hier", nl.juiced.guhs.feature.vadsrijk.piep.sfeer.PiepGebied.in(p.getX(), p.getY(), p.getZ()) && PiepHaken.kent(p) ? PiepHaken.ZONE
+                : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.zoneOp(p.getX(), p.getY(), p.getZ()));
         int vis = 0, visTot = 0;
         for (Materialen.Materiaal m : Materialen.ALLE.values()) {
             if (m.vis() && (!m.paradijs() || AmbachtData.heeft(p, "vissen", m.id()))) {   // (a Paradise fish counts once you caught it)

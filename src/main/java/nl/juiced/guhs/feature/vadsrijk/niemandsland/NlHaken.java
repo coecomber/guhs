@@ -28,6 +28,7 @@ import nl.juiced.guhs.feature.vadsrijk.wereld.Uitkijken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
 import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.quest.GuhAdvancements;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 
 /**
  * The hooks of no-man's-land (round 3, slice leven): the bridge keeper's joke toll (meld {@code z7_nl:tol}), the spots of the
@@ -44,7 +45,30 @@ public final class NlHaken {
     static void registreer() {
         QuestMotor.KLIK_VOOR.add(NlHaken::klikVoor);
         NpcHaken.EIGEN_POI.add(id -> id.startsWith("z7_nl_"));
-        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add(NlHaken::stap);
+        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> {   // (the robots: the spots + a click on the chest)
+            stap(p, sl);
+            BlockPos b = NlPlekken.poi("z7_nl_kist");
+            if (wachtOp(p, KIST) && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE)) {
+                kist(p, sl, "kist", b);
+            }
+        });
+        // 1.11.6 "Vindbaar": the finds and the chest are objects you click; the track's posts in order
+        NlPlekken.VONDST.forEach((teller, plekken) -> Vondsten.vondst(teller, plekken, (p, sl, id, b) -> vind(p, sl, teller, id, b)));
+        Vondsten.vondst(KIST, "z7_nl_kist", Map.of("kist", NlPlekken.poi("z7_nl_kist")), NlHaken::kist);
+        for (int i = 1; i <= 4; i++) {
+            String poi = "z7_nl_baan_" + i;
+            Vondsten.doelwit("poi:" + poi, p -> wachtOp(p, "poi:" + poi) ? Map.of(poi, NlPlekken.poi(poi)) : Map.of());
+        }
+    }
+
+    static final String KIST = "poi:z7_nl_kist";
+
+    /** The caravan's chest on the bank: picked up. */
+    static void kist(ServerPlayer p, ServerLevel sl, String id, BlockPos b) {
+        if (Questlog.tel(p, Quest.Doel.Type.GEBIED, d -> d.doel().equals(KIST), 1) > 0) {
+            p.level().playSound(null, b, SoundEvents.CHEST_LOCKED, SoundSource.PLAYERS, 0.8f, 1.2f);
+            p.sendSystemMessage(Component.translatable(Z + "kist").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+        }
     }
 
     static boolean wachtOp(ServerPlayer p, String doel) {
@@ -122,6 +146,9 @@ public final class NlHaken {
                     continue;
                 }
                 if (d.type() == Quest.Doel.Type.GEBIED && d.doel().startsWith("poi:z7_nl_")) {
+                    if (d.doel().equals(KIST)) {
+                        break;   // (clicked: Vondsten)
+                    }
                     String poi = d.doel().substring(4);
                     BlockPos b = NlPlekken.poi(poi);
                     if (b != null && poi.startsWith("z7_nl_baan_") && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE) && !opPluimguh(p)) {
@@ -130,9 +157,6 @@ public final class NlHaken {
                     }
                     if (b != null && NpcHaken.bij(p, b, NlPlekken.POI_STRAAL, NlPlekken.POI_HOOGTE)) {
                         Questlog.tel(p, d.type(), x -> x == d, 1);
-                        if (poi.equals("z7_nl_kist")) {
-                            p.sendSystemMessage(Component.translatable(Z + "kist").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
-                        }
                     }
                 }
                 break;
@@ -157,6 +181,9 @@ public final class NlHaken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster) {
+        if (Vondsten.neemtOver(soort)) {
+            return;   // (1.11.6: an object you click)
+        }
         CompoundTag gevonden = Questlog.map(p, soort);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
             if (gevonden.getBooleanOr(e.getKey(), false)) {
@@ -168,19 +195,27 @@ public final class NlHaken {
                 sl.sendParticles(p, glinster, false, false, b.getX() + 0.5, b.getY() + 0.8, b.getZ() + 0.5, 2, 0.25, 0.3, 0.25, 0.01);
             }
             if (NpcHaken.bij(p, b, NlPlekken.VIND_STRAAL, NlPlekken.VIND_HOOGTE)) {
-                gevonden.putBoolean(e.getKey(), true);
-                p.level().playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.5f);
-                if (soort.equals(KNUFFELS)) {
-                    p.sendSystemMessage(Component.translatable(Z + "knuffel.gevonden", Component.translatable(Z + "knuffel." + e.getKey()))
-                            .withStyle(ChatFormatting.LIGHT_PURPLE));
-                    GuhAdvancements.grant(p, "vr_nl_knuffel");
-                } else {
-                    int n = gevonden.size();
-                    p.sendSystemMessage(Component.translatable(Z + "vondst." + soort, n, plekken.size()).withStyle(ChatFormatting.LIGHT_PURPLE));
-                    Questlog.tel(p, Quest.Doel.Type.GEHEIM, d -> d.doel().equals("teller:" + soort), 1);
-                    Questlog.kijkLive(p);
-                }
+                vind(p, sl, soort, e.getKey(), b);
             }
+        }
+    }
+
+    /** Found: the knuffel, or one of a quest's finds. */
+    static void vind(ServerPlayer p, ServerLevel sl, String soort, String id, BlockPos b) {
+        CompoundTag gevonden = Questlog.map(p, soort);
+        if (gevonden.getBooleanOr(id, false)) {
+            return;
+        }
+        gevonden.putBoolean(id, true);
+        p.level().playSound(null, b, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.5f);
+        if (soort.equals(KNUFFELS)) {
+            p.sendSystemMessage(Component.translatable(Z + "knuffel.gevonden", Component.translatable(Z + "knuffel." + id)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            GuhAdvancements.grant(p, "vr_nl_knuffel");
+        } else {
+            p.sendSystemMessage(Component.translatable(Z + "vondst." + soort, gevonden.size(), NlPlekken.VONDST.get(soort).size())
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+            Questlog.tel(p, Quest.Doel.Type.GEHEIM, d -> d.doel().equals("teller:" + soort), 1);
+            Questlog.kijkLive(p);
         }
     }
 

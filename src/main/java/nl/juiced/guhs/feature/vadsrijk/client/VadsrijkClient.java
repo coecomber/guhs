@@ -16,6 +16,8 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.wereld.sfeer.client.SfeerClient.init(modBus);   // fix round 1: atmosphere
         nl.juiced.guhs.feature.vadsrijk.indeling.client.GrauweNevelClient.init(modBus);   // Ronde 19: the Grauwe nevel (mist wall + fog)
         nl.juiced.guhs.feature.vadsrijk.npc.client.NpcClient.init(modBus);
+        nl.juiced.guhs.feature.vadsrijk.vondst.client.VondstClient.init();
+        nl.juiced.guhs.feature.vadsrijk.vondst.client.VondstWezensClient.init();
         nl.juiced.guhs.feature.vadsrijk.economie.client.EconomieClient.init(modBus);
         nl.juiced.guhs.feature.vadsrijk.zone2.systemen.client.Z2SystemenClient.init(modBus);
         nl.juiced.guhs.feature.vadsrijk.zone2.wezens.client.Z2WezensClient.init(modBus);   // zone 2 (z2-wezens)

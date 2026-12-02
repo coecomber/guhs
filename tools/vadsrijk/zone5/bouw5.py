@@ -999,10 +999,12 @@ def wezens_toegang(W, S, info):
                     zs = kant * zz
         if g is None:
             continue
-        ladderschacht(W, fx, zs, yf + 1, g, steun="east")
-        zet(W, fx, g + 1, zs, "minecraft:spruce_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]")
+        # 1.11.6: the tunnel FIRST. It clears the shaft's own column (z_a..z_b includes zs, 3 wide), so done after the shaft it took
+        # the bottom 3 rungs and their support away (live was repaired by hand on 2026-12-01)
         z_a, z_b = sorted((zs, fz))
         tunnel(W, fx - 1, z_a, fx + 1, z_b, yf)
+        ladderschacht(W, fx, zs, yf + 1, g, steun="east")
+        zet(W, fx, g + 1, zs, "minecraft:spruce_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]")
         info["plekken"][f"z5w_lift_{k}_boven"] = (fx + 1, g + 1, zs)
         info["plekken"][f"z5w_lift_{k}_onder"] = (fx, yf + 1, zs + kant * 3)
     # the tail: a railed path from the west end of the Staartpark over the tail stalk to the fluke and on to both lobes

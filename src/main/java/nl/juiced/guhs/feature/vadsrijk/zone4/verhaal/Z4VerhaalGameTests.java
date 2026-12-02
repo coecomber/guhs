@@ -130,7 +130,7 @@ public class Z4VerhaalGameTests {
     /**
      * Luc (live, 1.10.18): stuck on 3/6 knuffels. Spots 1-3 sat 4-5 blocks out in the open sea, 4 above the water, with a radius of
      * 3: from the beach (where the grey knuffel blocks lie) you never came close enough. Now each spot is a knuffel block on the
-     * waterline: standing on the sand right next to it (same height, one block over) must count through the real tick hook.
+     * waterline: standing on the sand right next to it (same height, one block over) must count (1.11.6: through a click on it).
      */
     @GuhTest(template = "empty", batch = B, timeoutTicks = 200)
     public static void knuffeltijVanafHetStrand(GameTestHelper helper) {
@@ -150,7 +150,7 @@ public class Z4VerhaalGameTests {
             BlockPos b = e.getValue();
             helper.assertTrue(b.getY() <= 64, e.getKey() + " lies on the waterline (y " + b.getY() + "), not hanging above the sea");
             p.setPos(b.getX() + 1.5, b.getY(), b.getZ() + 0.5);   // (on the sand, one block beside the knuffel)
-            Z4Haken.stap(p, helper.getLevel(), 100000L + n * 1000L);
+            helper.assertTrue(Z4Haken.grijp(p), e.getKey() + " can be clicked from right beside it");   // (1.11.6: a click)
             n++;
             helper.assertTrue(Questlog.map(p, Z4Haken.TIJ).getBooleanOr(e.getKey(), false), e.getKey() + " counts from right beside it");
         }
@@ -273,6 +273,7 @@ public class Z4VerhaalGameTests {
         Vec3 was = p.position();
         p.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
         Z4Haken.stap(p, helper.getLevel(), 100000L + helper.getTick() * 1000L);
+        Z4Haken.grijp(p);   // (1.11.6: the big knuffels are clicked)
         p.setPos(was.x, was.y, was.z);
     }
 

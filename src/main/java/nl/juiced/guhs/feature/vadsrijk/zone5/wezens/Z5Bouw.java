@@ -253,6 +253,7 @@ public final class Z5Bouw {
 
     public static void ga(ServerPlayer p, ServerLevel sl, Z5WezensPlekken.Luik l) {
         BlockPos n = l.naar();
+        Z5LuikMerken.gebruikt(p, l.id());   // 1.11.6: a secret way in shows its mark from now on
         sl.getChunk(n);
         sl.playSound(null, p.blockPosition(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.PLAYERS, 1f, 0.9f);
         p.teleportTo(sl, n.getX() + 0.5, n.getY() + 0.1, n.getZ() + 0.5, Set.of(), p.getYRot(), p.getXRot(), true);

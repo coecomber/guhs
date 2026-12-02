@@ -206,9 +206,8 @@ public class Z7VerhaalGameTests {
             }
             case OPVROLIJK, KAMPVUUR, VERZAMEL, GEHEIM -> {
                 if (d.type() == Quest.Doel.Type.GEHEIM && d.doel().startsWith("teller:")) {
-                    for (BlockPos b : Z7VerhaalPlekken.VONDST.get(d.doel().substring(7)).values()) {
-                        op(helper, p, b);
-                    }
+                    String soort = d.doel().substring(7);   // (1.11.6: an object you click)
+                    Z7VerhaalPlekken.VONDST.get(soort).forEach((id, b) -> Z7Haken.vind(p, helper.getLevel(), soort, id, b));
                 } else if (d.type() == Quest.Doel.Type.VERZAMEL) {
                     Questlog.geef(p, new net.minecraft.world.item.ItemStack(Questlog.item(d.doel()), d.n()));
                 } else {
