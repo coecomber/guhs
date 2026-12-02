@@ -14,6 +14,9 @@ Standalone (from the project root): PYTHONPATH="tools;tools/features" python too
 import json
 import os
 import re
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vadsrijk_vondst_z12 as _vondst  # 1.11.6 "Vindbaar": newer objective texts and targets
 
 P = "vadsrijk.npc."          # (the shared quest system's keys: naam/praat/q/plek/gids/tip/adv...)
 Z = "vadsrijk.z2npc."        # (zone-2 own texts: scenes, secrets, roles)
@@ -1168,6 +1171,7 @@ def teksten():
         t[P + "wezen." + id] = tekst
     for k, v in t.items():
         assert "%" not in v.replace("%s", ""), f"stray % in {k}"
+    t.update({k: v[0] for k, v in _vondst.OUD.items() if k in t})
     return t
 
 
@@ -1198,6 +1202,9 @@ XPREM_1104_XP = {
 }
 
 def quests_json():
+    for q in QUESTS:   # 1.11.6: explicit targets
+        for i, d in enumerate(q["doelen"]):
+            d["plek"] = _vondst.DOEL_PLEK.get((q["id"], i), d["plek"])
     for _q in QUESTS:   # X-ZONE1: the quest xp above
         if _q["id"] in X_ZONE1_XP:
             _q["beloning"]["xp"] = X_ZONE1_XP[_q["id"]]

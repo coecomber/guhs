@@ -42,6 +42,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.QuestStap;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.quest.GuhAdvancements;
 
@@ -89,10 +90,83 @@ public final class Z4Haken {
         QuestMotor.ACTIES.put("z4_vlieg", (p, a) -> Z4Verhaal.vlieg(p));
         QuestMotor.ACTIES.put("z4_cliffhanger", (p, a) -> Z4Verhaal.cliffhanger(p));
         QuestStap.ROUTES.add(Z4Haken::route);
-        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> stap(p, sl, 0));   // U-QUESTROBOT: the spot triggers
+        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> {   // U-QUESTROBOT: the spot triggers
+            stap(p, sl, 0);
+            grijp(p);
+        });
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.SPOEL.add(Z4Verhaal::spoel);   // U-QUESTROBOT
         nl.juiced.guhs.feature.vadsrijk.questlopen.QlHaken.SCENE.add(Z4Verhaal::bezig);   // U-QUESTLOPEN
         Praat.luister(Z4Verhaal.SLEUTEL, Z4Haken::antwoord);
+        vondsten();
+    }
+
+    // ---- 1.11.6 "Vindbaar": what lies there for you, clicked (looks: data/guhs/vadsrijk/vondsten/z4.json) ------------------------------
+
+    /** The objectives whose spots are clicked (or dived to: the pearls). */
+    static final List<String> VONDSTEN = new ArrayList<>();
+
+    private static void vondst(String doel, String soort, Map<String, BlockPos> plekken, java.util.function.Predicate<ServerPlayer> mag) {
+        VONDSTEN.add(doel);
+        Vondsten.vondst(doel, p -> mag.test(p) ? Vondsten.over(p, soort, plekken) : Map.of(), (p, sl, id, b) -> {
+            if (!Z4Verhaal.bezig(p)) {
+                vind(p, sl, soort, id, b);
+            }
+        });
+    }
+
+    private static void vondsten() {
+        vondst("teller:" + TIJ, TIJ, Z4VerhaalPlekken.TIJKNUFFEL, p -> doelKlaar(p, HQ02, 1));
+        vondst("teller:" + WRAK, WRAK, Z4VerhaalPlekken.WRAKKNUFFEL, p -> doelKlaar(p, HQ05, 1));
+        Z4VerhaalPlekken.GROTE_KNUFFEL.forEach((id, b) -> vondst("poi:z4_grote_knuffel_" + id.substring(id.indexOf('_') + 1), GROOT, Map.of(id, b), p -> true));
+        vondst("teller:" + VLIEGERSPUL, VLIEGERSPUL, Z4VerhaalPlekken.VLIEGERSPUL, p -> true);
+        vondst("teller:" + PARELS, PARELS, Z4VerhaalPlekken.PARELS, p -> true);
+        vondst("teller:" + SCHELPEN, SCHELPEN, Z4VerhaalPlekken.SCHELPEN, p -> true);
+        vondst("teller:" + BIJTJES, BIJTJES, Z4VerhaalPlekken.BIJTJES, p -> true);
+        vondst("teller:" + BLOEMEN, BLOEMEN, Z4VerhaalPlekken.BLOEMEN, p -> true);
+        vondst("teller:" + LAMPIONHAKEN, LAMPIONHAKEN, Z4VerhaalPlekken.LAMPIONHAKEN, p -> true);
+        vondst("teller:" + MISTBRIEVEN, MISTBRIEVEN, Z4VerhaalPlekken.MISTBRIEVEN, p -> true);
+        Vondsten.doelwit("z4_vis:gevangen", Z4Haken::visplek);
+        Vondsten.groep(HQ03, 0, 1, 2, 3);
+        Vondsten.groep(HQ06, 0, 1, 2);
+        Vondsten.groep("z4_s13_soep", 0, 1, 2, 3);
+    }
+
+    /** z4_s03: the nearest fishing spot of the coast: a real one with fish when the player is near it, else the place of the nearest group. */
+    static Map<String, BlockPos> visplek(ServerPlayer p) {
+        String id = null;
+        BlockPos beste = null;
+        for (var s : nl.juiced.guhs.feature.vadsrijk.ambacht.Verzamelen.inBuurt(p, 32)) {
+            if (s.groep().zone() == 4 && s.groep().soort() == nl.juiced.guhs.feature.vadsrijk.ambacht.NodeSoort.VIS
+                    && nl.juiced.guhs.feature.vadsrijk.ambacht.Verzamelen.beschikbaar(p, s)) {
+                BlockPos b = nl.juiced.guhs.feature.vadsrijk.ambacht.Verzamelen.positie(p, s);
+                if (beste == null || b.distToCenterSqr(p.position()) < beste.distToCenterSqr(p.position())) {
+                    beste = b;
+                    id = s.groep().id();
+                }
+            }
+        }
+        if (beste == null) {
+            for (var g : nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtPlekken.GROEPEN) {
+                BlockPos b = g.zone() == 4 && g.soort() == nl.juiced.guhs.feature.vadsrijk.ambacht.NodeSoort.VIS ? g.anker() : null;
+                if (b != null && (beste == null || b.distToCenterSqr(p.position()) < beste.distToCenterSqr(p.position()))) {
+                    beste = b;
+                    id = g.id();
+                }
+            }
+        }
+        return beste == null ? Map.of() : Map.of(id, beste);
+    }
+
+    /** (the quest robot / tests) Picks up what this player stands next to, as a click on it does. */
+    static boolean grijp(ServerPlayer p) {
+        for (String doel : VONDSTEN) {
+            for (Map.Entry<String, BlockPos> e : Vondsten.alle().get(doel).mist().apply(p).entrySet()) {
+                if (NpcHaken.bij(p, e.getValue(), Z4VerhaalPlekken.VIND_STRAAL, 5) && Vondsten.pak(p, doel, e.getKey())) {
+                    return true;   // (one at a time: each may open its own little dialogue)
+                }
+            }
+        }
+        return false;
     }
 
     // ---- NPC clicks ----------------------------------------------------------------------------------------------------------------
@@ -362,8 +436,6 @@ public final class Z4Haken {
             sl.sendParticles(p, ParticleTypes.SPLASH, true, true, p.getX(), p.getY() + 0.5, p.getZ(), 30, 1, 0.3, 1, 0.1);
             p.sendSystemMessage(Component.translatable(Z4Verhaal.Z + "flessenpost.weg").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         }
-        // the Knuffeltij knuffels (only inside the story)
-        knuffeltij(p, sl);
     }
 
     /** Take one of this item from the player (a quest item that leaves: the bottle). */
@@ -378,18 +450,6 @@ public final class Z4Haken {
     }
 
     // ---- the Knuffeltij (story only) -----------------------------------------------------------------------------------------------
-
-    static void knuffeltij(ServerPlayer p, ServerLevel sl) {
-        if (Questlog.actief(p, HQ02) && doelKlaar(p, HQ02, 1)) {
-            zoek(p, sl, Z4VerhaalPlekken.TIJKNUFFEL, TIJ, new DustParticleOptions(0x9A93A2, 1.4f), Z4VerhaalPlekken.VIND_STRAAL);
-        }
-        if (Questlog.actief(p, HQ03)) {
-            zoek(p, sl, Z4VerhaalPlekken.GROTE_KNUFFEL, GROOT, new DustParticleOptions(0x9A93A2, 2.4f), 5);
-        }
-        if (Questlog.actief(p, HQ05) && doelKlaar(p, HQ05, 1)) {
-            zoek(p, sl, Z4VerhaalPlekken.WRAKKNUFFEL, WRAK, new DustParticleOptions(0xFF9AD0, 1.4f), 3);
-        }
-    }
 
     /** How many of the 12 Knuffeltij knuffels this player has cheered up. */
     public static int knuffeltijTeller(ServerPlayer p) {
@@ -521,12 +581,8 @@ public final class Z4Haken {
         zoek(p, sl, plekken, soort, glinster, mag, Z4VerhaalPlekken.VIND_STRAAL);
     }
 
-    private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster, int straal) {
-        zoek(p, sl, plekken, soort, glinster, true, straal);
-    }
-
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster, boolean mag, int straal) {
-        if (!mag) {
+        if (!mag || Vondsten.neemtOver(soort)) {   // (1.11.6: an object you click)
             return;
         }
         CompoundTag gevonden = Questlog.map(p, soort);
@@ -541,7 +597,19 @@ public final class Z4Haken {
             }
             if (NpcHaken.bij(p, b, straal, Z4VerhaalPlekken.VIND_HOOGTE + 1)) {
                 vind(p, sl, soort, e.getKey(), b);
+                over(p, soort);
                 return;   // (one find per check: each opens its own little dialogue)
+            }
+        }
+    }
+
+    /** After a find by itself (the pearls): what is left, on screen (a click does this in Vondsten). */
+    private static void over(ServerPlayer p, String soort) {
+        for (Quest q : Questlog.actieve(p)) {
+            for (Quest.Doel d : q.doelen()) {
+                if (d.doel().equals("teller:" + soort)) {
+                    Vondsten.gevonden(p, q, d);
+                }
             }
         }
     }

@@ -54,6 +54,11 @@ public final class NpcHaken {
         Haken.VERSLAGEN.add(NpcHaken::verslagen);
         Haken.GEBIED_BETREDEN.add((p, gebied) -> gebied(p, gebied));
         Haken.KAMPVUUR.add(NpcHaken::kampvuur);
+        // 1.11.6: the plushes and clues are clicked while their quest is active (objective "knuffel" / "aanwijzing"); the areas for the puzzle
+        QuestPlek.GEBIED.putAll(NpcPlekken.GEBIED_DOEL);
+        nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vondst("knuffel", "knuffels", NpcPlekken.KNUFFEL, (p, sl, id, b) -> vind(p, sl, "knuffels", id, b));
+        nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vondst("aanwijzing", "aanwijzingen", NpcPlekken.AANWIJZING,
+                (p, sl, id, b) -> vind(p, sl, "aanwijzingen", id, b));
         Haken.BLOK_GERAAKT.add(NpcHaken::popGeraakt);   // (fix gevecht: arrows, magic and skills on a dummy count too)
         Haken.LEVEL_OP.add((p, wat) -> {
             Questlog.kijkLive(p);
@@ -270,6 +275,9 @@ public final class NpcHaken {
     }
 
     private static void zoek(ServerPlayer p, ServerLevel sl, Map<String, BlockPos> plekken, String soort, ParticleOptions glinster) {
+        if (nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.neemtOver(p, soort.equals("knuffels") ? "knuffel" : soort.equals("aanwijzingen") ? "aanwijzing" : soort)) {
+            return;   // 1.11.6: with its quest active it is an object you click (without the quest: as always)
+        }
         CompoundTag gevonden = Questlog.map(p, soort);
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
             if (gevonden.getBooleanOr(e.getKey(), false)) {

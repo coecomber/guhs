@@ -87,6 +87,11 @@ public final class Vondsten {
         SOORTEN.put(doel, new Soort(doel, p -> over(p, map, plekken), vind));
     }
 
+    /** The same with its own "which ones are missing (and may be picked up) now": a story step that only opens later. */
+    public static void vondst(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist, Vind vind) {
+        SOORTEN.put(doel, new Soort(doel, mist, vind));
+    }
+
     /** Another objective with several places (meld "z8:katrol"): the places this player still has to do, in any order. */
     public static void doelwit(String doel, Function<ServerPlayer, Map<String, BlockPos>> mist) {
         SOORTEN.put(doel, new Soort(doel, mist, null));
@@ -108,7 +113,9 @@ public final class Vondsten {
         ALTIJD.put(doel, new Altijd(plekken, klik));
     }
 
-    private static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
+
+    /** The spots this player has not got yet in this map. */
+    public static Map<String, BlockPos> over(ServerPlayer p, String map, Map<String, BlockPos> plekken) {
         CompoundTag g = Questlog.map(p, map);
         Map<String, BlockPos> m = new LinkedHashMap<>();
         plekken.forEach((id, b) -> {
@@ -124,6 +131,26 @@ public final class Vondsten {
         Soort s = SOORTEN.get("teller:" + teller);
         VondstLook l = VondstLook.van("teller:" + teller);
         return s != null && s.vind() != null && l != null && !l.vanzelf();
+    }
+
+    /**
+     * The same for a counter that is also found WITHOUT its quest (secrets): the click takes over only while this player has an active
+     * quest with this objective (e.g. "knuffel", "teller:z2_knuffels") not done yet; otherwise the zone's own finder keeps working.
+     */
+    public static boolean neemtOver(ServerPlayer p, String doel) {
+        Soort s = SOORTEN.get(doel);
+        VondstLook l = VondstLook.van(doel);
+        if (s == null || s.vind() == null || l == null || l.vanzelf()) {
+            return false;
+        }
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                if (q.doelen().get(i).doel().equals(doel) && !Questlog.doelKlaar(p, q, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** What this player still has to find / do for an objective (its registered spots, else its one place); empty = unknown. */
@@ -154,6 +181,49 @@ public final class Vondsten {
     public record Volgende(Component waar, @Nullable Component nog, BlockPos pos) {
     }
 
+    /** Quest -> objectives that may be done in any order ({@link #groep}). */
+    private static final Map<String, List<Integer>> GROEPEN = new ConcurrentHashMap<>();
+
+    /** These objectives of this quest may be done in any order: the tracker takes the nearest one and lists the others. */
+    public static void groep(String quest, Integer... doelen) {
+        GROEPEN.put(quest, List.of(doelen));
+    }
+
+    /** The objective the tracker shows when {@code i} is the first one left: the nearest one of its group, else {@code i} itself. */
+    public static int kies(ServerPlayer p, Quest q, int i) {
+        int beste = i;
+        double bd = Double.MAX_VALUE;
+        for (int j : groepVan(q, i)) {
+            BlockPos b = Questlog.doelKlaar(p, q, j) ? null : mist(p, q.doelen().get(j)).values().stream().findFirst().orElse(gebied(p, q.doelen().get(j)));
+            if (b != null && b.distToCenterSqr(p.position()) < bd) {
+                bd = b.distToCenterSqr(p.position());
+                beste = j;
+            }
+        }
+        return beste;
+    }
+
+    /** The other objectives of this group the player still has to do ("Still: ..."), or null. */
+    @Nullable
+    public static Component nogGroep(ServerPlayer p, Quest q, int i) {
+        MutableComponent uit = Component.empty();
+        int n = 0;
+        for (int j : groepVan(q, i)) {
+            if (j != i && !Questlog.doelKlaar(p, q, j)) {
+                Quest.Doel d = q.doelen().get(j);
+                Component naam = d.type() == Quest.Doel.Type.PRAAT ? nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.naam(d.doel())
+                        : plekNaam(d, mist(p, d).keySet().stream().findFirst().orElse(""));
+                uit.append(n++ > 0 ? ", " : "").append(naam);
+            }
+        }
+        return n == 0 ? null : Component.translatable("vadsrijk.vondst.nog", uit);
+    }
+
+    private static List<Integer> groepVan(Quest q, int i) {
+        List<Integer> l = GROEPEN.getOrDefault(q.id(), List.of());
+        return l.contains(i) ? l : List.of();
+    }
+
     /** Null = this objective has no spots here: the tracker does what it always did. */
     @Nullable
     public static Volgende volgende(ServerPlayer p, Quest.Doel d) {
@@ -164,12 +234,15 @@ public final class Vondsten {
         }
         VondstLook look = VondstLook.van(d.doel());
         boolean puzzel = look != null && look.puzzel();
-        if (puzzel && !hulp(p, d.doel())) {
-            BlockPos g = gebied(p, d);
-            return g == null ? null : new Volgende(gebiedNaam(d), Component.translatable("vadsrijk.vondst.puzzel"), g);
-        }
         List<Map.Entry<String, BlockPos>> l = new ArrayList<>(mist.entrySet());
         l.sort(Comparator.comparingDouble(e -> e.getValue().distToCenterSqr(p.position())));
+        if (puzzel && !hulp(p, d.doel())) {
+            String eigen = look.gebied(l.get(0).getKey());   // (the area of the nearest one, when the look names it)
+            BlockPos g = eigen.isEmpty() ? null : QuestPlek.pos(p.level() instanceof ServerLevel sl ? sl : null, eigen);
+            Component naam = g != null ? Component.translatable(QuestPlek.tekstKey(eigen)) : gebiedNaam(d);
+            g = g != null ? g : gebied(p, d);
+            return g == null ? null : new Volgende(naam, Component.translatable("vadsrijk.vondst.puzzel"), g);
+        }
         Component waar = Component.translatable("vadsrijk.vondst.volgende", plekNaam(d, l.get(0).getKey()));
         return new Volgende(waar, puzzel ? null : nog(d, l.subList(1, l.size())), l.get(0).getValue());
     }
@@ -336,7 +409,8 @@ public final class Vondsten {
 
     /** The client clicked an object. True when it was picked up. */
     public static boolean pak(ServerPlayer p, String doel, String id) {
-        if (!(p.level() instanceof ServerLevel sl) || p.isSpectator() || RijkScenes.bezig(p)) {
+        // (no RijkScenes.bezig check: that is also true while a title card is shown, e.g. on entering an area, and a click would silently fail)
+        if (!(p.level() instanceof ServerLevel sl) || p.isSpectator()) {
             return false;
         }
         Soort s = SOORTEN.get(doel);
@@ -378,7 +452,7 @@ public final class Vondsten {
         int i = q.doelen().indexOf(d), n = i < 0 ? 0 : Questlog.waarde(p, q, i);
         VondstLook look = VondstLook.van(d.doel());
         MutableComponent t = Component.translatable("vadsrijk.vondst.gevonden", Component.translatable(q.titelKey()), n, d.n());
-        Component nog = n >= d.n() || look != null && look.puzzel() ? null : nog(d, new ArrayList<>(mist(p, d).entrySet()));
+        Component nog = look != null && look.puzzel() ? null : n < d.n() ? nog(d, new ArrayList<>(mist(p, d).entrySet())) : i < 0 ? null : nogGroep(p, q, i);
         if (nog != null) {
             t.append(" ").append(nog);
         }

@@ -45,6 +45,13 @@ public final class NpcRegistry {
         }
     }
 
+    /** 1.11.6 "Vindbaar": the quest objects of zone 1 (client-only displays; tools/features/vadsrijk_vondst_z12.py). */
+    static {
+        for (String id : new String[] {"pluisplukje", "pootjes", "vermomming", "strootje", "kijker", "lantaarn"}) {
+            ITEMS.registerSimpleItem("vr_vondst_" + id);
+        }
+    }
+
     private NpcRegistry() {
     }
 
@@ -81,6 +88,7 @@ public final class NpcRegistry {
             RijdierQuests.tick(e.getServer());
             SchatKistjes.tick(e.getServer());
             nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.tick(e.getServer());   // 1.11.6: the quest objects
+            nl.juiced.guhs.feature.vadsrijk.vondst.VondstWezens.tick(e.getServer());   // 1.11.6: the marks over quest creatures
         });
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
             Quests.alle();
@@ -103,6 +111,7 @@ public final class NpcRegistry {
             NpcMarkers.vergeet(e.getEntity().getUUID());
             NpcVolg.vergeet(e.getEntity().getUUID());
             nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.vergeet(e.getEntity().getUUID());
+            nl.juiced.guhs.feature.vadsrijk.vondst.VondstWezens.vergeet(e.getEntity().getUUID());
             KamerTips.vergeet(e.getEntity().getUUID());
             Reiskaart.vergeet(e.getEntity().getUUID());
             RijdierQuests.vergeet(e.getEntity().getUUID());
@@ -114,5 +123,6 @@ public final class NpcRegistry {
     public static void payloads(PayloadRegistrar registrar) {
         NpcPayloads.register(registrar);
         nl.juiced.guhs.feature.vadsrijk.vondst.VondstPayloads.register(registrar);
+        nl.juiced.guhs.feature.vadsrijk.vondst.VondstWezensPayload.register(registrar);
     }
 }

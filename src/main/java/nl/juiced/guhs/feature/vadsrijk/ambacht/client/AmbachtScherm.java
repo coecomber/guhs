@@ -286,24 +286,22 @@ public class AmbachtScherm extends EcoScherm {
         // the zones
         int lw = 124, lx = left + 8, y = top + 42, onder = top + h - 30;
         g.fill(lx - 2, y - 2, lx + lw, onder, 0xFFFFF4FA);
-        // (z9: zones 1-9 + the Paradise = 10 lines; the Paradise (99) always last; rows get a bit lower when they would run into the collections)
-        int zr = Math.max(10, Math.min(12, (onder - y - 34) / Math.max(1, zones.size())));
         for (java.util.Map.Entry<Integer, int[]> z : zones.entrySet()) {
             int nr = z.getKey();
-            boolean sel = nr == plekZone, hover = binnen(mx, my, lx - 2, y, lw + 2, zr);
+            boolean sel = nr == plekZone, hover = binnen(mx, my, lx - 2, y, lw + 2, 12);
             if (sel || hover) {
-                g.fill(lx - 2, y, lx + lw, y + zr, sel ? HOVER : RIJ_A);
+                g.fill(lx - 2, y, lx + lw, y + 12, sel ? HOVER : RIJ_A);
             }
             Component naam = nr == nl.juiced.guhs.feature.vadsrijk.ambacht.PiepHaken.ZONE ? Component.translatable("vadsrijk.pp_ambacht.naam")
                     : Component.translatable("vadsrijk.ambacht.boek.zone", nr);
-            g.text(font, naam, lx + 2, y + (zr - 8) / 2, TEKST, false);
+            g.text(font, naam, lx + 2, y + 2, TEKST, false);
             String tel = z.getValue()[0] + "/" + z.getValue()[1];
-            g.text(font, tel, lx + lw - 4 - font.width(tel), y + (zr - 8) / 2, z.getValue()[0] >= z.getValue()[1] ? GROEN : ZACHT, false);
-            klikvlak(lx - 2, y, lw + 2, zr, () -> {
+            g.text(font, tel, lx + lw - 4 - font.width(tel), y + 2, z.getValue()[0] >= z.getValue()[1] ? GROEN : ZACHT, false);
+            klikvlak(lx - 2, y, lw + 2, 12, () -> {
                 plekZone = nr;
                 scroll = 0;
             });
-            y += zr;
+            y += 12;
         }
         y += 6;
         klein(g, Component.translatable("vadsrijk.ambacht.boek.vissen", data.getIntOr("vissen", 0), data.getIntOr("vissenTot", 9)), lx + 2, y, TEKST);

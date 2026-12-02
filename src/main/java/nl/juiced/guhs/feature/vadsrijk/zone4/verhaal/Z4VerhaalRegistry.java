@@ -67,6 +67,10 @@ public final class Z4VerhaalRegistry {
         for (String id : new String[] {"vlieger", "krans", "zeewier", "flesje", "knuffelzak", "lampion"}) {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z4_npc_" + id, () -> new Item.Properties().stacksTo(id.equals("zeewier") ? 64 : 16)));
         }
+        // 1.11.6 "Vindbaar": what lies there for the finds (only drawn on the client: vondsten/z4.json; nobody ever owns these)
+        for (String id : new String[] {"lat", "stof", "touw", "lint", "schelp", "bijtje", "bloem", "haak", "briefje"}) {
+            ITEMS.registerSimpleItem("vr_z4_vondst_" + id);
+        }
         for (String id : new String[] {"limonade", "vissoep", "soepkom"}) {
             boolean drank = id.equals("limonade");
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z4_npc_" + id, () -> new Item.Properties().stacksTo(16)

@@ -356,7 +356,8 @@ PLEK_POI = {
     "z3_uitkijk_takpunt": "op uitkijkpunt Takpunt, aan het eind van de Westtak",
     "z3_uitkijk_spiraal": "op het eerste balkon van het rijpad, aan de westkant van de stam",
     "z3_uitkijk_gewelf": "bovenop het Wortelgewelf, de grote ruïne in het noorden van de Wortelvelden",
-    "z3_uitkijk_mast": "in het kraaiennest van de luchtschipmast van Honingtak",
+    "z3_uitkijk_mast": "bij de luchtschipmast van Honingtak, aan het eind van de Imkerstraat",
+    "z3_capespeld.speld": "bij de troon in de Pelszaal",
 }
 PLEK_GEBIED = {
     "z3_honingtak": "in Honingtak, het ringstadje rond de stam, halverwege de boom",
@@ -379,6 +380,12 @@ PLEK_KAMPVUUR = {
     "z3_wortelduister": "in de Hartslag-zaal, bij Wortelwacht Gloei",
 }
 PLEK_BAAS = {
+    "z3_dok_1": "bij Dok 1, op de grond van de Kaaszeppelinwerf (over de kabelbrug vanaf Honingtak)",
+    "z3_dok_2": "op Dok 2, bovenop de steigertoren van de Kaaszeppelinwerf",
+    "z3_dok_3": "op Dok 3, bovenop de hoge masttoren van de Kaaszeppelinwerf",
+    "z3_hartzaal_wortelwurger": "in de zaal van de Wortelwurger, in het zuiden van de ring van zalen",
+    "z3_hartzaal_nestwachter": "in de zaal van de Oude Nestwachter, in het zuidoosten van de ring van zalen",
+    "z3_hartzaal_bleu": "in de zaal van Baron Bleu, in het oosten van de ring van zalen",
     "z3_zeppelinwerf": "op de Kaaszeppelinwerf in het noordoosten (drie dokken: op de grond, op de steigertoren en op de hoge masttoren)",
     "z3_pelszaal": "in de Pelszaal, onder de vloer van de Schorsstad",
     "z3_hart": "in het Hart van de Boom, achter de poort in de westwand van de wortelhal",
@@ -389,8 +396,8 @@ PLEK_OVERIG = {
     P + "plek.overal.teller:z3_knuffels": "verstopt in De Schemerwortel: in de kruin, op de takken, in de stam en tussen de wortels (hartjes)",
     P + "plek.overal.teller:z3_aanwijzingen": "in Honingtak: bij het Bloesemplein, op de loopplanken van de takken en in de Raattrossen (paarse glinsters)",
     P + "plek.overal.teller:z3_schatten": "op geheime plekjes in De Schemerwortel",
-    P + "plek.overal.teller:z3_kuikens": "op kruin 1, bij de honingvijvers (roze dons)",
-    P + "plek.overal.teller:z3_lichtjes": "langs de binnentrap in de stam, net boven Honingtak, op verschillende hoogtes (groene gloed)",
+    P + "plek.overal.teller:z3_kuikens": "op kruin 1: bij de honingvijvers en het noordwestelijke zweefplatform",
+    P + "plek.overal.teller:z3_lichtjes": "langs de binnentrap in de stam, tussen Honingtak en kruin 1",
     P + "plek.z3_luchtschip": "bij Kapitein Zoemzeil, aan de luchtschipmast van Honingtak",
 }
 
@@ -839,6 +846,46 @@ Q("z3_geheim_imker", "geheim", "z3_raatwever", "De grauwe honing",
    ("npc", "Dus DAT imkerpak aan de waslijn was van hem. Ik wist het. Nou ja, ik vond het raar. Dat is bijna weten."),
    ("npc", "Hier, een raatje van de koningin zelf. Ze stuurt haar dank. Met gezoem.")],
   xp=20000, munten=15000, loot="episch", lv=45, auto=True)
+
+# ===== 1.11.6 "Vindbaar": objective texts that say what, which action and where; exact targets for the tracker =====
+VINDBAAR_TEKST = {
+    ("z3_hq04_vlekken", 0): "Maak de eerste grauwe plek schoon: rijd of loop eroverheen, aan de zuidoostkant van kruin 1",
+    ("z3_hq04_vlekken", 1): "Maak de tweede grauwe plek schoon: rijd of loop eroverheen, op kruin 2 aan de zuidwestkant (neem een roze windkolom omhoog)",
+    ("z3_hq04_vlekken", 2): "Maak de derde grauwe plek schoon: rijd of loop eroverheen, aan de noordkant van kruin 1",
+    ("z3_hq04_vlekken", 4): "Lees het Mika-bevel bij de Mika-zeppelinsteiger, aan de noordoostrand van kruin 1 (loop ernaartoe)",
+    ("z3_hq05_nest", 2): "Raap het roze gloeiende ding op, tussen de takken van het oude nest (loop ernaartoe)",
+    ("z3_hq07_hangnest", 2): "Ruim de eerste Kaasschutter-post op: ga erheen, op de Westtak",
+    ("z3_hq07_hangnest", 3): "Ruim de tweede Kaasschutter-post op: ga erheen, op de Noordtak aan de oostkant van de boom",
+    ("z3_hq07_hangnest", 4): "Ruim de derde Kaasschutter-post op: ga erheen, op de Zuidwesttak",
+    ("z3_hq08_werf", 3): "Doorzoek de kajuit van Kapitein Roquefort op Dok 3 (loop naar binnen)",
+    ("z3_hq10_piepvel", 0): "Steek de 7 ringen van de Lantaarntoren aan, van onder naar boven: ga op de binnentrap staan waar de tracker wijst",
+    ("z3_hq10_piepvel", 3): "Raap de speld van de cape op, bij de troon in de Pelszaal (loop ernaartoe)",
+    ("z3_hq11_wortel", 1): "Zet de eerste schimmelketel uit: ga ernaast staan, op de Mika-schimmelboerderij in het westen van de Wortelvelden",
+    ("z3_hq11_wortel", 2): "Zet de tweede schimmelketel uit: ga ernaast staan, ook op de Mika-schimmelboerderij",
+    ("z3_hq12_duister", 2): "Steek de 4 grotlantaarns rond de poort van het Hart aan: ga er vlak bij staan, in de westwand van de hal",
+    ("z3_hq13_hart", 3): "Pak het Drakenei: loop naar de wortelmand, midden in de wortelhal",
+    ("z3_s01_kuikens", 0): "Vind 6 Pluimkuikens op kruin 1 en rechtsklik erop: vijf bij de honingvijvers, één bij het zweefplatform in het noordwesten",
+    ("z3_s04_lichtjes", 0): "Wek 4 slapende boomvolk-lichtjes: rechtsklik erop, langs de binnentrap tussen Honingtak en kruin 1",
+    ("z3_s05_kaartjes", 0): "Sta op uitkijkpunt De Kroon, op kruin 2 aan de zuidoostkant (de ladder op)",
+    ("z3_s05_kaartjes", 2): "Sta op het eerste balkon van het rijpad, aan de westkant van de stam (onder Honingtak)",
+    ("z3_s05_kaartjes", 3): "Sta bovenop het Wortelgewelf, de grote ruïne in het noorden van de Wortelvelden (de ladder op)",
+    ("z3_s05_kaartjes", 4): "Sta bij de luchtschipmast van Honingtak, aan het eind van de Imkerstraat",
+    ("z3_geheim_imker", 0): "Vind 5 sporen van de vreemde imker in Honingtak en rechtsklik erop (kapotte rookpotjes, een raar imkerpak...)",
+    ("z3_geheim_imker", 1): "Versla de Mika-imker in zijn geheime raatzaal: door het luik in de vloer van de Raattrossen, de ladder af",
+}
+VINDBAAR_PLEK = {
+    ("z3_hq08_werf", 0): "baas:z3_dok_1",
+    ("z3_hq08_werf", 1): "baas:z3_dok_2",
+    ("z3_hq08_werf", 2): "baas:z3_dok_3",
+    ("z3_hq13_hart", 0): "baas:z3_hartzaal_wortelwurger",
+    ("z3_hq13_hart", 1): "baas:z3_hartzaal_nestwachter",
+    ("z3_hq13_hart", 2): "baas:z3_hartzaal_bleu",
+    ("z3_geheim_imker", 0): "gebied:z3_honingtak",
+}
+for _q in QUESTS:
+    for _i, _d in enumerate(_q["doelen"]):
+        _d["tekst"] = VINDBAAR_TEKST.get((_q["id"], _i), _d["tekst"])
+        _d["plek"] = VINDBAAR_PLEK.get((_q["id"], _i), _d["plek"])
 
 # ===== quest xp: z3-systemen's Z3Xp (a main step = 45 % of a level, a side quest = 18 %; same curve as kern Levels.xpVoor) =====
 def z3xp(lv, hoofd):

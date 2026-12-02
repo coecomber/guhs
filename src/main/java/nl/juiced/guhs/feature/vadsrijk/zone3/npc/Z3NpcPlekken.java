@@ -284,6 +284,12 @@ public final class Z3NpcPlekken {
         BAAS.put("z3_hart", POI.get("z3_hartpoort"));
         BAAS.put("z3_kruintop", POI.get("z3_kruintop"));
         BAAS.put("z3_kale_kruin", POI.get("z3_kale_kruin"));
+        BAAS.put("z3_dok_1", w("arena_taleggio", 2511, 168, -245));   // 1.11.6: the boss objectives point at the dock itself
+        BAAS.put("z3_dok_2", w("arena_brokkel", 2551, 192, -291));
+        BAAS.put("z3_dok_3", w("arena_roquefort", 2588, 224, -245));
+        BAAS.put("z3_hartzaal_wortelwurger", w("arena_wortelwurger", 2307, 29, 111));   // 1.11.6: only used inside the ring of halls (Z3Haken.vindbaar)
+        BAAS.put("z3_hartzaal_nestwachter", w("arena_nestwachter", 2377, 29, 80));
+        BAAS.put("z3_hartzaal_bleu", w("arena_baron_bleu", 2411, 29, 11));
     }
 
     /** Our fallback area boxes (flat; z3-wereld registers the y-aware ones): only the ones that do not overlap in x/z. */

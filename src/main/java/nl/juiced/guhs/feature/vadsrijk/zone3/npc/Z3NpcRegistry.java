@@ -51,6 +51,13 @@ public final class Z3NpcRegistry {
                         net.minecraft.world.item.component.Consumables.defaultDrink().build())));
     }
 
+    /** 1.11.6 "Vindbaar": what the finds of zone 3 look like in the world (client-only objects, {@code vondsten/z3.json}; never given out). */
+    public static final List<String> VONDST_ITEMS = List.of("pluimkuiken", "boomvolklichtje", "rookpotjes", "imkerpak", "stille_koningin", "grauwe_honing",
+            "kaal_muisje");
+    static {
+        VONDST_ITEMS.forEach(id -> ITEMS.registerSimpleItem("vr_z3_vondst_" + id, () -> new Item.Properties().stacksTo(16)));
+    }
+
     /** The baby dragon (special pet). K-INT: one registration only, z3-bazen's (it also unlocks on Vahoegnir's first "kill"). */
     public static final String VAHOEGJE = "vahoegje";
     public static final Huisdier VAHOEGJE_PET = nl.juiced.guhs.feature.vadsrijk.zone3.bazen.Z3BazenRegistry.PET_VAHOEGJE;
