@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
  * How quest targets look (1.11.6 "Vindbaar"), as data: {@code data/guhs/vadsrijk/vondsten/<file>.json} ({@link #BESTANDEN}), one entry
  * per objective ({@link nl.juiced.guhs.feature.vadsrijk.npc.Quest.Doel#doel()}, e.g. "teller:z7_posters", "z8:katrol"):
  * <pre>{"teller:z7_posters": {"item": "guhs:vr_z7_npc_poster", "stand": "muur", "kleur": "8A8AA0", "schaal": 1.0, "hoog": 0.0, "draai": 0,
- *   "vanzelf": false, "puzzel": false, "plek": {"posters_1": {"dx": 0.4, "hoog": 1.5, "draai": 90}}}}</pre>
+ *   "vanzelf": false, "puzzel": false, "plek": {"posters_1": {"dx": 0.4, "hoog": 1.5, "draai": 90, "gebied": "gebied:x"}}}}</pre>
  * {@code item} "" = no object of our own (something is already there: only the mark and the tip). {@code stand}: "grond" (on the
  * floor of its column), "muur" (exactly at the spot, upright), "zweef" (exactly at the spot, turning), "water" (as zweef).
  * {@code vanzelf}: picked up by walking / diving to it, as before (no click). {@code puzzel}: the tracker shows the area first.
@@ -84,6 +84,12 @@ public record VondstLook(String item, String stand, int kleur, float schaal, flo
     net.minecraft.world.phys.Vec3 verschuiving(String id) {
         JsonObject o = plek.getOrDefault(id, new JsonObject());
         return new net.minecraft.world.phys.Vec3(f(o, "dx", dx), f(o, "hoog", hoog), f(o, "dz", dz));
+    }
+
+    /** Puzzles: the area of this spot ("gebied:druipgrotten", a {@link nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek}), "" = the objective's own. */
+    public String gebied(String id) {
+        JsonObject o = plek.get(id);
+        return o != null && o.has("gebied") ? o.get("gebied").getAsString() : "";
     }
 
     /** Writes this look for one spot into a sync tag (the spot's own values win). */

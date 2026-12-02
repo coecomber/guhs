@@ -38,6 +38,13 @@ public final class Z2NpcRegistry {
                         net.minecraft.world.item.component.Consumables.defaultDrink().build())));
     }
 
+    /** 1.11.6 "Vindbaar": the quest objects of zone 2 (client-only displays; tools/features/vadsrijk_vondst_z12.py). */
+    static {
+        for (String id : new String[] {"olievlek", "bouwtekening", "boorgat", "prullenbak", "spleet", "wolfje"}) {
+            ITEMS.registerSimpleItem("vr_vondst_" + id);
+        }
+    }
+
     private Z2NpcRegistry() {
     }
 

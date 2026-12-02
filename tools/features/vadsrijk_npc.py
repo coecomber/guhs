@@ -13,6 +13,9 @@ Standalone (from the project root): PYTHONPATH="tools;tools/features" python too
 import json
 import os
 import re
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vadsrijk_vondst_z12 as _vondst  # 1.11.6 "Vindbaar": newer objective texts and targets
 
 P = "vadsrijk.npc."
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "npc")
@@ -1202,6 +1205,7 @@ PLEK_POI = {
     "vuurtoren": "op het klif in het noordwesten van Knuffelkamp",
     "dobberhoed": "bij de vuurtoren in het noordwesten van Knuffelkamp",
     "kampvuur_weide_1": "bij het eerste kampvuur van de Klodderweide, ten oosten van Zwamzoet",
+    "kampvuur_woud_1": "bij het eerste kampvuur aan de oostrand van het Sporenwoud, ten westen van Zwamzoet",
     "grotkamp": "bij het kampvuur bij de grotingang van de Druipgrotten",
     "tempelpoort": "bovenop de berg van de Zwamtempel in het noordoosten (over de drakenfossiel-brug, dan het pad omhoog)",
     "hoedhupperwei": "in het zuidoosten van de Klodderweide",
@@ -1355,6 +1359,7 @@ def teksten():
     assert not (poi_ids - set(PLEK_POI)), f"POIs without a place text: {poi_ids - set(PLEK_POI)}"
     for k, v in t.items():
         assert "%" not in v.replace("%s", ""), f"stray % in {k}"
+    t.update({k: v[0] for k, v in _vondst.OUD.items() if k in t})
     return t
 
 
@@ -1393,6 +1398,9 @@ XPREM_1104_XP = {
 }
 
 def quests_json():
+    for q in QUESTS:   # 1.11.6: explicit targets
+        for i, d in enumerate(q["doelen"]):
+            d["plek"] = _vondst.DOEL_PLEK.get((q["id"], i), d["plek"])
     for _q in QUESTS:   # X-ZONE1: the quest xp above
         if _q["id"] in X_ZONE1_XP:
             _q["beloning"]["xp"] = X_ZONE1_XP[_q["id"]]
