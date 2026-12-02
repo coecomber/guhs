@@ -98,6 +98,7 @@ public final class Z9VerhaalRegistry {
         }));
         Z9Npcs.init();
         Z9Haken.registreer();
+        Z9Vindbaar.registreer();   // 1.11.6 Vindbaar
         Z9Keuze.registreer();
         Z9Verhaal.registreerActies();
         Z9Reizen.registreer();

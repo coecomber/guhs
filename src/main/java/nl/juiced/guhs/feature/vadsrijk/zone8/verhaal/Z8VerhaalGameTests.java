@@ -531,11 +531,11 @@ public class Z8VerhaalGameTests {
             case MELD -> meld(helper, p, d, x);
             case GEHEIM -> {
                 String soort = d.doel().substring(7);
-                (soort.equals(Z8Haken.BRIEVEN) ? Z8VerhaalPlekken.BRIEF : Z8VerhaalPlekken.VONDST.get(soort)).values().forEach(b -> op(helper, p, b));
+                pak(helper, p, d.doel(), soort.equals(Z8Haken.BRIEVEN) ? Z8VerhaalPlekken.BRIEF : Z8VerhaalPlekken.VONDST.get(soort));
             }
             case VERZAMEL -> {
                 if (d.doel().endsWith("_haver")) {
-                    Z8VerhaalPlekken.VONDST.get("z8_haver").values().forEach(b -> op(helper, p, b));
+                    pak(helper, p, d.doel(), Z8VerhaalPlekken.VONDST.get("z8_haver"));
                 } else {
                     Questlog.geef(p, new ItemStack(Questlog.item(d.doel()), d.n()));   // (a drop, gathering, the sewing table)
                 }
@@ -624,6 +624,21 @@ public class Z8VerhaalGameTests {
     }
 
     /** Stands the player at b for one check of the zone-8 hooks (and the outposts' ticker), then back. */
+    /** 1.11.6: a find is clicked (Vondsten.pak, next to it); what is still found by walking (sailing past, secrets) the old way. */
+    private static void pak(GameTestHelper helper, ServerPlayer p, String doel, Map<String, BlockPos> plekken) {
+        Vec3 was = p.position();
+        for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
+            p.setPos(Vec3.atBottomCenterOf(e.getValue()));
+            nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes.vergeet(p);   // (no click during a scene: the robot does it all in one tick)
+            if (!nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, doel, e.getKey())) {
+                op(helper, p, e.getValue());
+            }
+            Z8Verhaal.spoel(p);
+            Praat.vergeet(p);
+        }
+        p.setPos(was.x, was.y, was.z);
+    }
+
     private static void op(GameTestHelper helper, ServerPlayer p, BlockPos b) {
         Vec3 was = p.position();
         Praat.vergeet(p);

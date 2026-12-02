@@ -861,6 +861,9 @@ public final class Z8Haken {
         zoek(p, sl, Z8VerhaalPlekken.KNUFFEL, KNUFFELS, ParticleTypes.HEART);
         zoek(p, sl, Z8VerhaalPlekken.SCHAT, SCHATTEN, ParticleTypes.WAX_ON);
         for (Map.Entry<String, BlockPos> e : Z8VerhaalPlekken.BRIEF.entrySet()) {
+            if (Z8Vondsten.BRIEVEN.contains(e.getKey()) && actief(p, Z8Vondsten.BRIEF_QUEST)) {
+                continue;   // 1.11.6: while z8_s07 runs these are objects you click (Z8Vondsten); else they stay a secret
+            }
             if (Z8Verhaal.briefOpen(p, e.getKey()) && !Questlog.map(p, BRIEVEN).getBooleanOr(e.getKey(), false)) {
                 glinster(p, sl, e.getValue(), new DustParticleOptions(0x8A8A9A, 1.2f));
                 if (!Praat.bezig(p) && NpcHaken.bij(p, e.getValue(), 3, Z8VerhaalPlekken.VIND_HOOGTE)) {
@@ -876,7 +879,9 @@ public final class Z8Haken {
                 if (e.getKey().equals("z8_haver") && Questlog.map(p, "z8_haver").size() >= e.getValue().size() && wil(p, "guhs:vr_z8_npc_haver")) {
                     Questlog.data(p).remove("z8_haver");   // (lost on the way: it grows back)
                 }
-                zoek(p, sl, e.getValue(), e.getKey(), kleur(e.getKey()));
+                if (!Z8Vondsten.klik(e.getKey())) {   // 1.11.6: objects you click (Z8Vondsten)
+                    zoek(p, sl, e.getValue(), e.getKey(), kleur(e.getKey()));
+                }
             }
         }
     }
