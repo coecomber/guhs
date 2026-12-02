@@ -409,7 +409,8 @@ public final class Vondsten {
 
     /** The client clicked an object. True when it was picked up. */
     public static boolean pak(ServerPlayer p, String doel, String id) {
-        if (!(p.level() instanceof ServerLevel sl) || p.isSpectator() || RijkScenes.bezig(p)) {
+        // (no RijkScenes.bezig check: that is also true while a title card is shown, e.g. on entering an area, and a click would silently fail)
+        if (!(p.level() instanceof ServerLevel sl) || p.isSpectator()) {
             return false;
         }
         Soort s = SOORTEN.get(doel);

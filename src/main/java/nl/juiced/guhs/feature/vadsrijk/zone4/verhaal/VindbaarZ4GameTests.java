@@ -113,9 +113,16 @@ public class VindbaarZ4GameTests {
                 Map<String, BlockPos> alle = Vondsten.mist(p, d);
                 helper.assertTrue(alle.size() == d.n(), q.id() + ": " + alle.size() + " spots for " + d.n());
                 for (int n = 0; n < d.n(); n++) {
-                    Map<String, BlockPos> mist = Vondsten.mist(p, d);
-                    BlockPos b = QuestStap.van(p, q).doel();
-                    helper.assertTrue(b != null && mist.containsValue(b), q.id() + " " + d.doel() + ": the tracker points at a missing spot: " + b);
+                    // (objectives that may be done in any order (Vondsten.groep): the tracker may take another open one that is nearer)
+                    java.util.Set<BlockPos> open = new java.util.HashSet<>();
+                    for (int j = 0; j < q.doelen().size(); j++) {
+                        if (!Questlog.doelKlaar(p, q, j)) {
+                            open.addAll(Vondsten.mist(p, q.doelen().get(j)).values());
+                        }
+                    }
+                    BlockPos b = Vondsten.mist(p, d).values().stream().min(java.util.Comparator.comparingDouble(x -> x.distToCenterSqr(p.position()))).orElse(null);
+                    BlockPos t = QuestStap.van(p, q).doel();
+                    helper.assertTrue(t != null && open.contains(t), q.id() + " " + d.doel() + ": the tracker points at a missing spot: " + t);
                     p.setPos(b.getX() + 1.5, b.getY(), b.getZ() + 0.5);
                     if (VondstLook.van(d.doel()).vanzelf()) {
                         Z4Haken.stap(p, helper.getLevel(), 100000L);

@@ -67,7 +67,7 @@ public final class Z6VerhaalRegistry {
                 "badeendje", "dadels", "zoutkreeftje", "tablet", "ring"}) {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_z6_npc_" + id, () -> new Item.Properties().stacksTo(16)));
         }
-        for (String id : new String[] {"cocon", "kwastje", "badeendje", "dadels", "honingpot", "meelzak", "brievenbus", "zoutkreeftje", "tablet"}) {
+        for (String id : new String[] {"cocon", "kwastje", "badeendje", "dadels", "honingpot", "meelzak", "brievenbus", "zoutkreeft", "tablet"}) {
             ITEMS.registerSimpleItem("vr_z6_vondst_" + id);   // 1.11.6: only what a quest find looks like (tools/vadsrijk/zone6/vondst6.py); nobody gets one
         }
     }
