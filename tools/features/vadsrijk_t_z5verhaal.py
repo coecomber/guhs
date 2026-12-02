@@ -24,14 +24,14 @@ Z = "vadsrijk.z5verhaal."       # (zone-5 own texts)
 JAVA = os.path.join("src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone5", "verhaal")
 
 _LAAN = "op de Zachtmoedlaan, de brede laan van het paleis naar de kathedraal, midden in Hoogvads"
-_SOEP = "in de Grote Soepkeuken, het vakwerkhuis met de dakruiter en de stoom, aan de zuidkant van de markt van Hoogvads"
-_HAVEN = "op de Luchthaven aan de noordflank van Hoogvads, het station met het glazen dak en de drie pieren"
-_ACAD = "in de Academie van de Wolkwacht, de witte vesting met het oefenplein aan de zuidkant van Hoogvads"
-_UNI = "in de universiteit aan de noordkant van Hoogvads (de binnenhof met de kloostergang)"
+_SOEP = "in de Grote Soepkeuken, het vakwerkhuis met de dakruiter en de stoom, aan de noordkant van de markt van Hoogvads"
+_HAVEN = "op de Luchthaven aan de zuidflank van Hoogvads, het station met het glazen dak en de drie pieren"
+_ACAD = "in de Academie van de Wolkwacht, de witte vesting met het oefenplein aan de noordkant van Hoogvads"
+_UNI = "in de universiteit aan de zuidkant van Hoogvads (de binnenhof met de kloostergang)"
 _RAAD = "in de Raadszaal, de witte zuilentempel boven aan de grote trap op de paleisheuvel (oostkant van Hoogvads)"
 _TROON = "in de troonzaal van het paleis, helemaal achterin op de paleisheuvel aan de oostkant van Hoogvads"
 _MARKT = "op de markt van Hoogvads, rond de fontein van de koningin midden op de Zachtmoedlaan"
-_GILDE = "in het Ambachtsgilde, de werkplaatsen naast de universiteit aan de noordkant van Hoogvads"
+_GILDE = "in het Ambachtsgilde, de werkplaatsen naast de universiteit aan de zuidkant van Hoogvads"
 
 # ---------------------------------------------------------------------------------------------------------------------------
 # NPCs: name, 3 idle lines, WHERE (a full phrase for the tracker). Spots + clothes: Z5Npcs.java / Z5VerhaalPlekken.java.
@@ -52,48 +52,48 @@ NPCS = {
         "Welkom op de Luchthaven van Hoogvads! Drie pieren, honderd luchtschepen per dag, en één heel strenge duif.",
         "Ik weet precies wie er aankomt en wie er vertrekt. Het staat allemaal in mijn logboek. Nou ja, bijna allemaal.",
         "Wil je reizen? Ik heb de reiskaart. Kies maar waarheen."],
-        "aan de balie van de Luchthaven, het station met het glazen dak aan de noordflank van Hoogvads"),
+        "aan de balie van de Luchthaven, het station met het glazen dak aan de zuidflank van Hoogvads"),
     "z5_veerkracht": ("Kapitein Veerkracht", [
         "De Wolkwacht beschermt Hoogvads. Met schild, met pluim en met heel goede manieren.",
         "Op het oefenplein marcheren we elke ochtend. Links, rechts, links, knuffel. Dat is de laatste stap.",
         "Een ridder van de Orde in mijn Academie? Wat een eer. Zeg maar Veer."],
-        "op het oefenplein van de Academie van de Wolkwacht, de witte vesting aan de zuidkant van Hoogvads"),
+        "op het oefenplein van de Academie van de Wolkwacht, de witte vesting aan de noordkant van Hoogvads"),
     "z5_plukje": ("Kadet Plukje", [
         "Ik ben de jongste kadet van de Wolkwacht. Mijn helm is nog te groot. Hij zakt steeds over mijn ogen.",
         "Mijn familie woont nog in het oosten. Ik mis ze heel erg.",
         "Ik oefen elke dag mijn salueren. Kijk. Au. Mijn helm."],
-        "bij de kazerne van de Academie van de Wolkwacht, aan de zuidkant van Hoogvads"),
+        "bij de kazerne van de Academie van de Wolkwacht, aan de noordkant van Hoogvads"),
     "z5_professor": ("Professor Brilsma", [
         "De universiteit van Hoogvads is de oudste van de wereld. Het oudste boek is zo oud dat het niest als je het opent.",
         "Ik bestudeer Moeder Wolkwal. Haar adem, haar hartslag, haar dromen. Vooral haar dromen.",
         "Wist je dat een wolkwal slaapt met één oog open? Ik ook. Tijdens vergaderingen."],
-        "in de bibliotheek-rotonde van de universiteit aan de noordkant van Hoogvads"),
+        "in de bibliotheek-rotonde van de universiteit aan de zuidkant van Hoogvads"),
     "z5_kok": ("Kok Pollepel", [
         "Soep! Warme soep! Voor iedereen die mager uit het oosten komt. Een kom vol vads, met een beetje peterselie.",
         "Mijn ketel is zo groot dat ik er een trapje voor nodig heb. En een lange pollepel. Vandaar mijn naam.",
         "Wie mager binnenkomt, gaat vol weg. Dat is de regel van de Grote Soepkeuken."],
-        "bij de reuzenketel in de Grote Soepkeuken, aan de zuidkant van de markt van Hoogvads"),
+        "bij de reuzenketel in de Grote Soepkeuken, aan de noordkant van de markt van Hoogvads"),
     "z5_mientje": ("Mager Mientje", [
         "Ik kom uit het oosten. Daar is alles grauw. Hier is alles roze. Ik moet nog wennen aan al die kleur.",
         "Deze soep is het lekkerste wat ik ooit gegeten heb. Ik eet hem heel langzaam. Zodat hij langer duurt.",
         "'s Nachts kan ik niet zo goed slapen. Dan kijk ik naar de sterren. En naar wie er rondsluipt."],
-        "aan de lange tafel in de Grote Soepkeuken, aan de zuidkant van de markt van Hoogvads"),
+        "aan de lange tafel in de Grote Soepkeuken, aan de noordkant van de markt van Hoogvads"),
     # --- the Hoge Raad: the four suspects ----------------------------------------------------------------------------------------
     "z5_gouddraad": ("Raadsheer Gouddraad", [
         "Ik ben de penningmeester van de Hoge Raad. Ik tel alles. Munten, knopen, sterren. Gisteren telde ik mijn tenen. Tien!",
         "De bank van Hoogvads heeft de dikste kluis van de wereld. Er zit vooral snoep in.",
         "Ik vlieg vaak weg. Maar dat is privé. Heel privé. Hmpf."],
-        "aan de balie van de bank, aan de noordkant van de markt van Hoogvads"),
+        "aan de balie van de bank, het huis ten zuiden van de Ordekathedraal"),
     "z5_inktvlek": ("Raadsvrouwe Inktvlek", [
         "Ik ben de archivaris. Ik bewaar alle oude boeken van de Orde. Ssst. Boeken slapen.",
         "Thee en boeken gaan niet samen. Dat weet iedereen. Ook ik. Nu wel.",
         "De oudste boeken liggen in de Raadszaal. De sleutel heb ik. En de Kanselarij heeft de reserve."],
-        "in het archief van de universiteit, aan de noordkant van Hoogvads"),
+        "in het archief van de universiteit, aan de zuidkant van Hoogvads"),
     "z5_donsveer": ("Generaal Donsveer", [
         "Ik ben de bevelhebber van de Wolkwacht. Ik heb geen tijd voor praatjes. Ik heb wel tijd voor koekjes.",
         "Hmpf. Wat moet je? Ik ben bezig. Met... bevelen. Ja. Heel belangrijke bevelen.",
         "La la laaa... Wat? Niks. Ik zong niet. Generaals zingen niet."],
-        "boven in de toren van de Academie van de Wolkwacht, aan de zuidkant van Hoogvads"),
+        "boven in de toren van de Academie van de Wolkwacht, aan de noordkant van Hoogvads"),
     "z5_zachtpels": ("Kanselier Zachtpels", [
         "Ah, de dappere ridder! Wat een eer. Een koekje? Ik heb er altijd een paar bij me. Voor vrienden.",
         "Ik ben de rechterhand van de Koningin. Haar linkerhand is ook heel aardig, maar die heeft minder te doen.",
@@ -104,12 +104,12 @@ NPCS = {
         "Ik heb mijn knuffel kwijt. Hij heet Flap. Hij heeft één oor. Het andere oor is ook kwijt.",
         "Thuis was alles grijs. Hier mag ik roze zijn. Kijk, mijn wangen worden al roze!",
         "Mama zegt dat we hier veilig zijn. Omdat de walvis zo hoog zwemt."],
-        "in de hoek van de Grote Soepkeuken, aan de zuidkant van de markt van Hoogvads"),
+        "in de hoek van de Grote Soepkeuken, aan de noordkant van de markt van Hoogvads"),
     "z5_grauwsnor": ("Opa Grauwsnor", [
         "Ik heb lopend de Bezette Landen overgestoken. Met mijn kleinkinderen op mijn rug. Allemaal tegelijk.",
         "Mijn snor was vroeger roze. Hij wordt weer roze, zeggen ze. Met genoeg soep.",
         "Ik schrijf elke dag een brief naar huis. Ik weet niet of ze aankomen. Maar schrijven helpt."],
-        "op een bank in de Grote Soepkeuken, aan de zuidkant van de markt van Hoogvads"),
+        "op een bank in de Grote Soepkeuken, aan de noordkant van de markt van Hoogvads"),
     "z5_vluchteling_1": ("Uitgevadste Grijsje", [
         "Is dit echt soep? Met smaak? Ik dacht dat soep altijd naar niks smaakte.",
         "In het oosten zeggen de posters dat delen dom is. Hier delen ze alles. Ik snap het nog niet helemaal.",
@@ -176,7 +176,7 @@ NPCS = {
         "Ik ben verdwaald. Weer. Hoogvads heeft zoveel straten. En ze lopen allemaal omhoog.",
         "Weet jij waar de Academie is? Ik moet om twaalf uur salueren.",
         "Ik ben heel dapper. Alleen niet als ik verdwaald ben."],
-        "op de westelijke pier van de Luchthaven, aan de noordflank van Hoogvads"),
+        "op de oostelijke pier van de Luchthaven, aan de zuidflank van Hoogvads"),
     # --- the Ambachtsgilde (professions capital; T-INT: the teachers open t-ambacht's workshops, HoogvadsGilde) --------------------------------------------------------------------
     "z5_gildemeester": ("Gildemeester Duimdop", [
         "Welkom in het Ambachtsgilde! Hoogvads is de hoofdstad van alle ambachten. Hier leer je de Meesterwerken.",
@@ -244,8 +244,8 @@ BURGERS = {
 for _id, (_naam, _waar, _r) in BURGERS.items():
     NPCS[_id] = (_naam, _r, _waar)
 WACHTEN = {
-    "z5_wacht_1": ("Wolkwacht Schildpluim", "aan de noordkant van de grote trap naar de paleisheuvel"),
-    "z5_wacht_2": ("Wolkwacht Veerhelm", "aan de zuidkant van de grote trap naar de paleisheuvel"),
+    "z5_wacht_1": ("Wolkwacht Schildpluim", "aan de zuidkant van de grote trap naar de paleisheuvel"),
+    "z5_wacht_2": ("Wolkwacht Veerhelm", "aan de noordkant van de grote trap naar de paleisheuvel"),
     "z5_wacht_3": ("Wolkwacht Poortdons", "bij de Grote Poort van de Ordekathedraal"),
     "z5_wacht_4": ("Wolkwacht Windpluis", "bij het kampvuur van de Luchthaven"),
     "z5_wacht_5": ("Wolkwacht Staartveer", "bij het kampvuur in het Staartpark"),
@@ -263,43 +263,43 @@ for _id, (_naam, _waar) in WACHTEN.items():
 # ---------------------------------------------------------------------------------------------------------------------------
 PLEK_POI = {
     "z5_opstijgpier": "op de Opstijgpier van Lampionhaven, de lange pier onder de kop van de walvis (zone 4)",
-    "z5_aankomst": "aan de middelste pier van de Luchthaven, aan de noordflank van Hoogvads",
+    "z5_aankomst": "aan de middelste pier van de Luchthaven, aan de zuidflank van Hoogvads",
     "z5_laan": _LAAN,
     "z5_troonzaal": _TROON,
     "z5_raadszaal": _RAAD,
     "z5_lessenaar": "bij de lessenaar met de oude boeken, midden in de Raadszaal op de paleisheuvel",
-    "z5_kastje": "bij de kastjes van de kadetten in de kazerne van de Academie van de Wolkwacht (zuidkant van Hoogvads)",
+    "z5_kastje": "bij de kastjes van de kadetten in de kazerne van de Academie van de Wolkwacht (noordkant van Hoogvads)",
     "z5_soepkeuken": _SOEP,
-    "z5_logboek": "bij het grote logboek op de balie van de Luchthaven, aan de noordflank van Hoogvads",
+    "z5_logboek": "bij het grote logboek op de balie van de Luchthaven, aan de zuidflank van Hoogvads",
     "z5_spuitgat": "bij het middelste spuitgat van Moeder Wolkwal, tussen de kathedraal en de Ooggaarde (westkant van Hoogvads)",
     "z5_wolkwaldroom": "in De Wolkwaldroom, de droomzaal diep in Moeder Wolkwal (door het middelste spuitgat naar beneden)",
-    "z5_ooggaarde_balkon": "op het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal (westpunt van Hoogvads, zuidkant)",
-    "z5_pier_oost": "aan het eind van de oostelijke pier van de Luchthaven, aan de noordflank van Hoogvads",
+    "z5_ooggaarde_balkon": "op het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal (westpunt van Hoogvads, noordkant)",
+    "z5_pier_oost": "op de oostelijke pier van de Luchthaven, aan de zuidflank van Hoogvads",
     "z5_kanselarij": "bij het bureau in de Kanselarij, de werkkamer naast de troonzaal in het paleis",
-    "z5_sterrenwacht": "boven in de sterrenwacht, de toren op de hoek van de universiteit (noordoostkant van Hoogvads): de wenteltrap helemaal op, tot in de koepelkamer",
-    "z5_spuitgat_noord": "bij het noordelijke spuitgat van Moeder Wolkwal, tussen de kathedraal en de Ooggaarde",
-    "z5_spuitgat_zuid": "bij het zuidelijke spuitgat van Moeder Wolkwal, tussen de kathedraal en de Ooggaarde",
-    "z5_parcours_1": "bij de eerste paal van het Wolkenparcours, in de noordwesthoek van het oefenplein van de Academie",
-    "z5_parcours_2": "bij de tweede paal van het Wolkenparcours, in de noordoosthoek van het oefenplein van de Academie",
-    "z5_parcours_3": "bij de derde paal van het Wolkenparcours, in de zuidoosthoek van het oefenplein van de Academie",
-    "z5_parcours_4": "bij de vierde paal van het Wolkenparcours, in de zuidwesthoek van het oefenplein van de Academie",
-    "z5_academie": "op het oefenplein van de Academie van de Wolkwacht, aan de zuidkant van Hoogvads",
-    "z5_bloesemboom_1": "bij de eerste bloesemboom in het Staartpark, zuidwest van de vijver",
-    "z5_bloesemboom_2": "bij de tweede bloesemboom in het Staartpark, zuidoost van de vijver",
-    "z5_bloesemboom_3": "bij de derde bloesemboom in het Staartpark, noordoost van de vijver",
-    "z5_bloesemboom_4": "bij de vierde bloesemboom in het Staartpark, noordwest van de vijver",
-    "z5_flap": "achter het beeld van de Eerste Knuffel, in de apsis helemaal achterin de Ordekathedraal",
-    "z5_roosvenster_noord": "onder het noordelijke roosvenster in het transept van de Ordekathedraal",
-    "z5_roosvenster_zuid": "onder het zuidelijke roosvenster in het transept van de Ordekathedraal",
-    "z5_eerste_knuffel": "bij het gouden beeld van de Eerste Knuffel, achterin de Ordekathedraal",
+    "z5_sterrenwacht": "boven in de sterrenwacht, de toren op de hoek van de universiteit (zuidkant van Hoogvads): de wenteltrap helemaal op, tot in de koepelkamer",
+    "z5_spuitgat_noord": "bij het zuidelijke spuitgat van Moeder Wolkwal, tussen de kathedraal en de Ooggaarde",
+    "z5_spuitgat_zuid": "bij het noordelijke spuitgat van Moeder Wolkwal, tussen de kathedraal en de Ooggaarde",
+    "z5_parcours_1": "bij de eerste paal van het Wolkenparcours, in de zuidwesthoek van het oefenplein van de Academie",
+    "z5_parcours_2": "bij de tweede paal van het Wolkenparcours, in de zuidoosthoek van het oefenplein van de Academie",
+    "z5_parcours_3": "bij de derde paal van het Wolkenparcours, in de noordoosthoek van het oefenplein van de Academie",
+    "z5_parcours_4": "bij de vierde paal van het Wolkenparcours, in de noordwesthoek van het oefenplein van de Academie",
+    "z5_academie": "op het oefenplein van de Academie van de Wolkwacht, aan de noordkant van Hoogvads",
+    "z5_bloesemboom_1": "bij de eerste bloesemboom in het Staartpark, noordwest van de vijver",
+    "z5_bloesemboom_2": "bij de tweede bloesemboom in het Staartpark, noordoost van de vijver",
+    "z5_bloesemboom_3": "bij de derde bloesemboom in het Staartpark, zuidoost van de vijver",
+    "z5_bloesemboom_4": "bij de vierde bloesemboom in het Staartpark, zuidwest van de vijver",
+    "z5_flap": "bij het grote gouden beeld van de Eerste Knuffel, achter het altaar, helemaal achterin de Ordekathedraal",
+    "z5_roosvenster_noord": "onder het zuidelijke roosvenster in het transept van de Ordekathedraal",
+    "z5_roosvenster_zuid": "onder het noordelijke roosvenster in het transept van de Ordekathedraal",
+    "z5_eerste_knuffel": "bij het altaar van de Eerste Knuffel, achterin de Ordekathedraal",
     "z5_uitkijk_oog": "op het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal",
-    "z5_uitkijk_geveltoren": "bovenin de zuidelijke geveltoren van de Ordekathedraal (de wenteltrap op)",
+    "z5_uitkijk_geveltoren": "bovenin de noordelijke geveltoren van de Ordekathedraal (de wenteltrap op)",
     "z5_uitkijk_staartvin": "bovenop de staartvin van Moeder Wolkwal, achter het Staartpark",
     "z5_uitkijk_sterrenwacht": "op het dak van de sterrenwacht van de universiteit",
 }
 PLEK_GEBIED = {
     "z5_hoogvads": "in Hoogvads, de stad op de rug van Moeder Wolkwal",
-    "z5_luchthaven": "op de Luchthaven aan de noordflank van Hoogvads",
+    "z5_luchthaven": "op de Luchthaven aan de zuidflank van Hoogvads",
     "z5_staartpark": "in het Staartpark, op de staart van Moeder Wolkwal (oostkant van Hoogvads)",
     "z5_ooggaarde": "in de Ooggaarde, de tuin boven het oog van Moeder Wolkwal (westkant van Hoogvads)",
     "z5_wolkwaldroom": "in De Wolkwaldroom, diep in Moeder Wolkwal (door het middelste spuitgat)",
@@ -337,6 +337,82 @@ QUEST_ITEMS = {
     "brieven": ("Brieven van Opa Grauwsnor", "minecraft:item/paper"),
     "flap": ("Knuffelkonijn Flap (één oor)", "minecraft:item/rabbit_foot"),
     "kaasje": ("Stukje rijpe kaas (voor een kaastest)", "minecraft:item/cookie"),
+    # 1.11.6 "Vindbaar": only seen as quest objects (data/guhs/vadsrijk/vondsten/z5.json), nobody gets them
+    "wolkbesstruik": ("Wolkbesstruikje", ""),
+    "parcourspaal": ("Paal van het Wolkenparcours", ""),
+}
+# 1.11.6: small 3D models of the quest objects (also the items you get): id -> [(from, to, vanilla block texture), ...]
+MODELLEN = {
+    "wolkbesstruik": [((4, 0, 4), (12, 5, 12), "azalea_leaves"), ((2, 3, 5), (14, 9, 11), "cherry_leaves"), ((5, 3, 2), (11, 9, 14), "cherry_leaves"),
+                      ((5, 8, 5), (11, 12, 11), "cherry_leaves"), ((1, 5, 7), (3, 7, 9), "magenta_wool"), ((13, 4, 8), (15, 6, 10), "magenta_wool"),
+                      ((7, 6, 13), (9, 8, 15), "magenta_wool"), ((8, 5, 1), (10, 7, 3), "magenta_wool"), ((7, 12, 8), (9, 14, 10), "magenta_wool"),
+                      ((4, 9, 11), (6, 11, 13), "magenta_wool"), ((10, 9, 3), (12, 11, 5), "magenta_wool")],
+    "wolbol": [((3, 2, 2), (13, 12, 14), "pink_wool"), ((2, 2, 3), (14, 12, 13), "pink_wool"), ((3, 1, 3), (13, 13, 13), "pink_wool"),
+               ((4, 0, 4), (12, 14, 12), "pink_wool"), ((1, 4, 5), (15, 6, 11), "magenta_wool"), ((5, 8, 1), (11, 10, 15), "magenta_wool"),
+               ((12, 0, 12), (16, 1, 16), "magenta_wool")],
+    "flap": [((5, 0, 5), (11, 6, 11), "light_gray_wool"), ((6, 1, 4), (10, 5, 5), "white_wool"), ((5, 6, 4), (11, 11, 10), "light_gray_wool"),
+             ((7, 7, 3), (9, 8, 4), "pink_wool"), ((6, 9, 3.6), (7, 10, 4), "black_wool"), ((9, 9, 3.6), (10, 10, 4), "black_wool"),
+             ((5, 11, 6), (7, 16, 8), "light_gray_wool"), ((5.5, 11.5, 5.8), (6.5, 15.5, 6), "pink_wool"), ((4, 0, 2), (6, 2, 6), "light_gray_wool"),
+             ((10, 0, 2), (12, 2, 6), "light_gray_wool"), ((7, 2, 11), (9, 4, 12.5), "white_wool")],
+    "parcourspaal": [((7, 0, 7), (9, 4, 9), "white_concrete"), ((7, 4, 7), (9, 8, 9), "pink_concrete"), ((7, 8, 7), (9, 12, 9), "white_concrete"),
+                     ((7, 12, 7), (9, 15, 9), "pink_concrete"), ((6.5, 15, 6.5), (9.5, 16, 9.5), "gold_block"), ((9, 10, 7.8), (15, 14, 8.2), "pink_wool"),
+                     ((6, 0, 6), (10, 1, 10), "quartz_block_bottom")],
+}
+
+# 1.11.6 "Vindbaar": the tips ("Rechtsklik: <tip>") and the names of the spots, objective -> tip / {spot id: place}. Looks: vondsten/z5.json
+VONDST_TIP = {
+    "teller:z5_bessen": "wolkbessen plukken",
+    "teller:z5_bollen": "bolletje wol oprapen",
+    "z5_soep:kom": "een kom soep geven",
+    "poi:z5_lessenaar": "de lessenaar onderzoeken",
+    "poi:z5_kastje": "de kist doorzoeken",
+    "poi:z5_logboek": "het nachtlogboek lezen",
+    "poi:z5_flap": "Flap meenemen",
+    "z5:oog_gemeten": "het Oog meten",
+    "z5:inspecteur": "Inspecteur Snuffelaar aanspreken",
+    "z5_beschuldigd:juist": "het bewijsbord bekijken",
+    "z5_verhoor:inktvlek": "Inktvlek verhoren",
+    "z5_verhoor:plukje": "Kadet Plukje verhoren",
+    "z5_verhoor:donsveer": "Donsveer verhoren",
+    "z5_verhoor:zachtpels": "Zachtpels verhoren",
+    "z5_verhoor:kok": "Kok Pollepel verhoren",
+    "z5_verhoor:mientje": "Mager Mientje verhoren",
+    "z5_verhoor:gouddraad": "Gouddraad verhoren",
+    "poi:z5_laan": "de Zachtmoedlaan",
+    "poi:z5_kanselarij": "het bureau doorzoeken",
+    "poi:z5_spuitgat": "het middelste spuitgat",
+    "poi:z5_spuitgat_noord": "luisteren naar het spuitgat",
+    "poi:z5_spuitgat_zuid": "luisteren naar het spuitgat",
+    "poi:z5_ooggaarde_balkon": "het balkon boven het oog",
+    "poi:z5_pier_oost": "naar het oosten kijken",
+    "poi:z5_sterrenwacht": "de koepelkamer van de sterrenwacht",
+    **{f"poi:z5_parcours_{i}": "de paal aantikken" for i in range(1, 5)},
+    **{f"poi:z5_bloesemboom_{i}": "de boom water geven" for i in range(1, 5)},
+    "poi:z5_roosvenster_noord": "in het gekleurde licht staan",
+    "poi:z5_roosvenster_zuid": "in het gekleurde licht staan",
+    "poi:z5_eerste_knuffel": "het altaar van de Eerste Knuffel",
+}
+VONDST_PLEK = {
+    "teller:z5_bessen": {"bes_1": "Staartpark (noordwest)", "bes_2": "Staartpark (noordoost)", "bes_3": "Staartpark (bij de staartvin)",
+                         "bes_4": "Staartpark (zuidoost)", "bes_5": "Staartpark (zuidwest)", "bes_6": "Ooggaarde (west)",
+                         "bes_7": "Ooggaarde (noord)", "bes_8": "Ooggaarde (oost)"},
+    "teller:z5_bollen": {"bol_1": "fontein op de markt", "bol_2": "paleishof", "bol_3": "binnenhof van de universiteit"},
+    "z5_soep:kom": {"z5_vluchteling_1": "Uitgevadste Grijsje", "z5_vluchteling_2": "Uitgevadste Stofje",
+                    "z5_vluchteling_3": NPCS["z5_vluchteling_3"][0], "z5_vluchteling_4": NPCS["z5_vluchteling_4"][0]},
+    "poi:z5_lessenaar": {"plek": "de lessenaar midden in de Raadszaal, op de paleisheuvel"},
+    "poi:z5_kastje": {"plek": "de kisten in de kazerne van de Academie (noordkant)"},
+    "poi:z5_logboek": {"plek": "de balie van de Luchthaven (zuidflank)"},
+    "poi:z5_flap": {"plek": "het gouden beeld achter het altaar van de Ordekathedraal (westkant)"},
+    "z5:oog_gemeten": {"plek": "de telescoop in de koepelkamer, boven in de sterrenwacht"},
+    "z5:inspecteur": {"plek": "de zijkamer van de Raadszaal, op de paleisheuvel"},
+    "z5_beschuldigd:juist": {"plek": "de zijkamer van de Raadszaal, op de paleisheuvel"},
+    "z5_verhoor:inktvlek": {"plek": "het archief van de universiteit (zuidkant)"},
+    "z5_verhoor:plukje": {"plek": "de kazerne van de Academie (noordkant)"},
+    "z5_verhoor:donsveer": {"plek": "boven in de toren van de Academie (noordkant)"},
+    "z5_verhoor:zachtpels": {"plek": "de Kanselarij, naast de troonzaal"},
+    "z5_verhoor:kok": {"plek": "de reuzenketel in de Grote Soepkeuken (markt)"},
+    "z5_verhoor:mientje": {"plek": "de lange tafel in de Grote Soepkeuken (markt)"},
+    "z5_verhoor:gouddraad": {"plek": "de bank, ten zuiden van de Ordekathedraal"},
 }
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -495,15 +571,15 @@ VORIGE = "z4_hq07_opstijgpier"   # (T-INT: zone 4's last main quest, t-z4verhaal
 Q(HQ[0], "hoofd", "z5_havenmeester", "De Zwevende Stad",
   "Moeder Wolkwal is laag over de zee gezakt. Vanaf de Opstijgpier van Lampionhaven vaart het eerste luchtschip omhoog: naar "
   "Hoogvads, de hoofdstad van alle guhs, op de rug van de walvis. Koningin Zachtmoed wacht op je.",
-  [D("meld", "z5:aangekomen", 1, "Vlieg vanaf de Opstijgpier van Lampionhaven met het eerste luchtschip omhoog naar Hoogvads",
+  [D("meld", "z5:aangekomen", 1, "Ga naar het eind van de Opstijgpier van Lampionhaven en stap in het luchtschip naar Hoogvads (klik op het schip)",
      plek="poi:z5_opstijgpier"),
-   D("praat", "z5_havenmeester", 1, "Meld je bij Havenmeester Windvaan aan de balie van de Luchthaven (noordflank van Hoogvads)",
+   D("praat", "z5_havenmeester", 1, "Meld je bij Havenmeester Windvaan aan de balie van de Luchthaven (zuidflank van Hoogvads)",
      plek="npc:z5_havenmeester"),
-   D("gebied", "poi:z5_laan", 1, "Loop van de Luchthaven naar het zuiden, naar de Zachtmoedlaan midden in de stad", plek="poi:z5_laan"),
+   D("gebied", "poi:z5_laan", 1, "Loop van de Luchthaven naar het noorden, naar de Zachtmoedlaan midden in de stad", plek="poi:z5_laan"),
    D("praat", "z5_koningin", 1, "Ga naar Koningin Zachtmoed in de troonzaal: volg de laan naar het oosten, de grote trap op de "
      "paleisheuvel op en het paleis in", plek="npc:z5_koningin")],
   [("npc", "Welkom op de Luchthaven van Hoogvads! Eerste keer? Dat zie ik aan je mond. Die staat open."),
-   ("npc", "De Koningin verwacht je. Loop naar het zuiden, de Zachtmoedlaan op, en dan naar het oosten tot de grote trap. Het paleis staat bovenop.")],
+   ("npc", "De Koningin verwacht je. Loop naar het noorden, de Zachtmoedlaan op, en dan naar het oosten tot de grote trap. Het paleis staat bovenop.")],
   "Naar Koningin Zachtmoed, in de troonzaal op de paleisheuvel.",
   [("npc", "Daar ben je. Kom eens hier. Nee, dichterbij. Zo. Een knuffel van een koningin, dat krijg je niet elke dag."),
    ("npc", "Vahoegnir zei dat je zou komen. Hij landde vorige week op het dak. De dakpannen zijn nog roze."),
@@ -518,12 +594,12 @@ Q(HQ[1], "hoofd", "z5_koningin", "Verraad in de stad",
   "iemand van de Wolkwacht liet de achterdeur open. Inspecteur Snuffelaar helpt je speuren.",
   [D("meld", "z5:inspecteur", 1, "Meld je bij Inspecteur Snuffelaar in de zijkamer van de Raadszaal, naast het paleis op de paleisheuvel",
      plek="npc:z5_inspecteur"),
-   D("gebied", "poi:z5_lessenaar", 1, "Onderzoek de lessenaar met de oude boeken, midden in de Raadszaal", plek="poi:z5_lessenaar"),
-   D("meld", "z5_verhoor:inktvlek", 1, "Verhoor Raadsvrouwe Inktvlek, de archivaris, in het archief van de universiteit (noordkant van Hoogvads)",
+   D("gebied", "poi:z5_lessenaar", 1, "Rechtsklik op de lessenaar met het oude boek, midden in de Raadszaal", plek="poi:z5_lessenaar"),
+   D("meld", "z5_verhoor:inktvlek", 1, "Verhoor Raadsvrouwe Inktvlek, de archivaris, in het archief van de universiteit (zuidkant van Hoogvads)",
      plek="npc:z5_inktvlek"),
-   D("praat", "z5_veerkracht", 1, "Praat met Kapitein Veerkracht op het oefenplein van de Academie van de Wolkwacht (zuidkant van Hoogvads)",
+   D("praat", "z5_veerkracht", 1, "Praat met Kapitein Veerkracht op het oefenplein van de Academie van de Wolkwacht (noordkant van Hoogvads)",
      plek="npc:z5_veerkracht"),
-   D("gebied", "poi:z5_kastje", 1, "Doorzoek de kastjes van de kadetten in de kazerne van de Academie", plek="poi:z5_kastje"),
+   D("gebied", "poi:z5_kastje", 1, "Doorzoek de kastjes van de kadetten in de kazerne van de Academie: rechtsklik op de middelste kist", plek="poi:z5_kastje"),
    D("meld", "z5_verhoor:plukje", 1, "Verhoor Kadet Plukje bij de kazerne van de Academie", plek="npc:z5_plukje")],
   [("npc", "Vannacht is de gescheurde bladzijde gestolen. Uit de Raadszaal. Achter slot en grendel."),
    ("npc", "Op die bladzijde staat het oudste verhaal van de Orde. En op de achterkant... iets wat niemand mag zingen."),
@@ -557,7 +633,7 @@ Q(HQ[2], "hoofd", "z5_inspecteur", "Het bewijsbord",
      plek="npc:z5_zachtpels"),
    D("meld", "z5_beschuldigd:juist", 1, "Wijs de verrader aan op het bewijsbord: bij Inspecteur Snuffelaar in de zijkamer van de Raadszaal "
      "(of rechtsklik je Speurdersboekje)", plek="npc:z5_inspecteur"),
-   D("meld", "z5:ontmaskerd", 1, "Ontmasker de verrader in de Raadszaal", plek="poi:z5_raadszaal")],
+   D("meld", "z5:ontmaskerd", 1, "Ontmasker de verrader in de Raadszaal (gaat vanzelf na een goede beschuldiging)", plek="poi:z5_raadszaal")],
   [("npc", "Twee verhoren nog. Generaal Donsveer in zijn toren. En Kanselier Zachtpels in de Kanselarij."),
    ("npc", "Tip van een oude speurder: neem dat stukje rijpe kaas mee dat de Koningin je gaf. Een kaastest. Je weet maar nooit."),
    ("npc", "Daarna leggen we alles op het bewijsbord. Wie heeft grijze haartjes, pootjes met kussentjes en een zwak voor kaas? Ik roep de Raad vast bij elkaar.")],
@@ -591,12 +667,12 @@ Q(HQ[3], "hoofd", "z5_inspecteur", "De Wolkwaldroom",
 Q(HQ[4], "hoofd", "z5_koningin", "Het slaaplied van Moeder Wolkwal",   # U-Z6VERHAAL: hq10 was "De Stormrand" (zone 6 is Het Zijdeland)
   "Het slaaplied staat op de achterkant van de bladzijde. Zing het de goede kant op, bij het oog van Moeder Wolkwal, en ze wordt "
   "helemaal wakker. Daarna: de post van Zilverstaart, en de sterren die in het oosten uitgaan.",
-  [D("gebied", "poi:z5_ooggaarde_balkon", 1, "Ga naar het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal (westpunt, zuidkant)",
+  [D("gebied", "poi:z5_ooggaarde_balkon", 1, "Ga naar het balkon van de Ooggaarde, boven het oog van Moeder Wolkwal (westpunt, noordkant)",
      plek="poi:z5_ooggaarde_balkon"),
-   D("meld", "z5:wolkwal_wakker", 1, "Zing het slaaplied voor Moeder Wolkwal, op het balkon van de Ooggaarde", plek="poi:z5_ooggaarde_balkon"),
-   D("gebied", "poi:z5_kanselarij", 1, "Doorzoek het bureau van Zilverstaart in de Kanselarij, naast de troonzaal", plek="poi:z5_kanselarij"),
-   D("gebied", "poi:z5_pier_oost", 1, "Kijk naar het oosten vanaf het eind van de oostelijke pier van de Luchthaven", plek="poi:z5_pier_oost"),
-   D("meld", "z5:cliffhanger", 1, "Kijk goed naar de sterren in het oosten", plek="poi:z5_pier_oost"),
+   D("meld", "z5:wolkwal_wakker", 1, "Zing het slaaplied voor Moeder Wolkwal: blijf op het balkon van de Ooggaarde staan", plek="poi:z5_ooggaarde_balkon"),
+   D("gebied", "poi:z5_kanselarij", 1, "Doorzoek het bureau van Zilverstaart in de Kanselarij, naast de troonzaal (ga er vlak bij staan)", plek="poi:z5_kanselarij"),
+   D("gebied", "poi:z5_pier_oost", 1, "Loop de oostelijke pier van de Luchthaven op en kijk naar het oosten", plek="poi:z5_pier_oost"),
+   D("meld", "z5:cliffhanger", 1, "Kijk goed naar de sterren in het oosten (blijf op de oostelijke pier staan)", plek="poi:z5_pier_oost"),
    D("praat", "z5_havenmeester", 1, "Vraag Havenmeester Windvaan naar een luchtschip naar het oosten", plek="npc:z5_havenmeester")],
   [("npc", "Het oog van Moeder Wolkwal ligt onder de Ooggaarde, helemaal aan de westpunt. Er is een balkon."),
    ("npc", "Zing het slaaplied de goede kant op. Je mag vals zingen. Generaal Donsveer doet het ook.")],
@@ -617,8 +693,8 @@ Q(HQ[4], "hoofd", "z5_koningin", "Het slaaplied van Moeder Wolkwal",   # U-Z6VER
 Q(SOEP, "zij", "z5_inspecteur", "Soep en geruchten",
   "Extra spoor: de bevelbriefjes kwamen onder een soepkom in de Grote Soepkeuken. Daar eten de Uitgevadsten, de magere vluchtelingen uit "
   "het oosten. Wie daar 's nachts rondsluipt, wordt gezien.",
-  [D("meld", "z5_verhoor:kok", 1, "Verhoor Kok Pollepel bij de reuzenketel in de Grote Soepkeuken (zuidkant van de markt)", plek="npc:z5_kok"),
-   D("meld", "z5_soep:kom", 4, "Deel een kom soep uit aan de vier Uitgevadsten in de rij voor de ketel (klik op ze)", plek="poi:z5_soepkeuken"),
+  [D("meld", "z5_verhoor:kok", 1, "Verhoor Kok Pollepel bij de reuzenketel in de Grote Soepkeuken (noordkant van de markt)", plek="npc:z5_kok"),
+   D("meld", "z5_soep:kom", 4, "Geef alle vier de Uitgevadsten in de rij voor de ketel een kom soep: rechtsklik op elk van de vier", plek="poi:z5_soepkeuken"),
    D("meld", "z5_verhoor:mientje", 1, "Verhoor Mager Mientje aan de lange tafel in de Grote Soepkeuken", plek="npc:z5_mientje"),
    D("meld", "z5:herinnering", 1, "Luister naar het verhaal van Mager Mientje: hoe ze uit het oosten ontsnapte", plek="npc:z5_mientje")],
   [("npc", "Wil je een extra spoor? De Grote Soepkeuken. Daar komt iedereen. Kadetten, raadsleden, en de Uitgevadsten uit het oosten."),
@@ -631,13 +707,13 @@ Q(SOEP, "zij", "z5_inspecteur", "Soep en geruchten",
 
 Q(LOGBOEK, "zij", "z5_inspecteur", "Wie vertrekt er stiekem?",
   "Extra spoor: een verrader moet zijn geheimen ergens heen brengen. De Luchthaven is de enige weg van de walvis af.",
-  [D("praat", "z5_havenmeester", 1, "Praat met Havenmeester Windvaan aan de balie van de Luchthaven (noordflank van Hoogvads)",
+  [D("praat", "z5_havenmeester", 1, "Praat met Havenmeester Windvaan aan de balie van de Luchthaven (zuidflank van Hoogvads)",
      plek="npc:z5_havenmeester"),
-   D("gebied", "poi:z5_logboek", 1, "Lees het nachtlogboek op de balie van de Luchthaven", plek="poi:z5_logboek"),
-   D("meld", "z5_verhoor:gouddraad", 1, "Verhoor Raadsheer Gouddraad, de penningmeester, aan de balie van de bank op de markt",
+   D("gebied", "poi:z5_logboek", 1, "Lees het nachtlogboek: rechtsklik op de lessenaar op de balie van de Luchthaven", plek="poi:z5_logboek"),
+   D("meld", "z5_verhoor:gouddraad", 1, "Verhoor Raadsheer Gouddraad, de penningmeester, aan de balie van de bank, ten zuiden van de Ordekathedraal",
      plek="npc:z5_gouddraad")],
   [("npc", "Nog een spoor, als je zin hebt. De Luchthaven. Havenmeester Windvaan schrijft elke vlucht op. Ook die van 's nachts."),
-   ("npc", "En Raadsheer Gouddraad vliegt vaak weg. Heel vaak. Verhoor hem daarna, bij de bank op de markt.")],
+   ("npc", "En Raadsheer Gouddraad vliegt vaak weg. Heel vaak. Verhoor hem daarna, in de bank bij de kathedraal.")],
   "Havenmeester Windvaan, het nachtlogboek, en Raadsheer Gouddraad bij de bank.",
   [("npc", "Gouddraad bezoekt zijn moeder. Wat een lieve penningmeester. Die kunnen we van de lijst halen."),
    ("npc", "Maar het zegel van de Kanselarij... op een stiekeme boeking naar het oosten. Over de Wolkenzee. Waar niemand heen vliegt."),
@@ -665,7 +741,7 @@ for _k, _naam in (("knuffelridder", "Knuffelridder"), ("pluisjager", "Pluisjager
 # ===== side quests (11): city life, refugees, university research, academy trials ===========================================
 Q("z5_s01_bessen", "zij", "z5_kok", "Een kom voor iedereen",
   "De ketel van de Grote Soepkeuken raakt nooit leeg, maar de wolkbessen wel. Ze groeien in het Staartpark en de Ooggaarde.",
-  [D("geheim", "teller:z5_bessen", 8, "Pluk 8 wolkbessen in het Staartpark (oostkant) en de Ooggaarde (westkant): zoek de roze glinsters",
+  [D("geheim", "teller:z5_bessen", 8, "Pluk 8 wolkbessen: rechtsklik op de roze besstruikjes, 5 in het Staartpark (oostkant) en 3 in de Ooggaarde (westkant)",
      plek="gebied:z5_staartpark")],
   [("npc", "Wolkbessen maken de soep roze. En zoet. En een beetje zweverig."),
    ("npc", "Ze groeien in het Staartpark en in de Ooggaarde. Pluk er acht, dan krijgt iedereen een roze kom.")],
@@ -674,7 +750,7 @@ Q("z5_s01_bessen", "zij", "z5_kok", "Een kom voor iedereen",
   munten=6000, lv=56, na=[SOEP])
 Q("z5_s02_flap", "zij", "z5_pluisje", "Pluisje's knuffel",
   "Pluisje is haar knuffelkonijn Flap kwijt. Ze was in de kathedraal om naar het licht te kijken.",
-  [D("gebied", "poi:z5_flap", 1, "Zoek knuffelkonijn Flap achter het beeld van de Eerste Knuffel, achterin de Ordekathedraal", plek="poi:z5_flap"),
+  [D("gebied", "poi:z5_flap", 1, "Pak knuffelkonijn Flap (rechtsklik): hij zit bij het grote gouden beeld, achter het altaar van de Ordekathedraal", plek="poi:z5_flap"),
    D("praat", "z5_pluisje", 1, "Breng Flap terug naar Pluisje in de Grote Soepkeuken", plek="npc:z5_pluisje")],
   [("npc", "Flap is weg. Hij heeft één oor. Ik was in de grote kerk. Naar het licht kijken. Toen was hij er nog."),
    ("npc", "Wil jij hem zoeken? Hij is heel zacht. En een beetje grijs. Net als ik vroeger.")],
@@ -700,7 +776,7 @@ Q("z5_s04_oog", "zij", "z5_professor", "Het Oog meten",
   "Professor Brilsma wil weten hoe groot de tweede maan, het Oog, aan de hemel staat. Vanaf de sterrenwacht kun je hem meten.",
   [D("gebied", "poi:z5_sterrenwacht", 1, "Klim de wenteltrap op naar de koepelkamer boven in de sterrenwacht, de toren op de hoek van de universiteit",
      plek="poi:z5_sterrenwacht"),
-   D("meld", "z5:oog_gemeten", 1, "Meet het Oog door de grote telescoop in de koepelkamer van de sterrenwacht (klik op de telescoop)",
+   D("meld", "z5:oog_gemeten", 1, "Meet het Oog door de grote telescoop in de koepelkamer van de sterrenwacht (rechtsklik op de telescoop)",
      plek="poi:z5_sterrenwacht")],
   [("npc", "De tweede maan. Het Oog. Elk jaar staat hij groter aan de hemel. En grauwer. Dat bevalt me niets."),
    ("npc", "Meet hem voor me, door de telescoop in de sterrenwacht. Ik ben te oud voor die trap.")],
@@ -710,9 +786,9 @@ Q("z5_s04_oog", "zij", "z5_professor", "Het Oog meten",
   munten=6000, lv=57, na=[HQ[1]])
 Q("z5_s05_adem", "zij", "z5_professor", "De adem van Moeder Wolkwal",
   "Moeder Wolkwal ademt door drie spuitgaten. Professor Brilsma wil weten of ze nog gezond ademt.",
-  [D("gebied", "poi:z5_spuitgat_noord", 1, "Luister bij het noordelijke spuitgat, tussen de kathedraal en de Ooggaarde", plek="poi:z5_spuitgat_noord"),
-   D("gebied", "poi:z5_spuitgat", 1, "Luister bij het middelste spuitgat", plek="poi:z5_spuitgat"),
-   D("gebied", "poi:z5_spuitgat_zuid", 1, "Luister bij het zuidelijke spuitgat", plek="poi:z5_spuitgat_zuid")],
+  [D("gebied", "poi:z5_spuitgat_noord", 1, "Luister bij het zuidelijke spuitgat, tussen de kathedraal en de Ooggaarde: ga bij de winkel staan die erop gebouwd is", plek="poi:z5_spuitgat_noord"),
+   D("gebied", "poi:z5_spuitgat", 1, "Luister bij het middelste spuitgat: ga op het kruispunt tussen de kathedraal en de Ooggaarde staan", plek="poi:z5_spuitgat"),
+   D("gebied", "poi:z5_spuitgat_zuid", 1, "Luister bij het noordelijke spuitgat: ga bij het steegje tussen de huizen staan", plek="poi:z5_spuitgat_zuid")],
   [("npc", "Een walvis ademt door haar spuitgaten. Drie stuks, tussen de kathedraal en de Ooggaarde."),
    ("npc", "Ga bij elk spuitgat staan en luister. Een gezonde wolkwal zucht als een kussen dat je opschudt.")],
   "Drie spuitgaten, tussen de kathedraal en de Ooggaarde.",
@@ -720,17 +796,17 @@ Q("z5_s05_adem", "zij", "z5_professor", "De adem van Moeder Wolkwal",
   munten=7000, lv=58, na=[HQ[4]])
 Q("z5_s06_parcours", "zij", "z5_veerkracht", "Proef van de Wolkwacht: het Wolkenparcours",
   "Elke kadet van de Wolkwacht rent het Wolkenparcours: vier palen op het oefenplein. Kapitein Veerkracht wil zien of jij het kunt.",
-  [D("gebied", "poi:z5_parcours_1", 1, "Ren naar de eerste paal, noordwest op het oefenplein van de Academie", plek="poi:z5_parcours_1"),
-   D("gebied", "poi:z5_parcours_2", 1, "Ren naar de tweede paal, noordoost op het oefenplein", plek="poi:z5_parcours_2"),
-   D("gebied", "poi:z5_parcours_3", 1, "Ren naar de derde paal, zuidoost op het oefenplein", plek="poi:z5_parcours_3"),
-   D("gebied", "poi:z5_parcours_4", 1, "Ren naar de vierde paal, zuidwest op het oefenplein", plek="poi:z5_parcours_4")],
+  [D("gebied", "poi:z5_parcours_1", 1, "Ren naar de eerste paal, in de zuidwesthoek van het oefenplein van de Academie", plek="poi:z5_parcours_1"),
+   D("gebied", "poi:z5_parcours_2", 1, "Ren naar de tweede paal, in de zuidoosthoek van het oefenplein", plek="poi:z5_parcours_2"),
+   D("gebied", "poi:z5_parcours_3", 1, "Ren naar de derde paal, in de noordoosthoek van het oefenplein", plek="poi:z5_parcours_3"),
+   D("gebied", "poi:z5_parcours_4", 1, "Ren naar de vierde paal, in de noordwesthoek van het oefenplein", plek="poi:z5_parcours_4")],
   [("npc", "De eerste proef van de Wolkwacht: het Wolkenparcours. Vier palen, in volgorde. Klaar? Af!")],
   "Vier palen op het oefenplein, in volgorde.",
   [("npc", "Prachtig! Sneller dan Donsveer, en die rent alsof er een koekje aan de finish ligt.")],
   munten=6000, lv=57, na=[HQ[1]])
 Q("z5_s07_kadet", "zij", "z5_veerkracht", "Proef van de Wolkwacht: de verdwaalde kadet",
   "Kadet Dons is weer verdwaald. Hij staat op een pier van de Luchthaven. Breng hem terug naar de Academie.",
-  [D("escorte", "z5_kadet_dons", 1, "Haal Kadet Dons op van de westelijke pier van de Luchthaven en breng hem naar het oefenplein van de Academie",
+  [D("escorte", "z5_kadet_dons", 1, "Praat met Kadet Dons op de oostelijke pier van de Luchthaven en breng hem naar het oefenplein van de Academie",
      bron="poi:z5_academie", plek="npc:z5_kadet_dons")],
   [("npc", "De tweede proef: zorg voor je kameraden. Kadet Dons is weer kwijt. Hij staat vast op een pier van de Luchthaven, naar wolken te kijken."),
    ("npc", "Breng hem terug. Langzaam. Hij heeft korte pootjes.")],
@@ -751,17 +827,17 @@ Q("z5_s08_markt", "zij", "z5_lientje", "Marktdrukte",
          "z5_juwelier": [("npc", "Glimmers! Oooh. Ze glimmen. Dat is het hele punt.")]})
 Q("z5_s09_bloesem", "zij", "z5_stekje", "Water voor het Staartpark",
   "De bloesembomen in het Staartpark hebben dorst. Tuinguh Stekje heeft één gieter en vier bomen.",
-  [D("gebied", "poi:z5_bloesemboom_1", 1, "Geef de eerste bloesemboom water, zuidwest van de vijver in het Staartpark", plek="poi:z5_bloesemboom_1"),
-   D("gebied", "poi:z5_bloesemboom_2", 1, "Geef de tweede bloesemboom water, zuidoost van de vijver", plek="poi:z5_bloesemboom_2"),
-   D("gebied", "poi:z5_bloesemboom_3", 1, "Geef de derde bloesemboom water, noordoost van de vijver", plek="poi:z5_bloesemboom_3"),
-   D("gebied", "poi:z5_bloesemboom_4", 1, "Geef de vierde bloesemboom water, noordwest van de vijver", plek="poi:z5_bloesemboom_4")],
+  [D("gebied", "poi:z5_bloesemboom_1", 1, "Geef de eerste bloesemboom water, noordwest van de vijver in het Staartpark (ga bij de boom staan)", plek="poi:z5_bloesemboom_1"),
+   D("gebied", "poi:z5_bloesemboom_2", 1, "Geef de tweede bloesemboom water, noordoost van de vijver", plek="poi:z5_bloesemboom_2"),
+   D("gebied", "poi:z5_bloesemboom_3", 1, "Geef de derde bloesemboom water, zuidoost van de vijver", plek="poi:z5_bloesemboom_3"),
+   D("gebied", "poi:z5_bloesemboom_4", 1, "Geef de vierde bloesemboom water, zuidwest van de vijver", plek="poi:z5_bloesemboom_4")],
   [("npc", "Vier bomen rond de vijver. Ze wiebelen als de walvis zwemt, en dan morsen ze hun water. Geef ze een slokje?")],
   "Vier bloesembomen rond de vijver in het Staartpark.",
   [("npc", "Kijk, ze bloeien alweer! De blaadjes dwarrelen helemaal tot in de zee.")],
   munten=5000, lv=57, na=[HQ[0]])
 Q("z5_s10_wol", "zij", "z5_hofdame", "De kroon van wol",
   "Uit de gebreide kroon van de Koningin zijn drie bolletjes roze wol gerold. Hofdame Breinaald wil ze terug voor de Koningin het merkt.",
-  [D("geheim", "teller:z5_bollen", 3, "Vind 3 bolletjes roze wol: op de markt, op de binnenplaats van het paleis en in de universiteit (roze pluisjes)",
+  [D("geheim", "teller:z5_bollen", 3, "Rechtsklik op de 3 bolletjes roze wol: bij de fontein op de markt, op de paleishof en op de binnenhof van de universiteit",
      plek="poi:z5_troonzaal")],
   [("npc", "Ssst. De kroon van de Koningin rafelt. Drie bolletjes zijn weggerold. Eén over de markt, één over de paleishof, en één..."),
    ("npc", "...is met een professor mee de universiteit in gelopen. Vraag niet hoe.")],
@@ -771,13 +847,13 @@ Q("z5_s10_wol", "zij", "z5_hofdame", "De kroon van wol",
 Q("z5_s11_knuffellied", "zij", "z5_zuster", "Het lied van de Eerste Knuffel",
   "In de Ordekathedraal zingen ze elke avond het lied van de Eerste Knuffel. Zuster Zachtzang wil dat je het licht ziet zoals de "
   "eerste ridders het zagen.",
-  [D("gebied", "poi:z5_roosvenster_noord", 1, "Ga onder het noordelijke roosvenster staan, in het transept van de Ordekathedraal",
+  [D("gebied", "poi:z5_roosvenster_noord", 1, "Ga onder het zuidelijke roosvenster staan, in de zijarm van de Ordekathedraal",
      plek="poi:z5_roosvenster_noord"),
-   D("gebied", "poi:z5_roosvenster_zuid", 1, "Ga onder het zuidelijke roosvenster staan", plek="poi:z5_roosvenster_zuid"),
-   D("gebied", "poi:z5_eerste_knuffel", 1, "Ga bij het gouden beeld van de Eerste Knuffel staan, achterin de kathedraal", plek="poi:z5_eerste_knuffel")],
+   D("gebied", "poi:z5_roosvenster_zuid", 1, "Ga onder het noordelijke roosvenster staan, in de andere zijarm van de kathedraal", plek="poi:z5_roosvenster_zuid"),
+   D("gebied", "poi:z5_eerste_knuffel", 1, "Ga bij het altaar van de Eerste Knuffel staan, achterin de kathedraal, en kijk naar het gouden beeld", plek="poi:z5_eerste_knuffel")],
   [("npc", "De eerste ridders van de Orde kwamen hier, lang geleden. Ze stonden onder de twee rozen en daarna bij de Eerste Knuffel."),
    ("npc", "Doe het ze na. Je hoeft niet te zingen. Mag wel.")],
-  "Het noordelijke en zuidelijke roosvenster, en de Eerste Knuffel.",
+  "De twee roosvensters (zuid en noord), en de Eerste Knuffel.",
   [("npc", "Je hebt het gezien, hè? Het licht valt precies op het beeld. Alsof de zon zelf iemand knuffelt."),
    ("npc", "Zo begon de Orde. Met één knuffel. En toen nog een. Zo groeit vads.")],
   munten=7000, lv=59, na=[HQ[4]])
@@ -815,8 +891,8 @@ SCHATTEN = {
 GIDS = {
     "z5_hoogvads": ("Zone 5: Hoogvads", "Na de Lampionkust en vanaf level 55 vaart het eerste luchtschip van de Opstijgpier omhoog naar Hoogvads, de "
                     "hoofdstad van alle guhs, op de rug van Moeder Wolkwal (lv 56-60). Hier is het veilig: geen monsters in de stad. De Luchthaven "
-                    "ligt aan de noordflank, de Zachtmoedlaan loopt van de kathedraal (west) naar het paleis (oost), de universiteit in het "
-                    "noorden, de Academie van de Wolkwacht in het zuiden, het Staartpark helemaal oostelijk en de Ooggaarde westelijk."),
+                    "ligt aan de zuidflank, de Zachtmoedlaan loopt van de kathedraal (west) naar het paleis (oost), de universiteit in het "
+                    "zuiden, de Academie van de Wolkwacht in het noorden, het Staartpark helemaal oostelijk en de Ooggaarde westelijk."),
     "z5_speuren": ("Speuren", "In 'Verraad in de stad' ben je speurder. Verhoor verdachten (kies je vragen goed: één vraag levert een spoor op), "
                    "zoek sporen op de plekken die de tracker aanwijst, en kijk op het bewijsbord: bij Inspecteur Snuffelaar in de Raadszaal of "
                    "met je Speurdersboekje (rechtsklik). Een verkeerde beschuldiging kost niks: het bord legt uit waarom het niet klopt. "
@@ -941,7 +1017,7 @@ OVERIG = {
     Z + "spuitgat.adem": "Uit het spuitgat komt een zachte zucht. Als een kussen dat je opschudt.",
     Z + "bloesem.water": "Je geeft de bloesemboom water. Er dwarrelen roze blaadjes over je heen.",
     Z + "roosvenster": "Het licht door het roosvenster valt in alle kleuren over je heen. Ook in kleuren die nog geen naam hebben.",
-    Z + "flap.gevonden": "Achter het beeld zit een grijs knuffelkonijntje met één oor. Flap!",
+    Z + "flap.gevonden": "Bij het beeld zit een grijs knuffelkonijntje met één oor. Flap!",
     Z + "bes.gevonden": "Wolkbes geplukt! (%s/%s)",
     Z + "bol.gevonden": "Een bolletje roze wol! (%s/%s)",
     Z + "knuffel.gevonden": "Knuffel gevonden: %s (%s/%s)",
@@ -1012,6 +1088,11 @@ def teksten():
         t["vadsrijk.wereld.uitkijk." + id] = naam
     for id, (naam, _tex) in QUEST_ITEMS.items():
         t[f"item.guhs.vr_z5_npc_{id}"] = naam
+    for doel, tip in VONDST_TIP.items():
+        t["vadsrijk.vondst.tip." + doel.replace(":", ".")] = tip
+    for doel, plekken in VONDST_PLEK.items():
+        for id, naam in plekken.items():
+            t["vadsrijk.vondst.plek." + doel.replace(":", ".") + "." + id] = naam
     for q in QUESTS:
         s = P + "q." + q["id"]
         t[s + ".titel"] = q["titel"]
@@ -1161,7 +1242,22 @@ def advancements():
 def _assets(w, a):
     for id, (_naam, tex) in QUEST_ITEMS.items():
         w(os.path.join(a, "items", f"vr_z5_npc_{id}.json"), {"model": {"type": "minecraft:model", "model": f"guhs:item/vr_z5_npc_{id}"}})
-        w(os.path.join(a, "models", "item", f"vr_z5_npc_{id}.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+        w(os.path.join(a, "models", "item", f"vr_z5_npc_{id}.json"),
+          _model(MODELLEN[id]) if id in MODELLEN else {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+
+
+def _model(dozen):
+    """A small 3D item model of boxes with vanilla block textures ("ground" = half size, standing on the floor)."""
+    texturen = {"particle": "minecraft:block/" + dozen[0][2]}
+    texturen.update({tex: "minecraft:block/" + tex for _f, _t, tex in dozen})
+    elementen = []
+    for f, t, tex in dozen:
+        (x1, y1, z1), (x2, y2, z2) = [[min(16, max(0, v)) for v in p] for p in (f, t)]
+        uv = {"north": (x1, 16 - y2, x2, 16 - y1), "south": (x1, 16 - y2, x2, 16 - y1), "west": (z1, 16 - y2, z2, 16 - y1),
+              "east": (z1, 16 - y2, z2, 16 - y1), "up": (x1, z1, x2, z2), "down": (x1, z1, x2, z2)}
+        elementen.append({"from": list(f), "to": list(t), "faces": {k: {"uv": list(v), "texture": "#" + tex} for k, v in uv.items()}})
+    return {"parent": "minecraft:block/block", "textures": texturen, "elements": elementen,
+            "display": {"ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]}}}
 
 
 def build(h):

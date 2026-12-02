@@ -196,7 +196,9 @@ public final class Z5VerhaalPlekken {
         poi("z5_spuitgat", SPUITGAT);
         poi("z5_wolkwaldroom", WOLKWALDROOM);
         poi("z5_ooggaarde_balkon", BALKON_OOG);
-        poi("z5_pier_oost", w("luchthaven_pier_oost", 2600, 237, -424));
+        // 1.11.6: the map ids of the piers follow the kit (turned 180 degrees): "luchthaven_pier_west" (x 2650) is the EAST pier in the
+        // game, and this step says "look east from the eastern pier" (it pointed at the west one, x 2610)
+        poi("z5_pier_oost", w("luchthaven_pier_west", 2650, 217, -400));
         poi("z5_kanselarij", w("paleis_kanselarij_bureau", 2806, 253, -535));
         // side quests
         poi("z5_sterrenwacht", STERRENWACHT);   // (telescoop fix: the dome room, not the foot of the stair)
@@ -222,6 +224,20 @@ public final class Z5VerhaalPlekken {
         poi("z5_uitkijk_geveltoren", w("kathedraal_geveltoren", 2690, 290, -535));
         poi("z5_uitkijk_staartvin", w("staartvin_top", 2905, 248, -520));
         poi("z5_uitkijk_sterrenwacht", w("universiteit_sterrenwacht_top", 2772, 262, -440));
+    }
+
+    /**
+     * 1.11.6 "Vindbaar": poi objectives that are a thing you CLICK (Z5Haken.vondsten), and the thing itself: the lectern of the
+     * Raadszaal (block 2807,238,-520), the middle chest of the lockers, the lectern on the airport desk, Flap on the apse floor.
+     * The poi stays where it was (one step in front of it).
+     */
+    public static final Map<String, BlockPos> KLIK = new LinkedHashMap<>();
+
+    static {
+        KLIK.put("z5_lessenaar", w("raadszaal_lessenaar", 2805, 237, -520).offset(2, 1, 0));
+        KLIK.put("z5_kastje", w("academie_kastjes", 2728, 215, -595).offset(0, 0, -2));
+        KLIK.put("z5_logboek", w("luchthaven_logboek", 2618, 217, -448).offset(0, 1, 1));
+        KLIK.put("z5_flap", w("kathedraal_apsis", 2600, 225, -520));
     }
 
     @Nullable

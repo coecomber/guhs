@@ -32,10 +32,13 @@ import nl.juiced.guhs.feature.vadsrijk.npc.NpcApi;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcHaken;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quest;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestMotor;
+import nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestStap;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
 import nl.juiced.guhs.feature.vadsrijk.npc.Quests;
 import nl.juiced.guhs.feature.vadsrijk.npc.RijkGuh;
+import nl.juiced.guhs.feature.vadsrijk.vondst.VondstLook;
+import nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten;
 import nl.juiced.guhs.feature.vadsrijk.wereld.Uitkijken;
 import nl.juiced.guhs.feature.vadsrijk.wereld.WereldPlekken;
 import nl.juiced.guhs.feature.verhaal.Praat;
@@ -85,10 +88,102 @@ public final class Z5Haken {
         QuestMotor.ACTIES.put("z5_cliffhanger", (p, a) -> Z5Verhaal.cliffhanger(p));
         QuestMotor.ACTIES.put("z5_ontmasker", (p, a) -> Z5Verhaal.ontmasker(p));
         QuestStap.ROUTES.add(Z5Haken::route);
-        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add(Z5Haken::stap);   // U-QUESTROBOT: the spot triggers
+        nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.PLEK_HAKEN.add((p, sl) -> {   // U-QUESTROBOT: the spot triggers
+            klikBij(p, sl);
+            stap(p, sl);
+        });
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobot.SPOEL.add(Z5Verhaal::spoel);   // U-QUESTROBOT
         nl.juiced.guhs.feature.vadsrijk.questlopen.QlHaken.SCENE.add(Z5Verhaal::bezig);   // U-QUESTLOPEN
         nl.juiced.guhs.feature.vadsrijk.questlopen.QlHaken.SCENE.add(Z5Finale::bezig);   // U-QUESTLOPEN
+    }
+
+    // ---- 1.11.6 "Vindbaar": quest objects you see and click ------------------------------------------------------------------------
+
+    /** (no progress is kept here: what counts is the objective itself) */
+    private static final String KLIK_MAP = "z5_klik";
+    /** Standing at a clickable thing this many checks (one per 10 ticks: 20 s) counts too, so nothing can ever get stuck. */
+    static final int VANZELF_NA = 40;
+    private static final Map<String, Integer> STAAT = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Every zone-5 objective with things to find, click or do at several places (looks: data/guhs/vadsrijk/vondsten/z5.json). */
+    static void vondsten() {
+        Vondsten.vondst(BESSEN, Z5VerhaalPlekken.BES, (p, sl, id, b) -> vind(p, sl, BESSEN, id, b));
+        Vondsten.vondst(BOLLEN, Z5VerhaalPlekken.BOL, (p, sl, id, b) -> vind(p, sl, BOLLEN, id, b));
+        Z5VerhaalPlekken.KLIK.forEach((poi, ding) -> Vondsten.vondst("poi:" + poi, KLIK_MAP, Map.of("plek", ding), (p, sl, id, b) -> bereik(p, sl, poi)));
+        Vondsten.doelwit("z5_soep:kom", Z5Haken::zonderSoep);
+        Vondsten.doelwit("z5:oog_gemeten", p -> Map.of("plek", Z5VerhaalPlekken.TELESCOOP));
+        // (people you click: the mark only when the step is really next)
+        Vondsten.doelwit("z5:inspecteur", p -> wachtOp(p, "z5:inspecteur") ? bijNpc(p, "z5_inspecteur") : Map.of());
+        Vondsten.doelwit("z5_beschuldigd:juist", p -> wachtOpStreng(p, "z5_beschuldigd:juist") ? bijNpc(p, "z5_inspecteur") : Map.of());
+        Z5Speurwerk.VERHOREN.values().forEach(v -> Vondsten.doelwit("z5_verhoor:" + v.id(),
+                p -> wachtOp(p, "z5_verhoor:" + v.id()) ? bijNpc(p, v.npc()) : Map.of()));
+    }
+
+    private static Map<String, BlockPos> bijNpc(ServerPlayer p, String npc) {
+        BlockPos b = QuestPlek.pos(p.level() instanceof ServerLevel sl ? sl : null, "npc:" + npc);
+        return b == null ? Map.of() : Map.of("plek", b);
+    }
+
+    /** The refugees of the queue who have no bowl of soup yet (only while the bowls are handed out). */
+    static Map<String, BlockPos> zonderSoep(ServerPlayer p) {
+        if (!wachtOp(p, "z5_soep:kom")) {
+            return Map.of();
+        }
+        Map<String, BlockPos> m = new java.util.LinkedHashMap<>();
+        CompoundTag soep = Questlog.map(p, SOEP);
+        for (int i = 1; i <= 4; i++) {
+            String id = "z5_vluchteling_" + i;
+            BlockPos b = soep.getBooleanOr(id, false) ? null : bijNpc(p, id).get("plek");
+            if (b != null) {
+                m.put(id, b);
+            }
+        }
+        return m;
+    }
+
+    /** Counts a clicked (or reached) spot for every quest that waits for it, and what happens there. */
+    private static void bereik(ServerPlayer p, ServerLevel sl, String poi) {
+        boolean telde = false;
+        for (Quest q : Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                Quest.Doel d = q.doelen().get(i);
+                if (d.type() == Quest.Doel.Type.GEBIED && d.doel().equals("poi:" + poi) && !Questlog.doelKlaar(p, q, i)) {
+                    Questlog.tel(p, d.type(), x -> x == d, 1);
+                    telde = true;
+                }
+            }
+        }
+        if (telde) {
+            bijPlek(p, sl, poi, Z5VerhaalPlekken.poi(poi));
+        }
+    }
+
+    /** Is this spot clicked (its look is there)? */
+    private static boolean klikbaar(String poi) {
+        return Z5VerhaalPlekken.KLIK.containsKey(poi) && VondstLook.van("poi:" + poi) != null;
+    }
+
+    /** One check of "stands here": true once the player has stood there for {@link #VANZELF_NA} checks in a row. */
+    private static boolean langHier(ServerPlayer p, String wat, boolean hier) {
+        String k = p.getUUID() + "|" + wat;
+        if (!hier) {
+            STAAT.remove(k);
+            return false;
+        }
+        if (STAAT.merge(k, 1, Integer::sum) < VANZELF_NA) {
+            return false;
+        }
+        STAAT.remove(k);
+        return true;
+    }
+
+    /** (the quest robot, tests) clicks every clickable thing of zone 5 right here. */
+    static void klikBij(ServerPlayer p, ServerLevel sl) {
+        for (String poi : Z5VerhaalPlekken.KLIK.keySet()) {
+            if (NpcHaken.bij(p, Z5VerhaalPlekken.poi(poi), Z5VerhaalPlekken.POI_STRAAL, Z5VerhaalPlekken.POI_HOOGTE)) {
+                bereik(p, sl, poi);
+            }
+        }
     }
 
     // ---- quest helpers -------------------------------------------------------------------------------------------------------------
@@ -342,7 +437,11 @@ public final class Z5Haken {
                 }
                 String poi = d.doel().substring(4);
                 BlockPos b = Z5VerhaalPlekken.poi(poi);
-                if (b != null && NpcHaken.bij(p, b, Z5VerhaalPlekken.POI_STRAAL, Z5VerhaalPlekken.POI_HOOGTE)) {
+                boolean hier = b != null && NpcHaken.bij(p, b, Z5VerhaalPlekken.POI_STRAAL, Z5VerhaalPlekken.POI_HOOGTE);
+                if (klikbaar(poi) && !langHier(p, poi, hier)) {
+                    continue;   // (1.11.6: a thing you click)
+                }
+                if (hier) {
                     Questlog.tel(p, d.type(), x -> x == d, 1);
                     bijPlek(p, sl, poi, b);
                 }
@@ -568,6 +667,12 @@ public final class Z5Haken {
                 continue;
             }
             BlockPos b = e.getValue();
+            if (Vondsten.neemtOver(soort)) {   // (1.11.6: you see it and click it; standing right on it for a while counts too)
+                if (langHier(p, e.getKey(), NpcHaken.bij(p, b, 1.5, 3))) {
+                    vind(p, sl, soort, e.getKey(), b);
+                }
+                continue;
+            }
             double dx = p.getX() - (b.getX() + 0.5), dz = p.getZ() - (b.getZ() + 0.5);
             if (dx * dx + dz * dz < 14 * 14 && Math.abs(p.getY() - b.getY()) < 12) {
                 sl.sendParticles(p, glinster, false, false, b.getX() + 0.5, b.getY() + 0.8, b.getZ() + 0.5, 2, 0.25, 0.3, 0.25, 0.01);
