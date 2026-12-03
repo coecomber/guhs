@@ -15,8 +15,7 @@ import nl.juiced.guhs.Guhs;
  * </pre>
  */
 public final class Z10RaidMuziek {
-    static final Map<String, String> GELEEND = Map.of("knarsbeen", "vr.z8raid.muziek.stempel", "kwark", "vr.z8raid.muziek.streng", "drukduim",
-            "vr.z8raid.muziek.brie");
+    static final Map<String, String> GELEEND = Map.of();   // z10-leven VERZOEK: the raid's own themes exist now (GeluidPlan.alias reads vr.zone10raid.muziek.*)
 
     private Z10RaidMuziek() {
     }

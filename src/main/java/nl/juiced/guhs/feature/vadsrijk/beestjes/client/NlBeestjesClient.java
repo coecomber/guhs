@@ -38,7 +38,10 @@ public final class NlBeestjesClient {
     }
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(BeestjesRegistry.BEEST.get(), Renderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(BeestjesRegistry.BEEST.get(), Renderer::new);
+            e.registerEntityRenderer(BeestjesRegistry.FIGUUR.get(), Renderer::new);   // z10-leven: the atmosphere figures (choir, knitters)
+        });
     }
 
     static class Renderer extends GeoEntityRenderer<NlBeest, EntityRenderState> {

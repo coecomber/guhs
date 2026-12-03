@@ -39,7 +39,12 @@ public final class GeluidPlan {
             // z8-leven: zone 8, Het Ridderrijk (the castles, the field and De Driesprong play their town tunes)
             "ridder_velden", "ridder_velden_nacht", "ridder_hertenbos", "ridder_kust", "ridder_kroonheuvel", "ridder_jachtbos", "ridder_dassenland",
             // z9-leven: zone 9, Het Opengeslagen Boek (De Boekenlegger plays its town tunes)
-            "boek_papier", "boek_papier_nacht", "boek_vouw", "boek_inkt", "boek_dut", "boek_huisjes", "boek_hof", "boek_water", "boek_wonder");
+            "boek_papier", "boek_papier_nacht", "boek_vouw", "boek_inkt", "boek_dut", "boek_huisjes", "boek_hof", "boek_water", "boek_wonder",
+            // z10-leven: zone 10, De Holle Berg (BESLOTEN S7: Onderdak and Dieptal play their town tunes, the rest is ambience, except these:
+            // the humming choir of Het Vergeten Rijk (+ the real tune after hq05), the heart of the Kathedraal (+ warm after hq06), the Pers
+            // until the raid, and the dungeon De Diepe Mijn)
+            "holleberg_vergeten", "holleberg_vergeten_wijs", "holleberg_kathedraal", "holleberg_kathedraal_warm", "holleberg_pers",
+            "holleberg_diepe_mijn");
 
     /** Every boss theme (after {@code vr.geluid.baas.}). */
     public static final List<String> BAAS_THEMAS = List.of(
@@ -57,6 +62,8 @@ public final class GeluidPlan {
             // z8-leven: zone 8 - field bosses, the dungeon (De Kroonruine), the raid (De Rijdende Burcht)
             "reus", "draak", "deurwachters", "kruimels", "harnas", "stempel", "streng", "brie",
             "wolf",   // z9-leven: zone 9 - the field boss (phase 2: WOLF_OMA)
+            // z10-leven: zone 10 - field bosses + the victim fight, the dungeon (De Diepe Mijn), the raid (De Grote Pers; Drukduim phase 3: DRUKDUIM_ZACHT)
+            "boorworm", "kristalreus", "bergeshart", "knipperlicht", "stutreus", "diepste_gat", "knarsbeen", "kwark", "drukduim",
             "algemeen");
 
     /** The stingers (after {@code vr.geluid.stinger.}). */
@@ -73,7 +80,8 @@ public final class GeluidPlan {
             "stoomstil", "stoomstad", "kopermijn", "proefveld",   // Z7-ambacht: Vadswatt silent / lit, the copper mine, the test field
             "toernooi", "burcht",   // z8-leven: the tournament field (a far crowd, banners), inside De Rijdende Burcht
             "papier", "papiernacht", "inkt", "dut",   // z9-leven: the pages by day / by night, the ink, round the thorn hedge (a far snore)
-            "paradijs", "feetjes");   // Het Piep Paradijs: birds and leaves by day, crickets and fairy chimes at night (no music there)
+            "paradijs", "feetjes",   // Het Piep Paradijs: birds and leaves by day, crickets and fairy chimes at night (no music there)
+            "glimgrot", "mijn", "rijk", "kristal", "pers", "grauw");   // z10-leven: inside De Holle Berg, warm in the west, greyer to the east
 
     /** An area "streek": which theme(s) play there and which ambience bed it has. */
     public record Streek(String id, List<String> themas, String bed) {
@@ -135,8 +143,8 @@ public final class GeluidPlan {
     private static final Streek ZONE8 = new Streek("z8", List.of("ridder_velden", "ridder_velden_nacht"), "weide");
     /** z9: any zone-9 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-9 box. */
     private static final Streek ZONE9 = new Streek("z9", List.of("boek_papier", "boek_papier_nacht"), "papier");
-    /** z10: any zone-10 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-10 box (inside the mountain: a cave bed). */
-    private static final Streek ZONE10 = new Streek("zone10", List.of("vadswatt_oever"), "grot");
+    /** z10: any zone-10 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-10 box: no music (BESLOTEN S7), the warm mine bed. */
+    private static final Streek ZONE10 = new Streek("zone10", List.of(), "mijn");
 
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
@@ -305,7 +313,8 @@ public final class GeluidPlan {
     /** Is this a bed under the ground / indoors (no crickets, no birds)? */
     public static boolean binnenBed(String bed) {
         return switch (bed) {
-            case "grot", "wortel", "tempel", "toren", "burcht", "papiernacht" -> true;   // (z9: "papiernacht" = a room inside the book)   // (U-Z6MUZIEK: the grey tower: only its drone, day and night)
+            case "grot", "wortel", "tempel", "toren", "burcht", "papiernacht",   // (z9: "papiernacht" = a room inside the book)   // (U-Z6MUZIEK: the grey tower: only its drone, day and night)
+                    "glimgrot", "mijn", "rijk", "kristal", "pers", "grauw" -> true;   // (z10-leven: inside De Holle Berg there is no day or night)
             default -> false;
         };
     }
@@ -344,6 +353,8 @@ public final class GeluidPlan {
     public static final String BRIE_VALS = "brie_vals";
     /** z9-leven: the Grote Boze Wolf dressed up as granny (phase 2): the loop {@code vr.geluid.baas.wolf_oma} (likewise). */
     public static final String WOLF_OMA = "wolf_oma";
+    /** z10-leven: Maarschalk Drukduim's third phase: slow, then soft (the loop {@code vr.geluid.baas.drukduim_zacht}; his second phase is his fase loop). */
+    public static final String DRUKDUIM_ZACHT = "drukduim_zacht";
 
     /** A foreign boss music id read as one of our themes + whether it names the boss's last (intense) phase. */
     public record Alias(String thema, boolean laatsteFase) {
@@ -375,6 +386,10 @@ public final class GeluidPlan {
             i = id.indexOf(pre);
         }
         if (i < 0) {
+            pre = "vr.zone10raid.muziek.";   // z10-leven: De Grote Pers (Drukduim has 3 phases)
+            i = id.indexOf(pre);
+        }
+        if (i < 0) {
             return null;
         }
         String r = id.substring(i + pre.length());
@@ -392,6 +407,9 @@ public final class GeluidPlan {
         }
         if (r.equals("wolf") && fase == 2) {   // z9-leven: granny
             return new Alias(WOLF_OMA, false);
+        }
+        if (r.equals("drukduim") && fase >= 3) {   // z10-leven: slow, then soft
+            return new Alias(DRUKDUIM_ZACHT, false);
         }
         int laatste = r.equals("wolf") || r.equals("ringeling") || r.equals("wijsneus") || r.equals("streng") || r.equals("brie") ? 3 : 2;
         return new Alias(r, fase >= laatste);
@@ -425,7 +443,8 @@ public final class GeluidPlan {
         int i = id.indexOf("vr.geluid.baas.");
         if (i < 0) {
             Alias a = alias(id);   // U-Z6MUZIEK: the raid's own ids
-            return a == null ? null : a.thema().equals(BRIE_VALS) ? "brie" : a.thema().equals(WOLF_OMA) ? "wolf" : a.thema();
+            return a == null ? null : a.thema().equals(BRIE_VALS) ? "brie" : a.thema().equals(WOLF_OMA) ? "wolf"
+                    : a.thema().equals(DRUKDUIM_ZACHT) ? "drukduim" : a.thema();
         }
         String t = id.substring(i + "vr.geluid.baas.".length());
         return BAAS_THEMAS.contains(t) ? t : null;

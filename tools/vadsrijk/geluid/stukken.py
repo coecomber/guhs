@@ -526,4 +526,6 @@ def alle():
     l += ridderrijk.alle()
     import boek   # Z9-leven: zone 9, Het Opengeslagen Boek (area + town themes, the wolf with three phases, 2 stingers)
     l += boek.alle()
+    import holleberg   # z10-leven: zone 10, De Holle Berg (town tunes + choir, 6 area themes, 9 bosses with phases + fanfares, the disc)
+    l += holleberg.alle()
     return l
