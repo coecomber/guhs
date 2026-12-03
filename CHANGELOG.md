@@ -7,6 +7,7 @@ All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 
 - **De première (Zwanenburcht):** the swan-ring step now points at Pirouet's lectern on the shore, where the puzzle is, instead of at the jetty (which only offers a boat ride). Clicking the jetty during that step also tells you where to go.
 - **Drie vlaggen (Ridderrijk):** the tracker now points at the banners in the great castle halls instead of the gate banners (which do not count), an empty hall banner shows a blank cloth instead of only a rod, and clicking a gate banner during the quest tells you to go inside.
+- **De Rijdende Burcht (raid):** in the chase no wheel took damage when the raid was started fresh (the yellow wheel was set up before its part of the world was loaded, so it never came loose). The chase now checks every second that the yellow wheel is loose.
 
 ## 1.12.3 — Minecraft 26.1.2
 
