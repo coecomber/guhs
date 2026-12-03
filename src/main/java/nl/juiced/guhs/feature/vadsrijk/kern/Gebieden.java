@@ -3,6 +3,7 @@ package nl.juiced.guhs.feature.vadsrijk.kern;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Nullable;
 
@@ -46,6 +47,14 @@ public final class Gebieden {
         }
     }
 
+    /** z10-contract: an extra shape inside an area's box (a turned oval hall, a gallery strip of De Holle Berg), by area id. Add only. */
+    public interface Vorm {
+        boolean bevat(double x, double z);
+    }
+
+    /** Area id -> its extra shape (only asked once the box and the cylinder already hold the point). */
+    public static final Map<String, Vorm> VORMEN = new java.util.concurrent.ConcurrentHashMap<>();
+
     public record Gebied(String id, int minX, int minZ, int maxX, int maxZ, int minLevel, int maxLevel, boolean stad, @Nullable Laag laag) {
         /** The flat (zone 1/2) area: a box, every height. */
         public Gebied(String id, int minX, int minZ, int maxX, int maxZ, int minLevel, int maxLevel, boolean stad) {
@@ -74,9 +83,17 @@ public final class Gebieden {
             return laag != null && laag.heeftY();
         }
 
-        /** The box (and cylinder, if any) at x/z, ignoring height. */
+        /** The box (and cylinder, if any; and the extra shape of {@link #VORMEN}, if any) at x/z, ignoring height. */
         public boolean bevat(double x, double z) {
-            return x >= minX && x <= maxX + 0.999 && z >= minZ && z <= maxZ + 0.999 && (laag == null || laag.bevatRond(x, z));
+            return x >= minX && x <= maxX + 0.999 && z >= minZ && z <= maxZ + 0.999 && (laag == null || laag.bevatRond(x, z)) && vorm(x, z);
+        }
+
+        private boolean vorm(double x, double z) {
+            if (VORMEN.isEmpty()) {
+                return true;
+            }
+            Vorm v = VORMEN.get(id);
+            return v == null || v.bevat(x, z);
         }
 
         /** The full test: box, cylinder and y-range. */

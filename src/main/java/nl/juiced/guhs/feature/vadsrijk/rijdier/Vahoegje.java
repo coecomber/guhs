@@ -47,6 +47,7 @@ public final class Vahoegje {
         RAIDS.add(new Raid("z6raid", p -> Spelers.data(p).extra("z6raid").getBooleanOr("clear", false)));   // De Sterrendovende Toren (Ringeling)
         RAIDS.add(new Raid("z7raid", p -> Spelers.data(p).extra("z7raid").getBooleanOr("clear", false)));   // De Wijstoren (Wijsneus)
         RAIDS.add(new Raid("z8raid", p -> Spelers.data(p).extra("z8raid").getBooleanOr("clear", false)));   // z8: De Rijdende Burcht
+        RAIDS.add(new Raid("zone10raid", p -> Spelers.data(p).extra("zone10raid").getBooleanOr("clear", false)));   // z10: De Grote Pers (Drukduim), the fourth
         // later: the last of the four planned raids
     }
 

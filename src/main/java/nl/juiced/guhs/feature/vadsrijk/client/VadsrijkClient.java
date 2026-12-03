@@ -97,6 +97,16 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.zone9.spelen.client.Z9SpelenClient.init(modBus);   // z9-spelen
         nl.juiced.guhs.feature.vadsrijk.zone9.spullen.client.Z9SpullenClient.init(modBus);   // z9-spullen
         nl.juiced.guhs.feature.vadsrijk.zone9.leven.client.Z9LevenClient.init(modBus);   // z9-leven
+        nl.juiced.guhs.feature.vadsrijk.zone10.wereld.client.Z10WereldClient.init(modBus);   // z10-wereld (land)
+        nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.client.Z10VerhaalClient.init(modBus);   // z10-verhaal
+        nl.juiced.guhs.feature.vadsrijk.zone10.wezens.client.Z10WezensClient.init(modBus);   // z10-wezens
+        nl.juiced.guhs.feature.vadsrijk.zone10.bazen.client.Z10BazenClient.init(modBus);   // z10-bazen
+        nl.juiced.guhs.feature.vadsrijk.zone10.kerker.client.Z10KerkerClient.init(modBus);   // z10-kerker
+        nl.juiced.guhs.feature.vadsrijk.zone10.raid.client.Z10RaidClient.init(modBus);   // z10-raid
+        nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.client.Z10RijdierenClient.init(modBus);   // z10-rijden
+        nl.juiced.guhs.feature.vadsrijk.zone10.hallen.client.Z10HallenClient.init(modBus);   // z10-hallen
+        nl.juiced.guhs.feature.vadsrijk.zone10.spelen.client.Z10SpelenClient.init(modBus);   // z10-spelen
+        nl.juiced.guhs.feature.vadsrijk.zone10.leven.client.Z10LevenClient.init(modBus);   // z10-leven
         nl.juiced.guhs.feature.vadsrijk.menu.client.MenuClient.init(modBus);   // U-TABS: the Vadsrijk-menu (key H, all tabs in one frame; keep last)
         nl.juiced.guhs.feature.vadsrijk.vint.client.VIntClient.init(modBus);   // V-INT: key H contexts (menu in the Vadsrijk, einde2 power elsewhere), bond/house/hud/spec tabs
     }

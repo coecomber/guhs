@@ -186,7 +186,20 @@ HOOFD_FACTOR = {2: 0.75, 3: 0.5, 4: 1.10, 5: 0.65, 6: 0.5, 7: 1.35, 8: 1.35}   #
 
 
 def zone_van(qid):
+    if _zone10plus(qid):
+        return _zone10plus(qid)
     return int(qid[1]) if len(qid) > 2 and qid[0] == "z" and qid[1] in "23456789" and qid[2] == "_" else 1
+
+def _zone10plus(qid):
+    """z10-contract: "zone10_..." (and higher) = that zone; "z10_".."z20_" stay zone 1's own side quests."""
+    if qid.startswith("zone"):
+        i = 4
+        while i < len(qid) and qid[i].isdigit():
+            i += 1
+        if i > 4 and i < len(qid) and qid[i] == "_" and int(qid[4:i]) >= 10:
+            return int(qid[4:i])
+    return 0
+
 
 
 def laad(zone):

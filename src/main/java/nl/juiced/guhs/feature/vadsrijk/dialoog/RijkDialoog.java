@@ -197,8 +197,17 @@ public final class RijkDialoog {
         return new Kenmerk(zone(id, n), "guh");
     }
 
-    /** "z1".."z9" from an NPC id ("z2_poollicht") or a zone name key ("vadsrijk.z3npc.x"); zone 1 has no prefix. */
+    /** "z1".."z9" from an NPC id ("z2_poollicht") or a zone name key ("vadsrijk.z3npc.x"); zone 1 has no prefix; "zone10_knus" = "z10". */
     static String zone(String id, String naamKey) {
+        if (id.startsWith("zone") && id.length() > 6 && Character.isDigit(id.charAt(4))) {   // z10: two digits ("z10_" is zone 1's own)
+            int i = 4;
+            while (i < id.length() && Character.isDigit(id.charAt(i))) {
+                i++;
+            }
+            if (i < id.length() && id.charAt(i) == '_') {
+                return "z" + id.substring(4, i);
+            }
+        }
         if (id.length() > 2 && id.charAt(0) == 'z' && Character.isDigit(id.charAt(1)) && id.charAt(2) == '_') {
             return id.substring(0, 2);
         }

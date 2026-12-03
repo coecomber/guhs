@@ -21,7 +21,7 @@ import tegellezer as TL  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HIER, "..", ".."))
 TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
-ZONES = {"1": (-20, -16, 15, 20), "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5), "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "8": (71, -13, 90, 1), "9": (87, -26, 98, -14)}   # V-INT: + zone 6 (u-z6wereld)
+ZONES = {"1": (-20, -16, 15, 20), "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5), "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "8": (71, -13, 90, 1), "9": (87, -26, 98, -14), "10": (73, -58, 90, -34)}   # V-INT: + zone 6 (u-z6wereld)
 
 DECO_NAAM = ("_tulip", "allium", "oxeye_daisy", "cornflower", "dandelion", "poppy", "orchid", "azure_bluet", "lily_of_the_valley",
              "_flower", "guhbloem", "hibiscus", "guhoortjes", "short_grass", "fern", "_sapling", "_carpet", "flower_pot",

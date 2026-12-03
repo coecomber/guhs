@@ -58,6 +58,7 @@ public final class Steden {
         voeg("vadswatt", 7, false, "z7_vadswatt");   // Z7-ambacht: zone 7, Vadswatt (gossip pool roddel.z7)
         nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.STADSLEVEN.forEach((id, gebieden) -> voeg(id, 8, false, gebieden.toArray(String[]::new)));   // z8 (gossip pool roddel.z8)
         nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Steden.STADSLEVEN.forEach((id, gebieden) -> voeg(id, 9, false, gebieden.toArray(String[]::new)));   // z9 (gossip pool roddel.z9)
+        nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10Steden.STADSLEVEN.forEach((id, gebieden) -> voeg(id, 10, false, gebieden.toArray(String[]::new)));   // z10 (gossip pool roddel.z10)
     }
 
     private static void voeg(String id, int zone, boolean koud, String... gebieden) {

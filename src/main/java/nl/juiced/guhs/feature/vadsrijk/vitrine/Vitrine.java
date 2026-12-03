@@ -179,7 +179,8 @@ public final class Vitrine {
 
     public static int raidClears(ServerPlayer p) {
         return Spelers.data(p).extra("z6raid").getIntOr("clears", 0) + Spelers.data(p).extra("z7raid").getIntOr("clears", 0)   // Z7-RAID: + De Wijstoren
-                + Spelers.data(p).extra("z8raid").getIntOr("clears", 0);   // z8: + De Rijdende Burcht
+                + Spelers.data(p).extra("z8raid").getIntOr("clears", 0)   // z8: + De Rijdende Burcht
+                + Spelers.data(p).extra("zone10raid").getIntOr("clears", 0);   // z10: + De Grote Pers
     }
 
     /** Real time (ms) of the first completed zone as noticed by the game; 0 = none yet. Sets it when a zone is done now. */

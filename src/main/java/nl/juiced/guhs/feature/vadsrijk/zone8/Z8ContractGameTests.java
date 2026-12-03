@@ -126,7 +126,7 @@ public class Z8ContractGameTests {
                 if (af(n, "biomen")) {
                     eis(fout, n + ": biome", hub != null && !nl.juiced.guhs.feature.vadsrijk.biomen.VadsrijkBiomen.id(hub.getX(), hub.getY(), hub.getZ()).startsWith("vl_"));
                 }
-                if (n < 9 && af(n, "quests")) {   // (zone 9 has no main line)
+                if (n != 9 && af(n, "quests")) {   // (zone 9 has no main line)
                     eis(fout, n + ": main quests", Quests.alle().values().stream().anyMatch(q -> q.hoofd() && ZoneBoeken.zoneVan(q.id()) == zone));
                 }
                 if (af(n, "bazen")) {
@@ -148,9 +148,13 @@ public class Z8ContractGameTests {
         helper.succeed();
     }
 
-    /** Does zone n have this already? (zones 8 and 9 each have their own list of what is still to come) */
+    /** Does zone n have this already? (zones 8, 9 and 10 each have their own list of what is still to come) */
     private static boolean af(int n, String wat) {
-        return n < 8 || !(n == 8 ? WACHT : nl.juiced.guhs.feature.vadsrijk.zone9.Z9ContractGameTests.WACHT).contains(wat);
+        return n < 8 || !(switch (n) {
+            case 8 -> WACHT;
+            case 9 -> nl.juiced.guhs.feature.vadsrijk.zone9.Z9ContractGameTests.WACHT;
+            default -> nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT;   // z10 (and zone 11 until it has its own: add a case)
+        }).contains(wat);
     }
 
     private static boolean AMBACHT(int n) {

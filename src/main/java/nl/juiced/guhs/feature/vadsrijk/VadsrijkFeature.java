@@ -27,6 +27,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalRegistry.register(modBus);   // Z7-verhaal (zone 7 Vadswatt: the story)
         nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8VerhaalRegistry.register(modBus);   // z8-verhaal
         nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9VerhaalRegistry.register(modBus);   // z9-verhaal
+        nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10VerhaalRegistry.register(modBus);   // z10-verhaal
         nl.juiced.guhs.feature.vadsrijk.niemandsland.NlRegistry.register(modBus);   // Z7-leven (round 3: life in no-man's-land 6-7)
         nl.juiced.guhs.feature.vadsrijk.piep.wereld.PpBlokken.register(modBus);   // piep-wereld: the Paradise's zone-only deco blocks
         nl.juiced.guhs.feature.vadsrijk.piep.leven.PpRegistry.register(modBus);   // piep-leven: Het Piep Paradijs (residents, little quests, book page)
@@ -56,6 +57,8 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone9.figuren.Z9FigurenRegistry.register(modBus);   // z9-figuren
         nl.juiced.guhs.feature.vadsrijk.zone9.wezens.Z9WezensRegistry.register(modBus);   // z9-wezens
         nl.juiced.guhs.feature.vadsrijk.zone9.bazen.Z9BazenRegistry.register(modBus);   // z9-bazen
+        nl.juiced.guhs.feature.vadsrijk.zone10.wezens.Z10WezensRegistry.register(modBus);   // z10-wezens
+        nl.juiced.guhs.feature.vadsrijk.zone10.bazen.Z10BazenRegistry.register(modBus);   // z10-bazen
         nl.juiced.guhs.feature.vadsrijk.beestjes.BeestjesRegistry.register(modBus);   // Z7-beestjes (ronde 19): little animals in the no-man's-land
         nl.juiced.guhs.feature.vadsrijk.vriendjes.DraakVriendjes.register(modBus);   // N-EXTRA: critters around the pink dragon
         nl.juiced.guhs.feature.vadsrijk.indeling.IndelingRegistry.register(modBus);   // T-WERELD: world layout W-3 (barriers, dev tp)
@@ -68,6 +71,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone7.rijdieren.Z7Rijdieren.register(modBus);   // Z7-rijdieren: Vadsfiets, Stoomstapper, Stoompony, Tandwielspin
         nl.juiced.guhs.feature.vadsrijk.zone8.rijdieren.Z8RijdierenRegistry.register(modBus);   // z8-rijdieren
         nl.juiced.guhs.feature.vadsrijk.zone9.rijdieren.Z9RijdierenRegistry.register(modBus);   // z9-rijdieren
+        nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Z10RijdierenRegistry.register(modBus);   // z10-rijden
         nl.juiced.guhs.feature.vadsrijk.piep.wezens.PpWezens.register(modBus);   // piep-wezens: Het Piep Paradijs: creatures, residents, Knuffelalbum, pets, the Pluiseenhoorn
         nl.juiced.guhs.feature.vadsrijk.questrobot.QuestRobotRegistry.register(modBus);   // U-QUESTROBOT: /guhs vadsrijk questrobot
         nl.juiced.guhs.feature.vadsrijk.questlopen.QuestLopenRegistry.register(modBus);   // U-QUESTLOPEN: /guhs vadsrijk questlopen (admin main-line walker)
@@ -92,6 +96,9 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone9.spelen.Z9SpelenRegistry.register(modBus);   // z9-spelen
         nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9SpullenRegistry.register(modBus);   // z9-spullen
         nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9LevenRegistry.register(modBus);   // z9-leven
+        nl.juiced.guhs.feature.vadsrijk.zone10.hallen.Z10HallenRegistry.register(modBus);   // z10-hallen (hal1..hal7)
+        nl.juiced.guhs.feature.vadsrijk.zone10.spelen.Z10SpelenRegistry.register(modBus);   // z10-spelen
+        nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10LevenRegistry.register(modBus);   // z10-leven
         nl.juiced.guhs.feature.vadsrijk.zichtbaar.ZichtbaarRegistry.register(modBus);   // U-ZICHTBAAR: worn gear visible on the player (sync)
         nl.juiced.guhs.feature.vadsrijk.grootte.GrootteRegistry.register(modBus);   // U-GROOTTE: /guhs vadsrijk grootte status (map pack)
         nl.juiced.guhs.feature.vadsrijk.ruiters.RuiterRegistry.register(modBus);   // U-RUITERS: ambient guhs riding Pluimguhs
@@ -110,6 +117,8 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Z7KerkerRegistry.register(modBus);   // Z7-kerker: Het Hart van de Centrale + De Kopermijn
         nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidRegistry.register(modBus);   // z8-raid
         nl.juiced.guhs.feature.vadsrijk.zone8.kerker.Z8KerkerRegistry.register(modBus);   // z8-kerker
+        nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidRegistry.register(modBus);   // z10-raid
+        nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerRegistry.register(modBus);   // z10-kerker
         nl.juiced.guhs.feature.vadsrijk.party.PartyRegistry.register(modBus);   // W-PARTY: Party tab (saved parties, group queue) + nep-spelers
         nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortRegistry.register(modBus);   // X-ZONE1: zone gate (open zones, safety net, soft cap)
         nl.juiced.guhs.feature.vadsrijk.vitrine.Vitrine.register(modBus);   // Y-VITRINE: the Vadsrijk-vitrine trophy block (survival base)
@@ -176,5 +185,15 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone9.spelen.Z9SpelenRegistry.payloads(registrar);   // z9-spelen
         nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9SpullenRegistry.payloads(registrar);   // z9-spullen
         nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9LevenRegistry.payloads(registrar);   // z9-leven
+        nl.juiced.guhs.feature.vadsrijk.zone10.Z10Stand.payloads(registrar);   // z10 (contract)
+        nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10VerhaalRegistry.payloads(registrar);   // z10-verhaal
+        nl.juiced.guhs.feature.vadsrijk.zone10.wezens.Z10WezensRegistry.payloads(registrar);   // z10-wezens
+        nl.juiced.guhs.feature.vadsrijk.zone10.bazen.Z10BazenRegistry.payloads(registrar);   // z10-bazen
+        nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerRegistry.payloads(registrar);   // z10-kerker
+        nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidRegistry.payloads(registrar);   // z10-raid
+        nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Z10RijdierenRegistry.payloads(registrar);   // z10-rijden
+        nl.juiced.guhs.feature.vadsrijk.zone10.hallen.Z10HallenRegistry.payloads(registrar);   // z10-hallen
+        nl.juiced.guhs.feature.vadsrijk.zone10.spelen.Z10SpelenRegistry.payloads(registrar);   // z10-spelen
+        nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10LevenRegistry.payloads(registrar);   // z10-leven
     }
 }

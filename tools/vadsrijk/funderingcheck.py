@@ -40,7 +40,8 @@ JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "featur
 ZONES = {"8": (71, -13, 90, 1),   # z8-wereld VERZOEK
          "1": (-11, -11, 11, 18),   # X-Z1GROND: the zone-1 map grid only (wereld/kaart.py TX/TZ; was -20,-16,15,20 = zone 2 too)
           "2": (6, -23, 15, -13), "3": (16, -16, 26, -3), "4": (27, -12, 39, -5),
-         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -39, 69, -26), "9": (87, -26, 98, -14)}   # zone 7: Vadswatt
+         "5": (38, -12, 48, -5), "6": (51, -18, 66, -7), "7": (55, -39, 69, -26), "9": (87, -26, 98, -14),
+         "10": (73, -58, 90, -34)}   # zone 7: Vadswatt; z10: De Holle Berg
 MAX_GAT = 6
 HOOGTE_ZONES = ("1", "2")   # X-Z1GROND: zones checked against the generator's own ground heights (funderingcheck_hoogte.py)
 
@@ -96,6 +97,22 @@ def steden(zone):
              "9": "zone9/wereld/Z9WereldPlekken.java"}
     if zone == "9":          # (Z9WereldPlekken has circles and boxes: De Boekenlegger as a box)
         return [(5968, -1010, 6020, -958)]
+    if zone == "10":         # z10: the areas are data (Z10WereldPlekken reads these files): every town's bounding box, later sources win
+        import json
+        gebied = {}
+        for bron in ("contract", "land", "hal1", "hal2", "hal3", "hal4", "hal5", "hal6", "hal7", "verhaal", "kerker", "raid"):
+            p = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk", "zone10", "plekken", bron + ".json")
+            if os.path.isfile(p):
+                with open(p, encoding="utf-8") as f:
+                    for g in json.load(f).get("gebieden", []):
+                        gebied[g["id"]] = g
+        uit = []
+        for g in gebied.values():
+            if g["soort"] == "stad":
+                r = g.get("straal") or max(g.get("lengte", 0), g.get("breedte", 0)) // 2 or g.get("half", 0)
+                cx, cz = g.get("cx", g.get("x1", 0)), g.get("cz", g.get("z1", 0))
+                uit.append((cx - r, cz - r, cx + r, cz + r))
+        return uit
     p = os.path.join(JAVA, namen.get(zone, ""))
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:

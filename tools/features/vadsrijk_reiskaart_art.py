@@ -43,10 +43,10 @@ def lees_indeling():
     land = {m[1]: tuple(int(v) for v in m[2].split(",")) for m in re.finditer(r"int\[\] (LAND_\w+) = \{([-\d, ]+)\};", vz)}
     c["land"] = land
     c["plekken"] = [dict(id=m[1], zone=int(m[2]), x=int(m[3]), z=int(m[4]), land=land[m[5]])
-                    for m in re.finditer(r'new Plek\("(\w+)", (\d), (-?\d+), (-?\d+), VadsrijkZones\.(LAND_\w+)\)', ri)]
+                    for m in re.finditer(r'new Plek\("(\w+)", (\d+), (-?\d+), (-?\d+), VadsrijkZones\.(LAND_\w+)\)', ri)]
     c["namen"] = [dict(id=m[1], zone=int(m[2]), x=int(m[3]), z=int(m[4]))
-                  for m in re.finditer(r'new Naam\("(\w+)", (\d), (-?\d+), (-?\d+)\)', ri)]
-    assert len(c["plekken"]) == 10 and c["namen"], "ReiskaartIndeling.java not read"   # (Z7-verhaal: + vadswatt; z8: + ridderrijk; z9: + opengeslagen_boek)
+                  for m in re.finditer(r'new Naam\("(\w+)", (\d+), (-?\d+), (-?\d+)\)', ri)]
+    assert len(c["plekken"]) == 11 and c["namen"], "ReiskaartIndeling.java not read"   # (Z7-verhaal: + vadswatt; z8: + ridderrijk; z9: + opengeslagen_boek; z10: + holle_berg, two digits)
     return c
 
 

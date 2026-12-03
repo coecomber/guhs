@@ -286,7 +286,7 @@ public final class RijkHud {
             case "party" -> new int[] {4, h / 2 - 62, 114, 124};   // U-HUD: party frames {x, y, breed, hoog}
             case "z6raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // V-INT: u-z6raid's raid frames {x, y, breed, hoog} (right edge)
             case "z7raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // Z7-RAID: De Wijstoren's raid frames (same spot: never both at once)
-            case "z8raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // z8: De Rijdende Burcht's raid frames (its client registers the part in the HUD editor)
+            case "z8raid", "zone10raid" -> new int[] {w - 118 - 4, 58, 118, 150};   // z8: De Rijdende Burcht's raid frames (its client registers the part in the HUD editor); z10: De Grote Pers, the same spot
             default -> new int[] {0, 0, 0, 0};
         };
     }

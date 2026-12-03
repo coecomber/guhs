@@ -126,6 +126,7 @@ public final class AmbachtVerhaal {
         NiemandslandHaken.registreer();   // Ronde 19: the no-man's-land spots between zones 6 and 7
         Zone8Haken.registreer();   // z8: Het Ridderrijk
         Zone9Haken.registreer();   // z9: Het Opengeslagen Boek
+        Zone10Haken.registreer();   // z10: De Holle Berg
         PiepHaken.registreer();   // Het Piep Paradijs (number 99 in these tables only)
         plekken();
         MateriaalTas.GEGEVEN.add(AmbachtVerhaal::verzameld);
