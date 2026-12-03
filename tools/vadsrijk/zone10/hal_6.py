@@ -712,8 +712,9 @@ def leiding_hal5(W):
     """the grey Persleiding of drill tower 3 (hall 5 slice: it runs along gallery 5-6 and ends at (5301.4, 91, -3186.8)): on over the
     quay and the moat into the west wall of the fortress; same pipe (radius 1.6, light grey concrete + polished andesite), iron rings
     every 9, legs of polished blackstone down to the quay."""
+    s0 = (5292.6, 89.8, -3190.7)                           # hal5's real end (its pipe stops at about (5293, 90, -3191))
     p, q = (5301.4, 91.0, -3186.8), (VX0 + 2.5, 91.0, -3186.8)
-    W.buis([p, q], 1.6, A.Mix(("light_gray_concrete", 3), ("polished_andesite", 2), seed=18))
+    W.buis([s0, p, q], 1.6, A.Mix(("light_gray_concrete", 3), ("polished_andesite", 2), seed=18))
     L = q[0] - p[0]
     for t in np.arange(4, L, 9):
         x = p[0] + t
