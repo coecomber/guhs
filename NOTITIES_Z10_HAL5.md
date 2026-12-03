@@ -114,7 +114,9 @@ Areas: zone10_kathedraal (the land's oval, unchanged), zone10_hartbrug (now an O
   heads are client decor of other slices.
 
 ## 6. Tests
-See the final report (`guhs_vw_tools/z10hal5/`): `-Pgt=Z10Hal5GameTests,Z10ContractGameTests`.
+`GUHS_SLOTS=2 gradle_slot.sh ... compileJava kaartPak runGameTestServer --offline -Pgt=Z10Hal5GameTests,Z10ContractGameTests`
+(log `guhs_vw_tools/z10hal5/gametest1.log`): **all 8 required tests passed** (z10_hal5.kathedraal + the 7 of Z10Contract, incl. `plekken`:
+anchors in their areas, steentjes 13..15 in hall 5).
 
 ## 7. VERZOEKEN
 | to | what | why |
