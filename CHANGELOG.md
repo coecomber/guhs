@@ -3,6 +3,11 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.2 — Minecraft 26.1.2
+
+- **Day and night field bosses:** Queen Wormelina and De Ontspoorde Stoomwals only come by day, The Salt Colossus and De Vonkenkoningin only at night. When their respawn time is over at the wrong time of day, the arena board and the Bazenboek now say "returns when day breaks / night falls" instead of standing on 0:00.
+- **Zone-7 pets:** the Opwindmuisje (Automaat-Bezorgers) and the Stoomkikker (Stoomkevers) now drop 3% of the time instead of 1%.
+
 ## 1.12.1 — Minecraft 26.1.2
 
 - **Lag fix:** the turning gear wheels of the Tandwielgang (zone-7 dungeon) moved their spokes to 0,0,0 as invisible displays on every turn (a partial entity load reset their position); tens of thousands piled up next to Zwamzoet and lagged the server for whoever came near. Spokes now keep their data (`Nbt.merge`), leftovers are removed when they load. The melting crystal shards of zone 2 had the same pattern and are fixed too.
