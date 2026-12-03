@@ -429,11 +429,13 @@ def hub(b, z):
                    for i in ("koortje", "plukken", "vissen", "honing", "fruit"))
     K = D["koor"]
     noten = [ESC(b.npc[x]["naam"]) if x in b.npc else "?" for x in K["leden"]]
-    koor = p(ESC(f"Ask Zangmeester Bubbelbas in the Zangkom to sing. After four counts the tune starts: {len(K['wijs'])} beats, five Blubs with one note each. The Blub whose turn it is "
-                 f"lights up half a beat early; right-click it exactly on the beat. Exactly right = 2 points, a little off = 1, the wrong Blub or too late = 0. From {K['genoeg']} of the {len(K['wijs']) * 2} "
+    koor = p(ESC(f"Ask Zangmeester Bubbelbas in the Zangkom to sing, then stand in the lilac ring on the stage, right between the five Blubs (from there you reach them all). "
+                 f"After four counts the tune starts: {len(K['wijs'])} beats, five Blubs with one note each. The Blub whose turn it is "
+                 f"glows; right-click it while it glows. Right on the beat = 2 points, a little early or late = 1, the wrong Blub or nothing = 0. From {K['genoeg']} of the {len(K['wijs']) * 2} "
                  f"points the whole choir sings along and it counts for good (★); {K['twee']} points = ★★, {K['drie']} points = ★★★. Try as often as you like, and stay close to the stage."),
-             ESC(f"Vraag Zangmeester Bubbelbas in de Zangkom om te zingen. Na vier tellen begint het wijsje: {len(K['wijs'])} tellen, vijf Blubs met elk één noot. De Blub die aan de beurt is, "
-                 f"gaat een halve tel van tevoren gloeien; rechtsklik hem precies op de tel. Precies raak = 2 punten, een tikje ernaast = 1, de verkeerde Blub of te laat = 0. Vanaf {K['genoeg']} van de {len(K['wijs']) * 2} "
+             ESC(f"Vraag Zangmeester Bubbelbas in de Zangkom om te zingen en ga dan in de lila kring op het podium staan, midden tussen de vijf Blubs (van daar tik je ze allemaal aan). "
+                 f"Na vier tellen begint het wijsje: {len(K['wijs'])} tellen, vijf Blubs met elk één noot. De Blub die aan de beurt is, "
+                 f"licht op; rechtsklik hem zolang hij licht. Precies op de tel = 2 punten, iets te vroeg of te laat = 1, de verkeerde Blub of niets = 0. Vanaf {K['genoeg']} van de {len(K['wijs']) * 2} "
                  f"punten zingt het hele koortje mee en telt het voorgoed (★); {K['twee']} punten = ★★, {K['drie']} punten = ★★★. Je mag het zo vaak proberen als je wilt, maar blijf in de buurt van het podium."))
     if noten:
         koor += spoiler("<p><b>" + " ".join(noten[i] for i in K["wijs"]) + "</b></p>", "The conductor's crib sheet: click for the tune", "Het spiekbriefje van de dirigent: klik voor het wijsje")
