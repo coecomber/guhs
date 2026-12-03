@@ -58,8 +58,13 @@ public class VadsrijkQuestWezensGameTests {
                     continue;
                 }
                 String doel = buit ? d.bron().isEmpty() ? "*" : d.bron() : d.doel();
+                if (doel.contains("vr_zone10_baas_bergeshart")) {
+                    continue;   // z10-wezens: the victim fight of hq06 is started by the story (zone10_hart:start), no spawner
+                }
                 boolean kan = Spawners.alle().stream().filter(s -> !s.id().startsWith("test:") && !s.id().startsWith("z7kerker:")
-                                && !s.id().startsWith("z8kerker:") && !s.id().startsWith("z8raid:"))
+                                && !s.id().startsWith("z8kerker:") && !s.id().startsWith("z8raid:")
+                                && !s.id().startsWith("zone10kerker:") && !s.id().startsWith("z10kerker:") && !s.id().startsWith("zone10raid:")
+                                && !s.id().startsWith("z10raid:"))   // z10-wezens: zone 10's dungeon and raid as zone 8's
                         .anyMatch(s -> doel.equals("*") || gebieden(s).stream().anyMatch(g -> NpcHaken.pastMob(doel, type(s), g)));
                 if (!kan) {
                     fout.add(q.id() + ": nothing spawns for " + doel);
