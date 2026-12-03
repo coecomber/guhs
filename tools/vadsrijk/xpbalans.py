@@ -1,4 +1,4 @@
-"""W-BALANS: xp balance per zone of Het Vadsrijk (zones 1-9).
+"""W-BALANS: xp balance per zone of Het Vadsrijk (zones 1-10).
 
 Reads the quest data (src/main/resources/data/guhs/vadsrijk/npc/quests*.json) and models the rest from the Java formulas:
   * curve      kern/Levels.java          stap(l) = round(40 + 25 * l^1.6) up to lv 40, from there x2 per 16 levels (1.11.1 curve C)
@@ -116,6 +116,12 @@ ZONES = {
             gebieden={"z9_links": (79, 81), "z9_linkerrand": (80, 82), "z9_haag": (82, 83), "z9_vouw": (81, 82), "z9_rechts": (82, 84), "z9_inkt": (83, 85),
                       "z9_rechterrand": (83, 86)},
             kerker=None),
+    # z10-verhaal: De Holle Berg (advice 84-91, the raid lv 90, top 92): main line x1,35 (Beloningen.HOOFD_XP_ZONE10), side quests,
+    # De Diepe Mijn (88-89, its last boss lv 89). Target (task): a normal player ~84,6 -> ~91,5
+    10: dict(naam="De Holle Berg", file="quests_zone10.json", doel=91, mob="std", vrij=True,
+             gebieden={"zone10_gal_12": (84, 85), "zone10_glimgrot": (85, 86), "zone10_dieptal": (86, 87), "zone10_vergeten_rijk": (87, 88),
+                       "zone10_kathedraal": (88, 89), "zone10_pers_buiten": (90, 90), "zone10_flank_oost": (90, 91)},
+             kerker=("De Diepe Mijn", 88, 89, 89, 89)),
 }
 
 
@@ -158,6 +164,8 @@ BAAS_EVENT = {
     "z7:kerker_klaar": lambda: baas_std(68),
     "z8:reus": lambda: baas_std(78), "z8:draak": lambda: baas_std(78), "z8:kerker_klaar": lambda: baas_std(79),
     "z9:wolf": lambda: baas_std(82),
+    # z10-verhaal: the victim fight of hq06 (Bergeshart, slice bazen) and the raid (first clear, hq08's first step)
+    "zone10:hart_klaar": lambda: baas_std(89), "zone10:raid_klaar": lambda: baas_deel(90, 0.5),
 }
 # optional bosses with no quest (first kill only), per zone
 EXTRA_BAZEN = {
@@ -174,6 +182,9 @@ EXTRA_BAZEN = {
     # z8: the dungeon's two minibosses, the raid (3 x 0.15, Brie 0.50; first clear)
     8: [("Deurwachters", lambda: baas_deel(78, 0.20)), ("Kruimels", lambda: baas_deel(78, 0.20)), ("De Grote Stempel", lambda: baas_deel(80, 0.15)),
         ("Streng", lambda: baas_deel(80, 0.15)), ("Achtervolging", lambda: baas_deel(80, 0.15)), ("raidbaas", lambda: baas_deel(80, 0.50))],
+    # z10-verhaal: the dungeon's first two bosses; the raid's first three parts (Drukduim is hq08's meld)
+    10: [("Knipperlicht", lambda: baas_deel(88, 0.20)), ("Stutreus", lambda: baas_deel(89, 0.20)), ("Knarsbeen", lambda: baas_deel(90, 0.15)),
+         ("Kwark", lambda: baas_deel(90, 0.15)), ("Buizenpost", lambda: baas_deel(90, 0.15))],
 }
 
 ZIJ = ("zij", "rijdier")
@@ -182,7 +193,7 @@ ZIJ = ("zij", "rijdier")
 SCHAAL = {}   # what-if: {zone: (main factor, side factor)} (--schaal 4:1.4:1.2)
 
 
-HOOFD_FACTOR = {2: 0.75, 3: 0.5, 4: 1.10, 5: 0.65, 6: 0.5, 7: 1.35, 8: 1.35}   # Beloningen.xpFactor (1.11.1)
+HOOFD_FACTOR = {2: 0.75, 3: 0.5, 4: 1.10, 5: 0.65, 6: 0.5, 7: 1.35, 8: 1.35, 10: 1.35}   # Beloningen.xpFactor (1.11.1)
 
 
 def zone_van(qid):
@@ -247,8 +258,8 @@ def kill_xp(zone, q):
 
 
 # the cave boss's share of a level: GrotBaas.xpFactor (first run) / herhaalFactor (later runs); zone 7 = the Kopermijn (Boorkop.DEEL)
-KERKER_BAAS_F = {1: 0.50, 2: 0.75, 3: 0.86, 4: 0.86, 5: 0.50, 6: 0.50, 7: 0.60, 8: 0.35}
-KERKER_HERHAAL_F = {1: 0.50, 2: 0.60, 3: 0.60, 4: 0.55, 5: 0.45, 6: 0.50, 7: 0.60, 8: 0.35}
+KERKER_BAAS_F = {1: 0.50, 2: 0.75, 3: 0.86, 4: 0.86, 5: 0.50, 6: 0.50, 7: 0.60, 8: 0.35, 10: 0.35}
+KERKER_HERHAAL_F = {1: 0.50, 2: 0.60, 3: 0.60, 4: 0.55, 5: 0.45, 6: 0.50, 7: 0.60, 8: 0.35, 10: 0.35}
 
 
 def kerker_xp(zone, eerste=True):
@@ -275,7 +286,7 @@ def grind_rate(zone, level, kpm):
     return kpm * mob_xp(zone, best), best
 
 
-ZONE_TOP = {1: 20, 2: 30, 3: 50, 4: 56, 5: 60, 6: 70, 7: 70, 8: 82, 9: 86}   # ZonePoort.TOP
+ZONE_TOP = {1: 20, 2: 30, 3: 50, 4: 56, 5: 60, 6: 70, 7: 70, 8: 82, 9: 86, 10: 92}   # ZonePoort.TOP
 
 
 def rem(level, doel):
@@ -386,7 +397,7 @@ def keten(met_zij, clears, kpm, onderweg):
     """All six zones in a row; each zone entered at max(own xp, the zone's entry gate); the player grinds to the target first."""
     uit = {}
     xp = 0
-    for z in range(1, 10):
+    for z in range(1, 11):
         xp = max(xp, totaal(poort(z)))
         r = simuleer(z, xp, met_zij, clears, kpm, extra_bazen=met_zij, onderweg=onderweg)
         uit[z] = r
@@ -396,14 +407,14 @@ def keten(met_zij, clears, kpm, onderweg):
 
 def los(met_zij, clears, kpm, onderweg):
     """Every zone on its own, entered at EXACTLY its entry gate (the player who only just made it: the strict test)."""
-    return {z: simuleer(z, totaal(poort(z)), met_zij, clears, kpm, extra_bazen=met_zij, onderweg=onderweg) for z in range(1, 10)}
+    return {z: simuleer(z, totaal(poort(z)), met_zij, clears, kpm, extra_bazen=met_zij, onderweg=onderweg) for z in range(1, 11)}
 
 
 def puur():
     """Quest xp only, no kills, no grinding at all (a pure cumulative number)."""
     out = {}
     m = s = 0
-    for z in range(1, 10):
+    for z in range(1, 11):
         qs = laad(z)
         m += sum(q["beloning"]["xp"] for q in qs if q["soort"] == "hoofd")
         kl = [q["beloning"]["xp"] for q in qs if q["soort"] == "klasse"]
@@ -436,7 +447,7 @@ def tabel(kpm, onderweg):
         w("")
         w("| Zone | Doel | Binnen A / B | Uit A | Uit B | Uit C | Grind A | Grind B | Grind C | Grindtempo |")
         w("|---|---|---|---|---|---|---|---|---|---|")
-        for z in range(1, 10):
+        for z in range(1, 11):
             a, b, c = res["A"][z], res["B"][z], res["C"][z]
             w(f"| {z} {ZONES[z]['naam']} | {a['doel']} | {a['lv_in']:.1f} / {b['lv_in']:.1f} | {a['lv_uit']:.2f} | {b['lv_uit']:.2f} | "
               f"{c['lv_uit']:.2f} | {_g(a)} | {_g(b)} | {_g(c)} | {b['rate']:.0f} xp/min (mobs lv {b['area']}) |")
@@ -446,7 +457,7 @@ def tabel(kpm, onderweg):
     w("")
     w("| Zone | Hoofd-xp | Zij-xp | Kills (quest + onderweg) | Bazen (1e keer) | 1 kerker-run | Kerker | Zij niet gehaald (level) |")
     w("|---|---|---|---|---|---|---|---|")
-    for z in range(1, 10):
+    for z in range(1, 11):
         b = res[z]["bron"]
         w(f"| {z} | {b['hoofd']} | {b['zij']} | {b['kills']} | {b['bazen']} | {kerker_xp(z)} | {_kerker(z)} | "
           f"{', '.join(res[z]['overgeslagen']) or '-'} |")
@@ -465,7 +476,7 @@ def hoofd_runs_tabel(kpm, onderweg, runs):
     w("")
     w("| Zone | Kerker (1 run) | " + " | ".join(f"Grind {n} runs" for n in reeks) + " | Uit (" + str(runs) + " runs) |")
     w("|---|---|" + "---|" * (len(reeks) + 1))
-    for z in range(1, 10):
+    for z in range(1, 11):
         rs = {n: simuleer(z, totaal(poort(z)), False, n, kpm, extra_bazen=False, onderweg=onderweg) for n in reeks}
         k = kerker_xp(z)
         if not k:
@@ -481,12 +492,12 @@ def keten_samenvatting(kpm):
     w("")
     w("### Keten bij 0 / 2 / 5 kills onderweg per quest (uit-level per zone, A = alleen hoofd, B = hoofd + zij + bazen)")
     w("")
-    w("| Kills onderweg | " + " | ".join(f"z{z} A / B" for z in range(1, 10)) + " | B haalt het max-level bij |")
+    w("| Kills onderweg | " + " | ".join(f"z{z} A / B" for z in range(1, 11)) + " | B haalt het max-level bij |")
     w("|---|" + "---|" * 7)
     for ow in (0, 2, 5):
         ra, rb = keten(False, 0, kpm, ow), keten(True, 0, kpm, ow)
-        cap = next((f"z{z} {rb[z]['cap_bij']}" for z in range(1, 10) if rb[z]["cap_bij"]), "-")
-        w(f"| {ow} | " + " | ".join(f"{ra[z]['lv_uit']:.1f} / {rb[z]['lv_uit']:.1f}" for z in range(1, 10)) + f" | {cap} |")
+        cap = next((f"z{z} {rb[z]['cap_bij']}" for z in range(1, 11) if rb[z]["cap_bij"]), "-")
+        w(f"| {ow} | " + " | ".join(f"{ra[z]['lv_uit']:.1f} / {rb[z]['lv_uit']:.1f}" for z in range(1, 11)) + f" | {cap} |")
 
 
 def main():

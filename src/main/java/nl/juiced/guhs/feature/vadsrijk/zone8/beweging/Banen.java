@@ -189,6 +189,20 @@ public final class Banen {
         }
     }
 
+    // z10-verhaal VERZOEK: another zone's one-way track (zone 10's smuggler boat through the Smokkelgeul, Z10Boot). Call it from common
+    // mod setup (both sides, same order): BaanZitje sends a trip as its index in RITTEN. Only the id must be new.
+    public static synchronized Rit voeg(String id, Soort soort, List<Vec3> punten, String uit, float snel, double hang) {
+        Rit al = van(id);
+        if (al != null) {
+            return al;
+        }
+        Baan b = new Baan(id, soort, punten, uit, List.of());
+        ALLE.put(id, b);
+        Rit r = new Rit(id, b, 0, b.lengte(), snel, hang);
+        RITTEN.add(r);
+        return r;
+    }
+
     private static void rit(String id, float snel) {
         Baan b = ALLE.get(id);
         RITTEN.add(new Rit(id, b, 0, b.lengte(), snel, b.soort == Soort.KABEL ? HANG : -0.25));

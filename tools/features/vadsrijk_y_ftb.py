@@ -30,10 +30,11 @@ K = "guh:normal"
 ZONES = {1: ("De Knuffelzwammen", "The Snuggle Shrooms"), 2: ("De Splinterpieken", "The Splinter Peaks"),
          3: ("De Schemerwortel", "The Duskroot"), 4: ("De Lampionkust", "The Lantern Coast"), 5: ("Hoogvads", "Highchonk"),
          6: ("Het Zijdeland", "The Silklands"), 7: ("Vadswatt", "Vadswatt"),
-         8: ("Het Ridderrijk", "Het Ridderrijk"), 9: ("Het Opengeslagen Boek", "Het Opengeslagen Boek")}   # Z7-verhaal: + zone 7; z8, z9
+         8: ("Het Ridderrijk", "Het Ridderrijk"), 9: ("Het Opengeslagen Boek", "Het Opengeslagen Boek"),
+         10: ("De Holle Berg", "De Holle Berg")}   # Z7-verhaal: + zone 7; z8, z9; z10-verhaal
 # the last main quest of each zone (zone 9 has none: the thirteen closing lines, Z9Stand.alle; the Java finds it from the quest data too, VrFtb.eindQuest; a gametest compares both)
 EIND = {1: "hq12_schaduw", 2: "z2_hq12_hartsplinter", 3: "z3_hq15_hoogvads", 4: "z4_hq07_opstijgpier", 5: "z5_hq10_stormrand",
-        6: "z6_hq10_moederoase", 7: "z7_hq05_wijstoren", 8: "z8_hq05_ronde_tafel"}
+        6: "z6_hq10_moederoase", 7: "z7_hq05_wijstoren", 8: "z8_hq05_ronde_tafel", 10: "zone10_hq08_grenspoort"}
 REKRUUT_QUEST = "hq05_klodderreus"
 
 FACES = ("north", "south", "east", "west", "up", "down")
@@ -200,6 +201,35 @@ def _zone9():
                 light=5, sound="WOOD")
 
 
+def _zone10():
+    """z10-verhaal: a little hollow mountain with a lantern in its door and one flat top."""
+    return dict(nl="Holle Bergje", en="Holle Bergje",
+                tex={"rots": "stone", "rots2": "andesite", "sneeuw": "snow_block", "deur": "dark_oak_planks", "licht": "glowstone", "roze": "pink_wool"},
+                el=[doos((2, 0, 2), (14, 3, 14), "rots2"),
+                    doos((3, 3, 3), (13, 7, 13), "rots"),
+                    doos((4, 7, 4), (12, 10, 12), "rots"),
+                    doos((5, 10, 5), (9, 13, 9), "rots2"),
+                    doos((9, 10, 7), (12, 12, 10), "rots"),
+                    doos((5, 13, 5), (9, 13.5, 9), "sneeuw"),
+                    doos((6.5, 0.5, 1.6), (9.5, 4.5, 2.1), "deur"),
+                    doos((7.5, 2, 1.4), (8.5, 3, 1.6), "licht"),
+                    doos((10, 7, 10), (11, 8, 13.1), "roze")],
+                light=7, sound="STONE")
+
+
+def _raid10():
+    """z10-verhaal: the trophy of De Grote Pers: an iron thimble with a knitted sock pulled over a thumb."""
+    return dict(nl="Vingerhoed met Sok", en="Vingerhoed met Sok",
+                tex={"voet": "polished_deepslate", "ijzer": "iron_block", "rand": "chain", "sok": "red_wool", "sok2": "white_wool"},
+                el=[doos((4, 0, 4), (12, 2, 12), "voet"),
+                    doos((5, 2, 5), (11, 9, 11), "ijzer"),
+                    doos((5.5, 9, 5.5), (10.5, 11, 10.5), "ijzer"),
+                    doos((4.75, 2, 4.75), (11.25, 3, 11.25), "rand"),
+                    doos((6.5, 11, 6.5), (9.5, 15, 9.5), "sok"),
+                    doos((6.4, 12.5, 6.4), (9.6, 13.25, 9.6), "sok2")],
+                light=2, sound="METAL")
+
+
 def _raid8():
     """z8: the trophy of De Rijdende Burcht: a medal of biscuit on a little wheel."""
     return dict(nl="Medaille voor het Eerlijk Toegeven", en="Medaille voor het Eerlijk Toegeven",
@@ -246,7 +276,8 @@ def _raid():
 # the "Geheimpjesdoosje" of each zone: one model, its lid and gem in the zone's colours
 GEHEIM_KLEUR = {1: ("pink_wool", "amethyst_block"), 2: ("light_blue_wool", "diamond_block"), 3: ("purple_wool", "emerald_block"),
                 4: ("orange_wool", "copper_block"), 5: ("white_wool", "lapis_block"), 6: ("yellow_wool", "raw_gold_block"),
-                7: ("magenta_wool", "oxidized_copper"), 8: ("red_wool", "iron_block"), 9: ("pink_terracotta", "gold_block")}
+                7: ("magenta_wool", "oxidized_copper"), 8: ("red_wool", "iron_block"), 9: ("pink_terracotta", "gold_block"),
+                10: ("gray_wool", "amethyst_block")}
 
 
 def _geheim(n):
@@ -263,22 +294,24 @@ def _geheim(n):
 def blokken():
     """id (without the guhs: prefix) -> spec, in creative-tab order."""
     b = {P + "rekruut": _rekruut()}
-    for n, f in enumerate((_zone1, _zone2, _zone3, _zone4, _zone5, _zone6, _zone7, _zone8, _zone9), 1):
+    for n, f in enumerate((_zone1, _zone2, _zone3, _zone4, _zone5, _zone6, _zone7, _zone8, _zone9, _zone10), 1):
         b[P + f"zone{n}"] = f()
     b[P + "raid"] = _raid()
     b[P + "raid7"] = _raid7()   # Z7-verhaal
     b[P + "raid8"] = _raid8()   # z8
-    for n in range(1, 10):
+    b[P + "raid10"] = _raid10()   # z10-verhaal
+    for n in range(1, 11):
         b[P + f"geheim{n}"] = _geheim(n)
     # the tooltip line
     b[P + "rekruut"].update(lore_nl="Beloning: rekruut van De Knuffelorde in Het Vadsrijk",
                             lore_en="Reward: recruit of the Snuggle Order in The Chonkdom")
-    for n in range(1, 10):
+    for n in range(1, 11):
         b[P + f"zone{n}"].update(lore_nl=f"Beloning: Zone {n} van Het Vadsrijk uitgespeeld",
                                  lore_en=f"Reward: Zone {n} of The Chonkdom completed")
         b[P + f"geheim{n}"].update(lore_nl=f"Beloning: alle geheimpjes van zone {n} van Het Vadsrijk gevonden",
                                    lore_en=f"Reward: every secret of zone {n} of The Chonkdom found")
     b[P + "raid7"].update(lore_nl="Beloning: De Wijstoren van Het Vadsrijk verslagen", lore_en="Reward: The Pointing Tower of The Chonkdom defeated")
+    b[P + "raid10"].update(lore_nl="Beloning: De Grote Pers van Het Vadsrijk verslagen", lore_en="Beloning: De Grote Pers van Het Vadsrijk verslagen")
     b[P + "raid8"].update(lore_nl="Beloning: De Rijdende Burcht van Het Vadsrijk verslagen", lore_en="Beloning: De Rijdende Burcht van Het Vadsrijk verslagen")
     b[P + "raid"].update(lore_nl="Beloning: De Sterrendovende Toren van Het Vadsrijk verslagen",
                          lore_en="Reward: The Stardousing Tower of The Chonkdom defeated")
@@ -313,15 +346,16 @@ def teksten():
 FTB_CHAPTER = "guhs_vadsrijk"
 FTB_PORTRAIT = "guh:golden"
 FTB_SECTIES = [
-    ("vr_orde", "De Knuffelorde", "guh:normal", ["vr_ftb_rekruut"] + [f"vr_ftb_poort{n}" for n in range(2, 10)]),
-    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 10)] + ["vr_ftb_raid", "vr_ftb_raid7"]
+    ("vr_orde", "De Knuffelorde", "guh:normal", ["vr_ftb_rekruut"] + [f"vr_ftb_poort{n}" for n in range(2, 11)]),
+    ("vr_avontuur", "Het avontuur", "guh:golden", [f"vr_ftb_zone{n}" for n in range(1, 11)] + ["vr_ftb_raid", "vr_ftb_raid7"]
      + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]
-     + ["vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren"] + ["vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"]),   # z8; Z7-verhaal: + Vadswatt's field bosses, pets and the take-home snail
-    ("vr_geheimpjes", "Geheimpjes", "guh:choco", [f"vr_ftb_geheimen{n}" for n in range(1, 10)]),
+     + ["vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren"] + ["vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"]
+     + ["vr_ftb_raid10", "vr_ftb_zone10_veldbazen", "vr_ftb_zone10_huisdieren"]),   # z8; z10-verhaal; Z7-verhaal: + Vadswatt's field bosses, pets and the take-home snail
+    ("vr_geheimpjes", "Geheimpjes", "guh:choco", [f"vr_ftb_geheimen{n}" for n in range(1, 11)]),
 ]
 # the only real dependencies of the chapter: what lies in a zone hangs behind that zone's "is open!" quest (the zone gate)
 FTB_DEPS = {}
-for _n in range(2, 10):
+for _n in range(2, 11):
     FTB_DEPS[f"vr_ftb_zone{_n}"] = [f"vr_ftb_poort{_n}"]
     FTB_DEPS[f"vr_ftb_geheimen{_n}"] = [f"vr_ftb_poort{_n}"]
 FTB_DEPS["vr_ftb_raid"] = ["vr_ftb_poort6"]
@@ -334,14 +368,18 @@ for _k in ["vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren"]:
     FTB_DEPS[_k] = ["vr_ftb_poort8"]
 for _k in ["vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"]:
     FTB_DEPS[_k] = ["vr_ftb_poort9"]
+# z10-verhaal: the raid's quest only after zone 10's story reached the Pers (its trophy needs hq07); the rest behind the gate
+FTB_DEPS["vr_ftb_raid10"] = ["vr_ftb_poort10"]
+for _k in ["vr_ftb_zone10_veldbazen", "vr_ftb_zone10_huisdieren"]:
+    FTB_DEPS[_k] = ["vr_ftb_poort10"]
 # extra FTB Quests fields per quest
-FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7", "vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren", "vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"] + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]
+FTB_VELDEN = {k: {"hide_dependency_lines": True} for k in (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7", "vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren", "vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren", "vr_ftb_raid10", "vr_ftb_zone10_veldbazen", "vr_ftb_zone10_huisdieren"] + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"]
                                                            
-                                                           + [f"vr_ftb_{s}{n}" for s in ("zone", "geheimen") for n in range(1, 10)]
-                                                           + [f"vr_ftb_poort{n}" for n in range(2, 10)])}
+                                                           + [f"vr_ftb_{s}{n}" for s in ("zone", "geheimen") for n in range(1, 11)]
+                                                           + [f"vr_ftb_poort{n}" for n in range(2, 11)])}
 for _k in FTB_DEPS:
     FTB_VELDEN[_k]["hide_until_deps_complete"] = True
-for _n in range(2, 10):
+for _n in range(2, 11):
     FTB_VELDEN[f"vr_ftb_poort{_n}"].update(invisible=True, size=0.75)
 
 # the Vadsrijk-vitrine of slice y-vitrine (110-y-vitrine): the trophy cabinet for your base, given with the recruit quest
@@ -358,11 +396,11 @@ def ftb(fq):
       "Vind de ingestorte ordetempel in de Guhmensie en stap door het portaal. Op &dKnuffelkamp&r leert Sergeant Pluizebol je het vak: "
       "rond je opleiding af door de Klodderreus op te vrolijken. " + ELK + "\n\n" + CLAIM_REGEL,
       f"guhs:{P}rekruut", [met(adv("vr_ftb_rekruut"), "Opleiding op Knuffelkamp af")], rewards=((f"guhs:{P}rekruut", 1), (VITRINE, 1)), shape="gear")
-    for n in range(2, 10):
+    for n in range(2, 11):
         q(f"vr_ftb_poort{n}", f"Zone {n} is open!",
           f"De Knuffelorde vliegt nu ook naar &d{ZONES[n][0]}&r. De quests van zone {n} staan nu in dit hoofdstuk.",
           "minecraft:filled_map", [met(adv(f"vr_ftb_poort{n}"), f"Zone {n} is open")], rewards=(), shape="diamond")
-    for n in range(1, 10):
+    for n in range(1, 11):
         q(f"vr_ftb_zone{n}", f"Zone {n} uitgespeeld",
           (f"Breng in &d{ZONES[n][0]}&r alle dertien slotregels terug. Elk sprookje een einde, in elke volgorde. " if n == 9 else
            f"Speel het verhaal van &d{ZONES[n][0]}&r helemaal uit, tot en met de laatste hoofdquest. ") + ELK + "\n\n" + CLAIM_REGEL,
@@ -405,9 +443,21 @@ def ftb(fq):
     q("vr_ftb_z9_huisdieren", "Het Opengeslagen Boek: de huisdieren",
       "Verzamel de twee huisdieren van Het Opengeslagen Boek: het Boekenwurmpje (alle strookjes) en het Schaakpionnetje (het reuzenschaakbord). " + ELK,
       "minecraft:lead", [met(adv("vr_ftb_z9_huisdieren"), "Twee huisdieren van Het Opengeslagen Boek")], rewards=())
-    for n in range(1, 10):
+    # z10-verhaal: zone 10's raid, field bosses and pets
+    q("vr_ftb_raid10", "De Grote Pers verslagen",
+      "Bestorm met je groep (of heel dapper alleen) &dDe Grote Pers&r, de raid van zone 10, en vrolijk &dMaarschalk Drukduim&r op. "
+      "De eerste keer telt. " + ELK + "\n\n" + CLAIM_REGEL,
+      f"guhs:{P}raid10", [met(adv("vr_ftb_raid10"), "De Grote Pers verslagen")], rewards=((f"guhs:{P}raid10", 1),), shape="gear")
+    q("vr_ftb_zone10_veldbazen", "De Holle Berg: de veldbazen",
+      "Stop &dDe Grote Boorworm&r in De Put van Dieptal en vrolijk &dDe Kristalreus&r op in De Kristalkathedraal. " + ELK,
+      "minecraft:amethyst_block", [met(adv("vr_ftb_zone10_veldbazen"), "Beide veldbazen van De Holle Berg")], rewards=(), shape="hexagon")
+    q("vr_ftb_zone10_huisdieren", "De Holle Berg: alle huisdieren",
+      "Verzamel de vijf huisdieren van De Holle Berg: de Mijnkanarie, het Glimwormpje, het Kristalslakje, het Grotvleermuisje en het Salamandertje. " + ELK,
+      "minecraft:lead", [met(adv("vr_ftb_zone10_huisdieren"), "Vijf huisdieren van De Holle Berg")], rewards=())
+    for n in range(1, 11):
         q(f"vr_ftb_geheimen{n}", f"Alle geheimpjes van zone {n}",
           (f"Vind in &d{ZONES[n][0]}&r alle geheimen, schatten, brieven en verloren strookjes. Je" if n == 9 else
+           f"Vind in &d{ZONES[n][0]}&r alle geheimen, schatten, brieven en Gelukssteentjes. Je" if n == 10 else
            f"Vind in &d{ZONES[n][0]}&r alle geheimen, verloren knuffels en puzzels. Je") + f" &dVerkenningsboek&r (B) houdt bij wat je nog "
           f"mist. " + ELK + "\n\n" + CLAIM_REGEL,
           f"guhs:{P}geheim{n}", [met(adv(f"vr_ftb_geheimen{n}"), f"Geheimpjes van zone {n}")], rewards=((f"guhs:{P}geheim{n}", 1),))
@@ -418,14 +468,15 @@ def wiki_verborgen(open_zones=1):
     weg = ([] if open_zones >= 6 else ["vr_ftb_raid"]) + ([] if open_zones >= 7 else ["vr_ftb_raid7"] + ["vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_z7_slakje"])
     weg += [] if open_zones >= 8 else ["vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren"]
     weg += [] if open_zones >= 9 else ["vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"]
+    weg += [] if open_zones >= 10 else ["vr_ftb_raid10", "vr_ftb_zone10_veldbazen", "vr_ftb_zone10_huisdieren"]
     for n in range(max(2, open_zones + 1), 10):
         weg += [f"vr_ftb_zone{n}", f"vr_ftb_geheimen{n}", f"vr_ftb_poort{n}"]
     return weg
 
 
 def advancement_namen():
-    return (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7", "vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren", "vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren"] + [f"vr_ftb_zone{n}" for n in range(1, 10)]
-            + [f"vr_ftb_geheimen{n}" for n in range(1, 10)] + [f"vr_ftb_poort{n}" for n in range(2, 10)])
+    return (["vr_ftb_rekruut", "vr_ftb_raid", "vr_ftb_raid7", "vr_ftb_z7_veldbazen", "vr_ftb_z7_huisdieren", "vr_ftb_raid8", "vr_ftb_z8_veldbazen", "vr_ftb_z8_huisdieren", "vr_ftb_z9_wolf", "vr_ftb_z9_huisdieren", "vr_ftb_raid10", "vr_ftb_zone10_veldbazen", "vr_ftb_zone10_huisdieren"] + [f"vr_ftb_zone{n}" for n in range(1, 11)]
+            + [f"vr_ftb_geheimen{n}" for n in range(1, 11)] + [f"vr_ftb_poort{n}" for n in range(2, 11)])
 
 
 # ---- the resources ----------------------------------------------------------------------------------------------------------

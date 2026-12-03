@@ -1,0 +1,111 @@
+{
+  "teller:zone10_spoor": {
+    "item": "minecraft:white_wool",
+    "kleur": "E8E0D0",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "teller:zone10_opateken": {
+    "item": "minecraft:chiseled_stone_bricks",
+    "kleur": "FFFFFF",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "teller:zone10_tablet": {
+    "item": "minecraft:brick",
+    "kleur": "C8A070",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "teller:zone10_boorgat": {
+    "item": "minecraft:moss_block",
+    "kleur": "7ADC5A",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "teller:zone10_nest": {
+    "item": "minecraft:hay_block",
+    "kleur": "C07040",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "guhs:vr_zone10_npc_glimzwam": {
+    "item": "minecraft:glow_lichen",
+    "kleur": "9AF0FF",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "guhs:vr_zone10_npc_steenwortel": {
+    "item": "minecraft:carrot",
+    "kleur": "C8A070",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "guhs:vr_zone10_npc_glimvis": {
+    "item": "minecraft:tropical_fish",
+    "kleur": "7AE0FF",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "guhs:vr_zone10_npc_zingend_erts": {
+    "item": "minecraft:amethyst_cluster",
+    "kleur": "C89AFF",
+    "schaal": 0.6,
+    "vanzelf": true
+  },
+  "zone10:dekens": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:wissel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:sokkel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:boor": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:sporenpotje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:kiezels": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:lunch": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:kisten": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:bok": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:smeer": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:koekjes": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  }
+}
