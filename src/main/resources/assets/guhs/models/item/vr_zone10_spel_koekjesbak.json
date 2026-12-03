@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "guhs:item/vadsrijk/zone10spelen/vr_zone10_spel_koekjesbak"
+  }
+}
