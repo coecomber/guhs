@@ -438,6 +438,19 @@ public class Z8VerhaalGameTests {
         helper.succeed();
     }
 
+    /** 1.12.3 (Luc): the swan ring of De première points at Pirouet's lectern (where the puzzle is), not at the jetty (only a boat ride). */
+    @GuhTest(template = "empty", batch = B)
+    public static void premiereWijstNaarLessenaar(GameTestHelper helper) {
+        Quest q = Quests.van("z8_zn3_premiere");
+        helper.assertTrue(q != null && q.doelen().get(0).doel().equals("z8:puzzel_zwaan"), "objective 0 is the swan ring");
+        String plek = q.doelen().get(0).plek();
+        var lessenaar = nl.juiced.guhs.feature.vadsrijk.zone8.beweging.Toestellen.ALLE.get("puzzel_zwaan");
+        helper.assertTrue(lessenaar != null && plek.equals("poi:" + lessenaar.plek()), "points at the lectern: " + plek);
+        BlockPos b = Z8VerhaalPlekken.poi(lessenaar.plek());
+        helper.assertTrue(b != null && b.equals(Z8WereldPlekken.plek("z8_puzzel_zwaan")), "the poi is the lectern's spot: " + b);
+        helper.succeed();
+    }
+
     /** Logging out and in: the same people, the same book, the same letters (everything comes from the saved data). */
     @GuhTest(template = "empty", batch = B)
     public static void uitloggenZelfdeBeeld(GameTestHelper helper) {

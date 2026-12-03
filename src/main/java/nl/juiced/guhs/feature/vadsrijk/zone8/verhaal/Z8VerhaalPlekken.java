@@ -202,7 +202,7 @@ public final class Z8VerhaalPlekken {
     static final List<String> WERELD_POI = List.of("z8_poortboog", "z8_weegschaal", "z8_driesprong", "z8_scorebord", "z8_taart_midden", "z8_das_arena", "z8_lijst",
             "z8_schietbaan", "z8_zeephelling", "z8_zeepkist_start", "z8_finish", "z8_veld", "z8_tolbrug", "z8_kroonruine", "z8_ronde_tafel", "z8_stilleboom",
             "z8_hert_poort", "z8_hert_schietvloer", "z8_hert_zaal", "z8_hert_top", "z8_vliegbaan_1", "z8_vliegbaan_2", "z8_vliegbaan_3", "z8_lange_baan",
-            "z8_lange_baan_eind", "z8_steiger", "z8_schrijftafel", "z8_zwaan_zaal", "z8_zwaan_oever", "z8_zwaan_brug", "z8_hals", "z8_tuin_1", "z8_tuin_4",
+            "z8_lange_baan_eind", "z8_steiger", "z8_puzzel_zwaan", "z8_schrijftafel", "z8_zwaan_zaal", "z8_zwaan_oever", "z8_zwaan_brug", "z8_hals", "z8_tuin_1", "z8_tuin_4",
             "z8_zwaan_rond", "z8_riviermond", "z8_kettingbrug", "z8_keuken", "z8_beer_poort", "z8_beer_zaal", "z8_katrol_1", "z8_katrol_2", "z8_katrol_3",
             "z8_haven", "z8_vuurtoren", "z8_bastion_o", "z8_strand", "z8_akkers", "z8_akker_2", "z8_stal", "z8_smidse", "z8_atelier", "z8_zwaard", "z8_pension",
             "z8_das_poort", "z8_das_tuin", "z8_das_thee", "z8_das_achter", "z8_modder_1", "z8_modder_2", "z8_modder_3", "z8_valkenklif", "z8_jachtbos",

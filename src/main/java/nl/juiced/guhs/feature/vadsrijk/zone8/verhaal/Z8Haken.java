@@ -87,7 +87,7 @@ public final class Z8Haken {
             "z8_knuffelbeer_2", "z8_knuffelbeer_3", "z8_knuffelbeer_4", "z8_knuffelbeer_5", "z8_knuffelbeer_6");
     static final Set<String> KNABBELRIDDERS = Set.of("z8_keurig_veld", "z8_recht_veld", "z8_stijf");
     private static final Map<String, String> BAAS_MELD = Map.of("reus", "guhs:vr_z8_baas_reus", "draak", "guhs:vr_z8_baas_draak");
-    private static final Map<String, String> PUZZEL = Map.of("puzzel_hert", "z8_lange_baan", "puzzel_zwaan", "z8_steiger", "puzzel_beer", "z8_katrol_1");
+    private static final Map<String, String> PUZZEL = Map.of("puzzel_hert", "z8_lange_baan", "puzzel_zwaan", "z8_puzzel_zwaan", "puzzel_beer", "z8_katrol_1");
     /** 3 days of playing (VERHAAL 8, letter "goed"). */
     static final int DRIE_DAGEN = 72000;
 

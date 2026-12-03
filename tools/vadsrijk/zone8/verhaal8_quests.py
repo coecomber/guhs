@@ -404,7 +404,7 @@ Q("z8_zn2_ander_lied", "zij", "z8_pirouet", "Een ander liedje",
 
 Q("z8_zn3_premiere", "zij", "z8_pirouet", "De première",
   "Twaalf zwanen, twaalf linten, één kring.",
-  [D("meld", "z8:puzzel_zwaan", 1, "Zet de zwanen in de goede kring, op kleur van hun lint (bij de steiger van de Zwanenburcht)", plek="poi:z8_steiger"),
+  [D("meld", "z8:puzzel_zwaan", 1, "Zet de zwanen in de goede kring, op kleur van hun lint (klik op de lessenaar van Pirouet)", plek="poi:z8_puzzel_zwaan"),
    D("gebied", "poi:z8_tuin_4", 1, "Vaar mee met de première, tot de laatste tuinzwaan")],
   ["Vandaag is het feest, en vandaag is het echt!\nMaar eerst moet de kring nog, en netjes, en recht."],
   "De kring op kleur, en dan meevaren.",
