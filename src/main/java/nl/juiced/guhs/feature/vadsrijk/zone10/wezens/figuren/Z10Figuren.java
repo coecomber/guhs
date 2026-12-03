@@ -3,11 +3,14 @@ package nl.juiced.guhs.feature.vadsrijk.zone10.wezens.figuren;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
@@ -37,6 +40,11 @@ public final class Z10Figuren {
     public static final List<String> ALLEEN_MODEL = List.of("drukduim_blij");
     /** npc id -> role (VERHAAL10 13; agreed in NOTITIES_Z10_WEZENS.md). */
     public static final Map<String, String> ROL = new LinkedHashMap<>();
+    /**
+     * Does this viewer see this figure (npc id)? All must agree; empty = everyone sees everything. The story slice adds its rules (Drukduim on
+     * the quay only after the raid, Emmentaler's second spot, the Kristalreus and Kiezelbaard later): {@code verhaal.Z10Zicht.verbind}.
+     */
+    public static final List<BiPredicate<ServerPlayer, String>> ZICHT = new CopyOnWriteArrayList<>();
     private static final Maat GEWOON = new Maat(1f, 0.9f, 1.95f, 2.1f);
 
     static {
@@ -49,14 +57,14 @@ public final class Z10Figuren {
         rol("smokkelaar", "zone10_duister", "zone10_ploeter");
         rol("glimvisser0", "zone10_glimoog");
         rol("glimvisser1", "zone10_dauwtje", "zone10_kaarsvet");
-        rol("opa_gruis", "zone10_bikkel", "zone10_kiezelbaard");
+        rol("opa_gruis", "zone10_bikkel", "zone10_kiezelbaard", "zone10_bikkel_rijk");
         rol("smid", "zone10_hamerteen", "zone10_leermeester_smeden");
         rol("mijnwerker0", "zone10_pikhouweel", "zone10_remmeloos");
         rol("mijnwerker1", "zone10_piekeltje", "zone10_koor");
         rol("mika_opzichter", "zone10_mozzarel", "zone10_klepje");
-        rol("mika_boorploeg", "zone10_emmentaler", "zone10_parmezaan", "zone10_ricotta", "zone10_feta");
+        rol("mika_boorploeg", "zone10_emmentaler", "zone10_parmezaan", "zone10_ricotta", "zone10_feta", "zone10_emmentaler_na");
         rol("steenwacht", "zone10_nogsteeds");
-        rol("drukduim", "zone10_drukduim");
+        rol("drukduim", "zone10_drukduim", "zone10_drukduim_poort");   // (the gate: after hq08, so the viewer's raid flag shows him cheered up)
         rol("persknecht", "zone10_persknecht", "zone10_hendel");
         rol("galmvijf", "zone10_galmvijf");
         rol("kristalreus", "zone10_kristalreus");

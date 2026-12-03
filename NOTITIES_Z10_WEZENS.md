@@ -1,6 +1,8 @@
 # STAND (2026-12-03, na de pauze)
 - Af. Testrun 3 groen: `-Pgt=Z10WezensGameTests,Z10BazenGameTests,Z10Contract,Z8Contract,VadsrijkQuestWezens,VadsrijkHuisdieren,Bazenboek` = 34/34 (log scratchpad/z10wezens/test3.log).
 - Laatste fixes: de Kristalreus stond na het opstaan weer op uit zijn zit (later-taak zet nu alleen STAAT vanuit LIG); Bergeshart-test breekt eerst alle korsten.
+- Vervolg (verhaal 44774e16e): `Z10Figuren.ZICHT` (`List<BiPredicate<ServerPlayer, String npcId>>`, in `Z10Figuur.broadcastToPlayer`; verhaal's `Z10Zicht.verbind` voegt zich toe) en
+  rollen `zone10_bikkel_rijk` = opa_gruis, `zone10_emmentaler_na` = mika_boorploeg, `zone10_drukduim_poort` = drukduim. Testrun 5 (`Z10WezensGameTests,Z10BazenGameTests,Z10Contract`) 17/17 groen.
 - Open: de VERZOEKEN onderaan; de id-lijst onderaan kopieert de integrator naar Z10_IDS.md.
 
 # Zone 10 De Holle Berg, slice wezens + bazen (branch 125-z10-wezens)

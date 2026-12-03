@@ -528,7 +528,7 @@ public class GroteBoorworm extends Z10Baas {
             }
             if (tickCount % 10 == 0) {
                 for (ServerPlayer p : sl.players()) {
-                    if (zDoetMee(p) && !p.isCreative() && !p.isSpectator() && vlak(p, position()) <= Z10BazenPlekken.PUT_WEK) {
+                    if (zDoetMee(p) && testFilter.test(p) && !p.isCreative() && !p.isSpectator() && vlak(p, position()) <= Z10BazenPlekken.PUT_WEK) {
                         maakWakker(p);
                         break;
                     }

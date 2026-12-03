@@ -12,6 +12,7 @@ import com.geckolib.animation.object.PlayState;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -56,6 +57,20 @@ public class Z10Figuur extends RijkGuh {
         Z10Figuren.Maat m = Z10Figuren.maat(getType());
         return EntityDimensions.scalable(m.breed(), m.hoog()).withEyeHeight(m.hoog() * 0.8f)
                 .withAttachments(EntityAttachments.builder().attach(EntityAttachment.NAME_TAG, 0f, Math.max(m.hoog(), m.top()), 0f));
+    }
+
+    /** Per viewer ({@link Z10Figuren#ZICHT}: the story slice's rules, by npc id). */
+    @Override
+    public boolean broadcastToPlayer(ServerPlayer player) {
+        if (!super.broadcastToPlayer(player)) {
+            return false;
+        }
+        for (var z : Z10Figuren.ZICHT) {
+            if (!z.test(player, npcId())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
