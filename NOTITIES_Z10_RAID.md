@@ -1,11 +1,8 @@
 # Zone 10, slice raid: De Grote Pers (branch 125-z10-raid)
 
-## HERVATTEN (pauze 2026-12-03)
-- **Af (gecommit als WIP):** alle Java in `zone10/raid/**` (kern Z10Raid met rij/checkpoints/wipe/clear/HUD, 4 delen: Gracht, Knarsbeen, Buizenpost+Kwark, Drukduim; kussens als LeenItem; Persknecht; client renderers + HUD), `Z10RaidGameTests` (10 tests), Bazenboek-rijen (VERZOEK-marker) + `Regels`, generator `tools/vadsrijk/zone10/raid/pers_bouw.py` (16 nbt-stukken + `buizen.json`, eigen controle groen), modellen `tools/vadsrijk/zone10/raid/modellen.py` (5 modellen), TF-module `tools/features/vadsrijk_zone10_raid.py` (standalone gedraaid: assets, animaties, items, 235 teksten in nl_nl/en_us), id's onderaan `guhs_vw_tools/Z10_IDS.md` (kopje raid).
-- **Compile:** `compileJava --offline -q` groen (log `guhs_vw_tools/z10raid/compile3.log`).
-- **Nog NIET getest:** de gametests zijn nooit gedraaid (de run wachtte op een slot en is gestopt voor de pauze; `guhs_vw_tools/z10raid/test1.log` is leeg).
-- **Volgende stappen:** 1) `rm -rf .gradle/configuration-cache`; `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z10RaidGameTests,Z10Contract,BazenboekGameTests > ../guhs_vw_tools/z10raid/test1.log`; 2) fouten fixen (te verwachten zwakke plekken: mock-speler in de Buiskoker (startRiding), intro-blokkade van schade bij net gespawnde bazen, Kussen-zwaartekracht in tests); 3) commit "z10 raid: ..." (geen WIP); 4) eindverslag aan de coordinator.
-- **Open VERZOEKEN:** zie de tabel onderaan (wezens: Bazenboek-rijen; hal6: anker `zone10_raid_ingang` + kussen op de kade; verhaal: Fluister/Hendel niet zelf plaatsen, scenes als rij, titel vr_duimbreed; leven: raidmuziek; kleding: Vingerhoedje + Duimafdrukjes).
+## Stand (2026-12-03 avond)
+- Af en getest: `-Pgt=Z10RaidGameTests,Z10Contract,BazenboekGameTests` = **21/21 groen** (log `guhs_vw_tools/z10raid/test1.log`). Raidtests: schaalPerGroep, binnenKomen, gracht, knarsbeen, buizenpostEnKwark, drukduim, groepGrootte, wipeEnCheckpoint, beloningEenKeer, soloClear (robot van kussen tot clear).
+- Tests draaien zonder de blokken (testAnker); het geplaatste bouwwerk zelf is alleen door de generator gecontroleerd (`pers_bouw.py`: sta-plekken, valhekken, vrije buizen), niet in het spel.
 
 Aanbevolen lv 90, geen minimum, 1-10 spelers, solo kan. Vier delen = vier haltes (elke halte = checkpoint). Ontwerp: SPELEN10 5, VERHAAL10 4.9 + 5, BOUWPLAN10 6.
 
