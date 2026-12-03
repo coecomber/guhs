@@ -100,6 +100,11 @@
   "quest.475548DDB5733CAF.quest_desc": [
     "De Knuffelorde vliegt nu ook naar &dHet Opengeslagen Boek&r. De quests van zone 9 staan nu in dit hoofdstuk.",
   ],
+  "task.4755480BA0D1D655.title": "Zone 10 is open",
+  "quest.4755487998B9B833.title": "Zone 10 is open!",
+  "quest.4755487998B9B833.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dDe Holle Berg&r. De quests van zone 10 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -163,6 +168,13 @@
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
+  "task.47554840F4A57AB5.title": "Zone 10 uitgespeeld",
+  "quest.475548F982B65D35.title": "Zone 10 uitgespeeld",
+  "quest.475548F982B65D35.quest_desc": [
+    "Speel het verhaal van &dDe Holle Berg&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
   "task.4755487987156EB0.title": "De Toren verslagen",
   "quest.475548C298F61A92.title": "De Sterrendovende Toren verslagen",
   "quest.475548C298F61A92.quest_desc": [
@@ -218,6 +230,23 @@
   "quest.47554867AF4934BB.title": "Het Opengeslagen Boek: de huisdieren",
   "quest.47554867AF4934BB.quest_desc": [
     "Verzamel de twee huisdieren van Het Opengeslagen Boek: het Boekenwurmpje (alle strookjes) en het Schaakpionnetje (het reuzenschaakbord). Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.475548E70B99FE5A.title": "De Grote Pers verslagen",
+  "quest.4755485DC9293FF1.title": "De Grote Pers verslagen",
+  "quest.4755485DC9293FF1.quest_desc": [
+    "Bestorm met je groep (of heel dapper alleen) &dDe Grote Pers&r, de raid van zone 10, en vrolijk &dMaarschalk Drukduim&r op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548249A2B4819.title": "Beide veldbazen van De Holle Berg",
+  "quest.475548D2F29D4D0C.title": "De Holle Berg: de veldbazen",
+  "quest.475548D2F29D4D0C.quest_desc": [
+    "Stop &dDe Grote Boorworm&r in De Put van Dieptal en vrolijk &dDe Kristalreus&r op in De Kristalkathedraal. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.4755488D3E8E00A9.title": "Vijf huisdieren van De Holle Berg",
+  "quest.475548577C6FE2F3.title": "De Holle Berg: alle huisdieren",
+  "quest.475548577C6FE2F3.quest_desc": [
+    "Verzamel de vijf huisdieren van De Holle Berg: de Mijnkanarie, het Glimwormpje, het Kristalslakje, het Grotvleermuisje en het Salamandertje. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
   ],
   "task.4755489DA6B6D04B.title": "Geheimpjes van zone 1",
   "quest.475548B8A404DCB1.title": "Alle geheimpjes van zone 1",
@@ -279,6 +308,13 @@
   "quest.475548DDB381F715.title": "Alle geheimpjes van zone 9",
   "quest.475548DDB381F715.quest_desc": [
     "Vind in &dHet Opengeslagen Boek&r alle geheimen, schatten, brieven en verloren strookjes. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.4755488E464A27A3.title": "Geheimpjes van zone 10",
+  "quest.475548D2EB88C4CA.title": "Alle geheimpjes van zone 10",
+  "quest.475548D2EB88C4CA.quest_desc": [
+    "Vind in &dDe Holle Berg&r alle geheimen, schatten, brieven en Gelukssteentjes. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],

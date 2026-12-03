@@ -56,7 +56,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 public class Z10ContractGameTests {
     private static final String B = "z10_contract";
     /** What zone 10 still has to get (Z8ContractGameTests.zonetabellen skips it for 10); the slice that delivers it takes the word away. */
-    public static final Set<String> WACHT = Set.of("boek", "ftb", "quests");   // land: biomen, wezens: loot + bazen delivered
+    public static final Set<String> WACHT = Set.of();   // all delivered: land biomen, wezens loot + bazen, verhaal boek + ftb + quests
 
     /** Inside the halls and on the square (open from openZones 10 only). */
     private static final int[][] BINNEN = {{5156, 76, -2245}, {5246, 76, -2371}, {5242, 62, -2643}, {5145, 40, -2931}, {4918, 14, -2871}, {5040, 70, -3180},
