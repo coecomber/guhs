@@ -24,7 +24,7 @@ import static nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.*;
  * its foot, the props a group put up in De Steunzaal (a column of logs, {@link #stut}), the light Knipperlicht gives once he is happy.
  */
 public final class MijnBouw {
-    public static final Identifier TEMPLATE = Guhs.id("vadsrijk/zone10/diepe_mijn");
+    public static final Identifier TEMPLATE = Guhs.id("vadsrijk/zone10/diepe_mijn"), POORT = Guhs.id("vadsrijk/zone10/schacht_nul");
     public static final BlockState LAMP_AAN = Blocks.WAXED_EXPOSED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, true);
     public static final BlockState LAMP_UIT = Blocks.WAXED_EXPOSED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, false);
     public static final BlockState STUT = Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState();
@@ -32,22 +32,34 @@ public final class MijnBouw {
     private MijnBouw() {
     }
 
+    /** The copy far off the map stands. */
     public static boolean gebouwd(ServerLevel sl) {
         sl.getChunk(MARKER);
         return sl.getBlockState(MARKER).is(Blocks.CHISELED_TUFF_BRICKS);
     }
 
-    /** Places the mine when it is not there ({@code opnieuw}: anyway). Returns true when it placed it. */
+    /** Schacht Nul in the mountain stands (normally from the land's tiles). */
+    public static boolean poortGebouwd(ServerLevel sl) {
+        sl.getChunk(POORT_MARKER);
+        return sl.getBlockState(POORT_MARKER).is(Blocks.CHISELED_TUFF_BRICKS);
+    }
+
+    /** Places the copy when it is not there ({@code opnieuw}: anyway). Returns true when it placed it. */
     public static boolean bouw(ServerLevel sl, boolean opnieuw) {
-        if (!opnieuw && gebouwd(sl)) {
-            return false;
-        }
-        Optional<StructureTemplate> t = sl.getStructureManager().get(TEMPLATE);
+        return !opnieuw && gebouwd(sl) ? false : plaats(sl, TEMPLATE, SJABLOON);
+    }
+
+    /** Places Schacht Nul (the gate, the passage, the cage) when it is not in the tiles ({@code opnieuw}: anyway). */
+    public static boolean bouwPoort(ServerLevel sl, boolean opnieuw) {
+        return !opnieuw && poortGebouwd(sl) ? false : plaats(sl, POORT, POORT_SJABLOON);
+    }
+
+    static boolean plaats(ServerLevel sl, Identifier id, BlockPos hoek) {
+        Optional<StructureTemplate> t = sl.getStructureManager().get(id);
         if (t.isEmpty()) {
-            com.mojang.logging.LogUtils.getLogger().warn("Z10-KERKER: template {} missing", TEMPLATE);
+            com.mojang.logging.LogUtils.getLogger().warn("Z10-KERKER: template {} missing", id);
             return false;
         }
-        BlockPos hoek = SJABLOON;
         var maat = t.get().getSize();
         for (int cx = hoek.getX() >> 4; cx <= (hoek.getX() + maat.getX()) >> 4; cx++) {
             for (int cz = hoek.getZ() >> 4; cz <= (hoek.getZ() + maat.getZ()) >> 4; cz++) {
@@ -58,7 +70,7 @@ public final class MijnBouw {
                 hoek.getZ() + maat.getZ() - 1);
         StructurePlaceSettings s = new StructurePlaceSettings().setBoundingBox(doos).setIgnoreEntities(true).setKnownShape(true);
         t.get().placeInWorld(sl, hoek, hoek, s, sl.getRandom(), Block.UPDATE_CLIENTS);
-        com.mojang.logging.LogUtils.getLogger().info("Z10-KERKER: De Diepe Mijn placed at {} ({})", hoek.toShortString(), maat.toShortString());
+        com.mojang.logging.LogUtils.getLogger().info("Z10-KERKER: {} placed at {} ({})", id, hoek.toShortString(), maat.toShortString());
         return true;
     }
 

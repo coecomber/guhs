@@ -165,7 +165,7 @@ public final class Z10KerkerClient {
 
     /** The vehicle of a ride (seat 0 only). */
     static class Rit extends GeoEntityRenderer<MijnRit, EntityRenderState> {
-        static final String[] NAMEN = {"vr_zone10_kerker_lorrie", "vr_zone10_kerker_emmer", "vr_zone10_kerker_kooi"};
+        static final String[] NAMEN = {"vr_zone10_kerker_lorrie", "vr_zone10_kerker_emmer", "vr_zone10_kerker_kooi", "vr_zone10_kerker_kooi"};
 
         Rit(EntityRendererProvider.Context ctx) {
             super(ctx, new StandModel<MijnRit>(NAMEN, NAMEN));

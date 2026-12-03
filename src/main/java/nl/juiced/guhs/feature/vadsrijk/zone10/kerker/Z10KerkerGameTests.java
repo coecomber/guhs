@@ -131,11 +131,49 @@ public class Z10KerkerGameTests {
         }
     }
 
-    // ==================================================================================================== the build
-    @GuhTest(template = "empty", batch = B + "_bouw", timeoutTicks = 400)
-    public static void bouw(GameTestHelper helper) {
+    // ==================================================================================================== all of the copy, one after the other
+    /** The copy is one instance (and the batches run side by side): everything that touches it runs here, in order, with its chunks forced. */
+    @GuhTest(template = "empty", batch = B, timeoutTicks = 900)
+    public static void deDiepeMijn(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
-        helper.assertTrue(MijnBouw.bouw(sl, true) && MijnBouw.gebouwd(sl), "the template is there and placed");
+        laad(sl, true);
+        helper.runAfterDelay(20, () -> {
+            try {
+                bouw(helper);
+                solo(helper);
+                wipe(helper);
+                knipperlicht(helper);
+                stutreus(helper);
+                diepsteGat(helper);
+            } finally {
+                DiepeMijn.TEST = false;
+                DiepeMijn.resetRun(sl, null);
+                laad(sl, false);
+            }
+            helper.succeed();
+        });
+    }
+
+    private static void laad(ServerLevel sl, boolean aan) {
+        for (int cx = K_MIN_X >> 4; cx <= K_MAX_X >> 4; cx++) {
+            for (int cz = K_MIN_Z >> 4; cz <= K_MAX_Z >> 4; cz++) {
+                sl.setChunkForced(cx, cz, aan);
+            }
+        }
+        for (int cx = (MIN_X - 8) >> 4; cx <= (MAX_X + 8) >> 4; cx++) {
+            for (int cz = (MIN_Z - 8) >> 4; cz <= (MAX_Z + 16) >> 4; cz++) {
+                sl.setChunkForced(cx, cz, aan);
+            }
+        }
+    }
+
+    // ==================================================================================================== the build
+    private static void bouw(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        helper.assertTrue(MijnBouw.bouw(sl, true) && MijnBouw.gebouwd(sl), "the copy's template is there and placed (far off the map)");
+        helper.assertTrue(MijnBouw.bouwPoort(sl, true) && MijnBouw.poortGebouwd(sl), "Schacht Nul's template is there and placed");
+        helper.assertTrue(!inMijn(DEUR_VOOR.getX(), DEUR_VOOR.getY(), DEUR_VOOR.getZ()) && inMijn(AANKOMST.getX() + .5, AANKOMST.getY(), AANKOMST.getZ() + .5)
+                && AANKOMST.getX() > 11000 && Math.abs(AANKOMST.getZ() + 12000) > 1000, "the copy lies off the map, away from the raid pocket");
         MijnBouw.rust(sl);
         // the door: a zone-10 dungeon, in front outside, behind it inside
         helper.assertTrue(Dungeons.van(DiepeMijn.ID) != null && Dungeons.van(DiepeMijn.ID).zone() == 10, "De Diepe Mijn is a zone-10 dungeon");
@@ -148,8 +186,11 @@ public class Z10KerkerGameTests {
             helper.assertTrue(s.isAir() || s.is(DungeonDeur.BLOK.get()), "the door's cells are open for the door block: " + c[0] + "," + c[1] + "," + c[2]);
         }
         helper.assertTrue(staan(sl, d.voor()) && staan(sl, d.binnen()), "room to stand on both sides of the door");
-        // part 1: from the door down the stair to the lamp rack and the station
-        Set<BlockPos> een = loop(sl, d.binnen());
+        // Schacht Nul: from the door to the cage over the dark shaft
+        helper.assertTrue(loop(sl, d.binnen()).contains(KOOI_BOVEN) && sl.getBlockState(KOOI_BOVEN.below()).is(Blocks.WAXED_COPPER_GRATE)
+                && sl.getBlockState(KOOI_BOVEN.below(4)).isAir(), "behind the door the cage, over a shaft");
+        // part 1 (the copy): from the arrival down the stair to the lamp rack and the station
+        Set<BlockPos> een = loop(sl, AANKOMST);
         helper.assertTrue(een.contains(LAMPENKAMER) && een.contains(STATION) && een.contains(BRIEF.south()), "the stair to De Lampenkamer and the station: " + een.size());
         helper.assertTrue(!een.contains(TRECHTER_ONDER), "the funnel is a ride, not a walk");
         // part 2: from the funnel's foot, through the open gates, to the emmerlift
@@ -168,8 +209,7 @@ public class Z10KerkerGameTests {
         helper.assertTrue(drie.contains(KIEZELBAARD) && drie.contains(KOOI) && drie.contains(BlockPos.containing(gat(TROON_HOEK + 20, 9.5))), "round Het Diepste Gat to the liftkooi: " + drie.size());
         for (Set<BlockPos> l : List.of(een, twee, drie)) {
             for (BlockPos p : l) {
-                helper.assertTrue(in(p.getX() + .5, p.getY() + .1, p.getZ() + .5) || p.getY() >= 32, "leaks out of the box at " + p.toShortString());
-                helper.assertTrue(p.getY() >= 1, "never under y 1 (the dimension starts at 0): " + p.toShortString());
+                helper.assertTrue(inMijn(p.getX() + .5, p.getY() + .1, p.getZ() + .5), "leaks out of the copy at " + p.toShortString());
             }
         }
         // the blocks the run changes
@@ -182,13 +222,13 @@ public class Z10KerkerGameTests {
         helper.assertTrue(sl.getBlockState(ARCHIEF).is(Blocks.DECORATED_POT) && sl.getBlockState(SOEP).is(Blocks.CAULDRON), "the tin in the archive niche, the soup pot");
         helper.assertTrue(sl.getBlockState(BRIEF).is(Blocks.LECTERN), "the note");
         // anchors = PL/kerker.json, the area
-        for (var e : List.of(new Object[] {"zone10_kerker_binnen", DEUR_BINNEN}, new Object[] {"zone10_kerker_station", STATION},
-                new Object[] {"zone10_kerker_donkere_zaal", DZ}, new Object[] {"zone10_kerker_steunzaal", S}, new Object[] {"zone10_kerker_diepste_gat", G},
-                new Object[] {"zone10_kerker_liftkooi", KOOI}, new Object[] {"zone10_kerker_archief", ARCHIEF}, new Object[] {"zone10_kerker_sjabloon", SJABLOON})) {
+        for (var e : List.of(new Object[] {"zone10_kerker_binnen", DEUR_BINNEN}, new Object[] {"zone10_kerker_mijnpoort", DEUR_VOOR},
+                new Object[] {"zone10_kerker_kooi_boven", KOOI_BOVEN}, new Object[] {"zone10_kerker_sjabloon_poort", POORT_SJABLOON})) {
             helper.assertTrue(e[1].equals(Z10WereldPlekken.plek((String) e[0])), "anchor " + e[0] + " = " + ((BlockPos) e[1]).toShortString());
         }
-        var g = Z10WereldPlekken.gebied(LAMPENKAMER.getX() + .5, LAMPENKAMER.getY() + .5, LAMPENKAMER.getZ() + .5);
-        helper.assertTrue(g != null && g.id().equals(Z10Ids.KERKER) && !g.veilig(), "De Lampenkamer lies in the area zone10_diepe_mijn");
+        var g = Z10WereldPlekken.gebied(DEUR_BINNEN.getX() + .5, DEUR_BINNEN.getY() + .5, DEUR_BINNEN.getZ() + .5);
+        helper.assertTrue(g != null && g.id().equals(Z10Ids.KERKER) && !g.veilig(), "behind the door lies the area zone10_diepe_mijn");
+        helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(G.getX(), G.getY(), G.getZ()), "the copy counts as the continent (mounts, leaps)");
         helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.stadsleven.StadsLeven.geenLeven(Vec3.atBottomCenterOf(G)), "no town life down there");
         Language t = Language.getInstance();
         for (String k : List.of("vadsrijk.zone10kerker.naam", "vadsrijk.zone10kerker.baas.knipperlicht", "vadsrijk.zone10kerker.baas.stutreus.onder",
@@ -197,7 +237,6 @@ public class Z10KerkerGameTests {
                 "vadsrijk.zone10kerker.open.3", "vadsrijk.zone10kerker.brief.3")) {
             helper.assertTrue(t.has(k), "text " + k);
         }
-        helper.succeed();
     }
 
     @GuhTest(template = "empty", batch = B + "_toegang", timeoutTicks = 60)
@@ -215,18 +254,24 @@ public class Z10KerkerGameTests {
     }
 
     // ==================================================================================================== the run
-    @GuhTest(template = "empty", batch = B + "_solo", timeoutTicks = 400)
-    public static void solo(GameTestHelper helper) {
+    private static void solo(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         DiepeMijn.TEST = true;
         try {
             DiepeMijn.resetRun(sl, null);
             MijnBouw.bouw(sl, true);
+            MijnBouw.bouwPoort(sl, true);
             ServerPlayer p = speler(helper, DEUR_BINNEN);
             DiepeMijn.stap(sl);
-            helper.assertTrue(DiepeMijn.deel == DiepeMijn.Deel.LAMPENKAMER && DiepeMijn.cp == 0 && DiepeMijn.spelers == 1, "the run starts at the door, solo");
+            helper.assertTrue(DiepeMijn.deel == DiepeMijn.Deel.LAMPENKAMER && DiepeMijn.cp == 0 && DiepeMijn.spelers == 1, "the run starts behind the door, solo");
+            // 0 the cage in Schacht Nul: the ride deep down, then the copy
+            naar(p, KOOI_BOVEN);
+            DiepeMijn.stap(sl);
+            helper.assertTrue(p.getVehicle() instanceof MijnRit r0 && r0.baan() == MijnBanen.AFDAAL, "on the grate: the cage goes down");
+            DiepeMijn.aangekomen(p, (MijnRit) p.getVehicle());
+            helper.assertTrue(p.getVehicle() == null && p.blockPosition().closerThan(AANKOMST, 2), "arrived in the copy, at the top of the stair");
             // 1 the lamp, the note, the big lorrie
-            helper.assertTrue(DiepeMijn.blok(sl, p, new BlockPos(REK_X, 29, -3055)) && MijnLeen.heeft(p, Z10KerkerRegistry.LAMP.get()), "a lamp from the rack");
+            helper.assertTrue(DiepeMijn.blok(sl, p, m(5099, 29, -3055)) && MijnLeen.heeft(p, Z10KerkerRegistry.LAMP.get()), "a lamp from the rack");
             helper.assertTrue(DiepeMijn.blok(sl, p, BRIEF), "the note");
             naar(p, STATION);
             for (int i = 0; i < 13 && !(p.getVehicle() instanceof MijnRit); i++) {
@@ -290,11 +335,10 @@ public class Z10KerkerGameTests {
             DiepeMijn.stap(sl);
             helper.assertTrue(p.getVehicle() instanceof MijnRit r3 && r3.baan() == MijnBanen.KOOI, "in the liftkooi");
             DiepeMijn.aangekomen(p, (MijnRit) p.getVehicle());
-            helper.assertTrue(p.blockPosition().closerThan(DiepeMijn.ploeghuis(), 2), "out at the ploughhouse");
+            helper.assertTrue(p.blockPosition().closerThan(DEUR_VOOR, 2) && !MijnLeen.heeft(p, Z10KerkerRegistry.SOEP.get()), "out at Schacht Nul, in front of the door");
             // the reset
             DiepeMijn.resetRun(sl, null);
             helper.assertTrue(DiepeMijn.deel == DiepeMijn.Deel.SLAAPT && !MijnBouw.hekOpen(sl, DZ_HEK_VAN) && MijnBouw.waterLagen(sl) > 0, "the reset: gates shut, water back");
-            helper.succeed();
         } finally {
             DiepeMijn.TEST = false;
         }
@@ -304,8 +348,7 @@ public class Z10KerkerGameTests {
         return DiepeMijn.INSTANTIE;
     }
 
-    @GuhTest(template = "empty", batch = B + "_wipe", timeoutTicks = 300)
-    public static void wipe(GameTestHelper helper) {
+    private static void wipe(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         DiepeMijn.TEST = true;
         try {
@@ -336,15 +379,13 @@ public class Z10KerkerGameTests {
             helper.assertTrue(CHECKPOINTS.get(DiepeMijn.cp).equals(nl.juiced.guhs.feature.vadsrijk.kern.Flauwvallen.CHECKPOINT_KIEZER.stream().map(f -> f.apply(p))
                     .filter(java.util.Objects::nonNull).findFirst().orElse(null)), "fainting wakes you at the checkpoint");
             DiepeMijn.resetRun(sl, null);
-            helper.succeed();
         } finally {
             DiepeMijn.TEST = false;
         }
     }
 
     // ==================================================================================================== the bosses
-    @GuhTest(template = "empty", batch = B + "_knipper", timeoutTicks = 300)
-    public static void knipperlicht(GameTestHelper helper) {
+    private static void knipperlicht(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         MijnBouw.bouw(sl, false);
         MijnBouw.rust(sl);
@@ -399,11 +440,9 @@ public class Z10KerkerGameTests {
         helper.assertTrue(k.geplofd() && !MijnLeen.heeft(p, Z10KerkerRegistry.LAMP.get()), "the lamp on his hook cheers him up");
         k.discard();
         MijnBouw.rust(sl);
-        helper.succeed();
     }
 
-    @GuhTest(template = "empty", batch = B + "_stut", timeoutTicks = 300)
-    public static void stutreus(GameTestHelper helper) {
+    private static void stutreus(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         MijnBouw.bouw(sl, false);
         MijnBouw.rust(sl);
@@ -434,11 +473,9 @@ public class Z10KerkerGameTests {
         s.discard();
         MijnBouw.rust(sl);
         helper.assertTrue(!sl.getBlockState(voet).is(Blocks.STRIPPED_SPRUCE_LOG), "the reset takes the props away");
-        helper.succeed();
     }
 
-    @GuhTest(template = "empty", batch = B + "_gat", timeoutTicks = 300)
-    public static void diepsteGat(GameTestHelper helper) {
+    private static void diepsteGat(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         MijnBouw.bouw(sl, false);
         BlockPos hier = BlockPos.containing(gat(0, 7));
@@ -482,6 +519,5 @@ public class Z10KerkerGameTests {
         g.duw(sl, laatste, 40);
         helper.assertTrue(g.geplofd(), "the last cart: \"...nog... eentje?\" \"Nee. Genoeg.\"");
         g.discard();
-        helper.succeed();
     }
 }

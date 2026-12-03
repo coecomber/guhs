@@ -60,7 +60,8 @@ import nl.juiced.guhs.feature.vadsrijk.zone3.bazen.Z3Doel;
 import static nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.*;
 
 /**
- * De Diepe Mijn, the dungeon of zone 10 (SPELEN10 4, lv 88-89, 1-5 players, ~20 minutes): a {@link Dungeon} behind its door in Schacht
+ * De Diepe Mijn, the dungeon of zone 10 (SPELEN10 4, lv 88-89, 1-5 players, ~20 minutes; USER: a copy far off the map, entered by the cage
+ * behind the door in Schacht Nul: Z10KerkerPlekken): a {@link Dungeon} behind its door in Schacht
  * Nul (the generic door / window / queue / ready check / cooldown of {@link DungeonRij}: one group at a time, the others wait in De Put).
  * Its own run, part after part (the mine is the group's private instance; nothing in it is saved, a restart starts over):
  * <ol>
@@ -72,7 +73,7 @@ import static nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.*;
  *       <b>emmerlift</b> down (a ride); checkpoint at its foot;</li>
  *   <li><b>Het Diepste Gat</b>: {@link DiepsteGat} with Mijnkoning Kiezelbaard; cheered up: the clear, the chests, a bowl of soup for
  *       Kiezelbaard (the pot by his throne), the little map in the archive niche behind the throne (first clear), the <b>liftkooi</b> up
- *       to Dieptal's ploughhouse.</li>
+ *       and out, back to Schacht Nul.</li>
  * </ol>
  * <b>Wipe</b>: nobody of the group alive in the room of a started fight for 3 s: that part starts over (the boss fresh, the lamps on, the
  * props gone), wipe counter +1, no limit. Fainting wakes you at the group's checkpoint (never in an arena). Who stays behind a ride is
@@ -283,7 +284,7 @@ public final class DiepeMijn implements Dungeon {
                 Z10KerkerToegang.bijDeGate(sl, p);
             }
         }
-        if (!sl.isLoaded(DEUR_BINNEN)) {
+        if (!sl.isLoaded(DEUR_BINNEN) && !sl.isLoaded(AANKOMST)) {
             return;
         }
         tick(sl);
@@ -324,6 +325,9 @@ public final class DiepeMijn implements Dungeon {
     static void start(ServerLevel sl, List<ServerPlayer> leden) {
         if (!MijnBouw.gebouwd(sl)) {
             MijnBouw.bouw(sl, false);
+        }
+        if (!MijnBouw.poortGebouwd(sl)) {
+            MijnBouw.bouwPoort(sl, false);
         }
         nonce = (sessie << 20) + sl.getGameTime() % 1_000_000L;
         wegAlles(sl);
@@ -446,6 +450,13 @@ public final class DiepeMijn implements Dungeon {
 
     // ---- parts ------------------------------------------------------------------------------------------------------------------------
     static void delen(ServerLevel sl, List<ServerPlayer> leden) {
+        for (ServerPlayer p : leden) {
+            if (!(p.getVehicle() instanceof MijnRit) && inPoort(p.getX(), p.getY(), p.getZ()) && Math.abs(p.getX() - (KOOI_BOVEN.getX() + .5)) < 1.6
+                    && Math.abs(p.getZ() - (KOOI_BOVEN.getZ() + .5)) < 1.6 && Math.abs(p.getY() - KOOI_BOVEN.getY()) < 1.5) {
+                rij(sl, List.of(p), MijnBanen.AFDAAL);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 140, 0, false, false));
+            }
+        }
         switch (deel) {
             case LAMPENKAMER -> instappen(sl, leden, STATION, 3.2, MijnBanen.TRECHTER, Deel.TRECHTER, "lorrie");
             case NAT -> {
@@ -509,8 +520,9 @@ public final class DiepeMijn implements Dungeon {
             if (z == null) {
                 continue;
             }
-            float zij = baan == MijnBanen.KOOI ? 0 : (i - (wie.size() - 1) / 2f) * 0.7f;
-            z.zet(baan, start, zij, i == 0 || baan == MijnBanen.KOOI);
+            boolean eigen = baan == MijnBanen.KOOI || baan == MijnBanen.AFDAAL;
+            float zij = eigen ? 0 : (i - (wie.size() - 1) / 2f) * 0.7f;
+            z.zet(baan, start, zij, i == 0 || eigen);
             p.stopRiding();
             sl.addFreshEntity(z);
             p.teleportTo(sl, z.getX(), z.getY() + 0.2, z.getZ(), Set.of(), z.getYRot(), 0, true);
@@ -530,13 +542,14 @@ public final class DiepeMijn implements Dungeon {
         return switch (baan) {
             case MijnBanen.TRECHTER -> CHECKPOINTS.get(1);
             case MijnBanen.EMMER -> CHECKPOINTS.get(4);
-            default -> ploeghuis();
+            case MijnBanen.AFDAAL -> AANKOMST;
+            default -> DEUR_VOOR;
         };
     }
 
     public static BlockPos ploeghuis() {
         BlockPos b = Z10WereldPlekken.plek("zone10_ploeghuis");
-        return b != null ? b : BOVEN_STANDAARD;
+        return b != null ? b : DEUR_VOOR;
     }
 
     static void neer(ServerPlayer p, int baan) {
@@ -556,11 +569,18 @@ public final class DiepeMijn implements Dungeon {
         p.stopRiding();
         int baan = r.baan();
         if (baan == MijnBanen.KOOI) {
+            MijnLeen.allesTerug(p);
             if (!TEST && DungeonRij.lid(p, ID)) {
                 DungeonRij.verlaat(p, ID);
             }
             neer(p, baan);
             p.sendSystemMessage(Component.translatable("vadsrijk.zone10kerker.kooi.boven").withStyle(ChatFormatting.LIGHT_PURPLE));
+            return;
+        }
+        if (baan == MijnBanen.AFDAAL) {
+            neer(p, baan);
+            RijkScenes.titel(p, Component.translatable("vadsrijk.zone10kerker.naam").withStyle(ChatFormatting.GOLD),
+                    Component.translatable("vadsrijk.zone10kerker.afdaal.onder"), 70, 0xE0B070);
             return;
         }
         neer(p, baan);
@@ -687,12 +707,12 @@ public final class DiepeMijn implements Dungeon {
         int klaar = (GEPOMPT[0] ? 1 : 0) + (GEPOMPT[1] ? 1 : 0) + (GEPOMPT[2] ? 1 : 0);
         int lagen = SCHACHT_Y2 - SCHACHT_Y1 + 1;
         MijnBouw.schacht(sl, lagen - Math.round(lagen * klaar / 3f));
-        sl.playSound(null, new BlockPos(SCHACHT_X, 8, SCHACHT_Z), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.6f, 0.6f);
+        sl.playSound(null, new BlockPos(SCHACHT_X, SCHACHT_Y2, SCHACHT_Z), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.6f, 0.6f);
         zeg(sl, klaar < 3 ? "vadsrijk.zone10kerker.pomp.klaar" : "vadsrijk.zone10kerker.pomp.alles", klaar < 3 ? ChatFormatting.AQUA : ChatFormatting.GOLD, klaar);
         if (klaar < 3) {
             List<ServerPlayer> l = leden(sl);
             if (l.size() > 0 && hulpOver(sl, "ng_extra") < 3) {
-                VadsrijkMob m = Z10KerkerMobs.zet(sl, Z10KerkerMobs.KRISTALKRUIPER, new BlockPos(5108, 10, -3117 - klaar * 6), LV, "zone10kerker:natte_gang", RUN_TAG, runTag());
+                VadsrijkMob m = Z10KerkerMobs.zet(sl, Z10KerkerMobs.KRISTALKRUIPER, m(5108, 10, -3117 - klaar * 6), LV, "zone10kerker:natte_gang", RUN_TAG, runTag());
                 if (m != null) {
                     LEVEND.put("ng_extra_" + klaar, m.getUUID());
                     THUIS.put("ng_extra_" + klaar, m.blockPosition());
@@ -722,7 +742,7 @@ public final class DiepeMijn implements Dungeon {
             }
         }
         if (wortels == null || sl.getEntity(wortels) == null) {
-            Z3Doel d = doel(sl, Z10KerkerRegistry.WORTELS.get(), 0, Vec3.atBottomCenterOf(G).add(0, 11.5, 0));
+            Z3Doel d = doel(sl, Z10KerkerRegistry.WORTELS.get(), 0, Vec3.atBottomCenterOf(G).add(0, 52, 0));
             if (d != null) {
                 wortels = d.getUUID();
             }
@@ -826,7 +846,7 @@ public final class DiepeMijn implements Dungeon {
 
     /** A right-click on a block of the mine; true = it was one of ours (dev/tests too). */
     public static boolean blok(ServerLevel sl, ServerPlayer p, BlockPos b) {
-        if ((b.getX() == REK_X || b.getX() == REK_X - 1) && b.getZ() >= REK_Z1 && b.getZ() <= REK_Z2 && b.getY() >= 26 && b.getY() <= 30
+        if ((b.getX() == REK_X || b.getX() == REK_X - 1) && b.getZ() >= REK_Z1 && b.getZ() <= REK_Z2 && b.getY() >= REK_Y1 && b.getY() <= REK_Y2
                 || b.equals(DZ_RESERVE)) {
             if (deel == Deel.SLAAPT || !lid(p) || deel.ordinal() > Deel.DONKER.ordinal()) {
                 p.sendOverlayMessage(Component.translatable("vadsrijk.zone10kerker.lamp.niet").withStyle(ChatFormatting.GRAY));
@@ -947,7 +967,7 @@ public final class DiepeMijn implements Dungeon {
         }
         boolean iemand = false;
         for (ServerPlayer p : leden) {
-            if (p.isAlive() && b.zDoetMee(p) && !Flauwvallen.beschermd(p)) {
+            if (p.isAlive() && (b.zDoetMee(p) || deel == Deel.GAT && inGangen(p)) && !Flauwvallen.beschermd(p)) {
                 iemand = true;
             }
         }
@@ -959,6 +979,13 @@ public final class DiepeMijn implements Dungeon {
         if (gevecht && (leegT += 5) >= WIPE_TICKS) {
             wipe(sl);
         }
+    }
+
+    /** Het Diepste Gat: in a rail corridor pushing a cart (outside the fight's circle, but still in the fight; never the checkpoint). */
+    static boolean inGangen(ServerPlayer p) {
+        double dx = p.getX() - G_X, dz = p.getZ() - G_Z;
+        BlockPos c = CHECKPOINTS.get(4);
+        return dx * dx + dz * dz < 24 * 24 && Math.abs(p.getY() - G.getY()) < 4 && p.distanceToSqr(c.getX() + .5, c.getY(), c.getZ() + .5) > 4 * 4;
     }
 
     /** The fight starts over (dev/tests too). */
@@ -1015,25 +1042,25 @@ public final class DiepeMijn implements Dungeon {
         List<Object[]> l = new ArrayList<>();
         switch (welk) {
             case "lk" -> {
-                l.add(new Object[] {Z10KerkerMobs.STOFMOT, new BlockPos(5122, 26, -3055)});
-                l.add(new Object[] {Z10KerkerMobs.STOFMOT, new BlockPos(5138, 26, -3054)});
+                l.add(new Object[] {Z10KerkerMobs.STOFMOT, m(5122, 26, -3055)});
+                l.add(new Object[] {Z10KerkerMobs.STOFMOT, m(5138, 26, -3054)});
                 for (int i = 0; i < extra; i++) {
-                    l.add(new Object[] {Z10KerkerMobs.STOFMOT, new BlockPos(5130 + i * 5, 26, -3057)});
+                    l.add(new Object[] {Z10KerkerMobs.STOFMOT, m(5130 + i * 5, 26, -3057)});
                 }
             }
             case "sg" -> {
-                l.add(new Object[] {Z10KerkerMobs.BOORKEVER, new BlockPos(5140, 17, -3087)});
-                l.add(new Object[] {Z10KerkerMobs.ROTSROL, new BlockPos(5132, 14, -3082)});
-                l.add(new Object[] {Z10KerkerMobs.BOORKEVER, new BlockPos(5125, 13, -3087)});
+                l.add(new Object[] {Z10KerkerMobs.BOORKEVER, m(5140, 17, -3087)});
+                l.add(new Object[] {Z10KerkerMobs.ROTSROL, m(5132, 14, -3082)});
+                l.add(new Object[] {Z10KerkerMobs.BOORKEVER, m(5125, 13, -3087)});
                 for (int i = 0; i < extra; i++) {
-                    l.add(new Object[] {i % 2 == 0 ? Z10KerkerMobs.ROTSROL : Z10KerkerMobs.BOORKEVER, new BlockPos(5136 - i * 3, 15, -3082)});
+                    l.add(new Object[] {i % 2 == 0 ? Z10KerkerMobs.ROTSROL : Z10KerkerMobs.BOORKEVER, m(5136 - i * 3, 15, -3082)});
                 }
             }
             case "ng" -> {
-                l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, new BlockPos(5108, 10, -3121)});
-                l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, new BlockPos(5107, 10, -3129)});
+                l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, m(5108, 10, -3121)});
+                l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, m(5107, 10, -3129)});
                 for (int i = 0; i < extra; i++) {
-                    l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, new BlockPos(5109, 10, -3118 - i * 4)});
+                    l.add(new Object[] {Z10KerkerMobs.KRISTALKRUIPER, m(5109, 10, -3118 - i * 4)});
                 }
             }
             default -> {
@@ -1070,7 +1097,7 @@ public final class DiepeMijn implements Dungeon {
     static void achterblijvers(ServerLevel sl, List<ServerPlayer> leden) {
         BlockPos c = CHECKPOINTS.get(cp);
         for (ServerPlayer p : leden) {
-            if (cp > 0 && !(p.getVehicle() instanceof MijnRit) && p.getY() >= c.getY() + 7) {
+            if (cp > 0 && !(p.getVehicle() instanceof MijnRit) && inMijn(p.getX(), p.getY(), p.getZ()) && p.getY() >= c.getY() + 7) {
                 int t = ACHTER.merge(p.getUUID(), 20, Integer::sum);
                 if (t == 20) {
                     p.sendOverlayMessage(Component.translatable("vadsrijk.zone10kerker.ophalen").withStyle(ChatFormatting.GOLD));
@@ -1125,7 +1152,7 @@ public final class DiepeMijn implements Dungeon {
                 r.discard();
             }
         }
-        if (was && sl.isLoaded(DZ)) {
+        if (was) {
             MijnBouw.rust(sl);
         }
         deel = Deel.SLAAPT;

@@ -345,6 +345,9 @@ public class Stutreus extends Z10KerkerBaas {
 
     /** On his knees: the four last cracks (dev/tests too). */
     public void moeFase(ServerLevel sl) {
+        if (moeModus) {
+            return;   // (the props' own damage may cross 25 %: never start over)
+        }
         ontwaak();
         moeModus = true;
         middenGestut = 0;

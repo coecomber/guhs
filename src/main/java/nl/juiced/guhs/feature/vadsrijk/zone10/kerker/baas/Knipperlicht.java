@@ -389,6 +389,9 @@ public class Knipperlicht extends Z10KerkerBaas {
 
     /** Empty: the hook under him; every fighter hangs a lamp (dev/tests too). */
     public void leegFase(ServerLevel sl) {
+        if (leegModus) {
+            return;   // (the lamps' own damage may cross 20 %: never start over)
+        }
         if (lichtjes() > 0) {
             samen(sl, false);
         }

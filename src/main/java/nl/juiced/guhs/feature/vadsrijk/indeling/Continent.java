@@ -24,7 +24,8 @@ public final class Continent {
             return zo.ordinal() >= VadsrijkZones.Zone.Z6.ordinal();   // z8: every mainland zone, not a list (it failed silently for a new one)
         }
         return VastelandVorm.inGebied(x, z) || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z)
-                || nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(x, y, z);   // z10: De Grote Pers
+                || nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(x, y, z)   // z10: De Grote Pers
+                || nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.inMijn(x, y, z);   // z10-kerker VERZOEK: De Diepe Mijn (copy off the map)
     }
 
     public static boolean op(Entity e) {

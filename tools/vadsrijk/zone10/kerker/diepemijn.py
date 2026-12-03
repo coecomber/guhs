@@ -46,7 +46,12 @@ BOX = (5090, 5185, -3175, -3015)                            # x1, x2, z1, z2, y 
 MARKER = (5100, 24, -3062)                                   # a chiseled block in the shell: "the mine is here" (MijnBouw)
 MARKER_BLOK = "chiseled_tuff_bricks"
 
-ANTE = (5104, 5112, -3030, -3018)                            # De Mijnpoort (walk 34, outside the dungeon)
+ANTE = (5104, 5112, -3030, -3018)                            # De Mijnpoort (walk 34, outside the dungeon; in the mountain)
+D = (6862, 100, -10406)                                      # USER (VRAAG 1): the mine is a COPY far off the map: built here at the old
+                                                             # numbers, placed shifted by D (x ~12000, z ~-13500, y 100..165); Java
+                                                             # Z10KerkerPlekken shifts every spot of it. In the mountain only Schacht Nul.
+POORT_BOX = (5105, 5111, -3042, -3032, 20, 39)               # x1, x2, z1, z2, y1, y2: the gate's passage + the cage (Z10KerkerPlekken box)
+KOOI_BOVEN = (5108, 34, -3038)                               # the cage behind the door: the ride "deep down" starts here
 DEUR_Z, DEUR_X = -3031, (5107, 5109)                         # the dungeon door: x 5107..5109, y 34..36, z -3031
 DEUR_VOOR, DEUR_BINNEN = (5108, 34, -3028), (5108, 34, -3033)
 TRAP_X = (5107, 5109)                                        # De Schachttrap: z -3032..-3034 landing (34), -3035..-3050 34 > 26
@@ -150,8 +155,9 @@ def gat_hoek(h):
 
 # ==================================================================================================================== the build
 def bouw(W, log=None):
+    """The mine itself (at the old numbers; the game places it shifted by D, far off the map)."""
     schil(W)
-    mijnpoort(W)
+    trap(W)
     lampenkamer(W)
     trechter(W)
     donkere_zaal(W)
@@ -167,7 +173,6 @@ def bouw(W, log=None):
 
 def schil(W):
     """Solid rock two blocks round every room and passage (drawn first; the rooms carve it)."""
-    doos(W, (ANTE[0] - 2, 31, ANTE[2] - 3), (ANTE[1] + 2, 40, -3023), ROTS)      # (never over the land's Schacht Nul tunnel)
     doos(W, (TRAP_X[0] - 2, 23, -3051), (TRAP_X[1] + 2, 40, DEUR_Z), ROTS)
     doos(W, (LK[0] - 2, 23, LK[2] - 2), (LK[1] + 2, 33, LK[3] + 2), ROTS)
     W.omw(TRECHTER[0] + .5, TRECHTER[1] + .5, 14, [TR_R + 2.4] * 20, ROTS)
@@ -203,9 +208,14 @@ def verbind(W):
         gang_kolom(W, x, -3050, 26.0, 5)
 
 
-# ---------------------------------------------------------------------------------------------------- De Mijnpoort + the stair
-def mijnpoort(W):
+# ---------------------------------------------------------------------------------------------------- Schacht Nul (in the mountain)
+def poort(W):
+    """In the mountain (real numbers): De Mijnpoort at the end of the land's Schacht Nul tunnel, the door, a short passage and the cage
+    over a dark shaft: the ride "deep down" (MijnBanen.AFDAAL) starts in it and ends in the copy. Template schacht_nul.nbt."""
     x1, x2, z1, z2 = ANTE
+    doos(W, (x1 - 2, 31, z1 - 3), (x2 + 2, 40, -3023), ROTS)                    # (never over the land's Schacht Nul tunnel)
+    bx1, bx2, bz1, bz2, by1, by2 = POORT_BOX
+    doos(W, (bx1 - 2, by1 - 2, bz1 - 2), (bx2 + 2, by2 + 1, bz2), ROTS)
     doos(W, (x1, 34, z1), (x2, 38, z2), None)
     doos(W, (x1, 33, z1), (x2, 33, z2), VLOER)
     doos(W, (x1, 39, z1), (x2, 39, z2), ROTS)
@@ -226,6 +236,30 @@ def mijnpoort(W):
     doos(W, (DEUR_X[0] - 1, 37, DEUR_Z + 1), (DEUR_X[1] + 1, 37, DEUR_Z + 1), "stripped_spruce_log[axis=x]")
     W.zet(DEUR_X[0] + 1, 38, DEUR_Z + 1, "chiseled_tuff")                       # the carved face over the door (it looks)
     W.bord(DEUR_X[1] + 2, 36, DEUR_Z + 1, ["SCHACHT NUL", "De Diepe Mijn", "Een, twee, hak.", ""], muur="north")
+    # behind the door: a short passage (walk 34) to the cage over the shaft
+    doos(W, (TRAP_X[0] - 1, 33, -3040), (TRAP_X[1] + 1, 39, DEUR_Z - 1), MUUR)
+    doos(W, (TRAP_X[0], 34, -3039), (TRAP_X[1], 38, DEUR_Z - 1), None)
+    doos(W, (TRAP_X[0], 33, -3036), (TRAP_X[1], 33, DEUR_Z - 1), VLOER)
+    kx, ky, kz = KOOI_BOVEN
+    doos(W, (kx - 1, 33, kz - 1), (kx + 1, 33, kz + 1), "waxed_copper_grate")
+    doos(W, (kx - 2, by1 - 1, kz - 2), (kx + 2, 32, kz + 2), DIEP)
+    doos(W, (kx - 1, by1, kz - 1), (kx + 1, 32, kz + 1), None)                   # the dark shaft under the grate
+    W.zet(kx, 38, kz, KET)
+    W.zet(kx, 37, kz, HANG)
+    doos(W, (kx - 2, 39, kz), (kx + 2, 39, kz), "stripped_spruce_log[axis=x]")
+    W.bord(TRAP_X[1], 35, -3036, ["LIFTKOOI", "Naar beneden.", "Heel ver.", ""], muur="east")
+    W.zet(5106, 24, -3041, "chiseled_tuff_bricks")                              # the gate's marker (MijnBouw)
+
+
+# ---------------------------------------------------------------------------------------------------- the stair (in the copy)
+def trap(W):
+    """The top of the copy: where the cage arrives (the old door, shut for good: an end wall) and the stair down."""
+    doos(W, (TRAP_X[0] - 2, 31, DEUR_Z - 1), (TRAP_X[1] + 2, 40, DEUR_Z + 1), ROTS)
+    doos(W, (TRAP_X[0] - 1, 33, DEUR_Z), (TRAP_X[1] + 1, 38, DEUR_Z), MUUR)
+    doos(W, (DEUR_X[0], 34, DEUR_Z), (DEUR_X[1], 36, DEUR_Z), "spruce_planks")
+    W.zet(DEUR_X[0] + 1, 35, DEUR_Z, "stripped_spruce_wood[axis=y]")
+    W.zet(DEUR_X[0] + 1, 37, DEUR_Z, "chiseled_tuff")
+    W.zet(DEUR_X[0] + 1, 38, DEUR_Z - 1, KET)
     # the stair: landing 34 (z -3032..-3034), 16 half steps to 26 (z -3035..-3050)
     for z in range(-3050, DEUR_Z):
         v = 34.0 if z >= -3034 else max(26.0, 34.0 - 0.5 * (-3034 - z))
@@ -552,6 +586,17 @@ def diepste_gat(W):
     W.omw(cx, cz, 0, [G_R], DIEP)
     W.omw(cx, cz, 0, [3.4, 3.4], "black_concrete")                               # the hole (the boss itself is the mouth and the teeth)
     W.omw(cx, cz, 1, [4.8], "polished_deepslate", hol=1.4)
+    # USER (VRAAG 1): in the copy it is truly deep: over the hall a cavern up to the bottom of the Kristalkathedraal's chasm: a glass
+    # ceiling with lava on it (glowing far above), pink light of the Bergeshart through the cracks
+    W.omw(cx, cz, 13, [11.9] * 54, DIEP)
+    W.omw(cx, cz, 13, [9.5 if y < 27 else 9.5 - (y - 27) * 0.1 for y in range(49)], None)
+    W.omw(cx, cz, 62, [9.4], "orange_stained_glass")
+    W.omw(cx, cz, 63, [9.4, 9.4], "lava[level=0]")
+    for k in range(16):
+        a = math.radians(22.5 * k + 5)
+        for y in range(34 + (k * 5) % 9, 61, 3):
+            r = 9.9 - (max(0, y - 40) * 0.1) + 0.6
+            W.zet(cx + r * math.cos(a), y, cz + r * math.sin(a), "pink_stained_glass" if (y + k) % 2 else "pearlescent_froglight")
     # grey veins in the wall (the four aders are the game's; these are their roots)
     for k in range(24):
         a = math.radians(15 * k + 7)
@@ -626,10 +671,15 @@ def gat_plek(hoek, r, y=2):
     return (math.floor(G[0] + .5 + c * r), y, math.floor(G[2] + .5 + s * r))
 
 
+def poort_ankers():
+    """The spots in the mountain (real numbers; PL/kerker.json)."""
+    return {"zone10_kerker_mijnpoort": DEUR_VOOR, "zone10_kerker_binnen": (5108, 34, -3034), "zone10_kerker_kooi_boven": KOOI_BOVEN}
+
+
 def ankers():
+    """The spots of the copy (old numbers; Java Z10KerkerPlekken adds D)."""
     a = {
-        "zone10_kerker_mijnpoort": DEUR_VOOR,
-        "zone10_kerker_binnen": DEUR_BINNEN,
+        "zone10_kerker_aankomst": DEUR_BINNEN,
         "zone10_kerker_lampenkamer": (REK_X + 3, 26, -3056),
         "zone10_kerker_station": STATION,
         "zone10_kerker_trechter_onder": (TRECHTER[0], 17, TRECHTER[1] - TR_R + 2),
@@ -654,18 +704,23 @@ def ankers():
 
 # ==================================================================================================================== window, checks, template
 def venster():
-    W = A.Venster(5080, -3180, 5190, -3010, 0, 44)
+    W = A.Venster(5080, -3180, 5190, -3010, 0, 70)
     W.spoor()
     bouw(W)
+    return W
+
+
+def venster_poort():
+    W = A.Venster(5096, -3050, 5120, -3012, 16, 44)
+    W.spoor()
+    poort(W)
     return W
 
 
 def keur():
     import keuring
     W = venster()
-    open_ = W
-    # the gates and the shaft as the game opens them
-    hx, (y1, y2), (za, zb) = DZ_HEK
+    hx, (y1, y2), (za, zb) = DZ_HEK                         # the gates and the shaft as the game opens them
     W.vul(hx, y1, za, hx, y2, zb, None)
     (hx1, hx2), (hy1, hy2), hz = S_HEK
     W.vul(hx1, hy1, hz, hx2, hy2, hz, None)
@@ -673,20 +728,22 @@ def keur():
     if wi is not None:
         W.v[W.v == wi] = 0                                   # (knee-deep water: wading is walking; keuring does not walk water)
     A_ = ankers()
-    loop = {k: dict(p=p) for k, p in A_.items() if k not in ("zone10_kerker_archief", "zone10_kerker_troon", "zone10_kerker_mijnpoort")}
-    # the walking parts (the two rides and the lift are no walking routes, BOUWPLAN10 7): check each part from its start
-    delen = {"poort+lampenkamer": [DEUR_VOOR], "trechter+zaal+gang+steunzaal+natte gang": [A_["zone10_kerker_trechter_onder"]],
+    loop = {k: dict(p=p) for k, p in A_.items() if k not in ("zone10_kerker_archief", "zone10_kerker_troon")}
+    delen = {"aankomst+lampenkamer": [A_["zone10_kerker_aankomst"]], "trechter+zaal+gang+steunzaal+natte gang": [A_["zone10_kerker_trechter_onder"]],
              "diepste gat": [A_["zone10_kerker_cp3"]]}
     for naam, start in delen.items():
         print("==", naam)
-        keuring.keur(open_, start=start, ankers=loop, log=print, kamers=6)
+        keuring.keur(W, start=start, ankers=loop, log=print, kamers=6)
+    print("== schacht nul (in de berg)")
+    P = venster_poort()
+    keuring.keur(P, start=[DEUR_VOOR], ankers={k: dict(p=p) for k, p in poort_ankers().items()}, log=print, kamers=6)
     rots()
     return W
 
 
 def rots():
-    """Against the land slice's shapes: every carved cell at least 16 blocks (sideways) from a lava column of the Kathedraal, and at
-    least 3 blocks of rock under any hall or gallery floor above it."""
+    """Against the land slice's shapes, for what stays in the mountain (Schacht Nul): every carved cell at least 16 blocks (sideways) from a
+    lava column of the Kathedraal, and at least 3 blocks of rock under any hall or gallery floor above it (the land's own tunnel excepted)."""
     land = None
     for p in (os.path.join(VR, "zone10"), os.path.join(MSS, "guhs_vw_z10_land", "tools", "vadsrijk", "zone10")):
         if os.path.exists(os.path.join(p, "vorm10.py")):
@@ -698,8 +755,7 @@ def rots():
     sys.path.insert(0, land)
     import vorm10 as V
     from scipy.ndimage import distance_transform_edt as edt
-    W = A.Venster(5080, -3180, 5190, -3010, 0, 44)
-    bouw(W)
+    P = venster_poort()
     xs = np.arange(5040, 5230)
     zs = np.arange(-3220, -2990)
     X, Z = np.meshgrid(xs, zs, indexing="ij")
@@ -713,38 +769,22 @@ def rots():
     for g in V.GAL:
         m, fl, ce = V.galerij(g, X + .5, Z + .5)
         low = np.where(m, np.minimum(low, fl), low)
-    for pad in [V.schacht13_pad()] + V.dieptal_hellingen():
-        m, fl, ce = V.pad(X + .5, Z + .5, pad, 2.5, 4)
-        low = np.where(m, np.minimum(low, fl), low)
     d = edt(~lava)
-    lucht = np.zeros(W.s, bool)
-    raak = W._raak[0] if W._raak[0] is not None else np.ones(W.s, bool)
-    lucht = (W.v == 0)
-    gebouwd = np.zeros(W.s, bool)
-    W2 = A.Venster(5080, -3180, 5190, -3010, 0, 44)
-    W2.spoor()
-    bouw(W2)
-    gebouwd = W2._raak[0] & lucht
-    fout = 0
-    dmin, hmin = 999, 999
+    gebouwd = P._raak[0] & (P.v == 0)
+    fout, dmin = 0, 999
     for i, j, k in zip(*np.nonzero(gebouwd)):
-        x, y, z = W.o[0] + i, W.o[1] + j, W.o[2] + k
-        if y >= 32:
-            continue   # (De Mijnpoort and the stair head: in the land's own tunnel and shelf rock)
+        x, y, z = P.o[0] + i, P.o[1] + j, P.o[2] + k
         a, b = x - xs[0], z - zs[0]
         dmin = min(dmin, d[a, b])
-        if low[a, b] < 900:
-            hmin = min(hmin, low[a, b] - 1 - y)
-        if d[a, b] < 16 or low[a, b] < 900 and low[a, b] - 1 - y < 3:
+        if d[a, b] < 16 or z < -3022 and low[a, b] < 900 and low[a, b] - 1 - y < 3:
             fout += 1
             if fout < 10:
                 print("   ROTS te dun bij", (x, y, z), "lava", round(float(d[a, b]), 1), "vloer erboven", low[a, b])
-    print("rots: %d lucht, kleinste afstand tot lava %.1f, kleinste rots onder een vloer %s, fouten %d" % (int(gebouwd.sum()), dmin, hmin, fout))
+    print("rots (schacht nul): %d lucht, kleinste afstand tot lava %.1f, fouten %d" % (int(gebouwd.sum()), dmin, fout))
 
 
-def sjabloon():
+def _schrijf(W, naam):
     import nbtsnel
-    W = venster()
     raak = W._raak[0]
     O = A.Omzet(W)
     onb = O.B.controleer(O.pal)
@@ -758,19 +798,27 @@ def sjabloon():
     palette = [O.B.splits(O.pal.lijst[i]) if O.pal.lijst[i] != "minecraft:air" else O.B.splits("minecraft:cave_air") for i in gebruikt]
     hoek = [W.o[i] + o[i] for i in range(3)]
     be = {(p[0] - hoek[0], p[1] - hoek[1], p[2] - hoek[2]): n for p, n in W.be.items() if "sign" in W.get(*p)}
-    pad = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "zone10", "diepe_mijn.nbt")
+    pad = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "zone10", naam + ".nbt")
     os.makedirs(os.path.dirname(pad), exist_ok=True)
     n = nbtsnel.schrijf(pad, maat, palette, (xs - o[0]).astype(np.int32), (ys - o[1]).astype(np.int32), (zs - o[2]).astype(np.int32), inv.astype(np.int32), be or None)
-    print("sjabloon", n, "blokken, hoek", hoek, "maat", maat, os.path.getsize(pad), "bytes")
-    plekken(hoek)
+    print("sjabloon", naam, n, "blokken, hoek", hoek, "maat", maat, os.path.getsize(pad), "bytes")
+    return hoek
+
+
+def sjabloon():
+    hoek = _schrijf(venster(), "diepe_mijn")
+    print("   de kopie staat op", [hoek[i] + D[i] for i in range(3)], "(Java Z10KerkerPlekken.SJABLOON)")
+    poort_hoek = _schrijf(venster_poort(), "schacht_nul")
+    plekken(poort_hoek)
 
 
 def plekken(hoek):
-    """PL/kerker.json: the dungeon's area (the narrowed box) and its anchors (Z10WereldPlekken reads it after verhaal)."""
+    """PL/kerker.json: the dungeon's area in the mountain (Schacht Nul, the POORT_BOX) and its anchors (the copy's spots are Java's)."""
     pad = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk", "zone10", "plekken", "kerker.json")
-    pl = {k: list(v) for k, v in sorted(ankers().items())}
-    pl["zone10_kerker_sjabloon"] = list(hoek)
-    geb = [{"id": "zone10_diepe_mijn", "vorm": "doos", "x1": BOX[0], "z1": BOX[2], "x2": BOX[1], "z2": BOX[3], "minY": 0, "maxY": 31, "soort": "kerker",
+    pl = {k: list(v) for k, v in sorted(poort_ankers().items())}
+    pl["zone10_kerker_sjabloon_poort"] = list(hoek)
+    x1, x2, z1, z2, y1, y2 = POORT_BOX
+    geb = [{"id": "zone10_diepe_mijn", "vorm": "doos", "x1": x1, "z1": z1, "x2": x2, "z2": z2, "minY": y1, "maxY": y2, "soort": "kerker",
             "lv": [88, 89], "hal": 3, "biome": "holleberg"}]
     data = {"gebouwd": False, "plekken": pl, "gebieden": geb}
     with open(pad, "w", encoding="utf-8", newline="\n") as f:

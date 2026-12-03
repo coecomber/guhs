@@ -15,12 +15,12 @@ import static nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.*;
  * the foot of Het Diepste Gat, {@link #KOOI} the liftkooi up its shaft (then to the ploughhouse). The same numbers as diepemijn.py spoor().
  */
 public final class MijnBanen {
-    public static final int TRECHTER = 0, EMMER = 1, KOOI = 2;
-    public static final String[] NAMEN = {"trechter", "emmer", "kooi"};
-    /** Blocks per second, and the run-up (s) to full speed. */
-    public static final float[] SNEL = {7f, 3f, 4.5f};
+    public static final int TRECHTER = 0, EMMER = 1, KOOI = 2, AFDAAL = 3;
+    public static final String[] NAMEN = {"trechter", "emmer", "kooi", "afdaal"};
+    /** Blocks per second, and the run-up (s) to full speed (the descent from Schacht Nul is slow: it goes "very deep", then the copy). */
+    public static final float[] SNEL = {7f, 3f, 4.5f, 2.2f};
     static final float AANLOOP = 1.2f;
-    private static final Baan[] BANEN = {trechter(), emmer(), kooi()};
+    private static final Baan[] BANEN = {trechter(), emmer(), kooi(), afdaal()};
 
     /** A track: its points and the way up to each. */
     public static final class Baan {
@@ -117,8 +117,14 @@ public final class MijnBanen {
 
     private static Baan emmer() {
         double x = SCHACHT_X + .5, z = SCHACHT_Z + .5;
-        return new Baan(List.of(new Vec3(x, 10.2, z), new Vec3(x, 9, z), new Vec3(x, SCHACHT_Y1 + 0.05, z), new Vec3(x + 1.5, SCHACHT_Y1, z),
+        return new Baan(List.of(new Vec3(x, SCHACHT_Y2 + 1.2, z), new Vec3(x, SCHACHT_Y2, z), new Vec3(x, SCHACHT_Y1 + 0.05, z), new Vec3(x + 1.5, SCHACHT_Y1, z),
                 new Vec3(CHECKPOINTS.get(4).getX() + .5, SCHACHT_Y1, z)));
+    }
+
+    /** Schacht Nul: from the cage's grate down the dark shaft (y 34 > 21); at the end the rider is put in the copy. */
+    private static Baan afdaal() {
+        double x = KOOI_BOVEN.getX() + .5, z = KOOI_BOVEN.getZ() + .5;
+        return new Baan(List.of(new Vec3(x, KOOI_BOVEN.getY() + 0.05, z), new Vec3(x, KOOI_BOVEN.getY() - 1, z), new Vec3(x, MIN_Y + 1.2, z)));
     }
 
     private static Baan kooi() {

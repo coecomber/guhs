@@ -221,8 +221,11 @@ public class DiepsteGat extends Z10KerkerBaas {
         double r = karR.getOrDefault(rail, 10.0);
         Vec3 achter = karPlek(rail, r + 1.4);
         int n = 0;
-        for (ServerPlayer p : strijders()) {
-            if (vlak(p, achter) < 2.0 && Math.abs(p.getY() - achter.y) < 2) {
+        if (!(level() instanceof ServerLevel sl)) {
+            return 0;
+        }
+        for (ServerPlayer p : sl.players()) {   // (the carts start in the side corridors, outside the fight's circle)
+            if (p.isAlive() && !p.isSpectator() && testFilter.test(p) && vlak(p, achter) < 2.0 && Math.abs(p.getY() - achter.y) < 2) {
                 n++;
             }
         }

@@ -59319,7 +59319,7 @@
   "vadsrijk.zone10kerker.emmer.wacht": "In de emmer: %s van %s. Wacht op iedereen.",
   "vadsrijk.zone10kerker.emmer.gaat": "De ketting rammelt. Omlaag!",
   "vadsrijk.zone10kerker.rit.emmer": "De emmer zakt de schacht in.",
-  "vadsrijk.zone10kerker.emmer.onder": "Onderin is het stil. Heel stil. Iets ademt.",
+  "vadsrijk.zone10kerker.emmer.onder": "Onderin is het stil. Heel stil. Iets ademt. Ver boven je gloeit de lava van de Kathedraal door het glas.",
   "vadsrijk.zone10kerker.deel.5": "Het Diepste Gat",
   "vadsrijk.zone10kerker.deel.5.onder": "Recht onder het hart",
   "vadsrijk.zone10kerker.diepste_gat.ader": "Een ader doorgehakt: %s van %s. Het gat krimpt.",
@@ -59363,11 +59363,13 @@
   "vadsrijk.zone10kerker.klaar.titel": "De Diepe Mijn",
   "vadsrijk.zone10kerker.klaar.onder": "Het gat slaapt. Keer %s.",
   "vadsrijk.zone10kerker.klaar.1": "Het gat sluit zich tot een platte steen met een gezichtje erin. Het slaapt.",
-  "vadsrijk.zone10kerker.klaar.2": "Geef Kiezelbaard een kom soep (de ketel bij zijn troon). De liftkooi brengt je naar het ploeghuis.",
-  "vadsrijk.zone10kerker.klaar.eerste": "Geef Kiezelbaard een kom soep (de ketel bij zijn troon), en kijk eens achter zijn troon. De liftkooi brengt je naar het ploeghuis.",
+  "vadsrijk.zone10kerker.klaar.2": "Geef Kiezelbaard een kom soep (de ketel bij zijn troon). De liftkooi brengt je terug naar Schacht Nul.",
+  "vadsrijk.zone10kerker.klaar.eerste": "Geef Kiezelbaard een kom soep (de ketel bij zijn troon), en kijk eens achter zijn troon. De liftkooi brengt je terug naar Schacht Nul.",
   "vadsrijk.zone10kerker.rit.kooi": "De liftkooi rammelt omhoog.",
-  "vadsrijk.zone10kerker.kooi.boven": "Je stapt uit in het ploeghuis van Dieptal.",
+  "vadsrijk.zone10kerker.kooi.boven": "De liftkooi rammelt omhoog, heel lang. Je stapt uit bij Schacht Nul.",
   "vadsrijk.zone10kerker.wipe": "Wipe!",
   "vadsrijk.zone10kerker.wipe.onder": "Dit deel begint opnieuw (wipe %s)",
-  "vadsrijk.zone10kerker.ophalen": "Je groep is verder. Zo meteen haalt de mijn je op."
+  "vadsrijk.zone10kerker.ophalen": "Je groep is verder. Zo meteen haalt de mijn je op.",
+  "vadsrijk.zone10kerker.rit.afdaal": "De liftkooi zakt. En zakt. En zakt nog verder.",
+  "vadsrijk.zone10kerker.afdaal.onder": "Diep onder De Put. Nog dieper dan Dieptal."
 }

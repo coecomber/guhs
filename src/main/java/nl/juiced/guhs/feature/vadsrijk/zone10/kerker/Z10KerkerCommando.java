@@ -41,6 +41,7 @@ public final class Z10KerkerCommando {
     static {
         PLEKKEN.put("mijnpoort", DEUR_VOOR);
         PLEKKEN.put("binnen", DEUR_BINNEN);
+        PLEKKEN.put("aankomst", AANKOMST);
         PLEKKEN.put("lampenkamer", LAMPENKAMER);
         PLEKKEN.put("station", STATION);
         PLEKKEN.put("trechter", TRECHTER_ONDER);
@@ -163,7 +164,8 @@ public final class Z10KerkerCommando {
             }
             return zeg(c, "Alle pompen gedaan, de schacht is leeg.");
         }));
-        k.then(Commands.literal("bouw").executes(c -> zeg(c, MijnBouw.bouw(rijk(c), true) ? "De Diepe Mijn opnieuw geplaatst." : "Sjabloon ontbreekt.")));
+        k.then(Commands.literal("bouw").executes(c -> zeg(c, MijnBouw.bouw(rijk(c), true) && MijnBouw.bouwPoort(rijk(c), true)
+                ? "De Diepe Mijn (de kopie) en Schacht Nul opnieuw geplaatst." : "Sjabloon ontbreekt.")));
         k.then(Commands.literal("rust").executes(c -> {
             DiepeMijn.resetRun(rijk(c), null);
             MijnBouw.rust(rijk(c));
@@ -205,6 +207,9 @@ public final class Z10KerkerCommando {
         ServerLevel sl = rijk(c);
         if (!MijnBouw.gebouwd(sl)) {
             MijnBouw.bouw(sl, false);
+        }
+        if (!MijnBouw.poortGebouwd(sl)) {
+            MijnBouw.bouwPoort(sl, false);
         }
         sl.getChunk(b);
         p.teleportTo(sl, b.getX() + 0.5, b.getY() + 0.05, b.getZ() + 0.5, Set.of(), p.getYRot(), p.getXRot(), true);
