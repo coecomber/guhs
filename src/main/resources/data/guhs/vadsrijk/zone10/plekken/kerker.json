@@ -1,0 +1,134 @@
+{
+ "gebouwd": false,
+ "plekken": {
+  "zone10_kerker_archief": [
+   5112,
+   3,
+   -3160
+  ],
+  "zone10_kerker_binnen": [
+   5108,
+   34,
+   -3033
+  ],
+  "zone10_kerker_cp1": [
+   5150,
+   17,
+   -3088
+  ],
+  "zone10_kerker_cp2": [
+   5108,
+   12,
+   -3110
+  ],
+  "zone10_kerker_cp3": [
+   5111,
+   2,
+   -3138
+  ],
+  "zone10_kerker_diepste_gat": [
+   5122,
+   2,
+   -3150
+  ],
+  "zone10_kerker_donkere_zaal": [
+   5166,
+   17,
+   -3088
+  ],
+  "zone10_kerker_emmerlift": [
+   5108,
+   10,
+   -3136
+  ],
+  "zone10_kerker_kiezelbaard": [
+   5118,
+   2,
+   -3154
+  ],
+  "zone10_kerker_lampenkamer": [
+   5102,
+   26,
+   -3056
+  ],
+  "zone10_kerker_liftkooi": [
+   5122,
+   2,
+   -3126
+  ],
+  "zone10_kerker_mijnpoort": [
+   5108,
+   34,
+   -3028
+  ],
+  "zone10_kerker_natte_gang": [
+   5108,
+   12,
+   -3110
+  ],
+  "zone10_kerker_pomp_1": [
+   5111,
+   10,
+   -3119
+  ],
+  "zone10_kerker_pomp_2": [
+   5111,
+   10,
+   -3125
+  ],
+  "zone10_kerker_pomp_3": [
+   5111,
+   10,
+   -3131
+  ],
+  "zone10_kerker_station": [
+   5154,
+   26,
+   -3055
+  ],
+  "zone10_kerker_steunzaal": [
+   5108,
+   12,
+   -3096
+  ],
+  "zone10_kerker_stuttengang": [
+   5136,
+   14,
+   -3082
+  ],
+  "zone10_kerker_trechter_onder": [
+   5166,
+   17,
+   -3062
+  ],
+  "zone10_kerker_troon": [
+   5114,
+   2,
+   -3158
+  ],
+  "zone10_kerker_sjabloon": [
+   5095,
+   0,
+   -3171
+  ]
+ },
+ "gebieden": [
+  {
+   "id": "zone10_diepe_mijn",
+   "vorm": "doos",
+   "x1": 5090,
+   "z1": -3175,
+   "x2": 5185,
+   "z2": -3015,
+   "minY": 0,
+   "maxY": 31,
+   "soort": "kerker",
+   "lv": [
+    88,
+    89
+   ],
+   "hal": 3,
+   "biome": "holleberg"
+  }
+ ]
+}

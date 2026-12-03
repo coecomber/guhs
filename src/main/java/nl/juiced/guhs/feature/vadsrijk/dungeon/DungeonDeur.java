@@ -160,10 +160,19 @@ public final class DungeonDeur {
 
     // ---- the doors -------------------------------------------------------------------------------------------------------------
 
+    /** z10-kerker VERZOEK: doors that are not in the generated DungeonDeurData (De Diepe Mijn's, Schacht Nul); add only, appended after it. */
+    public static final List<Deur> EXTRA = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     /** Every door of the dungeons in this build (a door whose dungeon is not in the build is left out; {@link Dungeon#pasAan}). */
     public static List<Deur> deuren() {
         List<Deur> l = new ArrayList<>();
         for (Deur d : DungeonDeurData.ALLE) {
+            Dungeon g = Dungeons.van(d.dungeon());
+            if (g != null && !Dungeons.TEST.containsKey(d.dungeon())) {
+                l.add(g.pasAan(d));
+            }
+        }
+        for (Deur d : EXTRA) {   // z10-kerker VERZOEK
             Dungeon g = Dungeons.van(d.dungeon());
             if (g != null && !Dungeons.TEST.containsKey(d.dungeon())) {
                 l.add(g.pasAan(d));
