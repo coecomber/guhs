@@ -199,8 +199,10 @@ public final class GrauweNevel {
         // front of the gate mouth (plan_vl WEGEN vadswatt_b, s_b; PROVISIONAL, the land slice may move them). The Keizerzone stays forbidden.
         l.add(zone("z10"));
         l.add(vak(VadsrijkZones.Zone.Z10, 24));
-        l.add(weg("z10_oostweg", 22, 4640, -1960, 5000, -2200, 5160, -2250));
-        l.add(weg("z10_boekweg", 22, 5850, -1700, 5650, -1950, 5480, -2280, 5200, -2262));
+        // z10-land: on the real land: the Oostweg (vadswatt_b) up to the square; the road from the book (s_b) ends at the mountain's south
+        // foot (its last stretch and vadswatt_b east of x 5170 lie under the mountain now) and runs west along the foot to the square
+        l.add(weg("z10_oostweg", 22, 4640, -1960, 5000, -2200, 5130, -2222, 5168, -2252));
+        l.add(weg("z10_boekweg", 22, 5850, -1700, 5650, -1950, 5557, -2130, 5480, -2122, 5400, -2130, 5320, -2155, 5240, -2168, 5180, -2195, 5168, -2252));
         SPEELBAAR = List.copyOf(l);
     }
 

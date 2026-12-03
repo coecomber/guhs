@@ -33,7 +33,7 @@ public final class Z10Wereld {
      * (data/guhs/worldgen/biome/vadsrijk_holleberg*.json; the areas name theirs: holleberg, holleberg_voet, holleberg_keizerkant); then
      * {@link #biome} answers and kieszone B/C's placeholder biome is gone here. (A biome is per column: the halls under the mountain share it.)
      */
-    public static final List<String> BIOMEN = List.of();
+    public static final List<String> BIOMEN = List.of("holleberg", "holleberg_voet", "holleberg_keizerkant");   // z10-land: json's by tools/vadsrijk/zone10/biomen10.py
 
     private Z10Wereld() {
     }

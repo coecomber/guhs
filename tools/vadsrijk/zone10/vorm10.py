@@ -319,6 +319,15 @@ def dieptal_hellingen():
     return [r1, r2, v1, v2]
 
 
+def schacht_nul_pad():
+    """Schacht Nul: a 7 wide, 4 high mouth in the north end wall of De Put (y 34), 8 deep (the kerker slice digs on)."""
+    F = FR["dieptal"]
+    return [(*F.w(84, 0), 34), (*F.w(98, 0), 34)]
+
+
+SCHACHT_NUL = FR["dieptal"].w(90, 0)
+
+
 def lichtschacht_deur():
     """the passage from terrace 94 into the shaft: polyline (x, z, y)."""
     F = FR["dieptal"]
@@ -406,8 +415,9 @@ def berg_top(X, Z, g, ceil_eis):
     # land slice: at least 32 rock above every hollow ceiling (smoothly, never above 318)
     req = np.where(ceil_eis > 0, ceil_eis + 33, 0)
     req = gaussian_filter(maximum_filter(req, 7), 2)
-    req = np.where(req > 0, req + rid ** 2.5 * 30 + rid2 ** 3 * 12, 0)     # keep the saw-tooth crowns on the raised roofs
+    req = np.where(req > 0, req + 6 + rid ** 1.6 * 58 + rid2 ** 2 * 24, 0)   # saw-tooth crowns on the raised roofs
     top = np.maximum(top, req)
+    top = np.where(top > 298, 298 + 20 * np.tanh((top - 298) / 20), top)
     # De Platte Top above Dieptal (with the shaft): flat at PLATTE_TOP_Y, a thumbprint pressed into it
     lx, lz = lichtschacht()
     d = np.hypot(X - lx, Z - lz)

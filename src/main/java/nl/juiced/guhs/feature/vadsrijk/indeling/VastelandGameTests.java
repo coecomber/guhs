@@ -98,6 +98,11 @@ public class VastelandGameTests {
         helper.assertTrue(!Barrieres.vrij(4950, 224, -1774), "the ring's crest is forbidden");
         helper.assertTrue(!Barrieres.vrij(4550, 217, -1399), "the ring above the west tunnel is forbidden");
         helper.assertTrue(!Barrieres.vrij(6250, 146, -3150), "the Keizerzone is forbidden");
+        // z10-land: the Keizerzone is the new Keizerrijk ground; De Uitmond, Kaarsvet's cellar, the square outside De Grenspoort and
+        // zone10_flank_oost stay outside it (zone 10 / the smuggling route), the mountain itself is not in it
+        helper.assertTrue(VastelandVorm.inKeizer(6380, -3640) && VastelandVorm.inKeizer(6000, -3000), "the Keizerrijk is in the Keizerzone");
+        helper.assertTrue(!VastelandVorm.inKeizer(5728, -2668) && !VastelandVorm.inKeizer(5752, -2706) && !VastelandVorm.inKeizer(5653, -2926)
+                && !VastelandVorm.inKeizer(5715, -2960) && !VastelandVorm.inKeizer(5246, -2371), "De Uitmond, the gate square and the mountain are not");
         helper.assertTrue(!Barrieres.vrij(7100, 62, -1000), "the open sea far off the east coast pushes back");
         helper.assertTrue("keizer".equals(Barrieres.soort(6250, 146, -3150, false))
                 && "bergring".equals(Barrieres.soort(4950, 224, -1774, false)), "barrier kinds");
@@ -106,7 +111,7 @@ public class VastelandGameTests {
                 && taal.has("vadsrijk.indeling.barriere.vasteland") && taal.has("vadsrijk.vasteland.bord.a.1"), "texts");
         // 3. placeholder biomes (names in F3 / on the map): no more "De Zee" on the land
         String[][] bio = {{"4000", "-1300", "vl_niemandsland"}, {"4900", "-1300", "vl_paradijs"}, {"4950", "-1774", "vl_paradijsbergen"},
-                {"5200", "-480", "ridderrijk_veld"}, {"5480", "-2280", "vl_kieszone_b"}, {"5080", "-3200", "vl_kieszone_c"},
+                {"5200", "-480", "ridderrijk_veld"}, {"5480", "-2280", "holleberg"}, {"5080", "-3200", "holleberg"},   // z10-land: De Holle Berg
                 {"5980", "-1250", "boek"}, {"6250", "-3150", "vl_keizerrijk"}};
         for (String[] b : bio) {
             String id = nl.juiced.guhs.feature.vadsrijk.biomen.VadsrijkBiomen.id(Integer.parseInt(b[0]), 64, Integer.parseInt(b[1]));

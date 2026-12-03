@@ -52,7 +52,7 @@ ROTS = {
     "poort": ([[("tuff", 3), ("andesite", 2)], [("cobbled_deepslate", 1), ("tuff", 3)], [("andesite", 3), ("smooth_basalt", 1)]], 9, 17),
 }
 HAL_VOLGORDE = [h["k"] for h in V.HALLEN]
-BUITEN_W = [("stone", 5), ("andesite", 2), ("granite", 1), ("tuff", 1)]
+BUITEN_W = [("stone", 5), ("andesite", 3), ("tuff", 1), ("cobblestone", .5)]
 BUITEN_O = [("tuff", 3), ("andesite", 2), ("cobbled_deepslate", 1), ("smooth_basalt", 1), ("stone", 1)]
 LAND = {1: [("andesite", 3), ("tuff", 3), ("stone", 2), ("cobblestone", 1), ("light_gray_terracotta", 1), ("coarse_dirt", .6)],
         2: [("polished_andesite", 4), ("andesite", 2), ("stone", 1)],
@@ -247,6 +247,12 @@ class Bouwer:
         if rand.any():
             onder = (vol == 0) & (Y < g0[:, None, :] - 1) & rand[:, None, :]
             vol[onder] = STEEN
+        geul = self.tun[1]
+        gm, gt = tunnel_kolom(dict(geul, half=9), X, Z)
+        boog = gm & (gt > .9) & (soort == 1)
+        if boog.any():                                                   # De Uitmond: the gully leaves the mountain under a rock overhang
+            ti = np.where(boog, np.maximum(ti, 76), ti)
+            top = np.where(boog, np.maximum(top, 76.0), top)
         solid = nieuw[:, None, :] & (Y < ti[:, None, :]) & (Y >= 1)      # y 0 = the generator's bedrock
         vol[solid] = ROTS_MARK          # generic rock: its block is chosen after hollowing (only the skin is kept)
         nat = nieuw & (ti <= 62)        # the new river channel, the coast of zone 11: still water up to y 62
@@ -319,6 +325,7 @@ class Bouwer:
         Fd = V.FR["dieptal"]
         ga, gb = Fd.l(V.GEHEIM["x"], V.GEHEIM["z"])
         paden.append(([(*Fd.w(ga, gb - 3), 58), (*Fd.w(ga, gb + 4), 58)], 3.0, 6, "deepslate_tiles"))
+        paden.append((V.schacht_nul_pad(), 3.5, 4, "tuff"))
         for pts, half, hoog, mn in paden:
             xs_ = [p[0] for p in pts]
             zs_ = [p[1] for p in pts]
@@ -383,12 +390,10 @@ class Bouwer:
                     col[tn["bed"] - 1] = P.id("deepslate")
                     continue
                 col[tn["bed"] - 1] = P.id("deepslate")
-                if band[i, k]:
-                    col[tn["bed"]:wtop + 1] = TRALIE_NAT if tn["naam"] == "smokkelgeul" else TRALIE
-                    col[wtop + 1:ceil] = TRALIE
-                    if tn["naam"] == "instroom":
-                        col[tn["bed"]:ceil] = TRALIE
+                if band[i, k] and tn["naam"] == "instroom":
+                    col[tn["bed"]:ceil] = TRALIE      # the inflow ends in a fixed grate (no way in from the west)
                     continue
+                # (the Smokkelgeul's grate is a per-player door: free water/air in the tiles, Z10Barrieres shuts it)
                 col[tn["bed"]:wtop + 1] = WATER
                 col[wtop + 1:ceil] = AIR
         # --- glow placeholders: ceiling stars + the Bergeshart
@@ -474,7 +479,8 @@ class Bouwer:
                         k_ = np.nonzero(tb)[0]
                         tt_ = top[xs[k_], zs[k_]]
                         sl = sneeuwlijn[xs[k_], zs[k_]]
-                        sn = ((tt_ > sl) & ~steil[xs[k_], zs[k_]]) | (tt_ > sl + 20)
+                        vlek = hash3(gx[k_], gx[k_] * 0 + 3, gz[k_], 64)          # snow in patches (the render: speckled crowns)
+                        sn = ((tt_ > sl + 8) & ~steil[xs[k_], zs[k_]] & (vlek < .62)) | ((tt_ > sl + 34) & (vlek < .85))
                         uit[k_[sn]] = SNEEUW
                         voet = (tt_ - g1[xs[k_], zs[k_]] < 4) & (tt_ < 120) & ~sn
                         if voet.any():
@@ -657,6 +663,8 @@ def main():
     print(f"maak10: {len(geschreven)} tiles in {time.time() - t0:.0f} s; leaks: {len(B.lek)}", flush=True)
     for l in B.lek[:30]:
         print("  lek", l)
+    if a.alleen and os.path.exists(LOG):          # a partial run keeps the full list of written tiles
+        geschreven = sorted(set(geschreven) | {tuple(int(v) for v in q.split(",")) for q in open(LOG).read().split(";") if q})
     with open(LOG, "w", encoding="utf-8") as f:
         f.write(";".join(f"{x},{z}" for x, z in geschreven))
     if not a.droog and not a.geen_pass and geschreven and a.uit == TEGELS:

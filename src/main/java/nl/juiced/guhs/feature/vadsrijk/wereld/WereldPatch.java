@@ -61,7 +61,8 @@ public final class WereldPatch {
     public static final List<String> PORTALEN = List.of("portaal_zwamzoet", "portaal_knuffelkamp", "portaal_kandijkom", "portaal_kandijkom_dok", "portaal_honingtak",
             "portaal_lampionhaven", "portaal_hoogvads", "portaal_luchthaven", "portaal_rozenkloof", "portaal_saffraanpoort", "portaal_vadswatt", "portaal_z8_driesprong", "portaal_z8_hertenburcht", "portaal_z8_zwanenburcht",
             "portaal_z8_berenburcht", "portaal_z8_dassenburcht", "portaal_z8_toernooiveld",   // z8-wereld VERZOEK
-            "portaal_z9_boekenlegger");   // z9-wereld
+            "portaal_z9_boekenlegger",   // z9-wereld
+            "portaal_zone10_onderdak");   // z10-land
     /** 1.10.4: the STAMP patches ({@link WereldStempel}: a region of the map tiles, cell by cell, over several ticks). */
     public static final List<String> AMBACHT = List.of("ambachtseiland", "kamp_pad");
     /** 1.11 stapjes: half steps on the built walking routes, per zone (tools/vadsrijk/stapjes.py --patch, group "stapjes"). */

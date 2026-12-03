@@ -55,6 +55,7 @@ STEDEN = {
     "hoogvads": (5, "z5_hoogvads", "terugportaal_hoogvads", (2748, 219, -529)),
     "luchthaven": (5, "z5_luchthaven", "terugportaal_luchthaven", (2630, 217, -420)),
     "z9_boekenlegger": (9, "z9_boekenlegger", "terugportaal_boekenlegger", (5976, 69, -980)),     # zone 9 (zone9/maak9 stamps it too)
+    "zone10_onderdak": (10, "zone10_onderdak", "terugportaal_onderdak", (5227, 76, -2352)),     # z10-land: Onderdak (hall 1 floor y 76)
     "rozenkloof": (6, "z6_rozenkloof", "terugportaal_rozenkloof", (3392, 69, -714)),
     "saffraanpoort": (6, "z6_saffraanpoort", "terugportaal_saffraanpoort", (3756, 71, -863)),
     "vadswatt": (7, "z7_vadswatt", "terugportaal_vadswatt", (3840, 64, -1868)),     # 1.11: the Centrale plein (zone7/bouw7 stamps it too)
@@ -69,6 +70,7 @@ STEDEN = {
 GEBIED = {
     "zwamzoet": (-160, -160, 160, 160), "knuffelkamp": (-512, 900, -256, 1150), "z2_kandijkom": (620, -1140, 788, -974), "z2_kandijkom_dok": (664, -973, 744, -856),
     "z9_boekenlegger": (5968, -1010, 6020, -958),
+    "zone10_onderdak": (5200, -2400, 5290, -2330),   # z10-land: the flat middle of Onderdak (side terraces start ~28 off the axis)
     "z3_honingtak": (1244, -736, 1564, -416), "z4_lampionhaven": (1780, -531, 1912, -409), "z5_hoogvads": (2526, -625, 2907, -415), "z5_luchthaven": (2578, -467, 2682, -345),
     "z6_rozenkloof": (3236, -800, 3500, -652), "z6_saffraanpoort": (3634, -950, 3890, -742),
     "z7_vadswatt": (3604, -2182, 4096, -1680), "z8_driesprong": (5135, -285, 5250, -205),

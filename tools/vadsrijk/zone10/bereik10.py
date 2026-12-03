@@ -65,7 +65,7 @@ def knopen():
             # v: 0 pass (also "nothing" = air), 1 solid, 2 water, 3 lava; hollow insides of the mountain read as air but are closed
             pas = v == 0
             stand = pas[:, 1:-1] & pas[:, 2:] & (v[:, :-2] == 1)
-            wat = (v[:, 1:-1] == 2) & ((v[:, 2:] != 2) | (np.pad(v[:, 3:], ((0, 0), (0, 1), (0, 0))) != 2))
+            wat = v[:, 1:-1] == 2                    # every water cell (swimming down a flooded stretch too)
             n = stand | wat
             kop = np.pad(pas[:, 3:], ((0, 0), (0, 1), (0, 0)), constant_values=True) | wat
             a, b, cz = np.nonzero(n)
@@ -163,10 +163,19 @@ def main():
         a, b = F.l(xs + .5, zs + .5)
         hl, _, _ = V.hal(hk, xs + .5, zs + .5)
         weg |= (a > a0) & (a < a1) & (np.abs(b) <= br + 2) & ~hl & (ys >= y - 2) & (ys <= y + hoog + 2)
+    # the gully is a per-player door (Z10Barrieres: only in the smuggler boat): its box (rooster+10 .. Uitmond-10) counts as shut
+    import json as _j
+    _pl = _j.load(open(os.path.join(os.path.dirname(os.path.dirname(VR)), "src", "main", "resources", "data", "guhs", "vadsrijk", "zone10",
+                                    "plekken", "land.json"), encoding="utf-8"))["plekken"]
+    r_, u_ = _pl["zone10_rooster"], _pl["zone10_uitmond"]
+    weg |= (xs >= r_[0] + 10) & (xs <= u_[0] - 10) & (zs >= min(r_[2], u_[2]) - 8) & (zs <= max(r_[2], u_[2]) + 18) & (ys >= 46) & (ys <= 74)
     lab3 = componenten(xs, ys, zs, weg)
+    i_meer, _ = dichtst(xs, ys, zs, (_pl["zone10_smokkelboot_rooster"][0], 56, _pl["zone10_smokkelboot_rooster"][2]))
+    i_mond, _ = dichtst(xs, ys, zs, (_pl["zone10_smokkelboot_uitmond"][0], 62, _pl["zone10_smokkelboot_uitmond"][2]))
+    uit.append(f"the smuggler gully (water, door open) joins the lake and De Uitmond: {'yes' if lab[i_meer] == lab[i_mond] else 'NO'}")
     binnen = lab3[doel["onderdak"]]
     buiten_i, buiten_g = lab3[doel["plein ingang"]], lab3[doel["plein grenspoort"]]
-    uit.append(f"without the gate passages: halls -> entrance plaza {'CONNECTED (fault)' if binnen == buiten_i else 'separate (good)'}, "
+    uit.append(f"without the gate passages and with the gully door shut: halls -> entrance plaza {'CONNECTED (fault)' if binnen == buiten_i else 'separate (good)'}, "
                f"-> Grenspoort plaza {'CONNECTED (fault)' if binnen == buiten_g else 'separate (good)'}")
     if binnen == buiten_i or binnen == buiten_g:
         # where does the inside touch the outside: the inside nodes outside every hall/gallery

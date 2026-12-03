@@ -19,9 +19,9 @@ BRON = os.path.abspath(os.path.join(ROOT, "..", "renders-holleberg", "_bron"))
 sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(VR, "audit"))
 
-GLOED = {"minecraft:shroomlight": ((2.6, 1.55, .62), 30), "minecraft:pearlescent_froglight": ((2.4, 1.2, 2.2), 34),
+GLOED = {"minecraft:shroomlight": ((2.6, 1.55, .62), 30), "minecraft:pearlescent_froglight": ((2.4, 1.2, 2.2), 60),
          "minecraft:sea_lantern": ((1.3, 1.8, 2.3), 30), "minecraft:verdant_froglight": ((1.4, 2.2, 1.2), 28),
-         "minecraft:lava": ((4.0, 1.35, .25), 40)}
+         "minecraft:lava": ((4.0, 1.35, .25), 110)}
 # name: (box x1 z1 x2 z2 y1 y2, scale, light, shots [(pos, look, fov)])
 SHOTS = {
     "berg_west": ((4560, -3760, 5880, -2080, 40, 320), 2, "buiten", [((4310, 300, -2350), (5150, 170, -2900), 58)]),
@@ -84,7 +84,7 @@ def laad(box, S):
             for g in range(inv.max() + 1):
                 w = q[inv == g]
                 c = w.mean(0)
-                f = min(len(w), 9) ** .5
+                f = 2.2 * min(len(w), 9) ** .5
                 uit.append((float(c[0]), float(c[1]), float(c[2]), kl[0] * f, kl[1] * f, kl[2] * f, R))
     return v, pal, uit
 
@@ -98,6 +98,8 @@ def foto(naam, uit, klad):
     def sc(p):
         return tuple(float(q) for q in (o + (np.array(p, float) - o) / S))
     sh = [dict(naam=naam, pos=sc(p), kijk=sc(k), fov=f) for (p, k, f) in shots]
+    if naam == "hal5":                 # the Bergeshart placeholder on the pillar: the main light of the hall (render: pink heart)
+        lampen.append((5091.5, 80.0, -3267.5, 9.0, 4.0, 8.0, 320))
     lp = [(*sc(l[:3]), l[3], l[4], l[5], l[6] / S) for l in lampen]
     f = tempfile.NamedTemporaryFile(suffix=".npz", delete=False)
     f.close()
@@ -159,7 +161,7 @@ def main():
     klad = "--klad" in sys.argv
     os.makedirs(a[0], exist_ok=True)
     for n in a[1:] or list(SHOTS):
-        foto(n, a[0], klad)
+        foto(n, os.path.abspath(a[0]), klad)
 
 
 if __name__ == "__main__":

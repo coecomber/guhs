@@ -738,6 +738,11 @@ def naloop(tegels=None, map_=VB.UIT, praat=True, droog=False, rapport=False, zon
     # turn merlons, parapets and dais rims of the castles into stairs (burcht_beer.DOOS, burcht_das.DOOS, the two northern ones, the field)
     a0, b0, a1, b1 = IN.TEGELS["z8"]
     lijst = [t for t in lijst if not (a0 <= t[0] <= a1 and b0 <= t[1] <= b1)]
+    # z10-land: De Holle Berg and Het Keizerrijk are built in half steps by their own builders (galleries, stair and ramps in slabs;
+    # bereik10.py checks the route); natural rock keeps its full steps, the halls and towns come with their own steps
+    for k in ("z10", "z11", "z11_noord"):
+        a0, b0, a1, b1 = IN.TEGELS[k]
+        lijst = [t for t in lijst if not (a0 <= t[0] <= a1 and b0 <= t[1] <= b1)]
     lijst.sort(key=lambda t: (t[1], t[0]))          # row by row: the LRU cache keeps the 3 rows of neighbours
     M = Materialen()
     L = Luts(TG, M)

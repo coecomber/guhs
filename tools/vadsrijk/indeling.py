@@ -25,6 +25,10 @@ TEGELS = {
     "z8": (71, -13, 90, 1),         # zone 8 Het Ridderrijk (zone8/plan8.py: local = world; tz <= -14 is the Paradise ring, hands off)
     "z9": (87, -26, 98, -14),       # zone 9 Het Opengeslagen Boek (zone9/plan9.py: local = world)
     "z10": (73, -58, 90, -34),      # zone 10 De Holle Berg (zone10, land slice: local = world)
+    # z10-land VERZOEK: Het Keizerrijk's tiles (zone10/maak10.py writes them with the mountain), so the mainland generator never
+    # overwrites them: east of the zone-10 box, and the strip north of it (De Grauwe Kammen up to the north coast)
+    "z11": (91, -65, 108, -33),
+    "z11_noord": (70, -65, 90, -59),
 }
 # land (content) boxes, WORLD: minx, minz, maxx, maxz
 LAND = {
