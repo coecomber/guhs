@@ -228,6 +228,36 @@ public class Z10SpelenGameTests {
         h.assertTrue(!Z8SpelKern.bezig(p) && !p.isPassenger() && p.position().distanceTo(o.add(0, 0, -2)) < 1.5, "half-way: on the tower");
         w.stapVoorTest();
         h.assertTrue(w.dingen() == 0, "half-way: no lorrie left");
+        // six racers: three lanes, two rows; the second row's clock starts at the line, everybody gets down
+        List<ServerPlayer> zes = new ArrayList<>(List.of(p));
+        for (int i = 1; i < 6; i++) {
+            ServerPlayer x = GuhMockPlayer.of(h);
+            x.setGameMode(GameType.SURVIVAL);
+            x.snapTo(o);
+            zes.add(x);
+        }
+        h.assertTrue(Lorrierace.soort().max() == 6, "six racers");
+        Lorrierace race = (Lorrierace) Z10Spelen.begin(Lorrierace.soort(), h.getLevel(), zes, false);
+        h.assertTrue(race != null && race.actief().size() == 6, "six in the race");
+        race.meteen();
+        List<Deelnemer> ds = race.deelnemers();
+        h.assertTrue(race.lorrie(ds.get(0)).position().distanceTo(race.lorrie(ds.get(3)).position()) > Lorrierace.RIJ - 0.5
+                && race.lorrie(ds.get(0)).position().distanceTo(race.lorrie(ds.get(1)).position()) > 1, "two rows, three lanes");
+        for (int n = 0; race.actief().size() > 0 && n < 3000; n++) {
+            for (Deelnemer x : race.actief()) {
+                ServerPlayer sp = race.spelerVan(x);
+                if (sp != null) {
+                    Spelinvoer.test(sp, input(LorrieRit.bot(race.baan, race.rijder(x).st, alle)));
+                }
+            }
+            race.stapVoorTest();
+        }
+        int voor = ds.get(0).score, achter = ds.get(3).score;
+        h.assertTrue(voor > 0 && achter > 0 && Math.abs(voor - achter) <= 25, "both rows get down, about the same time: " + voor + " / " + achter);
+        for (int i = 1; i < 6; i++) {
+            Spelinvoer.test(zes.get(i), null);
+            zes.get(i).discard();
+        }
         NpcApi.MELD.remove(haak[0]);
         rijdierTerug(oud);
         klaar(h, p);

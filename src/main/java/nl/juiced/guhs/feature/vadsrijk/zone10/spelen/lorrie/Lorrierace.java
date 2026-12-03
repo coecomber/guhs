@@ -30,14 +30,16 @@ import nl.juiced.guhs.feature.vadsrijk.zone8.spelen.kern.Stopreden;
  * Zone 10, De Lorrierace (SPELEN10 8.1; quest {@code zone10_di1_lorrie} of Lorriemeester Remmeloos): a lorrie from the lorrietoren on terrace 94
  * down round De Put. S brakes, A/D sets the next switch, space hops; too fast in a bend or into a gap = two seconds of dust, then back on the
  * last switch. Stars on time (the robot's times, {@link Lorriebaan#grenzen}). Alone against your own ghost (your best run, only you see it), or
- * with up to three on lanes side by side. Leaving half-way: the lorrie goes, you stand on the tower again; so do finishers (Remmeloos hoists
+ * with up to six: three lanes side by side, two rows on the start (the second row's clock starts at the line). Leaving half-way: the lorrie goes, you stand on the tower again; so do finishers (Remmeloos hoists
  * the lorries back up).
  */
 public final class Lorrierace extends Z10Potje {
     public static final String MODEL = "vr_zone10_spel_lorrie", TEX = "textures/vadsrijk/zone10spelen/lorrie.png", TEX_GEEST = "textures/vadsrijk/zone10spelen/lorrie_geest.png";
-    public static final int MAX = 3, DUUR = 20 * 240, GEEST_STAP = 4;
+    public static final int MAX = 6, DUUR = 20 * 240, GEEST_STAP = 4;
     /** How high the lorrie's middle rides above the rail. */
     public static final double HOOG = 0.05;
+    /** How far the second row of the start stands behind the first (blocks). */
+    public static final double RIJ = 4;
     public final Lorriebaan baan;
 
     /** One racer. */
@@ -48,6 +50,8 @@ public final class Lorrierace extends Z10Potje {
         int[] geestSpoor = new int[0];
         final List<Integer> spoor = new ArrayList<>();
         double lat;
+        /** The tick he crossed the start line (the second row starts behind it; the clock runs from the line), -1 = not yet. */
+        int startTik = 0;
         Vec3 laatst = Vec3.ZERO;
     }
 
@@ -83,7 +87,14 @@ public final class Lorrierace extends Z10Potje {
     @Override
     protected boolean plaats(Deelnemer d, ServerPlayer p) {
         Rijder r = rijder(d);
-        r.lat = d.baan == 0 ? 0 : d.baan == 1 ? Lorriebaan.BAAN : -Lorriebaan.BAAN;
+        int baanNr = d.baan % 3;
+        r.lat = baanNr == 0 ? 0 : baanNr == 1 ? Lorriebaan.BAAN : -Lorriebaan.BAAN;
+        if (deelnemers().size() > 3) {   // (two rows: the front row on the start line, the second row RIJ blocks behind it)
+            boolean achter = d.baan >= 3;
+            r.st.s = achter ? 0.5 : 0.5 + RIJ;
+            r.st.terug = r.st.s;
+            r.startTik = achter ? -1 : 0;
+        }
         Vec3 v = baan.op(-1, r.st.s, r.lat, HOOG);
         float yaw = baan.spoor.yaw(r.st.s);
         r.lorrie = maak(SpelProp.nieuw(level, v, yaw, MODEL, TEX, "", 1f));
@@ -150,6 +161,9 @@ public final class Lorrierace extends Z10Potje {
             d.invoer = true;
         }
         LorrieRit.stap(baan, r.st, in);
+        if (r.startTik < 0 && r.st.stuk < 0 && r.st.s >= 0.5 + RIJ) {
+            r.startTik = t;
+        }
         int g = r.st.gebeurd;
         zet(r);
         verplaatst(d);
@@ -165,7 +179,7 @@ public final class Lorrierace extends Z10Potje {
         }
         geest(r, t);
         if ((g & LorrieRit.FINISH) != 0) {
-            d.score = Math.max(1, t);
+            d.score = Math.max(1, t - Math.max(0, r.startTik));
             af(d);
         }
     }

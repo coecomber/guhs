@@ -1,7 +1,7 @@
 # Zone 10, slice spelen (branch 125-z10-spelen)
 
 ## Stand (2026-12-03, af)
-- Alles af en getest: `runGameTestServer -Pgt=Z10Spelen,Z10Contract`: **All 14 required tests passed** (7 Z10SpelenGameTests + 6 Z10Contract + 1 default). Log: C:/Users/Juiced/AppData/Local/Temp/claude/9315d5c7bc494c38/e5287690-15b1-4a7d-848f-a2e858a772d4/scratchpad/z10spelen/logs/test2.log
+- Laatste run (na 6 spelers): `-Pgt=Z10Spelen`: All 8 required tests passed (log logs/test3.log in dezelfde map). Daarvoor `-Pgt=Z10Spelen,Z10Contract`: **All 14 required tests passed** (7 Z10SpelenGameTests + 6 Z10Contract + 1 default). Log: C:/Users/Juiced/AppData/Local/Temp/claude/9315d5c7bc494c38/e5287690-15b1-4a7d-848f-a2e858a772d4/scratchpad/z10spelen/logs/test2.log
 - De eerdere rode `lorrierace`-test: de sterrengrenzen komen van de baan zelf (robot); op de korte testbaan was de koorde niet sneller dan de veilige weg, en de oude terugval (`drie = twee - 20`) maakte drie sterren onhaalbaar. Nu: drie sterren = het beste robotplan x 1,06 (altijd haalbaar), twee >= drie + 10, een >= twee + 20; de testbaan heeft een echte bocht om af te snijden.
 
 ## De kern
@@ -23,7 +23,7 @@
 - Koekjespers: 1 tot 3 bakken koekjes per potje (1 + hartjes/8, minstens 1 hartje). Bak weggeven in De Vluchthoek: een zinnetje, hartjes, de melding, en een keer per dag een Duimkoekje (`vr_zone10_spel_duimkoekje`) voor thuis.
 
 ## De vier spellen
-- **Lorrierace** (max 3, banen 1,3 blok naast elkaar, alleen voor het beeld): lorrie (SpelProp waar je in zit) over de baan van terras 94 om De Put heen naar de bodem (~430 blokken, 3 wissels). S remt, A/D zet de volgende wissel (de koorde-kant = kort met een gat van 3, de andere kant of niets = veilig), spatie hupt. Te hard in een bocht of in het gat = 2 s stof, terug op de laatste wissel. Sterren op tijd uit de robot (`Lorriebaan.grenzen`, opvragen met `/guhs vadsrijk zone10spelen grenzen`; geschat 1/2/3 ster = ~1597/1022/894 ticks, robot alles kort ~843, alles veilig ~973). Alleen: tegen je eigen geest (beste rit, alleen jij ziet hem). Na afloop of halverwege weg: lorrie weg, jij op de toren ("Remmeloos hijst je lorrie terug").
+- **Lorrierace** (max 6: drie banen 1,3 blok naast elkaar, twee rijen op de start, de klok van de tweede rij loopt vanaf de startlijn, dus met een rollende start: een paar ticks voordeel op ~45 s; beslist 2026-12-03): lorrie (SpelProp waar je in zit) over de baan van terras 94 om De Put heen naar de bodem (~430 blokken, 3 wissels). S remt, A/D zet de volgende wissel (de koorde-kant = kort met een gat van 3, de andere kant of niets = veilig), spatie hupt. Te hard in een bocht of in het gat = 2 s stof, terug op de laatste wissel. Sterren op tijd uit de robot (`Lorriebaan.grenzen`, opvragen met `/guhs vadsrijk zone10spelen grenzen`; geschat 1/2/3 ster = ~1597/1022/894 ticks, robot alles kort ~843, alles veilig ~973). Alleen: tegen je eigen geest (beste rit, alleen jij ziet hem). Na afloop of halverwege weg: lorrie weg, jij op de toren ("Remmeloos hijst je lorrie terug").
 - **Echospel** (max 4): vijf kristalbellen in een halve kring (elk eigen kleur EN vorm, licht op = lichte textuur), rij van 3 tot 12, fout = de echo lacht en een korter; drie keer lachen = klaar. Klik op een bel (of kijk ernaar en klik). Samen: bellen verdeeld, alleen je eigen bel telt. Sterren 7, 9, 12.
 - **Kristalstemmen** (max 4): zeven kristallen (`zone10_kristal_1..7`), elke dag anders vals (zelfde voor iedereen, Europe/Amsterdam). Kijk naar een kristal, muiswiel (= hotbarvakje, server leest het) of klik links lager / rechts hoger. Hulp: zweving (sneller = verder af) + twee kringen van deeltjes (alleen voor de spelers). Even vasthouden op de goede toon = roze gloed + zingt mee. Sterren op tijd (90 s / 3 min / 6 min).
 - **Koekjespers** (max 2): band met deeg, klik als het gele pijltje op het groen staat (balk in de actiebalk, ook het deeg onder de pers). Perfect = hartje, te vroeg = pannenkoek, te laat = duimafdruk. 60 s, sneller. Sterren 7, 13, 20 hartjes. Ping-correctie tot 4 ticks.
@@ -47,6 +47,5 @@
 - verhaal: quests di1 / vr5 / kk1 / gp2 wachten op `zone10spel:<spel>:ster`; gp2 telt 3 x `zone10:koekjes`; de npc's Remmeloos, Galmvijf, Zoemtoon, Drukduim staan bij hun spel.
 
 ## Bewuste keuzes / VRAAG
-- Lorrierace max 3 (SPELEN10 zegt tot 6): drie sporen naast elkaar passen op een terras, zes niet; botsen is weggelaten (de andere lorries rijden er gewoon naast). VRAAG: toch 6 (dan twee rijen achter elkaar)?
-- Na de finish sta je weer op de toren (De Put is de arena van de Boorworm). VRAAG: liever beneden blijven?
+- BESLIST (coordinator 2026-12-03): Lorrierace 6 spelers in twee rijen (gedaan); na de finish terug naar de toren (blijft).
 - Kristalstemmen telt alleen gestemd als je de goede toon 0,8 s vasthoudt terwijl je kijkt (anders is het blind doordraaien).
