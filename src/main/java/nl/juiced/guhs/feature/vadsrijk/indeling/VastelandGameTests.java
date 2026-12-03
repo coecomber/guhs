@@ -14,7 +14,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 
 /**
  * 1.11 Het Grote Vasteland (tools/vadsrijk/vasteland): one focused test. The map holds the placeholder mainland tiles (the
- * Vadsstroom bridge, the paradise's west tunnel, a closed Keizer gate) and their chunks place with the right blocks; the
+ * Vadsstroom bridge, the paradise's west tunnel, De Holle Berg's lake and lava) and their chunks place with the right blocks; the
  * barrier makes the mainland one free area (the no-man's-land between zone 6 and 7, the basin, the tunnels) but keeps everybody
  * off the paradise ring and out of the Keizerzone; the sea filler covers the new sea edge.
  */
@@ -61,8 +61,12 @@ public class VastelandGameTests {
         int[] tunnel = tel(helper, 4552, -1400, 58, 80, "stone_brick", "sea_lantern", "water");
         helper.assertTrue(tunnel[0] > 30 && tunnel[1] >= 1 && tunnel[2] > 10,
                 "the west tunnel chunk: stone bricks " + tunnel[0] + ", lights " + tunnel[1] + ", culvert water " + tunnel[2]);
-        int[] poort = tel(helper, 6085, -2670, 60, 200, "iron_bars", "deepslate");
-        helper.assertTrue(poort[0] > 10 && poort[1] > 100, "a Keizer gate: bars " + poort[0] + ", deepslate " + poort[1]);
+        // [z10 land] the old Keizer placeholder gate is gone; De Holle Berg is hollow: the lake of De Glimgrot (still water y <= 56)
+        // and the lava of De Kristalkathedraal's chasm (still lava y 6..11) are in the tiles
+        int[] meer = tel(helper, 5299, -2614, 45, 57, "water");
+        helper.assertTrue(meer[0] > 300, "De Glimgrot's lake: water " + meer[0]);
+        int[] kloof = tel(helper, 5020, -3232, 5, 12, "lava");
+        helper.assertTrue(kloof[0] > 300, "De Kristalkathedraal's chasm: lava " + kloof[0]);
         // [113-land] the hidden west entrance: a waterfall curtain in front of the mouth (above the walkway); the no-man's-land
         // spots are built (the caravan rest's campfire + tent, the bridge-keeper's cottage door + chimney)
         int[] gordijn = tel(helper, 4446, -1400, 66, 76, "water");
