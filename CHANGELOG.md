@@ -3,6 +3,10 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.3 — Minecraft 26.1.2
+
+- **Quest tracker:** when the next main quest still waits for another quest (like "Het toernooi begint", which waits for the Ridderpaard quest of Stalmeester Haverbuik), the tracker now shows the step of that quest first, instead of sending you to a quest giver who has nothing for you yet.
+
 ## 1.12.2 — Minecraft 26.1.2
 
 - **Day and night field bosses:** Queen Wormelina and De Ontspoorde Stoomwals only come by day, The Salt Colossus and De Vonkenkoningin only at night. When their respawn time is over at the wrong time of day, the arena board and the Bazenboek now say "returns when day breaks / night falls" instead of standing on 0:00.
