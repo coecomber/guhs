@@ -46,6 +46,8 @@ def teksten():
         "vadsrijk.voltooiing.hint.quest": "Vraag eens rond bij %s.",
         "vadsrijk.voltooiing.hint.ergens": "Ergens in %s...",
         "vadsrijk.voltooiing.hint.uitkijk": "Een hoge naald in %s. Klim naar de top!",
+        "vadsrijk.voltooiing.hint.uitkijk.z7_uitkijk_vuurtoren": "Een grasheuvel in %s, met de vuurtoren in zicht. Loop maar naar boven!",
+        "vadsrijk.voltooiing.hint.uitkijk.z7_uitkijk_weerheuvel": "Een groene heuvel in %s. Gewoon naar boven wandelen, geen klimwerk!",
         "vadsrijk.voltooiing.hint.baas": "Woont in %s.",
         "vadsrijk.voltooiing.hint.rijdier.wolkenschaapje": "Heb je eenmaal een rijdier? Stalmeester Hoefje heeft een klusje voor je.",
         "vadsrijk.voltooiing.hint.rijdier.knuffelhert": "Heb je eenmaal een rijdier? Boswachter Mos weet iets over het Sporenwoud.",

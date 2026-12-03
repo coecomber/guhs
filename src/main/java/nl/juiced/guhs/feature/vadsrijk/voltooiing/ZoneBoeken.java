@@ -163,12 +163,19 @@ public final class ZoneBoeken {
         return s == Questlog.KLAAR ? Staat.KLAAR : s == Questlog.ACTIEF ? Staat.BEZIG : Staat.NIETS;
     }
 
+    /**
+     * Lookouts that are no needle you climb but a hill you walk up (1.12.1: the two zone-7 lookouts moved off the unreachable dome
+     * and lantern): their own hint {@code vadsrijk.voltooiing.hint.uitkijk.<id>} instead of "a tall spire".
+     */
+    public static final java.util.Set<String> EIGEN_UITKIJK_HINT = java.util.Set.of("z7_uitkijk_weerheuvel", "z7_uitkijk_vuurtoren");
+
     /** Lookout needles (kern {@code gezien "vr_w_uitkijk_<id>"}). */
     public static List<Ding> uitkijken(List<WereldPlekken.Uitkijk> lijst, List<String> gebieden) {
         List<Ding> l = new ArrayList<>();
         for (WereldPlekken.Uitkijk u : lijst) {
             String sleutel = "vr_w_uitkijk_" + u.id();
-            l.add(new Ding(u.id(), "vadsrijk.wereld.uitkijk." + u.id(), "", T + "hint.uitkijk", gebiedNaam(u.top(), gebieden), true,
+            String hint = EIGEN_UITKIJK_HINT.contains(u.id()) ? T + "hint.uitkijk." + u.id() : T + "hint.uitkijk";
+            l.add(new Ding(u.id(), "vadsrijk.wereld.uitkijk." + u.id(), "", hint, gebiedNaam(u.top(), gebieden), true,
                     p -> Spelers.data(p).gezien.contains(sleutel) ? Staat.KLAAR : Staat.NIETS, u.top()));
         }
         return l;

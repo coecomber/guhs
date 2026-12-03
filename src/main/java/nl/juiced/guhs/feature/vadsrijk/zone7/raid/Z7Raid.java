@@ -86,6 +86,13 @@ public final class Z7Raid {
     /** Muted players: until which game time. */
     static final Map<UUID, Long> GEDEMPT = new ConcurrentHashMap<>();
     private static final Set<UUID> NET_BUITEN = ConcurrentHashMap.newKeySet();
+    /**
+     * (1.12.1, Luc) After the clear the middle of the top floor is the way out, but whoever stood there when Wijsneus fell was thrown
+     * out at once, before the chests had even landed. Now the middle only takes you out once you stepped away from it after the chests
+     * came down ({@link #KIST_WACHT}); and every way out hands over the chests you left behind ({@link #leverKisten}).
+     */
+    private static final Set<UUID> MIDDEN_UIT = ConcurrentHashMap.newKeySet();
+    public static final int KIST_WACHT = 20 * 6;
     private static final Map<UUID, Long> ZEGEL_BERICHT = new HashMap<>();
     public static final Set<UUID> DEV_MEE = new HashSet<>();
     static final boolean[] DEV_SPAWN = new boolean[Z7RaidPlekken.VERDIEPINGEN + 1];
@@ -228,16 +235,36 @@ public final class Z7Raid {
                 Z7RaidBouw.plaats(sl);
             }
             naar(sl, p, Vec3.atBottomCenterOf(Z7RaidPlekken.midden(0).offset(8, 0, 0)), -90);
+            leverKisten(sl, p);   // (chests left behind in an earlier run: before 1.12.1 the middle threw you out before you could open them)
             p.sendSystemMessage(Component.translatable("vadsrijk.z7raid.wachtzaal.welkom").withStyle(ChatFormatting.LIGHT_PURPLE));
             return 1;
         }
-        if (p.blockPosition().closerThan(Z7RaidPlekken.uitgang(), 1.6)
-                || (groep != null && groep.klaar() && p.blockPosition().closerThan(Z7RaidPlekken.midden(Z7RaidPlekken.VERDIEPINGEN), 1.5))) {
+        boolean inMidden = groep != null && groep.klaar() && p.blockPosition().closerThan(Z7RaidPlekken.midden(Z7RaidPlekken.VERDIEPINGEN), 1.5);
+        if (groep != null && groep.klaar() && !inMidden && sl.getGameTime() - groep.klaarOp >= KIST_WACHT
+                && Z7RaidPlekken.inToren(p.getX(), p.getY(), p.getZ())) {
+            MIDDEN_UIT.add(p.getUUID());
+        }
+        if (p.blockPosition().closerThan(Z7RaidPlekken.uitgang(), 1.6) || (inMidden && MIDDEN_UIT.contains(p.getUUID()))) {
             naar(sl, p, Vec3.atBottomCenterOf(Z7RaidPlekken.buiten()), 180);
+            leverKisten(sl, p);
             NET_BUITEN.add(p.getUUID());
             return -1;
         }
         return 0;
+    }
+
+    /**
+     * Hands this player's boss/clear chests that still stand in the tower to them (as if opened). How many. Called after the
+     * teleport, so what does not fit in the bags lands at their new feet. It looks at the chest blocks, not at memory: a chest is
+     * found after a restart too, and opening it removes the block, so it is handed over once. Only the player's own chests.
+     */
+    static int leverKisten(ServerLevel sl, ServerPlayer p) {
+        BlockPos a = Z7RaidPlekken.anker();
+        int n = 0;
+        for (BlockPos k : BaasKist.vanSpeler(sl, p.getUUID(), a.offset(-26, -15, -26), a.offset(35, 45, 26))) {
+            n += BaasKist.lever(sl, k, p) ? 1 : 0;
+        }
+        return n;
     }
 
     public static void naar(ServerPlayer p, Vec3 v, float yaw) {
@@ -419,6 +446,7 @@ public final class Z7Raid {
     static void klaar(ServerLevel sl, Groep g) {
         g.verdieping = Z7RaidPlekken.VERDIEPINGEN + 1;
         g.klaarOp = sl.getGameTime();
+        MIDDEN_UIT.clear();
         Z7RaidData d = Z7RaidData.get(sl.getServer());
         d.zet(() -> d.clears++);
         BlockPos m = Z7RaidPlekken.midden(Z7RaidPlekken.VERDIEPINGEN);
@@ -627,6 +655,7 @@ public final class Z7Raid {
         OP_CIRKEL.clear();
         GEDEMPT.clear();
         NET_BUITEN.clear();
+        MIDDEN_UIT.clear();
         geroepenOp = -1;
         DEV_MEE.clear();
         for (int k = 0; k <= Z7RaidPlekken.VERDIEPINGEN; k++) {
