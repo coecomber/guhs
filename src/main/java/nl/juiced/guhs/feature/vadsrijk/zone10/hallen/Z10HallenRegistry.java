@@ -15,6 +15,7 @@ public final class Z10HallenRegistry {
     public static void register(IEventBus modBus) {
         Z10Hal1.register();
         Z10Hal3.register();
+        Z10Hal6Blokken.register(modBus);   // z10-hal67: the lava flower of Het Duimtuintje
     }
 
     public static void payloads(PayloadRegistrar registrar) {
