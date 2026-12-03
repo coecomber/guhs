@@ -202,6 +202,10 @@ public final class Bazenboek {
         los("z8raid_brie", 8, "vr_z8raid_baas_brie", "z8_rijdende_burcht", "raid", "z8raid:brie", null);
         // zone 9: Het Opengeslagen Boek (guhs_vw_tools/Z9_IDS.md): one field boss, no dungeon, no raid
         los("z9_wolf", 9, "vr_z9_baas_wolf", "z9_bigguhs", null, "z9bazen:wolf", null);
+        // zone 10: De Grote Pers (zone10-raid VERZOEK: the raid's three rows; the slice wezens+bazen owns this list for zone 10)
+        los("zone10raid_knarsbeen", 10, "vr_zone10_raid_baas_knarsbeen", "zone10_pers_buiten", "raid", "zone10raid:knarsbeen", null);
+        los("zone10raid_kwark", 10, "vr_zone10_raid_baas_kwark", "zone10_pers_buiten", "raid", "zone10raid:kwark", null);
+        los("zone10raid_drukduim", 10, "vr_zone10_raid_baas_drukduim", "zone10_pers_buiten", "raid", "zone10raid:drukduim", null);
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")

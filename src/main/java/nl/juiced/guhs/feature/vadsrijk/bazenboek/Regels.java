@@ -50,6 +50,16 @@ final class Regels {
             // (their names and the raid's own name give the reveal away: no row before main step 4)
             Bazenboek.PAS_NA.put(r, p -> Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids.VLAG_ONTHULD));
         }
+        // zone10-raid: De Grote Pers (Knarsbeen, Kwark, Drukduim), only in a raid group, after "Onder de duim" (zone10_hq07_pers): no level asked
+        for (String r : new String[] {"zone10raid_knarsbeen", "zone10raid_kwark", "zone10raid_drukduim"}) {
+            Bazenboek.REGELS.put(r, Regels::zone10raid);
+            Bazenboek.PAS_NA.put(r, nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid::open);
+        }
+    }
+
+    static Toegang zone10raid(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
+                : Toegang.nee(Component.translatable(nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.dichtTekst(p)));
     }
 
     static Toegang z8raid(ServerPlayer p) {
