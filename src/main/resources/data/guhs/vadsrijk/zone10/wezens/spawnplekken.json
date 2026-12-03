@@ -1,0 +1,551 @@
+{
+ "bron": "tools/features/zone10_spawnplekken.py",
+ "plekken": [
+  {
+   "id": "gal12_a",
+   "gebied": "zone10_gal_12",
+   "centrum": [
+    5244,
+    72,
+    -2466
+   ],
+   "straal": 9,
+   "minY": 68,
+   "maxY": 78,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal12_b",
+   "gebied": "zone10_gal_12",
+   "centrum": [
+    5245,
+    66,
+    -2491
+   ],
+   "straal": 9,
+   "minY": 62,
+   "maxY": 72,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 3,
+    "rotsrol": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "glim_eiland",
+   "gebied": "zone10_glimgrot",
+   "centrum": [
+    5262,
+    60,
+    -2656
+   ],
+   "straal": 10,
+   "minY": 56,
+   "maxY": 66,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 3
+   },
+   "vloer": 0.98
+  },
+  {
+   "id": "glim_noord",
+   "gebied": "zone10_glimgrot",
+   "centrum": [
+    5188,
+    58,
+    -2700
+   ],
+   "straal": 11,
+   "minY": 54,
+   "maxY": 64,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "glim_west",
+   "gebied": "zone10_glimgrot",
+   "centrum": [
+    5317,
+    61,
+    -2600
+   ],
+   "straal": 11,
+   "minY": 57,
+   "maxY": 67,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 2,
+    "kristalkruiper": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "glim_woud",
+   "gebied": "zone10_glimgrot",
+   "centrum": [
+    5159,
+    62,
+    -2706
+   ],
+   "straal": 10,
+   "minY": 58,
+   "maxY": 68,
+   "grot": true,
+   "wezens": {
+    "kristalkruiper": 4
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal23_a",
+   "gebied": "zone10_gal_23",
+   "centrum": [
+    5194,
+    68,
+    -2788
+   ],
+   "straal": 8,
+   "minY": 64,
+   "maxY": 74,
+   "grot": true,
+   "wezens": {
+    "rotsrol": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal23_b",
+   "gebied": "zone10_gal_23",
+   "centrum": [
+    5186,
+    77,
+    -2809
+   ],
+   "straal": 8,
+   "minY": 73,
+   "maxY": 83,
+   "grot": true,
+   "wezens": {
+    "grotvleermuis": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "dieptal_west",
+   "gebied": "zone10_dieptal",
+   "centrum": [
+    5175,
+    34,
+    -2851
+   ],
+   "straal": 10,
+   "minY": 30,
+   "maxY": 40,
+   "grot": true,
+   "wezens": {
+    "boorkever": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "dieptal_oost",
+   "gebied": "zone10_dieptal",
+   "centrum": [
+    5101,
+    58,
+    -3022
+   ],
+   "straal": 10,
+   "minY": 54,
+   "maxY": 64,
+   "grot": true,
+   "wezens": {
+    "boorkever": 3,
+    "persknecht": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "dieptal_noord",
+   "gebied": "zone10_dieptal",
+   "centrum": [
+    5104,
+    70,
+    -2899
+   ],
+   "straal": 10,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "rotsrol": 3,
+    "persknecht": 2
+   },
+   "vloer": 0.72
+  },
+  {
+   "id": "dieptal_zuid",
+   "gebied": "zone10_dieptal",
+   "centrum": [
+    5179,
+    34,
+    -2883
+   ],
+   "straal": 10,
+   "minY": 30,
+   "maxY": 40,
+   "grot": true,
+   "wezens": {
+    "rotsrol": 3
+   },
+   "vloer": 0.96
+  },
+  {
+   "id": "gal35_a",
+   "gebied": "zone10_gal_35",
+   "centrum": [
+    5124,
+    62,
+    -3065
+   ],
+   "straal": 9,
+   "minY": 58,
+   "maxY": 68,
+   "grot": true,
+   "wezens": {
+    "kristalkruiper": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal35_b",
+   "gebied": "zone10_gal_35",
+   "centrum": [
+    5118,
+    67,
+    -3100
+   ],
+   "straal": 9,
+   "minY": 63,
+   "maxY": 73,
+   "grot": true,
+   "wezens": {
+    "boorkever": 3
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "rijk_1",
+   "gebied": "zone10_vergeten_rijk",
+   "centrum": [
+    4916,
+    20,
+    -2786
+   ],
+   "straal": 11,
+   "minY": 16,
+   "maxY": 26,
+   "grot": true,
+   "wezens": {
+    "stofmot": 2,
+    "echootje": 1
+   },
+   "vloer": 0.66
+  },
+  {
+   "id": "rijk_2",
+   "gebied": "zone10_vergeten_rijk",
+   "centrum": [
+    4836,
+    20,
+    -2903
+   ],
+   "straal": 11,
+   "minY": 16,
+   "maxY": 26,
+   "grot": true,
+   "wezens": {
+    "stofmot": 2,
+    "echootje": 1
+   },
+   "vloer": 0.99
+  },
+  {
+   "id": "rijk_3",
+   "gebied": "zone10_vergeten_rijk",
+   "centrum": [
+    4956,
+    24,
+    -2890
+   ],
+   "straal": 11,
+   "minY": 20,
+   "maxY": 30,
+   "grot": true,
+   "wezens": {
+    "stofmot": 2,
+    "echootje": 1
+   },
+   "vloer": 0.97
+  },
+  {
+   "id": "rijk_4",
+   "gebied": "zone10_vergeten_rijk",
+   "centrum": [
+    4919,
+    20,
+    -2981
+   ],
+   "straal": 11,
+   "minY": 16,
+   "maxY": 26,
+   "grot": true,
+   "wezens": {
+    "stofmot": 2,
+    "echootje": 1
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "kath_a",
+   "gebied": "zone10_kathedraal",
+   "centrum": [
+    5178,
+    70,
+    -3386
+   ],
+   "straal": 11,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "kristalkruiper": 2,
+    "boorknecht": 3
+   },
+   "vloer": 0.99
+  },
+  {
+   "id": "kath_b",
+   "gebied": "zone10_kathedraal",
+   "centrum": [
+    5234,
+    70,
+    -3264
+   ],
+   "straal": 11,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "kristalkruiper": 2,
+    "lavasalamander": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "kath_c",
+   "gebied": "zone10_kathedraal",
+   "centrum": [
+    5044,
+    70,
+    -3363
+   ],
+   "straal": 11,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "kristalkruiper": 2,
+    "boorkever": 2
+   },
+   "vloer": 0.99
+  },
+  {
+   "id": "kath_d",
+   "gebied": "zone10_kathedraal",
+   "centrum": [
+    5138,
+    70,
+    -3173
+   ],
+   "straal": 11,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "boorkever": 2,
+    "boorknecht": 3
+   },
+   "vloer": 0.99
+  },
+  {
+   "id": "kath_e",
+   "gebied": "zone10_kathedraal",
+   "centrum": [
+    5047,
+    70,
+    -3144
+   ],
+   "straal": 11,
+   "minY": 66,
+   "maxY": 76,
+   "grot": true,
+   "wezens": {
+    "boorkever": 2,
+    "boorknecht": 2,
+    "lavasalamander": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal56_a",
+   "gebied": "zone10_gal_56",
+   "centrum": [
+    5247,
+    72,
+    -3193
+   ],
+   "straal": 8,
+   "minY": 68,
+   "maxY": 78,
+   "grot": true,
+   "wezens": {
+    "lavasalamander": 2,
+    "persknecht": 2
+   },
+   "vloer": 0.96
+  },
+  {
+   "id": "pers_1",
+   "gebied": "zone10_pers_buiten",
+   "centrum": [
+    5447,
+    78,
+    -3073
+   ],
+   "straal": 11,
+   "minY": 74,
+   "maxY": 84,
+   "grot": true,
+   "wezens": {
+    "lavasalamander": 3,
+    "persknecht": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "pers_2",
+   "gebied": "zone10_pers_buiten",
+   "centrum": [
+    5411,
+    78,
+    -3232
+   ],
+   "straal": 11,
+   "minY": 74,
+   "maxY": 84,
+   "grot": true,
+   "wezens": {
+    "persknecht_stoker": 2,
+    "persknecht_stempelaar": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "pers_3",
+   "gebied": "zone10_pers_buiten",
+   "centrum": [
+    5352,
+    78,
+    -3051
+   ],
+   "straal": 11,
+   "minY": 74,
+   "maxY": 84,
+   "grot": true,
+   "wezens": {
+    "lavasalamander": 3,
+    "persknecht_stoker": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "pers_4",
+   "gebied": "zone10_pers_buiten",
+   "centrum": [
+    5334,
+    78,
+    -3226
+   ],
+   "straal": 11,
+   "minY": 74,
+   "maxY": 84,
+   "grot": true,
+   "wezens": {
+    "persknecht": 2,
+    "persknecht_stempelaar": 2
+   },
+   "vloer": 0.98
+  },
+  {
+   "id": "gal67_a",
+   "gebied": "zone10_gal_67",
+   "centrum": [
+    5470,
+    82,
+    -3045
+   ],
+   "straal": 9,
+   "minY": 78,
+   "maxY": 88,
+   "grot": true,
+   "wezens": {
+    "persknecht": 2,
+    "persknecht_stempelaar": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "gal67_b",
+   "gebied": "zone10_gal_67",
+   "centrum": [
+    5500,
+    88,
+    -3018
+   ],
+   "straal": 9,
+   "minY": 84,
+   "maxY": 94,
+   "grot": true,
+   "wezens": {
+    "persknecht_stoker": 2
+   },
+   "vloer": 1.0
+  },
+  {
+   "id": "bok",
+   "gebied": "zone10_flank_oost",
+   "centrum": [
+    5730,
+    90,
+    -2990
+   ],
+   "straal": 6,
+   "minY": -2048,
+   "maxY": 4096,
+   "grot": false,
+   "wezens": {
+    "oude_bok": 1
+   }
+  }
+ ]
+}
