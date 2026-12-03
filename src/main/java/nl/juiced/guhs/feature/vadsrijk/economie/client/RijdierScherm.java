@@ -499,7 +499,7 @@ public class RijdierScherm extends EcoScherm {
     private void teken(GuiGraphicsExtractor g, RijdierEntity e, int x1, int y1, int x2, int y2) {
         Minecraft mc = Minecraft.getInstance();
         g.enableScissor(x1, y1, x2, y2);
-        float hoog = Math.max(1.2f, e.getBbHeight() * 1.2f), breed = e.soort() == RijdierSoort.VOORLEESBOEK ? 3.3f : 2.0f;   // z9-rijden VERZOEK: the book is wide
+        float hoog = Math.max(1.2f, e.getBbHeight() * 1.2f), breed = e.soort() == RijdierSoort.VOORLEESBOEK || e.soort() == RijdierSoort.GLIMRUPS ? 3.3f : 2.0f;   // z9-rijden VERZOEK: the book is wide (zone10-rijden VERZOEK: the Glimrups is long)
         float schaal = Math.min((y2 - y1) * 0.62f / hoog, (x2 - x1) * 0.72f / breed);
         float yaw = (System.currentTimeMillis() % 12000L) / 12000f * 360f;
         Quaternionf pose = new Quaternionf().rotateZ((float) Math.PI);

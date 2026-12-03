@@ -95,7 +95,18 @@ public enum RijdierSoort {
     /** The Pompoenkoets: a pumpkin on cheese wheels (335 %, a ~1.4-block hop); the mice run along. Toverpeettante Poef. */
     POMPOENKOETS(0.335, 0.45, 0, 1.17, "quest", 1.6f, 2.4f),
     /** The Voorleesboek: moves exactly like the {@link #TAPIJT} (same numbers, same physics). Only after all thirteen closing lines. */
-    VOORLEESBOEK(0.36, 0.40, 0, 0.56, "quest", 2.0f, 0.5f, Eigenschap.GLIJDT);
+    VOORLEESBOEK(0.36, 0.40, 0, 0.56, "quest", 2.0f, 0.5f, Eigenschap.GLIJDT),
+    // zone10-rijden (De Holle Berg): zone10.rijdieren.Z10Rijdieren (sources, B looks, the quest action "zone10_rijdier:<id>"). None is the best
+    // across the board, and none is faster on a road than the Vahoegje (Z10_CONTRACT 5; ronde 13: it is the (shared) fastest land mount).
+    /**
+     * The Mijnlorre: a wooden mine cart. 300 %, x{@link #LORRE_WEG} on roads, paths, steps AND rails (354 %), x{@link #LORRE_OFFROAD} elsewhere
+     * (252 %); on a rail it drives itself along the track ({@link Eigenschap#SPOOR}: zone10.rijdieren.Spoor). Lorriemeester Remmeloos.
+     */
+    MIJNLORRE(0.30, 0.45, 0, 0.88, "quest", 1.5f, 1.3f, Eigenschap.WEGRIJDER, Eigenschap.SPOOR),
+    /** The Rotsbok: a shaggy mountain goat (330 %, a ~3-block jump) that steps up {@link #HOOG_STAP} blocks ({@link Eigenschap#HOOGSTAP}). Steil. */
+    ROTSBOK(0.33, 0.70, 0, 1.85, "quest", 1.2f, 1.9f, Eigenschap.HOOGSTAP),
+    /** The Glimrups: a glowing caterpillar, slow (250 %) and it climbs walls ({@link Eigenschap#KLIMT}, like the Tandwielspin). Zoemtoon. */
+    GLIMRUPS(0.25, 0.42, 0, 1.10, "quest", 1.6f, 1.4f, Eigenschap.KLIMT);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
@@ -129,16 +140,31 @@ public enum RijdierSoort {
         /** Z7-rijdieren: climbs a wall it walks into, at most {@link #KLIM_MAX} blocks above where it last stood (the Tandwielspin). */
         KLIMT,
         /** Vahoegje groeit: flies (jump = up, look down and ride on = dive, nothing = hover; RijdierEntity.vlieg). */
-        VLIEGT
+        VLIEGT,
+        /**
+         * zone10-rijden: rails are its road, and on a rail it drives itself along the track (the Mijnlorre: zone10.rijdieren.Spoor); with
+         * {@link #WEGRIJDER} it uses its own, milder road factors ({@link #LORRE_WEG}, {@link #LORRE_OFFROAD}).
+         */
+        SPOOR
     }
 
     /** The Vadsfiets on a road (round 3: its base speed is the road speed) and off the roads (the big penalty). */
     public static final double WEG_BONUS = 1.35, OFFROAD = 0.6;
 
+    /** zone10-rijden: the Mijnlorre's road factors: on a road or a rail 354 % (never past the Vahoegje), elsewhere 252 % (just past the Vadsfiets). */
+    public static final double LORRE_WEG = 1.18, LORRE_OFFROAD = 0.84;
+
     /** Round 3: the speed on this terrain (the Vadsfiets: road / off-road; every other mount the same everywhere). */
     public double snelheidOp(int level, boolean opWeg) {
-        double v = snelheid(level);
-        return heeft(Eigenschap.WEGRIJDER) ? v * (opWeg ? WEG_BONUS : OFFROAD) : v;
+        return snelheid(level) * wegFactor(opWeg);
+    }
+
+    /** The terrain factor: a {@link Eigenschap#WEGRIJDER} on / off a road (zone10-rijden: a rail mount has its own); 1 for everyone else. */
+    public double wegFactor(boolean opWeg) {
+        if (!heeft(Eigenschap.WEGRIJDER)) {
+            return 1;
+        }
+        return heeft(Eigenschap.SPOOR) ? (opWeg ? LORRE_WEG : LORRE_OFFROAD) : (opWeg ? WEG_BONUS : OFFROAD);
     }
 
     /** Round 3: the same + the continent's flat +100 points ({@code indeling.Continent.RIJDIER_BONUS}) when {@code continent}. */
