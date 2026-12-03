@@ -1,3 +1,17 @@
+# HERVATTEN (pause 2026-12-03 ~17:45)
+- **Done (commit 38f43fe30 + this WIP commit):** all 776 tiles of zone 10 + 11 land (built, verbind/vrijpad run, return portal stamped),
+  land.json, Keizerzone polygon, nevel ways, biomes, hall fog, maak_kaart/terugportalen/WereldPatch/stapjes/indeling wiring, checks
+  (bereik10 all REACHED + secrets OK, diff10 OK, 0 leaks), renders in renders-holleberg/bouw/ (6 pictures + top-down map).
+- **In progress:** the fix for the only failing gametest (`z10contract.plekken`: "steentje 9 in hall 3: 4"): the stair area
+  `zone10_vergeten_trap` in land.json now starts inside the rock (plekken10.py `stair[1:]`), committed in this WIP, NOT yet re-tested.
+- **Next steps:** (1) `rm -rf .gradle/configuration-cache`; (2) `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <this tree> kaartPak runGameTestServer
+  --offline -Pgt=Z10ContractGameTests,VastelandGameTests > ../guhs_vw_tools/z10land/gametest2.log` (it was queued and stopped for the pause;
+  that log is empty); (3) if green, fill section 7 run 2 and report to the coordinator. Nothing else open in the slice.
+- **Last test run:** `-Pgt=VastelandGameTests,VadsrijkGrootteGameTests,VadsrijkBiomenGameTests,Z10ContractGameTests,Z8ContractGameTests`,
+  log `guhs_vw_tools/z10land/gametest1.log`: 20 tests, 1 failed (the steentje-9 one above), kaartPak 20.09 MB.
+- **Open VERZOEKEN:** see section 8 (indeling z11 boxes; zone-11 barriers: coast, above walls, Grauwe Kammen, east flank) and the rows
+  added under "land" in guhs_vw_tools/Z10_CONTRACT.md hoofdstuk 8.
+
 # Zone 10 De Holle Berg + zone 11 Het Keizerrijk: the land (slice land, branch 125-z10-land)
 
 Land only: the massif, the seven halls as rough spaces, galleries, gates, the secret ways, the river tunnels, the Keizerrijk ground
@@ -145,7 +159,11 @@ Z10ContractGameTests.WACHT); json + name only for zone 11: `vadsrijk_keizerrijk`
   `s_b` lie under the mountain. No new road in the tiles yet (the plaza slice: BOUWPLAN10 2.1). The nevel ways follow the real ground.
 
 ## 7. Tests
-(filled in after the run: see the report)
+- `kaartPak`: 3920 tiles, 293.8 MB -> **20.09 MB** pack in 17.8 s (main ~17.9 MB).
+- Run 1 (`guhs_vw_tools/z10land/gametest1.log`): VastelandGameTests, VadsrijkGrootteGameTests (pack == .nbt, placing), VadsrijkBiomenGameTests,
+  Z8ContractGameTests, Z10ContractGameTests: 20 tests, 1 failure: `z10contract.plekken` "steentje 9 in hall 3: 4" (the land's stair
+  strip started on the terrace where the contract put steentje 9; the strip now starts inside the rock).
+- Run 2 (`gametest2.log`): Z10ContractGameTests + VastelandGameTests after that fix: see the report / commit message.
 
 ## 8. VERZOEKEN / for the next slices
 - **integrator:** `TV/indeling.py` got `z11` (91,-65,108,-33) and `z11_noord` (70,-65,90,-59) (marked `z10-land VERZOEK`): without them

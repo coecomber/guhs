@@ -96,7 +96,7 @@ def main():
     geb = [
         gebied("zone10_poortmond", vorm="strook", punten=[[round(a0[0]), round(a0[1])], [round(a1[0]), round(a1[1])]], half=16, minY=70, maxY=114),
         gebied("zone10_voet", vorm="rond", cx=pl["zone10_voet"][0], cz=pl["zone10_voet"][2], straal=40),
-        gebied("zone10_vergeten_trap", vorm="strook", punten=[[round(q[0]), round(q[1])] for q in stair], half=4, minY=16, maxY=66),
+        gebied("zone10_vergeten_trap", vorm="strook", punten=[[round(q[0]), round(q[1])] for q in stair[1:]], half=4, minY=16, maxY=66),
         gebied("zone10_smokkelgeul", vorm="strook", punten=[[round(ro[0]) + 4, round(ro[1])], [round(po[0]), round(po[1])]], half=6, minY=46, maxY=74),
         gebied("zone10_uitmond", vorm="rond", cx=pl["zone10_uitmond"][0], cz=pl["zone10_uitmond"][2], straal=22),
         gebied("zone10_poort", vorm="strook", punten=[[round(u0[0]), round(u0[1])], [round(u1[0]), round(u1[1])]], half=26, minY=84, maxY=160),
