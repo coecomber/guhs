@@ -5,4 +5,13 @@ Texts: Dutch, en_us the same Dutch (h.lang(key, v, v)); own lang prefix (guhs_vw
 
 
 def build(h):
-    pass
+    _hal3(h)
+
+
+# ---------------------------------------------------------------------------------------------------- hal 3 Dieptal (slice hal3)
+def _hal3(h):
+    """the liftkooi of De Lichtschacht (zone10/hallen/Z10Hal3): the ride's title."""
+    for k, v in (("vadsrijk.zone10hallen.hal3.lift.titel", "De Liftkooi"),
+                 ("vadsrijk.zone10hallen.hal3.lift.omhoog", "Omhoog door De Lichtschacht, naar De Platte Top"),
+                 ("vadsrijk.zone10hallen.hal3.lift.omlaag", "Omlaag door De Lichtschacht, naar Dieptal")):
+        h.lang(k, v, v)

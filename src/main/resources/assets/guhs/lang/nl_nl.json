@@ -59217,5 +59217,8 @@
   "vadsrijk.kern.gebied.zone10_grenspoort": "De Grenspoort",
   "vadsrijk.kern.gebied.zone10_poort": "De poort",
   "vadsrijk.kern.gebied.zone10_flank_oost": "De oostflank",
-  "vadsrijk.kern.gebied.zone10_berg": "De Holle Berg"
+  "vadsrijk.kern.gebied.zone10_berg": "De Holle Berg",
+  "vadsrijk.zone10hallen.hal3.lift.titel": "De Liftkooi",
+  "vadsrijk.zone10hallen.hal3.lift.omhoog": "Omhoog door De Lichtschacht, naar De Platte Top",
+  "vadsrijk.zone10hallen.hal3.lift.omlaag": "Omlaag door De Lichtschacht, naar Dieptal"
 }
