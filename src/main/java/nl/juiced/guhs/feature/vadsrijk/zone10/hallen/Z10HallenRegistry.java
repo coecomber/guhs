@@ -16,8 +16,10 @@ public final class Z10HallenRegistry {
         Z10Hal1.register();
         Z10Hal3.register();
         Z10Hal6Blokken.register(modBus);   // z10-hal67: the lava flower of Het Duimtuintje
+        nl.juiced.guhs.feature.vadsrijk.zone10.decor.Z10Decor.register(modBus);   // z10-decor: per-player looks (zone10/decor)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
+        nl.juiced.guhs.feature.vadsrijk.zone10.decor.Z10Decor.payloads(registrar);   // z10-decor
     }
 }

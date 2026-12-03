@@ -10,5 +10,6 @@ public final class Z10HallenClient {
     public static void init(IEventBus modBus) {
         Z10Hal3Client.init();   // z10-hal3 (one line per hall, like the registry)
         Z10Hal4Client.init();   // z10-hal4: the heel door drawn shut per viewer
+        nl.juiced.guhs.feature.vadsrijk.zone10.decor.client.Z10DecorClient.init(modBus);   // z10-decor: per-player looks (zone10/decor/client)
     }
 }
