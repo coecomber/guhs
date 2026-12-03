@@ -210,9 +210,10 @@ public final class Bazenboek {
         for (String k : nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.KERKER_BAZEN) {
             los("zone10_kerker_" + k, 10, "vr_zone10_kerker_baas_" + k, nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.KERKER, "dungeon", null, null);
         }
-        for (String r : nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.RAID_BAZEN) {
-            los("zone10_raid_" + r, 10, "vr_zone10_raid_baas_" + r, "zone10_pers_buiten", "raid", null, null);
-        }
+        // zone 10: De Grote Pers (zone10-raid VERZOEK: the raid's three rows; the slice wezens+bazen owns this list for zone 10)
+        los("zone10raid_knarsbeen", 10, "vr_zone10_raid_baas_knarsbeen", "zone10_pers_buiten", "raid", "zone10raid:knarsbeen", null);
+        los("zone10raid_kwark", 10, "vr_zone10_raid_baas_kwark", "zone10_pers_buiten", "raid", "zone10raid:kwark", null);
+        los("zone10raid_drukduim", 10, "vr_zone10_raid_baas_drukduim", "zone10_pers_buiten", "raid", "zone10raid:drukduim", null);
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")

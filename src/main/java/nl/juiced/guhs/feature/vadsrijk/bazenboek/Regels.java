@@ -52,11 +52,21 @@ final class Regels {
         }
         // z10-wezens: Het Bergeshart (a victim fight of hq06, started by the story); the Kristalreus' name is no secret, the heart's neither
         Bazenboek.REGELS.put("zone10_bergeshart", Regels::zone10Hart);
+        // zone10-raid: De Grote Pers (Knarsbeen, Kwark, Drukduim), only in a raid group, after "Onder de duim" (zone10_hq07_pers): no level asked
+        for (String r : new String[] {"zone10raid_knarsbeen", "zone10raid_kwark", "zone10raid_drukduim"}) {
+            Bazenboek.REGELS.put(r, Regels::zone10raid);
+            Bazenboek.PAS_NA.put(r, nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid::open);
+        }
     }
 
     /** z10-wezens: Het Bergeshart only exists during hq06 (the story starts it); beaten once = always shown as done. */
     static Toegang zone10Hart(ServerPlayer p) {
         return Bazenboek.alleenTijdensQuest(p, nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.HOOFD.get(5));
+    }
+
+    static Toegang zone10raid(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
+                : Toegang.nee(Component.translatable(nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.dichtTekst(p)));
     }
 
     static Toegang z8raid(ServerPlayer p) {
