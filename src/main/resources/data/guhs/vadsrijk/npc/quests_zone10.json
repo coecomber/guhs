@@ -551,7 +551,7 @@
         },
         {
           "soort": "opvrolijk",
-          "doel": "guhs:vr_zone10_mob_persknecht|guhs:vr_zone10_mob_persknecht_stoker|guhs:vr_zone10_mob_persknecht_stempelaar|guhs:vr_zone10_mob_boorknecht|guhs:vr_zone10_mob_boorkever",
+          "doel": "guhs:vr_zone10_mob_persknecht|guhs:vr_zone10_mob_boorknecht|guhs:vr_zone10_mob_boorkever",
           "n": 6,
           "bron": "",
           "kans": 0.0,
@@ -753,7 +753,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "npc:zone10_fluister"
+          "plek": "poi:zone10_raid_ingang"
         },
         {
           "soort": "praat",
@@ -2185,7 +2185,7 @@
       "doelen": [
         {
           "soort": "meld",
-          "doel": "zone10spel:echospel:gespeeld",
+          "doel": "zone10spel:echospel:ster",
           "n": 1,
           "bron": "",
           "kans": 0.0,
@@ -2233,7 +2233,7 @@
       "doelen": [
         {
           "soort": "meld",
-          "doel": "zone10spel:kristalstemmen:gespeeld",
+          "doel": "zone10spel:kristalstemmen:ster",
           "n": 1,
           "bron": "",
           "kans": 0.0,
@@ -2512,7 +2512,7 @@
         },
         {
           "soort": "meld",
-          "doel": "zone10spel:koekjespers:gespeeld",
+          "doel": "zone10spel:koekjespers:ster",
           "n": 1,
           "bron": "",
           "kans": 0.0,

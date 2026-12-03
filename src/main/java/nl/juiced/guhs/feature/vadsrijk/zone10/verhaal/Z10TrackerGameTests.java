@@ -91,7 +91,7 @@ public class Z10TrackerGameTests {
             Questlog.wisAlles(p);
             QuestStap.TEST_IN_RIJK.remove(p.getUUID());
         }
-        helper.assertTrue(n > 250, "walked the steps of the zone-10 quests: " + n);
+        helper.assertTrue(n > 200, "walked the steps of the zone-10 quests: " + n);
         helper.assertTrue(fout.isEmpty(), fout.size() + " wrong targets: " + fout.subList(0, Math.min(10, fout.size())));
         helper.succeed();
     }

@@ -83,6 +83,9 @@ public final class Z10Vondsten {
         String it = ITEM.get(soort);
         if (it != null) {
             Questlog.geef(p, new ItemStack(Z10VerhaalRegistry.item(it)));
+            if (n >= van) {
+                Questlog.data(p).remove("zone10_" + soort);   // (all of them picked: they grow back, for the next quest that wants them)
+            }
             if (soort.equals("glimvis")) {
                 Z10Verhaal.zeg(p, "glimvis", ChatFormatting.AQUA);
             }
@@ -108,6 +111,7 @@ public final class Z10Vondsten {
     // ---- every check -------------------------------------------------------------------------------------------------------------------
 
     static void zoekAlles(ServerPlayer p, ServerLevel sl) {
+        brievenTellen(p);
         steentjes(p, sl);
         CompoundTag schat = Questlog.map(p, Z10Haken.SCHATTEN);
         for (Map.Entry<String, BlockPos> e : Z10VerhaalPlekken.SCHAT.entrySet()) {
@@ -127,6 +131,18 @@ public final class Z10Vondsten {
                     return;
                 }
             }
+        }
+    }
+
+    /** ga2: letters found before the quest was taken count too. */
+    static void brievenTellen(ServerPlayer p) {
+        String doel = Z10Ids.MELD + ":brief";
+        if (!Z10Haken.wil(p, doel)) {
+            return;
+        }
+        int n = Questlog.map(p, Z10Haken.BRIEVEN).size();
+        for (int i = Z10Haken.stand(p, doel); i < n && Z10Haken.wil(p, doel); i++) {
+            Z10Haken.meld(p, "brief");
         }
     }
 
@@ -254,8 +270,9 @@ public final class Z10Vondsten {
 
     // ---- the secrets of the book, and the little things -------------------------------------------------------------------------------
 
+    /** Found: in our map, or (the map from the oldest books) the kerker slice's own flag {@code zone10_geheim_kaartje}. */
     static boolean geheim(ServerPlayer p, String id) {
-        return Questlog.map(p, Z10Haken.GEHEIM).getBooleanOr(id, false);
+        return Questlog.map(p, Z10Haken.GEHEIM).getBooleanOr(id, false) || Questlog.vlag(p, id);
     }
 
     static void vindGeheim(ServerPlayer p, String id) {
@@ -293,7 +310,7 @@ public final class Z10Vondsten {
         }
     }
 
-    /** The nets of every 5 s: the map from the dungeon's first clear, the steentjes' keepsakes. */
+    /** The nets of every 5 s: the map from the dungeon's first clear (only when the kerker slice did not hand it out itself), the steentjes' keepsakes. */
     static void netten(ServerPlayer p) {
         if (Questlog.vlag(p, Z10Ids.VLAG_KERKER_KLAAR) && !geheim(p, "zone10_geheim_kaartje")) {
             Z10Verhaal.zeg(p, "kaartje", ChatFormatting.GOLD);

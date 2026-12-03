@@ -94,7 +94,8 @@ public class Z10VerhaalGameTests {
         List<Quest> z10 = z10();
         eis(fout, "43 quests, 8 main", z10.size() == 43 && z10.stream().allMatch(java.util.Objects::nonNull) && z10.stream().filter(Quest::hoofd).count() == 8);
         eis(fout, "at least 50 people: " + Z10VerhaalPlekken.NPC.size(), Z10VerhaalPlekken.NPC.size() >= 50);
-        eis(fout, "every NPC of Z10Ids has a spot", Z10Ids.NPCS.stream().allMatch(Z10VerhaalPlekken.NPC::containsKey));
+        eis(fout, "every NPC of Z10Ids has a spot (the raid places Fluister and Hendel)", Z10Ids.NPCS.stream()
+                .filter(n -> !n.equals("zone10_fluister") && !n.equals("zone10_hendel")).allMatch(Z10VerhaalPlekken.NPC::containsKey));
         for (String id : Z10VerhaalPlekken.NPC.keySet()) {
             NpcDef d = Npcs.van(id);
             eis(fout, "NPC " + id + " registered", d != null && d.plek() != null);
@@ -343,9 +344,14 @@ public class Z10VerhaalGameTests {
         switch (m) {
             case "wachtwoord", "wachtersoep", "pakje", "kaarsvet", "vleermuissok" -> klik(helper, p, d.plek().substring(4), x);
             case "raadsel" -> {
-                for (int i = 0; i < 3; i++) {
-                    klik2(helper, p, "zone10_dichtbij", x);
-                    Z10Keuze.kies(p, 1);   // (wrong: he asks again)
+                klik2(helper, p, "zone10_dichtbij", x);
+                helper.assertTrue(Z10Keuze.open(p), "Dichtbij asks a riddle");
+                Z10Keuze.kies(p, 2);   // (wrong for the first one: he asks again)
+                helper.assertTrue(Z10Keuze.open(p) && Z10Haken.stand(p, d.doel()) == 0, "a wrong answer: the same riddle again");
+                for (int i = 0; i < 3 && Z10Haken.wil(p, d.doel()); i++) {
+                    if (!Z10Keuze.open(p)) {
+                        klik2(helper, p, "zone10_dichtbij", x);
+                    }
                     Z10Keuze.losOp(p);
                 }
             }
@@ -369,7 +375,7 @@ public class Z10VerhaalGameTests {
                 op(helper, p, Z10VerhaalPlekken.poi("zone10_gelukswand"));
                 Z10Keuze.losOp(p);
             }
-            case "raid_klaar" -> klik(helper, p, "zone10_fluister", x);
+            case "raid_klaar" -> op(helper, p, Z10VerhaalPlekken.poi("zone10_raid_ingang"));   // (no raid slice: the stand-in at its entrance)
             case "hiel" -> {
                 op(helper, p, Z10VerhaalPlekken.poi("zone10_hiel"));
                 Z10Keuze.kies(p, 0);   // (knock, knock: not yet)

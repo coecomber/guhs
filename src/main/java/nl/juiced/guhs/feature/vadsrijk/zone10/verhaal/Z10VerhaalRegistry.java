@@ -17,17 +17,25 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
+import nl.juiced.guhs.entity.GuhEntity;
 import nl.juiced.guhs.feature.titels.Titels;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.Ambacht;
 import nl.juiced.guhs.feature.vadsrijk.ambacht.AmbachtSchermen;
@@ -51,13 +59,18 @@ import nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort;
 import nl.juiced.guhs.feature.verhaal.Praat;
 
 /**
- * Zone 10 "De Holle Berg" ("De Laatste Deur"), slice verhaal: the people ({@link Z10Npcs}, {@link Z10Figuren}, who sees whom {@link Z10Zicht}),
+ * Zone 10 "De Holle Berg" ("De Laatste Deur"), slice verhaal: the people ({@link Z10Npcs}, who sees whom {@link Z10Zicht}),
  * the hooks ({@link Z10Haken}), the finds and the Gelukssteentjes ({@link Z10Vondsten}), the scenes and flags ({@link Z10Verhaal}), the
  * smuggler boat ({@link Z10Boot}), travel ({@link Z10Reizen}), the Verkenningsboek ({@link Z10Boek}), the Gids ({@link Z10Gids}). The quests
  * are data (data/guhs/vadsrijk/npc/quests_zone10.json, tools/features/vadsrijk_zone10_verhaal.py). Dev: {@code /guhs vadsrijk zone10verhaal ...}.
  */
 public final class Z10VerhaalRegistry {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Guhs.MODID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, Guhs.MODID);
+    /** A plain NPC guh that not everyone sees ({@link Z10Zicht}). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Z10Guh>> GUH = ENTITIES.register("vr_zone10_npc",
+            () -> EntityType.Builder.<Z10Guh>of(Z10Guh::new, MobCategory.MISC).sized(0.9f, 0.8f).eyeHeight(0.55f).clientTrackingRange(10).noSave()
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_zone10_npc"))));
     public static final Map<String, DeferredItem<Item>> QUEST_ITEMS = new LinkedHashMap<>();
     /** Every quest item and keepsake (tools/features/zone10_verhaal/teksten10.py QUEST_ITEMS; every one has a line of lore). */
     static final String[] ITEM_IDS = {"kom_soep", "muziekschijf", "sjaal", "vleermuisdons", "onderdekentje", "glimzwam", "steenwortel", "soepkom", "tekening",
@@ -81,7 +94,9 @@ public final class Z10VerhaalRegistry {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
-        Z10Figuren.register(modBus);
+        ENTITIES.register(modBus);
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GUH.get(), GuhEntity.createAttributes().build()));
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(Z10Zicht::verbind));
         NpcHaken.EIGEN_POI.add(id -> id.startsWith("zone10_"));   // the zone10_ places are found by this slice's own check
         // the zone's book page shows only once the server opened zone 10 (until then the grey "???" row); there is no no-man's-land page 10
         Voltooiing.VERBORGEN.put(Z10Ids.BOEK, p -> ZonePoort.open() >= Z10Ids.ZONE);

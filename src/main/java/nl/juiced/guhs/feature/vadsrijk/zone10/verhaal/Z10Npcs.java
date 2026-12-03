@@ -3,7 +3,6 @@ package nl.juiced.guhs.feature.vadsrijk.zone10.verhaal;
 import static nl.juiced.guhs.entity.GuhClothes.*;
 
 import java.util.List;
-import java.util.Map;
 
 import javax.annotation.Nullable;
 
@@ -18,24 +17,10 @@ import nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek;
 
 /**
  * The people of De Holle Berg (VERHAAL10 13). Names, lines and "where": tools/features/zone10_verhaal/npcs10.py; spots: {@link Z10VerhaalPlekken}
- * (relative to the world's anchors); who sees whom: {@link Z10Zicht}. Looks (blad5_npcs, Drukduim C): a figure model of {@link Z10Figuren}
- * by {@link #FIGUUR}, else a plain guh in clothes (Mika's: the Mika guh).
+ * (relative to the world's anchors); who sees whom: {@link Z10Zicht}. Looks (blad5_npcs, Drukduim C): the wezens slice's cast models
+ * ({@code zone10.wezens.figuren.Z10Figuren.ROL}, by npc id, registered after this); without it a plain guh in clothes (Mika's: the Mika guh).
  */
 public final class Z10Npcs {
-    /** npc -> the figure it wears (tools/features/zone10_verhaal/figuren10.py). */
-    static final Map<String, String> FIGUUR = Map.ofEntries(
-            Map.entry("zone10_knus", "verzetsleider"), Map.entry("zone10_duister", "smokkelaar"), Map.entry("zone10_bikkel", "oudste"),
-            Map.entry("zone10_bikkel_rijk", "oudste"), Map.entry("zone10_kiezelbaard", "oudste"), Map.entry("zone10_hamerteen", "smid"),
-            Map.entry("zone10_leermeester_smeden", "smid"), Map.entry("zone10_mozzarel", "opzichter"), Map.entry("zone10_emmentaler", "boorploeg"),
-            Map.entry("zone10_emmentaler_na", "boorploeg"), Map.entry("zone10_parmezaan", "boorploeg"), Map.entry("zone10_ricotta", "boorploeg"),
-            Map.entry("zone10_feta", "boorploeg"), Map.entry("zone10_moos", "vluchteling"), Map.entry("zone10_dunnetje", "vluchteling"),
-            Map.entry("zone10_pikkie", "kind"), Map.entry("zone10_nogsteeds", "steenwacht"), Map.entry("zone10_pikhouweel", "mijnwerker0"),
-            Map.entry("zone10_piekeltje", "mijnwerker1"), Map.entry("zone10_remmeloos", "mijnwerker1"), Map.entry("zone10_koor", "mijnwerker0"),
-            Map.entry("zone10_dichtbij", "verzet0"), Map.entry("zone10_wisselpost", "verzet1"), Map.entry("zone10_kwartiermeester", "verzet1"),
-            Map.entry("zone10_kramer", "verzet0"), Map.entry("zone10_glimoog", "visser0"), Map.entry("zone10_ploeter", "visser1"),
-            Map.entry("zone10_drukduim", "drukduim"), Map.entry("zone10_drukduim_poort", "drukduim"), Map.entry("zone10_persknecht", "persknecht"),
-            Map.entry("zone10_hendel", "persknecht"), Map.entry("zone10_galmvijf", "echootje"), Map.entry("zone10_salamandertje", "salamandertje"),
-            Map.entry("zone10_kristalreus", "kristalreus"));
     private static boolean klaar;
 
     private Z10Npcs() {
@@ -48,11 +33,8 @@ public final class Z10Npcs {
             return;
         }
         Npcs.voegToe(new NpcDef(id, plek, yaw, v, List.of(kleren), g, rol, maat));
-        String f = FIGUUR.get(id);
-        if (f != null) {
-            Npcs.soort(id, Z10Figuren.TYPES.get(f));
-        } else if (Z10Zicht.ids().contains(id)) {
-            Npcs.soort(id, Z10Figuren.GUH);
+        if (Z10Zicht.ids().contains(id)) {
+            Npcs.soort(id, Z10VerhaalRegistry.GUH);   // (the wezens slice may give it its cast model after us: Z10Zicht.verbind keeps it hidden)
         }
     }
 
@@ -130,8 +112,7 @@ public final class Z10Npcs {
         npc("zone10_knarsbeen", 270, GuhVariant.KRUIMEL_MIKA, 1.3f, BUILDER_HELMET);
         npc("zone10_kwark", 270, GuhVariant.KRUIMEL_MIKA, 0.7f, BIEB_LEESBRIL);
         npc("zone10_persknecht", 270, GuhVariant.KRUIMEL_MIKA, 1.1f, BUILDER_HELMET, OVERALLS);
-        npc("zone10_fluister", 90, GuhVariant.NORMAL, 1f, KNUS_SJAALTJE);
-        npc("zone10_hendel", 90, GuhVariant.KRUIMEL_MIKA, 1.1f);
+        // (Verzetsheraut Fluister and Wachtmeester Hendel stand at the raid's entrance: the raid slice places them)
         npc("zone10_salamandertje", 0, GuhVariant.NORMAL, 0.4f);
         // --- hal 7 De Grenspoort ---------------------------------------------------------------------------------------------------------------------
         npc("zone10_klepje", 90, GuhVariant.KRUIMEL_MIKA, 0.85f, SAFARI_VERREKIJKER);

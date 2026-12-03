@@ -1,40 +1,36 @@
 # Zone 10 De Holle Berg, slice verhaal (125-z10-verhaal)
 
-## HERVATTEN (pauze 2026-12-03, WIP-commit)
-- **Af (geschreven, NOG NOOIT GECOMPILEERD):** alle data (43 quests, 53 npc's, teksten, 1588 lang-sleutels, `quests_zone10.json`, `vondsten/zone10.json`,
-  advancements, itemmodellen; de generator `python tools/features/vadsrijk_zone10_verhaal.py` loopt groen met zijn eigen toetsen), 20 figuurmodellen
-  (`figuren10.py` gedraaid), alle Java in `zone10/verhaal` (Registry, Npcs, Zicht, Guh, Figuren/Figuur + renderer, Plekken, Haken, Vondsten, Verhaal, Keuze,
-  Boot, Reizen, Boek, Gids, client), FTB (`VrFtb` ZONES 10, raid10, zone10_veldbazen/huisdieren, trofeeën, `vadsrijk_y_ftb.py`, CHAPTER_VERSION 71,
-  `make_ftbquests.py` gedraaid), `xpbalans.py` zone 10 (lv 84,6 in: A 88,7 / B 91,3 / C 91,5), `Banen.voeg` (VERZOEK), WACHT zonder boek/ftb/quests,
-  gametests `Z10VerhaalGameTests` + `Z10TrackerGameTests` (robot lv 84), ids onderaan `guhs_vw_tools/Z10_IDS.md`.
-- **Rijden-verzoeken (coördinator) verwerkt:** rq_mijnlorre: bij het lorriestation `zone10_rijdier:knarretje` (met rijden; de rit meldt `zone10:lorrielijn`),
-  zonder rijden de stand-in; beloningen `zone10_rijdier:mijnlorre|rotsbok|glimrups` (actie_klaar); uitkijkpunten staan als `gezien "vr_w_uitkijk_zone10_*"`;
-  boekrijen rijdieren + B-uiterlijken (later, via `Z10Rijdieren.heeftB` per reflectie).
-- **Bezig / niet gedaan:** compileren (de eerste `compileJava` stond nog in de rij voor een slot en is gestopt: GEEN uitslag, log
-  `build/z10verhaal_logs/compile1.log` is leeg). Daarna tests.
-- **Volgende stappen, precies:**
-  1. `rm -rf .gradle/configuration-cache; GUHS_SLOTS=2 bash C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_tools/gradle_slot.sh <deze worktree> compileJava --offline -q > build/z10verhaal_logs/compile2.log 2>&1`
-     en de compileerfouten oplossen (let op: `Z10VerhaalClient` registerEntityRenderer-cast, `MobEffects.SLOWNESS`, `Categorie.icoon()`, ongebruikte imports).
-  2. `... gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z10Verhaal,Z10Tracker,Z10Contract,Z8Contract > build/z10verhaal_logs/test1.log 2>&1`.
-  3. Bekend: `VadsrijkVoltooiingGameTests.huisdierenEnRijdieren` telt zone 10 nu mee (boek uit WACHT); de 5 "later"-huisdierrijen tellen in de som tot
-     de wezens-slice er is (dan verdwijnen ze vanzelf): verwacht rood in deze branch, groen na de merge met wezens.
-  4. Commit "z10 verhaal: ..." en het eindverslag.
-- **Laatste testcommando:** geen (nog niet gedraaid).
+## Stand
+- **Getest:** `-Pgt=Z10Verhaal,Z10Tracker,Z10Contract,Z8Contract`: **21/21 groen** (`build/z10verhaal_logs/test7.log`). Alle 43 quests via de echte haken zonder
+  andere zone-10-slices (stand-ins); de questrobot (lv 84): 33 gehaald, 10 wachten op de wezens-slice (opvrolijkdoelen), geen problemen, level 88 aan het eind.
+- Niet gedraaid: `VadsrijkVoltooiingGameTests.huisdierenEnRijdieren` (verwacht rood tot de merge met wezens: de 5 "later"-huisdierrijen tellen in de som).
+- **Raid-slice (bf97c46be):** Fluister en Hendel zet de raid zelf (hier geen npc's meer; hq08 doel 0 wijst naar het anker `zone10_raid_ingang`). De raid roept
+  `zone10_scene:ring+brief_zit+eerste_ding` aan (ook na uitloggen): `Z10Verhaal.speelRij` speelt de rij en doet de boekhouding (titel Duimbreed, advancement),
+  zodat het net (vlag `zone10_duim_om`) ze niet nog eens speelt. De Diepe Mijn wordt een eigen instantie buiten de kaart; de ingang blijft Schacht Nul (de optie
+  bij Bikkel), het kaartje komt met de eerste clear (`zone10_kerker_klaar`).
+- **Wezens-slice (f6c165d09):** de cast-modellen zijn van wezens (`zone10.wezens.figuren.Z10Figuren`, `vr_zone10_npc_<rol>`, per npc-id via `Npcs.soort`);
+  mijn eigen figuren (zelfde concept-modellen, botsende registry-id's) zijn weg. Mijn `Z10Guh` (`vr_zone10_npc`) blijft voor wie niet iedereen ziet; hq06 vraagt
+  `persknecht|boorknecht|boorkever` in `zone10_kathedraal`; het Bergeshart: `zone10_hart:start` -> `zone10:hart_klaar` + `zone10_scene:hartslag` (de scene meldt
+  `zone10:hartslag` en zet `zone10_hart`; nooit twee keer); huisdieren `zone10_huisdier:<mijnkanarie|glimwormpje(=lichtpitje)|kristalslakje|grotvleermuisje|salamandertje>`.
+- **Kerker-slice (776777cd7):** `zone10_kerker:open` bij Bikkels optie na hq05 (hij neuriet, `zone10_schacht_nul`); de laatste clear zet `zone10_kerker_klaar`
+  + meldt `zone10:kerker_klaar`; het kaartje zet hun vlag `zone10_geheim_kaartje` (het boek leest die; mijn net geeft het kaartje alleen als die vlag ontbreekt);
+  Kiezelbaard zit naast Bikkel in het ploeghuis zodra `zone10_kerker_klaar` aan is (`Z10Zicht`).
+- **Spelen-slice (4fead4615):** di1, vr5, kk1 en gp2 vragen `zone10spel:<spel>:ster` (de spelmenu's zitten bij Remmeloos, Galmvijf, Zoemtoon, Drukduim);
+  gp2's drie `zone10:koekjes` meldt spelen per uitgedeelde bak in De Vluchthoek (mijn plek-stand-in alleen zonder spelen).
+- **Rijden-slice (6a3927870):** Knarretje-rit, beloningen, uitkijk-sleutels `vr_w_uitkijk_zone10_*`, boekrijen A + B (B per reflectie `Z10Rijdieren.heeftB`).
 
 ## Wat waar
-- **Data:** `tools/features/zone10_verhaal/npcs10.py` (53 npc's: naam, 3 zinnen, waar; N-zinnen na het hart / de raid / het eind), `quests10.py` (43 quests, xp onderaan),
+- **Data:** `tools/features/zone10_verhaal/npcs10.py` (51 npc's: naam, 3 zinnen, waar; N-zinnen na het hart / de raid / het eind), `quests10.py` (43 quests, xp onderaan),
   `teksten10.py` (waar-teksten, items, scenes, 21 Gelukssteentjes, brieven, schatten, geheimen, sokkels, tabletten, raadsels, Gids, titels),
   `tools/features/vadsrijk_zone10_verhaal.py` (toetsen + schrijven: `quests_zone10.json`, lang `vadsrijk.zone10verhaal.*` + `vadsrijk.npc.*` voor npc's/quests,
   advancements, itemmodellen, `vondsten/zone10.json`). Los draaien: `python tools/features/vadsrijk_zone10_verhaal.py`.
-- **Figuren:** `tools/features/zone10_verhaal/figuren10.py` (eenmalig; conceptmodellen uit `renders-holleberg/_bron/wezens/modellen`, X*Y*Z -> Z*Y*X met
-  `geckodraai.py`, texturen ingepakt) -> `vr_zone10_npc_<soort>` (20 soorten: verzetsleider, smokkelaar, oudste, smid, opzichter, boorploeg, vluchteling, kind,
-  steenwacht, mijnwerker0/1, verzet0/1, visser0/1, drukduim (C, blij), persknecht, echootje, salamandertje, kristalreus). Wie welke draagt: `Z10Npcs.FIGUUR`.
+- **Uiterlijk:** de cast-modellen maakt de wezens-slice (zie Stand); hier alleen kleren en varianten voor zonder die slice.
 - **Plekken:** `Z10VerhaalPlekken.EIGEN` = elke plek RELATIEF aan een anker (`{soort:id, anker, dx, dy, dz}`); zet een hal-slice hetzelfde id in zijn json,
   dan wint die exacte plek. Geen enkele vaste coördinaat. `PL/verhaal.json` is (nog) niet nodig.
-- **Java** (`zone10/verhaal`): `Z10Npcs`, `Z10Zicht` + `Z10Guh` + `Z10Figuren/Z10Figuur` (wie ziet wie, hoe ze eruitzien), `Z10Haken` (klikken, plekken,
+- **Java** (`zone10/verhaal`): `Z10Npcs`, `Z10Zicht` + `Z10Guh` (wie ziet wie), `Z10Haken` (klikken, plekken,
   meldingen op meerdere plekken `PLEKKEN`, keuzes, stand-ins, netten), `Z10Vondsten` (steentjes, De Gelukswand, vondsten via Vindbaar, schatten, brieven,
   geheimen), `Z10Verhaal` (acties, 12 scenes, vlaggen via `Z10Stand.zet`, brieven, titels, de herinnering), `Z10Keuze`, `Z10Boot` (smokkelboot),
-  `Z10Reizen`, `Z10Boek`, `Z10Gids`, client (`Z10VerhaalClient`: renderers + sepia van de herinnering).
+  `Z10Reizen`, `Z10Boek`, `Z10Gids`, client (`Z10VerhaalClient`: renderer van `Z10Guh` + sepia van de herinnering).
 
 ## Besluiten onderweg
 - **De raid is geen quest:** hq08 doel 0 = `zone10:raid_klaar` (de raid-slice meldt het, of zijn vlag `zone10_duim_om`: het net meldt dan). hq07 klaar ->
@@ -68,6 +64,8 @@
 | bazen | `zone10_hart:start` meldt aan het eind `zone10:hart_klaar` | hq06 | open |
 | raid | eerste clear: `extra("zone10raid").clear` + `Z10Stand.zet(zone10_duim_om)` en/of meld `zone10:raid_klaar` | hq08 doel 0, scenes, FTB | open |
 | kerker | eerste clear: `zone10_kerker_klaar` (Z10Stand) of meld `zone10:kerker_klaar` | Kiezelbaard in het ploeghuis, het kaartje | open |
+| wezens | `Z10Figuren.ZICHT` (`List<BiPredicate<ServerPlayer,String>>`), gevraagd in `Z10Figuur.broadcastToPlayer` (mijn `Z10Zicht.verbind` voegt zich toe, per reflectie) | anders ziet iedereen Drukduim op de kade voor de raid, Emmentaler twee keer, de Kristalreus en Kiezelbaard te vroeg | open |
+| wezens | rollen voor mijn extra npc's: `zone10_bikkel_rijk` -> opa_gruis, `zone10_emmentaler_na` -> mika_boorploeg, `zone10_drukduim_poort` -> drukduim (blij) | zelfde gezicht op de tweede plek | open |
 | rijden (coördinator) | knarretje-rit, beloningen, uitkijk-sleutels, boekrijen | Mijnlorre/Rotsbok/Glimrups, kristalbok | verwerkt (niet getest) |
 | leven | stadsroddel `roddel.z10`, muziekschijf *Slaap maar, berg* (nu een aandenken-item `vr_zone10_npc_muziekschijf`) | | open |
 

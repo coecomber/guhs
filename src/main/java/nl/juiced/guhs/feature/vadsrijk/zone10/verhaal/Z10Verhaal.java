@@ -119,7 +119,7 @@ public final class Z10Verhaal {
 
     static void registreerActies() {
         QuestMotor.ACTIES.put("zone10_doe", Z10Verhaal::doeAlle);
-        QuestMotor.ACTIES.put(Z10Ids.ACTIE_SCENE, Z10Verhaal::speel);
+        QuestMotor.ACTIES.put(Z10Ids.ACTIE_SCENE, Z10Verhaal::speelRij);
         QuestMotor.ACTIES.put(Z10Ids.ACTIE_REIS, Z10Reizen::reis);
         QuestMotor.ACTIES.put(Z10Ids.ACTIE_BOOT, Z10Boot::start);
         QuestMotor.ACTIES.put("zone10_titel", (p, a) -> titel(p, a));
@@ -200,6 +200,27 @@ public final class Z10Verhaal {
     /** Plays this scene now, or after the one that runs (and after the conversation that is open). */
     static void speel(ServerPlayer p, String id) {
         speel(p, id, false);
+    }
+
+    /**
+     * {@code zone10_scene:<a+b+...>}: these scenes one after the other. The raid's first clear sends "ring+brief_zit+eerste_ding" (also again
+     * after a logout): then the clear's bookkeeping is ours (title, advancement) and the net of Z10Haken does not play them a second time.
+     */
+    static void speelRij(ServerPlayer p, String rij) {
+        List<String> l = List.of(rij.split("\\+"));
+        if (l.contains("ring")) {
+            Z10Haken.eenmalig(p, "raid_scenes");
+            GuhAdvancements.grant(p, "vr_zone10_duim_om");
+            titel(p, "vr_duimbreed");
+        }
+        for (String id : l) {
+            if (id.trim().equals("hartslag") && Questlog.vlag(p, Z10Ids.VLAG_HART) && !Z10Haken.wachtOp(p, Z10Ids.MELD + ":hartslag")) {
+                continue;   // (a fight done again: the whole mountain came already)
+            }
+            if (!id.isBlank()) {
+                speel(p, id.trim());
+            }
+        }
     }
 
     /** (dev) The text-panel fallback of any scene. */

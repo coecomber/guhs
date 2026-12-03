@@ -580,7 +580,7 @@ public final class Z10Haken {
             case "z8_schubje" -> Questlog.vlag(p, Z10Ids.VLAG_DUIM_OM) ? "schubje" : null;
             case "z8_gloei" -> Questlog.vlag(p, Z10Ids.VLAG_DUIM_OM) ? "gloei" : null;
             case "z8_nergens" -> Questlog.vlag(p, Z10Ids.VLAG_DUIM_OM) ? "nergens" : null;
-            default -> Questlog.map(p, GEHEIM).getBooleanOr("zone10_geheim_kaartje", false) ? "kristalijn" : null;
+            default -> Z10Vondsten.geheim(p, "zone10_geheim_kaartje") ? "kristalijn" : null;
         };
         if (k != null && eenmalig(p, "extra_" + k)) {
             Z10Verhaal.zegt(p, id, "extra." + k);
@@ -647,6 +647,9 @@ public final class Z10Haken {
         if (Praat.bezig(p) || Z10Verhaal.bezig(p)) {
             return;
         }
+        if (Questlog.klaar(p, Z10Ids.HOOFD.get(0)) && !Questlog.vlag(p, Z10Ids.VLAG_ONDERDAK)) {
+            Z10Verhaal.vlag(p, Z10Ids.VLAG_ONDERDAK, null);
+        }
         if (Questlog.klaar(p, Z10Ids.HOOFD.get(1)) && !Questlog.vlag(p, Z10Ids.VLAG_SMOKKELROUTE)) {
             Z10Verhaal.vlag(p, Z10Ids.VLAG_SMOKKELROUTE, null);
         }
@@ -685,6 +688,12 @@ public final class Z10Haken {
     static void stap(ServerPlayer p, ServerLevel sl) {
         if (eenmalig(p, "aankomst")) {
             Z10Verhaal.zeg(p, "aankomst", ChatFormatting.GOLD);
+        }
+        if (!Questlog.vlag(p, Z10Ids.VLAG_ONDERDAK)) {   // (also without kern's area event: standing in Onderdak, or hq01 handed in there)
+            var g = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken.gebied(p.getX(), p.getY(), p.getZ());
+            if (g != null && g.id().equals("zone10_onderdak") || Questlog.klaar(p, Z10Ids.HOOFD.get(0))) {
+                Z10Verhaal.vlag(p, Z10Ids.VLAG_ONDERDAK, "onderdak");
+            }
         }
         if (bij(p, "zone10_poortmond", 14) && eenmalig(p, "deurmat")) {
             Z10Verhaal.zeg(p, "deurmat", ChatFormatting.GOLD);
@@ -753,8 +762,8 @@ public final class Z10Haken {
             for (Map.Entry<String, List<String>> m : e.getValue().entrySet()) {
                 String meld = m.getKey();
                 Quest q = wachtend(p, Z10Ids.MELD + ":" + meld);
-                if (q == null || !q.id().equals(e.getKey())) {
-                    continue;
+                if (q == null || !q.id().equals(e.getKey()) || meld.equals("koekjes") && Z10Verhaal.heeft(Z10Ids.ACTIE_SPEL)) {
+                    continue;   // (the trays: with the slice spelen it melds one per tray handed out itself)
                 }
                 List<String> l = m.getValue();
                 for (int i = 0; i < l.size(); i++) {

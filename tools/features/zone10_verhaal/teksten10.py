@@ -75,6 +75,7 @@ PLEK_POI = {
     "zone10_buizenpost": "bij de grote buis van de buizenpost in De Meterzaal",
     "zone10_salamander_moeder": "bij de lavagracht onder de kade van De Grote Pers",
     "zone10_koekjespers": "bij de koekjespers op de kade van De Grote Pers",
+    "zone10_raid_ingang": "bij de ingang van De Grote Pers, op de kade (Verzetsheraut Fluister)",
     "zone10_kampvuur_grenspoort": "bij het kampvuur in de hal van De Grenspoort",
     "zone10_ringslot": "bij de ringsloten van de grote poort van De Grenspoort",
     "zone10_poorttoren": "boven in de noordelijke poorttoren van De Grenspoort",

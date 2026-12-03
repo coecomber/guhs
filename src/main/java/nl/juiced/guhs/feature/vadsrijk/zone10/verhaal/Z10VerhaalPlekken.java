@@ -150,8 +150,6 @@ public final class Z10VerhaalPlekken {
             {"npc:zone10_knarsbeen", "zone10_pers_kade", "6", "0", "3"},
             {"npc:zone10_kwark", "zone10_pers_kade", "4", "0", "-3"},
             {"npc:zone10_persknecht", "zone10_pers_kade", "8", "0", "6"},
-            {"npc:zone10_fluister", "zone10_raid_ingang", "2", "0", "0"},
-            {"npc:zone10_hendel", "zone10_raid_ingang", "-3", "0", "2"},
             {"npc:zone10_salamandertje", "zone10_pers_kade", "-3", "0", "4"},
             {"poi:zone10_sluip", "zone10_pers", "0", "0", "14"},
             {"poi:zone10_dictaat", "zone10_meterzaal", "4", "0", "3"},

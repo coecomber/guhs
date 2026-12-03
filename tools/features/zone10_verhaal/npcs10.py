@@ -258,16 +258,6 @@ NPCS = {
         "Ik druk alleen. Ik heb het nooit anders geleerd.",
         "Ik sta hier op wacht. Wat er niet langs mag, weet ik niet. Dus mag alles langs."],
         "op de kade van De Grote Pers"),
-    "zone10_fluister": ("Verzetsheraut Fluister", [
-        "(fluistert) Hallo. Ik praat zacht. Dat moet hier.",
-        "(fluistert) Ik juich ook zacht. Hoera. Hoor je dat? Nee? Goed zo.",
-        "(fluistert) De Pers hoort alles. Behalve fluisteren. Daar is hij te groot voor."],
-        "bij de ingang van De Grote Pers, op de kade"),
-    "zone10_hendel": ("Wachtmeester Hendel", [
-        "Op het kussen staan. Ik heb het zelf neergelegd. Het eerste wat ik ooit niet platdrukte.",
-        "Ik was Persknecht. Nu ben ik wachtmeester. Van een kussen.",
-        "Een kussen drukt terug. Heel zacht. Dat wist ik niet."],
-        "bij de ingang van De Grote Pers, naast het kussen op de kade"),
     "zone10_salamandertje": ("Een verdwaald salamandertje", [
         "(piept) Pfff. Warm. Maar niet gezellig.",
         "(kijkt naar de lava) Mama?",
@@ -312,7 +302,6 @@ NA_RAID = {
     "zone10_kwark": ["Ik sorteer de post opnieuw. Nu met de goede kant boven."],
     "zone10_knarsbeen": ["(met een oliekannetje) Ik smeer ze. Elke dag. Ze knarsen nu van plezier."],
     "zone10_persknecht": ["(buigt zo laag dat hij plat op de grond ligt) Plat. Uit. Respect."],
-    "zone10_fluister": ["(fluistert) Je mag altijd nog eens. Oefenen met een Pers die meedoet. Dat is heel gezellig. Zacht gezellig."],
     "zone10_drukduim": ["Ik kan. Drukken. Dat. Is alles. Wat ik. Kan. Dus. Druk ik. Koekjes."],
 }
 # lines for after hq08 (the door is open)
