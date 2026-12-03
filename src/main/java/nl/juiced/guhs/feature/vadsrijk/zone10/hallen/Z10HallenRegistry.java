@@ -13,6 +13,7 @@ public final class Z10HallenRegistry {
     }
 
     public static void register(IEventBus modBus) {
+        Z10Hal1.register();
     }
 
     public static void payloads(PayloadRegistrar registrar) {
