@@ -442,7 +442,7 @@ Q("zone10_rq_mijnlorre", "rijdier", "zone10_remmeloos", "Een lorrie met een eige
   "Ergens in een verlaten zijgang van Dieptal staat Knarretje, de oudste lorrie van de berg. Hij rijdt niet altijd op de rails. Hij wil soms gewoon ergens heen.",
   [D("gebied", "poi:zone10_knarretje", 1, "Vind de oude lorrie Knarretje in een verlaten zijgang bij de Spaarschacht op terras 46"),
    D("meld", "zone10:smeer", 4, "Smeer de vier wielen van Knarretje (olie van Smid Hamerteen zit in je tas)", plek="poi:zone10_knarretje"),
-   D("meld", "zone10:lorrielijn", 1, "Rij met Knarretje de hele lorrielijn af, van Onderdak tot Dieptal (stap in bij het lorriestation in Onderdak)",
+   D("meld", "zone10:lorrielijn", 1, "Rij met Knarretje de hele lorrielijn af, van Onderdak tot Dieptal (luid de bel bij het lorriestation in de poortmond en stap in)",
      plek="poi:zone10_lorrie_start"),
    D("praat", "zone10_remmeloos", 1, "Rij terug naar Lorriemeester Remmeloos")],
   ["Hij wil niet altijd op de rails. Hij wil soms gewoon ergens heen. Net als ik, vroeger.",

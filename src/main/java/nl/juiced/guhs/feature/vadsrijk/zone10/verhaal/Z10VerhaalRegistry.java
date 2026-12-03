@@ -106,6 +106,7 @@ public final class Z10VerhaalRegistry {
         Z10Keuze.registreer();
         Z10Verhaal.registreerActies();
         Z10Boot.registreer();
+        voorraadPoort();
         Z10Reizen.registreer();
         Z10Boek.registreer();
         diensten();
@@ -145,6 +146,24 @@ public final class Z10VerhaalRegistry {
         // after hq05: "the other side of the mine is down" (VERHAAL10 6.3b); the kerker slice's action opens the dungeon
         optie("zone10_bikkel", Z10Verhaal.Z + "kerker.optie", p -> Questlog.klaar(p, Z10Ids.HOOFD.get(4)) && !Questlog.vlag(p, Z10Ids.VLAG_SCHACHT_NUL),
                 Z10VerhaalRegistry::schachtNul);
+    }
+
+    /**
+     * The third old gate (hal 4: open air in the tiles, behind the First King) to De Koninklijke Voorraadkamer: shut per player until the three
+     * riddles are solved (vr2). The passage is 3 wide, y 14..17, two blocks in from its anchor towards the room (NOTITIES_Z10_HAL4).
+     */
+    static void voorraadPoort() {
+        BlockPos a = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken.plek("zone10_oude_poort_3");
+        BlockPos k = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken.plek("zone10_voorraadkamer");
+        if (a == null || nl.juiced.guhs.feature.vadsrijk.zone10.Z10Deuren.van("zone10_voorraad_poort") != null) {
+            return;
+        }
+        int dz = k == null || k.getZ() >= a.getZ() ? 1 : -1;   // (towards the room)
+        BlockPos van = a.offset(-1, 0, 2 * dz), tot = a.offset(1, 3, 3 * dz);
+        nl.juiced.guhs.feature.vadsrijk.zone10.Z10Deuren.voeg("zone10_voorraad_poort", new BlockPos(Math.min(van.getX(), tot.getX()), van.getY(),
+                Math.min(van.getZ(), tot.getZ())), new BlockPos(Math.max(van.getX(), tot.getX()), tot.getY(), Math.max(van.getZ(), tot.getZ())),
+                "de drie raadsels van de oude poorten (zone10_vr2_poorten)",
+                p -> Questlog.klaar(p, "zone10_vr2_poorten") || Z10Haken.stand(p, Z10Ids.MELD + ":poort") >= 3, List.of(a));
     }
 
     static void schachtNul(ServerPlayer p) {
