@@ -3,7 +3,9 @@
 ## Stand
 - **Getest:** `-Pgt=Z10Verhaal,Z10Tracker,Z10Contract,Z8Contract`: **21/21 groen** (`build/z10verhaal_logs/test7.log`). Alle 43 quests via de echte haken zonder
   andere zone-10-slices (stand-ins); de questrobot (lv 84): 33 gehaald, 10 wachten op de wezens-slice (opvrolijkdoelen), geen problemen, level 88 aan het eind.
-- Niet gedraaid: `VadsrijkVoltooiingGameTests.huisdierenEnRijdieren` (verwacht rood tot de merge met wezens: de 5 "later"-huisdierrijen tellen in de som).
+- **Integratie (125-z10 17da2f0e0 erin):** `-Pgt=Z10Verhaal,Z10Tracker,VadsrijkVoltooiing,Z10Contract,Z10Wezens`: **26/26 groen**, de robot nu 43/43
+  (`build/z10verhaal_logs/int1.log`). Fixes: boek-hints `vadsrijk.voltooiing.hint.rijdier.{mijnlorre,rotsbok,glimrups}`; de trackertest zet de voorgangers
+  klaar (1.12.3 `QuestStap.openVoorganger` wees anders naar het luchtschip van zone 1); de volledige test telt een echte veldbaas als de bazen-slice er is.
 - **Raid-slice (bf97c46be):** Fluister en Hendel zet de raid zelf (hier geen npc's meer; hq08 doel 0 wijst naar het anker `zone10_raid_ingang`). De raid roept
   `zone10_scene:ring+brief_zit+eerste_ding` aan (ook na uitloggen): `Z10Verhaal.speelRij` speelt de rij en doet de boekhouding (titel Duimbreed, advancement),
   zodat het net (vlag `zone10_duim_om`) ze niet nog eens speelt. De Diepe Mijn wordt een eigen instantie buiten de kaart; de ingang blijft Schacht Nul (de optie

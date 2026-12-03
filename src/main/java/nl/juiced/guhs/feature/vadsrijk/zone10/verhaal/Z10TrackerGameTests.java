@@ -63,6 +63,9 @@ public class Z10TrackerGameTests {
         try {
             for (String id : Z10Ids.QUESTS) {
                 Quest q = Quests.van(id);
+                for (String na : q.na()) {   // (1.12.3: a quest that still waits for an earlier one points at that one first)
+                    zet(p, Quests.van(na), Questlog.KLAAR, null);
+                }
                 for (int i = -1; i <= q.doelen().size(); i++) {
                     if (i < 0) {
                         Questlog.vergeet(p, id);
