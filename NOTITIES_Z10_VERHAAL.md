@@ -14,6 +14,10 @@
   mijn eigen figuren (zelfde concept-modellen, botsende registry-id's) zijn weg. Mijn `Z10Guh` (`vr_zone10_npc`) blijft voor wie niet iedereen ziet; hq06 vraagt
   `persknecht|boorknecht|boorkever` in `zone10_kathedraal`; het Bergeshart: `zone10_hart:start` -> `zone10:hart_klaar` + `zone10_scene:hartslag` (de scene meldt
   `zone10:hartslag` en zet `zone10_hart`; nooit twee keer); huisdieren `zone10_huisdier:<mijnkanarie|glimwormpje(=lichtpitje)|kristalslakje|grotvleermuisje|salamandertje>`.
+- **Hal1/hal4:** `zone10_lorrie_start` = het lorriestation in de poortmond (luid de bel; de bel van hal1 roept `zone10_rijdier:verzetslorrie`).
+  De derde oude poort naar De Koninklijke Voorraadkamer: per-speler-deur `zone10_voorraad_poort` (3 breed, y 14..17, 2 in van `zone10_oude_poort_3` naar de kamer),
+  dicht tot vr2 af is (of de drie raadsels opgelost). Ik heb geen `verhaal.json`: de exacte plekken van hal4.json (zelfde id's) winnen vanzelf (`Z10VerhaalPlekken.spot`).
+  Test: `-Pgt=Z10Verhaal,Z10Contract` 11/11 groen (`build/z10verhaal_logs/int2.log`).
 - **Kerker-slice (776777cd7):** `zone10_kerker:open` bij Bikkels optie na hq05 (hij neuriet, `zone10_schacht_nul`); de laatste clear zet `zone10_kerker_klaar`
   + meldt `zone10:kerker_klaar`; het kaartje zet hun vlag `zone10_geheim_kaartje` (het boek leest die; mijn net geeft het kaartje alleen als die vlag ontbreekt);
   Kiezelbaard zit naast Bikkel in het ploeghuis zodra `zone10_kerker_klaar` aan is (`Z10Zicht`).
