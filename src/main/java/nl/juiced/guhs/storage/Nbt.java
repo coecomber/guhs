@@ -49,6 +49,17 @@ public final class Nbt {
         entity.load(input(entity.registryAccess(), tag));
     }
 
+    /**
+     * 1.12.1: changes a few fields of a LIVE entity (e.g. a display's transformation): {@code tag} is merged into the entity's own
+     * saved data first. A plain {@link #load} with a partial tag is a full vanilla Entity.load: position 0,0,0, tags cleared, a block
+     * display's block_state air... (live: 33k orphan spokes of the Tandwielgang at 0,0,0).
+     */
+    public static void merge(Entity entity, CompoundTag tag) {
+        CompoundTag vol = saveWithoutId(entity);
+        vol.merge(tag);
+        load(entity, vol);
+    }
+
     /** A ValueInput over an old-style tag. */
     public static ValueInput input(HolderLookup.Provider registries, CompoundTag tag) {
         return TagValueInput.create(ProblemReporter.DISCARDING, registries, tag);

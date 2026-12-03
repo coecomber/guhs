@@ -89,6 +89,8 @@ public final class Hart {
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e) -> {
             if (e.getEntity() instanceof Display && e.getEntity().entityTags().contains(RAD_TAG) && !RADEN_UUIDS.contains(e.getEntity().getUUID())) {
                 e.setCanceled(true);   // a gear spoke from an older session: ours are made fresh
+            } else if (wees(e.getEntity()) && e.getLevel() instanceof ServerLevel sl && Vadsrijk.in(sl)) {
+                e.setCanceled(true);   // 1.12.1: an orphan spoke at 0,0,0 from the old bare Nbt.load (33k on live)
             }
         });
         spawners();
@@ -483,7 +485,7 @@ public final class Hart {
             if (!sl.isLoaded(BlockPos.containing(hub))) {
                 continue;
             }
-            if (spaken == null || spaken.stream().anyMatch(u -> sl.getEntity(u) == null)) {
+            if (spaken == null || spaken.stream().anyMatch(u -> sl.getEntity(u) == null || sl.getEntity(u).position().distanceToSqr(hub) > 25)) {
                 if (spaken != null) {
                     weg(sl, spaken);
                 }
@@ -493,7 +495,7 @@ public final class Hart {
             if (nu % 4 == 0) {
                 for (int s = 0; s < SPAKEN; s++) {
                     if (sl.getEntity(spaken.get(s)) instanceof Display.BlockDisplay d) {
-                        Nbt.load(d, spaakTag(draai(dir, hoek(i, nu + 4) + s * 2 * Math.PI / SPAKEN), (float) RAD_STRAAL, 0.6f, 4));
+                        Nbt.merge(d, spaakTag(draai(dir, hoek(i, nu + 4) + s * 2 * Math.PI / SPAKEN), (float) RAD_STRAAL, 0.6f, 4));
                     }
                 }
             }
@@ -528,6 +530,16 @@ public final class Hart {
                 }
             }
         }
+    }
+
+    /** 1.12.1: an orphan of the old spoke update: a block display without tags, within 1 block of 0,0,0, showing air. */
+    static boolean wees(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof Display.BlockDisplay d) || !d.entityTags().isEmpty() || d.position().lengthSqr() > 1.0) {
+            return false;
+        }
+        CompoundTag st = Nbt.saveWithoutId(d).getCompoundOrEmpty("block_state");
+        String naam = st.getStringOr("Name", "minecraft:air");
+        return naam.equals("minecraft:air");
     }
 
     static List<UUID> maakRad(ServerLevel sl, int i, Vec3 hub, Vec3 dir, long nu) {

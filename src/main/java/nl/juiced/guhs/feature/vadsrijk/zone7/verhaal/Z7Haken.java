@@ -447,6 +447,10 @@ public final class Z7Haken {
         if (wachtOp(p, "z7:eerste_guhrad") && !Z7Verhaal.heeft("z7_grot") && NpcHaken.bij(p, Z7VerhaalPlekken.KOPERMIJN, 6, 8)) {
             NpcApi.meld(p, "z7", "eerste_guhrad");
         }
+        // 1.12.1: the secret room was found before the quest was taken (kerker's once-only seen key): the quest melds right away
+        if (wachtOp(p, "z7:eerste_guhrad") && Spelers.data(p).gezien.contains("z7grot:eerste_guhrad")) {
+            NpcApi.meld(p, "z7", "eerste_guhrad");
+        }
         for (Map.Entry<String, String> e : BAAS_MELD.entrySet()) {
             if (wachtOp(p, e.getKey()) && !BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(e.getValue()))) {
                 String poi = e.getKey().endsWith("stoomwals") ? "z7_stoomwals" : "z7_teslatoren";

@@ -582,7 +582,7 @@ public final class PlekWereld extends SavedData {
      * 1.10.22 (version 6): incomplete non-hive groups once more (every kind sweeps its full circle, caves too, last closer together;
      * driftwood where a wood group has too few trees: the Vliegereiland, the Vuurtoreneiland, the Wortelgrot).
      */
-    public static final int VERSIE = 6;
+    public static final int VERSIE = 7;   // 1.12.1 (version 7): the Kiezelgroeve (10 -> 16 spots, new stone floor) scanned again
     static final String VERSIE_SLEUTEL = "_versie";
 
     CompoundTag save() {
@@ -639,6 +639,9 @@ public final class PlekWereld extends SavedData {
             }
             if (versie < 6 && g.soort() != NodeSoort.KORF && l.size() < g.aantal()) {
                 continue;   // 1.10.12 / 1.10.13 / 1.10.19 / 1.10.22: scanned again with the new rules (when a player comes near)
+            }
+            if (versie < 7 && id.equals("eiland_groeve")) {
+                continue;   // 1.12.1: 16 spots on its new stone/andesite/tuff floor
             }
             if (versie < 4 && BINNEN.contains(id)) {
                 continue;   // 1.10.14: the IJsgrot scanned again on its floor

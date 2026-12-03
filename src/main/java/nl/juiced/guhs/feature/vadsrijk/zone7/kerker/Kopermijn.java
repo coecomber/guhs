@@ -619,6 +619,20 @@ public final class Kopermijn implements Dungeon {
         }
     }
 
+    /** 1.12.1: an active quest has the open meld objective {@code z7:eerste_guhrad}. */
+    public static boolean wachtOpGeheim(ServerPlayer p) {
+        for (nl.juiced.guhs.feature.vadsrijk.npc.Quest q : nl.juiced.guhs.feature.vadsrijk.npc.Questlog.actieve(p)) {
+            for (int i = 0; i < q.doelen().size(); i++) {
+                nl.juiced.guhs.feature.vadsrijk.npc.Quest.Doel d = q.doelen().get(i);
+                if (d.type() == nl.juiced.guhs.feature.vadsrijk.npc.Quest.Doel.Type.MELD && d.doel().equals("z7:eerste_guhrad")
+                        && !nl.juiced.guhs.feature.vadsrijk.npc.Questlog.doelKlaar(p, q, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** The secret room: once per player. */
     static void geheim(ServerLevel sl, List<ServerPlayer> leden) {
         for (ServerPlayer p : leden) {
@@ -630,6 +644,10 @@ public final class Kopermijn implements Dungeon {
 
     public static boolean gevonden(ServerPlayer p) {
         if (!Spelers.data(p).gezien.add(GEHEIM)) {
+            // 1.12.1: found before the quest was taken: the room still melds while the quest waits for it (no title/messages again)
+            if (wachtOpGeheim(p)) {
+                Z7Toegang.meld(p, "eerste_guhrad");
+            }
             return false;
         }
         Z7Toegang.meld(p, "eerste_guhrad");

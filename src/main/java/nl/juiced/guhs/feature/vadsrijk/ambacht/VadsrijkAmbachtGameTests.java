@@ -292,7 +292,32 @@ public class VadsrijkAmbachtGameTests {
         v5.put(vuur.id(), groepTag(vuur, 1));
         v5.put(kamp.id(), groepTag(kamp, kamp.aantal()));
         PlekWereld w = PlekWereld.load(v5);
-        helper.assertTrue(PlekWereld.VERSIE == 6 && w.bekend(vuur) == null && w.bekend(kamp) != null, "version 5: incomplete dropped, complete kept");
+        helper.assertTrue(PlekWereld.VERSIE >= 6 && w.bekend(vuur) == null && w.bekend(kamp) != null, "version 5: incomplete dropped, complete kept");
+        helper.succeed();
+    }
+
+    /** 1.12.1: the Kiezelgroeve has 16 spots; a version-6 save drops only the quarry (rescanned on its new floor), nothing else. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void kiezelgroeveVersie7(GameTestHelper helper) {
+        Groep groeve = AmbachtPlekken.groep("eiland_groeve"), kamp = AmbachtPlekken.groep("z1_pluk_kamp"), vuur = AmbachtPlekken.groep("z4_hout_vuurtoren");
+        helper.assertTrue(groeve != null && groeve.anker() != null && kamp != null && kamp.anker() != null && vuur != null && vuur.anker() != null,
+                "groups with an anchor");
+        helper.assertTrue(groeve.aantal() == 16, "the Kiezelgroeve has 16 spots: " + groeve.aantal());
+        helper.assertTrue(PlekWereld.VERSIE == 7, "PlekWereld version 7: " + PlekWereld.VERSIE);
+        net.minecraft.nbt.CompoundTag v6 = new net.minecraft.nbt.CompoundTag();
+        v6.putInt(PlekWereld.VERSIE_SLEUTEL, 6);
+        v6.put(groeve.id(), groepTag(groeve, 10));   // (the old 10-spot scan)
+        v6.put(kamp.id(), groepTag(kamp, kamp.aantal()));
+        v6.put(vuur.id(), groepTag(vuur, 1));   // (incomplete, but version 6 already rescanned those: kept)
+        PlekWereld w = PlekWereld.load(v6);
+        helper.assertTrue(w.bekend(groeve) == null, "version 6: the quarry is dropped (scanned again)");
+        helper.assertTrue(w.bekend(kamp) != null && w.bekend(kamp).size() == kamp.aantal(), "version 6: a complete group is kept");
+        helper.assertTrue(w.bekend(vuur) != null && w.bekend(vuur).size() == 1, "version 6: an incomplete group is kept too (only the quarry goes)");
+        net.minecraft.nbt.CompoundTag v7 = v6.copy();
+        v7.putInt(PlekWereld.VERSIE_SLEUTEL, 7);
+        v7.put(groeve.id(), groepTag(groeve, 16));
+        PlekWereld w7 = PlekWereld.load(v7);
+        helper.assertTrue(w7.bekend(groeve) != null && w7.bekend(groeve).size() == 16, "version 7: the quarry's new scan is kept");
         helper.succeed();
     }
 

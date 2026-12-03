@@ -191,6 +191,85 @@ public class Z7KerkerGameTests {
         helper.succeed();
     }
 
+    /**
+     * 1.12.1: the Tandwielgang's spokes stay on their wheel. Their turn is a partial tag merged into the display (a bare load reset
+     * them to 0,0,0 without tags, showing air: 33k orphans on live). Also: such an orphan is recognised ({@link Hart#wees}), and a
+     * wheel whose spoke wandered off is rebuilt.
+     */
+    @GuhTest(template = "empty", batch = B + "_rad", timeoutTicks = 100)
+    public static void tandwielSpakenBlijven(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        Vec3 hub = Hart.rad(0)[0];
+        sl.getChunk(BlockPos.containing(hub));
+        sl.getChunk(BlockPos.ZERO);
+        speler(helper, hub.add(0, -3, 0), true);
+        Hart.radenWeg(sl);
+        try {
+            long nu = sl.getGameTime();
+            nu -= Math.floorMod(nu, 4L);
+            Hart.raden(sl, nu);
+            List<java.util.UUID> eerst = List.copyOf(Hart.RADEN.get(0));
+            helper.assertTrue(eerst.size() == Hart.SPAKEN + 1, "wheel 0: " + Hart.SPAKEN + " spokes + hub: " + eerst.size());
+            net.minecraft.nbt.CompoundTag tf0 = nl.juiced.guhs.storage.Nbt.saveWithoutId(sl.getEntity(eerst.get(0))).getCompoundOrEmpty("transformation");
+            for (long k = 1; k <= 12; k++) {   // (three spoke updates: nu % 4 == 0)
+                Hart.raden(sl, nu + k);
+            }
+            helper.assertTrue(eerst.equals(Hart.RADEN.get(0)), "the same spokes after the updates (no rebuild, no leak)");
+            for (Map.Entry<Integer, List<java.util.UUID>> e : Hart.RADEN.entrySet()) {
+                Vec3 h = Hart.rad(e.getKey())[0];
+                for (java.util.UUID u : e.getValue()) {
+                    helper.assertTrue(sl.getEntity(u) instanceof net.minecraft.world.entity.Display.BlockDisplay, "wheel " + e.getKey() + ": a block display");
+                    net.minecraft.world.entity.Display.BlockDisplay d = (net.minecraft.world.entity.Display.BlockDisplay) sl.getEntity(u);
+                    helper.assertTrue(d.position().distanceToSqr(h) < 1, "wheel " + e.getKey() + ": the spoke stays at its hub, is at " + d.position());
+                    helper.assertTrue(d.entityTags().contains(Hart.RAD_TAG), "wheel " + e.getKey() + ": the spoke keeps its tag");
+                    String blok = nl.juiced.guhs.storage.Nbt.saveWithoutId(d).getCompoundOrEmpty("block_state").getStringOr("Name", "minecraft:air");
+                    helper.assertTrue(!blok.equals("minecraft:air"), "wheel " + e.getKey() + ": the spoke keeps its block: " + blok);
+                    helper.assertTrue(!Hart.wees(d), "a living spoke is no orphan");
+                }
+            }
+            net.minecraft.nbt.CompoundTag tf1 = nl.juiced.guhs.storage.Nbt.saveWithoutId(sl.getEntity(eerst.get(0))).getCompoundOrEmpty("transformation");
+            helper.assertTrue(!tf0.equals(tf1), "the spoke did turn (its transformation changed)");
+            helper.assertTrue(geenSpaakBijNul(sl), "no spoke display near 0,0,0");
+            // the old bare load makes exactly the orphan that is recognised; the wheel notices its spoke left and is rebuilt
+            net.minecraft.world.entity.Display.BlockDisplay oud = (net.minecraft.world.entity.Display.BlockDisplay) sl.getEntity(eerst.get(0));
+            nl.juiced.guhs.storage.Nbt.load(oud, Hart.spaakTag(Hart.draai(Hart.rad(0)[1], 0), (float) Hart.RAD_STRAAL, 0.6f, 4));
+            helper.assertTrue(Hart.wees(oud), "the old bare load: at 0,0,0, no tags, air = an orphan (" + oud.position() + ")");
+            Hart.raden(sl, nu + 13);
+            List<java.util.UUID> nieuw = Hart.RADEN.get(0);
+            helper.assertTrue(nieuw != null && nieuw.size() == Hart.SPAKEN + 1 && nieuw.stream().noneMatch(eerst::contains), "a wheel with a wandered spoke is rebuilt");
+            for (java.util.UUID u : nieuw) {
+                helper.assertTrue(sl.getEntity(u) != null && sl.getEntity(u).position().distanceToSqr(hub) < 1, "the rebuilt spokes are at the hub");
+            }
+            helper.assertTrue(oud.isRemoved() && geenSpaakBijNul(sl), "the wandered spoke is gone");
+        } finally {
+            Hart.radenWeg(sl);
+        }
+        // Hart.wees: only a tagless air block display at 0,0,0
+        net.minecraft.world.entity.Display.BlockDisplay wees = net.minecraft.world.entity.EntityType.BLOCK_DISPLAY.create(sl, EntitySpawnReason.TRIGGERED);
+        helper.assertTrue(Hart.wees(wees), "a tagless air block display at 0,0,0 is an orphan");
+        net.minecraft.world.entity.Display.BlockDisplay steen = net.minecraft.world.entity.EntityType.BLOCK_DISPLAY.create(sl, EntitySpawnReason.TRIGGERED);
+        net.minecraft.nbt.CompoundTag st = new net.minecraft.nbt.CompoundTag();
+        net.minecraft.nbt.CompoundTag naam = new net.minecraft.nbt.CompoundTag();
+        naam.putString("Name", "minecraft:stone");
+        st.put("block_state", naam);
+        nl.juiced.guhs.storage.Nbt.load(steen, st);
+        helper.assertTrue(!Hart.wees(steen), "a block display showing a block is no orphan");
+        net.minecraft.world.entity.Display.BlockDisplay getagd = net.minecraft.world.entity.EntityType.BLOCK_DISPLAY.create(sl, EntitySpawnReason.TRIGGERED);
+        getagd.addTag(Hart.RAD_TAG);
+        helper.assertTrue(!Hart.wees(getagd), "a tagged block display is no orphan");
+        net.minecraft.world.entity.Display.BlockDisplay elders = net.minecraft.world.entity.EntityType.BLOCK_DISPLAY.create(sl, EntitySpawnReason.TRIGGERED);
+        elders.snapTo(hub.x, hub.y, hub.z, 0, 0);
+        helper.assertTrue(!Hart.wees(elders), "away from 0,0,0 no orphan");
+        helper.assertTrue(!Hart.wees(net.minecraft.world.entity.EntityType.ITEM_DISPLAY.create(sl, EntitySpawnReason.TRIGGERED)), "only block displays");
+        helper.succeed();
+    }
+
+    /** No spoke (tagged) or tagless block display within 1.5 blocks of 0,0,0. */
+    private static boolean geenSpaakBijNul(ServerLevel sl) {
+        return sl.getEntitiesOfClass(net.minecraft.world.entity.Display.BlockDisplay.class, new net.minecraft.world.phys.AABB(-1.5, -1.5, -1.5, 1.5, 1.5, 1.5),
+                d -> d.entityTags().isEmpty() || d.entityTags().contains(Hart.RAD_TAG)).isEmpty();
+    }
+
     /** 113-kerkerfix: who falls down the shaft gets the message and is put out of the cave after 10 s. */
     @GuhTest(template = "empty", batch = B + "_val", timeoutTicks = 100)
     public static void gevallenUitDeMijn(GameTestHelper helper) {

@@ -154,6 +154,54 @@ public class Z7VerhaalGameTests {
         helper.succeed();
     }
 
+    /**
+     * 1.12.1: the secret room of the very first Guhrad found BEFORE z7_s07_eerste_guhrad was taken. Its meld objective still completes:
+     * (a) back in the room (the kerker's once-only find melds again, without the title), (b) right after accepting, anywhere in zone 7
+     * (the hook sees the room in the seen keys). Without the find the hook does not count it.
+     */
+    @GuhTest(template = "empty", batch = B + "_guhrad")
+    public static void eersteGuhradAlGevonden(GameTestHelper helper) {
+        Quest q = Quests.van("z7_s07_eerste_guhrad");
+        String geheim = nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.GEHEIM;
+        helper.assertTrue(q != null && q.doelen().get(0).type() == Quest.Doel.Type.MELD && q.doelen().get(0).doel().equals("z7:eerste_guhrad"),
+                "z7_s07 starts with the meld z7:eerste_guhrad");
+        helper.assertTrue(geheim.equals("z7grot:eerste_guhrad"), "the hook's seen key is the kerker's (" + geheim + ")");
+        BlockPos gever = Npcs.van(q.gever()).plek();
+        ServerPlayer a = GuhMockPlayer.of(helper), b = GuhMockPlayer.of(helper), c = GuhMockPlayer.of(helper);
+        try {
+            for (ServerPlayer p : List.of(a, b, c)) {
+                schoon(p);
+                Spelers.data(p).gezien.remove(geheim);
+                Z7VerhaalRegistry.klaarzetten(p);
+            }
+            // (a) found first (title + messages: once), then the quest, then back in the room
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.gevonden(a), "the first find: the title");
+            helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.gevonden(a), "found again without the quest: no title again");
+            helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.wachtOpGeheim(a), "no quest waits yet");
+            Questlog.neemAan(a, q);
+            helper.assertTrue(!Questlog.doelKlaar(a, q, 0) && nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.wachtOpGeheim(a), "(a) the quest waits for the room");
+            helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.gevonden(a), "(a) back in the room: still no title");
+            helper.assertTrue(Questlog.doelKlaar(a, q, 0), "(a) back in the room: the meld objective is done");
+            helper.assertTrue(!nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.wachtOpGeheim(a), "(a) nothing waits any more");
+            // (b) found first, then the quest at Kopergraaf's: the next zone-7 check counts it, no trip back needed
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.zone7.kerker.Kopermijn.gevonden(b), "(b) the first find");
+            Questlog.neemAan(b, q);
+            helper.assertTrue(!Questlog.doelKlaar(b, q, 0), "(b) not done at accepting");
+            op(helper, b, gever);
+            helper.assertTrue(Questlog.doelKlaar(b, q, 0), "(b) right after accepting (at " + q.gever() + "): the meld objective is done");
+            // (c) never found: the same check does not count it (when the kerker's grot slice is there to meld the real find)
+            Questlog.neemAan(c, q);
+            op(helper, c, gever);
+            helper.assertTrue(!Z7Verhaal.heeft("z7_grot") || !Questlog.doelKlaar(c, q, 0), "(c) the room not found: not done");
+        } finally {
+            for (ServerPlayer p : List.of(a, b, c)) {
+                schoon(p);
+                Spelers.data(p).gezien.remove(geheim);
+            }
+        }
+        helper.succeed();
+    }
+
     /** The zone gate: openZones 6 keeps zone 7 closed (the safety net must keep running: alleOpen() is false). */
     @GuhTest(template = "empty", batch = B)
     public static void zonePoortZeven(GameTestHelper helper) {

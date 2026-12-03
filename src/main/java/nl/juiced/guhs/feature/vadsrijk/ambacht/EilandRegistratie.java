@@ -73,7 +73,7 @@ public final class EilandRegistratie {
             AmbachtPlekken.kijk(m, PLEIN);   // (they face the square, not the wall of their hut)
         }
         // the gathering groups (spots in the terrain round each POI, found the soort's default way)
-        AmbachtPlekken.groep("eiland_groeve", 1, GROEPEN.get("eiland_groeve"), NodeSoort.ERTS, 1, 10, 16, LEEG_MIN, LEEG_MAX);
+        AmbachtPlekken.groep("eiland_groeve", 1, GROEPEN.get("eiland_groeve"), NodeSoort.ERTS, 1, 16, 16, LEEG_MIN, LEEG_MAX);   // (1.12.1: 10 -> 16)
         AmbachtPlekken.groep("eiland_bosje", 1, GROEPEN.get("eiland_bosje"), NodeSoort.HOUT, 1, 10, 16, LEEG_MIN, LEEG_MAX);
         AmbachtPlekken.groep("eiland_bloemenwei", 1, GROEPEN.get("eiland_bloemenwei"), NodeSoort.KRUID, 1, 10, 14, LEEG_MIN, LEEG_MAX);
         AmbachtPlekken.korfGroep("eiland_bijenhofje", 1, GROEPEN.get("eiland_bijenhofje"), 1, HONING, 4, 12);

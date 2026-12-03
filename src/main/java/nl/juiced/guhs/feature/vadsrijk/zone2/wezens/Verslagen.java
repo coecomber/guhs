@@ -162,7 +162,7 @@ public final class Verslagen {
                 nieuw.put("transformation", t2);
                 nieuw.putInt("interpolation_duration", SMELT);
                 nieuw.putInt("start_interpolation", 0);
-                Nbt.load(s.d(), nieuw);
+                Nbt.merge(s.d(), nieuw);   // (1.12.1: merged, a bare load put the shard at 0,0,0)
             }
             if (t > 20 && t % 8 == 0) {
                 s.level().sendParticles(ParticleTypes.DRIPPING_WATER, s.d().getX(), s.d().getY() + 0.15, s.d().getZ(), 1, 0.08, 0.02, 0.08, 0);
