@@ -3,7 +3,10 @@
 - **Testrun 1** (`-Pgt=Z10WezensGameTests,Z10BazenGameTests,Z10Contract,Z8Contract,VadsrijkQuestWezens,VadsrijkHuisdieren,Bazenboek`, log `<scratchpad>/z10wezens/test1.log`): alles groen behalve 5 eigen tests
   (afloop: Persknecht rent een niet-tickende chunk uit; spawners: dieptal_zuid in het dorp, gal56_b in de kade; boorworm: niet onzichtbaar zonder arena; kristalreus/bergeshart: objecten op de echte ankers i.p.v. het midden, en de intro van 100 ticks).
 - **In deze WIP gefixt (nog niet getest):** objecten rond `zMidden()`, Boorworm onzichtbaar zolang hij wacht, dieptal_zuid verschoven, gal56 een plek, tests: chunks geforceerd, Bergeshart-test +110 ticks.
-- **Testrun 2** liep tijdens de pauze (log `<scratchpad>/z10wezens/test2.log`, uitslag onbekend; scratchpad = C:/Users/Juiced/AppData/Local/Temp/claude/9315d5c7bc494c38/e5287690-15b1-4a7d-848f-a2e858a772d4/scratchpad).
+- **Testrun 2** (log `<scratchpad>/z10wezens/test2.log`): nog 2 rood, de rest groen (ook afloop, spawners, boorworm, Z10Contract, Z8Contract):
+  `bergeshart` "phase 2" op tick 130 (vermoedelijk: 3 korsten over = schadefactor 0,35, dus 0,45 schade haalt 60 %% niet: in de test eerst alle korsten breken of meer schade) en
+  `kristalreus` "phase 3: he sits" op tick 130 (nakijken: vadsVloer/fasegrens 0,2 na 0,5 schade in fase 2, of de vals-stun; desnoods in de test in stappen slaan). Daarna opnieuw draaien.
+  (Scratchpad scratchpad = C:/Users/Juiced/AppData/Local/Temp/claude/9315d5c7bc494c38/e5287690-15b1-4a7d-848f-a2e858a772d4/scratchpad).
 - **Volgende stappen:** dezelfde testregel opnieuw draaien (`GUHS_SLOTS=2 bash .../gradle_slot.sh <wt> kaartPak runGameTestServer --offline -Pgt=<hierboven>`), rode tests fixen, committen ("z10 wezens: ..."), eindverslag.
 - **Open VERZOEKEN:** zie onderaan (Z10Ids glimwormpje->lichtpitje, ZonePools.zoneVan twee cijfers, quests SPELEN10 1.3, bazenthema's leven); de nieuwe id's moeten nog in guhs_vw_tools/Z10_IDS.md (mocht ik niet schrijven).
 
