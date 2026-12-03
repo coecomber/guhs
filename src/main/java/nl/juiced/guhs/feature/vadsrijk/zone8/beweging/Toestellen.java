@@ -104,8 +104,13 @@ public final class Toestellen {
         }
         switch (t.soort()) {
             case KABEL, GLIJBAAN -> Z8Banen.start(p, t.rit());
-            case STEIGER -> Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(null, K + "steiger", K + (BewegingData.opgelost(p, "zwaan") ? "steiger.ballet" : "steiger.vraag"))),
-                    new Praat.Optie(0, K + "steiger.rond"), new Praat.Optie(STOP, K + "blijf"));
+            case STEIGER -> {
+                if (nl.juiced.guhs.feature.vadsrijk.npc.Questlog.actief(p, "z8_zn3_premiere") && !BewegingData.opgelost(p, "zwaan")) {
+                    zeg(p, K + "steiger.lessenaar", ChatFormatting.YELLOW);   // 1.12.3 (Luc): the ring is set at the lectern, not here
+                }
+                Praat.scene(p, SLEUTEL, List.of(new Praat.Regel(null, K + "steiger", K + (BewegingData.opgelost(p, "zwaan") ? "steiger.ballet" : "steiger.vraag"))),
+                        new Praat.Optie(0, K + "steiger.rond"), new Praat.Optie(STOP, K + "blijf"));
+            }
             case KATROL -> Z8Puzzels.katrol(p, id.charAt(id.length() - 1) - '0');
             case GEWICHTEN -> Z8Puzzels.open(p, "hert");
             case LESSENAAR -> Z8Puzzels.open(p, "zwaan");

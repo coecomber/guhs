@@ -208,6 +208,18 @@ final class Achtervolging extends RaidDeel {
             }
         }
         botsen(sl, l);
+        if (t % 20 == 0) {
+            // 1.12.4 (Luc: no wheel took damage): a new raid sets the wheels up before anybody is in the pocket, so its chunks are
+            // not loaded yet and geelErbij could not find the yellow ones to mark them. Every second: the yellow ones are loose.
+            for (int i : geel) {
+                RaidDoel d = wiel(sl, i);
+                if (d != null && d.vads() > 0 && (!d.raakbaar() || d.stand() != 1)) {
+                    d.zetStand(1);
+                    d.zetRaakbaar(true);
+                    Vfx.zuil(sl, d.position(), 12, 0xFFD62A, 60);
+                }
+            }
+        }
         if (sprongT >= 0) {
             springTick(sl, l);
             return;

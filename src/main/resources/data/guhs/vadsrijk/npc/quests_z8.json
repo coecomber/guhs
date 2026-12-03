@@ -1303,7 +1303,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:z8_steiger"
+          "plek": "poi:z8_puzzel_zwaan"
         },
         {
           "soort": "gebied",
@@ -2135,7 +2135,7 @@
           "n": 3,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:z8_vaandel_hert_1"
+          "plek": "poi:z8_vaandel_hert_3"
         }
       ],
       "beloning": {

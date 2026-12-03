@@ -91,7 +91,7 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
     }
 
     /**
-     * 1.12.3: the first earlier quest ({@link Quest#na()}) this quest still waits for, followed down to the one that comes first (a
+     * 1.12.3: the first earlier side, mount or craft quest ({@link Quest#na()}) this quest still waits for, followed down to the one that comes first (a
      * chain of side quests); null = it waits for nothing. Gates like "@rijdier" are no quests and are skipped.
      */
     @Nullable
@@ -101,7 +101,7 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
             Quest volgende = null;
             for (String na : q.na()) {
                 Quest x = na.startsWith("@") ? null : Quests.van(na);
-                if (x != null && !Questlog.klaar(p, na)) {
+                if (x != null && !x.hoofd() && !Questlog.klaar(p, na)) {   // (main quests: the main line's own order already shows them)
                     volgende = x;
                     break;
                 }

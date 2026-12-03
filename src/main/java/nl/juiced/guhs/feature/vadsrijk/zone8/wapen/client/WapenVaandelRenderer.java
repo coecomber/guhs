@@ -113,6 +113,10 @@ public class WapenVaandelRenderer implements BlockEntityRenderer<WapenVaandelBlo
             }
         });
         WapenCache.Beeld w = s.beeld;
+        if (w == null && s.soort == Soort.ZAAL) {   // 1.12.4 (Luc): an empty hall banner is a blank cloth, so you see what to click
+            float t = s.tijd;
+            c.submitCustomGeometry(pose, RenderTypes.entityCutout(TEX), (p, vc) -> doek(vc, p, b, top, h, z, t, 0f, 1f, 0, 1, 0xFFEDE6D6, licht, 0, DOEK));
+        }
         if (w != null) {
             float t = s.tijd;
             c.submitCustomGeometry(pose, RenderTypes.entityCutout(TEX), (p, vc) -> {

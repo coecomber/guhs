@@ -67,7 +67,7 @@ final class Z8Vondsten {
             Map<String, BlockPos> m = new LinkedHashMap<>();
             int geteld = Spelers.data(p).extra(Z8Wapens.DATA).getIntOr("geteld", 0);
             for (int i = 0; i < Z8Wapens.ORDES.size(); i++) {
-                BlockPos b = Z8VerhaalPlekken.poi("z8_vaandel_" + Z8Wapens.ORDES.get(i) + "_1");
+                BlockPos b = Z8VerhaalPlekken.poi("z8_vaandel_" + Z8Wapens.ORDES.get(i) + "_3");   // 1.12.4 (Luc): the hall (3-4), not the gate (1-2)
                 if ((geteld & 1 << i) == 0 && b != null) {
                     m.put(Z8Wapens.ORDES.get(i), b);
                 }

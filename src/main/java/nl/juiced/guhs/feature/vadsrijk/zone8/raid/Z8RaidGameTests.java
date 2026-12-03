@@ -420,6 +420,11 @@ public class Z8RaidGameTests {
                 double v0 = vast.vads();
                 vast.krijgSchade(1e9, p);
                 helper.assertTrue(vast.vads() == v0 && los.stand() == 1 && los.raakbaar() && j.af() == 0, "only the yellow wheel can be hit");
+                // 1.12.4 (Luc): set up while its chunk was not loaded = never marked yellow; the chase marks it within a second
+                los.zetRaakbaar(false);
+                los.zetStand(0);
+                tikken(sl, j, 21);
+                helper.assertTrue(los.raakbaar() && los.stand() == 1 && j.geel().contains(geel), "the yellow wheel is loose again after a second");
                 for (int k = 0; k < 4; k++) {
                     int w = j.geel().iterator().next();
                     j.wiel(sl, w).krijgSchade(1e9, p);
