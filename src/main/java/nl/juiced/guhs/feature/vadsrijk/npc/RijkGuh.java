@@ -105,6 +105,21 @@ public class RijkGuh extends GuhEntity {
         return volgt;
     }
 
+    /**
+     * 1.12.1 (the Blub-koortje): vanilla glowing (outline) for this ONE player only, the same trick as VadsrijkMob.gloeiVoor: a private
+     * copy of the entity flags with the glow bit. A flag change of the NPC itself resets it on that client: the caller sends it again.
+     */
+    public void gloeiVoor(ServerPlayer p, boolean aan) {
+        if (p.connection == null) {
+            return;
+        }
+        byte b = entityData.get(DATA_SHARED_FLAGS_ID);
+        b = (byte) (aan ? b | (1 << FLAG_GLOWING) : b & ~(1 << FLAG_GLOWING));
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(getId(),
+                java.util.List.<net.minecraft.network.syncher.SynchedEntityData.DataValue<?>>of(
+                        net.minecraft.network.syncher.SynchedEntityData.DataValue.create(DATA_SHARED_FLAGS_ID, b))));
+    }
+
     /** 1.10.1: is this a personal escort copy ({@link Escortes}) instead of the NPC at its post? */
     public boolean isKopie() {
         return kopie;

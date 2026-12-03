@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.indeling.Barrieres;
 import nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel;
 import nl.juiced.guhs.feature.vadsrijk.kern.Flauwvallen;
@@ -172,6 +173,9 @@ public class PpLevenGameTests {
         PpHaken.MOMENTEN.forEach(id -> keys.add(PpHaken.Z + "moment." + id.substring(3)));
         for (int s = 0; s <= 3; s++) {
             keys.add(PpKoortje.K + "einde." + s);
+        }
+        for (int r = 1; r <= 3; r++) {
+            keys.add(PpKoortje.K + "uitleg." + r);
         }
         keys.addAll(List.of("vadsrijk.npc.plek.poi.pp_ingang", "vadsrijk.kern.gebied.piep_paradijs", "gui.guhs.titels.naam." + PpBoek.TITEL,
                 "gui.guhs.titels.hint." + PpBoek.TITEL, "vadsrijk.voltooiing.zone." + PpBoek.ID));
@@ -524,20 +528,54 @@ public class PpLevenGameTests {
         return KampvuurReizen.lijst(p).stream().filter(v -> v.zone() == KampvuurReizen.PARADIJS).toList();
     }
 
-    /** The choir: played well it counts once for the book, played badly it does not; a wrong Blub is a miss, not a stop. */
+    /**
+     * The choir: played well it counts once for the book, played badly it does not; a wrong Blub is a miss, not a stop. 1.12.1: it only
+     * starts once you stand on the conductor's spot (the choir waits, then gives up), from there every Blub is in reach (a longer arm
+     * while you play, back to normal afterwards), and the Blub that glows is exactly the one you may tap now.
+     */
     @GuhTest(template = "empty", batch = B)
     public static void koortje(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
         ServerLevel sl = helper.getLevel();
         List<RijkGuh> koor = PpNpcs.KOOR.stream().map(id -> npc(sl, id)).toList();
+        Vec3 plek = PpKoortje.dirigeerplek();
+        double arm = p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
         try {
             helper.assertTrue(!PpKoortje.klik(p, koor.get(0)), "no game: a click is just a chat");
-            // nobody clicks: not done
+            // from anywhere in the lilac ring every choir Blub is in reach with the longer arm (the root cause: Do and Sol are 8 apart)
+            for (String id : PpNpcs.KOOR) {
+                Vec3 b = Vec3.atBottomCenterOf(PpLevenPlekken.NPC.get(id));
+                double ver = Math.hypot(b.x - plek.x, b.z - plek.z) + PpKoortje.OP_PLEK - 0.38;   // (half a Blub: 0.9 x 0.85 / 2)
+                helper.assertTrue(ver + 0.3 < arm + PpKoortje.EXTRA_REIK, id + " out of reach from the conductor's spot: " + ver);
+            }
+            // not on the spot yet: the choir waits (no beat, no glow), a click is still part of the game; the arm is longer already
+            p.setPos(plek.x + 6, plek.y, plek.z);
             PpKoortje.begin(p);
-            for (int t = 0; t < 1000 && PpKoortje.bezig(p); t++) {
+            helper.assertTrue(p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) == arm + PpKoortje.EXTRA_REIK, "longer arm while playing");
+            for (int t = 0; t < 200; t++) {
+                PpKoortje.stapVoorTest(p, sl);
+                helper.assertTrue(PpKoortje.nuNoot(p) < 0 && PpKoortje.gloeitVoorTest(p) < 0, "no beat before you stand on the spot");
+            }
+            helper.assertTrue(PpKoortje.bezig(p) && !PpKoortje.opPlekVoorTest(p) && PpKoortje.klik(p, koor.get(0)), "the choir waits");
+            for (int t = 0; t < PpKoortje.WACHT_MAX && PpKoortje.bezig(p); t++) {
                 PpKoortje.stapVoorTest(p, sl);
             }
+            helper.assertTrue(!PpKoortje.bezig(p) && p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) == arm, "it gives up, the arm is normal again");
+            // on the spot; nobody clicks: not done, and every beat its own Blub glows
+            p.setPos(plek.x + 0.4, plek.y, plek.z - 0.3);
+            PpKoortje.begin(p);
+            int beats = 0;
+            for (int t = 0; t < 1000 && PpKoortje.bezig(p); t++) {
+                PpKoortje.stapVoorTest(p, sl);
+                int noot = PpKoortje.nuNoot(p);
+                if (noot >= 0) {
+                    helper.assertTrue(PpKoortje.gloeitVoorTest(p) == noot, "on the beat its Blub glows: " + noot + " vs " + PpKoortje.gloeitVoorTest(p));
+                    beats++;
+                }
+            }
+            helper.assertTrue(beats == PpKoortje.MAAT, "all beats came by: " + beats);
             helper.assertTrue(!PpKoortje.bezig(p) && !PpHaken.meldGedaan(p, "koortje_klaar"), "silence does not count");
+            helper.assertTrue(p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) == arm, "the arm is normal after the song");
             // every beat right: 32 points, done, and a quest that waits counts
             Quest q = Quests.van("pp_koortje");
             Questlog.neemAan(p, q);
@@ -549,6 +587,7 @@ public class PpLevenGameTests {
                     int noot = PpKoortje.nuNoot(p);
                     if (noot >= 0) {
                         QuestMotor.klik(p, koor.get(noot));   // (through the real click)
+                        helper.assertTrue(PpKoortje.gloeitVoorTest(p) < 0, "tapped: it stops glowing");
                         raak++;
                     }
                 }
@@ -557,7 +596,8 @@ public class PpLevenGameTests {
             }
             helper.assertTrue(PpKoortje.sterren(PpKoortje.MAX) == 3 && PpKoortje.sterren(PpKoortje.GENOEG) == 1 && PpKoortje.sterren(PpKoortje.GENOEG - 1) == 0, "stars");
             PpKoortje.begin(p);
-            PpKoortje.vergeet(p.getUUID());
+            PpHaken.wis(p);
+            helper.assertTrue(!PpKoortje.bezig(p) && p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) == arm, "a reset stops it, arm and all");
         } finally {
             schoon(p);
         }

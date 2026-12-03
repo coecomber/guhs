@@ -539,6 +539,7 @@ public final class PpHaken {
         }
         PpLevenPlekken.VONDST.keySet().forEach(d::remove);
         stopRust(p);
+        PpKoortje.stop(p);   // (its longer arm too)
         vergeet(p.getUUID());
     }
 }
