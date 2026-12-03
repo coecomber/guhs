@@ -144,6 +144,21 @@ public final class EconomieClient {
      * zone7.rijdieren.client fills it.
      */
     public static final java.util.Map<RijdierSoort, Identifier> GLOED = new java.util.concurrent.ConcurrentHashMap<>();
+    /**
+     * zone10-rijden: the glowmask of a coat with its OWN model ({@code rijdier.Uiterlijk.eigenModel}: another UV layout), by "soort:vacht";
+     * such a coat without an entry here does not glow (the species' mask would not fit).
+     */
+    public static final java.util.Map<String, Identifier> GLOED_VACHT = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** zone10-rijden: the glowmask for this look of this species, or null. */
+    @Nullable
+    public static Identifier gloed(RijdierSoort soort, String look) {
+        String vacht = nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.delen(look)[0];
+        if (nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.heeftEigenModel(soort, vacht)) {
+            return GLOED_VACHT.get(soort.id() + ":" + vacht);
+        }
+        return GLOED.get(soort);
+    }
     private static final DataTicket<String> LOOK = DataTicket.create("guhs_vr_rijdier_look", String.class);
 
     /**
@@ -186,7 +201,7 @@ public final class EconomieClient {
                 @Nullable
                 @Override
                 protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(LivingEntityRenderState state) {
-                    Identifier g = GLOED.get(soort);   // Z7-rijdieren: the glowing parts (eyes, boiler windows, puffs)
+                    Identifier g = gloed(soort, state.getOrDefaultGeckolibData(LOOK, ""));   // Z7-rijdieren: the glowing parts (zone10-rijden: per own-model coat)
                     return g == null || state.getOrDefaultGeckolibData(DONKER, false) ? null : nl.juiced.guhs.client.GuhRenderTypes.eyes(g);
                 }
             });

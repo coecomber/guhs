@@ -84,6 +84,18 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     private int opwind, stilTicks;
     private double grondY = Double.NaN;
     private boolean klimt;
+    /**
+     * zone10-rijden: where a rail mount drives along the track now (unit, horizontal; null = not on a rail: you steer), and whether this mount
+     * is only lent ({@link #zetLeen}: the free verzetslorrie, Knarretje before he is yours): no riding xp, gone when you get off.
+     */
+    @Nullable
+    private Vec3 spoor;
+    private boolean geleend;
+    /**
+     * zone10-rijden: places where no mount may climb (KLIMT: the Glimrups, the Tandwielspin), e.g. around the raid entrance of De Grote Pers.
+     * Common code (the riding client moves the mount, so both sides ask); zone10.rijdieren fills it.
+     */
+    public static final java.util.List<java.util.function.Predicate<RijdierEntity>> KLIM_VERBOD = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     public static AttributeSupplier.Builder attributen() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.STEP_HEIGHT, RijdierSoort.STAP)
@@ -195,6 +207,23 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         zetLevel(level);
     }
 
+    /** zone10-rijden: lend this mount to a player (level 1, no riding xp; it hops away when he gets off, like a called one). */
+    public void zetLeen(UUID id) {
+        zetEigenaar(id, 1);
+        geleend = true;
+    }
+
+    /** zone10-rijden: only lent ({@link #zetLeen}). */
+    public boolean geleend() {
+        return geleend;
+    }
+
+    /** zone10-rijden: the direction it drives along a rail now, null = not on a rail (tests, sounds). */
+    @Nullable
+    public Vec3 spoor() {
+        return spoor;
+    }
+
     @Nullable
     public UUID eigenaar() {
         return eigenaar;
@@ -231,13 +260,31 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void tickRidden(Player player, Vec3 travelVector) {
         super.tickRidden(player, travelVector);
-        float yaw = getYRot() + Mth.wrapDegrees(player.getYRot() - getYRot()) * 0.5f;
+        float yaw = spoor != null ? getYRot() + Mth.wrapDegrees(nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Spoor.yaw(spoor) - getYRot()) * 0.6f   // zone10-rijden
+                : getYRot() + Mth.wrapDegrees(player.getYRot() - getYRot()) * 0.5f;
         setRot(yaw, 0);
         this.yRotO = this.yBodyRot = this.yHeadRot = yaw;
     }
 
+    /**
+     * zone10-rijden: on a rail the Mijnlorre drives itself along the track (no steering: W or nothing = go, S = the brake lever); look back
+     * and press W to turn round; a jump takes it off the rail (A/D push it sideways then). Off the rails you steer as on any mount.
+     */
+    private Vec3 spoorInput(Player player) {
+        Vec3 rijRichting = spoor != null ? spoor : nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Spoor.start(getYRot());
+        if (player.zza > 0 && spoor != null && Vec3.directionFromRotation(0, player.getYRot()).dot(spoor) < -0.5) {
+            rijRichting = spoor.reverse();   // look back + W: the other way along the track
+        }
+        Vec3 nieuw = onGround() && !player.isJumping() ? nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Spoor.volg(level(), position(), rijRichting) : null;
+        spoor = nieuw;
+        return nieuw;
+    }
+
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        if (soort().heeft(RijdierSoort.Eigenschap.SPOOR) && spoorInput(player) != null) {
+            return new Vec3(0, 0, player.zza < 0 ? 0 : 1);   // zone10-rijden: along the rail by itself; S = brake
+        }
         float vooruit = player.zza <= 0 ? player.zza * 0.35f : player.zza;
         if (soort().heeft(RijdierSoort.Eigenschap.BERGAF)) {   // z8: S = the brake; downhill it rolls by itself
             vooruit = player.zza < 0 ? (rol > 1.15 ? 0.5f : -0.5f) : Math.max(player.zza, rol > 1.25 ? 0.85f : 0);
@@ -251,8 +298,8 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         if (soort().heeft(RijdierSoort.Eigenschap.ZANDLOPER) && opZand()) {
             v *= 1.3;   // U-Z6WEZENS: the Bultguh on sand
         }
-        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER)) {
-            v *= opWeg() ? RijdierSoort.WEG_BONUS : RijdierSoort.OFFROAD;   // round 3: the Vadsfiets flies on roads, crawls off them
+        if (soort().heeft(RijdierSoort.Eigenschap.WEGRIJDER)) {   // round 3: the Vadsfiets flies on roads, crawls off them
+            v *= soort().wegFactor(opWeg() || spoor != null || soort().heeft(RijdierSoort.Eigenschap.SPOOR) && opRail());   // (zone10-rijden: rails too)
         }
         if (soort().heeft(RijdierSoort.Eigenschap.OPWIND)) {
             v *= RijdierSoort.opwind(opwind);   // Z7-rijdieren: the Stoompony winds up while you keep riding
@@ -270,6 +317,11 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         }
         // (standing ON a slab/stair: the "below" pos is the block under it; the one at the feet counts too)
         return RijdierSoort.isWeg(level().getBlockState(blockPosition()));
+    }
+
+    /** zone10-rijden: on a rail (any vanilla or modded rail at its feet or just under them)? */
+    public boolean opRail() {
+        return nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Spoor.opRail(level(), position());
     }
 
     /** Z7-rijdieren: the Stoompony's wind-up ticks (tests, HUD). */
@@ -290,6 +342,11 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         }
         if (!Double.isNaN(grondY) && getY() - grondY > RijdierSoort.KLIM_MAX) {
             return false;
+        }
+        for (java.util.function.Predicate<RijdierEntity> v : KLIM_VERBOD) {   // zone10-rijden: e.g. not up the walls of De Grote Pers
+            if (v.test(this)) {
+                return false;
+            }
         }
         // only real, visible walls: never a barrier or another invisible wall (zone gates, push-back walls)
         Vec3 kijk = Vec3.directionFromRotation(0, getYRot());
@@ -601,7 +658,7 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
                 return;
             }
             double dx = getX() - xo, dz = getZ() - zo;
-            afstand += Math.min(2, Math.sqrt(dx * dx + dz * dz));
+            afstand += geleend ? 0 : Math.min(2, Math.sqrt(dx * dx + dz * dz));   // (zone10-rijden: a lent mount gives no riding xp)
             if (tickCount % 20 == 0 && afstand >= 1) {
                 long blokken = (long) afstand;
                 afstand -= blokken;
