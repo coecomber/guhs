@@ -152,6 +152,7 @@ def teksten():
     for k, v in T.MELD.items():
         t[Z + k] = v
     t.update(T.BAAN)
+    t.update(T.BAAN_HINT)
     for id, (titel, tekst) in T.GIDS.items():
         t[P + f"gids.{id}.titel"], t[P + f"gids.{id}.tekst"] = titel, tekst
     for id, (titel, tekst) in T.TIPS.items():
@@ -271,7 +272,7 @@ def _mijn(k):
     """The lang keys this generator owns (a standalone run drops the ones it no longer writes)."""
     if k.startswith(Z) or k.startswith("item.guhs.vr_zone10_npc_"):
         return True
-    if (k.startswith("vadsrijk.vondst.") or k.startswith("vadsrijk.z8beweging.")) and "zone10" in k:
+    if k in T.BAAN_HINT or (k.startswith("vadsrijk.vondst.") or k.startswith("vadsrijk.z8beweging.")) and "zone10" in k:
         return True
     m = re.search(r"\.(zone10_[a-z0-9_]+?)(?:\.|$)", k) if k.startswith(P) else None
     return m is not None and m[1] in _EIGEN and not k.startswith(P + "reis")

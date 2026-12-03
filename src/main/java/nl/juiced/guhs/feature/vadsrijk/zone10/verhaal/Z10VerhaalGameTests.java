@@ -334,7 +334,12 @@ public class Z10VerhaalGameTests {
                 }
                 Questlog.kijkLive(p);
             }
-            case BAAS -> op(helper, p, Z10VerhaalPlekken.poi(d.plek().substring(d.plek().indexOf(':') + 1)));
+            case BAAS -> {   // (no bazen slice: the stand-in at the arena; with it, the real boss counts by kern's own hook)
+                op(helper, p, Z10VerhaalPlekken.poi(d.plek().substring(d.plek().indexOf(':') + 1)));
+                if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.Identifier.parse(d.doel()))) {
+                    Questlog.tel(p, d.type(), y -> y == d, d.n());
+                }
+            }
             default -> Questlog.tel(p, d.type(), y -> y == d, d.n());   // (cheering up: kern's own hook)
         }
     }

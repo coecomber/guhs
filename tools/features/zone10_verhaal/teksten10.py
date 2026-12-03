@@ -586,5 +586,9 @@ TITELS = {
 }
 
 # the smuggler boat on zone 8's tracks (Banen; its messages are read under the beweging prefix: VERZOEK in NOTITIES_Z10_VERHAAL)
+# the book's mount rows (ZoneBoeken.rijdieren reads vadsrijk.voltooiing.hint.rijdier.<id>)
+BAAN_HINT = {"vadsrijk.voltooiing.hint.rijdier.mijnlorre": "Quest 'Een lorrie met een eigen wil' bij Lorriemeester Remmeloos (Dieptal), na 'Remmen is voor later'",
+             "vadsrijk.voltooiing.hint.rijdier.rotsbok": "Quest 'De bok die naar boven wil' bij Geitenhoeder Steil (buiten De Grenspoort)",
+             "vadsrijk.voltooiing.hint.rijdier.glimrups": "Quest 'Een rups die plafonds loopt' bij Hartwachtster Zoemtoon (De Kristalkathedraal)"}
 BAAN = {"vadsrijk.z8beweging.baan.start.zone10_boot_heen": "De smokkelboot glijdt het rooster door. Licht uit. Hoofd omlaag.",
         "vadsrijk.z8beweging.baan.start.zone10_boot_terug": "De smokkelboot draait in de stroom en glijdt terug, de berg in."}
