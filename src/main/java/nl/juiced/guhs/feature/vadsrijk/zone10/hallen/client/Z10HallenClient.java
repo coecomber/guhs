@@ -8,5 +8,6 @@ public final class Z10HallenClient {
     }
 
     public static void init(IEventBus modBus) {
+        Z10Hal4Client.init();   // z10-hal4: the heel door drawn shut per viewer
     }
 }
