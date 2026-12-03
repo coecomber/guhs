@@ -352,7 +352,7 @@ public class Kristalreus extends Z10Baas {
         }
         ruim(Z10BazenRegistry.ZINGKRISTAL.get());
         for (int i = 0; i < 3; i++) {
-            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(Z10BazenPlekken.REUZENBED, 60 + 120 * i, Math.min(9, zStraal() - 4)));
+            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(net.minecraft.core.BlockPos.containing(zMidden()), 60 + 120 * i, Math.min(9, zStraal() - 4)));
             zetDoel(sl, Z10BazenRegistry.ZINGKRISTAL.get(), i, 0, v);
         }
     }

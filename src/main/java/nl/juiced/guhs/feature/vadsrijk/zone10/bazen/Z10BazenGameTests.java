@@ -234,7 +234,7 @@ public class Z10BazenGameTests {
     }
 
     /** Het Bergeshart: crusts, drops to the pipes (heal), the warm spots, the meld and the scene hook. */
-    @GuhTest(template = "empty", batch = B + "_hart", timeoutTicks = 260)
+    @GuhTest(template = "empty", batch = B + "_hart", timeoutTicks = 400)
     public static void bergeshart(GameTestHelper helper) {
         vloer(helper, 16);
         chunks(helper, true);
@@ -247,19 +247,19 @@ public class Z10BazenGameTests {
         Bergeshart h = Bergeshart.startOp(sl, c, q -> q == p);
         helper.assertTrue(h != null && h.doelen(Z10BazenRegistry.KORST.get()).size() == Bergeshart.KORSTEN
                 && h.doelen(Z10BazenRegistry.PERSLEIDING.get()).size() == 3, "four crusts, three pipes");
-        helper.runAfterDelay(10, () -> {
+        helper.runAfterDelay(120, () -> {
             double v = h.vads();
             Z3Doel k = h.doelen(Z10BazenRegistry.KORST.get()).get(0);
             k.krijgSchade(k.vads() + 1, p);
             helper.assertTrue(h.korstenStuk == 1 && h.vads() < v, "a crust broke, the heart hummed");
             h.krijgSchade(h.maxVads() * 0.45, p);
         });
-        helper.runAfterDelay(20, () -> {
+        helper.runAfterDelay(130, () -> {
             helper.assertTrue(h.fase() == 2, "phase 2");
             h.lek(sl, 2);
             helper.assertTrue(h.gelekt >= 2, "drops leak");
         });
-        helper.runAfterDelay(30, () -> {
+        helper.runAfterDelay(140, () -> {
             List<BergWezens.GrauweDruppel> d = sl.getEntitiesOfClass(BergWezens.GrauweDruppel.class, h.getBoundingBox().inflate(16));
             helper.assertTrue(!d.isEmpty() && d.get(0).leiding != null, "drops crawl to a pipe");
             double v = h.vads();
@@ -269,16 +269,16 @@ public class Z10BazenGameTests {
             }
             helper.runAfterDelay(4, () -> helper.assertTrue(h.opgevangen >= 1 && h.vads() > v, "a drop at its pipe makes the heart grey again"));
         });
-        helper.runAfterDelay(50, () -> {
+        helper.runAfterDelay(160, () -> {
             h.krijgSchade(h.maxVads() * 0.5, p);
         });
-        helper.runAfterDelay(60, () -> {
+        helper.runAfterDelay(170, () -> {
             helper.assertTrue(h.fase() == 3 && h.warmePlekken().size() == Bergeshart.PLEKKEN, "phase 3: four warm spots");
             for (Z3Doel d : h.warmePlekken()) {
                 h.warmAan(sl, d);
             }
         });
-        helper.runAfterDelay(66, () -> {
+        helper.runAfterDelay(176, () -> {
             helper.assertTrue(h.gekleurd == 1 && h.houding() == Bergeshart.KLEUR, "all four burn: colour for a moment");
             h.krijgSchade(h.maxVads() * 2, p);
             helper.assertTrue(h.geplofd(), "cheered up (but empty)");

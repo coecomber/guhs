@@ -202,9 +202,14 @@ public class GroteBoorworm extends Z10Baas {
     private void balken(ServerLevel sl) {
         ruim(Z10BazenRegistry.STEUNBALK.get());
         for (int i = 0; i < 3; i++) {
-            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(Z10BazenPlekken.PUT, 30 + 120 * i, Math.min(11, zStraal() - 4)));
+            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(midden(), 30 + 120 * i, Math.min(11, zStraal() - 4)));
             zetDoel(sl, Z10BazenRegistry.STEUNBALK.get(), i, 0, v);
         }
+    }
+
+    /** The middle of the fight (the arena's centre = the anchor of De Put). */
+    private BlockPos midden() {
+        return BlockPos.containing(zMidden());
     }
 
     public List<Vec3> balkPlekken() {
@@ -367,7 +372,7 @@ public class GroteBoorworm extends Z10Baas {
             praat("boorworm.heet");
             ruim(Z10BazenRegistry.KANDIJKIST.get());
             for (int i = 0; i < 2; i++) {
-                Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(Z10BazenPlekken.PUT, 90 + 180 * i, Math.max(6, zStraal() - 3)));
+                Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(midden(), 90 + 180 * i, Math.max(6, zStraal() - 3)));
                 zetDoel(sl, Z10BazenRegistry.KANDIJKIST.get(), i, 0, v);
             }
             zetDoel(sl, Z10BazenRegistry.UITLAAT.get(), 0, 0, plek(0, 2.6, -4.5));
@@ -515,6 +520,9 @@ public class GroteBoorworm extends Z10Baas {
             return;
         }
         if (!wakker()) {
+            if (!isInvisible()) {
+                zet(WACHT);
+            }
             if (tickCount % 30 == 0) {
                 Z10Vfx.stof(sl, position(), 2, 4);
             }

@@ -228,7 +228,7 @@ public class Bergeshart extends Z10Baas {
             zetDoel(sl, Z10BazenRegistry.KORST.get(), i, maxVads() * 0.05, korstPlek(i));
         }
         for (int i = 0; i < 3; i++) {
-            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(Z10BazenPlekken.HARTPLATFORM, 120 * i + 30, Math.min(11, zStraal() - 2)));
+            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(net.minecraft.core.BlockPos.containing(zMidden()), 120 * i + 30, Math.min(11, zStraal() - 2)));
             zetDoel(sl, Z10BazenRegistry.PERSLEIDING.get(), i, 0, v);
         }
     }
@@ -327,7 +327,7 @@ public class Bergeshart extends Z10Baas {
         }
         var soorten = List.of(Z10BazenRegistry.WARM_LANTAARN, Z10BazenRegistry.WARM_SOEP, Z10BazenRegistry.WARM_SJAAL, Z10BazenRegistry.WARM_GLIMVIS);
         for (int i = 0; i < PLEKKEN; i++) {
-            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(Z10BazenPlekken.HARTPLATFORM, 90 * i, Math.min(7, zStraal() - 4)));
+            Vec3 v = Z10BazenPlekken.opVloer(sl, Z10BazenPlekken.rond(net.minecraft.core.BlockPos.containing(zMidden()), 90 * i, Math.min(7, zStraal() - 4)));
             Z3Doel d = zetDoel(sl, soorten.get(i).get(), i, 0, v);
             if (d != null) {
                 d.zetStand(0);

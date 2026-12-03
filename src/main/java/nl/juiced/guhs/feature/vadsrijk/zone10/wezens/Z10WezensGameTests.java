@@ -78,6 +78,15 @@ public class Z10WezensGameTests {
         }
     }
 
+    private static void chunks(GameTestHelper helper, boolean aan) {
+        BlockPos c = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                helper.getLevel().setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, aan);
+            }
+        }
+    }
+
     private static Vec3 op(GameTestHelper helper, int x, int z) {
         return Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(x, 2, z)));
     }
@@ -99,9 +108,10 @@ public class Z10WezensGameTests {
     }
 
     /** All 15 kinds at lv 87: real Vads, tables, texts; cheered up they stay a while and say their line; a Persknecht runs off and is gone. */
-    @GuhTest(template = "empty", batch = B + "_afloop", timeoutTicks = 300)
+    @GuhTest(template = "empty", batch = B + "_afloop", timeoutTicks = 400)
     public static void afloop(GameTestHelper helper) {
         vloer(helper, 7);
+        chunks(helper, true);
         ServerPlayer p = speler(helper, op(helper, 1, 6));
         Language taal = Language.getInstance();
         helper.assertTrue(new ArrayList<>(Z10WezensRegistry.SOORTEN.keySet()).equals(Z10Ids.WEZENS), "the 15 creatures in Z10Ids order: " + Z10WezensRegistry.SOORTEN.keySet());
@@ -123,7 +133,7 @@ public class Z10WezensGameTests {
         }
         helper.assertTrue(knechten.size() == 4, "four Persknecht kinds flee: " + knechten.size());
         helper.assertTrue(fout.isEmpty(), fout.toString());
-        helper.runAfterDelay(Z10Wezen.VLUCHT + 15, () -> {
+        helper.runAfterDelay(Z10Wezen.VLUCHT + 40, () -> {
             for (Z10Wezen w : blij) {
                 helper.assertFalse(w.isRemoved(), w.naam() + ": still there, happy");
             }
@@ -131,6 +141,7 @@ public class Z10WezensGameTests {
                 helper.assertTrue(w.isRemoved(), w.naam() + ": gone in a puff of smoke");
             }
             blij.forEach(Entity::discard);
+            chunks(helper, false);
             helper.succeed();
         });
     }

@@ -141,7 +141,7 @@ public final class Z10WezensPlekken {
             r("dieptal_west", a, ovaal(a, -0.75, 0, hoogte("zone10_schacht13", a)), 10, "boorkever", 3);
             r("dieptal_oost", a, ovaal(a, 0.75, 0, hoogte("zone10_smidse", a)), 10, "boorkever", 3, "persknecht", 2);
             r("dieptal_noord", a, ovaal(a, 0, 0.75, hoogte("zone10_lorrietoren", a)), 10, "rotsrol", 3, "persknecht", 2);
-            r("dieptal_zuid", a, ovaal(a, 0, -0.75, hoogte("zone10_mijnbel", a)), 10, "rotsrol", 3);
+            r("dieptal_zuid", a, ovaal(a, -0.35, -0.75, hoogte("zone10_mijnbel", a)), 10, "rotsrol", 3);
         }
         if ((a = g("zone10_gal_35")) != null) {
             int y = hoogte("zone10_gal_35", a);
@@ -165,8 +165,7 @@ public final class Z10WezensPlekken {
         }
         if ((a = g("zone10_gal_56")) != null) {
             int y = hoogte("zone10_gal_56", a);
-            r("gal56_a", a, strook(a, 0.15, y), 8, "lavasalamander", 2);
-            r("gal56_b", a, strook(a, 0.9, y), 8, "persknecht", 2);
+            r("gal56_a", a, strook(a, 0.12, y), 8, "lavasalamander", 2, "persknecht", 2);   // (the rest of the strip is De Laatste Vuur and the kade)
         }
         if ((a = g("zone10_pers_buiten")) != null) {
             int y = hoogte("zone10_pers", a);
