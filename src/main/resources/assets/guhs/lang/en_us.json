@@ -59217,5 +59217,8 @@
   "vadsrijk.kern.gebied.zone10_grenspoort": "De Grenspoort",
   "vadsrijk.kern.gebied.zone10_poort": "De poort",
   "vadsrijk.kern.gebied.zone10_flank_oost": "De oostflank",
-  "vadsrijk.kern.gebied.zone10_berg": "De Holle Berg"
+  "vadsrijk.kern.gebied.zone10_berg": "De Holle Berg",
+  "block.guhs.vr_zone10_hal6_lavabloem": "Lavabloem",
+  "item.guhs.vr_zone10_hal6_lavabloem": "Lavabloem",
+  "vadsrijk.zone10hallen.lavabloem.uitleg": "Groeit alleen waar het warm is. Brandt niet. Niet aankomen (zegt de Duim)."
 }
