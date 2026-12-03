@@ -60,7 +60,8 @@ python tools/vadsrijk/zone10/bereik10.py               # the land's walk check (
   both sides (24); no floating parts. Unreached covered floors are roofs, pillar flare ledges and the top terrace 96 (no route).
 - `hal_1_diff.py`: 18 tiles changed, **0 cells outside the slice's columns**. `bereik10.py`: main route plaza -> halls 1,2,3,5,6,7 -> Grenspoort
   -> land I all REACHED; hall 4 only via Schacht 13; no way out of the halls.
-- Gametests: see the verslag (`guhs_vw_tools/z10hal1/gametest*.log`): `-Pgt=Z10Hal1,Z10Contract`.
+- Gametests `compileJava kaartPak runGameTestServer -Pgt=Z10Hal1,Z10Contract`: **All 8 required tests passed** (log
+  `guhs_vw_tools/z10hal1/gametest1.log`; two runs wrote into it, the second one lost the gradle lock: the line that counts is the GameTestServer one).
 
 ## Anchors (PL/hal1.json, 42)
 World anchors: zone10_voet, _kampvuur_voet, _imkerplek, _deurmat, _verzetsmuur, _onderdak (hub), _kampvuur_onderdak, _soepkeuken, _herberg,
