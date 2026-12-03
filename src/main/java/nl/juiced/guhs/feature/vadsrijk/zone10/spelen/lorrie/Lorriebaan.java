@@ -177,10 +177,10 @@ public final class Lorriebaan {
                 veilig = veilig <= 0 ? 1600 : veilig;
                 kort = kort <= 0 ? veilig * 9 / 10 : kort;
             }
-            int drie = (int) Math.round(kort * 1.06), twee = (int) Math.round(veilig * 1.05), een = (int) Math.round(veilig * 1.6) + LorrieRit.STOF;
-            if (drie >= twee) {
-                drie = twee - 20;
-            }
+            // (three stars is always the robot's best plan with a little room; two the safe way well, one safe with a slip)
+            int drie = (int) Math.round(Math.min(kort, veilig) * 1.06);
+            int twee = Math.max((int) Math.round(veilig * 1.05), drie + 10);
+            int een = Math.max((int) Math.round(veilig * 1.6) + LorrieRit.STOF, twee + 20);
             grenzen = new int[] {een, twee, drie};
         }
         return grenzen.clone();

@@ -169,12 +169,12 @@ public class Z10SpelenGameTests {
     private static Lorriebaan testbaan(Vec3 o) {
         List<Vec3> spine = new ArrayList<>();
         for (int i = 0; i <= 15; i++) {
-            spine.add(o.add(i * 2, -i * 0.2, 4 * Math.sin(i / 15.0 * Math.PI)));
+            spine.add(o.add(i * 2, -i * 0.2, 8 * Math.sin(i / 15.0 * Math.PI)));   // (a wide bow: the chord is really shorter)
         }
         List<Vec3> kort = new ArrayList<>();
         for (int i = 0; i <= 8; i++) {
             Vec3 a = spine.get(3), c = spine.get(12);
-            kort.add(a.lerp(c, i / 8.0).add(0, 0, 1.6 * Math.sin(i / 8.0 * Math.PI)));
+            kort.add(a.lerp(c, i / 8.0).add(0, 0, 2.5 * Math.sin(i / 8.0 * Math.PI)));
         }
         return Lorriebaan.test(spine, List.of(kort));
     }
