@@ -252,6 +252,10 @@ public class Z10BazenGameTests {
             Z3Doel k = h.doelen(Z10BazenRegistry.KORST.get()).get(0);
             k.krijgSchade(k.vads() + 1, p);
             helper.assertTrue(h.korstenStuk == 1 && h.vads() < v, "a crust broke, the heart hummed");
+            for (Z3Doel rest : h.doelen(Z10BazenRegistry.KORST.get())) {
+                rest.krijgSchade(rest.vads() + 1, p);
+            }
+            helper.assertTrue(h.korstenStuk == Bergeshart.KORSTEN, "all four crusts");
             h.krijgSchade(h.maxVads() * 0.45, p);
         });
         helper.runAfterDelay(130, () -> {

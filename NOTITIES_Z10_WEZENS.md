@@ -1,14 +1,7 @@
-# HERVATTEN (pauze 2026-12-03)
-- **Af en gecommit:** alles van de slice (wezens, spawners, buit/sets, huisdieren, figuren, Boorworm, Kristalreus, Bergeshart, bazenboek, teksten, modellen via tools/features/zone10_modellen.py; WACHT zonder loot/bazen). Compileert.
-- **Testrun 1** (`-Pgt=Z10WezensGameTests,Z10BazenGameTests,Z10Contract,Z8Contract,VadsrijkQuestWezens,VadsrijkHuisdieren,Bazenboek`, log `<scratchpad>/z10wezens/test1.log`): alles groen behalve 5 eigen tests
-  (afloop: Persknecht rent een niet-tickende chunk uit; spawners: dieptal_zuid in het dorp, gal56_b in de kade; boorworm: niet onzichtbaar zonder arena; kristalreus/bergeshart: objecten op de echte ankers i.p.v. het midden, en de intro van 100 ticks).
-- **In deze WIP gefixt (nog niet getest):** objecten rond `zMidden()`, Boorworm onzichtbaar zolang hij wacht, dieptal_zuid verschoven, gal56 een plek, tests: chunks geforceerd, Bergeshart-test +110 ticks.
-- **Testrun 2** (log `<scratchpad>/z10wezens/test2.log`): nog 2 rood, de rest groen (ook afloop, spawners, boorworm, Z10Contract, Z8Contract):
-  `bergeshart` "phase 2" op tick 130 (vermoedelijk: 3 korsten over = schadefactor 0,35, dus 0,45 schade haalt 60 %% niet: in de test eerst alle korsten breken of meer schade) en
-  `kristalreus` "phase 3: he sits" op tick 130 (nakijken: vadsVloer/fasegrens 0,2 na 0,5 schade in fase 2, of de vals-stun; desnoods in de test in stappen slaan). Daarna opnieuw draaien.
-  (Scratchpad scratchpad = C:/Users/Juiced/AppData/Local/Temp/claude/9315d5c7bc494c38/e5287690-15b1-4a7d-848f-a2e858a772d4/scratchpad).
-- **Volgende stappen:** dezelfde testregel opnieuw draaien (`GUHS_SLOTS=2 bash .../gradle_slot.sh <wt> kaartPak runGameTestServer --offline -Pgt=<hierboven>`), rode tests fixen, committen ("z10 wezens: ..."), eindverslag.
-- **Open VERZOEKEN:** zie onderaan (Z10Ids glimwormpje->lichtpitje, ZonePools.zoneVan twee cijfers, quests SPELEN10 1.3, bazenthema's leven); de nieuwe id's moeten nog in guhs_vw_tools/Z10_IDS.md (mocht ik niet schrijven).
+# STAND (2026-12-03, na de pauze)
+- Af. Testrun 3 groen: `-Pgt=Z10WezensGameTests,Z10BazenGameTests,Z10Contract,Z8Contract,VadsrijkQuestWezens,VadsrijkHuisdieren,Bazenboek` = 34/34 (log scratchpad/z10wezens/test3.log).
+- Laatste fixes: de Kristalreus stond na het opstaan weer op uit zijn zit (later-taak zet nu alleen STAAT vanuit LIG); Bergeshart-test breekt eerst alle korsten.
+- Open: de VERZOEKEN onderaan; de id-lijst onderaan kopieert de integrator naar Z10_IDS.md.
 
 # Zone 10 De Holle Berg, slice wezens + bazen (branch 125-z10-wezens)
 

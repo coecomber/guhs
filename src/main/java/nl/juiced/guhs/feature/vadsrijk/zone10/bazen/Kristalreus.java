@@ -187,7 +187,11 @@ public class Kristalreus extends Z10Baas {
         speel("op");
         praat("kristalreus.op");
         rustT = 60;
-        later(40, () -> zet(STAAT));
+        later(40, () -> {
+            if (houding() == LIG) {
+                zet(STAAT);
+            }
+        });
         if (level() instanceof ServerLevel sl) {
             sl.playSound(null, blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 3f, 0.5f);
             sl.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 8, getZ(), 40, 4, 1, 4, 0.02);   // (the ceiling tinkles)
