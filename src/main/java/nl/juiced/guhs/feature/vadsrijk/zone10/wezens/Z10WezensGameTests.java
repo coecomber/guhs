@@ -294,7 +294,20 @@ public class Z10WezensGameTests {
         Language taal = Language.getInstance();
         eis(fout, "roles " + Z10Figuren.TYPES.keySet(), Z10Figuren.TYPES.size() >= 20 && Z10Figuren.SOORTEN.containsKey("drukduim_blij"));
         for (Map.Entry<String, String> e : Z10Figuren.ROL.entrySet()) {
-            eis(fout, e.getKey() + " -> " + e.getValue(), Z10Ids.NPCS.contains(e.getKey()) && Z10Figuren.type(e.getKey()) != null);
+            eis(fout, e.getKey() + " -> " + e.getValue(), e.getKey().startsWith("zone10_") && Z10Figuren.type(e.getKey()) != null);
+        }
+        for (String[] r : new String[][] {{"zone10_bikkel_rijk", "opa_gruis"}, {"zone10_emmentaler_na", "mika_boorploeg"}, {"zone10_drukduim_poort", "drukduim"}}) {
+            eis(fout, "the story's second spot " + r[0], r[1].equals(Z10Figuren.rol(r[0])));
+        }
+        // the per-viewer hook: a rule hides one figure for one viewer only
+        ServerPlayer kijker = GuhMockPlayer.of(helper);
+        var f = Z10Figuren.type("zone10_drukduim_poort").create(helper.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        java.util.function.BiPredicate<ServerPlayer, String> regel = (q, npc) -> false;
+        Z10Figuren.ZICHT.add(regel);
+        try {
+            eis(fout, "ZICHT hides a figure for a viewer", f != null && !f.broadcastToPlayer(kijker));
+        } finally {
+            Z10Figuren.ZICHT.remove(regel);
         }
         for (String rol : Z10Figuren.SOORTEN.keySet()) {
             for (String pad : List.of("/assets/guhs/geckolib/models/entity/vr_zone10_npc_" + rol + ".geo.json", "/assets/guhs/textures/entity/vr_zone10_npc_" + rol + ".png",
