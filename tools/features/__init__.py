@@ -390,6 +390,9 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             # zone 9 Het Opengeslagen Boek: likewise, its contract module last
             'vadsrijk_z9verhaal', 'vadsrijk_z9figuren', 'vadsrijk_z9spullen', 'vadsrijk_z9decor', 'vadsrijk_z9wezens',
             'vadsrijk_z9spelen', 'vadsrijk_z9rijdieren', 'vadsrijk_z9leven', 'vadsrijk_z9contract',
+            # zone 10 De Holle Berg: likewise (module names vadsrijk_zone10_*: "z10" reads as zone 1 in the tools), its contract module last
+            'vadsrijk_zone10_verhaal', 'vadsrijk_zone10_wezens', 'vadsrijk_zone10_bazen', 'vadsrijk_zone10_kerker', 'vadsrijk_zone10_raid',
+            'vadsrijk_zone10_rijden', 'vadsrijk_zone10_spelen', 'vadsrijk_zone10_leven', 'vadsrijk_zone10_hallen', 'vadsrijk_zone10_contract',
             ]
 
 

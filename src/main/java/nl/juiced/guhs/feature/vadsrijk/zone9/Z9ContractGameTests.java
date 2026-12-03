@@ -119,12 +119,12 @@ public class Z9ContractGameTests {
         List<String> fout = new ArrayList<>();
         try {
             poort(9);
-            eis(fout, "gate", ZonePoort.MAX_ZONE == 9 && ZonePoort.zoneTop(9) == 86 && ZonePoort.plekZone("opengeslagen_boek") == 9 && ZonePoort.zoneId("z9") == 9);
+            eis(fout, "gate", ZonePoort.MAX_ZONE >= 9 && ZonePoort.zoneTop(9) == 86 && ZonePoort.plekZone("opengeslagen_boek") == 9 && ZonePoort.zoneId("z9") == 9);
             eis(fout, "hub", Z9WereldPlekken.BOEKENLEGGER.equals(Terugkeer.hubVan(9)));
             eis(fout, "continent", Continent.op(5994, 69, -984));
             p.snapTo(5994.5, 69, -983.5);
             eis(fout, "raid queue: the nearest raid, not silently z6", "z8".equals(Wachtrijen.welk(p, "")));
-            eis(fout, "pool falls back to a lower zone", ZonePools.ZONES == 9 && ZonePools.voorZone(9, null).size() >= 10);
+            eis(fout, "pool falls back to a lower zone", ZonePools.ZONES >= 9 && ZonePools.voorZone(9, null).size() >= 10);
             eis(fout, "craft spots", Z9WereldPlekken.BOEKENLEGGER.equals(AmbachtPlekken.plek(9, "z9_boekenlegger")) && AmbachtPlekken.plek(9, "z8_driesprong") == null);
             eis(fout, "craft page", taal.has("vadsrijk.ambacht.boek.cat.plekken.9"));
             eis(fout, "cores + teachers", Zone7Haken.zone7Baas("vr_z9_baas_wolf") && Zone7Haken.werkplaats("z9_leermeester_naaien"));
@@ -197,7 +197,7 @@ public class Z9ContractGameTests {
             }
             eis(fout, "the ring and the land to the north stay closed", !Barrieres.vrij(4950, 224, -1774) && !Barrieres.vrij(5788, 77, -1786));
             eis(fout, "the Kleinweg's things stay on their page", NiemandslandBoek.dichtsteZone(5859, -1665) == paal8 && NiemandslandBoek.dichtsteZone(5788, -1786) == vuur8);
-            eis(fout, "all open", ZonePoort.alleOpen());
+            eis(fout, "all open (up to 9; z10: zone 10 stays closed)", !ZonePoort.serverDicht(p, 9) && ZonePoort.alleOpen() == (ZonePoort.MAX_ZONE == 9));
             klaar(p, Z9Ids.NA);
             ZonePoort.zetHoogste(p, 6);
             Questlog.zetVlag(p, Z9Ids.VLAG_BOEKENLEGGER, false);

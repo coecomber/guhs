@@ -461,6 +461,9 @@ def lees_quests():
 
 
 def zone_van_id(qid):
+    m = re.match(r"zone(\d+)_", qid)   # z10-contract: "zone10_" (z10_..z20_ are zone 1's)
+    if m and int(m.group(1)) >= 10:
+        return int(m.group(1))
     if len(qid) > 3 and qid[0] == "z" and "2" <= qid[1] <= "9" and qid[2] == "_":
         return int(qid[1])
     return 1
@@ -472,7 +475,7 @@ class Zones:
     def __init__(self, D):
         self.g = []
         for g in D.get("gebieden", []):
-            m = re.match(r"z(\d)_", g["id"])
+            m = re.match(r"zone(\d+)_", g["id"]) or re.match(r"z(\d)_", g["id"])   # (z10: zone10_ areas)
             laag = g.get("laag") or {}
             self.g.append((int(m.group(1)) if m else None, g["doos"], laag.get("min_y", -999), laag.get("max_y", 9999)))
 
@@ -482,6 +485,8 @@ class Zones:
                 return zn
         if 5568 <= x <= 6335 and -1664 <= z <= -833:            # zone 9 Het Opengeslagen Boek (indeling.TEGELS)
             return 9
+        if 4672 <= x <= 5823 and -3712 <= z <= -2113:          # zone 10 De Holle Berg (indeling.LAND)
+            return 10
         if x < 660 and z > -700:
             return 1
         if x < 1150:

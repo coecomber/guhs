@@ -384,6 +384,7 @@ public final class QuestMotor {
                     && (!naar.equals("vadswatt") || nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7Verhaal.magZien(p))   // Z7-verhaal
                     && (!naar.equals("ridderrijk") || nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Reizen.magZien(p))   // z8
                     && (!naar.equals("opengeslagen_boek") || nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Reizen.magZien(p))   // z9
+                    && (!naar.equals("holle_berg") || nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10Reizen.magZien(p))   // z10
                     && (!naar.equals("lampionkust") || nl.juiced.guhs.feature.vadsrijk.zone3.npc.Z3NpcApi.zone3Klaar(p))) {   // T-Z5VERHAAL + T-Z4VERHAAL
                 l.add(naar);
             }
@@ -410,6 +411,7 @@ public final class QuestMotor {
             case "vadswatt" -> nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7Verhaal.slot(p);   // Z7-verhaal: step 1 taken (you walked there once)
             case "ridderrijk" -> nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Reizen.slot(p);   // z8: been in De Driesprong once
             case "opengeslagen_boek" -> nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Reizen.slot(p);   // z9: been in De Boekenlegger once
+            case "holle_berg" -> nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10Reizen.slot(p);   // z10: been in Onderdak once
             default -> null;
         };
     }
@@ -455,6 +457,7 @@ public final class QuestMotor {
             case "vadswatt" -> doeActie(p, "z7_vlieg", null);   // Z7-verhaal: Z7Verhaal.vlieg (the Poortplein; the bridgehead before step 1)
             case "ridderrijk" -> doeActie(p, "z8_reis", null);   // z8: De Driesprong (Z8Reizen)
             case "opengeslagen_boek" -> doeActie(p, "z9_reis", null);   // z9: De Boekenlegger (Z9Reizen)
+            case "holle_berg" -> doeActie(p, nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.ACTIE_REIS, null);   // z10: Onderdak (Z10Reizen; the verhaal slice's action)
             case "zwamzoet" -> {
                 if (van.equals("z2_kapitein") || QuestStap.zone2(p.getX(), p.getZ())) {
                     doeActie(p, "z2_vlieg:haven", null);

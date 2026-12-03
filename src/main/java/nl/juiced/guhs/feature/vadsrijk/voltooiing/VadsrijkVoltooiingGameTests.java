@@ -297,7 +297,7 @@ public class VadsrijkVoltooiingGameTests {
             for (String id : VoltooiingTitels.CONTINENT) {
                 beloond.putBoolean(id, true);
             }
-            helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone9", "zone8_niemandsland"))
+            helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone9", "zone10", "zone8_niemandsland"))
                     && VoltooiingTitels.CONTINENT.stream().allMatch(id -> Voltooiing.beloond(p, id)), "every page rewarded");
             helper.assertTrue(!VoltooiingTitels.CONTINENT_AF && !nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd)
                     && !nl.juiced.guhs.feature.titels.Titels.kies(p, VoltooiingTitels.CONTINENT_TITEL), "not to be had before the continent is done");
@@ -335,6 +335,9 @@ public class VadsrijkVoltooiingGameTests {
         rijdieren.forEach((z, l) -> helper.assertTrue(ids(Voltooiing.zone(z), "rijdier").equals(l), z + " mounts: " + ids(Voltooiing.zone(z), "rijdier")));
         int som = 0;
         for (int n = 1; n <= nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE; n++) {   // 1.12: zones 8 and 9 too
+            if (n == 10 && nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT.contains("boek")) {
+                continue;   // z10: its page comes with the verhaal slice (it takes "boek" off the list)
+            }
             ZoneBoek z = Voltooiing.zone("zone" + n);
             Categorie h = categorie(z, "huisdier"), r = categorie(z, "rijdier");
             helper.assertTrue(h != null && !h.dingen().isEmpty() && h.later() == (n >= 4), "zone " + n + " pets, counted only in 1-3");

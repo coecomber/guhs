@@ -75,6 +75,7 @@ public final class Wachtrijen {
             return Component.translatable("vadsrijk.kern.party.niet_leider");
         }
         String r = switch (welk(p, welke)) {
+            case "zone10" -> nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.partyInRij(wie);   // z10: De Grote Pers
             case "z8" -> nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.partyInRij(wie);
             case "z7" -> nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.partyInRij(wie);
             default -> Z6Raid.partyInRij(wie);
@@ -83,7 +84,7 @@ public final class Wachtrijen {
     }
 
     /** The raids of the party queue (commands, buttons). */
-    public static final List<String> RAIDS = List.of("z6", "z7", "z8");
+    public static final List<String> RAIDS = List.of("z6", "z7", "z8", "zone10");   // z10: "zone10" (its data extra("zone10raid"))
 
     /** "z6" / "z7" / "z8": the raid asked for, else the one of the place where the leader stands. */
     public static String welk(ServerPlayer p, String welke) {
@@ -91,6 +92,9 @@ public final class Wachtrijen {
             return welke;
         }
         double x = p.getX(), y = p.getY(), z = p.getZ();
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone10(x, z) || nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(x, y, z)) {
+            return "zone10";   // z10: De Grote Pers
+        }
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.zoneVan(x, y, z) == nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.Zone.Z8
                 || nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z)   // z9: no raid of its own, the nearest one
                 || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z)) {

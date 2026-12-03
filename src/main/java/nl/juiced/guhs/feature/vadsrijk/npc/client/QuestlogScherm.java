@@ -51,7 +51,8 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
     /** {@link #GIDS} + zone 8's pages (z8, the story slice's list). */
     static String[] gids() {
         return java.util.stream.Stream.of(java.util.Arrays.stream(GIDS), nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Gids.PAGINAS.stream(),
-                nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Gids.PAGINAS.stream()).flatMap(s -> s).toArray(String[]::new);   // z8, z9
+                nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Gids.PAGINAS.stream(), nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10Gids.PAGINAS.stream())
+                .flatMap(s -> s).toArray(String[]::new);   // z8, z9, z10
     }
 
     private static final String[] TABS = {"quests", "geheimen", "wezens", "gids"};
@@ -82,7 +83,8 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             boolean z8 = data.toString().contains("z8_");   // z8: likewise
             for (String g : gids()) {
                 if (g.startsWith("z7_") && !z7 || g.startsWith("z8_") && (!z8 || !nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8Gids.zichtbaar(g, data.toString()))   // z8-verhaal VERZOEK
-                        || g.startsWith("z9_") && !nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Gids.zichtbaar(g, data.toString())) {   // z9
+                        || g.startsWith("z9_") && !nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9Gids.zichtbaar(g, data.toString())   // z9
+                        || g.startsWith("zone10_") && !nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10Gids.zichtbaar(g, data.toString())) {   // z10
                     continue;
                 }
                 CompoundTag t = new CompoundTag();

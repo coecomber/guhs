@@ -38,6 +38,20 @@ public final class Barrieres {
     public static final String TAG_VRIJ = "guhs_luchtschip";
     /** Extra exemptions (t-luchtschip: "is this player on an airship flight?"). */
     public static final List<Predicate<ServerPlayer>> VRIJSTELLING = new CopyOnWriteArrayList<>();
+    /**
+     * z10-contract: a place that is shut for ONE player (a per-player door: zone10.Z10Barrieres). Null = free for him here; else the
+     * barrier's id (its line: {@code vadsrijk.indeling.barriere.<soort>}) and where he goes when no last free spot is known.
+     */
+    public interface PerSpeler {
+        @javax.annotation.Nullable
+        Dicht dicht(ServerPlayer p, double x, double y, double z);
+    }
+
+    public record Dicht(String soort, @javax.annotation.Nullable Vec3 uit) {
+    }
+
+    /** Per-player doors (add only); asked before the free areas, for every player who is not exempt. */
+    public static final List<PerSpeler> PER_SPELER = new CopyOnWriteArrayList<>();
     /** Dev switch ({@code /guhs vadsrijk indeling barriere uit}). */
     public static volatile boolean aan = true;
 
@@ -80,6 +94,7 @@ public final class Barrieres {
             new Vrij("z7", 4000, -2048, 490, 460, -64),           // zone 7 Vadswatt (relocated, continent layout; closed by the gate)
             new Vrij("z8", 5184, -352, 660, 500, -64),            // zone 8 Het Ridderrijk (only while it is open: GrauweNevel.dicht)
             new Vrij("z9", 5952, -1248, 430, 460, -64),           // zone 9 Het Opengeslagen Boek (likewise)
+            new Vrij("z10", 5248, -2912, 600, 820, -64),          // zone 10 De Holle Berg (likewise; the Keizerzone in its north-east corner stays forbidden)
             new Vrij("proeftuin", 3096, 3096, 140, 140, -64));
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */
@@ -219,6 +234,13 @@ public final class Barrieres {
             return false;
         }
         double x = p.getX(), y = p.getY(), z = p.getZ();
+        for (PerSpeler h : PER_SPELER) {   // z10: a per-player door (the cat flap, the smugglers' gully, rubble): straight back
+            Dicht d = h.dicht(p, x, y, z);
+            if (d != null) {
+                terugPerSpeler(sl, p, t, d);
+                return true;
+            }
+        }
         if (vrij(x, y, z) || opVrij(p) && vrij(x, y, z, false)) {
             if (t % 20 == 0) {
                 LAATST_VRIJ.put(p.getUUID(), p.position());
@@ -227,6 +249,21 @@ public final class Barrieres {
         }
         duw(sl, p, t);
         return true;
+    }
+
+    /** z10: back to the last free spot (or the door's own way out; else he stays and only hears the line). */
+    private static void terugPerSpeler(ServerLevel sl, ServerPlayer p, long t, Dicht d) {
+        Vec3 terug = LAATST_VRIJ.get(p.getUUID());
+        if (terug == null) {
+            terug = d.uit();
+        }
+        if (terug != null) {
+            if (p.getRootVehicle() != p) {
+                p.stopRiding();
+            }
+            p.teleport(new TeleportTransition(sl, terug, Vec3.ZERO, p.getYRot(), p.getXRot(), TeleportTransition.DO_NOTHING));
+        }
+        meld(p, d.soort(), t, terug != null);
     }
 
     /** Tests: set (or with null forget) the last free spot. */

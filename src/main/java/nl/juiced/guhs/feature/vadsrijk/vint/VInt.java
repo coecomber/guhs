@@ -31,6 +31,10 @@ public final class VInt {
     public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek Z8RAID_STREEK =
             new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("z8raid_burcht", java.util.List.of(), "burcht");
 
+    /** z10: the pocket of De Grote Pers (its music is the raid slice's own; no area themes). */
+    public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek ZONE10RAID_STREEK =
+            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("zone10raid_pers", java.util.List.of(), "toren");
+
     private VInt() {
     }
 
@@ -70,6 +74,9 @@ public final class VInt {
         nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
                 nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidPlekken.in(x, y, z) ? Z8RAID_STREEK : null);   // z8
         nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
+        nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
+                nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(x, y, z) ? ZONE10RAID_STREEK : null);   // z10
+        nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         // u-questrobot's find (z6_s15_oostroute): the tracker pointed every soup bowl at refugee 1; now at the next one without soup
         nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> {

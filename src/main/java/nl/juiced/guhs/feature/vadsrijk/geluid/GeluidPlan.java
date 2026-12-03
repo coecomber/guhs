@@ -135,6 +135,8 @@ public final class GeluidPlan {
     private static final Streek ZONE8 = new Streek("z8", List.of("ridder_velden", "ridder_velden_nacht"), "weide");
     /** z9: any zone-9 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-9 box. */
     private static final Streek ZONE9 = new Streek("z9", List.of("boek_papier", "boek_papier_nacht"), "papier");
+    /** z10: any zone-10 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-10 box (inside the mountain: a cave bed). */
+    private static final Streek ZONE10 = new Streek("zone10", List.of("vadswatt_oever"), "grot");
 
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
@@ -186,6 +188,12 @@ public final class GeluidPlan {
             if (gebied.startsWith("z9") && StadsMuziek.stadVan(gebied) == null) {   // z9
                 return ZONE9;
             }
+            if (gebied.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10) {
+                return null;   // z10: nothing of the mountain plays while the server keeps it closed
+            }
+            if (gebied.startsWith("zone10") && StadsMuziek.stadVan(gebied) == null) {   // z10
+                return ZONE10;
+            }
             if (StadsMuziek.stadVan(gebied) != null) {
                 return null;
             }
@@ -214,6 +222,10 @@ public final class GeluidPlan {
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 9
                 && StadsMuziek.stadOp(x, y, z) == null) {
             return ZONE9;
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone10(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 10
+                && StadsMuziek.stadOp(x, y, z) == null) {
+            return ZONE10;
         }
         return null;
     }
@@ -266,7 +278,7 @@ public final class GeluidPlan {
         if (p.startsWith("vr_z6raid_baas_ster_")) {   // U-Z6MUZIEK: the three constellations share one theme
             return "sterrenbeelden";
         }
-        for (String pre : new String[] {"vr_z9_baas_", "vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
+        for (String pre : new String[] {"vr_zone10_raid_baas_", "vr_zone10_kerker_baas_", "vr_zone10_baas_", "vr_z9_baas_", "vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
             if (p.startsWith(pre)) {
                 p = p.substring(pre.length());
                 break;

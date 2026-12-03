@@ -195,6 +195,12 @@ public final class GrauweNevel {
         // z9: Het Opengeslagen Boek (zone 9), only from openZones 9; it overlaps zone 8's margin, so there is no mist on their border
         l.add(zone("z9"));
         l.add(vak(VadsrijkZones.Zone.Z9, 24));
+        // z10: De Holle Berg (zone 10), only from openZones 10; the Oostweg from Vadswatt and the road from the book come to the square in
+        // front of the gate mouth (plan_vl WEGEN vadswatt_b, s_b; PROVISIONAL, the land slice may move them). The Keizerzone stays forbidden.
+        l.add(zone("z10"));
+        l.add(vak(VadsrijkZones.Zone.Z10, 24));
+        l.add(weg("z10_oostweg", 22, 4640, -1960, 5000, -2200, 5160, -2250));
+        l.add(weg("z10_boekweg", 22, 5850, -1700, 5650, -1950, 5480, -2280, 5200, -2262));
         SPEELBAAR = List.copyOf(l);
     }
 

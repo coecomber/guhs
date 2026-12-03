@@ -36,14 +36,27 @@ INGEBOUWD = {"klasse", "bam", "kampklodder", "luchtschip", "cliffhanger", "ontma
 
 
 def zone_van(qid):
+    if _zone10plus(qid):
+        return _zone10plus(qid)
     if len(qid) > 3 and qid[0] == "z" and "2" <= qid[1] <= "9" and qid[2] == "_":
         return int(qid[1])
     return 1
 
+def _zone10plus(qid):
+    """z10-contract: "zone10_..." (and higher) = that zone; "z10_".."z20_" stay zone 1's own side quests."""
+    if qid.startswith("zone"):
+        i = 4
+        while i < len(qid) and qid[i].isdigit():
+            i += 1
+        if i > 4 and i < len(qid) and qid[i] == "_" and int(qid[4:i]) >= 10:
+            return int(qid[4:i])
+    return 0
+
+
 
 def quest_bestanden():
     def volgorde(f):
-        m = re.search(r"quests_z(\d+)\.json$", f)
+        m = re.search(r"quests_(?:z|zone)(\d+)\.json$", f)   # (z10: quests_zone10.json)
         return int(m.group(1)) if m else 1
     return sorted(glob.glob(os.path.join(RES, "data", "guhs", "vadsrijk", "npc", "quests*.json")), key=volgorde)
 

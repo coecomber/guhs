@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * <p>The tables are read at call time (items' {@code lootErbij} adds pieces at server start, so a cache could miss them).
  */
 public final class ZonePools {
-    public static final int ZONES = 9;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*); z9: Het Opengeslagen Boek (z9wezens:*)
+    public static final int ZONES = 10;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*); z9: Het Opengeslagen Boek (z9wezens:*)
 
     private ZonePools() {
     }
@@ -31,7 +31,8 @@ public final class ZonePools {
     /** A named boss/raid/dream item ({@code baas_*}, {@code zNbaas_*}, {@code z5droom_*}, {@code z6raid_*}). */
     public static boolean benoemd(String id) {
         return id.startsWith("baas_") || id.matches("z\\dbaas_.*") || id.startsWith("z5droom_") || id.startsWith("z6raid_") || id.startsWith("z7raid_")
-                || id.startsWith("z7kerker_") || id.startsWith("z7grot_") || id.startsWith("z8raid_") || id.startsWith("z8kerker_");   // (Z7-wezens: the zone-7 raid / dungeon / cave named items)
+                || id.startsWith("z7kerker_") || id.startsWith("z7grot_") || id.startsWith("z8raid_") || id.startsWith("z8kerker_")
+                || id.matches("z\\d+(baas|raid|kerker)_.*") || id.matches("zone\\d+_(baas|raid|kerker)_.*");   // z10: z10raid_ / zone10_raid_ (two digits)   // (Z7-wezens: the zone-7 raid / dungeon / cave named items)
     }
 
     /** Craft-only (Maatwerk). */

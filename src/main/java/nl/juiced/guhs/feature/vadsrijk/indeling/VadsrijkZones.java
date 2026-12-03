@@ -41,6 +41,8 @@ public final class VadsrijkZones {
     public static final int Z8_DX = 0, Z8_DZ = 0;
     /** Zone 9 Het Opengeslagen Boek: local = world. */
     public static final int Z9_DX = 0, Z9_DZ = 0;
+    /** Zone 10 De Holle Berg: local = world. */
+    public static final int Z10_DX = 0, Z10_DZ = 0;
 
     /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD; zone 7 Vadswatt; zone 8 Het Ridderrijk). */
     public enum Zone {
@@ -60,7 +62,12 @@ public final class VadsrijkZones {
         /** Zone 8 Het Ridderrijk (z8-contract): tiles tx 71..90, tz -13..1. Its north edge stops short of the Paradise ring's tiles (tz <= -14). */
         Z8("z8", Z8_DX, Z8_DZ, 4544, -832, 5823, 127),
         /** Zone 9 Het Opengeslagen Boek (z9-contract): tiles tx 87..98, tz -26..-14, against zone 8's north edge. */
-        Z9("z9", Z9_DX, Z9_DZ, 5568, -1664, 6335, -833);
+        Z9("z9", Z9_DX, Z9_DZ, 5568, -1664, 6335, -833),
+        /**
+         * Zone 10 De Holle Berg (z10-contract): tiles tx 73..90, tz -58..-34 (BOUWPLAN10 1.1: the massif + 40). Its north-east corner
+         * overlaps the Keizerzone placeholder, which stays forbidden ({@code VastelandVorm.verboden}) until zone 11 moves it.
+         */
+        Z10("z10", Z10_DX, Z10_DZ, 4672, -3712, 5823, -2113);
 
         public final String id;
         public final int dx, dz;
@@ -111,6 +118,7 @@ public final class VadsrijkZones {
     public static final int[] LAND_Z7 = {3520, -2478, 4479, -1601};   // zone 7 Vadswatt (relocated)
     public static final int[] LAND_Z8 = {4544, -832, 5823, 127};   // zone 8 Het Ridderrijk
     public static final int[] LAND_Z9 = {5568, -1664, 6335, -833};   // zone 9 Het Opengeslagen Boek
+    public static final int[] LAND_Z10 = {4672, -3712, 5823, -2113};   // zone 10 De Holle Berg
 
     // ------------------------------------------------------------------------------------------------ helpers
     /** The zone whose tile box holds x/z (zone 4 wins the zone-4/5 overlap: use {@link #zoneVan(double, double, double)}). */
@@ -177,6 +185,10 @@ public final class VadsrijkZones {
 
     public static boolean inZone9(double x, double z) {   // zone 9 Het Opengeslagen Boek
         return Zone.Z9.inVak(x, z);
+    }
+
+    public static boolean inZone10(double x, double z) {   // zone 10 De Holle Berg
+        return Zone.Z10.inVak(x, z);
     }
 
     /** Old camp coordinates -> world. */
