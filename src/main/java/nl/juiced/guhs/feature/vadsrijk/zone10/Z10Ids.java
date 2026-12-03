@@ -180,8 +180,8 @@ public final class Z10Ids {
             "persknecht", "persknecht_stoker", "persknecht_stempelaar", "boorknecht", "lichtmotje", "grauwe_druppel", "grauw_gruisje", "oude_bok");
     /** Field bosses ({@code guhs:vr_zone10_baas_<id>}) and the victim fight of hq06 (the same prefix). */
     public static final List<String> VELDBAZEN = List.of("boorworm", "kristalreus"), SLACHTOFFER = List.of("bergeshart");
-    /** Pets (SPELEN10 6; "glimwormpje" becomes "lichtpitje" only if the name check collides). */
-    public static final List<String> HUISDIEREN = List.of("mijnkanarie", "glimwormpje", "kristalslakje", "grotvleermuisje", "salamandertje");
+    /** Pets (SPELEN10 6; "glimwormpje" became "lichtpitje": the name collides with two existing creatures). */
+    public static final List<String> HUISDIEREN = List.of("mijnkanarie", "lichtpitje", "kristalslakje", "grotvleermuisje", "salamandertje");
     /** Mounts, A from the quest; B earned (ZONE10_11 round 10: stoomlorre, kristalbok, lila kristalrups). */
     public static final List<String> RIJDIEREN = List.of("mijnlorre", "rotsbok", "glimrups"), RIJDIEREN_B = List.of("stoomlorre", "kristalbok", "lila_glimrups");
 

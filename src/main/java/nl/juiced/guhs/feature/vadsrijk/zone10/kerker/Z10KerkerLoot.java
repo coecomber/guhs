@@ -30,7 +30,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.loot.Zeldzaamheid;
  */
 public final class Z10KerkerLoot {
     /** The set table of the wezens + bazen slice (VERZOEK in NOTITIES_Z10_KERKER.md). */
-    public static final String SET = "z10wezens:mijnkoning";
+    public static final String SET = nl.juiced.guhs.feature.vadsrijk.zone10.wezens.loot.Z10Loot.TABEL_MIJNKONING;
     public static final double EPISCH_KANS = 0.15;
 
     private Z10KerkerLoot() {

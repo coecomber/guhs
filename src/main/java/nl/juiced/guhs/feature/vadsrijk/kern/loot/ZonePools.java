@@ -35,6 +35,17 @@ public final class ZonePools {
                 || id.matches("z\\d+(baas|raid|kerker)_.*") || id.matches("zone\\d+_(baas|raid|kerker)_.*");   // z10: z10raid_ / zone10_raid_ (two digits)   // (Z7-wezens: the zone-7 raid / dungeon / cave named items)
     }
 
+    /** The zone of a named item id: "z7raid_x" = 7, "z10raid_x" = 10, "zone10_baas_x" = 10 (two-digit zones, integrator 125-z10). */
+    static int benoemdZone(String id) {
+        int i = id.startsWith("zone") ? 4 : 1;
+        int z = 0;
+        while (i < id.length() && Character.isDigit(id.charAt(i))) {
+            z = z * 10 + (id.charAt(i) - '0');
+            i++;
+        }
+        return z;
+    }
+
     /** Craft-only (Maatwerk). */
     public static boolean maatwerk(String id) {
         return id.startsWith("mw_");
@@ -125,7 +136,7 @@ public final class ZonePools {
             return 1;
         }
         if (benoemd(id)) {
-            return id.charAt(1) - '0';
+            return benoemdZone(id);
         }
         for (int z = 1; z <= ZONES; z++) {
             for (Map.Entry<String, LootTabel> e : LootTabellen.alle().entrySet()) {
