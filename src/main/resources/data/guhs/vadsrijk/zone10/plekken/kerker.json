@@ -1,0 +1,44 @@
+{
+ "gebouwd": false,
+ "plekken": {
+  "zone10_kerker_binnen": [
+   5108,
+   34,
+   -3034
+  ],
+  "zone10_kerker_kooi_boven": [
+   5108,
+   34,
+   -3038
+  ],
+  "zone10_kerker_mijnpoort": [
+   5108,
+   34,
+   -3028
+  ],
+  "zone10_kerker_sjabloon_poort": [
+   5102,
+   18,
+   -3044
+  ]
+ },
+ "gebieden": [
+  {
+   "id": "zone10_diepe_mijn",
+   "vorm": "doos",
+   "x1": 5105,
+   "z1": -3042,
+   "x2": 5111,
+   "z2": -3032,
+   "minY": 20,
+   "maxY": 39,
+   "soort": "kerker",
+   "lv": [
+    88,
+    89
+   ],
+   "hal": 3,
+   "biome": "holleberg"
+  }
+ ]
+}
