@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bord": "minecraft:block/white_concrete",
+    "koek": "minecraft:block/terracotta",
+    "duim": "minecraft:block/brown_terracotta",
+    "particle": "minecraft:block/white_concrete"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bord"
+        },
+        "south": {
+          "texture": "#bord"
+        },
+        "east": {
+          "texture": "#bord"
+        },
+        "west": {
+          "texture": "#bord"
+        },
+        "up": {
+          "texture": "#bord"
+        },
+        "down": {
+          "texture": "#bord"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        2.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#koek"
+        },
+        "south": {
+          "texture": "#koek"
+        },
+        "east": {
+          "texture": "#koek"
+        },
+        "west": {
+          "texture": "#koek"
+        },
+        "up": {
+          "texture": "#koek"
+        },
+        "down": {
+          "texture": "#koek"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2.5,
+        6.5
+      ],
+      "to": [
+        9,
+        2.8,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#duim"
+        },
+        "south": {
+          "texture": "#duim"
+        },
+        "east": {
+          "texture": "#duim"
+        },
+        "west": {
+          "texture": "#duim"
+        },
+        "up": {
+          "texture": "#duim"
+        },
+        "down": {
+          "texture": "#duim"
+        }
+      }
+    }
+  ]
+}
