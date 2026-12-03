@@ -3,6 +3,15 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.1 — Minecraft 26.1.2
+
+- **Lag fix:** the turning gear wheels of the Tandwielgang (zone-7 dungeon) moved their spokes to 0,0,0 as invisible displays on every turn (a partial entity load reset their position); tens of thousands piled up next to Zwamzoet and lagged the server for whoever came near. Spokes now keep their data (`Nbt.merge`), leftovers are removed when they load. The melting crystal shards of zone 2 had the same pattern and are fixed too.
+- **The very first Guhrad:** whoever found the secret shaft before taking the quest can now complete it (the room counts again while the quest waits).
+- **Wijstoren raid:** the middle of floor 3 only takes you out after the reward chests have landed and you stepped away once; chests left behind in the tower are handed over when you leave or come back in through the door.
+- **Kiezelgroeve:** 16 ore spots instead of 10 (the quarry floor on the live server is stone now).
+- **Blub-koortje:** explains itself: where to stand (a lilac ring), the Blub whose turn it is glows for you, on-the-beat / early / late feedback, sounds on the Players slider, and a longer reach while you sing (two Blubs were out of reach).
+- Lookout hints of the Weerheuvel and the Noordvuurtoren no longer say "climb to the top".
+
 ## 1.12.0 — Minecraft 26.1.2
 
 - **Zone 8, Het Ridderrijk** (lv 74-82): four castle towns (the Hert, Zwaan, Beer and Das orders), Het Grote Toernooiveld, eight outposts, a hidden fifth castle; 43 quests (7 main), 92 NPC looks, 10 creatures, 5 pets, 3 mounts with two looks each (Ridderpaard, Reuzenzwaan, Zeepkist), field bosses De Roestige Reus and the homesick dragon, the dungeon under De Kroonruïne with three bosses and the Ronde Tafel, the raid for 1-10 players, four tournament games (joust, cake fight, archery with a falcon, soapbox race), the dragon guesthouse, the Gouden Knabbelbeker, your own coat of arms (32x32) on cloak, shield, mount, lance and banners, music, town life and gathering spots.
