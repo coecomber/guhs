@@ -3,6 +3,10 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.4 — Minecraft 26.1.2
+
+- **De première (Zwanenburcht):** the swan-ring step now points at Pirouet's lectern on the shore, where the puzzle is, instead of at the jetty (which only offers a boat ride). Clicking the jetty during that step also tells you where to go.
+
 ## 1.12.3 — Minecraft 26.1.2
 
 - **Quest tracker:** when the next main quest still waits for another quest (like "Het toernooi begint", which waits for the Ridderpaard quest of Stalmeester Haverbuik), the tracker now shows the step of that quest first, instead of sending you to a quest giver who has nothing for you yet.
