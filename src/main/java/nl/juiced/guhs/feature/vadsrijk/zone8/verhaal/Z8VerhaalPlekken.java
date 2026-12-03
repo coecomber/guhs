@@ -208,7 +208,7 @@ public final class Z8VerhaalPlekken {
             "z8_das_poort", "z8_das_tuin", "z8_das_thee", "z8_das_achter", "z8_modder_1", "z8_modder_2", "z8_modder_3", "z8_valkenklif", "z8_jachtbos",
             "z8_jachtbos_mand", "z8_reus", "z8_grensheuvel", "z8_mol_deur", "z8_mol_zaal", "z8_mol_boven", "z8_mol_stamp_1", "z8_mol_stamp_2", "z8_mol_stamp_3",
             "z8_post_boomhut_top", "z8_opstelplaats", "z8_brie_tafel", "z8_nl_tapijtrust", "z8_nl_schildknaap", "z8_kampvuur_driesprong",
-            "z8_vaandel_hert_1", "z8_vaandel_zwaan_1", "z8_vaandel_beer_1");
+            "z8_vaandel_hert_1", "z8_vaandel_zwaan_1", "z8_vaandel_beer_1", "z8_vaandel_hert_3", "z8_vaandel_zwaan_3", "z8_vaandel_beer_3");
 
     public static final Map<String, BlockPos> NPC = new LinkedHashMap<>(), POI = new LinkedHashMap<>(), KNUFFEL = new LinkedHashMap<>(), BRIEF = new LinkedHashMap<>();
     /** The 3 secret treasures (npc.SchatKistjes places their chests). */

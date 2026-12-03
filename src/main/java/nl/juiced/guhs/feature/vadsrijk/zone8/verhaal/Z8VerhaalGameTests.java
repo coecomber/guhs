@@ -451,6 +451,26 @@ public class Z8VerhaalGameTests {
         helper.succeed();
     }
 
+    /** 1.12.4 (Luc): Drie vlaggen points at the hall banners (3-4, you can hang yours there), not at the gate ones (1-2). */
+    @GuhTest(template = "empty", batch = B)
+    public static void vaandelsInDeZaal(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        try {
+            Quest q = Quests.van("z8_s06_vaandel");
+            helper.assertTrue(q != null && q.doelen().get(0).plek().equals("poi:z8_vaandel_hert_3"), "the quest's spot is the hall of Het Gewei");
+            Questlog.neemAan(p, q);
+            for (String o : nl.juiced.guhs.feature.vadsrijk.zone8.wapen.Z8Wapens.ORDES) {
+                BlockPos hal = Z8WereldPlekken.plek("z8_vaandel_" + o + "_3");
+                p.setPos(hal.getX() + 0.5, hal.getY() - 2, hal.getZ() + 0.5);   // (standing under it)
+                nl.juiced.guhs.feature.vadsrijk.npc.QuestStap s = nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.van(p, q);
+                helper.assertTrue(s != null && hal.equals(s.doel()), o + ": the tracker points at the hall banner, got " + (s == null ? null : s.doel()));
+            }
+        } finally {
+            klaar(p);
+        }
+        helper.succeed();
+    }
+
     /** Logging out and in: the same people, the same book, the same letters (everything comes from the saved data). */
     @GuhTest(template = "empty", batch = B)
     public static void uitloggenZelfdeBeeld(GameTestHelper helper) {

@@ -336,7 +336,12 @@ public final class Z8Wapens {
             }
             case POORT -> {
                 boolean jij = van(p) != null && (staat(p).poorten() & 1 << ORDES.indexOf(orde(pos))) != 0;
-                p.sendOverlayMessage(Component.translatable(K + (jij ? "poort.jij" : "poort.leeg")));
+                int bit = 1 << ORDES.indexOf(orde(pos));
+                if (jij && NpcApi.questActief(p, QUEST_VAANDEL) && (extra(p).getIntOr("geteld", 0) & bit) == 0) {   // 1.12.4 (Luc)
+                    p.sendOverlayMessage(Component.translatable(K + "poort.naar_zaal").withStyle(ChatFormatting.GOLD));
+                } else {
+                    p.sendOverlayMessage(Component.translatable(K + (jij ? "poort.jij" : "poort.leeg")));
+                }
             }
             case MOL -> p.sendOverlayMessage(Component.translatable(K + (van(p) != null && (staat(p).poorten() & MOL) != 0 ? "mol.jij" : "mol.leeg")));
         }
