@@ -8,5 +8,6 @@ public final class Z10HallenClient {
     }
 
     public static void init(IEventBus modBus) {
+        Z10Hal3Client.init();   // z10-hal3 (one line per hall, like the registry)
     }
 }
