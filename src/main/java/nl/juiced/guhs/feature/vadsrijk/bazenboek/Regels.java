@@ -50,6 +50,13 @@ final class Regels {
             // (their names and the raid's own name give the reveal away: no row before main step 4)
             Bazenboek.PAS_NA.put(r, p -> Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.zone8.Z8Ids.VLAG_ONTHULD));
         }
+        // z10-wezens: Het Bergeshart (a victim fight of hq06, started by the story); the Kristalreus' name is no secret, the heart's neither
+        Bazenboek.REGELS.put("zone10_bergeshart", Regels::zone10Hart);
+    }
+
+    /** z10-wezens: Het Bergeshart only exists during hq06 (the story starts it); beaten once = always shown as done. */
+    static Toegang zone10Hart(ServerPlayer p) {
+        return Bazenboek.alleenTijdensQuest(p, nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.HOOFD.get(5));
     }
 
     static Toegang z8raid(ServerPlayer p) {

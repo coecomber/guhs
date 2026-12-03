@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "guhs:vr_zone10_mob_stutschort"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "guhs:vr_zone10_mob_stutschort"
+      }
+    ]
+  }
+}

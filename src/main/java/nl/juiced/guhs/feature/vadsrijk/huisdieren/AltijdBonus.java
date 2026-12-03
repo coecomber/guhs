@@ -117,6 +117,13 @@ public final class AltijdBonus {
         stat("berenwelpje", Stat.VADS, 50);
         zet("hertenkalfje", Soort.NACHT, 1);
         zet("dassenjong", Soort.DROP, 0.03);
+        // zone 10 De Holle Berg (z10-wezens; texts in vadsrijk_zone10_wezens.py): the canary sings you quicker, the glow worm lights the caves,
+        // the crystal snail's house shields, the little bat breaks a fall, the salamander keeps you warm
+        stat("mijnkanarie", Stat.COOLDOWNREDUCTIE, 1.5);
+        zet("lichtpitje", Soort.NACHT, 1);
+        stat("kristalslakje", Stat.ELEMENTWEERSTAND, 3);
+        zet("grotvleermuisje", Soort.VAL, 0.2);
+        stat("salamandertje", Stat.HEALKRACHT, 3);
         // Het Piep Paradijs (piep-wezens): small support bonuses; the fairy also lights a little outside at night, Plonsje holds your breath
         stat("pp_eenhoorntje", Stat.HEALKRACHT, 2);
         stat("pp_draakje", Stat.ELEMENTWEERSTAND, 3);

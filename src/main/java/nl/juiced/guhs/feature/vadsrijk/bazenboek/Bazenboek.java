@@ -202,6 +202,17 @@ public final class Bazenboek {
         los("z8raid_brie", 8, "vr_z8raid_baas_brie", "z8_rijdende_burcht", "raid", "z8raid:brie", null);
         // zone 9: Het Opengeslagen Boek (guhs_vw_tools/Z9_IDS.md): one field boss, no dungeon, no raid
         los("z9_wolf", 9, "vr_z9_baas_wolf", "z9_bigguhs", null, "z9bazen:wolf", null);
+        // zone 10: De Holle Berg (guhs_vw_tools/Z10_IDS.md 9; z10-wezens): the two field bosses, the victim fight, and the dungeon and raid bosses
+        // of the kerker and raid slices (a row only when their entity exists in this build)
+        los("zone10_boorworm", 10, "vr_zone10_baas_boorworm", "zone10_put", null, "zone10bazen:boorworm", null);
+        los("zone10_kristalreus", 10, "vr_zone10_baas_kristalreus", "zone10_reuzenbed", null, "zone10bazen:kristalreus", null);
+        los("zone10_bergeshart", 10, "vr_zone10_baas_bergeshart", "zone10_hartbrug", null, null, null);
+        for (String k : nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.KERKER_BAZEN) {
+            los("zone10_kerker_" + k, 10, "vr_zone10_kerker_baas_" + k, nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.KERKER, "dungeon", null, null);
+        }
+        for (String r : nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.RAID_BAZEN) {
+            los("zone10_raid_" + r, 10, "vr_zone10_raid_baas_" + r, "zone10_pers_buiten", "raid", null, null);
+        }
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")
