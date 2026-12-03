@@ -240,6 +240,22 @@ public class VadsrijkVoltooiingGameTests {
         helper.succeed();
     }
 
+    /** 1.12.1 (Luc): zone 7's two lookouts on grass hills say so in their hint (not "a tall spire... climb"); the rest keep it. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void uitkijkHeuvels(GameTestHelper helper) {
+        ZoneBoek z7 = Voltooiing.zone("zone7");
+        Categorie c = categorie(z7, "uitkijk");
+        helper.assertTrue(c != null, "zone 7 has lookouts");
+        List<String> heuvels = List.of("z7_uitkijk_weerheuvel", "z7_uitkijk_vuurtoren");
+        helper.assertTrue(c.dingen().stream().map(Ding::id).toList().containsAll(heuvels), "both hills on the page: " + ids(z7, "uitkijk"));
+        for (Ding d : c.dingen()) {
+            String wil = heuvels.contains(d.id()) ? "vadsrijk.voltooiing.hint.uitkijk." + d.id() : "vadsrijk.voltooiing.hint.uitkijk";
+            helper.assertTrue(d.hintKey().equals(wil), d.id() + ": hint " + d.hintKey() + ", wanted " + wil);
+        }
+        teksten(helper, new ZoneBoek("zone7_uitkijk", z7.naamKey(), "", 0, () -> List.of(c)));
+        helper.succeed();
+    }
+
     private static Categorie categorie(ZoneBoek z, String id) {
         return Voltooiing.categorieen(z).stream().filter(c -> c.id().equals(id)).findFirst().orElse(null);
     }
