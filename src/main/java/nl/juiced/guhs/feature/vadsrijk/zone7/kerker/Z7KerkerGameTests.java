@@ -196,13 +196,31 @@ public class Z7KerkerGameTests {
      * them to 0,0,0 without tags, showing air: 33k orphans on live). Also: such an orphan is recognised ({@link Hart#wees}), and a
      * wheel whose spoke wandered off is rebuilt.
      */
-    @GuhTest(template = "empty", batch = B + "_rad", timeoutTicks = 100)
+    @GuhTest(template = "empty", batch = B + "_rad", timeoutTicks = 400)
     public static void tandwielSpakenBlijven(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
         Vec3 hub = Hart.rad(0)[0];
         sl.getChunk(BlockPos.containing(hub));
         sl.getChunk(BlockPos.ZERO);
         speler(helper, hub.add(0, -3, 0), true);
+        wachtOpEntiteiten(helper, hub, 0);
+    }
+
+    /** (1.12.1: in a busy run the entity sections of the wheel and of 0,0 load a little later: wait for them, then test) */
+    private static void wachtOpEntiteiten(GameTestHelper helper, Vec3 hub, int poging) {
+        ServerLevel sl = helper.getLevel();
+        boolean klaar = sl.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(BlockPos.containing(hub)).pack())
+                && sl.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(BlockPos.ZERO).pack());
+        if (!klaar && poging < 30) {
+            helper.runAfterDelay(10, () -> wachtOpEntiteiten(helper, hub, poging + 1));
+            return;
+        }
+        helper.assertTrue(klaar, "the entity sections of the wheel and of 0,0 did not load");
+        spakenKern(helper, hub);
+    }
+
+    private static void spakenKern(GameTestHelper helper, Vec3 hub) {
+        ServerLevel sl = helper.getLevel();
         Hart.radenWeg(sl);
         try {
             long nu = sl.getGameTime();
