@@ -74,6 +74,12 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         if (Questlog.klaar(p, q.id())) {
             return new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "af"), Component.empty(), null, null);
         }
+        // 1.12.3 (Luc): not taken yet and still waiting for an earlier quest (e.g. z8 step 3 waits for the mount quest of Haverbuik):
+        // that quest's step first, else the giver only offers his game and you do not know why
+        Quest eerder = Questlog.status(p, q.id()) == 0 ? openVoorganger(p, q) : null;
+        if (eerder != null) {
+            return van(p, eerder);
+        }
         // not taken yet: go to the giver (first the level, when it is too low)
         if (lv < q.lv() && !Questlog.levelVrij(q)) {
             return reis(p, new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "level", q.lv(), lv),
@@ -82,6 +88,31 @@ public record QuestStap(String quest, boolean hoofd, Component titel, Component 
         }
         return reis(p, new QuestStap(q.id(), q.hoofd(), titel, Component.translatable(P + "praat", naam(q.gever())), npcPlek(q.gever()),
                 npcPos(p, q.gever()), aanbevolen(p, q)));
+    }
+
+    /**
+     * 1.12.3: the first earlier quest ({@link Quest#na()}) this quest still waits for, followed down to the one that comes first (a
+     * chain of side quests); null = it waits for nothing. Gates like "@rijdier" are no quests and are skipped.
+     */
+    @Nullable
+    static Quest openVoorganger(ServerPlayer p, Quest q) {
+        Quest open = null;
+        for (int diepte = 0; diepte < 16; diepte++) {   // (the na graph has no cycles; the bound is only a guard)
+            Quest volgende = null;
+            for (String na : q.na()) {
+                Quest x = na.startsWith("@") ? null : Quests.van(na);
+                if (x != null && !Questlog.klaar(p, na)) {
+                    volgende = x;
+                    break;
+                }
+            }
+            if (volgende == null || Questlog.status(p, volgende.id()) != 0) {
+                return volgende != null ? volgende : open;
+            }
+            open = volgende;
+            q = volgende;
+        }
+        return open;
     }
 
     /** 1.11.5: "Aanbevolen: level 69 (jij bent level 60)" for a quest of the continent, orange / red when you are far under it; else null. */

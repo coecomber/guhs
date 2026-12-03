@@ -406,6 +406,38 @@ public class Z8VerhaalGameTests {
         helper.succeed();
     }
 
+    /**
+     * 1.12.3 (Luc): step 3 waits for the mount quest of Haverbuik too. Until that one is done the tracker shows its step, not "talk to
+     * Trompetje" (who then only offers his joust).
+     */
+    @GuhTest(template = "empty", batch = B)
+    public static void volgerWachtOpRidderpaard(GameTestHelper helper) {
+        ServerPlayer p = speler(helper);
+        try {
+            Quest hq03 = Quests.van(Z8Ids.HQ03), paard = Quests.van("z8_rq_ridderpaard");
+            helper.assertTrue(hq03 != null && paard != null && hq03.na().contains(paard.id()), "step 3 waits for the mount quest");
+            for (String na : hq03.na()) {
+                if (!na.equals(paard.id())) {
+                    Z8VerhaalRegistry.voltooi(p, Quests.van(na));
+                }
+            }
+            Spelers.zetLevel(p, 80);
+            helper.assertTrue(!Questlog.beschikbaar(p, hq03), "not on offer yet");
+            nl.juiced.guhs.feature.vadsrijk.npc.QuestStap s = nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.van(p, hq03);
+            helper.assertTrue(s != null && s.quest().equals(paard.id()), "not taken: the mount quest, got " + (s == null ? null : s.quest()));
+            Questlog.neemAan(p, paard);
+            s = nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.van(p, hq03);
+            helper.assertTrue(s != null && s.quest().equals(paard.id()) && s.wat().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && t.getKey().startsWith("vadsrijk.npc.q.z8_rq_ridderpaard.doel."), "taken: its open objective, got " + (s == null ? null : s.wat().getString()));
+            Z8VerhaalRegistry.voltooi(p, paard);
+            s = nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.van(p, hq03);
+            helper.assertTrue(s != null && s.quest().equals(Z8Ids.HQ03), "done: on to Trompetje, got " + (s == null ? null : s.quest()));
+        } finally {
+            klaar(p);
+        }
+        helper.succeed();
+    }
+
     /** Logging out and in: the same people, the same book, the same letters (everything comes from the saved data). */
     @GuhTest(template = "empty", batch = B)
     public static void uitloggenZelfdeBeeld(GameTestHelper helper) {
