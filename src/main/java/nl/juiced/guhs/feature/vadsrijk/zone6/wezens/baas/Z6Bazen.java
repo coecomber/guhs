@@ -78,6 +78,8 @@ public final class Z6Bazen {
                     forceerZoutkolos = false;
                     return Z6WezensRegistry.ZOUTKOLOS.get().create(sl, EntitySpawnReason.SPAWNER);
                 });
+        Arenas.wacht(WORMELIEN, sl -> dag(sl) || forceerWormelien ? null : "vadsrijk.kern.arena.wacht.dag");   // 1.12.2
+        Arenas.wacht(ZOUTKOLOS, sl -> !dag(sl) || forceerZoutkolos ? null : "vadsrijk.kern.arena.wacht.nacht");
         BlockPos r = Z6WezensPlekken.RINGENZAAL, v = Z6WezensPlekken.VUURSCHALENZAAL, k = Z6WezensPlekken.KOEPEL;
         arena(new Arena(ASTROLABIUM, r, Z6WezensPlekken.RINGEN_STRAAL, r.offset(-Z6WezensPlekken.RINGEN_STRAAL + 1, 0, 0), 300, r.offset(-8, 0, -3),
                 "vadsrijk.z6wezens.baas.astrolabiumwachter").met(Z6WezensPlekken.RINGEN_STRAAL, 2, 10), LV_ASTROLABIUM, Element.ROZE,

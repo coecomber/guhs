@@ -334,6 +334,12 @@ public final class Bazenboek {
         }
         ServerLevel sl = Vadsrijk.level(p.level().getServer());
         VadsrijkBaas levend = sl == null ? null : Arenas.baas(sl, arena);
+        if (levend == null) {
+            String reden = Arenas.wachtReden(sl, arena);   // 1.12.2: "komt alleen overdag" instead of nothing
+            if (reden != null) {
+                return Toegang.nee(Component.translatable(reden + ".boek"));
+            }
+        }
         return levend != null ? Toegang.ja(Component.translatable(K + "toegang.er_nu")) : null;
     }
 

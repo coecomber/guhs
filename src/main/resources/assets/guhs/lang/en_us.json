@@ -59158,5 +59158,9 @@
   "vadsrijk.pp_leven.koor.fout": "Oops, that was %s! It was %s's turn.",
   "vadsrijk.pp_leven.koor.gemist": "Too late! %s was glowing",
   "vadsrijk.pp_leven.koor.wacht": "Too early: wait until a Blub lights up",
-  "vadsrijk.pp_leven.koor.einde.nodig": "You needed %s. Tap each Blub while it glows; right on the beat counts double. Just ask Bubbelbas again!"
+  "vadsrijk.pp_leven.koor.einde.nodig": "You needed %s. Tap each Blub while it glows; right on the beat counts double. Just ask Bubbelbas again!",
+  "vadsrijk.kern.arena.wacht.dag": "returns when day breaks",
+  "vadsrijk.kern.arena.wacht.nacht": "returns when night falls",
+  "vadsrijk.kern.arena.wacht.dag.boek": "Only appears by day: back as soon as day breaks.",
+  "vadsrijk.kern.arena.wacht.nacht.boek": "Only appears at night: back as soon as night falls."
 }

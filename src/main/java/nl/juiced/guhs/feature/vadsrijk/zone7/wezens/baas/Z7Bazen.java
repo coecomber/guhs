@@ -71,6 +71,8 @@ public final class Z7Bazen {
                     forceerVonkenkoningin = false;
                     return Z7WezensRegistry.VONKENKONINGIN.get().create(sl, EntitySpawnReason.SPAWNER);
                 });
+        Arenas.wacht(STOOMWALS, sl -> dag(sl) || forceerStoomwals ? null : "vadsrijk.kern.arena.wacht.dag");   // 1.12.2
+        Arenas.wacht(VONKENKONINGIN, sl -> !dag(sl) || forceerVonkenkoningin ? null : "vadsrijk.kern.arena.wacht.nacht");
     }
 
     /**

@@ -59158,5 +59158,9 @@
   "vadsrijk.pp_leven.koor.fout": "Oeps, dat was %s! %s was aan de beurt.",
   "vadsrijk.pp_leven.koor.gemist": "Te laat! %s lichtte op",
   "vadsrijk.pp_leven.koor.wacht": "Te vroeg: wacht tot er een Blubje oplicht",
-  "vadsrijk.pp_leven.koor.einde.nodig": "Je had er %s nodig. Tik elk Blubje aan zolang het oplicht; precies op de tel telt dubbel. Vraag Bubbelbas gerust nog eens!"
+  "vadsrijk.pp_leven.koor.einde.nodig": "Je had er %s nodig. Tik elk Blubje aan zolang het oplicht; precies op de tel telt dubbel. Vraag Bubbelbas gerust nog eens!",
+  "vadsrijk.kern.arena.wacht.dag": "komt terug als het dag wordt",
+  "vadsrijk.kern.arena.wacht.nacht": "komt terug als het nacht wordt",
+  "vadsrijk.kern.arena.wacht.dag.boek": "Komt alleen overdag: terug zodra het dag wordt.",
+  "vadsrijk.kern.arena.wacht.nacht.boek": "Komt alleen 's nachts: terug zodra het nacht wordt."
 }

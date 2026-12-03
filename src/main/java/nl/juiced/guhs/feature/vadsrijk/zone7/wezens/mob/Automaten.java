@@ -124,6 +124,11 @@ public final class Automaten {
         }
 
         @Override
+        public double huisdierKans() {
+            return 0.03;   // 1.12.2 (user): was 1%
+        }
+
+        @Override
         public void tick() {
             super.tick();
             if (level().isClientSide() || geplofd() || !(level() instanceof ServerLevel sl)) {
@@ -410,6 +415,11 @@ public final class Automaten {
         @Override
         public String huisdier() {
             return "stoomkikker";
+        }
+
+        @Override
+        public double huisdierKans() {
+            return 0.03;   // 1.12.2 (user): was 1%
         }
 
         @Override

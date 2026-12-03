@@ -52,12 +52,30 @@ public final class Arenas {
     }
 
     private static final Map<String, Toestand> ALLE = new LinkedHashMap<>();
+    /**
+     * 1.12.2 (Luc: "Wormelien respawnt niet, de timer staat op 0:00"): why a boss whose respawn is due still does not come (a field
+     * boss that only appears by day or by night): arena id -> level -> lang key of the reason, or null = nothing in the way. Shown on
+     * the respawn board and in the Bazenboek instead of 0:00.
+     */
+    private static final Map<String, Function<ServerLevel, String>> WACHT = new java.util.concurrent.ConcurrentHashMap<>();
 
     private Arenas() {
     }
 
     public static synchronized void registreer(Arena a, Function<ServerLevel, VadsrijkBaas> maker) {
         ALLE.put(a.id(), new Toestand(a, maker));
+    }
+
+    /** 1.12.2: registers why this arena's boss may wait although its respawn is due (see {@link #WACHT}). */
+    public static void wacht(String arenaId, Function<ServerLevel, String> reden) {
+        WACHT.put(arenaId, reden);
+    }
+
+    /** 1.12.2: the lang key of why the boss is not there yet although due (e.g. "only by day"), or null. */
+    @Nullable
+    public static String wachtReden(@Nullable ServerLevel sl, String arenaId) {
+        Function<ServerLevel, String> f = WACHT.get(arenaId);
+        return f == null || sl == null ? null : f.apply(sl);
     }
 
     @Nullable
@@ -387,7 +405,9 @@ public final class Arenas {
             regel = Component.translatable("vadsrijk.kern.arena.wakker").withStyle(ChatFormatting.GOLD);
         } else {
             long s = Math.max(0, (t.respawnOp - nu) / 20);
-            regel = Component.translatable("vadsrijk.kern.arena.terug", String.format("%d:%02d", s / 60, s % 60)).withStyle(ChatFormatting.LIGHT_PURPLE);
+            String reden = s == 0 ? wachtReden(sl, t.arena.id()) : null;
+            regel = reden != null ? Component.translatable(reden).withStyle(ChatFormatting.LIGHT_PURPLE)
+                    : Component.translatable("vadsrijk.kern.arena.terug", String.format("%d:%02d", s / 60, s % 60)).withStyle(ChatFormatting.LIGHT_PURPLE);
         }
         Component tekst = Component.empty().append(naam).append("\n").append(regel);
         t.bord = Getallen.houdHologram(sl, weg ? null : t.bord, BORD_MERK + t.arena.id(), p.getX() + 0.5, p.getY() + 1.6, p.getZ() + 0.5, tekst);
