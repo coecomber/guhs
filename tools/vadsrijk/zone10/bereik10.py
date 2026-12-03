@@ -28,7 +28,8 @@ import basis10 as BA  # noqa: E402
 import vorm10 as V  # noqa: E402
 
 TX0, TX1, TZ0, TZ1 = 73, 93, -58, -34
-PASS_WOORD = ("air", "short_grass", "tall_grass", "fern", "flower", "poppy", "dandelion", "tulip", "orchid", "allium", "bluet",
+LUCHT = ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
+PASS_WOORD = ("short_grass", "tall_grass", "fern", "flower", "poppy", "dandelion", "tulip", "orchid", "allium", "bluet",
               "daisy", "cornflower", "lily_of", "torch", "snow[", "carpet", "vine", "sapling", "dead_bush", "rail", "button",
               "pressure_plate", "sign", "banner", "seagrass", "kelp", "glow_lichen", "petals", "leaf_litter", "bush", "light[")
 
@@ -42,7 +43,7 @@ def klassen(pal):
             k[i] = 2
         elif n.endswith("lava"):
             k[i] = 3
-        elif any(w in s for w in PASS_WOORD) and "waterlogged=true" not in s:
+        elif n in LUCHT or (any(w in s for w in PASS_WOORD) and "waterlogged=true" not in s):   # (not the word "air": it is in "stairs")
             k[i] = 0
     return k
 
@@ -132,7 +133,7 @@ def main():
     _p = Fi.w(-20, 0)
     doel = {"plein ingang": (_p[0], 76, _p[1])}
     for k, (a, b) in (("onderdak", (0, 0)), ("glimgrot", (-130, 30)), ("dieptal", (-108, 0)), ("dieptal_58", (100, -20)),
-                      ("kathedraal", (0, -135)), ("pers", (0, 0)), ("poort", (0, 0)), ("vergeten", (0, 0)), ("vergeten_zij", (0, -60))):
+                      ("kathedraal", (0, -135)), ("pers", (0, 0)), ("poort", (0, 0)), ("vergeten", (0, 0)), ("vergeten_zij", (0, -45))):
         hk = k.split("_")[0]
         x, z = V.FR[hk].w(a, b)
         m, vl, c = V.hal(hk, np.array([x]), np.array([z]))
@@ -185,6 +186,7 @@ def main():
                f"{'yes' if lab3[doel['plein ingang']] == lab3[doel['land I (6000,-3000)']] else 'no'}")
     tekst = "\n".join(uit)
     print(tekst)
+    os.makedirs(os.path.join(VR, "_cache"), exist_ok=True)
     with open(os.path.join(VR, "_cache", "z10_bereik.txt"), "w", encoding="utf-8") as f:
         f.write(tekst + "\n")
     print(f"bereik10: klaar in {time.time() - t0:.0f} s")
