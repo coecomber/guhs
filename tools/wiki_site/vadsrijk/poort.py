@@ -26,7 +26,8 @@ from html.parser import HTMLParser
 
 from . import stijl
 
-MAX_ZONE = 9   # 113-wiki: the highest zone the site knows (bron.ZONES); 120-wiki: + zone 8 Het Ridderrijk and zone 9 Het Opengeslagen Boek
+MAX_ZONE = 10   # 113-wiki: the highest zone the site knows (bron.ZONES); 120-wiki: + zone 8 Het Ridderrijk and zone 9 Het Opengeslagen Boek;
+               # 125-z10-wiki: + zone 10 De Holle Berg (its ids: zone10_..., vr_zone10_..., z10wezens:...)
 # 120-wiki: Het Piep Paradijs (zone "?", data-zone 99) is published from --open-zones 7 on (it lies between zone 6 and 7 and was part
 # of the full site when 7 was the last zone); later zones (8, 9) are filtered out around it.
 PP_VANAF = 7
@@ -47,10 +48,16 @@ OOK_VANAF = {
     "De Zwevende Stad": (3, "the title of the zone-3 finale quest z3_hq15"),
     "Sterretje": (3, "inside 'Sterretjes', a mount pattern (Pluimstal, zone 3), besides the zone-5 thing"),
     "Lampionnetje": (3, "inside 'Lampionnetjes', a mount tack (Pluimstal, zone 3), besides the zone-4 thing"),
+    "Achter de waterval": (1, "125-z10-wiki: also the name of zone 1's treasure chest in Het Sporenwoud, besides zone 10's treasure"),
+    "Achter het water": (1, "125-z10-wiki: a zone-10 quest title that sits inside zone 1's treasure text 'Achter het watergordijn'"),
+    "Knipperlicht": (1, "125-z10-wiki: a boss of De Diepe Mijn, and Meester Knipperlicht, the lampjesguh of the Guhmension (main wiki)"),
+    "Warme voetjes": (1, "125-z10-wiki: a zone-10 quest title, and an FTB quest of the main mod (main wiki)"),
+    "Moertje": (7, "125-z10-wiki: a zone-10 boss item, and the zone-7 set bonus '(4) Moertje erbij'"),
     "Kampvuur aan de Saffraanweg": (7, "120-wiki: a no-man's-land campfire that is live since 1.11 (zone 7's book page); with 1.12 it lies by zone 8's gate arch"),
 }
 # 120-wiki: names of zone 8/9 things that are plain words (or hide in one: "De kus" in "De kust"): they never tag a text
-GEWOON = {"De kus", "Inschrijving", "Trekken", "Grauwe brief", "De legende", "Weken", "Zitplek", "Decor", "Zitje", "Speelding", "Landschap", "Toestel", "Baanding", "Mandje"}
+GEWOON = {"De kus", "Inschrijving", "Trekken", "Grauwe brief", "De legende", "Weken", "Zitplek", "Decor", "Zitje", "Speelding", "Landschap", "Toestel", "Baanding", "Mandje",
+          "De poort", "De aflossing"}   # (125-z10-wiki: zone 10's gate and a hidden quest title; plain words in older texts too)
 GIDS_ZONE = {"rijdieren": 3}
 RIJDIER_ZONE = 3   # the first mount is chosen in the Pluimstal (zone 3)   # guide topics without a zN_ prefix that talk about a later zone (same as pages.GIDS_ZONE)
 
@@ -77,7 +84,7 @@ def boek_zone(zid):
 
 
 def gids_zone(g):
-    m = re.match(r"z([2-9])_", g["id"])
+    m = re.match(r"z([2-9])_", g["id"]) or re.match(r"zone(1\d)_", g["id"])   # (125-z10-wiki: zone10_*)
     return int(m[1]) if m else GIDS_ZONE.get(g["id"], 1)
 
 
@@ -110,7 +117,7 @@ def _namen(full):
     for x in (full.get("puzzels") or {}).get("lijst", []):
         zet(x.get("naam"), znr(x.get("zone")))
     for g in full.get("gids", []):
-        if re.match(r"z[2-9]_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
+        if re.match(r"z[2-9]_|zone1\d_", g["id"]):   # (the unprefixed topics are generic words: "Rijdieren", "Klassen", ...)
             zet(g.get("titel"), gids_zone(g))
     for s in full.get("sets", []):
         zs = [znr(i.get("zone")) for i in full.get("items", []) if i["id"] in s.get("stukken", [])]
@@ -209,7 +216,7 @@ def filter_data(full, n):
     for z in d["boek"]:   # (the Ambachten book mixes the zones: its rows of closed zones go, "Plekken zone 9" with them)
         if boek_zone(z["zone"]) is None:
             for c in z.get("categorieen", []):
-                c["dingen"] = [e for e in c.get("dingen", []) if is_open(int((re.match(r"z(\d+)_", e.get("id") or "") or [0, 1])[1]), n)]
+                c["dingen"] = [e for e in c.get("dingen", []) if is_open(int((re.match(r"z(?:one)?(\d+)_", e.get("id") or "") or [0, 1])[1]), n)]
             z["categorieen"] = [c for c in z.get("categorieen", []) if c["dingen"] and not re.search(r"zone (\d+)$", c.get("naam") or "") or
                                 c["dingen"] and is_open(int(re.search(r"zone (\d+)$", c["naam"])[1]), n)]
     d["routes"] = [r for r in d["routes"] if is_open(r.get("za"), n) and is_open(r.get("zb"), n)]
@@ -244,7 +251,8 @@ def filter_data(full, n):
         if isinstance(ru.get(k), dict):
             ru[k] = {r: v for r, v in ru[k].items() if r in rij and tz(r, " ".join(map(str, v))) <= n}
     if isinstance(ru.get("prestaties"), list):
-        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone [2-9]", x)]
+        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone (?:[2-9]|1\d)", x) or
+                            re.search(r"zone (\d+)", x) and int(re.search(r"zone (\d+)", x)[1]) <= n and tz(x) <= n]
     # nested references to removed things (item sources, boss loot, NPC quest lists, ...)
     weg = set()
     for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen"):
@@ -269,7 +277,9 @@ def filter_data(full, n):
             continue
         if k.startswith("zone:") and not is_open(k[5:], n):
             continue
-        if re.search(r"(^|[._:])z[2-9][a-z]*([._]|$)", k) or tz(str(v)) > n or (spat and spat.search(str(v))):
+        if (re.search(r"(^|[._:])z[2-9][a-z]*([._]|$)", k) and int(re.search(r"(^|[._:])z([2-9])", k)[2]) > n
+                or re.search(r"(^|[._:])(?:zone1\d|z1\d[a-z]+)|vr_zone1\d", k) and n < 10   # (125-z10-wiki; zone 1's own z10_..z19_ stay)
+                or tz(str(v)) > n or (spat and spat.search(str(v)))):
             continue
         vt[k] = v
     d["vertaal"] = vt
@@ -540,7 +550,7 @@ def filter_wiki(site, root, n):
     things, the weavers: onthulling.wiki_weg)."""
     from . import onthulling
     if n >= MAX_ZONE:
-        return _wiki_weg(site, onthulling.wiki_weg(site))
+        return _wiki_weg(site, onthulling.wiki_weg(site, n))
     from .bron import Bron
     full = Bron(root).build()
     nz = {x: znr(z) for x, z in later_namen(full, n).items()}
@@ -559,7 +569,7 @@ def filter_wiki(site, root, n):
             if zx > n:
                 for i in (x.get("id"), x.get("kort")):
                     if i and len(i) >= 6:
-                        slugs.setdefault(_sl(re.sub(r"^z[2-9]_", "", i)), zx)
+                        slugs.setdefault(_sl(re.sub(r"^z[2-9]_|^zone1\d_", "", i)), zx)
     plek = {}
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (g.get("naam") or "").lower())): znr(g["zone"]) for g in full["gebieden"] if znr(g["zone"]) > n})
     plek.update({_sl(re.sub(r"^(de|het|the) ", "", (z.get(k) or "").lower())): z["nr"] for z in full["zones"] if z["nr"] > n for k in ("naam", "naam_en")})
@@ -578,10 +588,10 @@ def filter_wiki(site, root, n):
         low = _sl(pid.split("/", 1)[-1])
         z = max(in_id(plek, low) or [0])
         if "vr_" in pid.lower() or "vadsrijk" in pid.lower():
-            m = re.search(r"vr_z([2-9])", pid.lower())
+            m = re.search(r"vr_z([2-9])", pid.lower()) or re.search(r"vr_zone(1\d)", pid.lower()) or re.search(r"(?<![a-z])z(1\d)(?:raid|kerker|wezens|bazen)", pid.lower())
             z = max(z, int(m[1]) if m else 1, max(in_id(slugs, low) or [1]))
             # Y-INT: the FTB pronkstukken of round Y (vadsrijk_trofee_zoneN / _geheimN, _raid = zone 6): their names carry zone names
-            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim)([1-9])", pid.lower())
+            mt = re.search(r"vadsrijk_trofee_(?:zone|geheim|raid)(\d+)", pid.lower())
             z = max(z, int(mt[1]) if mt else 1, 6 if "vadsrijk_trofee_raid" in pid.lower() else 1)
             tekst = " ".join([pg.title or "", pg.title_en or "", pg.lead_nl or "", pg.lead_en or ""]
                              + [str(v) for _, _, v in pg.infobox] + [x[3] for x in pg.sections])
@@ -593,7 +603,7 @@ def filter_wiki(site, root, n):
                     z = max(z, min(ta))
         if z > n:
             weg.append(pid)
-    return _wiki_weg(site, sorted(set(weg) | set(onthulling.wiki_weg(site))))
+    return _wiki_weg(site, sorted(set(weg) | set(onthulling.wiki_weg(site, n))))
 
 
 def _wiki_weg(site, weg):

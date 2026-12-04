@@ -2933,3 +2933,15 @@ UITLEG["vr_z8_spelbord"] = dict(   # z8-spelen
        "\n"
        "Right-click it to see the five best of this week and of all time in that game. For the Golden Knabbel Cup it doesn't matter who wins: "
        "every point goes to the order that is behind.")
+# zone 10, De Holle Berg (125-z10-wiki): no block of its own does something when clicked (the build lists none); in the mountain you click
+# vanilla things (the bell of the lorry station) or the game core of zone 8. Its decoration prizes (Z10SpelenRegistry.DECO) get no wiki page;
+# the lava flower of the hall of De Grote Pers does, so it says what it is.
+UITLEG["vr_zone10_hal6_lavabloem"] = dict(
+    nl="Een bloem die gewoon naast lava groeit en nooit verbrandt. Hij gloeit een beetje. Je vindt hem in een warme hoek van De Grote Pers in De "
+       "Holle Berg (Het Vadsrijk).\n"
+       "\n"
+       "Je kunt er niet tegenaan lopen en er gebeurt niks als je erop klikt: hij staat er alleen om mooi te zijn.",
+    en="A flower that simply grows next to lava and never burns. It glows a little. You find it in a warm corner of De Grote Pers in The Hollow "
+       "Mountain (the Vadsrijk).\n"
+       "\n"
+       "You walk right through it and nothing happens when you click it: it is only there to look nice.")

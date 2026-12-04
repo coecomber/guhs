@@ -457,7 +457,7 @@ class Bouwer:
         # U-SITE round 3: zone 6 has no FTB header yet -> a 1024x160 band cut from the story concept picture (Rozenkloof)
         # 113-wiki: zone 7's band, cut once from renders-vadswatt/skyline_duinen.png; 120-wiki: zone 8 (renders-ridders/toernooiveld_a_ooghoogte)
         # and zone 9 (renders-sprookjes/_zone/boek2_ooghoogte_1), 1024 x 160 each
-        for zn in (7, 8, 9):
+        for zn in (7, 8, 9, 10):   # (125-z10-wiki: zone 10 = renders-holleberg/hal5_kristalkathedraal, cut once)
             kop = os.path.join(self.root, "docs", "wiki", f"vadsrijk_kop_zone{zn}.webp")
             if os.path.exists(kop):
                 shutil.copyfile(kop, os.path.join(img, f"kop_zone{zn}.webp"))
@@ -676,7 +676,7 @@ class Bouwer:
         if self.open_zones < 6:   # X-SITE: one card for every zone that is not published yet
             from .poort import teaser
             zk += teaser(t)
-        zeven_en, zeven_nl = {9: ("nine", "negen"), 8: ("eight", "acht"), 7: ("seven", "zeven")}.get(min(self.open_zones, 9), ("six", "zes"))   # 120-wiki
+        zeven_en, zeven_nl = {10: ("ten", "tien"), 9: ("nine", "negen"), 8: ("eight", "acht"), 7: ("seven", "zeven")}.get(min(self.open_zones, 10), ("six", "zes"))   # 120-wiki; 125-z10-wiki
         snel = [("gids.html", "New here? The guide", "Nieuw? De gids", "Your first hour, step by step.", "Je eerste uur, stap voor stap."),
                 ("kaart.html", "The world map", "De wereldkaart", "Zones, levels, campfires, bosses, airships.", "Zones, levels, kampvuren, bazen, luchtschepen."),
                 ("quests/index.html", "Quests", "Quests", "Every quest with a walkthrough (spoiler button).", "Elke quest met een walkthrough (spoilerknop)."),
@@ -766,7 +766,7 @@ class Bouwer:
         waar = ('<div class="tscroll"><table class="data sort"><thead><tr><th class="num">' + t("Level", "Level") + "</th><th>Zone</th><th>"
                 + t("Area", "Gebied") + "</th><th>" + t("What", "Wat") + "</th></tr></thead><tbody>" + "".join(rijen) + "</tbody></table></div>")
         topics = "".join(f'<div class="kaartje" data-zone="{GIDS_ZONE.get(g["id"], 1)}"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
-                         for g in self.d["gids"] if not re.match(r"z[2-9]_", g["id"]))   # 113-wiki: the zone topics live on the zone hubs now
+                         for g in self.d["gids"] if not re.match(r"z[2-9]_|zone1\d_", g["id"]))   # 113-wiki: the zone topics live on the zone hubs now
         topics += (f'<div class="kaartje"><h3>{t("Per zone", "Per zone")}</h3><p>{t("What the guide tells about one zone (its town, travel, its own systems) is on that zone page, tab Overview.", "Wat de gids over één zone vertelt (de stad, reizen, de eigen systemen) staat op die zonepagina, tab Overzicht.")}</p>'
                    + "<p>" + " &middot; ".join(f'<a href="zones/{z["id"]}.html"{dzone(z["nr"])}>{ESC(z["naam"])}</a>' for z in self.d["zones"] if z["nr"] != stijl.PARADIJS)
                    + "".join(f'<span data-zone="{z["nr"]}"> &middot; <a href="zones/{z["id"]}.html">{ESC(z["naam"])}</a></span>' for z in self.d["zones"] if z["nr"] == stijl.PARADIJS) + "</p></div>")
@@ -828,6 +828,11 @@ class Bouwer:
         if z["id"] == "zone8":   # 120-wiki: the raid of Het Ridderrijk, behind the reveal (one spoiler card)
             from . import onthulling
             bz += onthulling.kaartje(self, P)
+        geheim10 = ""
+        if z["id"] == "zone10":   # 125-z10-wiki: the raid De Grote Pers (a normal card) and the secrets of the mountain (in the story tab)
+            from . import onthulling
+            bz += onthulling.raid10_kaartje(self, P)
+            geheim10 = onthulling.kaartje10(self, P)
         ws = [w for w in self.d["wezens"] if w["zone"] == z["id"] and not w["critter"]]
         qs = [q for q in self.d["quests"] if q["zone"] == z["id"]]
         hq = [q for q in qs if q["soort"] == "hoofd" and not is_nl(q["id"])]
@@ -836,8 +841,11 @@ class Bouwer:
         sl = "".join(f'<li><a href="../systemen/sets.html#{s["id"]}">{ESC(s["naam"])}</a></li>' for s in sets)
         lore = "".join(f'<h3>{ESC(l["titel"])}</h3><p>{ESC(l["tekst"])}</p>' + "".join(f"<h4>{ESC(k)}</h4><p>{ESC(v)}</p>" for k, v in l["stukken"])
                        for l in self.d["lore"] if l["zone"] == z["id"])
+        from .poort import gids_zone
         gids = "".join(f'<div class="kaartje"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
-                       for g in self.d["gids"] if re.match(r"z[2-9]_", g["id"]) and int(g["id"][1]) == n)
+                       for g in self.d["gids"] if re.match(r"z[2-9]_|zone1\d_", g["id"]) and gids_zone(g) == n)
+        from . import holleberg   # 125-z10-wiki: De Holle Berg's own cards (dungeon, games, mounts, pets, music)
+        gids += holleberg.kaartjes(self, z, P)
         geheim = sum(v for k, v in self.d["geheimen"].items() if (self.gebied.get(k, {}).get("zone") or k) == z["id"])
         info = feiten([(t("Levels", "Levels"), lv(z["lv"])), (t("Town", "Stad"), self.l_gebied(z["hub"], P)),
                        (t("Quests", "Quests"), str(len([q for q in qs if q["soort"] != "geheim"]))), (t("Characters", "Personages"), str(len(npcs))),
@@ -853,6 +861,8 @@ class Bouwer:
             vh = ""
             if hq:
                 vh += f'<h2>{t("Main story", "Hoofdverhaal")}</h2><ol>' + "".join(f"<li>{self.l_quest(q['id'], P)} {lv([q['lv'], q['lv']])}</li>" for q in hq) + "</ol>"
+            if geheim10:
+                vh += geheim10
             if qs:
                 soorten = "".join(f'<option value="{k}">{ESC(v[1])}</option>' for k, v in SOORT_Q.items() if any(q["soort"] == k for q in qs))
                 extra = f'<select data-filter="#zq" data-filter-attr="soort" aria-label="Soort"><option value="">Elke soort</option>{soorten}</select>'
@@ -992,8 +1002,9 @@ class Bouwer:
             i = rij.index(q)
             vorige = self.l_quest(rij[i - 1]["id"], P) if i > 0 else ""
             volgende = self.l_quest(rij[i + 1]["id"], P) if i + 1 < len(rij) else ""
+            echt = ((self.d.get("onthulling") or {}).get("z10quests") or {}).get(q["id"]) or q   # 125-z10-wiki: HTML only, behind the spoilers
             stappen = []
-            for d in q["doelen"]:
+            for d in echt["doelen"]:
                 waar = self._stap_waar(d, P)
                 if waar and d["geheim"] and q["soort"] != "geheim":   # wiki-gids: secret steps keep their own spoiler (a secret quest is one already)
                     waar = spoiler(waar, "A secret: click for the spot", "Een geheim: klik voor de plek")
@@ -1015,13 +1026,15 @@ class Bouwer:
                            (t("Previous", "Vorige"), vorige), (t("Next", "Volgende"), volgende)])
             body = f'<p class="lead game-text">{ESC(q["tekst"])}</p>' if q["tekst"] else ""
             body += f'<h2>{t("Walkthrough", "Walkthrough")}</h2>' + spoiler(stap_h, "Show the steps", "Laat de stappen zien")
-            if q["bezig"]:
-                body += f'<h3>{t("Hint while you are busy", "Tip als je bezig bent")}</h3>' + spoiler(f'<p class="game-text">{ESC(q["bezig"])}</p>')
-            if q["aanbod"] or q["klaar"]:
+            if echt is not q and echt["tekst"] != q["tekst"]:   # (the lead says too much: its real text behind a click)
+                body += spoiler(f'<p class="game-text">{ESC(echt["tekst"])}</p>', "The quest text (spoiler)", "De questtekst (spoiler)")
+            if echt["bezig"]:
+                body += f'<h3>{t("Hint while you are busy", "Tip als je bezig bent")}</h3>' + spoiler(f'<p class="game-text">{ESC(echt["bezig"])}</p>')
+            if echt["aanbod"] or echt["klaar"]:
                 body += f'<h2>{t("Dialogue", "Dialoog")}</h2>' + spoiler(
-                    (f'<h3>{t("When you take it", "Bij het aannemen")}</h3>' + dial(q["aanbod"]) if q["aanbod"] else "")
-                    + (f'<h3>{t("On the way", "Onderweg")}</h3>' + dial(q["onderweg"]) if q.get("onderweg") else "")
-                    + (f'<h3>{t("When you finish", "Bij het inleveren")}</h3>' + dial(q["klaar"]) if q["klaar"] else ""), "Show the dialogue", "Laat de dialoog zien")
+                    (f'<h3>{t("When you take it", "Bij het aannemen")}</h3>' + dial(echt["aanbod"]) if echt["aanbod"] else "")
+                    + (f'<h3>{t("On the way", "Onderweg")}</h3>' + dial(echt["onderweg"]) if echt.get("onderweg") else "")
+                    + (f'<h3>{t("When you finish", "Bij het inleveren")}</h3>' + dial(echt["klaar"]) if echt["klaar"] else ""), "Show the dialogue", "Laat de dialoog zien")
             if q["soort"] == "geheim":
                 body = spoiler(body, "A secret quest: click to show", "Een geheime quest: klik om te kijken")
             main = (f'<div data-zone="{n}"><nav class="crumbs"><a href="index.html">Quests</a><span aria-hidden="true">&rsaquo;</span>{ESC(self.zone_naam(q["zone"]))}</nav>'
@@ -1076,7 +1089,8 @@ class Bouwer:
         for x in self.d["npcs"]:
             P = f"npcs/{slug(x['id'])}.html"
             n = ZONE_NR[x["zone"]]
-            qs = "".join(f"<li>{self.l_quest(q, P)}</li>" for q in x["quests"])
+            qs = "".join(f"<li>{self.l_quest(q, P) if self.q.get(q, {}).get('soort') != 'geheim' else spoiler(self.l_quest(q, P), 'Secret quest: click to show', 'Geheime quest: klik om te kijken')}</li>"
+                         for q in x["quests"])   # (125-z10-wiki: a secret quest keeps its name behind a click here too)
             praat = "".join(f'<li>{ESC(r)}</li>' for r in x["praat"])
             info = feiten([("Zone", zbadge(x["zone"], self.zone_naam(x["zone"]))), (t("Where", "Waar"), ESC(x["waar"])),
                            (t("Map", "Kaart"), self.l_kaart(x["pos"], P) if x["pos"] else "")])
@@ -1160,6 +1174,9 @@ class Bouwer:
             if z["id"] == "zone8":   # 120-wiki: the raid of Het Ridderrijk, behind the reveal
                 from . import onthulling
                 rk = onthulling.kaartje(self, P)
+            if z["id"] == "zone10":   # 125-z10-wiki: the raid De Grote Pers
+                from . import onthulling
+                rk = onthulling.raid10_kaartje(self, P)
             delen.append(self.zonevak(z, '<div class="grid">' + "".join(self._baas_kaartje(b, P) for b in bz) + rk + "</div>", f'{len(bz)} {t("bosses", "bazen")}' + (" + raid" if rk else "")))
         regels = p("Every boss: a fight for everyone nearby. Your loot is personal: everyone who did at least 5% of the work gets their own chest. Fainted? You wake up at the arena door. Bosses get stronger with more players.",
                    "Elke baas: een gevecht voor iedereen in de buurt. Buit is persoonlijk: iedereen die minstens 5% van het werk deed krijgt een eigen kist. Flauwgevallen? Je wordt wakker bij de arenadeur. Bazen worden sterker met meer spelers.")

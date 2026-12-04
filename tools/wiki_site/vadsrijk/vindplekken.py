@@ -21,9 +21,11 @@ from . import javaplek, paradijs
 from .pages import ESC, t, p, slug, zl, ztok, is_nl, nlbadge, filterbalk, zbadge, ZONE_NR
 
 KLASSE = {"zone1": "NpcPlekken", "zone2": "Z2NpcPlekken", "zone3": "Z3NpcPlekken", "zone4": "Z4VerhaalPlekken", "zone5": "Z5VerhaalPlekken",
-          "zone6": "Z6VerhaalPlekken", "zone8": "Z8VerhaalPlekken", "zone9": "Z9VerhaalPlekken"}   # 120-wiki: + zones 8, 9
+          "zone6": "Z6VerhaalPlekken", "zone8": "Z8VerhaalPlekken", "zone9": "Z9VerhaalPlekken",   # 120-wiki: + zones 8, 9
+          "zone10": "Z10VerhaalPlekken"}   # 125-z10-wiki (its table is data + anchors: _z10_statics, not javaplek)
 NS = {"zone1": "vadsrijk.npc", "zone2": "vadsrijk.z2npc", "zone3": "vadsrijk.z3npc", "zone4": "vadsrijk.z4verhaal", "zone5": "vadsrijk.z5verhaal",
-      "zone6": "vadsrijk.z6verhaal", "zone8": "vadsrijk.z8verhaal", "zone9": "vadsrijk.z9verhaal", paradijs.ZONE: "vadsrijk.pp_leven"}
+      "zone6": "vadsrijk.z6verhaal", "zone8": "vadsrijk.z8verhaal", "zone9": "vadsrijk.z9verhaal", "zone10": "vadsrijk.zone10verhaal",
+      paradijs.ZONE: "vadsrijk.pp_leven"}
 
 # (zone, kind id, Java map ("VONDST:<soort>" = Z6VerhaalPlekken.VONDST[soort]; "POI:<prefix>" = a numbered POI series), the quest counter
 #  ("teller:<x>" / zone 1's bare "knuffel"/"aanwijzing"), lang sub-namespace for names/texts, also on the Geheimen page?, en, nl)
@@ -80,7 +82,16 @@ SOORTEN = [
     # (zone 9 without Doornguhsje's pancakes: the hidden fairy tale stays ??? on the site, see onthulling.py)
     ("zone9", "z9_klit", "Tangles", "Klitten"), ("zone9", "z9_bouwkoek", "Building biscuits", "Bouwkoeken"),
     ("zone9", "z9_pompoen", "Pumpkins", "Pompoenen"), ("zone9", "z9_kruimel", "Crumbs", "Kruimels"), ("zone9", "z9_appel", "Apples", "Appels"),
-    ("zone9", "z9_pion_spoor", "Pawn tracks", "Pionsporen"), ("zone9", "z9_bordje", "Signs", "Bordjes"))] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
+    ("zone9", "z9_pion_spoor", "Pawn tracks", "Pionsporen"), ("zone9", "z9_bordje", "Signs", "Bordjes"))] + [
+    # 125-z10-wiki: zone 10 (De Holle Berg): the Gelukssteentjes and the treasures (also in the Verkenningsboek), the counted finds of its
+    # quests and the spots of its collect goals (Z10VerhaalPlekken's vondst rows); the seven tablets lie in the hidden hall (onthulling.py)
+    ("zone10", "steentjes", "STEENTJE", "teller:zone10_steentje", "steentje", True, "Lucky stones", "Gelukssteentjes"),
+    ("zone10", "schatten", "SCHAT", None, "schat", True, "Treasure chests", "Schatkisten")] + [
+    ("zone10", k, "VONDST:" + k, ("teller:zone10_" + k) if tel else None, k if tel else None, False, en, nl) for k, tel, en, nl in (
+        ("spoor", True, "Tufts of wool (Flapoor)", "Plukjes wol (Flapoor)"), ("opateken", True, "Grandpa Bikkel's signs", "De tekens van opa Bikkel"),
+        ("tablet", True, "The seven tablets", "De zeven tabletten"), ("boorgat", True, "Drill holes", "Boorgaten"),
+        ("nest", True, "Dragons' nests", "Drakennesten"), ("glimzwam", False, "Glow mushrooms", "Glimzwammen"),
+        ("glimvis", False, "Glow fish", "Glimvissen"), ("steenwortel", False, "Stone roots", "Steenwortels"), ("erts", False, "Singing ore", "Zingend erts"))] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
 # a counted event that happens at a series of places: event -> ("poi"|"npc", id prefix)
 MELD_REEKS = {"z3_lantaarn:ring": ("poi", "z3_ring_"), "z3_grotlantaarn:aan": ("poi", "z3_grotlantaarn_"),
               "z5_soep:kom": ("npc", "z5_vluchteling_"), "z6_soep:kom": ("npc", "z6_vluchteling_")}
@@ -150,6 +161,65 @@ def _z89_statics(root, z, st):
     return uit
 
 
+def _z10_statics(root):
+    """125-z10-wiki: Z10VerhaalPlekken's static block in Python: its places are DATA (Z10WereldPlekken: the plekken jsons, a later source
+    wins) plus its own rows {kind:id, anchor, dx, dy, dz} (an exact hall spot with the same id wins), like the Java does."""
+    import os
+    from .bron import z10_plekken
+    base = os.path.join(root, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone10")
+    try:
+        bron = open(os.path.join(base, "verhaal", "Z10VerhaalPlekken.java"), encoding="utf-8").read()
+        ids = open(os.path.join(base, "Z10Ids.java"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    w = z10_plekken(root)
+    hub = w.get("zone10_onderdak")
+    NPC, POI, BRIEF, VONDST, SCHAT, STEENTJE, DOEL, VUUR = {}, {}, {}, {}, {}, {}, {}, {}
+
+    def lijst(naam, tekst):
+        m = re.search(naam + r"\s*=\s*List\.of\(([^)]*)\)", tekst)
+        return re.findall(r'"(\w+)"', m[1]) if m else []
+    for pid in lijst("WERELD_POI", bron):
+        if pid in w:
+            POI[pid] = w[pid]
+    for kind, anker, dx, dy, dz in re.findall(r'\{"([a-z]+:[\w:]+)", "(\w+)", "(-?\d+)", "(-?\d+)", "(-?\d+)"\}', bron):
+        d = kind.split(":")
+        fid = d[-1]
+        eigen = "zone10_" + d[1] + "_" + d[2] if d[0] == "vondst" else "zone10_brief_" + fid if d[0] == "brief" else fid
+        if eigen in w and eigen != anker:
+            b = w[eigen]
+        elif anker in w:
+            b = (w[anker][0] + int(dx), w[anker][1] + int(dy), w[anker][2] + int(dz))
+        else:
+            continue
+        if d[0] == "npc":
+            NPC[fid] = b
+        elif d[0] == "poi":
+            POI[fid] = b
+        elif d[0] == "brief":
+            BRIEF[fid] = b
+        elif d[0] == "vondst":
+            VONDST.setdefault(d[1], {})[d[1] + "_" + d[2]] = b
+            POI["zone10_" + d[1] + "_" + d[2]] = b
+    for i in (1, 2, 3):
+        if f"zone10_drakennest_{i}" in w:
+            VONDST.setdefault("nest", {})[f"nest_{i}"] = w[f"zone10_drakennest_{i}"]
+    for sid in lijst("SCHATTEN", ids):
+        if sid in w:
+            SCHAT[sid] = w[sid]
+    for n in range(1, 22):
+        if f"zone10_steentje_{n}" in w:
+            STEENTJE[f"steentje_{n}"] = w[f"zone10_steentje_{n}"]
+    m = re.search(r"for \(String g : List\.of\(([^)]*)\)\)", bron)
+    for g in lijst("GEBIEDEN", bron) + (re.findall(r'"(\w+)"', m[1]) if m else []):
+        DOEL[g] = POI.get(g) or w.get(g) or hub
+    for k in lijst("KAMPVUREN", ids):
+        b = w.get("zone10_kampvuur_" + k[7:])
+        if b:
+            VUUR[k] = b
+    return dict(NPC=NPC, POI=dict(w, **POI), BRIEF=BRIEF, VONDST=VONDST, SCHAT=SCHAT, STEENTJE=STEENTJE, GEBIED_DOEL=DOEL, KAMPVUUR=VUUR)
+
+
 class Gids:
     """The places of the game (evaluated Java) + the goal -> points rules. One per Bron (bron._gids())."""
 
@@ -158,6 +228,9 @@ class Gids:
         self.j = javaplek.Wereld(bron.root)
         self.k = {}
         for z, naam in KLASSE.items():
+            if z == "zone10":   # 125-z10-wiki
+                self.k[z] = _z10_statics(bron.root)
+                continue
             kl = self.j.klasse(naam)
             if kl:
                 kl.init()
@@ -383,6 +456,9 @@ class Gids:
         ns = NS[zone]
         if sub == "tijknuffel":
             return self.tekst(f"{ns}.tijknuffel.{fid}.naam") if f"{ns}.tijknuffel.{fid}.naam" in self.bron.nl else (f"#{i}", f"#{i}")
+        if zone == "zone10" and sub == "steentje":   # 125-z10-wiki: a lucky stone is its little face
+            nl, en = self.tekst(f"{ns}.steentje.{fid.rsplit('_', 1)[-1]}.gezicht")
+            return (nl, en) if nl else (f"#{i}", f"#{i}")
         if sub:
             nl, en = self.tekst(f"{ns}.{sub}.naam.{fid}", f"{ns}.{sub}.titel.{fid}", f"{ns}.{sub}.{fid}" if sub == "knuffel" else None)
             if nl:
@@ -396,6 +472,9 @@ class Gids:
             return self.tekst(f"{ns}.tijknuffel.{fid}.verhaal")
         if sub == "mistbrief":
             return self.tekst(f"{ns}.mistbrief.mistbrief_{fid.rsplit('_', 1)[-1]}")
+        if zone == "zone10" and sub and sub != "schat":   # 125-z10-wiki: "steentje.<n>.waar", "opateken.<n>", "tablet.<n>", or one text per kind
+            n = fid.rsplit("_", 1)[-1]
+            return tuple(re.sub(r"\s*\(?%s.*$", "", x).strip() for x in self.tekst(f"{ns}.{sub}.{n}.waar", f"{ns}.{sub}.{n}", f"{ns}.{sub}"))
         if sub and sub != "knuffel":
             return self.tekst(f"{ns}.{sub}.{fid}")
         return "", ""

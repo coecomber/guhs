@@ -46,7 +46,7 @@ MC_JAR = os.path.join(os.environ.get("APPDATA", ""), "PrismLauncher", "libraries
 T = 256
 ZOOMS = (0, -1, -2, -3, -4)
 MIST = 8             # blocks per pixel of mist.webp
-MAX_ZONE = 9         # (poort.MAX_ZONE: mist_<n>.webp for n = 6 .. MAX_ZONE - 1)
+MAX_ZONE = 10        # (poort.MAX_ZONE: mist_<n>.webp for n = 6 .. MAX_ZONE - 1; 125-z10-wiki: + zone 10 De Holle Berg)
 ZEERAND = 40         # water fades into the page's sea colour over this many blocks where the map tiles end
 ZEE = (31, 72, 142)  # that sea colour (stijl.py: #kaart background)
 
@@ -307,6 +307,10 @@ def dieptekaart(nv, x0, z0, W, H, stap=4):
     for a in range(0, len(gz), 64):
         X, Z = np.meshgrid(x0 + gx, z0 + gz[a:a + 64])
         G[a:a + 64] = np.clip(nv.kaartdiepte(X, Z), -2000, 2000)
+    # (125-z10-wiki: the Keizerrijk is a hard edge (DICHT), not a slope: a linear blend across it showed a few blocks of it where zone 10
+    # borders it; every grid point next to a DICHT one counts as DICHT, so a pixel between them is hidden. Only ever hides more.)
+    rond = ndimage.minimum_filter(G, size=3, mode="nearest")
+    G = np.where(rond <= -1999, rond, G)
     uit = np.zeros((H, W), np.float32)
     xx = np.arange(W) / stap
     for a in range(0, H, 1024):
@@ -433,17 +437,17 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     X, Z = np.meshgrid(bx0 + (np.arange(W // CEL) + 0.5) * CEL, z0 + (np.arange(H // CEL) + 0.5) * CEL)
     land = grond & zicht
     gb = Bron(root).gebieden()
-    ring_ids = ("z6_zijdeland", "z7_land", "z8_rijk", "z9_boek")
+    ring_ids = ("z6_zijdeland", "z7_land", "z8_rijk", "z9_boek", "zone10_berg")
     zone = np.zeros(land.shape, np.int8)
-    for nr in (6, 7, 8, 9):
+    for nr in (6, 7, 8, 9, 10):
         if nr <= 7:
             pol = np.array(PV.vorm(str(nr)))
             m = NV.in_veelhoek(X, Z, pol[:, 0], pol[:, 1])
-        else:   # 120-wiki: zone 8 and 9 fill their own box (VadsrijkZones; their own playable part of the nevel)
+        else:   # 120-wiki: zone 8 and 9 fill their own box (VadsrijkZones; their own playable part of the nevel); 125-z10-wiki: + 10
             bx = nv.zones[f"Z{nr}"]
             m = (X >= bx[0]) & (X <= bx[2] + 1) & (Z >= bx[1]) & (Z <= bx[3] + 1)
         for g in gb:
-            if g["id"].startswith(f"z{nr}_") and not g.get("laag") and g["id"] not in ring_ids:
+            if g["id"].startswith((f"z{nr}_", f"zone{nr}_")) and not g.get("laag") and g["id"] not in ring_ids:
                 b = g["doos"]
                 m |= (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1)
         zone[m & land & (zone == 0)] = nr
@@ -452,7 +456,7 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     zone[over & (Z > -1000) & (X < 4330)] = 6
     zone[over & (Z < -1601) & (X < 4480)] = 7
     uit = {}
-    for nr, naam in ((6, "zone6"), (7, "zone7"), (8, "zone8"), (9, "zone9"), (0, "niemandsland")):
+    for nr, naam in ((6, "zone6"), (7, "zone7"), (8, "zone8"), (9, "zone9"), (10, "zone10"), (0, "niemandsland")):
         m = land & (zone == nr)
         if nr == 0:
             m = ndimage.binary_opening(m, iterations=4)   # (no outline round the road strips into the nevel)
@@ -460,7 +464,7 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     # areas: the first match wins, like the game
     bezet = np.zeros(land.shape, bool)
     for g in gb:
-        mz = re.match(r"z([6-9])_", g["id"])
+        mz = re.match(r"z([6-9])_", g["id"]) or re.match(r"zone(10)_", g["id"])
         nr = int(mz[1]) if mz else 0
         if not nr or g.get("laag") or g["id"] in ring_ids:
             continue
@@ -471,8 +475,12 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     return {k: v for k, v in uit.items() if v}
 
 
-def knip(img, x0, z0, uit, kwaliteit=84):
-    """Leaflet tiles for every zoom in ZOOMS: tile (ix, iy) at zoom z = pixels [ix*256..) of the world scaled by 2^z."""
+def knip(img, x0, z0, uit, kwaliteit=84, dicht=None):
+    """Leaflet tiles for every zoom in ZOOMS: tile (ix, iy) at zoom z = pixels [ix*256..) of the world scaled by 2^z.
+    dicht (125-z10-wiki): the hard-closed columns (the Keizerrijk, DICHT in nevel.kaartdiepte). Below zoom 0 every pixel that touches one,
+    plus 4 pixels round it, is cleared: the downscale would otherwise blur open land over that edge (and the release check samples
+    a coarse grid)."""
+    from scipy import ndimage
     n = 0
     H, W = img.shape[:2]
     basis = Image.fromarray(img, "RGBA")
@@ -483,6 +491,12 @@ def knip(img, x0, z0, uit, kwaliteit=84):
         px0, pz0 = int(np.floor(x0 * s)), int(np.floor(z0 * s))
         bw, bh = max(1, int(round(W * s))), max(1, int(round(H * s)))
         im = basis if z == 0 else basis.resize((bw, bh), Image.LANCZOS if z < 0 else Image.NEAREST)
+        if z < 0 and dicht is not None and dicht.any():
+            m = np.array(Image.fromarray((dicht * 255).astype(np.uint8)).resize((bw, bh), Image.BOX)) > 0
+            m = ndimage.maximum_filter(m, size=9)
+            a = np.array(im.convert("RGBA"))
+            a[m] = 0
+            im = Image.fromarray(a, "RGBA")
         ix0, iy0 = px0 // T, pz0 // T
         ix1, iy1 = (px0 + bw - 1) // T, (pz0 + bh - 1) // T
         grenzen[z] = [ix0, iy0, ix1, iy1]
@@ -571,7 +585,7 @@ def main(argv=None):
         import shutil
         shutil.rmtree(a.uit)
     os.makedirs(a.uit)
-    n, grenzen = knip(img, x0, z0, os.path.join(a.uit, "tegels"))
+    n, grenzen = knip(img, x0, z0, os.path.join(a.uit, "tegels"), dicht=D <= -1999)
     Image.fromarray(mist, "RGBA").save(os.path.join(a.uit, "mist.webp"), "WEBP", quality=70, method=6)
     zicht_per = {}
     for nz in range(6, MAX_ZONE):   # 120-wiki: the site with only some zones of the mainland open (poort._tegels_continent)

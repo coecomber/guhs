@@ -163,7 +163,7 @@ def release(argv):
     lek_pp = paradijslek(site, a.root, full)
     # 120-wiki: the reveals of zone 8 and 9 (onthulling.py): never readable without a click, never in a data file
     from wiki_site.vadsrijk import onthulling
-    lek_o = onthulling.lek(site)
+    lek_o = onthulling.lek(site, a.open_zones)
     for rel, g in lek_o[:60]:
         print("  REVEAL LEAK", rel, "|", ", ".join(f"{w} ({k})" for w, k in g))
     print(f"  reveals (zone 8 raid/Brie, Doornguhsje, the weavers, the dog-ear's word, the page text): {len(lek_o)} files with a leak")

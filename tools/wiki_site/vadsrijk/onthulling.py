@@ -11,6 +11,16 @@ Rules (guhs_vw_tools/Z8_ADDENDUM.md, Z9_ADDENDUM.md, Z8_CONTRACT ch. 8, zone8/BO
           finds, clothes); her quests are secret quests (behind a click, like every hidden quest). The culprits who cut off the
           endings (the two weavers and their letters) are nowhere, nor is the word under the dog-ear, nor the page text of the map.
 
+  zone 10 (125-z10-wiki; VERHAAL10 4.4-5, 9, 11) Het Vergeten Rijk (the hall under Dieptal you only find in 'Schacht Dertien': its areas,
+          its people and its five side quests), the kingdom Nogdieper with King Wiewil and the six Kings Ikwil, the kitchen kitten that
+          took the last king's crown (who the Keizer was), the Duim who knows that Brie bluffs (De Grote Meter, his letter "Brie. Liegt.",
+          he sits on it after the raid) and the fate of the Bergeshart: never in the data or readable without a click. The site tells them
+          on the zone hub, each behind its own spoiler named after the quest it belongs to (kaartje10, HTML only), and on that quest's
+          own page: its walkthrough and dialogue spoilers show the real text (data["onthulling"]["z10quests"], HTML only); the lead,
+          the lists and the JSON carry the scrubbed one. The hall's areas and people are "???", its quests are secret quests. Maarschalk
+          Drukduim himself is no secret any more once zone 10 is open: the zone-8 rule "never Drukduim" only holds while it is closed.
+          The raid De Grote Pers has a normal card (raid10_kaartje).
+
 pas_toe(bron, data) runs at the end of Bron.build(), so the gate (poort.py), the pages and the JSON only ever see the scrubbed data.
 controle(tekst) is the grep of zone1check.py / the build report: the words that must never be visible.
 """
@@ -33,8 +43,20 @@ WEVERS_NPC = {"z9_niks", "z9_noppes"}
 WEVERS = re.compile(r"\bNiks\b(?! aan)|\bNoppes\b|geknipt|knippen voor iemand|Knip het", re.U)
 Z9_WEG = re.compile(r"\bvadsig\b|Sla zachtjes om|Toen viel de inkt om|nog lang en vadsig", re.I)   # the dog-ear's word, the page text
 Z9_GIDS_WEG = {"z9_doornguhsje"}
+# ---- zone 10 --------------------------------------------------------------------------------------------------------------------
+# what gives the hidden hall, the old kingdom, the kitten or the Duim's letter away (as text anywhere in zone-10 things)
+Z10_WEG = re.compile(r"Vergeten Rijk|Nogdieper|Wiewil|Ikwil|[Kk]eukenkat|\b[Kk]atje\b|Keukentje|Koningslaan|Eerste Koning|Koningsvuur|[Zz]evende [Kk]oning|"
+                     r"zes (?:zittende )?koningen|Mika-koningen|Nogsteeds|Stoffer\b|Galmvijf|\bBrie\b|\bbluft?\b|[Ee]enenveertig|\bLIEGT\b")
+Z10_RIJK_NPC = {"zone10_stoffer", "zone10_nogsteeds", "zone10_galmvijf", "zone10_poortbeeld_1", "zone10_poortbeeld_2", "zone10_poortbeeld_3",
+                "zone10_bikkel_rijk"}                       # the people of the hidden hall: "???" until you find it
+Z10_NA_NPC = {"zone10_drukduim_poort"}                      # the Duim holding the door open (after the last quest)
+Z10_RIJK_QUEST = {"zone10_vr1_scherven", "zone10_vr2_poorten", "zone10_vr3_aflossing", "zone10_vr4_vaandels", "zone10_vr5_echolied"}
+Z10_RIJK_GEBIED = {"zone10_vergeten_rijk", "zone10_koningslaan", "zone10_keukentje", "zone10_wachthuisje", "zone10_vergeten_trap"}
+Z10_GIDS_WEG = {"zone10_vergeten_rijk", "zone10_nogdieper"}  # (their text is on the reveal card)
+RIJK_HINT = "Een plek die je eerst moet vinden."
 # in ANY zone's text: the names that are the reveals themselves
-OVERAL = re.compile(r"Brie van Bluf|Lange Vinger|Generaal Brie|Rijdende Burcht|Doornguhsje|Doornslot|nog lang en vadsig")
+OVERAL = re.compile(r"Brie van Bluf|Lange Vinger|Generaal Brie|Rijdende Burcht|Doornguhsje|Doornslot|nog lang en vadsig|"
+                    r"Nogdieper|Wiewil|Ikwil|[Kk]eukenkatje|Vergeten Rijk|Brie\W{1,3}(?:[Ll]iegt|LIEGT|bluft)")
 
 VERKLAPT_NL = "(Dit stukje verklapt het verhaal: speel het zelf!)"
 VERKLAPT_EN = "(This bit gives the story away: play it yourself!)"
@@ -61,7 +83,27 @@ def verboden(zone, tekst):
         return bool(Z8_WEG.search(t) or Z8_WIELEN.search(t))
     if zone == "zone9":
         return bool(Z9_WEG.search(t) or WEVERS.search(t))
+    if zone == "zone10":
+        return bool(Z10_WEG.search(t))
     return False
+
+
+def knip(zone, tekst):
+    """125-z10-wiki: a text without the bits that tell too much: per sentence, first the comma part that says it ("..., bij de Eerste
+    Koning (het Koningsvuur), ..."), else the whole sentence. "" when nothing is left."""
+    if not verboden(zone, tekst):
+        return tekst
+    uit = []
+    for zin in re.split(r"(?<=[.!?])\s+", str(tekst)):
+        if not verboden(zone, zin):
+            uit.append(zin)
+            continue
+        delen = re.split(r",\s+", zin)
+        rest = [d for d in delen if not verboden(zone, d)]
+        if rest and len(rest) < len(delen):
+            z = ", ".join(rest)
+            uit.append(z if z.endswith((".", "!", "?")) else z.rstrip(",;: ") + ".")
+    return " ".join(uit)
 
 
 def zone_van(x):
@@ -69,7 +111,7 @@ def zone_van(x):
     z = _zone(x)
     if z:
         return z
-    m = re.match(r"(?:vr_)?z([89])", _id(x))
+    m = re.match(r"(?:vr_)?z([89])", _id(x)) or re.match(r"(?:vr_)?zone(10)_", _id(x))
     return f"zone{m[1]}" if m else ""
 
 
@@ -101,9 +143,9 @@ def pas_toe(bron, data):
     npcs = []
     for n in data.get("npcs", []):
         z, nid = _zone(n), _id(n)
-        if nid in WEVERS_NPC or nid in Z8_NA_NPC or nid.startswith(Z8_RAID):
+        if nid in WEVERS_NPC or nid in Z8_NA_NPC or nid.startswith(Z8_RAID) or nid in Z10_NA_NPC:
             continue
-        if nid in DOORN_NPC:
+        if nid in DOORN_NPC or nid in Z10_RIJK_NPC:
             n.update(naam="???", waar="", praat=[], pos=None, verborgen=True)
         elif verboden(z, n.get("naam")):
             continue
@@ -114,9 +156,13 @@ def pas_toe(bron, data):
         npcs.append(n)
     data["npcs"] = npcs
     # -- quests: Doornguhsje's are secret quests; any line that tells too much becomes a neutral one
+    import copy
+    z10q = {}
     for q in data.get("quests", []):
         z = _zone(q)
-        if q["id"] in DOORN_QUEST:
+        if z == "zone10":   # (the quest page shows the real walkthrough and dialogue behind its spoilers: HTML only)
+            z10q[q["id"]] = copy.deepcopy(q)
+        if q["id"] in DOORN_QUEST or q["id"] in Z10_RIJK_QUEST:
             q["soort"] = "geheim"
         for k in ("tekst", "bezig"):
             if verboden(z, q.get(k)):
@@ -126,6 +172,8 @@ def pas_toe(bron, data):
         for d in q.get("doelen", []):
             if verboden(z, d.get("tekst")):
                 d["tekst"] = VERKLAPT_NL
+            if verboden(z, d.get("waar")) or verboden(z, d.get("waar_en")):
+                d["waar"] = d["waar_en"] = ""
             for p in d.get("plekken") or []:
                 if verboden(z, p.get("label")) or verboden(z, p.get("label_en")):
                     p["label"] = p["label_en"] = None
@@ -134,27 +182,47 @@ def pas_toe(bron, data):
                 q[k] = _schoon_regels(z, q[k])
         b = q.get("beloning") or {}
         b["items"] = [x for x in b.get("items", []) if not verboden(z, x[0])]
+    data["onthulling"]["z10quests"] = {k: v for k, v in z10q.items() if v != next(q for q in data["quests"] if q["id"] == k)}
     # -- areas: the sleeping castle has no name until you find it
     for g in data.get("gebieden", []):
-        if g["id"] in DOORN_GEBIED:
+        if g["id"] in DOORN_GEBIED or g["id"] in Z10_RIJK_GEBIED:
             g["naam"] = g["naam_en"] = "???"
     # -- guide topics, lore
-    data["gids"] = [g for g in data.get("gids", []) if g["id"] not in Z8_GIDS_WEG | Z9_GIDS_WEG
+    data["onthulling"]["z10gids"] = {g["id"]: (g["titel"], g["tekst"]) for g in data.get("gids", []) if g["id"] in Z10_GIDS_WEG}
+    for g in data.get("gids", []):   # (125-z10-wiki: a zone-10 topic loses the sentence that tells, not the whole topic)
+        if _gids_zone(g) == "zone10" and g["id"] not in Z10_GIDS_WEG:
+            g["tekst"] = knip("zone10", g.get("tekst"))
+    data["gids"] = [g for g in data.get("gids", []) if g["id"] not in Z8_GIDS_WEG | Z9_GIDS_WEG | Z10_GIDS_WEG
                     and not verboden(_gids_zone(g), g.get("titel")) and not verboden(_gids_zone(g), g.get("tekst"))]
     data["lore"] = [x for x in data.get("lore", []) if not verboden(_zone(x), x.get("titel")) and not verboden(_zone(x), x.get("tekst"))]
     # -- the book mirror: a row that names it becomes ??? with a neutral hint
     for z in data.get("boek", []):
-        zz = "zone8" if z["zone"].startswith("zone8") else "zone9" if z["zone"].startswith("zone9") else ""
+        zz = "zone8" if z["zone"].startswith("zone8") else "zone9" if z["zone"].startswith("zone9") else "zone10" if z["zone"].startswith("zone10") else ""
         for c in z.get("categorieen", []):
             for e in c.get("dingen", []):
-                if verboden(zz, e.get("naam")) or verboden(zz, e.get("en")) or (zz == "zone9" and DOORN.search(e.get("hint") or "")):
-                    e.update(naam="???", en="???", geheim=True, hint=DOORN_HINT if zz == "zone9" else "", hint_en="", tekst="", beloning="", pos=None)
+                if verboden(zz, e.get("naam")) or verboden(zz, e.get("en")) or (zz == "zone9" and DOORN.search(e.get("hint") or "")) \
+                        or (zz == "zone10" and e.get("id") in Z10_RIJK_GEBIED):
+                    e.update(naam="???", en="???", geheim=True, hint=DOORN_HINT if zz == "zone9" else RIJK_HINT if zz == "zone10" else "", hint_en="",
+                             tekst="", beloning="", pos=None)
+                    for k in ("gebied_naam", "gebied", "lijst"):   # (125-z10-wiki: no area name, no map link either)
+                        e.pop(k, None)
                 elif verboden(zz, e.get("hint")) or verboden(zz, e.get("tekst")):
                     e.update(hint="", hint_en="", tekst="")
     # -- secrets list, finds
-    data["geheimen_lijst"] = [g for g in data.get("geheimen_lijst", []) if not (verboden(_zone(g), g.get("naam")) or verboden(_zone(g), g.get("tekst")))]
+    data["geheimen_lijst"] = [g for g in data.get("geheimen_lijst", []) if not (verboden(_zone(g), g.get("naam")) or verboden(_zone(g), g.get("tekst"))
+                                                                              or verboden(_zone(g), g.get("gebied_naam")) or g.get("gebied") in Z10_RIJK_GEBIED)]
     for s in data.get("vindplekken") or []:
-        s["dingen"] = [x for x in s.get("dingen", []) if not (verboden(_zone(s), x.get("naam")) or verboden(_zone(s), x.get("tekst")))]
+        s["dingen"] = [x for x in s.get("dingen", []) if not (verboden(_zone(s), x.get("naam")) or verboden(_zone(s), x.get("tekst"))
+                                                              or x.get("gebied") in Z10_RIJK_GEBIED)]
+        for i, x in enumerate(s["dingen"], 1):
+            x["nr"] = i
+        s["quests"] = [q for q in s.get("quests", []) if q not in Z10_RIJK_QUEST]
+    data["vindplekken"] = [s for s in data.get("vindplekken") or [] if s.get("dingen")]
+    sets = {s["id"] for s in data["vindplekken"]}
+    for q in data.get("quests", []) + list(data["onthulling"]["z10quests"].values()):   # (no link to a list that is gone)
+        for d in q.get("doelen", []):
+            if d.get("vind") and d["vind"] not in sets:
+                d["vind"] = None
     # -- items, creatures, bosses, pets, mounts, clothes, recipes: by name and text (any zone may name a zone-8/9 thing)
     for i in data.get("items", []):
         z = _zone(i)
@@ -163,12 +231,17 @@ def pas_toe(bron, data):
     for w in data.get("wezens", []):
         if verboden(_zone(w), w.get("tip")):
             w["tip"] = ""
+        if _zone(w) == "zone10":   # (no hidden area in a creature's list of places)
+            w["gebieden"] = [g for g in w.get("gebieden", []) if g not in Z10_RIJK_GEBIED]
+    data["geheimen"] = {k: v for k, v in data.get("geheimen", {}).items() if k not in Z10_RIJK_GEBIED}
     for b in data.get("bazen", []):
         for k in ("tip", "tip2"):
             if verboden(_zone(b), b.get(k)):
                 b[k] = ""
     pz = {h["id"]: f"zone{m[1]}" for h in (bron.rt or {}).get("huisdieren", []) for m in [re.search(r"vr_z([89])_", str(h.get("baas") or ""))] if m}
-    rz = {"ridderpaard": "zone8", "reuzenzwaan": "zone8", "zeepkist": "zone8", "pompoenkoets": "zone9", "voorleesboek": "zone9"}
+    pz.update({h: "zone10" for h in bron.Z10_HUISDIER})
+    rz = {"ridderpaard": "zone8", "reuzenzwaan": "zone8", "zeepkist": "zone8", "pompoenkoets": "zone9", "voorleesboek": "zone9",
+          "mijnlorre": "zone10", "rotsbok": "zone10", "glimrups": "zone10"}
     for k, zones in (("huisdieren", pz), ("rijdieren", rz), ("krachten", {})):
         data[k] = [x for x in data.get(k, []) if not any(verboden(zones.get(_id(x), ""), x.get(v)) for v in ("naam", "tekst", "bron"))]
     kl = data.get("kleding") or {}
@@ -181,16 +254,17 @@ def pas_toe(bron, data):
     data["punten"] = [x for x in data.get("punten", []) if not verboden(_zone(x), x.get("naam"))]
     # -- the browser's lang keys (vertaal.js): nothing of the raid or the reveal
     vt = data.get("vertaal") or {}
-    data["vertaal"] = {k: v for k, v in vt.items() if not re.search(r"z8raid|raid8|z8verhaal\.(na|onthuld)|z9verhaal\.(brief|scene)", k)
+    data["vertaal"] = {k: v for k, v in vt.items() if not re.search(r"z8raid|raid8|z8verhaal\.(na|onthuld)|z9verhaal\.(brief|scene)|zone10verhaal\.(scene|brief|tablet|na)", k)
                        and not (k.startswith("loot:") and k[5:] in weg_items)
-                       and not verboden("zone8" if "z8" in k else "zone9" if "z9" in k else "", v)}
+                       and not verboden("zone10" if "zone10" in k else "zone8" if "z8" in k else "zone9" if "z9" in k else "", v)}
     # -- the title Nerd: kept, but "nog niet te verdienen" (BOUWPLAN 2.4)
-    notes.append(f"onthulling: zone-8 raid behind the reveal ({len(raid_items)} raid items on the spoiler card only); Doornguhsje ???")
+    notes.append(f"onthulling: zone-8 raid behind the reveal ({len(raid_items)} raid items on the spoiler card only); Doornguhsje ???; "
+                 f"zone 10: Het Vergeten Rijk ??? ({len(Z10_RIJK_QUEST)} secret quests), {len(data['onthulling']['z10quests'])} quest pages with their own spoilers")
     return notes
 
 
 def _gids_zone(g):
-    m = re.match(r"z(\d)_", g.get("id") or "")
+    m = re.match(r"z(\d)_", g.get("id") or "") or re.match(r"zone(10)_", g.get("id") or "")
     return f"zone{m[1]}" if m else ""
 
 
@@ -224,21 +298,101 @@ def kaartje(b, P):
     return f'<div class="kaartje" data-zone="8">{inner}</div>'
 
 
+# ---- zone 10 ------------------------------------------------------------------------------------------------------------------------
+def raid10_kaartje(b, P):
+    """125-z10-wiki: the raid De Grote Pers (zone hub + bosses page): no reveal, a normal card (its four parts, the bosses with their raid
+    tip, the Persvilt set). Empty when zone 10 is not in the data."""
+    from .pages import ESC, t, p
+    if not any(z["id"] == "zone10" for z in b.d["zones"]):
+        return ""
+    nl = b.bron_tx
+    delen = [(nl(f"vadsrijk.zone10raid.deel.{i}")[0], nl(f"vadsrijk.zone10raid.deel.{i}.onder")[0]) for i in range(1, 5) if b.heeft(f"vadsrijk.zone10raid.deel.{i}")]
+    bazen = [(nl(f"entity.guhs.vr_zone10_raid_baas_{k}")[0], re.sub(r"^Raid-tip: ", "", nl(f"vadsrijk.zone10raid.tip.{k}")[0]) if b.heeft(f"vadsrijk.zone10raid.tip.{k}") else "")
+             for k in ("knarsbeen", "kwark", "drukduim") if b.heeft(f"entity.guhs.vr_zone10_raid_baas_{k}")]
+    items = [i for i in b.d["items"] if i["id"].startswith("zone10_raid_")]
+    naam = nl("vadsrijk.zone10raid.titel")[0]
+    li = "".join(f'<li><b>{ESC(a)}</b>{(": " + ESC(o)) if o and not verboden("zone10", o) else ""}</li>' for a, o in delen)
+    bz = "".join(f'<li><b>{ESC(a)}</b>{(": " + ESC(tip)) if tip and not verboden("zone10", tip) else ""}</li>' for a, tip in bazen)
+    it = "".join(f"<li>{b.l_item(i['id'], P)}</li>" for i in items)
+    inner = (f'<h3>{ESC(naam)} <small class="muted">raid</small></h3>'
+             + p("After the main quest 'Onder de duim' the fortress of Maarschalk Drukduim is a raid for 1 to 10 players (recommended lv 90). "
+                 "Verzetsheraut Fluister waits on the quay of De Grote Pers: stand on the cushion for 3 seconds. Alone is fine too.",
+                 "Na de hoofdquest 'Onder de duim' is de vesting van Maarschalk Drukduim een raid voor 1 tot 10 spelers (aanbevolen lv 90). "
+                 "Verzetsheraut Fluister wacht op de kade van De Grote Pers: ga 3 tellen op het kussen staan. Alleen mag ook.")
+             + (f"<ol>{li}</ol>" if li else "") + (f'<h4>{t("The bosses", "De bazen")}</h4><ul>{bz}</ul>' if bz else "")
+             + (f'<h4>{t("Loot", "Buit")}</h4><ul>{it}</ul>' if it else ""))
+    return f'<div class="kaartje" data-zone="10">{inner}</div>'
+
+
+def kaartje10(b, P):
+    """125-z10-wiki: the reveals of De Holle Berg on the zone hub, each behind its own spoiler named after the quest where you learn it.
+    HTML only. Empty when zone 10 is not in the data."""
+    from .pages import ESC, t, p, spoiler, slug
+    if not any(z["id"] == "zone10" for z in b.d["zones"]):
+        return ""
+    O = b.d.get("onthulling") or {}
+    gids = O.get("z10gids") or {}
+    rijk = [g for g in b.alle["gebieden"] if g["id"] in Z10_RIJK_GEBIED]
+    nl_, en_ = b.bron_tx("vadsrijk.npc.q.zone10_hq04_schacht13.titel"), b.bron_tx("vadsrijk.npc.q.zone10_hq05_wiewil.titel")
+    namen = [b.bron_tx("vadsrijk.npc.naam." + n)[0] for n in sorted(Z10_RIJK_NPC) if b.heeft("vadsrijk.npc.naam." + n)]
+    qs = [x for x in sorted(Z10_RIJK_QUEST) if x in b.q]
+    deel1 = (f'<h4>{ESC(gids.get("zone10_vergeten_rijk", ("Het Vergeten Rijk", ""))[0])}</h4>'
+             + (f'<p>{ESC(gids["zone10_vergeten_rijk"][1])}</p>' if "zone10_vergeten_rijk" in gids else "")
+             + (f'<p><b>{t("Places", "Plekken")}:</b> ' + ", ".join(ESC(b.bron_tx("vadsrijk.kern.gebied." + g["id"])[0]) + f' <small class="muted">lv {g["lv"][0]}-{g["lv"][1]}</small>'
+                                                                  for g in rijk) + "</p>" if rijk else "")
+             + (f'<p><b>{t("Who lives there", "Wie er woont")}:</b> {ESC(", ".join(namen))}</p>' if namen else "")
+             + (f'<p><b>{t("Its quests", "De quests daar")}:</b> ' + ", ".join(f'<a href="{b.r(P)}quests/{slug(x)}.html">{ESC(b.bron_tx("vadsrijk.npc.q." + x + ".titel")[0])}</a>' for x in qs) + "</p>" if qs else ""))
+    deel2 = (f'<h4>{ESC(gids.get("zone10_nogdieper", ("Nogdieper", ""))[0])}</h4>'
+             + (f'<p>{ESC(gids["zone10_nogdieper"][1])}</p>' if "zone10_nogdieper" in gids else "")
+             + p("On the wall of the old royal kitchen someone drew a kitten with a crown that slides over its ears. Wachter Nogsteeds saw it happen: "
+                 "a grey kitchen kitten, always hungry, took the crown of the last king and walked out of the kingdom, east. It never looked back. "
+                 "Refugees say the Keizer wears a crown that is much too small.",
+                 "Op de muur van de oude koninklijke keuken heeft iemand een katje getekend met een kroon die over zijn oren zakt. Wachter Nogsteeds zag "
+                 "het gebeuren: een grijs keukenkatje, altijd honger, pakte de kroon van de laatste koning en liep het rijk uit, naar het oosten. Het keek "
+                 "nooit om. Vluchtelingen zeggen dat de Keizer een kroon draagt die veel te klein is."))
+    deel3 = p("When the heart has been cheered up it is empty: grey with one pink spot. Then the whole mountain comes over the bridge with real crystals, "
+              "soup, light and scarves, and sings the old lullaby to the tune of the miners' work song. The heart hums back and beats again, and for the "
+              "first time the Vadsleidingen falter. From deep in the rock, one boom: the Duim has noticed.",
+              "Als het hart is opgevrolijkt, is het leeg: grijs met één roze vlekje. Dan komt de hele berg over de hartbrug, met echte kristallen, soep, "
+              "licht en sjaals, en zingt het oude slaapliedje op de wijs van het werklied van de mijnwerkers. Het hart zoemt terug en klopt weer, en "
+              "voor het eerst haperen de Vadsleidingen. Van heel diep door de rots: één boem. De Duim heeft het gemerkt.")
+    deel4 = p("Maarschalk Drukduim knows that Brie bluffs. On De Grote Meter the pointer of Het Ridderrijk stands at zero, every day, and he counted "
+              "Brie's army on his thumb: forty-one. Klerk Kwark wrote his letter to the Keizer for him: 'Brie. Liegt.' After the raid he cannot tear it "
+              "up (he cannot pick anything up), so he sits on it. Then he holds a door open, for the first time, by choice.",
+              "Maarschalk Drukduim weet dat Brie bluft. Op De Grote Meter staat de wijzer van Het Ridderrijk op nul, elke dag, en hij telde het leger "
+              "van Brie op zijn duim: eenenveertig. Klerk Kwark schreef zijn brief aan de Keizer voor hem op: 'Brie. Liegt.' Na de raid kan hij hem niet "
+              "verscheuren (hij kan niks oppakken), dus gaat hij erop zitten. Daarna houdt hij een deur open, voor het eerst, omdat hij dat zelf wil.")
+    q6, q7 = b.bron_tx("vadsrijk.npc.q.zone10_hq06_bergeshart.titel")[0], b.bron_tx("vadsrijk.npc.q.zone10_hq07_pers.titel")[0]
+    inner = (f'<h3>{t("The secrets of the mountain", "De geheimen van de berg")}</h3>'
+             + p("Every part tells what one quest of the main story reveals. Only open it once you have played that quest.",
+                 "Elk stukje vertelt wat één quest van het hoofdverhaal onthult. Klik pas als je die quest hebt gespeeld.")
+             + spoiler(deel1, f"After '{nl_[1]}' (the hidden hall)", f"Na '{nl_[0]}' (de verborgen hal)")
+             + spoiler(deel2, f"After '{en_[1]}' (the old kingdom)", f"Na '{en_[0]}' (het oude rijk)")
+             + spoiler(deel3, f"After '{q6}' (the heart of the mountain)", f"Na '{q6}' (het hart van de berg)")
+             + spoiler(deel4, f"After '{q7}' and the raid (what the Duim knows)", f"Na '{q7}' en de raid (wat de Duim weet)"))
+    return f'<div class="kaartje" data-zone="10">{inner}</div>'
+
+
 # ---- the release check -----------------------------------------------------------------------------------------------------------
 # words that must never be readable without a click on the published site (zone1check --release greps them per page)
-NOOIT = re.compile(r"Brie van Bluf|Lange Vinger|Drukduim|Maarschalk|\bNiks\b(?= en Noppes)|\bNoppes\b|"
+NOOIT_10 = re.compile(r"Drukduim|Maarschalk")   # (zone 8's rule: only while zone 10 is closed; from --open-zones 10 he is that zone's raid boss)
+NOOIT = re.compile(r"Brie van Bluf|Lange Vinger|\bNiks\b(?= en Noppes)|\bNoppes\b|"
                    r"nog lang en vadsig|In goud\. .?vadsig|Sla zachtjes om|Toen viel de inkt om")
-ACHTER_KLIK = re.compile(r"Doornguhsje|Doornslot|Rijdende Burcht|Generaal Brie|Grote Stempel")
+ACHTER_KLIK = re.compile(r"Doornguhsje|Doornslot|Rijdende Burcht|Generaal Brie|Grote Stempel|"
+                         r"Nogdieper|Wiewil|Ikwil|[Kk]eukenkatje|Vergeten Rijk|Brie\W{1,3}(?:[Ll]iegt|LIEGT|bluft)")   # (125-z10-wiki)
 
 
-def controle(tekst):
-    """The forbidden words in a text that is readable without a click: [(word, 'nooit'|'klik')]."""
+def controle(tekst, n=99):
+    """The forbidden words in a text that is readable without a click: [(word, 'nooit'|'klik')]. n = the open zones (Drukduim may be
+    named from zone 10 on)."""
     uit = [(m, "nooit") for m in sorted(set(NOOIT.findall(tekst)))]
+    if n < 10:
+        uit += [(m, "nooit") for m in sorted(set(NOOIT_10.findall(tekst)))]
     uit += [(m, "klik") for m in sorted(set(ACHTER_KLIK.findall(tekst)))]
     return uit
 
 
-def lek(site):
+def lek(site, n=99):
     """zone1check --release: every published file. js/json/xml/txt: none of the words at all (the reveal card is HTML only). A page:
     none of them outside a spoiler (<details>; its <summary> counts as visible), titles and alt texts included, both languages.
     Returns [(file, [(word, kind)])]."""
@@ -285,15 +439,15 @@ def lek(site):
             if f.endswith(".html"):
                 z = Zonder()
                 z.feed(ruw)
-                g = controle(" ".join(z.tekst))
+                g = controle(" ".join(z.tekst), n)
             else:
-                g = controle(ruw)
+                g = controle(ruw, n)
             if g:
                 uit.append((os.path.relpath(pth, site).replace("\\", "/"), g))
     return uit
 
 
-def wiki_weg(site):
+def wiki_weg(site, n=99):
     """The main wiki (/wiki/, tools/make_wiki_site.py) builds a page for every vr_ item, block and creature: the ones that would give a
     reveal away go (poort.filter_wiki, at every --open-zones): the raid's things and trophy, the post-raid and sleeping-castle NPCs, the
     weavers, and any page whose title or text says one of the reveal names."""
@@ -303,9 +457,12 @@ def wiki_weg(site):
         if re.search(r"z8raid|trofee_raid8|z8_brie_na|z9_npc_(doornguhsje|geeuw|wekker|niks|noppes)|z9_slaapmuts", low):
             weg.append(pid)
             continue
-        if "vr_z8" in low or "vr_z9" in low or "vadsrijk" in low:
+        if re.search(r"zone10_npc_(stoffer|nogsteeds|galmvijf|poortbeeld|bikkel_rijk|drukduim_poort)", low):
+            weg.append(pid)
+            continue
+        if "vr_z8" in low or "vr_z9" in low or "vr_zone10" in low or "vadsrijk" in low:
             tekst = " ".join([pg.title or "", pg.title_en or "", pg.lead_nl or "", pg.lead_en or ""] + [str(v) for _, _, v in pg.infobox]
                              + [x[3] for x in pg.sections])
-            if NOOIT.search(tekst) or OVERAL.search(tekst):
+            if NOOIT.search(tekst) or OVERAL.search(tekst) or (n < 10 and NOOIT_10.search(tekst)) or ("zone10" in low and Z10_WEG.search(tekst)):
                 weg.append(pid)
     return weg
