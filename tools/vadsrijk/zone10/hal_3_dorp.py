@@ -250,7 +250,7 @@ def kampvuur_en_koor(B, G):
             if B.vloer(x, z) == 82 and W.lucht(x, y, z):
                 W.zet(x, y, z, K.trap("spruce", G.wand))
     B.plek("zone10_koor", *G.wereld(-3, 14, 0))
-    B.plek("zone10_koor_plek", *G.wereld(-6, 14, 0))
+    B.plek("zone10_koor_plek", 5204, 82, -2942)   # z10 integrator: on the terrace, not over its edge (Vindbaar audit; was G.wereld(-6, 14, 0))
     B.plek("zone10_emmentaler", *G.wereld(-6, -14, 0))
 
 
