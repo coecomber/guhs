@@ -145,6 +145,9 @@ public final class Recepten {
         for (String d : nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.RECEPTEN) {
             POST.put("z9_" + d, () -> nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.stapel(d, 1));
         }
+        for (String d : nl.juiced.guhs.feature.vadsrijk.zone10.afwerking.Z10Sier.RECEPTEN) {   // z10-afwerking: the deco of De Holle Berg (zone10/afwerking/Z10Sier)
+            POST.put("zone10_" + d, () -> nl.juiced.guhs.feature.vadsrijk.zone10.afwerking.Z10Sier.stapel(d, 1));   // z10-afwerking
+        }
         WAREN.put("snelpootjesdrankje", () -> new ItemStack(EcoSpul.SNELPOOTJESDRANKJE.get()));   // 1.10.4: no longer in the shops
         WAREN.put("vahoegdrankje", () -> new ItemStack(EcoSpul.VAHOEGDRANKJE.get()));
 
@@ -277,6 +280,14 @@ public final class Recepten {
         r("post_z9_boekensteun", Ambacht.SMEDEN, 66, 7, "post:z9_boekensteun", 1, i(4, "stoomeikhout"), i(3, "vadskoper"));
         r("post_z9_kaftgordijn", Ambacht.SMEDEN, 70, 7, "post:z9_kaftgordijn", 1, i(6, "poetskatoen"), i(1, "smeerhars"));
         r("post_z9_inktpotlamp", Ambacht.SMEDEN, 77, 7, "post:z9_inktpotlamp", 1, i(3, "vadskoper"), i(1, "gloeibrons"), i(1, "gloeipaling"));
+        // z10-afwerking: the deco of De Holle Berg (BOUWPLAN10 3, level 60-80; Bergsoep and Duimkoekje come out of the kitchen)
+        r("post_zone10_onderdekentje", Ambacht.SMEDEN, 61, 7, "post:zone10_onderdekentje", 1, i(6, "poetskatoen"), i(1, "zijdedraad"));   // z10-afwerking
+        r("post_zone10_knus_sokken", Ambacht.SMEDEN, 64, 7, "post:zone10_knus_sokken", 1, i(4, "poetskatoen"), i(2, "zijdedraad"));   // z10-afwerking
+        r("post_zone10_bergsoep", Ambacht.KOKEN, 65, 7, "post:zone10_bergsoep", 1, i(3, "dakmunt"), i(1, VIS7), i(1, HONING7));   // z10-afwerking
+        r("post_zone10_spaarschachtkist", Ambacht.SMEDEN, 67, 7, "post:zone10_spaarschachtkist", 1, i(5, "stoomeikhout"), i(2, "vadskoper"), i(1, "glinstergruis"));   // z10-afwerking
+        r("post_zone10_duimkoekje", Ambacht.KOKEN, 71, 7, "post:zone10_duimkoekje", 1, i(2, HONING7), i(2, "dakmunt"), i(1, "vonkenbloem"));   // z10-afwerking
+        r("post_zone10_vispotje", Ambacht.SMEDEN, 73, 7, "post:zone10_vispotje", 1, i(2, "gloeibrons"), i(1, "gloeipaling"), i(1, "smeerhars"));   // z10-afwerking
+        r("post_zone10_mijnbelletje", Ambacht.SMEDEN, 79, 7, "post:zone10_mijnbelletje", 1, i(3, "gloeibrons"), i(3, "vadskoper"), i(1, "ketelhout"));   // z10-afwerking
         r("post_sterrencape", Ambacht.SMEDEN, 80, 7, "post:sterrencape", 1, i(4, "gloeibrons"), i(6, "poetskatoen"), i(4, "glinstergruis"), i(2, "vonkenbloem"));
 
         // ---- U-AMBACHT2: T4 (zone 4, De Lampionkust) and T5 (zone 5, Hoogvads) Koken ------------------------------------------------

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/zone10sier/vispotje"
+    },
+    "facing=east": {
+      "model": "guhs:block/zone10sier/vispotje",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/zone10sier/vispotje",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/zone10sier/vispotje",
+      "y": 270
+    }
+  }
+}

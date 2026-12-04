@@ -106,10 +106,6 @@ public class Kristalreus extends Z10Baas {
         return true;
     }
 
-    @Override
-    protected String standInThema() {
-        return "zoutkolos";
-    }
 
     @Override
     protected String[] actieAnimaties() {

@@ -87,10 +87,6 @@ public class Knipperlicht extends Z10KerkerBaas {
         return "knipperlicht";
     }
 
-    @Override
-    protected String standInThema() {
-        return "kruimels";
-    }
 
     @Override
     protected String[] actieAnimaties() {

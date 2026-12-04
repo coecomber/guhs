@@ -94,6 +94,7 @@ public final class Z10DecorClient {
         });
         Z10Stand.Client.BIJ.add(s -> omslag(s[0], s[1]));
         Z10Decor.Client.BIJ.add(oud -> omslagBits(oud, Z10Decor.Client.bits()));
+        WereldstandClient.init(modBus);   // z10-afwerking: the story's world changes (smoke, thumbs, drills, hall 6 warm, refugees, stalls, signs, boats)
     }
 
     // ---- every tick ------------------------------------------------------------------------------------------------------------------

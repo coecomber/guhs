@@ -67,6 +67,9 @@ public final class Z10KerkerLoot {
         } else {
             l.add(poolStuk(p, level, r.nextDouble() < EPISCH_KANS ? Zeldzaamheid.EPISCH : Zeldzaamheid.ZELDZAAM, r));
             munten = 11000 + 70L * level;
+            if ("knipperlicht".equals(baas)) {   // z10-afwerking: the rare Lamp van Knipperlicht (5 %, not the first kill; zone10/afwerking/Z10Sierkleding)
+                nl.juiced.guhs.feature.vadsrijk.zone10.afwerking.Z10Sierkleding.lampKans(p, eerste, r);
+            }
         }
         List<ItemStack> uit = new ArrayList<>();
         for (ItemStack s : l) {

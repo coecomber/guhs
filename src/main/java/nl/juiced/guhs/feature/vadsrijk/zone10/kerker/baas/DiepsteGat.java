@@ -92,10 +92,6 @@ public class DiepsteGat extends Z10KerkerBaas {
         return 0.35;
     }
 
-    @Override
-    protected String standInThema() {
-        return "harnas";
-    }
 
     @Override
     protected String[] actieAnimaties() {

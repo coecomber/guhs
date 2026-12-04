@@ -214,6 +214,8 @@ def ploeghuis(B, a_c=0):
     B.plek("zone10_kiezelbaard", *G.wereld(8, -4, 0))
     B.plek("zone10_brief_meetlat", *G.wereld(7, 4, 0))
     B.gelukswand = nissen
+    for n, (x, y, z) in nissen:   # z10-afwerking: the niche cells as anchors (zone10_wand_<n> = the flag's string; decor draws the stone there)
+        B.plek(f"zone10_wand_{n}", x, y, z)
     # the bell frame over the door (the bell itself comes per player after di2), steentje 7 in the wall beside it
     for w in (-3, 3):
         for y in range(7, 11):

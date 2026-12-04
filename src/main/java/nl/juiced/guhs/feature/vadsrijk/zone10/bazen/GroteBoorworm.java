@@ -107,10 +107,6 @@ public class GroteBoorworm extends Z10Baas {
         return true;
     }
 
-    @Override
-    protected String standInThema() {
-        return "stoomwals";
-    }
 
     @Override
     protected String[] actieAnimaties() {
