@@ -86,7 +86,7 @@ final class DecorTekenaar {
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         Z10StandPayload s = Z10Stand.Client.nu();
-        if (s.gelegd() != 0 && Vec3.atCenterOf(Z10Decor.nis(11)).closerThan(cam, NIS_ZICHT)) {
+        if (s.gelegd() != 0 && !NisSteentjes.echt() && Vec3.atCenterOf(Z10Decor.nis(11)).closerThan(cam, NIS_ZICHT)) {
             nissen(l, pose, buffers, cam, s);
         }
         float tijd = l.getGameTime() + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);

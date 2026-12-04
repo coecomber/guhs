@@ -115,6 +115,7 @@ public final class Z10DecorClient {
             poortNa = klok + (n > 0 ? 5 : 20);
         }
         if (klok % 10 == 0) {
+            NisSteentjes.werk(l, oog, in, s);
             ROOSTER.werk(l, p, in && Z10Decor.roosterDicht(s) && bij(Z10Decor.rooster(), oog, BIJ) ? rooster(l) : List.of(), 64);
             LUIK.werk(l, p, in && bij(Z10Decor.kattenluik(), oog, BIJ) ? lucht(Z10Decor.kattenluik(s)) : List.of(), 16);
             BlockPos v = Z10Decor.kampvuur7();

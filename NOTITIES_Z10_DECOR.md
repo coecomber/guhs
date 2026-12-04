@@ -4,20 +4,6 @@ Everything here is drawn by the CLIENT from the viewer's own `Z10Stand` (plus tw
 nobody else sees it (Z10_CONTRACT 5). Sources: hall NOTITIES (hal2 VRAAG grate, hal3 niches/bell/kettle, hal5 VERZOEK grey layer, hal67 beams /
 campfire / cat flap / doors), BOUWPLAN10 2.6-2.8 and 4 ("Licht en grauw"), BESLOTEN B5.
 
-## HERVATTEN (pauze 2026-12-03, PC uit)
-- **Af (code geschreven, gecompileerd op 1 fout na die al verbeterd is):** alles uit hoofdstuk 2: zone10/decor/{Z10Decor, Z10DecorPayload, Z10Poort,
-  Z10Wachtlampen, Z10DecorGameTests}, client/{Z10DecorClient, ClientLaag, KathedraalGrauw, DecorTekenaar}; regels `z10-decor` in Z10HallenRegistry
-  (register + payloads), Z10HallenClient.init, tools/features/__init__.py (VERZOEK); TF-module vadsrijk_zone10_decor.py; Z10_IDS.md kopje "decor" (al bijgeschreven in guhs_vw_tools).
-- **Bezig:** de eerste testronde liep nog (gestart, niet afgewacht): log `guhs_vw_tools/z10decor/gametest1.log` (onvolledig). Compile-log
-  `guhs_vw_tools/z10decor/compile1.log` had 1 fout (`mc.level.random` protected) -> al vervangen door `getRandom()`, nog NIET opnieuw gecompileerd.
-  Na de compile nog aangepast (ook nog niet gecompileerd): poortlaag-tempo (`poortNa`) en de roosterflood (vlakken x +0/+2/+4, stopt aan de rand).
-- **Precies verder:** (1) `rm -rf .gradle/configuration-cache`; (2) `GUHS_SLOTS=2 bash C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_tools/gradle_slot.sh
-  C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z10_decor compileJava kaartPak runGameTestServer --offline -Pgt=Z10Decor,Z10Contract
-  > guhs_vw_tools/z10decor/gametest2.log 2>&1`; (3) fouten oplossen (vermoedelijk API-kleinigheden in de client of de tests `plekken`/`poort`);
-  (4) hoofdstuk 5 aanvullen met de uitslag; (5) WIP-commit vervangen door een gewone commit "z10 decor: ..." (niet amenden: nieuwe commit) en verslag.
-- **Laatste testcommando:** zie (2); laatste log: gametest1.log (afgebroken door de pauze).
-- **VERZOEKEN:** zie hoofdstuk 7 (wand-ankers zone10_wand_1..21, TF-regel, echte doorgang grote deuren = VRAAG hal67, Z10Stand-bits, wachtlamp-helper voor verhaal).
-
 ## 1. Files
 | file | what |
 |---|---|
@@ -29,7 +15,8 @@ campfire / cat flap / doors), BOUWPLAN10 2.6-2.8 and 4 ("Licht en grauw"), BESLO
 | `zone10/decor/client/Z10DecorClient.java` | ticks, block layers, fog, particles, sounds on change |
 | `zone10/decor/client/ClientLaag.java` | the general per-viewer block layer (the Hal3/Hal4/zone-7 drawbridge technique, made general) |
 | `zone10/decor/client/KathedraalGrauw.java` | hall 5 grey (palette swap in the client's chunk copy) |
-| `zone10/decor/client/DecorTekenaar.java` | per frame, near only: steentjes in the niches, the lamp beams |
+| `zone10/decor/client/DecorTekenaar.java` | per frame, near only: the lamp beams (and the fallback pebbles in the niches) |
+| `zone10/decor/client/NisSteentjes.java` | the niche stones with the real stone's model (client-only item displays, as Vindbaar's VondstClient) |
 | `tools/features/vadsrijk_zone10_decor.py` | the slice's TF module (empty: no assets, no texts) |
 | shared, one line each, marked `z10-decor` | `Z10HallenRegistry.register` + `.payloads`, `Z10HallenClient.init`, `tools/features/__init__.py` (VERZOEK) |
 
@@ -43,7 +30,7 @@ campfire / cat flap / doors), BOUWPLAN10 2.6-2.8 and 4 ("Licht en grauw"), BESLO
 | great doors | the slab (5 500 cells) | as built (the tiles are shut); if the tiles ever leave the slab free, the client draws it shut | after `zone10_poort_open`: the slab's door cells become invisible BARRIER cells (no rubber-banding against the server's door), the two leaves stand out on the square along the passage walls (b +-22..25, a 6.5 -> -18.5), same pattern (iron bands, seams), the cat flap a hole in the tip | block layer, 900 cells per 5 ticks while it changes |
 | watch lamps | `zone10_wachtlamp_1..4` (hal6) | 4 pale cones, sweep +-70 deg away from the fortress, 18 deg down, 10 s there and back, clipped on the first solid block | after `zone10_duim_om`: still and dim | per frame, within 96 |
 | hall 7 campfire | `zone10_kampvuur_grenspoort` | unlit (cold), a little white ash + smoke | after `zone10_klaar`: the built lit fire, a burst of flame + sound | block layer |
-| Gelukssteentjes | niches `zone10_wand_1..21` (x 5215, rows 87/85/83, z -2962..-2950) | - | each laid-back steentje (`inWand(n)`): a pebble of the stone of its hall (granite, prismarine, tuff, cobbled deepslate, calcite, polished andesite, smooth basalt) | per frame, within 40, real block light |
+| Gelukssteentjes | niches `zone10_wand_1..21` (x 5215, rows 87/85/83, z -2962..-2950) | - | each laid-back steentje (`inWand(n)`): the SAME carved stone as the find in the world (item `guhs:vr_zone10_vd_steentje_<n>` of z10-steentjes, looked up by id) as a client-only item display, within 40; while that item is not registered: a pebble of the stone of its hall (block model, real light) | 21 display entities at most, only near the wall |
 | mine bell | under the chain of the frame over the ploeghuis door (5204,91,-2956) | - | after `zone10_di2_bel` (bit of `Z10DecorPayload`): a hanging bell (client block + its block entity), rings once when it comes | block layer |
 | boorkop kettle | the cauldron in the ploeghuis corner (5213,82,-2950) | an empty cauldron (built) | after `zone10_di5_boorworm`: full of soup, steam (cloud puffs) | block layer |
 
@@ -63,7 +50,8 @@ resonate (hall 5 pink, if you are in hall 5), bell, brewing (kettle).
 - FPS: nothing per frame. Per arriving chunk of the hall: one palette check per section, a 4 096-cell walk only for sections with pink.
 
 ## 4. FPS notes (lesson 1.5.2)
-- No entities, no loops over entities. Per frame only: up to 21 pebbles (within 40 of the wall) and 4 cones of 8 sides (within 96, each a
+- No loops over entities. The only entities: at most 21 client-only item displays in De Gelukswand (within 40, like Vindbaar's finds).
+  Per frame only: (fallback) up to 21 pebbles (within 40 of the wall) and 4 cones of 8 sides (within 96, each a
   ~36-step block lookup for the clip). Everything else is client blocks (zero cost per frame, in the chunk mesh) checked twice a second, and
   only near their spot (96; the gate 160).
 - The great doors are the one big thing: ~11 000 cells (slab + leaves) once, 900 per 5 ticks (about 3 s) with client light updates; then a
@@ -72,7 +60,8 @@ resonate (hall 5 pink, if you are in hall 5), bell, brewing (kettle).
 
 ## 5. Tests
 `GUHS_SLOTS=2 gradle_slot.sh <worktree> compileJava kaartPak runGameTestServer --offline -Pgt=Z10Decor,Z10Contract`
-(log `guhs_vw_tools/z10decor/gametest1.log`): see the report. Tests (batch `z10_decor`): `bits` (di2/di5 + dev, send only on change, one int,
+(log `guhs_vw_tools/z10decor/gametest2.log`, after merging 125-z10 e50cc8e28): **All 13 required tests passed** (z10_decor 6, z10_contract 6 + its
+extra). NisSteentjes (client) came after that run: compiled (`compile3.log`), not testable on the server. Tests (batch `z10_decor`): `bits` (di2/di5 + dev, send only on change, one int,
 client hook), `plan` (flags -> what is drawn, flap cells in the contract's door box), `plekken` (niches in hall 3 at the wall, bell/kettle at the
 ploeghuis, fire in hall 7, lamps in hall 6), `kleuren` (grey twins one to one, same light/sight), `poort` (slab cells, none in the flap, leaves
 outside the slab, frame round trip), `wachtlampen` (lit in front, dark behind, sweeps). The drawing itself is client side: check it in the client.
@@ -91,6 +80,7 @@ outside the slab, frame round trip), `wachtlampen` (lit in front, dark behind, s
 | integrator / hal3 | add the plekken `zone10_wand_1..21` (the niche cells, list in Z10_IDS "decor"; hal3's NOTITIES has them too) to `hal3.json` (or contract) | `Z10Decor.nis(n)` prefers the anchor, falls back to the built positions | open |
 | integrator | `Z10Stand` has no bits for side quests: decor sends its own `Z10DecorPayload` (di2, di5). If more per-player side-quest looks come, fold them into Z10Stand (one int more) | one state packet | info |
 | hal67 (+ contract) | a real per-player passage through the open great doors needs the slab FREE in the tiles plus a per-player door that is not a box (the slab is diagonal; a `Z10Deuren` box would catch the square in front). The client already draws the slab shut for whoever has no `zone10_poort_open` when the tiles are free | now the doors open visually only (invisible barrier cells) | VRAAG |
+| z10-steentjes | the niche stones use your item `guhs:vr_zone10_vd_steentje_<n>` (by id, "ground" display at 1.6x, bottom on the niche floor, facing west). Keep that id; if the model's size changes, the niche (1 x 1) must still hold it | one look for found and laid-back stones | info |
 | verhaal | `Z10Wachtlampen.ziet(x, y, z, tijd)` says which lamp's beam is on a spot (no walls; ray-trace from `bron(n)` for cover). `Z10Haken.sluip` sees you once anyway, so nothing is needed now; if the beams should catch you, ask the integrator to make the helper shared (rule 2) | hq07 | info |
 
 ## 8. In the test client (Dutch)
