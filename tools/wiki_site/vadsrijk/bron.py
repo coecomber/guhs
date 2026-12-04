@@ -1031,7 +1031,7 @@ class Bron:
         krachten = {k[len("vadsrijk.kleding.kracht."):]: v for k, v in self.nl.items() if k.startswith("vadsrijk.kleding.kracht.")}
         dingen = []
         for k, v in self.nl.items():
-            m = re.match(r"vadsrijk\.kleding\.ding\.([a-z]+)\.([a-z_]+)$", k)
+            m = re.match(r"vadsrijk\.kleding\.ding\.([a-z]+)\.([a-z0-9_]+)$", k)   # (125-z10-wiki: + zone10_* ids)
             if m:
                 dingen.append(dict(soort=m[1], id=m[2], naam=v, bron=self.t(k + ".bron", "")))
         return dict(soorten=soorten, krachten=krachten, dingen=dingen)

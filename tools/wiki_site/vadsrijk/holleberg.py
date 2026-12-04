@@ -3,7 +3,7 @@
 the four games, the three mounts, the five pets and the music of the mountain. The names and tips come from the game's lang (so they follow
 the game); the glue sentences are the site's own. Nothing here may tell a reveal of onthulling.py: every game text goes through
 onthulling.verboden first (a line that tells is left out), and the hidden hall is only "deep in the mountain".
-Published with the hub (data-zone 10): --open-zones 9 never writes it.
+Published with the hub (data-zone 10): --open-zones 9 never writes it. (z10-afwerking: + the deco recipes, game prizes and cosmetics.)
 """
 from .pages import ESC, th as t, p, slug   # (th: the texts below are escaped with ESC already)
 from . import onthulling
@@ -80,6 +80,33 @@ def kaartjes(b, z, P):
             li += f"<li><b>{t(ESC(naam[1]), ESC(naam[0]))}</b>" + (f": {t(ESC(bron[1]), ESC(bron[0]))}" if bron[0] else "") + "</li>"
     if li:
         uit.append(_kaart("Pets", "Huisdieren", f"<ul>{li}</ul>"))
+    # for home and to wear (z10-afwerking: the deco recipes "naar huis", the prizes of the games, the cosmetics of the bosses)
+    rec = [r for r in ((b.d.get("ambachten") or {}).get("recepten") or []) if r["id"].startswith("post_zone10_")]
+    li = ""
+    for r in sorted(rec, key=lambda r: r["level"]):
+        sid = r["id"][len("post_zone10_"):]
+        naam, uitleg = _tx(b, f"block.guhs.vr_zone10_sier_{sid}"), _tx(b, f"vadsrijk.zone10afwerking.sier.{sid}")
+        naam = naam if naam[0] else _tx(b, f"block.guhs.vr_zone10_spel_{sid}")
+        if not naam[0]:
+            continue
+        amb = {"smeden": ("Smithing", "Smeden"), "koken": ("Cooking", "Koken")}.get(r["ambacht"], (r["ambacht"], r["ambacht"]))
+        li += (f"<li><b>{t(ESC(naam[1]), ESC(naam[0]))}</b> <small class=\"muted\">({t(ESC(amb[0]), ESC(amb[1]))} {r['level']})</small>"
+               + (f": <i>{t(ESC(uitleg[1]), ESC(uitleg[0]))}</i>" if uitleg[0] else "") + "</li>")
+    prijs = [_tx(b, f"block.guhs.vr_zone10_spel_{k}") for k in ("echobel", "koekjesschaal")]
+    kl = [x for x in ((b.d.get("kleding") or {}).get("dingen") or []) if str(x.get("id", "")).startswith("zone10_")]
+    inner = ""
+    if li:
+        inner += (p(ESC("Decorations you make yourself and that go straight home (the recipes 'naar huis'):"),
+                    ESC("Versiering die je zelf maakt en die meteen naar huis gaat (de recepten 'naar huis'):")) + f"<ul>{li}</ul>")
+    if any(x[0] for x in prijs):
+        inner += p(ESC("Three stars in the Echo Game or the Biscuit Press: ") + ", ".join(t(ESC(x[1]), ESC(x[0])) for x in prijs if x[0]) + ".",
+                   ESC("Drie sterren in het Echospel of de Koekjespers: ") + ", ".join(t(ESC(x[1]), ESC(x[0])) for x in prijs if x[0]) + ".")
+    if kl:
+        inner += (f'<p><b>{t("For the Kledingkast", "Voor de Kledingkast")}:</b></p><ul>'
+                  + "".join(f"<li><b>{ESC(x['naam'])}</b>" + (f": {ESC(x['bron'])}" if x.get("bron") and not onthulling.verboden("zone10", x["bron"]) else "") + "</li>" for x in kl)
+                  + f'</ul><p><a href="{b.r(P)}systemen/kledingkast.html">{t("The Kledingkast", "De Kledingkast")}</a></p>')
+    if inner:
+        uit.append(_kaart("For home and to wear", "Voor thuis en om aan te trekken", inner))
     # the music
     schijf = _tx(b, "jukebox_song.guhs.zone10_slaap_maar_berg")
     uit.append(_kaart("Music", "Muziek", p(

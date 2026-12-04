@@ -83,6 +83,13 @@ def boek_zone(zid):
     return max(7, int(m[1])) if m[2] else int(m[1])
 
 
+def _boekrij_zone(rid):
+    """125-z10-wiki: the zone of a row of the Ambachten book: z2_..z9_ / zone10_ (also after "post_": the deco recipes); zone 1's own
+    z01_..z20_ quest ids stay zone 1."""
+    m = re.match(r"(?:post_)?(?:z([2-9])|zone(\d+))_", rid)
+    return int(m[1] or m[2]) if m else 1
+
+
 def gids_zone(g):
     m = re.match(r"z([2-9])_", g["id"]) or re.match(r"zone(1\d)_", g["id"])   # (125-z10-wiki: zone10_*)
     return int(m[1]) if m else GIDS_ZONE.get(g["id"], 1)
@@ -216,7 +223,7 @@ def filter_data(full, n):
     for z in d["boek"]:   # (the Ambachten book mixes the zones: its rows of closed zones go, "Plekken zone 9" with them)
         if boek_zone(z["zone"]) is None:
             for c in z.get("categorieen", []):
-                c["dingen"] = [e for e in c.get("dingen", []) if is_open(int((re.match(r"z(?:one)?(\d+)_", e.get("id") or "") or [0, 1])[1]), n)]
+                c["dingen"] = [e for e in c.get("dingen", []) if is_open(_boekrij_zone(e.get("id") or ""), n)]
             z["categorieen"] = [c for c in z.get("categorieen", []) if c["dingen"] and not re.search(r"zone (\d+)$", c.get("naam") or "") or
                                 c["dingen"] and is_open(int(re.search(r"zone (\d+)$", c["naam"])[1]), n)]
     d["routes"] = [r for r in d["routes"] if is_open(r.get("za"), n) and is_open(r.get("zb"), n)]
