@@ -97,8 +97,38 @@ public final class Effecten {
             case "spoor:drakenvonkjes" -> deeltje(l, ParticleTypes.SMALL_FLAME, x + ox, y + 0.25, z + oz, 0, 0.015, 0);   // z8-spelen VERZOEK
             case "spoor:lintjes" -> deeltje(l, r.nextBoolean() ? ParticleTypes.CHERRY_LEAVES : ParticleTypes.WAX_ON, x + ox, y + 0.3, z + oz, 0, 0, 0);   // z8-spelen VERZOEK
             case "spoor:muzieknootjes" -> deeltje(l, ParticleTypes.NOTE, x + ox, y + 0.3, z + oz, r.nextInt(24) / 24.0, 0, 0);
+            case "spoor:zone10_duimafdrukjes" -> duimafdruk(l, x, y, z, r);   // z10-afwerking
             default -> {
             }
+        }
+    }
+
+    // z10-afwerking: the trail of little thumbprints (zone10_duimafdrukjes) and the Lamp van Knipperlicht (zone10_knipperlicht)
+    private static boolean linksAf;
+
+    /** A little thumbprint on the ground, left and right in turn: two soft dots (the print and its ridge). */
+    private static void duimafdruk(ClientLevel l, double x, double y, double z, RandomSource r) {
+        linksAf = !linksAf;
+        double ox = (linksAf ? -0.18 : 0.18) + (r.nextDouble() - 0.5) * 0.08, oz = (r.nextDouble() - 0.5) * 0.08;
+        deeltje(l, new DustParticleOptions(0xB98CA0, 0.75f), x + ox, y + 0.02, z + oz, 0, 0, 0);
+        deeltje(l, new DustParticleOptions(0xE0BCCB, 0.5f), x + ox + 0.06, y + 0.03, z + oz + 0.06, 0, 0, 0);
+    }
+
+    /** True while the lamp is on: the work song's beat, kort, kort, kort, lang (a cycle of 40 ticks). */
+    static boolean knipperAan(long nu) {
+        int t = (int) Math.floorMod(nu, 40L);
+        return t < 3 || t >= 6 && t < 9 || t >= 12 && t < 15 || t >= 18 && t < 33;
+    }
+
+    /** The lamp hangs at your right hand and blinks; off, only a dim glass shows. */
+    private static void knipperlicht(ClientLevel l, Player p, long nu) {
+        double hoek = Math.toRadians(p.yBodyRot);
+        double x = p.getX() - Math.cos(hoek) * 0.55, z = p.getZ() - Math.sin(hoek) * 0.55, y = p.getY() + 0.85;
+        if (knipperAan(nu)) {
+            deeltje(l, new DustParticleOptions(0xFFE89A, 1.5f), x, y, z, 0, 0, 0);
+            deeltje(l, new DustParticleOptions(0xFFF8D8, 0.7f), x, y + 0.05, z, 0, 0, 0);
+        } else {
+            deeltje(l, new DustParticleOptions(0x7A6A48, 0.6f), x, y, z, 0, 0, 0);
         }
     }
 
@@ -117,6 +147,7 @@ public final class Effecten {
                 deeltje(l, ParticleTypes.FIREFLY, p.getX() + (rs.nextDouble() - 0.5) * 2.4, p.getY() + 0.4 + rs.nextDouble() * 1.6,
                         p.getZ() + (rs.nextDouble() - 0.5) * 2.4, 0, 0, 0);
             }
+            case "aura:zone10_knipperlicht" -> knipperlicht(l, p, nu);   // z10-afwerking
             default -> {
             }
         }

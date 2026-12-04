@@ -115,7 +115,7 @@ KAMPVUUR_NAAM = {"zone10_voet": "De voet van de berg", "zone10_onderdak": "Onder
 # ---- quest items and keepsakes: id -> (name, vanilla texture, lore) ----------------------------------------------------------------------
 QUEST_ITEMS = {
     "kom_soep": ("Kom soep van Kolenpan", "minecraft:item/mushroom_stew", "Linksom geroerd. Lauw is ook warm."),
-    "muziekschijf": ("Muziekschijf: Slaap maar, berg", "minecraft:item/music_disc_cat", "Het slaapliedje, op de wijs van het werklied."),
+    "muziekschijf": ("Muziekschijf: Slaap maar, berg", "minecraft:item/music_disc_cat", "Het slaapliedje, op de wijs van het werklied. Past in een jukebox."),
     "sjaal": ("Sjaal van Knus", "minecraft:item/red_wool", "Er loopt een rode draad doorheen. Van de mouw van het begin."),
     "vleermuisdons": ("Plukje vleermuisdons", "minecraft:item/feather", "Warm. Het was eerst een deken."),
     "onderdekentje": ("Sierdeken Onderdekentje", "minecraft:item/white_wool", "Voor altijd? Ja. Voor altijd."),

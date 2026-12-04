@@ -66,10 +66,6 @@ public class Stutreus extends Z10KerkerBaas {
         return "stutreus";
     }
 
-    @Override
-    protected String standInThema() {
-        return "deurwachters";
-    }
 
     @Override
     protected String[] actieAnimaties() {

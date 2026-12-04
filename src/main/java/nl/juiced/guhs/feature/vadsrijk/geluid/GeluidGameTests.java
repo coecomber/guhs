@@ -34,7 +34,8 @@ public class GeluidGameTests {
         // every area id that exists in kern Gebieden gets a streek or is a town (no gaps after a map regen)
         for (Gebieden.Gebied g : Gebieden.alle()) {
             String id = g.id();
-            if (id.equals("proeftuin") || g.stad()) {
+            if (id.equals("proeftuin") || g.stad()
+                    || id.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10) {   // z10: silent while closed (GeluidPlan)
                 continue;
             }
             helper.assertTrue(GeluidPlan.streek(id, 0, 64, 0) != null, "area without music/ambience: " + id);

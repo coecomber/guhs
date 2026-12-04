@@ -67,13 +67,13 @@ public final class Z10LevenRegistry {
     public static void payloads(PayloadRegistrar registrar) {
     }
 
-    /** The keepsake disc plays "Slaap maar, berg" in a jukebox (only when the story slice registered the item). */
+    /** The keepsake disc plays "Slaap maar, berg" in a jukebox (only when the story slice registered the item); one per stack, like every disc (z10-afwerking). */
     private static void schijf(ModifyDefaultComponentsEvent e) {
         if (!BuiltInRegistries.ITEM.containsKey(SCHIJF_ITEM)) {
             return;
         }
         Item item = BuiltInRegistries.ITEM.getValue(SCHIJF_ITEM);
-        e.modify(item, (b, ctx, it) -> b.set(DataComponents.JUKEBOX_PLAYABLE, new JukeboxPlayable(ctx.getOrThrow(SCHIJF_LIED))));
+        e.modify(item, (b, ctx, it) -> b.set(DataComponents.JUKEBOX_PLAYABLE, new JukeboxPlayable(ctx.getOrThrow(SCHIJF_LIED))).set(DataComponents.MAX_STACK_SIZE, 1));
     }
 
     /**
