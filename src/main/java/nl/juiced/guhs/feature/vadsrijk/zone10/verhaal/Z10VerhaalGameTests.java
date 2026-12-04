@@ -240,7 +240,11 @@ public class Z10VerhaalGameTests {
         try {
             Z10VerhaalRegistry.klaarzetten(p, 84);
             op(helper, p, Z10VerhaalPlekken.STEENTJE.get(5));
-            eis(fout, "found by walking up to it", Z10Stand.steentje(p, 5) && Z10Stand.steentjes(p) == 1 && !Z10Stand.inWand(p, 5));
+            eis(fout, "not found by walking up to it (it is an object you click)", !Z10Stand.steentje(p, 5));
+            p.setPos(Vec3.atBottomCenterOf(Z10VerhaalPlekken.STEENTJE.get(5)));
+            eis(fout, "picked up with a right-click", nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, Z10Vindbaar.STEENTJE, "steentje_5"));
+            eis(fout, "found once", Z10Stand.steentje(p, 5) && Z10Stand.steentjes(p) == 1 && !Z10Stand.inWand(p, 5)
+                    && !nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, Z10Vindbaar.STEENTJE, "steentje_5"));
             for (int n = 1; n <= 7; n++) {
                 Z10Vondsten.vindSteentje(p, n);
             }
@@ -368,11 +372,15 @@ public class Z10VerhaalGameTests {
             }
             case "sokken" -> Z10Haken.SOKKEN.forEach(s -> klik(helper, p, s, x));
             case "brief" -> {
+                Questlog.zetVlag(p, Z10Ids.VLAG_DUIM_OM, true);   // (two lie there only after the raid)
                 Z10VerhaalPlekken.BRIEF.forEach((id, b) -> {
-                    Questlog.zetVlag(p, Z10Ids.VLAG_DUIM_OM, true);   // (two lie there only after the raid)
+                    boolean had = Z10Verhaal.heeftBrief(p, id), wil = Z10Haken.wil(p, d.doel());   // (found earlier, walking past: it counts)
                     op(helper, p, b);
+                    helper.assertTrue(had || !wil || !Z10Verhaal.heeftBrief(p, id), "ga2 runs: letter " + id + " is clicked, not walked up to");
                 });
+                pak(helper, p, d.doel(), new java.util.LinkedHashMap<>(nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.mist(p, d)));
             }
+            case "kiezels", "flapoor" -> pak(helper, p, d.doel(), new java.util.LinkedHashMap<>(nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.mist(p, d)));
             case "gelukswand" -> {
                 for (int n = 1; n <= 21; n++) {
                     Z10Vondsten.vindSteentje(p, n);
@@ -433,10 +441,12 @@ public class Z10VerhaalGameTests {
         for (Map.Entry<String, BlockPos> e : plekken.entrySet()) {
             p.setPos(Vec3.atBottomCenterOf(e.getValue()));
             nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScenes.vergeet(p);
-            if (!nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, doel, e.getKey())) {
-                String soort = e.getKey().substring(0, e.getKey().lastIndexOf('_'));
-                Z10Vondsten.vind(p, helper.getLevel(), soort, e.getKey(), e.getValue());   // (vanzelf: the walking-up find)
+            var soort = nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.alle().get(doel);
+            if (soort != null && !soort.mist().apply(p).containsKey(e.getKey())) {
+                continue;   // (picked before, for another quest: not there now)
             }
+            boolean wil = Z10Haken.wil(p, doel);
+            helper.assertTrue(nl.juiced.guhs.feature.vadsrijk.vondst.Vondsten.pak(p, doel, e.getKey()) || !wil, "a right-click picks up " + doel + " " + e.getKey());
             Z10Verhaal.spoel(p);
             Praat.vergeet(p);
         }

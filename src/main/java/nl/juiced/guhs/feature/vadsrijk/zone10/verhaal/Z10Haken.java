@@ -120,7 +120,9 @@ public final class Z10Haken {
         NpcApi.MELD.add(Z10Haken::gemeld);
         for (Map<String, List<String>> m : PLEKKEN.values()) {
             for (String meld : m.keySet()) {
-                Vondsten.doelwit(Z10Ids.MELD + ":" + meld, p -> nogTeDoen(p, meld));
+                if (!Z10Vindbaar.KLIK_MELD.contains(meld)) {   // (those are objects you click: Z10Vindbaar registers them)
+                    Vondsten.doelwit(Z10Ids.MELD + ":" + meld, p -> nogTeDoen(p, meld));
+                }
             }
         }
     }
@@ -762,8 +764,9 @@ public final class Z10Haken {
             for (Map.Entry<String, List<String>> m : e.getValue().entrySet()) {
                 String meld = m.getKey();
                 Quest q = wachtend(p, Z10Ids.MELD + ":" + meld);
-                if (q == null || !q.id().equals(e.getKey()) || meld.equals("koekjes") && Z10Verhaal.heeft(Z10Ids.ACTIE_SPEL)) {
-                    continue;   // (the trays: with the slice spelen it melds one per tray handed out itself)
+                if (q == null || !q.id().equals(e.getKey()) || meld.equals("koekjes") && Z10Verhaal.heeft(Z10Ids.ACTIE_SPEL)
+                        || Z10Vindbaar.KLIK_MELD.contains(meld)) {
+                    continue;   // (the trays: with the slice spelen it melds one per tray handed out itself; the kiezels are clicked)
                 }
                 List<String> l = m.getValue();
                 for (int i = 0; i < l.size(); i++) {
@@ -772,15 +775,7 @@ public final class Z10Haken {
                         continue;
                     }
                     if (bij(p, l.get(i), Z10VerhaalPlekken.straal(l.get(i)) - 1.5) && eenmalig(p, k)) {
-                        String Z = Z10Verhaal.Z;
-                        String t = meld.equals("smeer") && l.size() == 1 ? "smeer.luik" : Language.getInstance().has(Z + meld + "." + i) ? meld + "." + i : meld;
-                        if (meld.equals("sokkel")) {
-                            Praat.scene(p, Z10Verhaal.SLEUTEL, List.of(verteller("sokkel." + i)));
-                        } else {
-                            Z10Verhaal.zeg(p, t, ChatFormatting.YELLOW);
-                        }
-                        Z10Verhaal.geluid(p, SoundEvents.WOOL_PLACE, 0.8f, 1.1f);
-                        meld(p, meld);
+                        gedaan(p, meld, l, i);
                         return true;
                     }
                     if (l.subList(0, i).contains(l.get(i))) {
@@ -790,6 +785,30 @@ public final class Z10Haken {
             }
         }
         return false;
+    }
+
+    private static void gedaan(ServerPlayer p, String meld, List<String> l, int i) {
+        String Z = Z10Verhaal.Z;
+        String t = meld.equals("smeer") && l.size() == 1 ? "smeer.luik" : Language.getInstance().has(Z + meld + "." + i) ? meld + "." + i : meld;
+        if (meld.equals("sokkel")) {
+            Praat.scene(p, Z10Verhaal.SLEUTEL, List.of(verteller("sokkel." + i)));
+        } else {
+            Z10Verhaal.zeg(p, t, ChatFormatting.YELLOW);
+        }
+        Z10Verhaal.geluid(p, SoundEvents.WOOL_PLACE, 0.8f, 1.1f);
+        meld(p, meld);
+    }
+
+    /** A meld at several places that is an object you click (Z10Vindbaar.KLIK_MELD): the spot {@code poi} was clicked. */
+    static void klikPlek(ServerPlayer p, String meld, String poi) {
+        Quest q = wachtend(p, Z10Ids.MELD + ":" + meld);
+        List<String> l = q == null ? null : PLEKKEN.getOrDefault(q.id(), Map.of()).get(meld);
+        for (int i = 0; l != null && i < l.size(); i++) {
+            if (l.get(i).equals(poi) && eenmalig(p, q.id() + "_" + meld + "_" + i)) {
+                gedaan(p, meld, l, i);
+                return;
+            }
+        }
     }
 
     /** Story moments at spots, and the stand-ins for the other slices. */
@@ -808,7 +827,6 @@ public final class Z10Haken {
             meld(p, "lichtspoor");
         }
         enkel(p, "roer", "zone10_ketel", ChatFormatting.YELLOW);
-        enkel(p, "flapoor", "zone10_vleermuisnest", ChatFormatting.LIGHT_PURPLE);
         enkel(p, "loslaten", "zone10_steiger", ChatFormatting.AQUA);
         enkel(p, "holte", "zone10_waterval_holte", ChatFormatting.AQUA);
         if (vrij && Z10Boot.verhaal(p)) {
