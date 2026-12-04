@@ -48,12 +48,12 @@ public final class Z7WezensSpawners {
     static final Map<String, Map<String, Integer>> STRAAT = new LinkedHashMap<>();
 
     static {
-        straat("pijpensteeg", "demper", 2, "demper_toeteraar", 1, "automaat_poetser", 2);
+        straat("pijpensteeg", "demper", 2, "demper_toeteraar", 1, "automaat_poetser", 2, "automaat_bezorger", 1);   // 1.12.5 (Luc): +1 Bezorger
         straat("glazen_passage", "demper_rookguh", 1, "automaat_poetser", 2, "automaat_bezorger", 1);
         straat("tweelinghof", "demper", 2, "demper_posterplakker", 1, "automaat_bezorger", 2);
         straat("spoelplein", "demper", 1, "demper_toeteraar", 1, "automaat_bezorger", 2);
-        straat("ertsplein", "demper_toeteraar", 1, "automaat_poetser", 2);
-        straat("spiraalplein", "demper", 2, "demper_rookguh", 1, "automaat_poetser", 1);
+        straat("ertsplein", "demper_toeteraar", 1, "automaat_poetser", 2, "automaat_bezorger", 1);   // 1.12.5
+        straat("spiraalplein", "demper", 2, "demper_rookguh", 1, "automaat_poetser", 1, "automaat_bezorger", 1);   // 1.12.5
         straat("kraanplein", "demper_posterplakker", 2, "automaat_bezorger", 2);
     }
 
@@ -91,7 +91,7 @@ public final class Z7WezensSpawners {
         return switch (gebied) {
             case "zuidoever" -> List.of(kever, bezorger, vonkje.metMax(2));
             case "hoeves" -> List.of(oogster, kever, poetser, wachter);
-            case "weiden" -> List.of(kever, oogster, bezorger.metMax(1));
+            case "weiden" -> List.of(kever, oogster, bezorger.metMax(2));   // 1.12.5: was 1
             case "kopermijn" -> List.of(koper, boor, kever.metMax(2));
             case "weerheuvel" -> List.of(vonkwezen, vonkje, spoel);
             default -> List.of(vonkwezen, spoel, vonkje, wachter);

@@ -125,7 +125,7 @@ public final class Automaten {
 
         @Override
         public double huisdierKans() {
-            return 0.03;   // 1.12.2 (user): was 1%
+            return 0.05;   // 1.12.5 (user, Luc): was 3% (1.12.2), 1% before
         }
 
         @Override
