@@ -113,8 +113,48 @@ public final class Z10WezensPlekken {
         REGIOS.add(new Regio("zone10w_" + id, g.id(), g.kern().minLevel(), g.kern().maxLevel(), c, straal, Integer.MIN_VALUE, Integer.MAX_VALUE, false, Map.of(soort, n)));
     }
 
+    /** The spots placed on the real floors of the built halls (tools/features/zone10_spawnplekken.py); without that file the shapes' points. */
+    public static final String DATA = "/data/guhs/vadsrijk/zone10/wezens/spawnplekken.json";
+    /** True when the spots come from the tiles (the data file), false = the fallback of the area shapes. */
+    public static final boolean OP_DE_VLOER;
+
     static {
-        vul();
+        OP_DE_VLOER = uitData();
+        if (!OP_DE_VLOER) {
+            vul();
+        }
+    }
+
+    private static boolean uitData() {
+        try (java.io.InputStream in = Z10WezensPlekken.class.getResourceAsStream(DATA)) {
+            if (in == null) {
+                return false;
+            }
+            com.google.gson.JsonObject o = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                    .getAsJsonObject();
+            for (com.google.gson.JsonElement e : o.getAsJsonArray("plekken")) {
+                com.google.gson.JsonObject r = e.getAsJsonObject();
+                Z10WereldPlekken.Gebied g = g(r.get("gebied").getAsString());
+                if (g == null) {
+                    continue;   // (an area that no longer exists: that spot goes)
+                }
+                com.google.gson.JsonArray c = r.getAsJsonArray("centrum");
+                BlockPos b = new BlockPos(c.get(0).getAsInt(), c.get(1).getAsInt(), c.get(2).getAsInt());
+                Map<String, Integer> m = new LinkedHashMap<>();
+                r.getAsJsonObject("wezens").entrySet().forEach(w -> m.put(w.getKey(), w.getValue().getAsInt()));
+                boolean grot = r.get("grot").getAsBoolean();
+                String id = "zone10w_" + r.get("id").getAsString();
+                POI.put(id, b);
+                REGIOS.add(new Regio(id, g.id(), g.kern().minLevel(), g.kern().maxLevel(), b, r.get("straal").getAsInt(),
+                        grot ? r.get("minY").getAsInt() : Integer.MIN_VALUE, grot ? r.get("maxY").getAsInt() : Integer.MAX_VALUE, grot, Map.copyOf(m)));
+            }
+            return !REGIOS.isEmpty();
+        } catch (Exception ex) {
+            com.mojang.logging.LogUtils.getLogger().error("zone10 wezens: {}", DATA, ex);
+            REGIOS.clear();
+            POI.clear();
+            return false;
+        }
     }
 
     private static void vul() {
