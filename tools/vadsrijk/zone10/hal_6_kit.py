@@ -254,14 +254,21 @@ def schrijf(W, regio, rots_van, uit=TEGELS, droog=False):
                 curbe = tg.nbt((tx, tz))
             if not regt.any() and not any(q[0] // T == tx and q[2] // T == tz for q in W.be):
                 continue
-            nieuw = np.where(regt[:, None, :], final[i0:i0 + T, :, k0:k0 + T], cur)
-            if np.array_equal(nieuw, W.orig[i0:i0 + T, :, k0:k0 + T]) and not any(q[0] // T == tx and q[2] // T == tz for q in W.be):
-                data = git_tegel(tx, tz)            # nothing of ours here: exactly the basis bytes (no encoding churn)
-                if data is not None and (not os.path.exists(p) or open(p, "rb").read() != data):
-                    if not droog:
-                        open(p, "wb").write(data)
-                    geschreven.append((tx, tz))
-                continue
+            # only OUR cells: where our build differs from the land (BASIS); every other cell keeps the CURRENT tile (other slices'
+            # work in shared columns survives; an integrator can rerun this on merged tiles)
+            mijn = final[i0:i0 + T, :, k0:k0 + T]
+            eigen = regt[:, None, :] & (mijn != W.orig[i0:i0 + T, :, k0:k0 + T])
+            vreemd = eigen & (cur != W.orig[i0:i0 + T, :, k0:k0 + T]) & (cur != mijn)
+            if vreemd.any():
+                # a cell another slice changed too: keep theirs unless it is one of ours from an earlier run (same kind of build)
+                naamid = np.array([hash(q.split("[")[0]) & 0x7FFFFFFF for q in W.pal] + [0] * (len(W.pal) + 64), np.int64)
+                anders = vreemd & ~np.isin(naamid[cur], np.unique(naamid[mijn[eigen]]))     # (a pass only changes states: ours)
+                if anders.any():
+                    xs_, ys_, zs_ = np.nonzero(anders)
+                    log(f"t_{tx}_{tz}: {int(anders.sum())} cellen van een andere slice gehouden, bv. "
+                        f"{[(int(a) + tx * T, int(b), int(c) + tz * T) for a, b, c in zip(xs_[:3], ys_[:3], zs_[:3])]}")
+                    eigen &= ~anders
+            nieuw = np.where(eigen, mijn, cur)
             be = {q: raw for q, raw in curbe.items() if nieuw[q] == cur[q] and nieuw[q] != 0}
             for (x, y, z), n in W.be.items():
                 if x // T == tx and z // T == tz:

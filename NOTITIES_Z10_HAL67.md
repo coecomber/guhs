@@ -11,7 +11,7 @@ python tools/vadsrijk/zone10/hal_6_bloem.py       # assets + texts of the lava f
 ```
 | file | what |
 |---|---|
-| `hal_6_kit.py` | window over tiles tx 82..89 x tz -52..-45 (zone-8 kit Venster), cells of our region read from the land's commit ae8d73721 (git show), the mountain's inside -> rock marker (flood fill of real air from the halls/galleries/square, only pure air conducts), writer: only our region changes, drawn enclosed blocks -> air, visible marker -> the hall's rock (maak10 palettes "pers"/"poort"), untouched tiles keep the basis bytes |
+| `hal_6_kit.py` | (writer, since the integration: start from the CURRENT tile and write only our own cells = where our build differs from the land; a cell another slice changed to another block is kept and logged) window over tiles tx 82..89 x tz -52..-45 (zone-8 kit Venster), cells of our region read from the land's commit ae8d73721 (git show), the mountain's inside -> rock marker (flood fill of real air from the halls/galleries/square, only pure air conducts), writer: only our region changes, drawn enclosed blocks -> air, visible marker -> the hall's rock (maak10 palettes "pers"/"poort"), untouched tiles keep the basis bytes |
 | `hal_6.py` | hall 6 (world-axis): moat, fortress, gate towers, gate + raised drawbridge, three press frames, quay, stair under the quay, Meterzaal, outworks, Duimtuintje, cranes, road, light |
 | `hal_7.py` | hall 7 + gallery 6-7 + outside square: gate (rotated with the passage, parallel to the face), cat flap, ring locks, two gate towers (cone roofs), Poorttoren + lookout, inner square, stalls, gallery decor, Vadsleidingen |
 | `hal_6_maak.py` | main; region, areas (GEBIEDEN6/7), walk check (zone-8 keuring) and a block-light check on every reached stand cell |
@@ -46,7 +46,8 @@ down in its roof slot with pink glow (static; the client may move them).
 
 - **The Persleiding of drill tower 3** (hal5 slice, 1fcb564bc, ends at (5301.4,91,-3186.8) at the gallery 5-6 mouth): continued in hall 6 at
   the same height and look (radius 1.6, light grey concrete + polished andesite, iron rings every 9, legs of polished blackstone) over the
-  quay and the moat into the fortress' west wall at (5343,91,-3187) (`hal_6.leiding_hal5`). Needs hal5's part to meet it after the merge.
+  quay and the moat into the fortress' west wall at (5343,91,-3187) (`hal_6.leiding_hal5`). It starts at hal5's real end (~5293,90,-3191),
+  so after the merge the two parts join without a gap.
 
 **Gallery 6-7**: every ~18 blocks a pair of cold lamp posts, a bench (one is a little shrine with a sock and a candle), chalk signs
 (GRENSPOORT >, NOG EVEN.); `zone10_gal_67`.

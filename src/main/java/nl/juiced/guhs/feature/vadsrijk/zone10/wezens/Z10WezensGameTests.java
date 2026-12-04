@@ -151,6 +151,7 @@ public class Z10WezensGameTests {
     public static void spawners(GameTestHelper helper) {
         List<String> fout = new ArrayList<>();
         eis(fout, "regions", Z10WezensPlekken.REGIOS.size() >= 30 && Z10WezensSpawners.ALLE.size() >= 50);
+        eis(fout, "placed on the real floors (spawnplekken.json)", Z10WezensPlekken.OP_DE_VLOER);
         for (Z10WezensPlekken.Regio r : Z10WezensPlekken.REGIOS) {
             BlockPos c = r.centrum();
             Z10WereldPlekken.Gebied g = r.grot() ? Z10WereldPlekken.gebied(c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5) : Z10WereldPlekken.gebied(c.getX() + 0.5, c.getZ() + 0.5);
