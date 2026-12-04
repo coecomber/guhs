@@ -46,7 +46,13 @@ public class NlBeest extends Entity implements GeoEntity {
 
     /** Server: one animal here. Null when the level refuses it. */
     static NlBeest maak(ServerLevel sl, Vec3 waar, float yaw, String model, String textuur, String animBestand, String anim, float schaal) {
-        NlBeest b = BeestjesRegistry.BEEST.get().create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+        return maak(BeestjesRegistry.BEEST.get(), sl, waar, yaw, model, textuur, animBestand, anim, schaal);
+    }
+
+    /** z10-leven: the same with another prop type (BeestjesRegistry.FIGUUR: the atmosphere figures of De Holle Berg). */
+    public static NlBeest maak(EntityType<NlBeest> type, ServerLevel sl, Vec3 waar, float yaw, String model, String textuur, String animBestand, String anim,
+            float schaal) {
+        NlBeest b = type.create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if (b == null) {
             return null;
         }

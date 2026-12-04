@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm;
 import nl.juiced.guhs.feature.vadsrijk.stadsleven.BlubLook;
+import nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10Leven;
 import nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Leven;
 
 /**
@@ -42,12 +43,19 @@ public final class NlBeestjes {
     static final String W = "vadsrijk/beestjes/";
     /** z9-leven: the models of the book's animals (slice wezens9). */
     static final String VOUWVOGEL = "vadsrijk/zone9/wezens/vouwvogel", WURM = "vadsrijk/zone9/wezens/huisdier_boekenwurmpje";
+    /** z10-leven: the models of the mountain's little animals (slice wezens10: its pets, here as wild ones that nobody can click). */
+    static final String Z10 = "vadsrijk/zone10/wezens/huisdier_";
 
     public enum Soort {
         EENDJES(true, 3), VISJES(true, 3), OTTER(true, 1), KIKKERS(false, 2), KONIJNTJES(false, 3), VLINDERS(false, 3), GUHKUDDE(false, 2),
         BLUBKUDDE(false, 1),
         /** z9-leven (Het Opengeslagen Boek only, never picked at random elsewhere): little paper birds, cheese tits, bookworms. */
-        VOUWVOGELTJES(false, 0), KAASMEESJES(false, 0), WURMPJES(false, 0);
+        VOUWVOGELTJES(false, 0), KAASMEESJES(false, 0), WURMPJES(false, 0),
+        /**
+         * z10-leven (De Holle Berg only, only at the fixed spots of {@code zone10.leven.Z10Leven}: inside the mountain the ground is found
+         * near the spot's own height, not by the height map): bats, glow worms, crystal snails, canaries, salamanders, glowing fish.
+         */
+        VLEERMUISJES(false, 0), LICHTPITJES(false, 0), KRISTALSLAKJES(false, 0), KANARIES(false, 0), SALAMANDERTJES(false, 0), GLIMVISJES(true, 0);
 
         /** Lives in the water (the others on land; the frogs on the bank). */
         public final boolean water;
@@ -127,7 +135,13 @@ public final class NlBeestjes {
 
     /** Where these animals live: the no-man's-land, (z8-leven) the hills, woods and fields of Het Ridderrijk and (z9-leven) the book. */
     public static boolean leefgebied(double x, double y, double z) {
-        return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z) || Z9Leven.beestjes(x, y, z);
+        return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z) || Z9Leven.beestjes(x, y, z)
+                || Z10Leven.beestjes(x, y, z);   // z10-leven
+    }
+
+    /** z10-leven: inside De Holle Berg (only the fixed spots; the ground is searched near the spot's own height)? */
+    static boolean berg(double x, double y, double z) {
+        return Z10Leven.binnen(x, y, z);
     }
 
     /** z9-leven: in the book only outside the tales' circles (the fixed spots may be inside); elsewhere everywhere animals live. */
@@ -137,6 +151,9 @@ public final class NlBeestjes {
 
     /** z9-leven: is this kind asleep now (only in the book: day animals and night animals)? */
     private static boolean slaapt(ServerLevel sl, Soort s, double x, double z) {
+        if (s == Soort.KANARIES) {
+            return nl.juiced.guhs.feature.vadsrijk.ritme.Rooster.nacht(sl);   // z10-leven: the canaries sleep at night (the rest of the mountain has no night)
+        }
         return boek(x, z) && !Z9Leven.wakker(s, nl.juiced.guhs.feature.vadsrijk.ritme.Rooster.nacht(sl));
     }
 
@@ -235,7 +252,8 @@ public final class NlBeestjes {
             }
         }
         for (ServerPlayer p : spelers) {
-            if (!leefgebied(p.getX(), p.getY(), p.getZ()) || !opMaaiveld(sl, p.getX(), p.getY(), p.getZ())) {
+            boolean berg = berg(p.getX(), p.getY(), p.getZ());   // z10-leven: inside the mountain only the fixed spots, no surface check
+            if (!leefgebied(p.getX(), p.getY(), p.getZ()) || !berg && !opMaaiveld(sl, p.getX(), p.getY(), p.getZ())) {
                 continue;
             }
             for (NlPlekken.Plek v : NlPlekken.ALLE) {
@@ -244,7 +262,7 @@ public final class NlBeestjes {
                 }
             }
             long rond = GROEPEN.stream().filter(g -> g.thuis.distanceToSqr(p.position()) < ZIEN * ZIEN).count();
-            if (rond < PER_SPELER && GROEPEN.size() < MAX && sl.getRandom().nextInt(3) == 0) {
+            if (!berg && rond < PER_SPELER && GROEPEN.size() < MAX && sl.getRandom().nextInt(3) == 0) {
                 probeerNieuw(sl, p, sl.getRandom());
             }
         }
@@ -321,6 +339,9 @@ public final class NlBeestjes {
     /** Makes a group of this kind near {@code bij} (searching {@code zoek} blocks for its habitat). Null when nothing fits. */
     @Nullable
     public static Groep maak(ServerLevel sl, Soort s, Vec3 bij, @Nullable String vast, RandomSource r, int zoek) {
+        if (berg(bij.x, bij.y, bij.z)) {
+            return maakInBerg(sl, s, bij, vast, r, Math.min(zoek, 8));   // z10-leven
+        }
         for (int poging = 0; poging < 16; poging++) {
             int x = Mth.floor(bij.x) + (poging == 0 ? 0 : r.nextInt(zoek * 2 + 1) - zoek), z = Mth.floor(bij.z) + (poging == 0 ? 0 : r.nextInt(zoek * 2 + 1) - zoek);
             if (!sl.isLoaded(new BlockPos(x, 64, z))) {
@@ -342,6 +363,57 @@ public final class NlBeestjes {
             return g;
         }
         return null;
+    }
+
+    /** z10-leven: a group inside the mountain: the floor (or the water) is searched near {@code bij}'s own height. */
+    @Nullable
+    static Groep maakInBerg(ServerLevel sl, Soort s, Vec3 bij, @Nullable String vast, RandomSource r, int zoek) {
+        for (int poging = 0; poging < 16; poging++) {
+            int x = Mth.floor(bij.x) + (poging == 0 ? 0 : r.nextInt(zoek * 2 + 1) - zoek), z = Mth.floor(bij.z) + (poging == 0 ? 0 : r.nextInt(zoek * 2 + 1) - zoek);
+            if (!sl.isLoaded(new BlockPos(x, Mth.floor(bij.y), z))) {
+                continue;
+            }
+            double y = s.water ? waterBij(sl, x, Mth.floor(bij.y), z) : grondBij(sl, x, Mth.floor(bij.y), z);
+            if (Double.isNaN(y)) {
+                continue;
+            }
+            Groep g = new Groep(sl, s, new Vec3(x + 0.5, y, z + 0.5), vast, s.water ? y : Double.NaN, sl.getGameTime());
+            vul(sl, g, r);
+            if (g.leden.isEmpty()) {
+                return null;
+            }
+            GROEPEN.add(g);
+            gemaakt++;
+            return g;
+        }
+        return null;
+    }
+
+    /** z10-leven: the walkable floor near height {@code y} (from 3 above to 8 below: a solid block with two free blocks on it), else NaN. */
+    static double grondBij(ServerLevel sl, int x, int y, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dy = 3; dy >= -8; dy--) {
+            m.set(x, y + dy, z);
+            BlockState onder = sl.getBlockState(m.below());
+            if (onder.isSolidRender() && sl.getBlockState(m).getCollisionShape(sl, m).isEmpty() && sl.getFluidState(m).isEmpty()
+                    && sl.getBlockState(m.above()).getCollisionShape(sl, m.above()).isEmpty()) {
+                return y + dy;
+            }
+        }
+        return Double.NaN;
+    }
+
+    /** z10-leven: the top of still water at least 2 deep near height {@code y} (the floaters' y), else NaN. */
+    static double waterBij(ServerLevel sl, int x, int y, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dy = 3; dy >= -6; dy--) {
+            m.set(x, y + dy, z);
+            if (sl.getFluidState(m).is(net.minecraft.tags.FluidTags.WATER) && sl.getBlockState(m.above()).isAir()
+                    && sl.getFluidState(m.below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                return y + dy + 0.88;
+            }
+        }
+        return Double.NaN;
     }
 
     private static void lid(Groep g, NlBeest b, RandomSource r) {
@@ -420,9 +492,30 @@ public final class NlBeestjes {
                             BlubLook.IDLE, BlubLook.SCHAAL), r);
                 }
             }
+            // z10-leven: the mountain's little animals (the pets' models of wezens10)
+            case VLEERMUISJES -> bergLeden(sl, g, r, "grotvleermuisje", 2 + r.nextInt(3), 3, "idle", 0.7f);
+            case LICHTPITJES -> bergLeden(sl, g, r, "lichtpitje", 3 + r.nextInt(3), 1.2, "idle", 0.6f);
+            case KRISTALSLAKJES -> bergLeden(sl, g, r, "kristalslakje", 2 + r.nextInt(2), 0, "idle", 0.7f);
+            case KANARIES -> bergLeden(sl, g, r, "mijnkanarie", 2 + r.nextInt(2), 0, "idle", 0.75f);
+            case SALAMANDERTJES -> bergLeden(sl, g, r, "salamandertje", 1 + r.nextInt(2), 0, "idle", 0.75f);
+            case GLIMVISJES -> {
+                for (int i = 0; i < 3 + r.nextInt(2); i++) {
+                    String tex = W + "visje" + (r.nextBoolean() ? "_zilver" : "");
+                    lid(g, NlBeest.maak(sl, c.add(r.nextDouble() - 0.5, -0.5, r.nextDouble() - 0.5), yaw, W + "visje", "textures/" + tex + ".png", W + "visje",
+                            "zwem", 0.7f + r.nextFloat() * 0.2f), r);
+                }
+            }
         }
         for (Lid l : g.leden) {
             l.pauze = 20 + r.nextInt(60);
+        }
+    }
+
+    /** z10-leven: {@code n} animals of one pet model round home ({@code hoog}: flying this much above it). */
+    private static void bergLeden(ServerLevel sl, Groep g, RandomSource r, String dier, int n, double hoog, String anim, float schaal) {
+        for (int i = 0; i < n; i++) {
+            Vec3 v = g.thuis.add(r.nextDouble() * 2 - 1, hoog, r.nextDouble() * 2 - 1);
+            lid(g, NlBeest.maak(sl, v, r.nextFloat() * 360, Z10 + dier, "textures/" + Z10 + dier + ".png", Z10 + dier, anim, schaal), r);
         }
     }
 
@@ -461,6 +554,28 @@ public final class NlBeestjes {
             case KONIJNTJES -> loop(sl, g, r, 0.09, 6, "walk", new String[] {"idle", "eet", "zit", "binky"}, 3.5);
             case GUHKUDDE -> kudde(sl, g, r, 0.045, "walk", new String[] {"idle", "eet", "idle"});
             case BLUBKUDDE -> kudde(sl, g, r, 0.05, BlubLook.HOP, new String[] {BlubLook.IDLE, BlubLook.BLIJ, BlubLook.IDLE});
+            // z10-leven: inside the mountain (cheap: the fliers on a closed curve, the crawlers every other tick)
+            case VLEERMUISJES -> vleermuisjes(sl, g, r);
+            case LICHTPITJES -> lichtpitjes(g);
+            case GLIMVISJES -> glimvisjes(sl, g, r);
+            case KRISTALSLAKJES -> {
+                if ((g.t & 1) == 0) {
+                    bergLoop(sl, g, r, 0.012, 3, "hop", new String[] {"idle", "idle"}, 0);
+                }
+            }
+            case KANARIES -> {
+                if ((g.t & 1) == 0) {
+                    bergLoop(sl, g, r, 0.12, 4, "hop", new String[] {"idle", "zing", "idle"}, 2.5);
+                }
+                if (g.t % 100 == 0 && r.nextInt(3) == 0) {
+                    sl.playSound(null, BlockPos.containing(g.leden.get(0).pos), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 0.2f, 1.7f);
+                }
+            }
+            case SALAMANDERTJES -> {
+                if ((g.t & 1) == 0) {
+                    bergLoop(sl, g, r, 0.04, 3, "hop", new String[] {"idle", "zucht", "idle"}, 2);
+                }
+            }
         }
     }
 
@@ -636,6 +751,75 @@ public final class NlBeestjes {
         if (g.t % 60 == 0 && r.nextInt(6) == 0) {
             Vec3 v = g.leden.get(0).b.position();
             sl.playSound(null, BlockPos.containing(v), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(nl.juiced.guhs.Guhs.id("vr.z9leven.blad")), SoundSource.NEUTRAL, 0.25f, 1.4f);
+        }
+    }
+
+    /** z10-leven: bats: quick loops high under the rock above their spot, now and then a squeak. */
+    static void vleermuisjes(ServerLevel sl, Groep g, RandomSource r) {
+        for (Lid l : g.leden) {
+            double t = g.t * 0.05 + l.fase, s = 3 + Math.sin(l.fase * 5) * 1.2;
+            double x = g.thuis.x + Math.cos(t) * s + Math.sin(t * 2.7) * 0.8, z = g.thuis.z + Math.sin(t * 1.1) * s;
+            l.b.zet(new Vec3(x, g.thuis.y + 4 + Math.sin(t * 3.1) * 0.8, z));
+        }
+        if (g.t % 80 == 0 && r.nextInt(4) == 0) {
+            sl.playSound(null, BlockPos.containing(g.leden.get(0).b.position()), SoundEvents.BAT_AMBIENT, SoundSource.NEUTRAL, 0.12f, 1.5f);
+        }
+    }
+
+    /** z10-leven: glow worms: a slow drifting cloud round their spot, a little above the floor. */
+    static void lichtpitjes(Groep g) {
+        for (Lid l : g.leden) {
+            double t = g.t * 0.012 + l.fase;
+            double x = g.thuis.x + Math.cos(t) * 2.2 + Math.sin(t * 2.1) * 0.9, z = g.thuis.z + Math.sin(t * 1.4) * 2.2;
+            l.b.zet(new Vec3(x, g.thuis.y + 1.4 + Math.sin(t * 2.6 + l.fase) * 0.5, z));
+        }
+    }
+
+    /** z10-leven: glowing fish in a cave pool: from one water cell to another near home (the floor-free height map does not help here). */
+    static void glimvisjes(ServerLevel sl, Groep g, RandomSource r) {
+        for (Lid l : g.leden) {
+            if (stap(l, l.doel, 0.06)) {
+                Vec3 d = null;
+                for (int i = 0; i < 4 && d == null; i++) {
+                    double x = g.thuis.x + (r.nextDouble() * 2 - 1) * 4, z = g.thuis.z + (r.nextDouble() * 2 - 1) * 4;
+                    BlockPos q = BlockPos.containing(x, g.waterY - 0.5, z);
+                    if (sl.getFluidState(q).is(net.minecraft.tags.FluidTags.WATER)) {
+                        d = new Vec3(x, g.waterY - 0.5, z);
+                    }
+                }
+                l.doel = d != null ? d : new Vec3(g.thuis.x, g.waterY - 0.5, g.thuis.z);
+            }
+            l.b.zet(l.pos);
+        }
+    }
+
+    /** z10-leven: a crawler / hopper inside the mountain: like {@link #loop}, with the floor searched near its own height. */
+    static void bergLoop(ServerLevel sl, Groep g, RandomSource r, double snel, double straal, String loopAnim, String[] rust, double schrik) {
+        for (Lid l : g.leden) {
+            if (schrik > 0 && l.pauze > 0 && sl.getNearestPlayer(l.pos.x, l.pos.y, l.pos.z, schrik, false) != null) {
+                l.pauze = 0;
+            }
+            if (l.pauze > 0) {
+                l.pauze -= 2;
+                l.b.zet(l.pos);
+                continue;
+            }
+            if (stap(l, l.doel, snel)) {
+                l.b.anim(rust[r.nextInt(rust.length)]);
+                l.pauze = 60 + r.nextInt(160);
+                Vec3 d = null;
+                for (int i = 0; i < 4 && d == null; i++) {
+                    int x = Mth.floor(g.thuis.x + (r.nextDouble() * 2 - 1) * straal), z = Mth.floor(g.thuis.z + (r.nextDouble() * 2 - 1) * straal);
+                    double y = grondBij(sl, x, Mth.floor(g.thuis.y), z);
+                    if (!Double.isNaN(y) && Math.abs(y - g.thuis.y) <= 1) {
+                        d = new Vec3(x + 0.5, y, z + 0.5);
+                    }
+                }
+                l.doel = d != null ? d : g.thuis;
+            } else {
+                l.b.anim(loopAnim);
+            }
+            l.b.zet(l.pos);
         }
     }
 

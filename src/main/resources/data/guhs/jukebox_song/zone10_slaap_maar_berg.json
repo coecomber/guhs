@@ -1,0 +1,8 @@
+{
+  "sound_event": "guhs:vr.zone10leven.schijf",
+  "description": {
+    "translate": "jukebox_song.guhs.zone10_slaap_maar_berg"
+  },
+  "length_in_seconds": 105.4,
+  "comparator_output": 9
+}

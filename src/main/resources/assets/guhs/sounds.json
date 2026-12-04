@@ -12960,5 +12960,792 @@
         "pitch": 1.0
       }
     ]
+  },
+  "vr.geluid.gebied.holleberg_vergeten": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_vergeten",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.gebied.holleberg_vergeten_wijs": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_vergeten_wijs",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.gebied.holleberg_kathedraal": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_kathedraal",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.gebied.holleberg_kathedraal_warm": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_kathedraal_warm",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.gebied.holleberg_pers": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_pers",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.gebied.holleberg_diepe_mijn": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/gebied/holleberg_diepe_mijn",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.boorworm": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/boorworm",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.boorworm_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/boorworm_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.boorworm": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/boorworm"
+      }
+    ]
+  },
+  "vr.geluid.baas.kristalreus": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/kristalreus",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.kristalreus_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/kristalreus_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.kristalreus": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/kristalreus"
+      }
+    ]
+  },
+  "vr.geluid.baas.bergeshart": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/bergeshart",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.bergeshart_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/bergeshart_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.bergeshart": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/bergeshart"
+      }
+    ]
+  },
+  "vr.geluid.baas.knipperlicht": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/knipperlicht",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.knipperlicht_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/knipperlicht_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.knipperlicht": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/knipperlicht"
+      }
+    ]
+  },
+  "vr.geluid.baas.stutreus": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/stutreus",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.stutreus_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/stutreus_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.stutreus": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/stutreus"
+      }
+    ]
+  },
+  "vr.geluid.baas.diepste_gat": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/diepste_gat",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.diepste_gat_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/diepste_gat_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.diepste_gat": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/diepste_gat"
+      }
+    ]
+  },
+  "vr.geluid.baas.knarsbeen": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/knarsbeen",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.knarsbeen_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/knarsbeen_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.knarsbeen": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/knarsbeen"
+      }
+    ]
+  },
+  "vr.geluid.baas.kwark": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/kwark",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.kwark_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/kwark_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.kwark": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/kwark"
+      }
+    ]
+  },
+  "vr.geluid.baas.drukduim": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/drukduim",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.baas.drukduim_fase": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/drukduim_fase",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.fanfare.drukduim": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/fanfare/drukduim"
+      }
+    ]
+  },
+  "vr.geluid.baas.drukduim_zacht": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/baas/drukduim_zacht",
+        "stream": true
+      }
+    ]
+  },
+  "vr.geluid.bed.glimgrot": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_glimgrot"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.glimgrot": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_1",
+        "weight": 3,
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_2",
+        "weight": 3,
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_3",
+        "weight": 3,
+        "volume": 0.45,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_1",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_2",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_3",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:entity.bat.ambient",
+        "type": "event",
+        "weight": 1,
+        "volume": 0.15,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "vr.geluid.bed.mijn": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_mijn"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.mijn": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_1",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_2",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_3",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/lorrie_1",
+        "weight": 2,
+        "volume": 0.25,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/lorrie_2",
+        "weight": 2,
+        "volume": 0.25,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_1",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_2",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_3",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_1",
+        "weight": 1,
+        "volume": 0.25,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_2",
+        "weight": 1,
+        "volume": 0.25,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.geluid.bed.rijk": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_rijk"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.rijk": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_1",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_2",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_3",
+        "weight": 3,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_1",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_2",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "vr.geluid.bed.kristal": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_kristal"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.kristal": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/zoem_1",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/zoem_2",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_1",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_2",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/glasbel_3",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "weight": 1,
+        "volume": 0.2,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "vr.geluid.bed.pers": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_pers"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.pers": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/boem_1",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/boem_2",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/stoom_1",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/stoom_2",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_1",
+        "weight": 1,
+        "volume": 0.25,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_2",
+        "weight": 1,
+        "volume": 0.25,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.geluid.bed.grauw": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/bed_grauw"
+      }
+    ]
+  },
+  "vr.geluid.sfeer.grauw": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_1",
+        "weight": 2,
+        "volume": 0.2,
+        "pitch": 0.7
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/steen_2",
+        "weight": 2,
+        "volume": 0.2,
+        "pitch": 0.7
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_1",
+        "weight": 1,
+        "volume": 0.15,
+        "pitch": 0.7
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_2",
+        "weight": 1,
+        "volume": 0.15,
+        "pitch": 0.7
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/druppel_3",
+        "weight": 1,
+        "volume": 0.15,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "vr.stad.muziek.zone10_onderdak_1": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/stad/zone10_onderdak_1",
+        "stream": true
+      }
+    ]
+  },
+  "vr.stad.muziek.zone10_onderdak_2": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/stad/zone10_onderdak_2",
+        "stream": true
+      }
+    ]
+  },
+  "vr.stad.sfeer.zone10_onderdak": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_1",
+        "weight": 3,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_2",
+        "weight": 3,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_3",
+        "weight": 3,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_1",
+        "weight": 1,
+        "volume": 0.2,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_2",
+        "weight": 1,
+        "volume": 0.2,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:guh_ambient2",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "guhs:guh_ambient5",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "guhs:guh_ambient9",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "guhs:guh_ambient12",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block.campfire.crackle",
+        "type": "event",
+        "weight": 2,
+        "volume": 0.5,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.stad.muziek.zone10_dorp_dieptal_1": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/stad/zone10_dorp_dieptal_1",
+        "stream": true
+      }
+    ]
+  },
+  "vr.stad.muziek.zone10_dorp_dieptal_2": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/stad/zone10_dorp_dieptal_2",
+        "stream": true
+      }
+    ]
+  },
+  "vr.stad.sfeer.zone10_dorp_dieptal": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_1",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_2",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/houweel_3",
+        "weight": 3,
+        "volume": 0.35,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/lorrie_1",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/lorrie_2",
+        "weight": 2,
+        "volume": 0.3,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:guh_ambient3",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:guh_ambient7",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:guh_ambient10",
+        "weight": 2,
+        "volume": 0.4,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "weight": 1,
+        "volume": 0.12,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "vr.zone10leven.ratel": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/ketting_2",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.zone10leven.soepbel": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/soepbel_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.zone10leven.mijnbel": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/mijnbel_1",
+        "weight": 1,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.zone10leven.brei": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_1",
+        "weight": 1,
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_2",
+        "weight": 1,
+        "volume": 0.8,
+        "pitch": 1.0
+      },
+      {
+        "name": "guhs:vadsrijk/sfeer/brei_3",
+        "weight": 1,
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "vr.zone10leven.schijf": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/schijf/slaap_maar_berg",
+        "stream": true
+      }
+    ]
   }
 }

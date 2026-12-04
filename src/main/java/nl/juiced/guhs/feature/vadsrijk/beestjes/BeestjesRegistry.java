@@ -34,6 +34,13 @@ public final class BeestjesRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<NlBeest>> BEEST = ENTITIES.register("vr_nl_beest",
             () -> EntityType.Builder.<NlBeest>of(NlBeest::new, MobCategory.MISC).sized(0.4f, 0.4f).noSave().fireImmune()
                     .clientTrackingRange(5).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_nl_beest"))));
+    /**
+     * z10-leven: the same prop at guh size for the atmosphere figures of De Holle Berg (the Dieptal choir, the knitting circle of Onderdak:
+     * {@code zone10.leven.Z10Ritme}): an existing GeckoLib model by name, never saved, seen from 8 chunks (they stand in big open halls).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<NlBeest>> FIGUUR = ENTITIES.register("vr_zone10_leven_figuur",
+            () -> EntityType.Builder.<NlBeest>of(NlBeest::new, MobCategory.MISC).sized(0.9f, 1.9f).noSave().fireImmune()
+                    .clientTrackingRange(8).updateInterval(4).build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("vr_zone10_leven_figuur"))));
 
     private BeestjesRegistry() {
     }

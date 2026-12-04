@@ -65,7 +65,7 @@ public final class StadsMuziek {
             SFEER.put(stad, geluid("vr.stad.sfeer." + stad));
             BED.put(stad, switch (stad) {
                 case "haven" -> golfjes;
-                case "kandijkom" -> haardvuur;
+                case "kandijkom", "zone10_onderdak", "zone10_dorp_dieptal" -> haardvuur;   // z10-leven VERZOEK: inside the mountain no breeze: hearths and the forge
                 case "saffraanpoort" -> bazaar;
                 case VADSWATT -> stoomstil;
                 case VADSWATT_HALF, VADSWATT_LUID -> stoomstad;
