@@ -1,57 +1,158 @@
 {
   "teller:zone10_spoor": {
-    "item": "minecraft:white_wool",
+    "item": "guhs:vr_zone10_vd_wol",
+    "stand": "ligt",
     "kleur": "E8E0D0",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0,
+    "plek": {
+      "spoor_1": {
+        "hoog": 1.0
+      },
+      "spoor_2": {
+        "hoog": 0.5
+      },
+      "spoor_3": {
+        "hoog": 0.5
+      },
+      "spoor_4": {
+        "hoog": 0.5
+      }
+    }
   },
   "teller:zone10_opateken": {
-    "item": "minecraft:chiseled_stone_bricks",
+    "item": "guhs:vr_zone10_vd_opateken_1",
+    "stand": "grond",
     "kleur": "FFFFFF",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0,
+    "plek": {
+      "opateken_1": {
+        "stand": "muur",
+        "dz": -0.58,
+        "hoog": 0.5
+      },
+      "opateken_2": {
+        "item": "guhs:vr_zone10_vd_opateken_2"
+      },
+      "opateken_3": {
+        "item": "guhs:vr_zone10_vd_opateken_3"
+      }
+    }
   },
   "teller:zone10_tablet": {
-    "item": "minecraft:brick",
+    "item": "guhs:vr_zone10_vd_tablet",
+    "stand": "ligt",
     "kleur": "C8A070",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.2
   },
   "teller:zone10_boorgat": {
-    "item": "minecraft:moss_block",
+    "item": "guhs:vr_zone10_vd_boorgat",
+    "stand": "muur",
     "kleur": "7ADC5A",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0,
+    "plek": {
+      "boorgat_1": {
+        "dz": 0.44,
+        "hoog": 0.5
+      },
+      "boorgat_2": {
+        "dz": 0.44,
+        "hoog": 0.5
+      },
+      "boorgat_3": {
+        "dz": 0.44,
+        "hoog": 0.5
+      },
+      "boorgat_4": {
+        "dz": -0.44,
+        "hoog": 0.5
+      },
+      "boorgat_5": {
+        "dz": -0.44,
+        "hoog": 0.5
+      },
+      "boorgat_6": {
+        "stand": "zweef",
+        "hoog": 0.4
+      },
+      "boorgat_7": {
+        "dx": 0.44,
+        "hoog": 0.5,
+        "draai": 90
+      },
+      "boorgat_8": {
+        "dz": 0.44,
+        "hoog": 0.5
+      }
+    }
   },
   "teller:zone10_nest": {
-    "item": "minecraft:hay_block",
+    "item": "",
+    "stand": "ligt",
     "kleur": "C07040",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0
   },
   "guhs:vr_zone10_npc_glimzwam": {
-    "item": "minecraft:glow_lichen",
+    "item": "guhs:vr_zone10_vd_glimzwam",
+    "stand": "ligt",
     "kleur": "9AF0FF",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.2
   },
   "guhs:vr_zone10_npc_steenwortel": {
-    "item": "minecraft:carrot",
+    "item": "guhs:vr_zone10_vd_steenwortel",
+    "stand": "ligt",
     "kleur": "C8A070",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.2,
+    "plek": {
+      "steenwortel_2": {
+        "hoog": 0.07
+      }
+    }
   },
   "guhs:vr_zone10_npc_glimvis": {
-    "item": "minecraft:tropical_fish",
+    "item": "guhs:vr_zone10_vd_glimvis",
+    "stand": "zweef",
     "kleur": "7AE0FF",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0,
+    "plek": {
+      "glimvis_1": {
+        "hoog": 0.6
+      },
+      "glimvis_2": {
+        "hoog": 0.6
+      },
+      "glimvis_3": {
+        "hoog": 0.6
+      },
+      "glimvis_4": {
+        "hoog": 0.6
+      },
+      "glimvis_5": {
+        "hoog": 0.6
+      }
+    }
   },
   "guhs:vr_zone10_npc_zingend_erts": {
-    "item": "minecraft:amethyst_cluster",
+    "item": "",
+    "stand": "ligt",
     "kleur": "C89AFF",
-    "schaal": 0.6,
-    "vanzelf": true
+    "schaal": 1.0,
+    "plek": {
+      "erts_1": {
+        "hoog": 1.0
+      },
+      "erts_2": {
+        "hoog": 1.0
+      },
+      "erts_3": {
+        "hoog": 1.0
+      },
+      "erts_4": {
+        "hoog": 1.0
+      },
+      "erts_5": {
+        "hoog": 1.0
+      }
+    }
   },
   "zone10:dekens": {
     "item": "",
@@ -79,9 +180,10 @@
     "vanzelf": true
   },
   "zone10:kiezels": {
-    "item": "",
-    "kleur": "FFD84A",
-    "vanzelf": true
+    "item": "guhs:vr_zone10_vd_kiezel",
+    "stand": "ligt",
+    "kleur": "FFF0A0",
+    "schaal": 1.2
   },
   "zone10:lunch": {
     "item": "",
@@ -107,5 +209,433 @@
     "item": "",
     "kleur": "FFD84A",
     "vanzelf": true
+  },
+  "zone10:lichtspoor": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:roer": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:flapoor": {
+    "item": "guhs:knuffel_asguh",
+    "stand": "ligt",
+    "kleur": "C8C8D0",
+    "schaal": 0.7
+  },
+  "zone10:loslaten": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:holte": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:staking": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:inspectie": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:lorrielijn": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:koor": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:kerf": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:puin": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:hiel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:krijtje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:lege_sokkel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:tablet": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:aflossing": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:vaandel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:nagel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:hart_klaar": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:hartslag": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:zing": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:sluip": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:meter": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:dictaat": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:buizenpost": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:salamander": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:raid_klaar": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:ringsloten": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:afscheid": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:bordje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:mand": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:meevaren": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:terugvaren": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_vergeten_trap": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_schaal": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_platte_top": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_poorttoren": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_voorraadkamer": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_knarretje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "poi:zone10_rups": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:wachtwoord": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:raadsel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:wachtersoep": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:pakje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:vleermuissok": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:kaarsvet": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:sokken": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10:poort": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone10spel:lorrierace:ster": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10spel:echospel:ster": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10spel:kristalstemmen:ster": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10spel:koekjespers:ster": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone10:brief": {
+    "item": "guhs:vr_zone10_vd_brief",
+    "stand": "ligt",
+    "kleur": "B0B0C0",
+    "schaal": 1.1
+  },
+  "zone10:steentje": {
+    "item": "guhs:vr_zone10_vd_steentje_1",
+    "stand": "ligt",
+    "kleur": "FFD8A0",
+    "schaal": 1.3,
+    "plek": {
+      "steentje_1": {
+        "item": "guhs:vr_zone10_vd_steentje_1"
+      },
+      "steentje_2": {
+        "item": "guhs:vr_zone10_vd_steentje_2"
+      },
+      "steentje_3": {
+        "item": "guhs:vr_zone10_vd_steentje_3"
+      },
+      "steentje_4": {
+        "item": "guhs:vr_zone10_vd_steentje_4"
+      },
+      "steentje_5": {
+        "item": "guhs:vr_zone10_vd_steentje_5",
+        "hoog": 0.07
+      },
+      "steentje_6": {
+        "item": "guhs:vr_zone10_vd_steentje_6"
+      },
+      "steentje_7": {
+        "item": "guhs:vr_zone10_vd_steentje_7"
+      },
+      "steentje_8": {
+        "item": "guhs:vr_zone10_vd_steentje_8",
+        "hoog": 0.07
+      },
+      "steentje_9": {
+        "item": "guhs:vr_zone10_vd_steentje_9",
+        "hoog": 0.07
+      },
+      "steentje_10": {
+        "item": "guhs:vr_zone10_vd_steentje_10"
+      },
+      "steentje_11": {
+        "item": "guhs:vr_zone10_vd_steentje_11"
+      },
+      "steentje_12": {
+        "item": "guhs:vr_zone10_vd_steentje_12"
+      },
+      "steentje_13": {
+        "item": "guhs:vr_zone10_vd_steentje_13"
+      },
+      "steentje_14": {
+        "item": "guhs:vr_zone10_vd_steentje_14"
+      },
+      "steentje_15": {
+        "item": "guhs:vr_zone10_vd_steentje_15"
+      },
+      "steentje_16": {
+        "item": "guhs:vr_zone10_vd_steentje_16"
+      },
+      "steentje_17": {
+        "item": "guhs:vr_zone10_vd_steentje_17"
+      },
+      "steentje_18": {
+        "item": "guhs:vr_zone10_vd_steentje_18"
+      },
+      "steentje_19": {
+        "item": "guhs:vr_zone10_vd_steentje_19"
+      },
+      "steentje_20": {
+        "item": "guhs:vr_zone10_vd_steentje_20"
+      },
+      "steentje_21": {
+        "item": "guhs:vr_zone10_vd_steentje_21"
+      }
+    }
+  },
+  "zone10:gelukswand": {
+    "item": "guhs:vr_zone10_vd_steentje_1",
+    "stand": "ligt",
+    "kleur": "FFD8A0",
+    "schaal": 1.3,
+    "plek": {
+      "steentje_1": {
+        "item": "guhs:vr_zone10_vd_steentje_1"
+      },
+      "steentje_2": {
+        "item": "guhs:vr_zone10_vd_steentje_2"
+      },
+      "steentje_3": {
+        "item": "guhs:vr_zone10_vd_steentje_3"
+      },
+      "steentje_4": {
+        "item": "guhs:vr_zone10_vd_steentje_4"
+      },
+      "steentje_5": {
+        "item": "guhs:vr_zone10_vd_steentje_5",
+        "hoog": 0.07
+      },
+      "steentje_6": {
+        "item": "guhs:vr_zone10_vd_steentje_6"
+      },
+      "steentje_7": {
+        "item": "guhs:vr_zone10_vd_steentje_7"
+      },
+      "steentje_8": {
+        "item": "guhs:vr_zone10_vd_steentje_8",
+        "hoog": 0.07
+      },
+      "steentje_9": {
+        "item": "guhs:vr_zone10_vd_steentje_9",
+        "hoog": 0.07
+      },
+      "steentje_10": {
+        "item": "guhs:vr_zone10_vd_steentje_10"
+      },
+      "steentje_11": {
+        "item": "guhs:vr_zone10_vd_steentje_11"
+      },
+      "steentje_12": {
+        "item": "guhs:vr_zone10_vd_steentje_12"
+      },
+      "steentje_13": {
+        "item": "guhs:vr_zone10_vd_steentje_13"
+      },
+      "steentje_14": {
+        "item": "guhs:vr_zone10_vd_steentje_14"
+      },
+      "steentje_15": {
+        "item": "guhs:vr_zone10_vd_steentje_15"
+      },
+      "steentje_16": {
+        "item": "guhs:vr_zone10_vd_steentje_16"
+      },
+      "steentje_17": {
+        "item": "guhs:vr_zone10_vd_steentje_17"
+      },
+      "steentje_18": {
+        "item": "guhs:vr_zone10_vd_steentje_18"
+      },
+      "steentje_19": {
+        "item": "guhs:vr_zone10_vd_steentje_19"
+      },
+      "steentje_20": {
+        "item": "guhs:vr_zone10_vd_steentje_20"
+      },
+      "steentje_21": {
+        "item": "guhs:vr_zone10_vd_steentje_21"
+      },
+      "wand": {
+        "item": "",
+        "stand": "muur",
+        "hoog": 1.0
+      }
+    }
   }
 }

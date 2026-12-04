@@ -37,9 +37,9 @@ import nl.juiced.guhs.feature.verhaal.Praat;
 import nl.juiced.guhs.quest.GuhAdvancements;
 
 /**
- * What you find in De Holle Berg: the 21 Gelukssteentjes (VERHAAL10 7; anywhere, no marker, a glitter only you see) and De Gelukswand,
- * the finds of quests (Vindbaar: {@link Vondsten#vondst}, only while their quest runs), the four treasures, the five letters, the four
- * secrets of the book. All per player.
+ * What you find in De Holle Berg: the 21 Gelukssteentjes (VERHAAL10 7; a real carved stone you right-click, see {@link Z10Vindbaar}) and
+ * De Gelukswand, the finds of quests (Vindbaar: {@link Vondsten#vondst}, only while their quest runs, all right-clicked), the four treasures,
+ * the five letters (clicked while ga2 wants them, else a secret you walk up to), the four secrets of the book. All per player.
  */
 public final class Z10Vondsten {
     /** find kind -> the item it gives (a collect objective) or null (a counter "teller:zone10_<kind>"). */
@@ -55,10 +55,11 @@ public final class Z10Vondsten {
         return i != null ? "guhs:vr_zone10_npc_" + i : "teller:zone10_" + soort;
     }
 
-    /** Vindbaar: every find kind is an object you walk up to (its look: data/guhs/vadsrijk/vondsten/zone10.json, vanzelf). */
+    /** Vindbaar: every find kind is an object you right-click (its look: data/guhs/vadsrijk/vondsten/zone10.json); steentjes, letters: Z10Vindbaar. */
     static void registreer() {
         Vondsten.IN_VOLGORDE.add("zone10_");
         Z10VerhaalPlekken.VONDST.forEach((soort, plekken) -> Vondsten.vondst(doel(soort), p -> mist(p, soort, plekken), (p, sl, id, b) -> vind(p, sl, soort, id, b)));
+        Z10Vindbaar.registreer();
     }
 
     private static Map<String, BlockPos> mist(ServerPlayer p, String soort, Map<String, BlockPos> plekken) {
@@ -112,7 +113,6 @@ public final class Z10Vondsten {
 
     static void zoekAlles(ServerPlayer p, ServerLevel sl) {
         brievenTellen(p);
-        steentjes(p, sl);
         CompoundTag schat = Questlog.map(p, Z10Haken.SCHATTEN);
         for (Map.Entry<String, BlockPos> e : Z10VerhaalPlekken.SCHAT.entrySet()) {
             if (schat.getBooleanOr(e.getKey(), false) || !schatOpen(p, e.getKey())) {
@@ -123,8 +123,9 @@ public final class Z10Vondsten {
                 schat(p, e.getKey(), e.getValue());
             }
         }
+        boolean klik = Z10Haken.wil(p, Z10Vindbaar.BRIEF);   // (ga2 runs: the letters are objects you click, Z10Vindbaar)
         for (Map.Entry<String, BlockPos> e : Z10VerhaalPlekken.BRIEF.entrySet()) {
-            if (!Z10Verhaal.heeftBrief(p, e.getKey()) && Z10Verhaal.briefOpen(p, e.getKey())) {
+            if (!klik && !Z10Verhaal.heeftBrief(p, e.getKey()) && Z10Verhaal.briefOpen(p, e.getKey())) {
                 glinster(p, sl, e.getValue(), new DustParticleOptions(0x8A8A9A, 1.2f), 10);
                 if (!Praat.bezig(p) && NpcHaken.bij(p, e.getValue(), 2.5, Z10VerhaalPlekken.VIND_HOOGTE)) {
                     Z10Verhaal.brief(p, e.getKey());
@@ -186,21 +187,6 @@ public final class Z10Vondsten {
 
     // ---- the 21 Gelukssteentjes --------------------------------------------------------------------------------------------------------
 
-    private static void steentjes(ServerPlayer p, ServerLevel sl) {
-        for (Map.Entry<Integer, BlockPos> e : Z10VerhaalPlekken.STEENTJE.entrySet()) {
-            int n = e.getKey();
-            if (Z10Stand.steentje(p, n)) {
-                continue;
-            }
-            BlockPos b = e.getValue();
-            glinster(p, sl, b, new DustParticleOptions(0xFFD8A0, 1f), 12);
-            if (NpcHaken.bij(p, b, 2.5, 3)) {
-                vindSteentje(p, n);
-                return;
-            }
-        }
-    }
-
     /** @param n 1..21 */
     static void vindSteentje(ServerPlayer p, int n) {
         if (Z10Stand.steentje(p, n)) {
@@ -232,15 +218,30 @@ public final class Z10Vondsten {
         }
     }
 
-    /** De Gelukswand: lay back what you found (a question when there is something to lay); true when it asked. */
-    static boolean wand(ServerPlayer p) {
+    /** How many steentjes this player carries that are not in the wall yet. */
+    static int losseSteentjes(ServerPlayer p) {
+        return los(p).size();
+    }
+
+    private static List<Integer> los(ServerPlayer p) {
         List<Integer> los = new ArrayList<>();
         for (int n = 1; n <= Z10Ids.STEENTJES; n++) {
             if (Z10Stand.steentje(p, n) && !Z10Stand.inWand(p, n)) {
                 los.add(n);
             }
         }
-        if (los.isEmpty() || !Z10Haken.probeer(p, "wand", 400)) {
+        return los;
+    }
+
+    /** De Gelukswand: lay back what you found (a question when there is something to lay); true when it asked. */
+    static boolean wand(ServerPlayer p) {
+        return !los(p).isEmpty() && Z10Haken.probeer(p, "wand", 400) && wandNu(p);
+    }
+
+    /** The question now (a click on the wall's mark: no waiting time). */
+    static boolean wandNu(ServerPlayer p) {
+        List<Integer> los = los(p);
+        if (los.isEmpty()) {
             return false;
         }
         Z10Keuze.vraag(p, List.of(new Praat.Regel(null, "vadsrijk.npc.verteller", Z10Verhaal.Z + "gelukswand.vraag", los.size())), 0,

@@ -83,6 +83,10 @@ public final class Z10VerhaalRegistry {
             QUEST_ITEMS.put(id, ITEMS.registerSimpleItem("vr_zone10_npc_" + id, () -> NpcRegistry.metLore(new Item.Properties().stacksTo(16), id, "vr_zone10_npc_",
                     ITEM_IDS)));
         }
+        // Vindbaar (z10-steentjes): the objects you see in the world (vondst.VondstLook, data vondsten/zone10.json); never given to a player
+        for (String id : Z10Vindbaar.MODELLEN) {
+            ITEMS.registerSimpleItem("vr_zone10_vd_" + id);
+        }
     }
 
     private Z10VerhaalRegistry() {

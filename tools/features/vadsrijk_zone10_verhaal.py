@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(_HIER, "zone10_verhaal"))
 from npcs10 import NA_HART, NA_KLAAR, NA_RAID, NPCS  # noqa: E402
 from quests10 import HQ, QUESTS  # noqa: E402
 import teksten10 as T  # noqa: E402
+import vindbaar10 as VB  # noqa: E402
 
 P = "vadsrijk.npc."
 Z = "vadsrijk.zone10verhaal."
@@ -25,27 +26,7 @@ ROOT = os.path.abspath(os.path.join(_HIER, "..", ".."))
 JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone10", "verhaal")
 CONTRACT = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk", "zone10", "plekken", "contract.json")
 MELDINGEN_JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone10", "Z10Ids.java")
-# the find kinds: kind -> (objective, item for a collect objective or "", colour, look item)
-VONDST = {
-    "spoor": ("teller:zone10_spoor", "", "E8E0D0", "minecraft:white_wool"),
-    "opateken": ("teller:zone10_opateken", "", "FFFFFF", "minecraft:chiseled_stone_bricks"),
-    "tablet": ("teller:zone10_tablet", "", "C8A070", "minecraft:brick"),
-    "boorgat": ("teller:zone10_boorgat", "", "7ADC5A", "minecraft:moss_block"),
-    "nest": ("teller:zone10_nest", "", "C07040", "minecraft:hay_block"),
-    "glimzwam": ("guhs:vr_zone10_npc_glimzwam", "glimzwam", "9AF0FF", "minecraft:glow_lichen"),
-    "steenwortel": ("guhs:vr_zone10_npc_steenwortel", "steenwortel", "C8A070", "minecraft:carrot"),
-    "glimvis": ("guhs:vr_zone10_npc_glimvis", "glimvis", "7AE0FF", "minecraft:tropical_fish"),
-    "erts": ("guhs:vr_zone10_npc_zingend_erts", "zingend_erts", "C89AFF", "minecraft:amethyst_cluster"),
-}
-VONDST_TIP = {"spoor": "plukje wol oppakken", "opateken": "teken bekijken", "tablet": "tablet oppakken", "boorgat": "gat dichtmaken",
-              "nest": "nest bekijken", "glimzwam": "glimzwam plukken", "steenwortel": "steenwortel opgraven", "glimvis": "glimvis vangen",
-              "erts": "zingend erts hakken"}
-VONDST_PLEK = {"spoor": "in de galerij", "opateken": "in de rots", "tablet": "op de zijvloer", "boorgat": "in de wand", "nest": "op de flank",
-               "glimzwam": "in het Zwammenwoud", "steenwortel": "bij de Spaarschacht", "glimvis": "langs de oever", "erts": "in de wand"}
-# the melds done at several spots (Z10Haken.PLEKKEN; its tracker marks): meld -> tip
-PLEK_MELD = {"zone10:dekens": "deken neerleggen", "zone10:wissel": "kristallen wisselen", "zone10:sokkel": "opschrift lezen", "zone10:boor": "boor stilleggen",
-             "zone10:sporenpotje": "sporenpotje neerzetten", "zone10:kiezels": "kiezel oprapen", "zone10:lunch": "lunchtrommel neerzetten",
-             "zone10:kisten": "kist verstoppen", "zone10:bok": "bok zoeken", "zone10:smeer": "smeren", "zone10:koekjes": "koekjes neerzetten"}
+# Vindbaar (z10-steentjes): the objects, their looks, tips and place names, PL/verhaal.json: zone10_verhaal/vindbaar10.py
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -163,14 +144,8 @@ def teksten():
         t["vadsrijk.wereld.uitkijk." + k] = v
     for k, v in T.KAMPVUUR_NAAM.items():
         t[Z + "kampvuur." + k] = v
-    # Vindbaar: tips and place names of the finds and the multi-spot melds (vadsrijk.vondst.tip.<doel with '.'>)
-    for k, (doel, _item, _kleur, _look) in VONDST.items():
-        d = doel.replace(":", ".")
-        t[f"vadsrijk.vondst.tip.{d}"] = VONDST_TIP[k]
-        for n in j["vondst"][k]:
-            t[f"vadsrijk.vondst.plek.{d}.{k}_{n}"] = VONDST_PLEK[k]
-    for doel, tip in PLEK_MELD.items():
-        t["vadsrijk.vondst.tip." + doel.replace(":", ".")] = tip
+    # Vindbaar: tips and place names of the finds, the multi-spot melds, the steentjes and letters; the objects' names
+    t.update(VB.teksten(j["vondst"]))
     for k, v in t.items():
         assert "%" not in v.replace("%s", ""), f"stray % in {k}"
         _dash(k, v)
@@ -233,24 +208,21 @@ def advancements():
 
 
 def vondsten_json():
-    """data/guhs/vadsrijk/vondsten/zone10.json: how the finds and the spots of the multi-spot melds look (VondstLook)."""
-    o = {}
-    for _k, (doel, _item, kleur, look) in VONDST.items():
-        o[doel] = {"item": look, "kleur": kleur, "schaal": 0.6, "vanzelf": True}
-    for doel in PLEK_MELD:
-        o[doel] = {"item": "", "kleur": "FFD84A", "vanzelf": True}
-    return o
+    """data/guhs/vadsrijk/vondsten/zone10.json: how every find, spot and steentje looks (VondstLook; vindbaar10.looks)."""
+    return VB.looks(_java_ids()["vondst"])
 
 
 def _assets(w, a):
     for id, (_naam, tex, _lore) in T.QUEST_ITEMS.items():
         w(os.path.join(a, "items", f"vr_zone10_npc_{id}.json"), {"model": {"type": "minecraft:model", "model": f"guhs:item/vr_zone10_npc_{id}"}})
         w(os.path.join(a, "models", "item", f"vr_zone10_npc_{id}.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+    VB.assets(w, a)
 
 
 def build(h):
     h.w(f"{h.D}/vadsrijk/npc/quests_zone10.json", quests_json())
     h.w(f"{h.D}/vadsrijk/vondsten/zone10.json", vondsten_json())
+    h.w(f"{h.D}/vadsrijk/zone10/plekken/verhaal.json", VB.plekken_json())
     for pad, obj in advancements().items():
         h.w(f"{h.D}/{pad}", obj)
     _assets(h.w, h.A)
@@ -270,7 +242,7 @@ _EIGEN = set(NPCS) | {q["id"] for q in QUESTS} | set(T.PLEK_POI) | set(T.PLEK_GE
 
 def _mijn(k):
     """The lang keys this generator owns (a standalone run drops the ones it no longer writes)."""
-    if k.startswith(Z) or k.startswith("item.guhs.vr_zone10_npc_"):
+    if k.startswith(Z) or k.startswith("item.guhs.vr_zone10_npc_") or k.startswith("item.guhs.vr_zone10_vd_"):
         return True
     if k in T.BAAN_HINT or (k.startswith("vadsrijk.vondst.") or k.startswith("vadsrijk.z8beweging.")) and "zone10" in k:
         return True
@@ -283,6 +255,7 @@ def _direct():
     d = os.path.join(a, "data", "guhs")
     _schrijf(os.path.join(d, "vadsrijk", "npc", "quests_zone10.json"), quests_json())
     _schrijf(os.path.join(d, "vadsrijk", "vondsten", "zone10.json"), vondsten_json())
+    _schrijf(os.path.join(d, "vadsrijk", "zone10", "plekken", "verhaal.json"), VB.plekken_json())
     for pad, obj in advancements().items():
         _schrijf(os.path.join(d, *pad.split("/")), obj)
     _assets(_schrijf, os.path.join(a, "assets", "guhs"))
