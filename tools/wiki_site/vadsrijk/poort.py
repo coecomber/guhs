@@ -220,6 +220,17 @@ def filter_data(full, n):
     # 1.10.3: the Verkenningsboek mirror (zone pages only; the Ambachten book mixes all zones). 120-wiki: no-man's-land pages follow
     # their zone (boek_zone), the Ambachten book and the Paradise's page stay as on the full site from PP_VANAF on
     d["boek"] = [z for z in d.get("boek", []) if (boek_zone(z["zone"]) or 99) <= n or (boek_zone(z["zone"]) is None and n >= PP_VANAF)]
+    from . import nevel   # (1.12.5: the dump builds the book with every zone open: a no-man's-land spot on a road that only opens with a
+    nv = nevel.Nevel()    #  later zone (the Oostweg of zone 10) is not in the book of a server with zones 1..n; its row goes)
+    for z in d["boek"]:
+        for c in z.get("categorieen", []):
+            weg = [e for e in c.get("dingen", []) if isinstance(e.get("pos"), list) and nv.verborgen(e["pos"], n)]
+            if weg:
+                c["dingen"] = [e for e in c["dingen"] if e not in weg]
+                for i, e in enumerate(c["dingen"], 1):   # (numbered like that server's book)
+                    if "nr" in e:
+                        e["nr"] = i
+        z["categorieen"] = [c for c in z.get("categorieen", []) if c["dingen"]]
     for z in d["boek"]:   # (the Ambachten book mixes the zones: its rows of closed zones go, "Plekken zone 9" with them)
         if boek_zone(z["zone"]) is None:
             for c in z.get("categorieen", []):

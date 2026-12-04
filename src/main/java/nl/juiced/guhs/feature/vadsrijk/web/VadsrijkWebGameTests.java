@@ -24,6 +24,17 @@ public class VadsrijkWebGameTests {
         JsonObject o = WikiExport.bouw();
         String fout = WikiExport.controleer(o);
         helper.assertTrue(fout == null, "wiki export: " + fout);
+        // 1.12.5 (Luc): the no-man's-land of zone 8 has things on the site too (the dump opens every zone that has a page)
+        int nl8 = -1;
+        for (com.google.gson.JsonElement z : o.getAsJsonArray("boek")) {
+            if (z.getAsJsonObject().get("id").getAsString().equals("zone8_niemandsland")) {
+                nl8 = 0;
+                for (com.google.gson.JsonElement c : z.getAsJsonObject().getAsJsonArray("categorieen")) {
+                    nl8 += c.getAsJsonObject().getAsJsonArray("dingen").size();
+                }
+            }
+        }
+        helper.assertTrue(nl8 > 0, "zone 8's no-man's-land has things in the dump: " + nl8);
         try {
             Path p = Path.of(System.getProperty("guhs.wikiexport", "vadsrijk_runtime.json"));
             WikiExport.schrijf(p);

@@ -70,7 +70,25 @@ public final class WikiExport {
         o.add("sets", sets());
         o.add("kristallen", kristallen());
         o.add("sterren", sterren());
-        o.add("boek", boek());
+        // 1.12.5 (Luc: "Niemandsland bij Het Ridderrijk" was empty on the site): the book as on a server with every zone that has a
+        // page open. Without the config (gametest) the gate says 7, and the no-man's-land of zone 8 then belongs to nobody. The site
+        // hides what is not open yet itself (--open-zones).
+        Integer oud = nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST;
+        int hoogste = oud != null ? oud : nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.open();
+        for (nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.ZoneBoek z : nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.zones()) {
+            String id = z.id();
+            if (id.startsWith("zone") && id.length() > 4 && id.substring(4).chars().allMatch(Character::isDigit)) {
+                hoogste = Math.max(hoogste, Integer.parseInt(id.substring(4)));
+            }
+        }
+        nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST = hoogste;
+        nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.ververs();
+        try {
+            o.add("boek", boek());
+        } finally {
+            nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoortConfig.TEST = oud;
+            nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.ververs();
+        }
         return o;
     }
 

@@ -3,6 +3,12 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.12.5 — Minecraft 26.1.2
+
+- **Campfire travel:** the travel screen now has a row of zone tabs on top (arrows, a click or the mouse wheel go through the zones) and shows only that zone's campfires below; it opens on the zone you stand in.
+- **Vadswatt:** more Automaat-Bezorgers (one more in De Pijpensteeg, het Ertsplein and het Spiraalplein, up to two in the meadows) and the Opwindmuisje now comes along 5% of the time (was 3%).
+- **Website:** the no-man's-land of Het Ridderrijk is no longer empty on guhs.nl (the export now builds the book with every zone open).
+
 ## 1.12.4 — Minecraft 26.1.2
 
 - **De première (Zwanenburcht):** the swan-ring step now points at Pirouet's lectern on the shore, where the puzzle is, instead of at the jetty (which only offers a boat ride). Clicking the jetty during that step also tells you where to go.

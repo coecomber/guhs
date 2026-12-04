@@ -13807,6 +13807,23 @@
       "grot": true
     },
     {
+      "id": "z7wezens:z7w_straat_pijpensteeg#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3872,
+        64,
+        -1740
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
       "id": "z7wezens:z7w_straat_glazen_passage#demper_rookguh",
       "type": "guhs:vr_z7_mob_demper_rookguh",
       "centrum": [
@@ -13994,6 +14011,23 @@
       "grot": true
     },
     {
+      "id": "z7wezens:z7w_straat_ertsplein#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
+      "centrum": [
+        3819,
+        64,
+        -2137
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
       "id": "z7wezens:z7w_straat_spiraalplein#demper",
       "type": "guhs:vr_z7_mob_demper",
       "centrum": [
@@ -14030,6 +14064,23 @@
     {
       "id": "z7wezens:z7w_straat_spiraalplein#automaat_poetser",
       "type": "guhs:vr_z7_mob_automaat_poetser",
+      "centrum": [
+        4000,
+        64,
+        -1951
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 45,
+      "min_lv": 62,
+      "max_lv": 64,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z7wezens:z7w_straat_spiraalplein#automaat_bezorger",
+      "type": "guhs:vr_z7_mob_automaat_bezorger",
       "centrum": [
         4000,
         64,
@@ -14393,7 +14444,7 @@
         -1800
       ],
       "straal": 12,
-      "max": 1,
+      "max": 2,
       "respawn_s": 45,
       "min_lv": 64,
       "max_lv": 66,
@@ -59888,19 +59939,6 @@
                 65,
                 -1236
               ]
-            },
-            {
-              "id": "vuur_4566,69,-622",
-              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_saffraanweg",
-              "na": "",
-              "h": "",
-              "ha": "",
-              "geheim": false,
-              "pos": [
-                4566,
-                69,
-                -622
-              ]
             }
           ]
         },
@@ -60914,6 +60952,19 @@
                 70,
                 -2706
               ]
+            },
+            {
+              "id": "vuur_5538,85,-3190",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_grauwe_weg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                5538,
+                85,
+                -3190
+              ]
             }
           ]
         },
@@ -60934,6 +60985,40 @@
                 4297,
                 69,
                 -1426
+              ]
+            }
+          ]
+        },
+        {
+          "id": "grenspaal",
+          "naam": "vadsrijk.voltooiing.cat.grenspaal",
+          "icoon": "minecraft:chiseled_polished_blackstone",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_grenspaal_oostweg",
+              "n": "vadsrijk.voltooiing.nl.nl_grenspaal_oostweg",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4916,
+                74,
+                -2152
+              ]
+            },
+            {
+              "id": "nl_grenspaal_noordweg",
+              "n": "vadsrijk.voltooiing.nl.nl_grenspaal_noordweg",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4696,
+                71,
+                -2892
               ]
             }
           ]
@@ -62277,7 +62362,155 @@
     {
       "id": "zone8_niemandsland",
       "naam": "vadsrijk.voltooiing.zone.zone8_niemandsland",
-      "categorieen": []
+      "categorieen": [
+        {
+          "id": "zij",
+          "naam": "vadsrijk.voltooiing.cat.zij",
+          "icoon": "minecraft:paper",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z8_nl_schild1",
+              "n": "vadsrijk.npc.q.z8_nl_schild1.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z8_zoek",
+              "geheim": true
+            },
+            {
+              "id": "z8_nl_schild2",
+              "n": "vadsrijk.npc.q.z8_nl_schild2.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z8_zoek",
+              "geheim": true
+            },
+            {
+              "id": "z8_nl_tapijt",
+              "n": "vadsrijk.npc.q.z8_nl_tapijt.titel",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.quest",
+              "ha": "vadsrijk.npc.naam.z8_ruiltje",
+              "geheim": true
+            }
+          ]
+        },
+        {
+          "id": "kampvuur",
+          "naam": "vadsrijk.voltooiing.cat.kampvuur",
+          "icoon": "minecraft:campfire",
+          "later": false,
+          "dingen": [
+            {
+              "id": "vuur_4420,72,-715",
+              "n": "vadsrijk.z8verhaal.nl.vuur",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4420,
+                72,
+                -715
+              ]
+            },
+            {
+              "id": "vuur_4566,69,-622",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_saffraanweg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4566,
+                69,
+                -622
+              ]
+            },
+            {
+              "id": "vuur_5568,68,-816",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_lange_vinger",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                5568,
+                68,
+                -816
+              ]
+            },
+            {
+              "id": "vuur_5788,77,-1786",
+              "n": "vadsrijk.voltooiing.nl.vuur.nl_kampvuur_kleinweg",
+              "na": "",
+              "h": "",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                5788,
+                77,
+                -1786
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plekje",
+          "naam": "vadsrijk.voltooiing.cat.plekje",
+          "icoon": "minecraft:oak_sign",
+          "later": false,
+          "dingen": [
+            {
+              "id": "z8_nl_tapijtrust",
+              "n": "vadsrijk.z8verhaal.nl.z8_nl_tapijtrust",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4420,
+                72,
+                -711
+              ]
+            },
+            {
+              "id": "z8_nl_schildknaap",
+              "n": "vadsrijk.z8verhaal.nl.z8_nl_schildknaap",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                4490,
+                71,
+                -672
+              ]
+            }
+          ]
+        },
+        {
+          "id": "grenspaal",
+          "naam": "vadsrijk.voltooiing.cat.grenspaal",
+          "icoon": "minecraft:chiseled_polished_blackstone",
+          "later": false,
+          "dingen": [
+            {
+              "id": "nl_grenspaal_kleinweg",
+              "n": "vadsrijk.voltooiing.nl.nl_grenspaal_kleinweg",
+              "na": "",
+              "h": "vadsrijk.voltooiing.hint.plekje",
+              "ha": "",
+              "geheim": false,
+              "pos": [
+                5859,
+                74,
+                -1665
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "zone9",
