@@ -73,8 +73,8 @@ public final class Zone10Haken {
             new Plek("zone10_pluk_gloeimos_4", NodeSoort.KRUID, "zone10_amb_gloeimos_4", 7, 2, 10, 78, Eis.MOS, false),
             // ore: the crystal veins of the terraces (all three levels), the glimerts of gallery 2-3, the singing ore in the old shafts
             new Plek("zone10_mijn_kristal", NodeSoort.ERTS, "zone10_amb_kristal", 6, 4, 76, 64, Eis.KRISTAL, true),
-            new Plek("zone10_mijn_glimerts", NodeSoort.ERTS, "zone10_mijn_glimerts", 7, 4, 16, 70, Eis.KRISTAL, false),
-            new Plek("zone10_mijn_zingend", NodeSoort.ERTS, "zone10_schacht13", 7, 4, 34, 78, Eis.GANG, true),
+            new Plek("zone10_mijn_glimerts", NodeSoort.ERTS, "zone10_mijn_glimerts", 7, 2, 22, 70, Eis.KRISTAL, false),
+            new Plek("zone10_mijn_zingend", NodeSoort.ERTS, "zone10_schacht13", 7, 2, 40, 78, Eis.GANG, true),
             // wood: the fallen stems of the giant mushrooms
             new Plek("zone10_hout_zwamhout", NodeSoort.HOUT, "zone10_hout_zwamhout", 6, 5, 18, 66, Eis.EIGEN, false),
             // fish: the bats' island, the lake by the woud, under the waterfall

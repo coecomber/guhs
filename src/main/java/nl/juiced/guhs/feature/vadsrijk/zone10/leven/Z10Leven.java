@@ -171,12 +171,17 @@ public final class Z10Leven {
         return g == null || g.soort() != Z10WereldPlekken.Soort.BAAS && g.soort() != Z10WereldPlekken.Soort.KERKER;
     }
 
-    /** Inside the mountain (a hall or gallery: an area with a height range), where only the fixed spots live and the ground is searched near them? */
+    /**
+     * In the mountain (its halls and galleries, and its rock and slopes: area {@code zone10_berg}), where only the fixed spots live and the
+     * ground is searched near their own height; only the foot, the east flank and De Uitmond count as the open land outside.
+     */
     public static boolean binnen(double x, double y, double z) {
         if (!VadsrijkZones.inZone10(x, z)) {
             return false;
         }
         Z10WereldPlekken.Gebied g = Z10WereldPlekken.gebied(x, y, z);
-        return g != null && g.kern().gelaagd() && !g.id().equals("zone10_voet") && !g.id().equals("zone10_flank_oost");
+        return g == null || !BUITEN.contains(g.id());
     }
+
+    private static final Set<String> BUITEN = Set.of("zone10_voet", "zone10_flank_oost", "zone10_uitmond");
 }

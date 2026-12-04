@@ -170,6 +170,9 @@ public final class GeluidPlan {
             return plek;
         }
         if (gebied != null) {
+            if (gebied.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10) {
+                return null;   // z10-leven: nothing of the mountain plays while the server keeps it closed (before EXTRA: leven's streken are there)
+            }
             Streek ex = EXTRA.get(gebied);   // U-GROTTEN
             if (ex != null) {
                 return ex;

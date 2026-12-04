@@ -1,14 +1,8 @@
-# HERVATTEN (pauze 2026-12-03 ~23:00)
-- **Klaar:** alle audio (holleberg.py, holleberg_sfeer.py, 71 OGG's, gerenderd), TF `vadsrijk_zone10_leven.py` gedraaid (sounds.json, lang, jukebox_song),
-  Java: GeluidPlan (zone 10), Z10Leven, Z10Steden, Z10Ritme, Z10LevenRegistry, Zone10Haken, NlBeestjes/NlBeest/BeestjesRegistry/NlBeestjesClient,
-  Z10LevenGameTests; VERZOEK-regels in StadsMuziek en Z10RaidMuziek. **compileJava slaagt** (log `guhs_vw_tools/z10leven/compile1.log`, 0 errors).
-- **Bezig:** nog GEEN gametest gedraaid.
-- **Volgende stappen:** (1) `rm -rf .gradle/configuration-cache`; `GUHS_SLOTS=2 bash C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_tools/gradle_slot.sh
-  C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z10_leven kaartPak runGameTestServer --offline -Pgt=Z10Leven,Z10Contract,Geluid,VadsrijkBeestjes,StadsMuziek
-  > ../guhs_vw_tools/z10leven/gametest1.log 2>&1`. (2) Let op `ambachtOpEchteTegels` (traag; de log-regel `[zone10-leven ambacht-tegel]` geeft spots per groep):
-  groepen met te weinig spots -> straal/anker/Eis in `Zone10Haken.PLEKKEN` bijstellen (vooral zone10_mijn_zingend (Eis.GANG), zone10_mijn_kristal, gloeimos).
-  (3) Rood in `muziek`/`steden`/`beestjes` fixen. (4) Commit "z10 leven: ..." (niet-WIP) en rapport.
-- **Laatste testcommando:** alleen compileJava (`compile1.log`). VERZOEKEN: onderaan.
+# STAND (2026-12-04)
+Af. 125-z10-integrator e50cc8e28 gemerged. Tests: `-Pgt=Z10Leven,Z10Contract` **14/14 groen** (`guhs_vw_tools/z10leven/gametest2.log`); eerder ook
+`Geluid,VadsrijkBeestjes,StadsMuziek` groen (`gametest1.log`, toen 5 rood: nu opgelost: de "dicht"-check staat in GeluidPlan nu VOOR EXTRA, glimerts/zingend
+2 plekken met grotere straal, `binnen` = alles in de berg behalve voet/flank/Uitmond). Op de echte tegels: glimerts 1 plek (3 posities), zingend erts 1 plek
+(4 posities), waterval 3/5; de rest vol.
 
 # Zone 10, slice leven: muziek, stadsleven, ambacht en beestjes van De Holle Berg (branch 125-z10-leven, van d7076383c)
 
@@ -38,7 +32,7 @@
   nootjes boven hun hoofd) 40 s lang. Figuren = `BeestjesRegistry.FIGUUR` (`vr_zone10_leven_figuur`: NlBeest op guh-maat, tracking 8 chunks, nooit bewaard,
   alleen als er iemand binnen 56 blokken is). Regels: chat (Onderdak, zeldzaam) of actiebalk (koor).
 - **Ambacht** (`ambacht/Zone10Haken`, B1): 14 groepen lv 60-80 + de korven: steenwortel (terras 46, 60), glimzwam (Zwammenwoud, 68), gloeimos x4 (de mosranden
-  van hal 5, 74-78, eigen ankers op de punten van hal5), kristalerts (de aders in de terraswanden 70/82/94, 64), glimerts (galerij 2-3, 70), zingend erts (in de
+  van hal 5, 74-78, eigen ankers op de punten van hal5), kristalerts (de aders in de terraswanden 70/82/94, 64), glimerts (galerij 2-3, 70; 1 plek), zingend erts (1 plek, in de
   oude schachten bij Schacht 13: steen onder, een rotsdak binnen 4, 78), zwamhout (66), vis eiland 64 / woud 72 / waterval 80 (de steiger is stad, dus het
   eiland), korven aan de voet (molenhoning, 62). Regels per groep (`PlekWereld.REGELS`): nooit in een stad, bazenarena of kerker, nooit op of naast een rail,
   nooit binnen 2 van een vondst/steentje/lunch/kar/kristal (`NIET_OP`), op het eigen terras (HOOGTE 4, behalve kristal en zingend: alle terrassen), erts altijd
