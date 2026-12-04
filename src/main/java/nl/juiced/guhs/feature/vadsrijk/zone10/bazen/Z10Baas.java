@@ -144,15 +144,11 @@ public abstract class Z10Baas extends Z3Baas {
         return 20 * 60 * 9;
     }
 
-    /** Its own theme (the last part of the entity id) when the leven slice rendered it, else this related one. */
-    protected String standInThema() {
-        return "algemeen";
-    }
-
+    /** Its own theme (leven rendered all three; z10-afwerking removed the stand-ins), else the general one. */
     @Nullable
     @Override
     public Identifier muziek() {
-        String t = GeluidPlan.BAAS_THEMAS.contains(baasId()) ? baasId() : GeluidPlan.BAAS_THEMAS.contains(standInThema()) ? standInThema() : "algemeen";
+        String t = GeluidPlan.BAAS_THEMAS.contains(baasId()) ? baasId() : "algemeen";
         return Guhs.id(GeluidPlan.baasId(t));
     }
 

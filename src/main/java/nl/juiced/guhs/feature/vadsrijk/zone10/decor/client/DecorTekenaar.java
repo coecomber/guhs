@@ -58,7 +58,7 @@ final class DecorTekenaar {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<BakedQuad>[] quads(BlockState s) {
+    static List<BakedQuad>[] quads(BlockState s) {
         return QUADS.computeIfAbsent(s, st -> {
             List<BakedQuad>[] uit = new List[7];
             for (int i = 0; i < 7; i++) {

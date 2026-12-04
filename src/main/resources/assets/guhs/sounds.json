@@ -13747,5 +13747,45 @@
         "stream": true
       }
     ]
+  },
+  "vr.zone10afwerking.film.koningslaan": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/film/zone10_koningslaan",
+        "stream": true
+      }
+    ]
+  },
+  "vr.zone10afwerking.film.keukenkatje": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/film/zone10_keukenkatje",
+        "stream": true
+      }
+    ]
+  },
+  "vr.zone10afwerking.film.hartslag": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/film/zone10_hartslag",
+        "stream": true
+      }
+    ]
+  },
+  "vr.zone10afwerking.film.poort_open": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/film/zone10_poort_open",
+        "stream": true
+      }
+    ]
+  },
+  "vr.zone10afwerking.film.troonzaal10": {
+    "sounds": [
+      {
+        "name": "guhs:vadsrijk/muziek/film/zone10_troonzaal10",
+        "stream": true
+      }
+    ]
   }
 }

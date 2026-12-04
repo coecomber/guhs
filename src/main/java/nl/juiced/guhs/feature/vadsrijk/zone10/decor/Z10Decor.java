@@ -58,9 +58,9 @@ import nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken;
  * {@code /guhs vadsrijk zone10decor}. Registered with one line in {@code Z10HallenRegistry} (register, payloads); client {@code client.Z10DecorClient}.
  */
 public final class Z10Decor {
-    /** Bits of {@link Z10DecorPayload}: di2 (the mine bell) and di5 (the boorkop kettle) done. */
-    public static final int BEL = 1, KETEL = 2;
-    public static final String QUEST_BEL = "zone10_di2_bel", QUEST_KETEL = "zone10_di5_boorworm";
+    /** Bits of {@link Z10DecorPayload}: di2 (the mine bell) and di5 (the boorkop kettle) done; z10-afwerking: hq03 done (the strike signs). */
+    public static final int BEL = 1, KETEL = 2, STAKING = 4;
+    public static final String QUEST_BEL = "zone10_di2_bel", QUEST_KETEL = "zone10_di5_boorworm", QUEST_STAKING = "zone10_hq03_nepkristal";
     /** Spelerdata {@code extra("zone10decor")}: dev switches {@code bel} / {@code ketel} (show it without the quest). */
     public static final String DATA = "zone10decor";
     private static final Map<UUID, Integer> GESTUURD = new ConcurrentHashMap<>();
@@ -211,6 +211,9 @@ public final class Z10Decor {
         if (Questlog.klaarLees(p, QUEST_KETEL) || dev != null && dev.getBooleanOr("ketel", false)) {
             b |= KETEL;
         }
+        if (Questlog.klaarLees(p, QUEST_STAKING) || dev != null && dev.getBooleanOr("staking", false)) {   // z10-afwerking
+            b |= STAKING;
+        }
         return b;
     }
 
@@ -278,11 +281,16 @@ public final class Z10Decor {
                     .append(", poort ").append(poortOpen(s) ? "open" : "dicht").append(", vuur hal 7 ").append(vuurGrauw(s) ? "grauw" : "warm")
                     .append(", hal 5 ").append(kathedraalGrauw(s) ? "grauw" : "roze").append(" | nisjes ").append(nissen(s));
             int b = bits(p);
-            t.append(" | bel ").append((b & BEL) != 0 ? "ja" : "nee").append(", ketel ").append((b & KETEL) != 0 ? "ja" : "nee");
+            t.append(" | bel ").append((b & BEL) != 0 ? "ja" : "nee").append(", ketel ").append((b & KETEL) != 0 ? "ja" : "nee").append(", staking ")
+                    .append((b & STAKING) != 0 ? "ja" : "nee");
+            t.append(" | afwerking: rook ").append(Z10Wereldstand.rook(s) ? "ja" : "nee").append(", duimen ").append(Z10Wereldstand.duimenBewegen(s) ? "persen" : "stil")
+                    .append(", boren ").append(Z10Wereldstand.borenDraaien(s) ? "draaien" : "snoep").append(", vluchtelingen ").append(Z10Wereldstand.vluchtelingen(s))
+                    .append(", kraampjes ").append(Z10Wereldstand.kraampjes(s) ? "ja" : "nee").append(", stakingsborden ")
+                    .append(Z10Wereldstand.stakingsborden(s, b) ? "ja" : "nee").append(", bootjes ").append(Z10Wereldstand.bootjes(s, true) ? "'s nachts" : "nee");
             c.getSource().sendSuccess(() -> Component.literal(t.toString()), false);
             return 1;
         }));
-        for (String wat : new String[] {"bel", "ketel"}) {
+        for (String wat : new String[] {"bel", "ketel", "staking"}) {
             z.then(Commands.literal(wat).executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
                 CompoundTag d = Spelers.data(p).extra(DATA);

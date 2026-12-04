@@ -97,10 +97,6 @@ public class Bergeshart extends Z10Baas {
         return "hart_klaar";
     }
 
-    @Override
-    protected String standInThema() {
-        return "algemeen";
-    }
 
     @Override
     protected String[] actieAnimaties() {

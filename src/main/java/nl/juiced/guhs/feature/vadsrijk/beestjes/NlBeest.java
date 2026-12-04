@@ -65,6 +65,23 @@ public class NlBeest extends Entity implements GeoEntity {
         return sl.addFreshEntity(b) ? b : null;
     }
 
+    /**
+     * z10-afwerking: a client-only figure (never on the server: the zone-10 decor adds it to the viewer's own level with a negative id, like the
+     * Vindbaar displays). Not added here; the caller does {@code level.addEntity}.
+     */
+    public static NlBeest client(EntityType<NlBeest> type, Level l, Vec3 waar, float yaw, String model, String anim, float schaal) {
+        NlBeest b = new NlBeest(type, l);
+        b.entityData.set(MODEL, model);
+        b.entityData.set(TEXTUUR, "textures/entity/" + model + ".png");
+        b.entityData.set(ANIMBESTAND, model);
+        b.entityData.set(ANIM, anim);
+        b.entityData.set(SCHAAL, schaal);
+        b.snapTo(waar.x, waar.y, waar.z, yaw, 0);
+        b.setYHeadRot(yaw);
+        b.setOldPosAndRot();
+        return b;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         b.define(MODEL, "guh_eendje");

@@ -33,6 +33,9 @@ public final class ThuisWaren {
         if (nl.juiced.guhs.feature.vadsrijk.zone9.spullen.Z9Sier.is(i)) {   // z9-spullen VERZOEK: the deco of Het Opengeslagen Boek
             return true;
         }
+        if (nl.juiced.guhs.feature.vadsrijk.zone10.afwerking.Z10Sier.is(i)) {   // z10-afwerking: the deco of De Holle Berg
+            return true;
+        }
         if (i instanceof GuhClothingItem || i == Materialen.VLIEGER.get() || i == ModBlocks.VLAGGETJES.get().asItem()) {
             return true;
         }

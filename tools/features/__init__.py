@@ -394,6 +394,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_zone10_verhaal', 'vadsrijk_zone10_wezens', 'vadsrijk_zone10_bazen', 'vadsrijk_zone10_kerker', 'vadsrijk_zone10_raid',
             'vadsrijk_zone10_rijden', 'vadsrijk_zone10_spelen', 'vadsrijk_zone10_leven', 'vadsrijk_zone10_hallen',
             'vadsrijk_zone10_decor',   # z10-decor VERZOEK: the decor slice's module, before the contract
+            'vadsrijk_zone10_afwerking',   # z10-afwerking: the finishing slice (film music, deco recipes, cosmetics, decor texts)
             'vadsrijk_zone10_contract',
             ]
 

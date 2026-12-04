@@ -885,6 +885,9 @@
     "guhs:vr_z9_sier_peperkoekmuur",
     "guhs:vr_z9_sier_wafelmuur",
     "guhs:vr_z9_sier_inktpotlamp",
-    "guhs:vr_z9_sier_handspiegeltje"
+    "guhs:vr_z9_sier_handspiegeltje",
+    "guhs:vr_zone10_sier_mijnbelletje",
+    "guhs:vr_zone10_sier_vispotje",
+    "guhs:vr_zone10_sier_bergsoep"
   ]
 }
