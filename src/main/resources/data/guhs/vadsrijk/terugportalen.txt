@@ -20,6 +20,7 @@ terugportaal zone11_mageroord 6600 90 -2910 x zone11_terugportaal_mageroord 6600
 terugportaal zone11_holle_hoeve 5795 94 -3290 x zone11_terugportaal_holle_hoeve 5795 94 -3292 11
 terugportaal zone11_kruimelkuil 6230 85 -2630 x zone11_terugportaal_kruimelkuil 6230 85 -2628 11
 terugportaal zone11_wachtrijplein 6380 113 -3275 x zone11_terugportaal_wachtrijplein 6380 113 -3273 11
+terugportaal zone11_kleurkelder 6642 101 -3427 z zone11_terugportaal_kleurkelder 6644 101 -3427 11
 terugportaal rozenkloof 3392 69 -720 x terugportaal_rozenkloof 3392 69 -718 6
 terugportaal saffraanpoort 3746 71 -873 x terugportaal_saffraanpoort 3746 71 -871 6
 terugportaal vadswatt 3830 64 -1858 x terugportaal_vadswatt 3830 64 -1860 7
