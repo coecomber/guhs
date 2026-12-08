@@ -106,7 +106,7 @@ public class Z11VerhaalGameTests {
         List<Quest> z11 = z11();
         eis(fout, "59 quests, 18 main", z11.size() == 59 && z11.stream().allMatch(java.util.Objects::nonNull) && z11.stream().filter(Quest::hoofd).count() == 18);
         for (String id : Z11Ids.NPCS) {
-            eis(fout, "NPC " + id + " has a spot (or is another slice's)", Z11Npcs.ANDERS.contains(id) || Z11VerhaalPlekken.NPC.containsKey(id));
+            eis(fout, "NPC " + id + " has a spot (or is another slice's)", Z11Npcs.ANDERS.contains(id) || Z11Npcs.RAID.contains(id) || Z11VerhaalPlekken.NPC.containsKey(id));
         }
         for (String id : Z11VerhaalPlekken.NPC.keySet()) {
             NpcDef d = Npcs.van(id);
@@ -116,7 +116,7 @@ public class Z11VerhaalGameTests {
             }
             eis(fout, "NPC " + id + ": name + where + lines", t.has(d.naamKey()) && t.has("vadsrijk.npc.plek.npc." + id) && t.has("vadsrijk.npc.praat." + id + ".3"));
             eis(fout, "NPC " + id + " stands in the Keizerrijk: " + d.plek(), hier(d.plek()));
-            eis(fout, "NPC " + id + " is a zone-11 guh", Npcs.type(id) == Z11VerhaalRegistry.GUH.get() || Z11Npcs.RAID.contains(id) && Z11Npcs.raidSlice());
+            eis(fout, "NPC " + id + " has its own figure (ours, or a cast model of wezens)", Npcs.type(id) != nl.juiced.guhs.feature.vadsrijk.npc.NpcRegistry.GUH.get());
         }
         for (Quest q : z11) {
             if (q == null) {
@@ -214,6 +214,7 @@ public class Z11VerhaalGameTests {
                             RijkGuh g = guh(helper, q.gever(), x++);
                             for (int i = 0; i < 8 && Questlog.status(p, q.id()) == 0; i++) {
                                 QuestMotor.klik(p, g);
+                                Z11Keuze.losOp(p);   // (our own offer while another quest of his runs)
                                 QuestMotor.kiesVoorTest(p, QuestMotor.AANNEMEN_OPTIE);
                                 QuestMotor.afronden(p);
                             }

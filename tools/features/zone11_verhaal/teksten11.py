@@ -529,5 +529,6 @@ ZEG = {
     "optie.reis.lekke_buis": "Naar Kamp Lekke Buis", "optie.reis.kleurkelder": "Naar De Kleurkelder", "optie.reis.laatste_tree": "Naar Kamp Laatste Tree",
     "optie.reiskaart": "De reiskaart",
     "optie.draisine": "Een draisine lenen voor de buizen",
+    "knop.opnieuw": "De Schaal opnieuw", "knop.vleugels": "De vleugels opnieuw",
     "na.vahoegje": "Vahoegje snuffelt aan je tas. Er zit een pluiskoek in. Hij wil hem niet. Hij weet voor wie hij is.",
 }

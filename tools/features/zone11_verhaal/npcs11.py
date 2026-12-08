@@ -226,21 +226,6 @@ NPCS = {
         "Ik heb een cape. Met muisjes erop. Geborduurd. Niet... van. Erop. Dat is een groot verschil.",
         "(piep) Zeg het niet tegen de muisjes. Dat ik er was. Ze weten het al, hè?"],
         _TREE),
-    "zone11_drukduim": ("Maarschalk Drukduim", [
-        "Ik. Hou. Hem. Open.",
-        "Ik. Kies.",
-        "Sokken. Over mijn. Duimen. Van Knus. Ze. Passen."],
-        "in De Duimpoort, met zijn schouder tegen de deur"),
-    "zone11_fluister": ("Verzetsheraut Fluister", [
-        "(fluisterend) Welkom bij de Burcht. Zachtjes. Muren hebben oren. Deze heeft er acht.",
-        "(fluisterend) Ik fluister alles. Ook goed nieuws. Dan klinkt het als een geheim.",
-        "(fluisterend) Ga op het kussen staan als je klaar bent. Met vrienden. Of dapper alleen."],
-        _POORTKAMER),
-    "zone11_hendel": ("Wachtmeester Hendel", [
-        "Geefmandje vol? Koekjes, sokken, bloemen. Wie geeft, wint. Hier wel.",
-        "Ik vul bij. Altijd. Dat is mijn hele werk. Ik vind het een goed werk.",
-        "Stop een koekje in een haak. Kijk wat er gebeurt. Ik kijk elke keer weer."],
-        _POORTKAMER),
     "zone11_ringeling": ("Hertogin Ringeling", [
         "Kijk waar ze vallen, schat.",
         "Negen ringen om mijn tenen. Eén weggegeven. Ik loop er lichter van.",
@@ -296,11 +281,8 @@ NA_RING = {
         "zone11_manchego": ["Een haak kan ook iets aangeven. Je draait hem gewoon om."],
     },
 }
-# lines for after the first clear of Het Hof van Nooitgenoeg
+# lines for after the first clear of Het Hof van Nooitgenoeg (Fluister, Hendel and Drukduim are the raid slice's people: their lines are there)
 NA_RAID = {
-    "zone11_fluister": ["(fluisterend) Jullie hebben het hof leeggefluisterd. Nu nog één deur. Die van hem."],
-    "zone11_hendel": ["Ze kwamen terug met lege mandjes. Allemaal. Ik heb ze bijgevuld. Voor de terugweg."],
-    "zone11_drukduim": ["Een. Hand. Vijf. Vingers. Bijna. Vol."],
     "zone11_piepvel": ["Ik heb een cape. Met muisjes erop. Ik kijk er steeds naar. Ze kijken terug."],
     "zone11_manchego": ["Pecorino zit op de trap. Met zijn haken vol sokken. Hij zegt niks. Hij glimlacht. Dat had ik nog nooit gezien."],
 }
@@ -309,7 +291,6 @@ NA_KLAAR = {
     "zone11_kaarsvet": ["Ik heb mijn lampje uitgeblazen. Voor het eerst. Er is genoeg licht. Ik hou het wel bij me. Voor de zekerheid."],
     "zone11_nogsteeds": ["Ik had hem een kruimel moeten geven. Nu heeft hij een koek. Dat is beter. Dat is veel beter."],
     "zone11_krabbel": ["Meterstand: VOL. Ik heb het drie keer opgeschreven. Ik blijf het opschrijven. Het is het mooiste woord dat ik ken."],
-    "zone11_drukduim": ["Een. Hand. Vijf. Vingers. Het is. Vol."],
     "zone11_ploeter": ["Mijn boot kan nu overal heen. Overal waar water is. Dat is... heel veel overal."],
     "zone11_kwast": ["Het Oog is roze. Ik heb geen potje dat zo roze is. Ik ga er een mengen. Het wordt mijn mooiste."],
     "zone11_pikhouweel": ["Klaar. Alles. Ik weet niet wat ik nu moet doen. Soep. Plan drie. Werkt altijd."],

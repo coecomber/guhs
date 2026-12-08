@@ -110,6 +110,21 @@ public final class Z11Zicht {
         return s;
     }
 
+    /**
+     * Hands {@link #ziet} to the wezens slice's cast figures when that slice is in this tree (its {@code Z11Figuren.ZICHT}, by reflection: nothing
+     * here needs that slice; as zone 10's Z10Zicht did). Their figure replaces our {@link Z11Guh} for the ids of its role table.
+     */
+    @SuppressWarnings("unchecked")
+    static boolean verbind() {
+        try {
+            java.util.function.BiPredicate<ServerPlayer, String> f = Z11Zicht::ziet;
+            Object o = Class.forName("nl.juiced.guhs.feature.vadsrijk.zone11.wezens.figuren.Z11Figuren").getField("ZICHT").get(null);
+            return ((java.util.List<java.util.function.BiPredicate<ServerPlayer, String>>) o).add(f);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            return false;   // (not there: our own guhs)
+        }
+    }
+
     /** Is the kleur slice (the per-viewer npc sets with the wave) in this tree? */
     static boolean kleurSlice() {
         if (kleur == null) {
