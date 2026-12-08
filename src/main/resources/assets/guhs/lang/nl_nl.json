@@ -62457,5 +62457,8 @@
   "vadsrijk.zone11rijden.vleugels.niet": "Vahoegje kent deze lucht nog niet.%s Kijk in de Gids, bladzijde Vleugels.",
   "vadsrijk.zone11rijden.vleugels.daalt": "Vahoegje kent deze lucht nog niet en daalt zachtjes.",
   "vadsrijk.zone11rijden.vleugels.aan.eilanden": "Je kent de eilanden helemaal. Vahoegje mag nu vliegen boven alle vijf de eilanden!",
-  "vadsrijk.zone11rijden.vleugels.aan.vasteland": "Je kent het hele vasteland. Vahoegje mag nu vliegen boven het vasteland, en over de muren van het Keizerrijk!"
+  "vadsrijk.zone11rijden.vleugels.aan.vasteland": "Je kent het hele vasteland. Vahoegje mag nu vliegen boven het vasteland, en over de muren van het Keizerrijk!",
+  "block.guhs.vr_zone11_offerschaal": "Lege offerschaal",
+  "vadsrijk.zone11land4.offerschaal.leeg": "In de rand van de schaal is gekrast: AFGIFTE. Hij is leeg. Hij weegt niks. Er staat niemand bij.",
+  "vadsrijk.zone11land4.offerschaal.vol": "Er ligt iets in de schaal. Van jou. Het is genoeg."
 }
