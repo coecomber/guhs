@@ -31,6 +31,8 @@ import nl.juiced.guhs.quest.GuhAdvancements;
  *   <li>{@code vr_ftb_raid7} (Z7-verhaal): the first clear of De Wijstoren (zone 7's raid, its "clear" flag).</li>
  *   <li>{@code vr_ftb_raid8} (z8): the first clear of De Rijdende Burcht (zone 8's raid, its "clear" flag).</li>
  *   <li>{@code vr_ftb_raid10}, {@code vr_ftb_zone10_veldbazen}, {@code vr_ftb_zone10_huisdieren} (z10): De Grote Pers, the field bosses, the pets.</li>
+ *   <li>{@code vr_ftb_raid11}, {@code vr_ftb_zone11_veldbazen}, {@code vr_ftb_zone11_huisdieren} (z11): Het Hof van Nooitgenoeg, the four field
+ *       bosses, the five pets.</li>
  *   <li>{@code vr_ftb_poort<N>} (N = 2..10): the server opened zone N (zone gate). The chapter's zone-N quests hang behind it in FTB
  *       Quests (hide_until_deps_complete), so they only appear once the zone is open.</li>
  * </ul>
@@ -40,7 +42,7 @@ import nl.juiced.guhs.quest.GuhAdvancements;
 public final class VrFtb {
     public static final String REKRUUT_QUEST = "hq05_klodderreus";
     /** The categories of a zone page that count as "geheimpjes". */
-    public static final Set<String> GEHEIM_CATS = Set.of("geheim", "knuffel", "puzzel", "strookjes", "schat", "brieven", "steentjes");   // z10: + the Gelukssteentjes
+    public static final Set<String> GEHEIM_CATS = Set.of("geheim", "knuffel", "puzzel", "strookjes", "schat", "brieven", "steentjes", "briefjes");   // z10: + the Gelukssteentjes; z11: + the Kinderbriefjes
     public static final int INTERVAL = 200;
     /** Gametests: how many advancements were granted by this class (new ones only). */
     public static int verleend;
@@ -162,8 +164,24 @@ public final class VrFtb {
         return nl.juiced.guhs.feature.vadsrijk.zone10.Z10Ids.HUISDIEREN.stream().allMatch(h -> nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.heeft(p, h));
     }
 
-    /** The highest zone of the chapter (z10: 10 = De Holle Berg). */
-    public static final int ZONES = 10;
+    /** z11-verhaal: the first clear of Het Hof van Nooitgenoeg (zone 11's raid: its own "clear" flag, or the flag its clear sets; by string). */
+    public static boolean raid11Klaar(ServerPlayer p) {
+        return Spelers.data(p).extra(nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.RAID_DATA).getBooleanOr("clear", false)
+                || Questlog.vlag(p, nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.VLAG_RAID);
+    }
+
+    /** z11-verhaal: the four field bosses of the Keizerrijk cheered up once (first-kill keys, by string). */
+    public static boolean z11Veldbazen(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.VELDBAZEN.stream().allMatch(b -> Spelers.data(p).gezien.contains("baaskill:guhs:vr_zone11_baas_" + b));
+    }
+
+    /** z11-verhaal: the 5 pets of the Keizerrijk (an id that is not in the tree is simply never owned). */
+    public static boolean z11Huisdieren(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.HUISDIEREN.stream().allMatch(h -> nl.juiced.guhs.feature.vadsrijk.huisdieren.Huisdieren.heeft(p, h));
+    }
+
+    /** The highest zone of the chapter (z11: 11 = Het Keizerrijk, the last of the continent). */
+    public static final int ZONES = 11;
 
     /** {found, total} of the secret categories of zone N's Verkenningsboek page ({0, 0} when that page is not there). */
     public static int[] geheimen(ServerPlayer p, int zone) {
@@ -237,6 +255,15 @@ public final class VrFtb {
         }
         if (z10Huisdieren(p)) {
             n += geef(p, "vr_ftb_zone10_huisdieren");
+        }
+        if (raid11Klaar(p)) {
+            n += geef(p, "vr_ftb_raid11");
+        }
+        if (z11Veldbazen(p)) {
+            n += geef(p, "vr_ftb_zone11_veldbazen");
+        }
+        if (z11Huisdieren(p)) {
+            n += geef(p, "vr_ftb_zone11_huisdieren");
         }
         n += poorten(p);
         return n;
@@ -315,6 +342,9 @@ public final class VrFtb {
         l.add("vr_ftb_raid10");
         l.add("vr_ftb_zone10_veldbazen");
         l.add("vr_ftb_zone10_huisdieren");
+        l.add("vr_ftb_raid11");
+        l.add("vr_ftb_zone11_veldbazen");
+        l.add("vr_ftb_zone11_huisdieren");
         for (int z = 1; z <= ZONES; z++) {
             l.add("vr_ftb_geheimen" + z);
         }
