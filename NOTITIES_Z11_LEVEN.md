@@ -1,15 +1,28 @@
 # Zone 11, slice leven: muziek, geluid, stadsleven, ambacht en beestjes van Het Keizerrijk (branch 126-z11-leven, van 5699d87d2)
 
-## HERVATTEN
-- **Klaar:** muziek (`TV/geluid/keizerrijk.py`, 50 stukken) + sfeer (`keizerrijk_sfeer.py`, 6 bedden + 22 losse), GeluidPlan (thema's, bazen,
-  bedden, raid-alias, grauw/bevrijd per speler via `Z11Leven`), stadsleven (`Z11Steden`: 6 dorpen + Grauwhoven, alleen voor wie bevrijdde),
-  ritme + figuren (`Z11Ritme`), ambacht (`ambacht/Zone11Haken`, 13 groepen + Schaalvissen), beestjes (NlBeestjes in bevrijd land, per kijker),
-  twee muziekschijven, finale-geluiden, TF `vadsrijk_zone11_leven.py`, gametests `Z11LevenGameTests` (8).
-- **Bezig:** zie de laatste regels hieronder (testronde).
-- **Volgende:** als de integrator het zegt: `126-z11` mergen (land3 = de stad: ambachtplekken van de stad + Grauwhoven-ankers nalopen; finale:
-  de geluid-id's hieronder).
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Leven,Z11Contract,Geluid,StadsMuziek,VadsrijkBeestjes`
-  log `guhs_vw_tools/z11leven/`.
+## HERVATTEN (gepauzeerd 2026-12-08, PC-herstart)
+- **Klaar (gecommit):** muziek `TV/geluid/keizerrijk.py` (50 stukken, gerenderd, OGG's in de branch) + sfeer `keizerrijk_sfeer.py` (6 bedden, 22 losse);
+  GeluidPlan (5 gebiedsthema's, 8 bazen + fase + fanfare, 6 bedden, binnenBed, alias `vr.zone11raid.muziek.*`, CAMEMBERT_GESMOLTEN, KEIZER_FASEN);
+  `Z11Leven` (grijs = EXTRA voor ELK zone-11-gebied, ook `zone11_kaarskelder` (kelderbed) en `zone11_uitmond`; bevrijd per speler via PLEK_STREKEN);
+  `Z11Steden`, `Z11Ritme` (momenten + rij/dansers met set-tags), `Z11LevenRegistry` (geluiden incl. `vr.geluid.baas.keizer_oog|_maag|_pootje`
+  + `camembert_gesmolten`, finale-stukken, schijven, payload, stadsleven-tag, Schaalvissen, dev-opdracht), `Z11LevenPayload`, `ambacht/Zone11Haken`,
+  NlBeest/NlBeestjes (bevrijd land, set-tag), `GeluidGameTests.streken` slaat zone 11 over zolang dicht (zoals zone 10), VERZOEK-regels in
+  `Z11RaidMuziek` (GELEEND leeg) en `Verzamelen`, TF `vadsrijk_zone11_leven.py` (gedraaid), `Z11LevenGameTests` (8 tests), `Z11_IDS.md` kopje.
+  **126-z11 (40faeac80) is gemerged** (9976add47; lang via langmerge, TF opnieuw gedraaid: geen verschil).
+- **Bezig:** compileren na de merge. De eerste compile (voor de merge) gaf 1 fout (dubbelzinnige methodereferentie, opgelost in 3e commit);
+  de tweede compile kreeg geen gradle-slot voor de pauze (gestopt, `compile2.log` leeg). NOG NIETS GETEST.
+- **Volgende:** 1) `rm -rf .gradle/configuration-cache`; `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> compileJava --offline -q`
+  (log `guhs_vw_tools/z11leven/compile3.log`; GEEN `timeout` eromheen: de slotwachttijd telt mee, de eerste run werd zo afgebroken), fouten fixen.
+  2) `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Leven,Z11Contract,Geluid,StadsMuziek,VadsrijkBeestjes`
+  (log `guhs_vw_tools/z11leven/gametest1.log`). 3) Notities + verslag aan de integrator.
+- **Laatste test:** geen (alleen compile1.log: 1 fout, opgelost).
+- **Open / voor de integrator:**
+  - `GeluidGameTests.streken` rood op 126-z11 ("zone11_kaarskelder"): in mijn branch opgelost op twee manieren (test slaat zone 11 over zolang dicht;
+    en EXTRA heeft een streek voor elk zone-11-gebied incl. de kelders) - nog niet getest.
+  - Finale-muziek `vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje`: gemaakt, in sounds.json, geregistreerd (finale noemt ze al
+    zo in `Z11FinaleKeizer.muziek()`). Gave/bloeiwegen/aftiteling/na = `vr.zone11leven.finale.<stuk>`: de finale-slice moet ze nog afspelen (verzoek).
+  - Raidmuziek: eigen thema's camembert (3 fasen, 3 = gesmolten), mascarpone (2), pecorino (3); `Z11RaidMuziek.GELEEND = Map.of()` (VERZOEK-regel).
+  - Merge 126-z11: gedaan (40faeac80).
 - **Verzoeken:** onderaan.
 
 ## Muziek opnieuw maken
