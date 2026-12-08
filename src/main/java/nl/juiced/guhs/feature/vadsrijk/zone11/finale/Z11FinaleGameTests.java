@@ -183,62 +183,74 @@ public class Z11FinaleGameTests {
     /** De Greep: the bar waits at 70 % until the four valves are closed (holding one for 3 s); then Het Oog, four pink hits, De Lege Maag. */
     @GuhTest(template = "empty", batch = BATCH + "_gevecht", timeoutTicks = 400)
     public static void greepOogMaag(GameTestHelper helper) {
+        // (every step is scheduled from here: scheduling inside a scheduled step can run that step twice)
         ServerLevel sl = helper.getLevel();
         ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
         BlockPos a = hier(helper, p);
+        Z11FinaleKeizer[] kh = new Z11FinaleKeizer[1];
+        Z11FinaleDing[] kraanH = new Z11FinaleDing[1];
+        int h0 = 11, h1 = h0 + Z11FinaleKeizer.KRAAN_TICKS + 10;
         helper.runAfterDelay(10, () -> {
             p.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
             Z11FinaleKeizer k = inGevecht(helper, p, a);
+            kh[0] = k;
             helper.assertTrue(k.faseNu() == 1 && k.mobLevel() >= 90, "fase 1, his level from the player (no level penalty)");
             k.krijgSchade(k.maxVads() * 3, p);
             helper.assertTrue(k.vads() >= k.maxVads() * 0.70 - 1, "De Greep: the bar waits at 70 % for the valves");
             k.dicht[1] = k.dicht[2] = k.dicht[3] = true;
             Z11FinaleDing kraan = k.dingen(sl, Z11FinaleDing.KRAAN)[0];
             helper.assertTrue(kraan != null, "four valves stand");
+            kraanH[0] = kraan;
             Vec3 v = kraan.position().add(1.5, 0, 0);
             vloer(sl, v, 2);
             p.snapTo(v.x, v.y, v.z);
-            for (int t = 1; t <= Z11FinaleKeizer.KRAAN_TICKS + 10; t++) {
-                helper.runAfterDelay(t, () -> {
-                    kraan.vast.put(p.getUUID(), sl.getGameTime());
-                    Spelers.data(p).vads = Spelers.maxVads(p);
-                });
-            }
-            helper.runAfterDelay(Z11FinaleKeizer.KRAAN_TICKS + 20, () -> {
-                helper.assertTrue(k.grepen >= 1, "while you turn, that hose strikes at you");
-                helper.assertTrue(k.faseNu() == 2 && k.vads() <= k.maxVads() * 0.70 + 1, "all four closed: Het Oog, the bar at 70 %");
-                Z11FinaleDing[] l = k.dingen(sl, Z11FinaleDing.LANTAARN), s = k.dingen(sl, Z11FinaleDing.SPIEGEL);
-                for (int i = 0; i < 4; i++) {
-                    k.klikOog(sl, s[i], p);   // a dark mirror does nothing but turn
-                    k.klikOog(sl, l[i], p);
-                    helper.assertTrue(k.lantaarnAan[i], "a lantern lights with a click");
-                    for (int n = 0; n < 8 && k.richting[i] != k.goed(i); n++) {
-                        k.klikOog(sl, s[i], p);
-                    }
-                    helper.assertTrue(k.richting[i] == k.goed(i), "the mirror turns to the Oog");
+        });
+        for (int t = h0; t <= h1; t++) {
+            helper.runAfterDelay(t, () -> {
+                if (kraanH[0] != null) {
+                    kraanH[0].vast.put(p.getUUID(), sl.getGameTime());
                 }
+                Spelers.data(p).vads = Spelers.maxVads(p);
             });
-            helper.runAfterDelay(Z11FinaleKeizer.KRAAN_TICKS + 40, () -> {
-                helper.assertTrue(k.treffers == 4 && k.faseNu() == 3, "four pink hits: De Lege Maag (treffers " + k.treffers + ", fase " + k.faseNu() + ")");
-                helper.assertTrue(k.vads() <= k.maxVads() * 0.40 + 1, "the bar at 40 %");
-                int gaven = k.gaven;
-                k.warm[0] = 0.3f;
-                k.klikMaag(sl, k.dingen(sl, Z11FinaleDing.WARMTE)[0], p);
-                helper.assertTrue(k.warm[0] == 1 && k.gaven == gaven - 1, "a gift relights a warm spot");
-                k.gaven = 0;
-                k.klikMaag(sl, sl.getEntity(k.mand) instanceof Z11FinaleDing m ? m : null, p);
-                helper.assertTrue(k.gaven == Z11FinaleKeizer.GAVEN, "Vahoegje's basket fills your gifts");
-                k.krijgSchade(k.maxVads() * 5, p);
-                helper.assertTrue(k.vads() >= k.maxVads() * 0.10 - 1, "never under 10 %");
-            });
-            helper.runAfterDelay(Z11FinaleKeizer.KRAAN_TICKS + 60, () -> {
-                helper.assertTrue(k.faseNu() == 4, "at 10 %: Het Laatste Pootje");
-                double voor = k.vads();
-                k.krijgSchade(1000, p);
-                helper.assertTrue(k.vads() == voor, "fase 4: er valt niks meer te pakken");
-                weg(helper, p);
-                helper.succeed();
-            });
+        }
+        helper.runAfterDelay(h1 + 10, () -> {
+            Z11FinaleKeizer k = kh[0];
+            helper.assertTrue(k.grepen >= 1, "while you turn, that hose strikes at you");
+            helper.assertTrue(k.faseNu() == 2 && k.vads() <= k.maxVads() * 0.70 + 1, "all four closed: Het Oog, the bar at 70 % (fase " + k.faseNu() + ")");
+            Z11FinaleDing[] l = k.dingen(sl, Z11FinaleDing.LANTAARN), s = k.dingen(sl, Z11FinaleDing.SPIEGEL);
+            for (int i = 0; i < 4; i++) {
+                k.klikOog(sl, s[i], p);   // a dark mirror does nothing but turn
+                k.klikOog(sl, l[i], p);
+                helper.assertTrue(k.lantaarnAan[i], "a lantern lights with a click");
+                for (int n = 0; n < 8 && k.richting[i] != k.goed(i); n++) {
+                    k.klikOog(sl, s[i], p);
+                }
+                helper.assertTrue(k.richting[i] == k.goed(i), "the mirror turns to the Oog");
+            }
+        });
+        helper.runAfterDelay(h1 + 30, () -> {
+            Z11FinaleKeizer k = kh[0];
+            Spelers.data(p).vads = Spelers.maxVads(p);
+            helper.assertTrue(k.treffers == 4 && k.faseNu() == 3, "four pink hits: De Lege Maag (treffers " + k.treffers + ", fase " + k.faseNu() + ")");
+            helper.assertTrue(k.vads() <= k.maxVads() * 0.40 + 1, "the bar at 40 %");
+            int gaven = k.gaven;
+            k.warm[0] = 0.3f;
+            k.klikMaag(sl, k.dingen(sl, Z11FinaleDing.WARMTE)[0], p);
+            helper.assertTrue(k.warm[0] == 1 && k.gaven == gaven - 1, "a gift relights a warm spot");
+            k.gaven = 0;
+            k.klikMaag(sl, sl.getEntity(k.mand) instanceof Z11FinaleDing m ? m : null, p);
+            helper.assertTrue(k.gaven == Z11FinaleKeizer.GAVEN, "Vahoegje's basket fills your gifts");
+            k.krijgSchade(k.maxVads() * 5, p);
+            helper.assertTrue(k.vads() >= k.maxVads() * 0.10 - 1, "never under 10 %");
+        });
+        helper.runAfterDelay(h1 + 50, () -> {
+            Z11FinaleKeizer k = kh[0];
+            helper.assertTrue(k.faseNu() == 4, "at 10 %: Het Laatste Pootje");
+            double voor = k.vads();
+            k.krijgSchade(1000, p);
+            helper.assertTrue(k.vads() == voor, "fase 4: er valt niks meer te pakken");
+            weg(helper, p);
+            helper.succeed();
         });
     }
 
