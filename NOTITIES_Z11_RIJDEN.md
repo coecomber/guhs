@@ -1,14 +1,30 @@
 # Zone 11, slice rijden: Ploegos, Pompdraisine (+ draisinenet), Formulierenvlieger (A + B), Vahoegje 0.37 + vleugelregel (2026-12-08)
 
-## HERVATTEN
-- **Branch** `126-z11-rijden` (vanaf 26bcbb906 = zone 10 af + contract). Worktree `guhs_vw_z11_rijden`.
-- **Af:** zie hieronder (alles gebouwd); `-Pgt=Z11Rijden,Z11Contract` 20/20 groen (13 eigen), log `guhs_vw_tools/z11rijden/test3.log`.
-- **Bezig:** niets.
-- **Volgende:** na de merge van `126-z11-land` niets te doen voor het net (Draisinenet leest dan zelf `land.json` "leidingen"); wel even
-  `/guhs vadsrijk zone11rijden net lijst` in de testclient. Verzoeken hieronder.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z11Contract`,
-  log `guhs_vw_tools/z11rijden/test3.log`. Gedeelde rijdiercode gewijzigd: de integrator draait best ook eens
-  `-Pgt=VadsrijkRijdieren,VadsrijkTRijdier,Continent,Z7Rijdieren,Z8Rijdieren,Z10Rijdieren,VahoegjeGroei` (niet gedaan: alleen eigen tests).
+## HERVATTEN (gepauzeerd 2026-12-08 avond, PC-herstart)
+- **Branch** `126-z11-rijden`, WIP-commit (zie git log). `126-z11` 00e725df0 is al gemerged (merge 64f8d3813, lang via lang3.py).
+- **Af:** alle rijdieren, net, vleugelregel (zie hieronder); eerdere run `-Pgt=Z11Rijden,Z11Contract` 20/20 groen (test3.log, voor de merge).
+  Na de merge (in de WIP, NOG NIET GETEST): het net leest `land.json` + land1..4 "leidingen" samen (`Draisinenet.samen`; land3
+  `helling_kleurkelder`, land4 trap Laatste Tree; ankers `zone11_draisine_kleurkelder`/`_laatste_tree` zetten de gratis draisines daar);
+  punten boven De Grauwe Kammen vallen uit de baan; de wagen stopt waar geen rail ligt (geladen chunk); RijdierScherm tekent de vlieger
+  op 6,6 hoog (`z11-rijden VERZOEK`, integrator ok); test `net` controleert de nieuwe haltes en de Kammen.
+- **Bezig:** test5 (`-Pgt=Z11Rijden,Z11Contract`, log `guhs_vw_tools/z11rijden/test5.log`) was gestart en is gestopt voor de pauze.
+  test4 crashte op een static-init-volgorde (BRONNEN na het static-blok); dat is in de WIP opgelost, maar nog niet gedraaid.
+- **Volgende (run1 van de integrator, `guhs_vw_tools/z11int/run1.log`):**
+  1. eerst `126-z11` = 40faeac80 mergen (lang via `python ../guhs_vw_tools/lang3.py HEAD 126-z11`); daarin finale's nieuwe Vahoegje-model + kleur.
+  2. `Z10RijdierenGameTests.balans`: de toets "Mijnlorre op weg/rail about the Vahoegje" (`> vahoegje - 0.01`) ging uit van 0,36; Vahoegje
+     is nu 0,37. Plan: referentie in de test naar `vahoegje - 0.02` (de lorre blijft 0,354, net onder de Vahoegje; zone 10's bedoeling).
+  3. lang `vadsrijk.voltooiing.hint.rijdier.ploegos|pompdraisine|formulierenvlieger` (boekhints, zoals zone 10) in de TF-module
+     (bv. "Quest 'Een os die weer wil ploegen' bij Boer Voor (De Holle Hoeve)", "Quest 'Over de buizen' bij Monteur Spaak (Kamp Lekke
+     Buis), als de pompen stilstaan", "Quest 'Een vlieger van formulieren' bij Vliegermaker Knipsel (het dak van het Stempelpaleis)").
+     Faalt nu in `Z11VerhaalGameTests.boekenreizen` en `VadsrijkVoltooiingGameTests.huisdierenEnRijdieren`.
+  4. Vahoegje: hitbox (nu 1,9 x 1,9) en zitplek (`RijdierSoort.VAHOEGJE.zit` 1,40) nalopen tegen finale's nieuwe model (3,3 hoog, zadel
+     op 2,05): zit naar ~2,05 (of `Uiterlijk.eigenModel` als finale het als eigen model registreert), hoogte ~3,0.
+  5. Draaien: `-Pgt=Z11Rijden,Z10Rijdieren,VadsrijkVoltooiing,Z11Verhaal` (+ Z11Contract), hash melden aan de integrator.
+- **Laatste testcommando:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z11_rijden kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z11Contract`,
+  log `guhs_vw_tools/z11rijden/test<n>.log` (laatste groene: test3.log).
+- **Verzoeken:** zie onderaan (land3/land4-haltes zijn er nu; noordwest over De Grauwe Kammen blijft dicht).
+- Buisbegin tegen de echte tegels (scratch-script met `tegellezer`): geen rots boven de rails, maar pers_1 (eerste ~14 blok) en pers_2
+  (eerste ~22 blok) hebben geen rails/dek; noordwest loopt ~170 blok over De Grauwe Kammen boven y 124.
 
 ## Rijdieren (SPELEN11 4, BESLOTEN S4)
 | | A (quest) | B (te verdienen, eigen model) | Beweging |
@@ -86,10 +102,9 @@ Zone 11 open: `/guhs vadsrijk zones open 11` + opnieuw inloggen; plekken `/guhs 
 - `RijdierEntity.travel` doet niets als het rijdier zelf ergens op zit (de wagen plaatst hem); hij kijkt dan de kant van zijn voertuig op.
 
 ## Verzoeken
-- **land:** op- en afritten (of oversteektrappen) bij **De Kleurkelder** (oostkust-buis, ring III) en **Kamp Laatste Tree** (noordwest-buis,
-  ring IV): nu hebben ring III en IV geen haltes, dus staat de gratis draisine van die kampen op de dichtstbijzijnde halte van een ander land.
-  Optioneel een anker `zone11_draisine_<kamp>` in `land.json` (plek op het plateau) als je een andere halte wilt dan de dichtste.
-  Na de merge leest het net `land.json` "leidingen" zelf; houd die sleutel en het formaat (`spoor`, `hellingen`, `trappen`).
+- **land:** (gedaan door land3/land4) halte bij De Kleurkelder en Kamp Laatste Tree. Houd "leidingen" en het formaat (`spoor`, `hellingen`,
+  `trappen`). Nog open (klein): de eerste ~170 blok van de noordwest-buis liggen boven De Grauwe Kammen (dicht voor iedereen): daar rijdt
+  niets; als dat stuk bereikbaar moet zijn, moet de Kammen-barriere er een gat voor krijgen.
 - **verhaal:** rq_ploegos beloning `zone11_rijdier:ploegos`; rq_draisine: doel `meld zone11:draisine_rit`, beloning `zone11_rijdier:pompdraisine`,
   Monteur Spaak kan de rol `zone11_draisine:lekke_buis` krijgen (meteen op het net); rq_vlieger: een klikding of Knipsel bovenop De Omroeptoren
   met `zone11_rijdier:proefvlieger`, doel `meld zone11:vliegersprong`, beloning `zone11_rijdier:formulierenvlieger`. Boekrijen voor de
@@ -99,4 +114,4 @@ Zone 11 open: `/guhs vadsrijk zones open 11` + opnieuw inloggen; plekken `/guhs 
 - **finale:** het eindmodel van Vahoegje en de B-vorm **Avondroze Vahoegje** (bron: Verkenningsboek zone 11 op 100 %): als vacht met eigen
   model (`Uiterlijk.eigenModel(RijdierSoort.VAHOEGJE, "avondroze_vahoegje", ...)`, geo `vr_eco_vahoegje_avondroze_vahoegje`); de concepten
   staan al in `renders-keizerrijk/_bron/wezens/modellen/rijdier_vahoegje*`. Mijn `magVliegen` werkt met elk model.
-- **integrator:** `economie/client/RijdierScherm`: de Formulierenvlieger is 6,3 hoog (voorbeeld kleiner tekenen, zoals de Glimrups-uitzondering).
+- **integrator:** (gedaan, met ok) `RijdierScherm`: de Formulierenvlieger in het voorbeeld getekend op 6,6 hoog (gemerkt `z11-rijden VERZOEK`).
