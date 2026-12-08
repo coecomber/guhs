@@ -409,8 +409,36 @@ def lange_vingerpoort(W):
                    hout="dark_oak", muur=F.kant("-a"))
 
 
+# ================================================================================================ the draisine stop of ring IV
+HALTE = (6185, 153, -3679)          # the platform cell next to the noordwest pipe's track (rail y 153 at x 6184..6186, z -3678)
+
+
+def draisine_halte(W):
+    """(rijden's request) a stop on the noordwest Vadsleiding where the path from Kamp Laatste Tree passes under it (r ~191, th 169):
+    a platform at track height on the pipe's north shoulder (x 6184..6186) and a straight stair of half steps down to the tread to the
+    north (axis aligned, west of the path, so the path under the pipe stays free)."""
+    hx, hy, hz = HALTE
+    for x in range(hx - 1, hx + 2):
+        for z in range(hz - 3, hz + 1):
+            W.vul(x, hy, z, x, hy + 3, z, None)
+            W.zet(x, hy - 1, z, "polished_andesite")
+            K.vul_onder(W, x, z, hy - 2, "polished_andesite", 16)
+    # the stair: from the platform's north edge down to y 142, going north
+    z0 = hz - 4
+    for k in range(hy - 142):
+        z = z0 - k
+        y = hy - 1 - k
+        for x in range(hx - 1, hx + 2):
+            W.vul(x, y + 1, z, x, y + 3, z, None)
+            W.zet(x, y, z, K.trap("polished_andesite", "south"))
+            K.vul_onder(W, x, z, y - 1, "polished_andesite", 16)
+    W.anker("zone11_draisine_laatste_tree", hx, hy, hz - 1, 0, "de halte van ring IV op de noordwestbuis (de gratis draisine van Kamp Laatste Tree)")
+    return [["trap", hx, hy, hz]]
+
+
 def bouw(W):
     laatste_tree(W)
+    W.halte4 = draisine_halte(W)
     kazerne(W)
     duimtoren(W)
     lange_vingerpoort(W)

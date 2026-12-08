@@ -10,7 +10,7 @@
 - **Bezig:** niets.
 - **Volgende:** wat de gebruiker in de testclient ziet (onderaan); verzoeken opvolgen als de integrator ze toewijst.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
-  -Pgt=Z11Land4GameTests,Z11LandGameTests,Z11ContractGameTests`, log `guhs_vw_tools/z11land4/` (zie 4).
+  -Pgt=Z11Land4GameTests,Z11LandGameTests,Z11ContractGameTests`, log `guhs_vw_tools/z11land4/t1.log`: **13/13 groen** (BUILD SUCCESSFUL).
 - **Verzoeken:** hoofdstuk 6.
 
 ## 1. Bouwen (een proces tegelijk)
@@ -19,7 +19,7 @@ python tools/vadsrijk/zone11/land4.py            # ~1,5 min: venster uit BASIS, 
                                                  #   alleen land4-kolommen schrijven, verbind + vrijpad + tint11, rest terug, land4.json
 python tools/vadsrijk/zone11/land4.py --snel     # zelfde, maar het gevulde venster uit _cache/land4_W.* (na een eerste volle run)
 python tools/vadsrijk/zone11/land4.py --droog    # niets schrijven (alleen land4.json en _cache/land4_W_na.*)
-python tools/vadsrijk/zone11/land4_bereik.py     # bereik zonder springen (66/66) + Muur 4 dicht = De Poortkamer los
+python tools/vadsrijk/zone11/land4_bereik.py     # bereik zonder springen (67/67) + Muur 4 dicht = De Poortkamer los
 python tools/vadsrijk/zone11/diff11.py --basis edcecae82    # 0 kolommen buiten zone 11
 python tools/vadsrijk/zone11/land4_foto.py <map> [--klad] [land4_trappen land4_burcht land4_vingerwacht land4_kamp land4_duimpoort land4_kazerne]
 PYTHONPATH="tools;tools/features" python tools/features/vadsrijk_zone11_land4.py     # blockstate, model, teksten van de offerschaal
@@ -51,11 +51,12 @@ PYTHONPATH="tools;tools/features" python tools/features/vadsrijk_zone11_land4.py
 | troonburcht | gang in de troonburcht, troonzaal (a -31..-7, 15 hoog, zuilen, loper), twee deuren naar het balkon, de troon tegen de gevel: stenen kussen, eronder de lege cel voor de schat (`zone11_schat_troonkussen`), `zone11_troonbalkon`, `zone11_finale_terug`; wenteltrap 176 > 140 |
 | terras Schaalrand | onder het balkon, y 140, op een bastion: kampvuur `zone11_kampvuur_schaalrand`, banken, bloembakken (ring 5: na de finale), plekken voor Ringeling, Wijsneus, Brie, het fotomoment |
 | Schaal | vijf tuiten kregen een uitlopende mond en een grauwe druppel; een zesde (dode) tuit op 120 graden; decor `keizerrug` (6380,212,-3640) en `schaal_vol` (6380,136,-3640: het roze vlak ligt dan op ~137 = de wand bij r 118) |
+| draisinehalte | (verzoek rijden) platform op spoorhoogte op de noordschouder van de noordwestbuis (x 6184..6186, z -3682..-3679, voet 153) waar het pad van Kamp Laatste Tree onder de buis door gaat, trap van halve stapjes naar het noorden (tot 142, west van het pad); `zone11_draisine_laatste_tree` (6185,153,-3680); land4.json `leidingen.noordwest.trappen` = [["trap", 6185, 153, -3679]] (zelfde vorm als land.json; `spoor`/`stops`/`hellingen` leeg: die blijven van land) |
 | Keizerskop | `zone11_keizer_kop` (6413,212,-3751): onderkant van de kin op de binnenrand van de burchtring, 73 graden, naast de troonburcht (tussen gevel en toren) |
 | licht | onzichtbaar licht (15) op een raster van 6 + nazien met een lichtberekening: geen loopvlak in mijn kolommen onder 7 (behalve de lege kom) |
 
 ## 3. Controles (allemaal groen)
-- `land4_bereik.py`: 66/66 plekken bereikt vanaf de trapvoet zonder springen (dingen waar je naast staat binnen 4); met De Duimpoort dicht is De
+- `land4_bereik.py`: 67/67 plekken bereikt vanaf de trapvoet zonder springen (dingen waar je naast staat binnen 4); met De Duimpoort dicht is De
   Poortkamer los van land IV, en alles erachter (galerij, troonzaal, balkon, terras) is een geheel (18/18).
 - `bereik11.py` (land): 376/376, alle muren dicht = gescheiden.
 - `diff11.py --basis edcecae82`: 0 kolommen die niet van zone 11 zijn; eigen controle: 0 kolommen buiten het land4-masker.
@@ -65,7 +66,7 @@ PYTHONPATH="tools;tools/features" python tools/features/vadsrijk_zone11_land4.py
 ## 4. Tests
 `Z11Land4GameTests` (`-Pgt=Z11Land4GameTests`): land4Plekken (alle plekken die anderen lezen, briefjes 22-28 in ring IV, kin binnen de kom op de
 ring, finale-ingang buiten de barriere), land4Offerschalen (elke overloop zijn schaal met het juiste nr op steen), land4PoortkamerTroonSchaal (kussen
-roze wol met ruimte, troonkussen met lege cel, twee kampvuren, keizerrug + schaal_vol, vloeren). Uitslag: zie HERVATTEN.
+roze wol met ruimte, troonkussen met lege cel, twee kampvuren, keizerrug + schaal_vol, vloeren). Uitslag: 13/13 groen samen met Z11Land + Z11Contract.
 
 ## 5. Besloten zonder vraag
 - **De Lange-Vingerpoort:** het poortgebouw (Muur 3 binnen de poorttorens, ook de buitenhelft) is van land4 (de opdracht); de rest van Muur 3 niet.
@@ -93,7 +94,7 @@ roze wol met ruimte, troonkussen met lege cel, twee kampvuren, keizerrug + schaa
 | kleur | soort `bord` tekent "WELGENOEG." / "Wie wil er nog?"; het bord bij De Duimpoort is nu drie gewone bordjes BURCHT / NOOIT / GENOEG; voor na_2 (BURCHT WELGENOEG per speler op `zone11_welgenoeg`) een decor over het middelste bordje (anker `zone11_bord`) | na_2 per speler | open |
 | verhaal | de exacte plekken staan in land4.json (zelfde id's: `zone11_eerste_kom`, `zone11_spinhol` (voor de spleet; bukken in de spleet), `zone11_kazernedeur`, `zone11_badje`, `zone11_bord`, npc's, briefjes 22-28, `zone11_vatting_3/4`); de offerschaal klikt `zone11:offerschaal` via Vondsten.pak | klik op het echte blok telt | open |
 | leven / integrator | nieuwe id's `zone11_ambacht4_1..3` (mijnen: oude treestenen), `zone11_kooi_1..12`, `zone11_winkel_laatste_tree`, `zone11_bed_laatste_tree`, `zone11_finale_terug` (al genoemd door finale) | ambacht, wezens | open |
-| rijden | geen halte op de noordwestbuis bij Kamp Laatste Tree gebouwd (die ligt ~100 blokken verder op th 170) | gratis draisine | open |
+| rijden | halte gebouwd (zie 2): lees naast `land.json` ook `land4.json` "leidingen" (alleen `noordwest.trappen`, 1 halte) of neem het anker `zone11_draisine_laatste_tree`; de halte ligt ~100 blokken langs het pad van het kamp | gratis draisine Laatste Tree | open |
 | afwerking | de offerschaal per kijker vullen (bloem erin na `zone11_offerschaal_<n>`, bloembak na ring IV vrij): de schakelaars bestaan | beleving | open |
 | integrator | `tools/wiki_site/blokuitleg.py` kreeg `vr_zone11_offerschaal` (zonder verhaal, geen hq14-spoiler) | blokuitleg | in branch |
 

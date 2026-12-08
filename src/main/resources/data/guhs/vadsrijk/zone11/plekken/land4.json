@@ -92,6 +92,11 @@
    306,
    -3740
   ],
+  "zone11_draisine_laatste_tree": [
+   6185,
+   153,
+   -3680
+  ],
   "zone11_drukduim": [
    6261,
    150,
@@ -467,6 +472,22 @@
    "straal": 18
   }
  ],
+ "leidingen": {
+  "noordwest": {
+   "naam": "uit het noordwesten (ring IV: de halte van Kamp Laatste Tree, land4)",
+   "spoor": [],
+   "stops": [],
+   "trappen": [
+    [
+     "trap",
+     6185,
+     153,
+     -3679
+    ]
+   ],
+   "hellingen": []
+  }
+ },
  "uitleg": {
   "anker_duimtoren_deur": "voor de deur van De Duimtoren",
   "anker_eerste_kom_ingang": "voor de losse steen",
@@ -489,6 +510,7 @@
   "zone11_briefje_27": "briefje 27: op een overloop van De Hongertrappen",
   "zone11_briefje_28": "briefje 28: boven aan De Hongertrappen",
   "zone11_burcht": "Burcht Nooitgenoeg: het te kleine gouden kroontje op de hoogste toren",
+  "zone11_draisine_laatste_tree": "de halte van ring IV op de noordwestbuis (de gratis draisine van Kamp Laatste Tree)",
   "zone11_drukduim": "Maarschalk Drukduim in de deur van De Duimpoort (houdt hem open)",
   "zone11_duimtoren": "De Duimtoren: uitkijkpunt na hq16 (de Burcht, de rug van de Keizer)",
   "zone11_eerste_kom": "De Eerste Kom: het kuiltje (MIJN) onder de onderste trede, achter de losse steen",
