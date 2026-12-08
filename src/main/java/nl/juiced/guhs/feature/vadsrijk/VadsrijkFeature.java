@@ -99,6 +99,7 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone10.hallen.Z10HallenRegistry.register(modBus);   // z10-hallen (hal1..hal7)
         nl.juiced.guhs.feature.vadsrijk.zone10.spelen.Z10SpelenRegistry.register(modBus);   // z10-spelen
         nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10LevenRegistry.register(modBus);   // z10-leven
+        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11KleurRegistry.register(modBus);   // z11-kleur VERZOEK (terugkleuren, decor, npc-sets)
         nl.juiced.guhs.feature.vadsrijk.zichtbaar.ZichtbaarRegistry.register(modBus);   // U-ZICHTBAAR: worn gear visible on the player (sync)
         nl.juiced.guhs.feature.vadsrijk.grootte.GrootteRegistry.register(modBus);   // U-GROOTTE: /guhs vadsrijk grootte status (map pack)
         nl.juiced.guhs.feature.vadsrijk.ruiters.RuiterRegistry.register(modBus);   // U-RUITERS: ambient guhs riding Pluimguhs
@@ -195,5 +196,6 @@ public final class VadsrijkFeature {
         nl.juiced.guhs.feature.vadsrijk.zone10.hallen.Z10HallenRegistry.payloads(registrar);   // z10-hallen
         nl.juiced.guhs.feature.vadsrijk.zone10.spelen.Z10SpelenRegistry.payloads(registrar);   // z10-spelen
         nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10LevenRegistry.payloads(registrar);   // z10-leven
+        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11KleurRegistry.payloads(registrar);   // z11-kleur VERZOEK
     }
 }

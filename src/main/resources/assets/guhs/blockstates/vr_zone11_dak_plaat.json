@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "guhs:block/vadsrijk/zone11/dak_plaat"
+    },
+    "type=top": {
+      "model": "guhs:block/vadsrijk/zone11/dak_plaat_boven"
+    },
+    "type=double": {
+      "model": "guhs:block/vadsrijk/zone11/dak_vol"
+    }
+  }
+}

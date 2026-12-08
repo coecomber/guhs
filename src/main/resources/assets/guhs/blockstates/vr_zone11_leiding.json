@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "guhs:block/vadsrijk/zone11/leiding"
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/leiding",
+        "y": 90
+      }
+    ]
+  }
+}

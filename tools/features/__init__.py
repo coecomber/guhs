@@ -396,6 +396,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_zone10_decor',   # z10-decor VERZOEK: the decor slice's module, before the contract
             'vadsrijk_zone10_afwerking',   # z10-afwerking: the finishing slice (film music, deco recipes, cosmetics, decor texts)
             'vadsrijk_zone10_contract',
+            'vadsrijk_zone11_kleur',   # z11-kleur VERZOEK: zone 11 terugkleuren (tint blocks, decor, Oog); the zone-11 contract module goes last
             ]
 
 

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "vorm=0": {
+      "model": "guhs:block/vadsrijk/zone11/gewas_0"
+    },
+    "vorm=1": {
+      "model": "guhs:block/vadsrijk/zone11/gewas_1"
+    },
+    "vorm=2": {
+      "model": "guhs:block/vadsrijk/zone11/gewas_2"
+    },
+    "vorm=3": {
+      "model": "guhs:block/vadsrijk/zone11/gewas_3"
+    }
+  }
+}

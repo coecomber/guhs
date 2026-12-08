@@ -107,6 +107,7 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.zone10.hallen.client.Z10HallenClient.init(modBus);   // z10-hallen
         nl.juiced.guhs.feature.vadsrijk.zone10.spelen.client.Z10SpelenClient.init(modBus);   // z10-spelen
         nl.juiced.guhs.feature.vadsrijk.zone10.leven.client.Z10LevenClient.init(modBus);   // z10-leven
+        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11KleurClient.init(modBus);   // z11-kleur VERZOEK
         nl.juiced.guhs.feature.vadsrijk.menu.client.MenuClient.init(modBus);   // U-TABS: the Vadsrijk-menu (key H, all tabs in one frame; keep last)
         nl.juiced.guhs.feature.vadsrijk.vint.client.VIntClient.init(modBus);   // V-INT: key H contexts (menu in the Vadsrijk, einde2 power elsewhere), bond/house/hud/spec tabs
     }
