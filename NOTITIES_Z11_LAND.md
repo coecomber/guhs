@@ -11,7 +11,8 @@
   slab and tint come after it).
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
   -Pgt=Z11LandGameTests,Z11ContractGameTests,Z8ContractGameTests,VastelandGameTests,VadsrijkGrootteGameTests,VadsrijkPatchGameTests`,
-  log `guhs_vw_tools/z11land/gametest2.log` (gametest1.log = before the merge).
+  log `guhs_vw_tools/z11land/gametest3.log`: 29 tests, 28 green; the one red is `elkeVeiligeZoneHeeftEenPortaal` for zone 10's
+  `zone10_steiger` and `zone10_dorp_dieptal` only (zone 11's towns all have a portal now).
 - **Verzoeken:** section 7.
 
 ## 1. Build (all in tools/vadsrijk/zone11; one process at a time, ~4 min in all)
