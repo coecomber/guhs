@@ -141,7 +141,8 @@ public class Z11Geefmandje extends Item {
             p.sendSystemMessage(Component.translatable(Z11WezensRegistry.KEY + "geefmand.nieuw").withStyle(ChatFormatting.LIGHT_PURPLE));
             return;
         }
-        boolean was = Z11Ids.GAVEN.stream().allMatch(g -> aantal(s, g) >= MAX);
+        ItemStack m = s;
+        boolean was = Z11Ids.GAVEN.stream().allMatch(g -> aantal(m, g) >= MAX);
         for (String g : Z11Ids.GAVEN) {
             zet(s, g, MAX);
         }

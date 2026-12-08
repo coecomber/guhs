@@ -46,6 +46,11 @@ public class Z11Beestje extends PathfinderMob implements GeoEntity {
         if (soort.equals("gegrepen_guh")) {
             setNoGravity(true);
         }
+        goalSelector.addGoal(6, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, Player.class, 8f));
+        goalSelector.addGoal(7, new net.minecraft.world.entity.ai.goal.RandomLookAroundGoal(this));
+        if (!guh()) {
+            goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this, 0.6, 0.02f));
+        }
     }
 
     public static AttributeSupplier attributen() {
@@ -84,11 +89,7 @@ public class Z11Beestje extends PathfinderMob implements GeoEntity {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(6, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, Player.class, 8f));
-        goalSelector.addGoal(7, new net.minecraft.world.entity.ai.goal.RandomLookAroundGoal(this));
-        if (!guh()) {
-            goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this, 0.6, 0.02f));
-        }
+        // (the goals are added in the constructor: registerGoals runs before the kind is known)
     }
 
     @Override

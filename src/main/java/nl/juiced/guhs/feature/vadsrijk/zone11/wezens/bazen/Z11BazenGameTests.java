@@ -199,9 +199,12 @@ public class Z11BazenGameTests {
                 dr.krijgSchade(dr.vads() + 1, p);
                 eis(fout, "cheered up before the trunk", dr.isRemoved());
             }
-            g.krijgSchade(g.maxVads() * 0.8, p);
+            for (int i = 0; i < 40 && g.fase() < 3 && !g.geplofd(); i++) {
+                g.krijgSchade(g.maxVads() * 0.04, p);
+            }
             helper.runAfterDelay(10, () -> {
-                eis(fout, "phase 3: three leaks " + g.lekLijst().size(), g.fase() == 3 && g.lekLijst().size() == GrotePomp.LEKKEN);
+                eis(fout, "phase 3: three leaks " + g.lekLijst().size() + " (fase " + g.fase() + ", " + (int) (100 * g.vads() / g.maxVads()) + " %)",
+                        g.fase() == 3 && g.lekLijst().size() == GrotePomp.LEKKEN);
                 Z11Geefmandje.vul(p, false);
                 for (Z3Doel d : g.lekLijst()) {
                     g.doelGebruikt(d, p);
@@ -231,7 +234,9 @@ public class Z11BazenGameTests {
             helper.runAfterDelay(50, () -> {
                 List<String> fout = new ArrayList<>();
                 eis(fout, "it stamped", k.gestempeld == 1);
-                k.krijgSchade(k.maxVads() * 0.45, p);
+                for (int i = 0; i < 40 && k.fase() < 2; i++) {
+                    k.krijgSchade(k.maxVads() * 0.04, p);
+                }
                 helper.runAfterDelay(10, () -> {
                     List<Z3Doel> kussens = k.doelen(Z11BazenRegistry.INKTKUSSEN.get());
                     eis(fout, "phase 2: three ink pads " + kussens.size(), kussens.size() == 3);
@@ -240,10 +245,12 @@ public class Z11BazenGameTests {
                         k.stempel(sl, kussen.position());
                         helper.runAfterDelay(50, () -> {
                             eis(fout, "an ink pad under the stamp: stuck", k.vast() && k.vastgezet == 1);
-                            k.krijgSchade(k.maxVads() * 0.4, p);
+                            for (int i = 0; i < 40 && k.fase() < 3 && !k.geplofd(); i++) {
+                                k.krijgSchade(k.maxVads() * 0.02, p);
+                            }
                             helper.runAfterDelay(10, () -> {
                                 List<Z3Doel> lessenaars = k.doelen(Z11BazenRegistry.LESSENAAR.get());
-                                eis(fout, "phase 3: three desks " + lessenaars.size(), lessenaars.size() == 3);
+                                eis(fout, "phase 3: three desks " + lessenaars.size() + " (fase " + k.fase() + ")", lessenaars.size() == 3);
                                 Z11Geefmandje.vul(p, false);
                                 if (!lessenaars.isEmpty()) {
                                     k.doelGebruikt(lessenaars.get(0), p);
@@ -280,11 +287,13 @@ public class Z11BazenGameTests {
             v.beweeg(sl, 0, p);
             v.beweeg(sl, 0, p);
             eis(fout, "the soft move once", v.zachtGedaan == 1 && v.gedaan[0] == 2);
-            for (int i = 1; i <= 4; i++) {
-                v.krijgSchade(v.maxVads() * 0.205, p);
+            StringBuilder spoor = new StringBuilder();
+            for (int i = 0; i < 60 && v.beeld() < 4 && !v.geplofd(); i++) {
+                v.krijgSchade(v.maxVads() * 0.03, p);
+                spoor.append(v.fase()).append('/').append((int) (100 * v.vads() / v.maxVads())).append(' ');
             }
             helper.runAfterDelay(10, () -> {
-                eis(fout, "the Thumb last (" + v.beeld() + ")", v.beeld() == 4 && v.getBbHeight() > 6);
+                eis(fout, "the Thumb last (" + v.beeld() + ", " + v.getBbHeight() + "; " + spoor + ")", v.beeld() == 4 && v.getBbHeight() > 6);
                 for (int i = 1; i <= 4; i++) {
                     v.beweeg(sl, i, p);
                 }

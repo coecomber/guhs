@@ -52,6 +52,8 @@ public class Vingerwacht extends Z11Baas {
     public static final float[] HOOG = {3.0f, 4.0f, 4.4f, 4.4f, 7.0f}, BREED = {1.6f, 1.8f, 1.8f, 1.8f, 3.0f};
     public static final String[] NAMEN = {"pink", "ringvinger", "lange_vinger", "wijsvinger", "duim"};
     private int aanvalCd = 60, aanvallen;
+    /** The middle of the terrace (fixed when the plinths are set; the boss moves from plinth to plinth). */
+    private Vec3 terras;
     private final boolean[] zacht = new boolean[BEELDEN];
     /** Gametests. */
     public final int[] gedaan = new int[BEELDEN];
@@ -138,7 +140,10 @@ public class Vingerwacht extends Z11Baas {
 
     /** Where plinth i stands: an arc on the terrace. */
     public Vec3 sokkel(int i) {
-        return Z11BazenPlekken.rond(zMidden(), 200 + i * 35, zStraal() * 0.55);
+        if (terras == null) {
+            terras = zMidden();
+        }
+        return Z11BazenPlekken.rond(terras, 200 + i * 35, Math.min(13, zStraal() * 0.55));
     }
 
     private void beelden(ServerLevel sl) {
@@ -159,8 +164,7 @@ public class Vingerwacht extends Z11Baas {
     private void zetOp(ServerLevel sl, int i) {
         Vec3 v = Z11BazenPlekken.opVloer(sl, sokkel(i)).add(0, 0.5, 0);
         setPos(v.x, v.y, v.z);
-        zetThuis(v);
-        kijkNaar(zMidden());
+        kijkNaar(terras);
     }
 
     @Override

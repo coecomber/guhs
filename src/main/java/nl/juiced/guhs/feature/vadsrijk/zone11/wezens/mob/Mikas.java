@@ -34,7 +34,7 @@ public final class Mikas {
     private Mikas() {
     }
 
-    abstract static class Mika extends Z11Wezen {
+    public abstract static class Mika extends Z11Wezen {
         protected Vec3 plek = Vec3.ZERO, richting = Vec3.ZERO;
 
         protected Mika(EntityType<? extends Monster> type, Level level) {

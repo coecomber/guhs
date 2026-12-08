@@ -126,7 +126,7 @@ public class UitgeholdeKudde extends Z11Baas {
         return false;
     }
 
-    @Override
+    /** The fill meter's value (0 empty .. 1 full). */
     public double vulling() {
         return Math.max(0, Math.min(1, 1 - vads() / Math.max(1, maxVads())));
     }
