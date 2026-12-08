@@ -40,11 +40,19 @@ import nl.juiced.guhs.feature.vadsrijk.vfx.Vfx;
  *   <li><b>The Keizer form</b>: the quest action {@code vahoegje:keizer} (or the Questlog flag {@value Vahoegje#VLAG_KEIZER} the
  *       future Keizer raid sets) = the final stage + the mount {@link RijdierSoort#VAHOEGJE} (rideable, flies in zones 1 to the
  *       Keizerrijk; the barriers and the zone gate still apply). Caught up at login too.</li>
+ *   <li><b>The end form</b> (z11-finale, ronde 13): the mount is the new grown model (A, {@code vr_eco_vahoegje}, from the approved
+ *       {@code renders-keizerrijk/wezens/blad1_rijdieren.png}) and its earned look B, {@value #AVONDROZE} (Avondroze Vahoegje: a coat with its
+ *       own model, {@code vr_eco_vahoegje_avondroze_vahoegje}), given when the Verkenningsboek of zone 11 is at 100 % ({@link #avondroze}).
+ *       Speed and the wing rule ({@code Vahoegje.magVliegen}) are slice rijden's; the flag {@code keizer_verslagen} is set by the finale
+ *       (zone11.finale), never by a raid.</li>
  * </ul>
  */
 public final class VahoegjeGroei {
     public static final int WACHT = 160;
     public static final String ACTIE = "vahoegje";
+    /** z11-finale: the earned look (Z11Ids.VAHOEGJE_B) and the seat of the new model {height, z} (the saddle bone of blad1: y 30,7..36,5 px). */
+    public static final String AVONDROZE = "avondroze_vahoegje";
+    public static final double ZIT_Y = 2.05, ZIT_Z = -0.12;
     static final Map<UUID, Long> DUE = new ConcurrentHashMap<>();
     /** Gametests: moments shown. */
     public static int momenten;
@@ -56,11 +64,51 @@ public final class VahoegjeGroei {
         QuestMotor.ACTIES.put(ACTIE, VahoegjeGroei::actie);
         Aankleden.SOORT_BRON.put(RijdierSoort.VAHOEGJE, Uiterlijk.Bron.api("vahoegje_keizer"));
         Uiterlijk.zonderGarderobe(RijdierSoort.VAHOEGJE);   // (the dragon wears its own saddle: no patterns or tack)   // text: vadsrijk.rijdier.bron.api.vahoegje_keizer
+        eindvorm();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 inhalen(p);
             }
         });
+    }
+
+    private static boolean eindvorm;
+
+    /** z11-finale: the end form's looks: A (naturel) and B Avondroze, both their own model, the same seat (idempotent; also from the tests). */
+    public static void eindvorm() {
+        if (eindvorm) {
+            return;
+        }
+        eindvorm = true;
+        Uiterlijk.registreer(new Uiterlijk.Variant(Uiterlijk.As.VACHT, Uiterlijk.NATUREL, RijdierSoort.VAHOEGJE, 0xFFF0A8D8, Uiterlijk.Bron.START));
+        Uiterlijk.registreer(new Uiterlijk.Variant(Uiterlijk.As.VACHT, AVONDROZE, RijdierSoort.VAHOEGJE, 0xFFC86AB4, Uiterlijk.Bron.api("zone11_avondroze")));
+        Uiterlijk.eigenModel(RijdierSoort.VAHOEGJE, "", ZIT_Y, ZIT_Z);
+        Uiterlijk.eigenModel(RijdierSoort.VAHOEGJE, AVONDROZE, ZIT_Y, ZIT_Z);
+    }
+
+    /** z11-finale: Avondroze Vahoegje for who has the Keizer form and the Verkenningsboek of zone 11 at 100 % (SPELEN11 4). True = new now. */
+    public static boolean avondroze(ServerPlayer p) {
+        if (!Vahoegje.keizer(p) || heeftAvondroze(p)) {
+            return false;
+        }
+        nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.ZoneBoek b = nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.zone("zone11");
+        if (b == null || !nl.juiced.guhs.feature.vadsrijk.voltooiing.Voltooiing.tel(p, b).vol()) {
+            return false;
+        }
+        return geefAvondroze(p);
+    }
+
+    public static boolean geefAvondroze(ServerPlayer p) {
+        boolean nieuw = Aankleden.geef(p, "vacht:" + RijdierSoort.VAHOEGJE.id() + ":" + AVONDROZE);
+        if (nieuw) {
+            p.sendSystemMessage(Component.translatable("vadsrijk.vahoegje.avondroze").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+        return nieuw;
+    }
+
+    public static boolean heeftAvondroze(ServerPlayer p) {
+        Uiterlijk.Variant v = Uiterlijk.van(RijdierSoort.VAHOEGJE, Uiterlijk.As.VACHT, AVONDROZE);
+        return v != null && Aankleden.heeft(p, v);
     }
 
     /** The quest action {@code vahoegje:<arg>}: "keizer" = the final form (+ the mount). */
@@ -111,6 +159,13 @@ public final class VahoegjeGroei {
 
     /** Every second (RijdierExtraRegistry's tick): a new stage = schedule the moment; due = show it. */
     static void tick(ServerPlayer p, long nu) {
+        if ((nu / 20) % 10 == 0) {
+            try {
+                avondroze(p);   // z11-finale: the earned look, once the zone-11 book is full
+            } catch (RuntimeException e) {
+                // (a book that cannot count yet)
+            }
+        }
         if (!Huisdieren.heeft(p, Vahoegje.ID)) {
             return;
         }

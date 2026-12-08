@@ -10,10 +10,15 @@
 - Golfbegin = contractplekken `zone11_dorpspomp_stilleveen`, `zone11_pomp_zuid`, `zone11_omroeptoren`, `zone11_kazerne`, `zone11_schaal`
   (`Z11Kleur.BRON`), anders de poort.
 - **tint11 (verzoek land):** alleen de plankolommen (`mine`) en de ring van het plan; zie 4.
+- **Vervolg (merge 126-z11 5699d87d2):** poortdeur_n / vatting_n draaien naar de echte poorthoek (`Z11DecorBlok.poortYaw`, uit
+  `Z11Ring.POORT_HOEK` = land.json `poorten.hoek`; de `facing` van het blok telt niet meer voor die soorten: niets hoeft opnieuw geplaatst);
+  vatting op de maat van land.json (straal 7,6 / 8,1, kern 6,6 / 7,0); WELGENOEG (na_2) en de offerschalen per kijker zonder eigen blok
+  (`client/Z11Ankers`, op de ankers `zone11_bord` en `zone11_offerschaal_<n>`); decorsoort `moestuin`; golf ring II vanaf `zone11_hoofdkraan`;
+  de reiskaart per speler (`client/Z11Kaart`, een regel in ReiskaartScherm).
 - **Bezig:** niets.
 - **Volgende:** alleen op verzoek van de integrator.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Kleur,Z11Contract`
-  log `guhs_vw_tools/z11kleur/t2.log` (na de merge): 12/12 groen (Z11Kleur 5 + Z11Contract). compileJava schoon (c3.log).
+  log `guhs_vw_tools/z11kleur/t3.log` (na merge 5699d87d2 + vervolg): 12/12 groen (Z11Kleur 5 + Z11Contract). compileJava schoon (c3.log).
 - **Verzoeken:** zie onderaan.
 
 ## 1. Bestanden
@@ -44,10 +49,15 @@
 ## 2. Wat er per speler verandert
 - **A tint:** gras (gras 0, aarde 1, bloemspikkels 2), aarde, blad (kale bleke takken 0, blad 1, bloesem 2), bloem (steel 0, kroonblaadjes 1: grijze knopjes > roze/geel/wit/blauw), gewas (stengels 0, aren/koppen 1), verf (pleister in de eigen kleur), dak + dakplaat, leiding (metaal 0, bloesem 1). Overlaag = een tweede vlak met eigen tintindex; grauw krijgt die tint alfa 0 en wordt dus weggeknipt (cutout). Kost: alleen een herbouw van de secties met die ring, nooit per frame.
 - **De golf:** verhaal zet de vlag met `Z11Stand.zet` (actie `zone11_golf:<n>`); de client ziet het omslaan in `Z11Stand.Client.BIJ` en rekent de golf zelf uit (zelfde `Z11Kleur.golfVoor` als de server). Client: lijst van secties met tintblokken van die ring + afstand tot het begin; bij het front: herbouw (max 8 per frame), nog een keer als het front voorbij de sectie is. Bij login: alles meteen goed (geen golf). Terugval: optie uit, sluipen (overslaan), of < ~20 fps in de eerste 2 s.
-- **B decor** (`soort`): poster (MAGER IS MOOI > kindertekening), buis_bloesem (hele buis > gebroken met bloesem), pomp (pompt > stil met bloemen, bloesemfonteintje), jaknikker (knikt binnen 64 > stil met bloempot), wiek (draait binnen 64 > stil, roze zeil), lampje (donker > aan met gloed), fontein (droog > water met bloesem), torenbaan (grijs > ringkleur), poortdeur_1..4 (dicht > zwaait open), vatting_1..4 (lege steen met zacht embleem > gouden ring, fel), bord (WELGENOEG. > Wie wil er nog?), schaal_vol (niets > roze vlak r 118, op `zone11_schaal_vol`), keizerrug (grauwe kam r 122-134 > weg), toeter (toetert soms > bloemen). Zichtbaar binnen 64; pomp/jaknikker/wiek/poorten/vatting/torenbaan/schaal 160; rug 400.
+- **B decor** (`soort`): poster (MAGER IS MOOI > kindertekening), buis_bloesem (hele buis > gebroken met bloesem), pomp (pompt > stil met bloemen, bloesemfonteintje), jaknikker (knikt binnen 64 > stil met bloempot), wiek (draait binnen 64 > stil, roze zeil), lampje (donker > aan met gloed), fontein (droog > water met bloesem), torenbaan (grijs > ringkleur), poortdeur_1..4 (dicht > zwaait open), vatting_1..4 (lege steen met zacht embleem > gouden ring, fel), bord (WELGENOEG. > Wie wil er nog?), schaal_vol (niets > roze vlak r 118, op `zone11_schaal_vol`), keizerrug (grauwe kam r 122-134 > weg), toeter (toetert soms > bloemen), moestuin (niets > gewassen op elk kaal bed + wat water in de plankpaden, op schakelaar `zone11_moestuin_<ring>`; ring = tuinnummer). Zichtbaar binnen 64; pomp/jaknikker/wiek/poorten/vatting/torenbaan/schaal 160; rug 400.
 - **C npc-sets:** tag `zone11_set:<ring>:voor` / `:na`. Ook ops zien alleen hun eigen set (anders snap je in de testclient niets).
 - **E:** mist dichterbij en ontkleurd in grauw land, lichter en warm in bevrijd land; grauwfilter = dunne grijze waas over het scherm (onder de HUD), uit te zetten. Het proefdorp telt als land I binnen 70 blokken.
 - **Het Oog (WereldLucht):** grauw (`lucht_oog.png`) tot `keizer_verslagen`; maat per zone 11/13/16/20/26/60; in zone 11 vast laag in het noordoosten boven de Burcht, dag en nacht; na de finale het roze maantje (11, in zone 11 20 boven de Schaal), knippert 1x per nacht. Scènes met de starende maan: altijd grauw.
+- **Zonder eigen blok (`client/Z11Ankers`):** na_2: zodra `zone11_welgenoeg` aan is hangt een geverfde plank WEL over het NOOIT-bordje bij
+  `zone11_bord` (het bordje wordt op zijn tekst gevonden); offerschalen: een gave in de schaal op schakelaar `zone11_offerschaal_<n>`, na ring IV
+  loopt elke schaal over van bloemen.
+- **Reiskaart** (de getekende kaart van het hele continent; een aparte wereldkaart bestaat in de code niet): elk niet bevrijd land van het
+  Keizerrijk onder een grauwe waas, bevrijd groen met een roze gloed (de Burcht roze na de finale).
 - **De Burcht in de verte:** silhouet aan de horizon (grauw / avondlicht) vanaf het hele continent ten westen van x 6550, van 250 tot 3400 blokken, zacht in- en uitvagend.
 
 ## 3. Proef in de testclient
@@ -97,5 +107,7 @@ Afspraken (bouw in de BEVRIJDE kleur, het wordt vanzelf grauw):
 | verhaal | - | aan het begin van `grauw_weg_n`: `Z11Stand.zet(p, Z11Ids.ringVrij(n), true)` (actie `zone11_golf:<n>`); kleur tekent de golf vanzelf | open |
 | finale | - | `keizer_verslagen` en `zone11_schaal_vol` met `Z11Stand.zet`: Oog roze, rug weg, golf ring 5, Schaal vol | open |
 | land1..4 | tegels | na het bouwen `tint11.py` draaien; decorblokken zelf zetten | open |
-| wereldkaart/reiskaart | - | "gekleurd vlak per speler" (4.1 E) niet gedaan: leest `Z11Kleur.Client.vrij(n)` | open |
+| integrator | `npc/client/ReiskaartScherm` | een regel `Z11Kaart.teken(g, sx(0), sy(0))` na de mist (`z11-kleur VERZOEK`, staat erin) | in branch |
+| land2 | `land2.py` moestuin() | zet `guhs:vr_zone11_decor[facing=south,ring=<n>,soort=moestuin]` op het anker `zone11_moestuin_<n>` (midden, op bedhoogte + 1 = Y) | open |
+| land1/land2/land4 | poortdeur/vatting | niets: de hoek komt nu uit de poortgegevens, `facing` mag blijven wat het is | klaar |
 | geluid (leven) | - | muziek per land/vlag (4.1 E) niet gedaan: leest `Z11Kleur.Client.vrij(n)` | open |

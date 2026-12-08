@@ -346,6 +346,28 @@ def tex_embleem(n):
     return im
 
 
+def tex_plank_welgenoeg():
+    """na_2: the plank Moeder Kwast painted, nailed over NOOIT: cream paint, pink letters WEL, two nails."""
+    W, H = 64, 32
+    im = Image.new("RGBA", (W, H), (244, 232, 210, 255))
+    d = ImageDraw.Draw(im)
+    for y in range(H):
+        for x in range(W):
+            if R.random() < 0.08:
+                v = im.getpixel((x, y))
+                im.putpixel((x, y), (v[0] - 14, v[1] - 14, v[2] - 12, 255))
+    d.line([(0, 10), (W, 11)], fill=(222, 206, 182, 255))
+    d.line([(0, 22), (W, 21)], fill=(222, 206, 182, 255))
+    d.rectangle([0, 0, W - 1, H - 1], outline=(190, 160, 130, 255))
+    f = _font(20)
+    tw = d.textlength("WEL", font=f)
+    d.text(((W - tw) / 2 + 1, 4), "WEL", font=f, fill=(150, 40, 90, 255))
+    d.text(((W - tw) / 2, 3), "WEL", font=f, fill=(232, 80, 150, 255))
+    for x in (3, W - 4):
+        d.rectangle([x - 1, 14, x, 15], fill=(110, 110, 116, 255))
+    return im
+
+
 def tex_gloed():
     S = 64
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
@@ -592,6 +614,7 @@ def textures():
     for n in range(1, 5):
         _png(tex_embleem(n), TD, f"embleem_{n}.png")
     _png(tex_gloed(), TD, "gloed.png")
+    _png(tex_plank_welgenoeg(), TD, "plank_welgenoeg.png")
     _png(tex_vlak(), TD, "vlak.png")
     _png(tex_burcht(False), TD, "lucht_burcht_grauw.png")
     _png(tex_burcht(True), TD, "lucht_burcht_vrij.png")
