@@ -61,7 +61,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 public class Z11ContractGameTests {
     private static final String B = "zone11_contract";
     /** What zone 11 still has to get (Z8ContractGameTests.zonetabellen skips it for 11); the slice that delivers it takes the word away. */
-    public static final Set<String> WACHT = Set.of("boek", "ftb", "quests", "loot", "bazen", "biomen");
+    public static final Set<String> WACHT = Set.of();   // land: biomen, wezens: loot + bazen, verhaal: boek + ftb + quests delivered
 
     /** In the Keizerrijk, one spot per land (open from openZones 11 only): Zuchtdorp, Kamp Lekke Buis, the Wachtrijplein, Kamp Laatste Tree. */
     private static final String[] BINNEN = {"zone11_zuchtdorp", "zone11_stilleveen", "zone11_kudde", "zone11_lekke_buis", "zone11_wachtrijplein", "zone11_laatste_tree"};

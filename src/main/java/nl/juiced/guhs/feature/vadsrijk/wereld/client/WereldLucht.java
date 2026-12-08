@@ -22,6 +22,8 @@ import nl.juiced.guhs.client.SkyDraw;
 import nl.juiced.guhs.feature.vadsrijk.kern.client.SceneSpeler;
 import nl.juiced.guhs.feature.vadsrijk.kern.scene.RijkScene;
 import nl.juiced.guhs.world.GuhTime;
+import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Kleur;
+import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11OogMaat;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
@@ -44,6 +46,14 @@ import org.joml.Vector4f;
  */
 final class WereldLucht {
     private static final Identifier MAAN = Guhs.id("textures/vadsrijk/wereld/lucht_maan.png");
+    /** (z11-kleur) Het Oog: grey, a vague pupil, no face (tools/features/vadsrijk_zone11_kleur.py); the pink MAAN only after keizer_verslagen. */
+    private static final Identifier OOG = Guhs.id("textures/vadsrijk/wereld/lucht_oog.png");
+    private static final Identifier BURCHT_GRAUW = Guhs.id("textures/vadsrijk/zone11/lucht_burcht_grauw.png"),
+            BURCHT_VRIJ = Guhs.id("textures/vadsrijk/zone11/lucht_burcht_vrij.png");
+    /** (z11-kleur) The Oog's size now, its share of the zone-11 place (0..1), eased; the targets are worked out twice a second. */
+    private static float oogMaat = 11f, oog11, doelMaat = 11f, doel11;
+    private static int oogKlok;
+    private static long oogNano;
     private static final Identifier DRAAK = Guhs.id("textures/vadsrijk/wereld/lucht_draak.png");
     private static final Identifier[] VERTE = {Guhs.id("textures/vadsrijk/wereld/lucht_verte_0.png"), Guhs.id("textures/vadsrijk/wereld/lucht_verte_1.png"),
             Guhs.id("textures/vadsrijk/wereld/lucht_verte_2.png"), Guhs.id("textures/vadsrijk/wereld/lucht_verte_3.png")};
@@ -92,18 +102,33 @@ final class WereldLucht {
                     SkyDraw.white(1f), m(mv, pose));
         }
         pose.popPose();
-        // 2. the second moon (pink guh moon), a little behind the vanilla moon (not while the cliffhanger stares at it, see 6.)
+        // 2. the second moon = Het Oog van de Keizer (z11-kleur, BOUWPLAN11 5.1): grey, no face and bigger towards the east until the viewer's
+        //    own finale (keizer_verslagen), then the pink guh moon with its face. In zone 11 it hangs low in the north-east (a quarter of the
+        //    sky, day and night); elsewhere it trails the vanilla moon. Not while the cliffhanger stares at it (see 6.).
         RijkScene sc = SceneSpeler.huidig();
         float st = SceneSpeler.tijd() + pt;
         boolean oogShot = sc != null && OOG_SCENE.equals(sc.id()) && st >= OOG_VAN;
-        pose.pushPose();
-        pose.mulPose(Axis.XP.rotation(hoek + Mth.PI + 0.42f));
-        pose.mulPose(Axis.ZP.rotationDegrees(14f));
+        boolean keizer = Z11Kleur.Client.keizer();
+        oogStand(mc, keizer);
+        Identifier maanTex = keizer ? MAAN : OOG;
+        float knip = keizer ? Z11OogMaat.knipper(mc.level.getGameTime() / 24000L, tijd) : 0f;
         float maanA = 0.3f + 0.7f * nacht;
-        if (!oogShot) {
-            SkyDraw.drawNow("Vadsrijk second moon", SkyDraw.CELESTIAL_TRANSLUCENT, vlak(11f), SkyDraw.texture(MAAN), SkyDraw.white(maanA), m(mv, pose));
+        if (!oogShot && oog11 < 0.999f) {
+            pose.pushPose();
+            pose.mulPose(Axis.XP.rotation(hoek + Mth.PI + 0.42f));
+            pose.mulPose(Axis.ZP.rotationDegrees(14f));
+            SkyDraw.drawNow("Vadsrijk second moon", SkyDraw.CELESTIAL_TRANSLUCENT, vlak(oogMaat, oogMaat * Math.max(1f - knip, 0.06f)), SkyDraw.texture(maanTex),
+                    SkyDraw.white(maanA * (1f - oog11)), m(mv, pose));
+            pose.popPose();
         }
-        pose.popPose();
+        if (!oogShot && oog11 > 0.001f && mc.player != null) {
+            // zone 11: low over the Burcht (grey) / over the full Schaal (pink), day and night
+            float az = keizer ? (float) Math.toDegrees(Math.atan2(nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Ring.CX - mc.player.getX(),
+                    -(nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Ring.CZ - mc.player.getZ()))) : Z11OogMaat.naarBurcht(mc.player.getX(), mc.player.getZ());
+            float h = keizer ? 13f : 24f, s92 = oogMaat * 0.92f;
+            SkyDraw.drawNow("Vadsrijk Oog", SkyDraw.CELESTIAL_TRANSLUCENT, bord(az, h, s92, s92 * Math.max(1f - knip, 0.06f)), SkyDraw.texture(maanTex),
+                    SkyDraw.white(Math.max(maanA, 0.85f) * oog11), mv);
+        }
         // 3. guh constellations at night
         if (nacht > 0.02f) {
             if (sterren == null) {
@@ -128,6 +153,16 @@ final class WereldLucht {
             SkyDraw.drawNow("Vadsrijk landmark " + i, SkyDraw.CELESTIAL_TRANSLUCENT, horizon(v[0], v[1], v[2]), SkyDraw.texture(VERTE[i]),
                     new Vector4f(1f, 0.92f, 0.96f, a), mv);
         }
+        // 4b. (z11-kleur) the Burcht far away (VERTE_PLEK): from the whole continent west of it, grey (pink-evening after the finale); it
+        //     fades out closer than ~300 blocks, where the real build takes over
+        if (mc.player != null) {
+            float[] b = Z11OogMaat.burcht(mc.player.getX(), mc.player.getEyeY(), mc.player.getZ());
+            if (b != null) {
+                float a = b[3] * (0.55f + 0.3f * dag);
+                SkyDraw.drawNow("Vadsrijk Burcht", SkyDraw.CELESTIAL_TRANSLUCENT, horizon(b[0], b[1], b[2]), SkyDraw.texture(keizer ? BURCHT_VRIJ : BURCHT_GRAUW),
+                        new Vector4f(1f, 1f, 1f, a), mv);
+            }
+        }
         // 5. the dragon circling far away now and then
         long slot = (long) Math.floor(t / DRAAK_ELKE);
         float in = t - slot * DRAAK_ELKE;
@@ -145,13 +180,32 @@ final class WereldLucht {
             float[] r = richting(sc);
             float a = Mth.clamp((st - OOG_VAN) / 10f, 0f, 1f);
             float k = st >= OOG_KNIPPER && st < OOG_KNIPPER + KNIPPER_DUUR ? Math.abs(Mth.cos(Mth.PI * (st - OOG_KNIPPER) / KNIPPER_DUUR)) : 1f;
-            SkyDraw.drawNow("Vadsrijk staring moon", SkyDraw.CELESTIAL_TRANSLUCENT, bord(r[0], r[1], 9f, 9f * Math.max(k, 0.04f)), SkyDraw.texture(MAAN),
+            SkyDraw.drawNow("Vadsrijk staring moon", SkyDraw.CELESTIAL_TRANSLUCENT, bord(r[0], r[1], 9f, 9f * Math.max(k, 0.04f)), SkyDraw.texture(OOG),
                     SkyDraw.white(a), mv);
         } else if (sc != null && VINGER_SCENE.equals(sc.id()) && st >= VINGERS_VAN && st < VINGERS_VAN + VINGERS_DUUR) {
             float a = Mth.sin(Mth.PI * (st - VINGERS_VAN) / VINGERS_DUUR) * 0.8f;
             SkyDraw.drawNow("Vadsrijk far mist", SkyDraw.COLOURED_STARS, vingers(richting(sc)[0], ARGB.colorFromFloat(a, 0.43f, 0.41f, 0.47f)), null,
                     SkyDraw.white(1f), mv);
         }
+    }
+
+    /** (z11-kleur) Eases the Oog's size and place towards the zone the viewer stands in (smooth over 200 blocks, never a jump). */
+    private static void oogStand(Minecraft mc, boolean keizer) {
+        if (mc.player != null && (oogKlok++ % 30 == 0 || oogNano == 0)) {
+            float[] g = Z11OogMaat.grootte(mc.player.getX(), mc.player.getY(), mc.player.getZ(), keizer);
+            doelMaat = g[0];
+            doel11 = g[1];
+            if (oogNano == 0) {
+                oogMaat = doelMaat;
+                oog11 = doel11;
+            }
+        }
+        long nu = System.nanoTime();
+        float dt = oogNano == 0 ? 1f : Math.min((nu - oogNano) / 1e9f, 0.25f);
+        oogNano = nu;
+        float k = 1f - (float) Math.exp(-dt * 1.5f);
+        oogMaat += (doelMaat - oogMaat) * k;
+        oog11 += (doel11 - oog11) * k;
     }
 
     /** Azimuth and elevation (degrees, as {@link #dir}) of the look direction of a scene's last keyframe. */
@@ -246,8 +300,13 @@ final class WereldLucht {
 
     /** A textured quad at y = 100 (both windings). */
     private static MeshData vlak(float s) {
+        return vlak(s, s);
+    }
+
+    /** (z11-kleur) A textured quad at y = 100, half sizes s (x) and t (z: squashed for the blink). */
+    private static MeshData vlak(float s, float t) {
         BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        float[][] p = {{-s, -s, 0, 0}, {s, -s, 1, 0}, {s, s, 1, 1}, {-s, s, 0, 1}};
+        float[][] p = {{-s, -t, 0, 0}, {s, -t, 1, 0}, {s, t, 1, 1}, {-s, t, 0, 1}};
         for (int[] o : new int[][]{{0, 1, 2, 3}, {3, 2, 1, 0}}) {
             for (int i : o) {
                 b.addVertex(p[i][0], 100f, p[i][1]).setUv(p[i][2], p[i][3]);

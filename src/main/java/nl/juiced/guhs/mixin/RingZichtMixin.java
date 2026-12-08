@@ -22,6 +22,8 @@ public abstract class RingZichtMixin {
     private void guhs$alleenVoorWieHetMagZien(ServerPlayer player, CallbackInfoReturnable<Boolean> cir) {
         if (!Zicht.magZien(player, (Entity) (Object) this)) {
             cir.setReturnValue(false);
+        } else if (!nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11NpcSets.magZien(player, (Entity) (Object) this)) {
+            cir.setReturnValue(false);   // z11-kleur VERZOEK: the zone-11 npc sets (zone11_set:<ring>:voor / :na) per viewer
         }
     }
 }

@@ -392,7 +392,9 @@ public class Z8ContractGameTests {
         }
         List<String> fout = new ArrayList<>();
         taal.getLanguageData().forEach((k, v) -> {
-            boolean later = k.contains("onthuld") || k.contains("z8raid") || k.contains("z8verhaal.na.") || k.contains("z8verhaal.scene.");
+            boolean later = k.contains("onthuld") || k.contains("z8raid") || k.contains("z8verhaal.na.") || k.contains("z8verhaal.scene.")
+                    // zone 11 comes long after the zone 8 reveal (needs zone 10 done): its texts may name Brie
+                    || k.contains("zone11");
             if (k.contains("vadsrijk") && !later && v.matches("(?s).*(Brie van Bluf|Generaal Brie|Lange Vinger).*")) {
                 fout.add(k + " = " + v);
             }

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "guhs:block/vadsrijk/zone11/aarde"
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/aarde",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/aarde",
+        "y": 180
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/aarde",
+        "y": 270
+      }
+    ]
+  }
+}

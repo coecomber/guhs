@@ -1,0 +1,626 @@
+{
+  "zone11:kelderlampje": {
+    "item": "minecraft:spruce_trapdoor",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:holle_guh": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:poster_moos": {
+    "item": "minecraft:paper",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:boekwissel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:afgiftedag": {
+    "item": "minecraft:writable_book",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:pomp_leeg": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:pluiszak": {
+    "item": "minecraft:bundle",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:leiding_volgen": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:stempel_lenen": {
+    "item": "minecraft:piston",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:order": {
+    "item": "minecraft:paper",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:order_geven": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:ketels_uit": {
+    "item": "guhs:molen_tandwiel",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:ploeg": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:op_drie": {
+    "item": "guhs:molen_tandwiel",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:stilte": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:kelderluik": {
+    "item": "minecraft:oak_trapdoor",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:koekje_klerk": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:aanvraag_een": {
+    "item": "minecraft:paper",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:besluit": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:achtervolging": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:tas": {
+    "item": "minecraft:bundle",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.5
+  },
+  "zone11:liedje": {
+    "item": "minecraft:goat_horn",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:kleur_open": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:overloop": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:offerschaal": {
+    "item": "minecraft:bowl",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:herinnering": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:kazerne_open": {
+    "item": "minecraft:iron_door",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:muizenkoning": {
+    "item": "minecraft:gold_nugget",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:zuchtje": {
+    "item": "minecraft:cobweb",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:zuchten_vrij": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:hooi": {
+    "item": "minecraft:hay_block",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:juk": {
+    "item": "minecraft:oak_fence",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:voor": {
+    "item": "minecraft:wooden_hoe",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:brief_mientje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:voorlezen": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:antwoord": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:badkuip": {
+    "item": "minecraft:cauldron",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:steentje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:liedje_vangen": {
+    "item": "minecraft:note_block",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:vogelverschrikker": {
+    "item": "minecraft:armor_stand",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:hangmat": {
+    "item": "minecraft:white_wool",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:soepketel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:lampje_buis": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:sokken_pakje": {
+    "item": "minecraft:bundle",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:wiel": {
+    "item": "guhs:molen_tandwiel",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:hendel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:draisine_rit": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:pluiszak_onderdak": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:brood": {
+    "item": "minecraft:bread",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:kaas": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:vork": {
+    "item": "minecraft:trident",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:fondue": {
+    "item": "minecraft:cauldron",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:tredmolen": {
+    "item": "guhs:molen_tandwiel",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:windmolentje": {
+    "item": "minecraft:white_banner",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:rubber": {
+    "item": "minecraft:black_dye",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:poster_stuk": {
+    "item": "minecraft:paper",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:roze_inkt": {
+    "item": "minecraft:pink_dye",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:goed_zo": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:schoorsteen_top": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:wachtrij_hulp": {
+    "item": "minecraft:paper",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:hartje": {
+    "item": "minecraft:pink_dye",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:stempelpootje": {
+    "item": "minecraft:piston",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:kleur_stad": {
+    "item": "minecraft:red_dye",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:stokje": {
+    "item": "minecraft:stick",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:afgewezen_aanvraag": {
+    "item": "minecraft:paper",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:goedgekeurd": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:vliegersprong": {
+    "item": "minecraft:paper",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:dossier": {
+    "item": "minecraft:book",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:verzoekje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:uitzending": {
+    "item": "minecraft:goat_horn",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.0
+  },
+  "zone11:hoekje": {
+    "item": "minecraft:brush",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:brievenbus": {
+    "item": "guhs:vr_zone10_vd_brief",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:bloembak": {
+    "item": "minecraft:poppy",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:badje": {
+    "item": "minecraft:water_bucket",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:cape": {
+    "item": "minecraft:gray_wool",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:groeten": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:aangever": {
+    "item": "minecraft:iron_ingot",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:eerste_kom": {
+    "item": "minecraft:bowl",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:briefjes_bezorgd": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:plank": {
+    "item": "minecraft:oak_planks",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "zone11:welgenoeg": {
+    "item": "minecraft:oak_sign",
+    "stand": "muur",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.5
+  },
+  "zone11:vingers_samen": {
+    "item": "",
+    "kleur": "FFD84A",
+    "hoog": 1.0,
+    "vanzelf": true
+  },
+  "zone11:plaatje": {
+    "item": "minecraft:map",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
+  },
+  "zone11:posters_wijk": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:ring1": {
+    "item": "guhs:vr_z7raid_keizersring",
+    "stand": "zweef",
+    "kleur": "9AD5FF",
+    "hoog": 1.6,
+    "schaal": 1.4
+  },
+  "zone11:ring2": {
+    "item": "guhs:vr_z7raid_keizersring",
+    "stand": "zweef",
+    "kleur": "C8A0FF",
+    "hoog": 1.6,
+    "schaal": 1.4
+  },
+  "zone11:ring3": {
+    "item": "guhs:vr_z7raid_keizersring",
+    "stand": "zweef",
+    "kleur": "FFD24A",
+    "hoog": 1.6,
+    "schaal": 1.4
+  },
+  "zone11:ring4": {
+    "item": "guhs:vr_z7raid_keizersring",
+    "stand": "zweef",
+    "kleur": "FF9A3A",
+    "hoog": 1.6,
+    "schaal": 1.4
+  },
+  "zone11:raid_klaar": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:finale_klaar": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:rit": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:vahoegje": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:vleugels": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:bloeiwegen": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:geefronde": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:leidingpuzzel": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:loket": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "zone11:posters": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
+  },
+  "guhs:vr_zone11_npc_feestgoed": {
+    "item": "minecraft:cauldron",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "guhs:vr_zone11_npc_rapportblad": {
+    "item": "minecraft:paper",
+    "stand": "ligt",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  },
+  "teller:zone11_roze_krijt": {
+    "item": "minecraft:pink_dye",
+    "stand": "ligt",
+    "kleur": "FF9AD0",
+    "schaal": 1.0
+  },
+  "zone11:briefje": {
+    "item": "guhs:vr_zone11_vd_briefje",
+    "stand": "ligt",
+    "kleur": "FFB0D8",
+    "schaal": 1.2
+  },
+  "teller:zone11_briefje": {
+    "item": "guhs:vr_zone11_vd_briefje",
+    "stand": "ligt",
+    "kleur": "FFB0D8",
+    "schaal": 1.2
+  },
+  "teller:zone11_brieven": {
+    "item": "guhs:vr_zone10_vd_brief",
+    "stand": "ligt",
+    "kleur": "B0B0C0",
+    "schaal": 1.1
+  },
+  "teller:zone11_offerschaal": {
+    "item": "minecraft:bowl",
+    "stand": "grond",
+    "kleur": "FFE08A",
+    "schaal": 1.0
+  }
+}
