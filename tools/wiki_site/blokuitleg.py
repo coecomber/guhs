@@ -2969,3 +2969,15 @@ for _id, _nl, _en in (
      "but not in the light of the Oogje. A square you finished stays full of drawings for you."),
 ):
     UITLEG["vr_zone11_spel_" + _id] = dict(nl=_nl, en=_en)
+# zone 11, Het Keizerrijk (126-z11-land4): the offering bowl on the landings of the great stair (says only what you see; no story beats).
+UITLEG["vr_zone11_offerschaal"] = dict(
+    nl="Een lege stenen schaal op een korte voet. Er staat er een op elke overloop van een heel lange trap in Het Keizerrijk (Het Vadsrijk). "
+       "Je vindt hem niet in je eigen spullen.\n"
+       "\n"
+       "Rechtsklik erop en je leest wat er in de rand gekrast staat. Vraagt een opdracht je om er iets in te leggen, dan leg je het er met "
+       "dezelfde klik in. Je kunt hem niet kapotmaken of meenemen.",
+    en="An empty stone bowl on a short foot. There is one on every landing of a very long stair in Het Keizerrijk (the Vadsrijk). You won't "
+       "find it among your own things.\n"
+       "\n"
+       "Right-click it to read what is scratched into its rim. If a quest asks you to put something in it, the same click puts it in. You "
+       "cannot break it or take it with you.")
