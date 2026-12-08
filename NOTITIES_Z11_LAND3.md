@@ -18,7 +18,10 @@
 - **Rebuild:** `python tools/vadsrijk/zone11/land3.py` (~2.5 min; needs `tools/vadsrijk/_cache/z11_plan.npz` + `z10_plan.npz` + `z10_basis.npz`
   + `z11_leidingen.json` copied from `guhs_vw_z11_land/tools/vadsrijk/_cache/`; it caches the land's tiles from git BASIS itself).
   Check alone: `python tools/vadsrijk/zone11/land3_check.py`. Pictures: `python tools/vadsrijk/zone11/land3_foto.py <map> [--klad] [names]`.
-- **Laatste test:** see section 4.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
+  -Pgt=Z11Land3GameTests,Z11ContractGameTests,Z11LandGameTests`, log `guhs_vw_tools/z11land3/test1.log`: 16/16 green.
+  bereik11 (log `guhs_vw_tools/z11land3/bereik11.log`): gates shut I/II/III/IV/Poortkamer all separate (no way round a wall); the only
+  misses are the 169 land3 plot centres it takes from land.json (they lie inside houses now: see Verzoeken); land3_check: 114/114.
 - **Verzoeken:** section 6.
 
 ## 1. Files
@@ -71,7 +74,7 @@ Spiek: `/guhs vadsrijk zone11 plek zone11_kleurkelder` (etc.), `/guhs vadsrijk z
 - `land3_check.py` (after the build, log maak12.log): reach 114/114 anchors without jumping from the Plein van de Wachtrij (+ the portal POI);
   light >= 7 on 89426/89504 street stand cells (the 78 others: inside the archive between the cabinets); diff vs 126-z11 (1fb73bfab):
   105341 columns changed, 0 outside ring III's mask.
-- gametests: see the last line of HERVATTEN once run.
+- gametests `Z11Land3GameTests` (6) + `Z11Contract` + `Z11Land`: 16/16 green (test1.log).
 
 ## 5. Kijken in de testclient
 - De Kleurkelder: the jars (colours per jar, the glow), the portal, the stair from the bakery (does it read as a secret hatch?).
