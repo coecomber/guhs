@@ -70,7 +70,7 @@ public final class Z11FinaleScenes {
     /** How many lines the credits have ({@code vadsrijk.zone11finale.aftiteling.<i>}; tools/features/vadsrijk_zone11_finale.py AFTITELING). */
     public static final int AFTITELING_REGELS = 46;
 
-    record Loopt(String id, long begin, int duur, IntConsumer stap, Runnable na) {
+    record Loopt(String id, long begin, int duur, int regels, IntConsumer stap, Runnable na) {
     }
 
     static final Map<UUID, Loopt> LOOPT = new HashMap<>();
@@ -87,7 +87,11 @@ public final class Z11FinaleScenes {
     }
 
     public static int duur(String id) {
-        int n = REGELS.getOrDefault(id, 3);
+        return duur(id, 0);
+    }
+
+    static int duur(String id, int extra) {
+        int n = REGELS.getOrDefault(id, 3) + extra;
         return switch (id) {
             case "aftiteling" -> AFTITELING_TICKS;
             case "vleugels" -> n * REGEL + VLEUGELPANEEL_TICKS + 30;
@@ -104,7 +108,8 @@ public final class Z11FinaleScenes {
 
     /** Plays scene id now (camera + lines), runs stap(t) every tick of it and na at its end. */
     static void speel(ServerPlayer p, String id, @Nullable Z11Finale.Sessie s, IntConsumer stap, Runnable na) {
-        int duur = duur(id);
+        int extra = EXTRA.getOrDefault(p.getUUID(), 0);
+        int duur = duur(id, extra);
         GESPEELD.add(id);
         Vec3[] k = camera(p, id, s);
         RijkScene.Builder b = RijkScene.maak("zone11finale:" + id, duur);
@@ -122,7 +127,7 @@ public final class Z11FinaleScenes {
         CompoundTag t = new CompoundTag();
         t.putString("t", "regels");
         t.putString("id", id);
-        t.putInt("n", REGELS.getOrDefault(id, 0));
+        t.putInt("n", REGELS.getOrDefault(id, 0) + extra);
         t.putInt("tik", REGEL);
         t.putInt("duur", duur);
         if (id.equals("vleugels")) {
@@ -134,10 +139,10 @@ public final class Z11FinaleScenes {
         }
         if (id.equals("aftiteling")) {
             t.putBoolean("aftiteling", true);
-            t.putBoolean("briefjes", Z11Stand.briefjes(p) >= Z11Ids.BRIEFJES);
+            t.putBoolean("briefjes", briefjes(p));
         }
         Z11FinalePayloads.stuur(p, t);
-        LOOPT.put(p.getUUID(), new Loopt(id, p.level().getGameTime(), duur, stap, na));
+        LOOPT.put(p.getUUID(), new Loopt(id, p.level().getGameTime(), duur, REGELS.getOrDefault(id, 0) + extra, stap, na));
     }
 
     static void tick(MinecraftServer server) {
@@ -154,7 +159,7 @@ public final class Z11FinaleScenes {
                 continue;
             }
             int t = (int) (nu - l.begin());
-            if (t >= 20 && (t - 20) % REGEL == 0 && (t - 20) / REGEL < REGELS.getOrDefault(l.id(), 0)) {
+            if (t >= 20 && (t - 20) % REGEL == 0 && (t - 20) / REGEL < l.regels()) {
                 p.sendSystemMessage(Component.translatable(T + l.id() + "." + (t - 20) / REGEL).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
             try {
@@ -475,6 +480,43 @@ public final class Z11FinaleScenes {
         });
     }
 
+    /** {@code zone11_finale:vahoegje[_groot]} (verhaal, hq18): both scenes now; seen already = only the melds again (no second showing). */
+    static void vahoegjeActie(ServerPlayer p) {
+        if (Z11FinaleData.gezien(p, "vleugels")) {
+            NpcApi.meld(p, Z11Ids.MELD, "vahoegje");
+            NpcApi.meld(p, Z11Ids.MELD, "vleugels");
+            return;
+        }
+        naFinale(p, true);
+    }
+
+    /** {@code zone11_finale:vleugels}: the wings scene (if vahoegje_groot was not seen, that one first). */
+    static void vleugelsActie(ServerPlayer p) {
+        if (bezig(p) || Z11Finale.in(p) || !Questlog.vlag(p, Z11Ids.VLAG_KEIZER)) {
+            return;
+        }
+        if (!Z11FinaleData.gezien(p, "vahoegje_groot")) {
+            naFinale(p, true);
+        } else if (Z11FinaleData.gezien(p, "vleugels")) {
+            NpcApi.meld(p, Z11Ids.MELD, "vleugels");
+        } else {
+            vleugels(p, null);
+        }
+    }
+
+    /** {@code zone11_finale:bloeiwegen}: Vahoegnir carries you west (meld at its end), once; seen = only the meld. */
+    static void bloeiwegenActie(ServerPlayer p) {
+        if (bezig(p) || Z11Finale.in(p) || !Questlog.vlag(p, Z11Ids.VLAG_KEIZER)) {
+            return;
+        }
+        if (Z11FinaleData.gezien(p, "bloeiwegen")) {
+            NpcApi.meld(p, Z11Ids.MELD, "bloeiwegen");
+            return;
+        }
+        Z11FinaleData.zetGezien(p, "rit");
+        bloeiwegen(p, false);
+    }
+
     /** The wing rule as the Gids page Vleugels shows it: every zone a feather with its book's percentage (1-5 islands, 6-11 mainland). */
     static CompoundTag vleugelStand(ServerPlayer p) {
         CompoundTag t = new CompoundTag();
@@ -562,14 +604,23 @@ public final class Z11FinaleScenes {
         if (p.level() instanceof ServerLevel sl) {
             Z11FinaleWereld.katjeVoor(sl, p);
         }
+        if (briefjes(p)) {
+            EXTRA.put(p.getUUID(), 1);   // (the sixth line: the kitten reads the briefjes, VERHAAL11 4.7)
+        }
         speel(p, "na_de_aftiteling", null, t -> {
         }, () -> {
+            EXTRA.remove(p.getUUID());
             Z11FinaleData.zetGezien(p, "na_de_aftiteling");
-            if (Z11Stand.briefjes(p) >= Z11Ids.BRIEFJES) {
-                p.sendSystemMessage(Component.translatable(T + "na_de_aftiteling.briefjes").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-            }
         });
     }
+
+    /** All 28 Kinderbriefjes found, or the quest that delivers them done. */
+    static boolean briefjes(ServerPlayer p) {
+        return Z11Stand.briefjes(p) >= Z11Ids.BRIEFJES || Questlog.klaar(p, "zone11_na_1_briefjes");
+    }
+
+    /** Extra lines of the next scene for this player (na_de_aftiteling: the briefjes line). */
+    static final Map<UUID, Integer> EXTRA = new HashMap<>();
 
     /** {@code zone11_finale:scene:<id>}: a world scene again (the Gids' Herinneringen): no melds, no flags. */
     static void herinnering(ServerPlayer p, String id) {

@@ -267,7 +267,7 @@ def teksten():
         t[T + f"scene.{sid}.onder"] = onder
         for i, r in enumerate(regels):
             t[T + f"scene.{sid}.{i}"] = r
-    t[T + "scene.na_de_aftiteling.briefjes"] = ("Naast het katje ligt een stapeltje briefjes met kleurpotlood. Het katje leest. Het lacht. Voor het eerst. "
+    t[T + "scene.na_de_aftiteling.5"] = t[T + "scene.na_de_aftiteling.briefjes"] = ("Naast het katje ligt een stapeltje briefjes met kleurpotlood. Het katje leest. Het lacht. Voor het eerst. "
                                                 "Het is een heel klein lachje. Je hoort het bijna niet.")
     for i, r in enumerate(AFTITELING):
         t[T + f"aftiteling.{i}"] = r if r else " "

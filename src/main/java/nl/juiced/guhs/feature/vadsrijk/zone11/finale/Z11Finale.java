@@ -144,12 +144,15 @@ public final class Z11Finale {
         switch (a) {
             case "start", "" -> start(p, false);
             case "opnieuw" -> start(p, true);
-            case "vahoegje", "vleugels" -> Z11FinaleScenes.naFinale(p, true);
+            case "vahoegje", "vahoegje_groot" -> Z11FinaleScenes.vahoegjeActie(p);
+            case "vleugels" -> Z11FinaleScenes.vleugelsActie(p);
+            case "bloeiwegen" -> Z11FinaleScenes.bloeiwegenActie(p);
             default -> com.mojang.logging.LogUtils.getLogger().warn("zone11_finale: unknown argument '{}'", arg);
         }
     }
 
-    /** May this player go down now (the story)? hq17 open and Krabbel spoken (goal 0); without the quest file: the raid cleared. */
+    /** May this player go down now (the story)? hq17 open and Krabbel spoken (verhaal: goal 0 raid_klaar, goal 1 Krabbel with the pluiskoek, goal 2
+     *  our meld finale_klaar); without the quest file: the raid cleared. */
     public static boolean magNaarBeneden(ServerPlayer p) {
         if (Z11FinaleData.klaar(p)) {
             return false;
@@ -158,7 +161,8 @@ public final class Z11Finale {
         if (q == null) {
             return Questlog.vlag(p, Z11Ids.VLAG_RAID);
         }
-        return Questlog.actief(p, HQ17) && (q.doelen().isEmpty() || Questlog.doelKlaar(p, q, 0));
+        int krabbel = Math.min(1, q.doelen().size() - 1);
+        return Questlog.actief(p, HQ17) && (q.doelen().isEmpty() || Questlog.doelKlaar(p, q, krabbel));
     }
 
     /** Starts a finale for this player (false = not now: already in one, no slot free, or a replay before the first). */
@@ -346,6 +350,22 @@ public final class Z11Finale {
         }
     }
 
+    /** The pluiskoek is given: one out of the bag (verhaal's silent quest thing; Kok Knapperkorst bakes a new one in hq18). */
+    static void koekWeg(ServerPlayer p) {
+        Item koek = BuiltInRegistries.ITEM.getValue(Guhs.id(Z11Ids.PLUISKOEK));
+        if (koek == Items.AIR) {
+            return;
+        }
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(koek)) {
+                inv.getItem(i).shrink(1);
+                inv.setChanged();
+                return;
+            }
+        }
+    }
+
     /** The hint stairs of fase 4: 8 s (the Keizer does it), 20 s Vahoegje nudges your bag, 40 s the plain words. */
     static void hint(ServerPlayer p, int n) {
         Sessie s = sessie(p);
@@ -385,8 +405,9 @@ public final class Z11Finale {
         k.dingen.remove(oog);
         k.ruimOp(sl);
         if (!s.opnieuw) {
-            k.verslagen(p);   // hq17 goal 2: the Keizer counts as cheered up (opvrolijk vr_zone11_finale_keizer)
-            NpcApi.meld(p, Z11Ids.MELD, "koek");   // hq17 goal 3
+            k.verslagen(p);   // the Keizer counts as cheered up (an "opvrolijk vr_zone11_finale_keizer" goal, Bazen tab)
+            NpcApi.meld(p, Z11Ids.MELD, "koek");
+            koekWeg(p);   // verhaal: the koek leaves your bag (he runs off with it)
         }
         k.discard();
         Z11Figuur f = Z11Figuur.zet(sl, Z11Figuur.KEIZER, v, yaw, "hapje");
