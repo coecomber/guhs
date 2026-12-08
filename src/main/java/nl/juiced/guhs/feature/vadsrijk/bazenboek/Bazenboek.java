@@ -214,6 +214,10 @@ public final class Bazenboek {
         los("zone10raid_knarsbeen", 10, "vr_zone10_raid_baas_knarsbeen", "zone10_pers_buiten", "raid", "zone10raid:knarsbeen", null);
         los("zone10raid_kwark", 10, "vr_zone10_raid_baas_kwark", "zone10_pers_buiten", "raid", "zone10raid:kwark", null);
         los("zone10raid_drukduim", 10, "vr_zone10_raid_baas_drukduim", "zone10_pers_buiten", "raid", "zone10raid:drukduim", null);
+        // zone 11: Het Hof van Nooitgenoeg (z11-raid VERZOEK: the raid's three rows; the slice wezens owns this list for zone 11)
+        los("zone11raid_camembert", 11, "vr_zone11_raid_baas_camembert", "zone11_poortkamer", "raid", "zone11raid:camembert", null);
+        los("zone11raid_mascarpone", 11, "vr_zone11_raid_baas_mascarpone", "zone11_poortkamer", "raid", "zone11raid:mascarpone", null);
+        los("zone11raid_pecorino", 11, "vr_zone11_raid_baas_pecorino", "zone11_poortkamer", "raid", "zone11raid:pecorino", null);
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")
