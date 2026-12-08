@@ -337,14 +337,14 @@ def teksten():
         T + "katje.zegt": "...nog eentje?",
         T + "vleugels.samenvatting": ("Vahoegje: overal het snelste rijdier (net zo snel als de Guhwolf). Vliegen boven de eilanden: zone 1 tot en met 5 op "
                                       "100 % in je Verkenningsboek. Vliegen boven het vasteland: zone 6 tot en met 11 op 100 %. Kijk in de Gids, "
-                                      "bladzijde Vleugels."),
+                                      "bladzijde Vleugels. Waar het nog niet mag: een sprongetje met de vleugels, en hij zakt zacht."),
         T + "paneel.titel": "Vahoegje",
         T + "paneel.rijden": "Rijden: Vahoegje loopt overal, zo snel als het snelste rijdier dat er is.",
         T + "paneel.eilanden": ("Vliegen boven de eilanden: heb je de eerste 5 zones (Zwamzoet tot en met Hoogvads) allemaal op 100 % in je "
                                 "Verkenningsboek, dan vliegt hij boven die vijf zones."),
         T + "paneel.vasteland": ("Vliegen boven het vasteland: heb je alle zones van het vasteland (zone 6 tot en met 11) op 100 %, dan vliegt hij ook "
                                  "overal op het vasteland. Het Piep Paradijs telt niet mee, maar daar mag hij dan ook vliegen."),
-        T + "paneel.gids": "Waar je nog bent, zie je in de Gids op de bladzijde Vleugels.",
+        T + "paneel.gids": "Waar het (nog) niet mag, is hij een landrijdier: spring je, dan doet hij een sprongetje met zijn vleugels en zakt hij zacht. Waar je nog bent, zie je in de Gids op de bladzijde Vleugels.",
         T + "paneel.kaart.eilanden": "Eilanden: %s van de 5",
         T + "paneel.kaart.vasteland": "Vasteland: %s van de %s",
         T + "paneel.vliegt": "Vahoegje vliegt hier.",

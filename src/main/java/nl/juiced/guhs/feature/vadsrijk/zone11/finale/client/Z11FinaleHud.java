@@ -179,7 +179,7 @@ public final class Z11FinaleHud {
 
     /** The explanation of scene vleugels: three rules, then the two cards of the Gids page Vleugels with your own feathers. */
     static void vleugels(GuiGraphicsExtractor g, Font f, int w, int h, CompoundTag v) {
-        int breed = Math.min(w - 30, 420), hoog = Math.min(h - 30, 250), x = (w - breed) / 2, y = (h - hoog) / 2;
+        int breed = Math.min(w - 30, 420), hoog = Math.min(h - 20, 280), x = (w - breed) / 2, y = (h - hoog) / 2;
         g.fill(x, y, x + breed, y + hoog, 0xE8241C28);
         g.fill(x, y, x + breed, y + 2, 0xFFFF8AD0);
         g.text(f, Component.translatable(T + "paneel.titel"), x + 10, y + 8, 0xFFFFC8E8, true);
@@ -195,8 +195,11 @@ public final class Z11FinaleHud {
             }
             ry += 4;
         }
-        g.text(f, Component.translatable(T + "paneel.gids"), x + 24, ry, 0xFFB8A8C0, false);
-        ry += 14;
+        for (FormattedCharSequence r : f.split(Component.translatable(T + "paneel.gids"), breed - 36)) {
+            g.text(f, r, x + 24, ry, 0xFFB8A8C0, false);
+            ry += 10;
+        }
+        ry += 4;
         ListTag zones = v.getListOrEmpty("zones");
         int kaartB = (breed - 30) / 2;
         kaartje(g, f, x + 10, ry, kaartB, zones, 1, 5, Component.translatable(T + "paneel.kaart.eilanden", v.getIntOr("eilanden", 0)));

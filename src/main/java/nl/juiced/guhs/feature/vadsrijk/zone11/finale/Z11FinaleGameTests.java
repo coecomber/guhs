@@ -85,7 +85,9 @@ public class Z11FinaleGameTests {
 
     /** In the copy and down at the bottom, the arrival scene skipped: the fight runs. */
     private static Z11FinaleKeizer inGevecht(GameTestHelper helper, ServerPlayer p, BlockPos a) {
-        helper.assertTrue(Z11Finale.start(p, false), "the finale starts");
+        String voor = "in=" + Z11Finale.in(p) + " slot=" + Z11Finale.TEST_SLOT.get(p.getUUID()) + " vrij=" + Z11Finale.vrijSlot(p) + " sessies="
+                + Z11Finale.SESSIES.values().stream().map(x -> x.slot + "/" + x.stand).toList() + " klaar=" + Z11FinaleData.klaar(p);
+        helper.assertTrue(Z11Finale.start(p, false), "the finale starts (" + voor + ")");
         Z11Finale.Sessie s = Z11Finale.sessie(p);
         helper.assertTrue(s != null && s.slot >= 100 && s.stand == Z11Finale.Stand.AANKOMST, "a slot, arriving on the balcony");
         Vec3 bodem = Z11FinaleKom.lokaal(s.slot, 0, 0, -20);
