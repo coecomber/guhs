@@ -37,7 +37,7 @@ MODELLEN = {
     "vahoegje_avondroze": "vr_eco_vahoegje_avondroze_vahoegje",
 }
 MASKERS = {"keizer_ogen": "vr_zone11_finale_keizer_ogen", "keizer_oog": "vr_zone11_finale_keizer_oog"}
-AFTITELING_REGELS = 46   # Java: client.Z11FinaleHud.AFTITELING_REGELS
+AFTITELING_REGELS = 46   # Java: Z11FinaleScenes.AFTITELING_REGELS
 
 
 # =====================================================================================================================

@@ -39,7 +39,7 @@ public final class Z11FinaleHud {
     static final Identifier KAART = Guhs.id("textures/gui/vadsrijk/reiskaart.png");
     static final int KW = 1930, KH = 1346;
     /** How many lines the credits have ({@code vadsrijk.zone11finale.aftiteling.<i>}; a line starting with "* " is a heading). */
-    public static final int AFTITELING_REGELS = 46;
+    public static final int AFTITELING_REGELS = nl.juiced.guhs.feature.vadsrijk.zone11.finale.Z11FinaleScenes.AFTITELING_REGELS;
     @Nullable
     static CompoundTag staat, scene;
     static long ontvangen, sceneBegin;

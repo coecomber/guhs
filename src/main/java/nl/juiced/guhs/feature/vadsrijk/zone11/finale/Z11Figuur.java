@@ -166,7 +166,7 @@ public class Z11Figuur extends Entity implements GeoEntity {
         return d < (soort() == KOP || soort() == KEIZER ? 400 * 400 : 96 * 96);
     }
 
-    @Override
+    /** For the renderer's culling (the head is big). */
     public AABB getBoundingBoxForCulling() {
         double r = switch (soort()) {
             case KEIZER, KOP -> 20 * schaal();
@@ -193,7 +193,7 @@ public class Z11Figuur extends Entity implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<Z11Figuur>("speel", 6, state -> state.setAndContinue(loop(state.getAnimatable().anim()))));
+        controllers.add(new AnimationController<Z11Figuur>("speel", 6, state -> state.setAndContinue(loop(state.animatable().anim()))));
     }
 
     private static final java.util.Map<String, RawAnimation> LOOPS = new java.util.concurrent.ConcurrentHashMap<>();

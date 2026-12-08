@@ -141,7 +141,7 @@ public class Z11FinaleGameTests {
                 keys.add(t + "scene." + e.getKey() + "." + i);
             }
         }
-        for (int i = 0; i < nl.juiced.guhs.feature.vadsrijk.zone11.finale.client.Z11FinaleHud.AFTITELING_REGELS; i++) {
+        for (int i = 0; i < Z11FinaleScenes.AFTITELING_REGELS; i++) {
             keys.add(t + "aftiteling." + i);
         }
         for (String f : Z11Ids.FINALE_FASEN) {

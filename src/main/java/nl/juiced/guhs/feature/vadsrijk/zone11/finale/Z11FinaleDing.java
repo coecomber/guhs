@@ -210,7 +210,7 @@ public class Z11FinaleDing extends Entity {
         return d < 400 * 400;
     }
 
-    @Override
+    /** For the renderer's culling (hoses and the filling are long). */
     public AABB getBoundingBoxForCulling() {
         return switch (soort()) {
             case BUIS, VLOEISTOF -> getBoundingBox().inflate(130);

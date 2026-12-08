@@ -364,7 +364,7 @@ public final class Z11FinaleKom {
                 if (Math.abs(lx) <= HELLING_HALF + 1 && lz < 0) {
                     continue;   // (the way in)
                 }
-                zet(sl, lx, 0, lz, Blocks.POLISHED_ANDESITE_WALL.defaultBlockState());
+                zet(sl, lx, 0, lz, Blocks.ANDESITE_WALL.defaultBlockState());
                 for (int y = 1; y <= 4; y++) {
                     zet(sl, lx, y, lz, Blocks.BARRIER.defaultBlockState());
                 }

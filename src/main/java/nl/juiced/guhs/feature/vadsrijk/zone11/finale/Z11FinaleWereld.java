@@ -55,7 +55,7 @@ public final class Z11FinaleWereld {
     }
 
     static boolean nacht(ServerLevel sl) {
-        long t = Math.floorMod(sl.getDayTime(), 24000L);
+        long t = nl.juiced.guhs.world.GuhTime.timeOfDay(sl);
         return t >= 12500 && t <= 23400;
     }
 

@@ -67,6 +67,8 @@ public final class Z11FinaleScenes {
     /** The scenes that can be seen again in the world (the Gids). */
     public static final List<String> HERINNERBAAR = List.of("vahoegje_groot", "vleugels", "bloeiwegen", "aftiteling", "na_de_aftiteling");
     public static final int AFTITELING_TICKS = 20 * 75, VLEUGELPANEEL_TICKS = 20 * 16;
+    /** How many lines the credits have ({@code vadsrijk.zone11finale.aftiteling.<i>}; tools/features/vadsrijk_zone11_finale.py AFTITELING). */
+    public static final int AFTITELING_REGELS = 46;
 
     record Loopt(String id, long begin, int duur, IntConsumer stap, Runnable na) {
     }
@@ -258,7 +260,7 @@ public final class Z11FinaleScenes {
                 Vfx.deeltjes(sl, Deeltje.GLOED, Z11FinaleKom.kop(s.slot).add(0, 4, 0), 50, 0xFF8AD0, 5, 0.05);
             }
             if (t == 5 * REGEL) {
-                sl.playSound(null, BlockPos.containing(Z11FinaleKom.kop(s.slot)), SoundEvents.CAT_PURR, SoundSource.HOSTILE, 3f, 0.5f);
+                sl.playSound(null, BlockPos.containing(Z11FinaleKom.kop(s.slot)), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3f, 0.5f);
             }
         }, () -> {
             if (!s.opnieuw) {

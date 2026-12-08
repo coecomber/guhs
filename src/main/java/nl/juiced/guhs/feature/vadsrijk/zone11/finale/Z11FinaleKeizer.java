@@ -526,6 +526,23 @@ public class Z11FinaleKeizer extends Z3Baas {
 
     // ---- the fight ----------------------------------------------------------------------------------------------------------------
 
+    /** He lies over the rim and never turns his body (the engine's look-at would swing 17 blocks of head round). */
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide()) {
+            setYRot(180f);
+            setYBodyRot(180f);
+            setYHeadRot(180f);
+            setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    @Override
+    protected void kiesAanval(ServerLevel sl, List<ServerPlayer> l) {
+        // (never: bezig() is always true; the phases are in vecht)
+    }
+
     @Override
     protected boolean vechtZonderStrijders() {
         return false;
@@ -661,7 +678,7 @@ public class Z11FinaleKeizer extends Z3Baas {
         slagen++;
         entityData.set(GLOED, 1);
         speel(doel.x < getX() ? "poot_r" : "poot_l");
-        sl.playSound(null, getX(), getY() + 8, getZ(), SoundEvents.WOLF_GROWL, SoundSource.HOSTILE, 2.5f, 0.35f);
+        sl.playSound(null, getX(), getY() + 8, getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5f, 0.35f);
         later(20, () -> entityData.set(GLOED, 0));
         Telegraaf.cirkel(sl, doel, 5.5, w, Telegraaf.ROOD);
         later(w, () -> {
@@ -1012,7 +1029,7 @@ public class Z11FinaleKeizer extends Z3Baas {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<Z11FinaleKeizer>("beweeg", 8, state -> state.setAndContinue(Z11Figuur.loop(state.getAnimatable().houding()))));
+        controllers.add(new AnimationController<Z11FinaleKeizer>("beweeg", 8, state -> state.setAndContinue(Z11Figuur.loop(state.animatable().houding()))));
         AnimationController<Z11FinaleKeizer> actie = new AnimationController<>("actie", 3, state -> PlayState.STOP);
         for (String a : actieAnimaties()) {
             actie.triggerableAnim(a, RawAnimation.begin().thenPlay(a));
