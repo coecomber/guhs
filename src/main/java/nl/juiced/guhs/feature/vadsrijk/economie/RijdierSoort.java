@@ -113,7 +113,7 @@ public enum RijdierSoort {
     /** The Ploegos: a brown ox with a yoke (300 %, a ~1.7-block hop), sturdy, and a second player rides along behind (TANDEM). Boer Voor. */
     PLOEGOS(0.30, 0.56, 0, 2.08, "quest", 1.6f, 2.6f, Eigenschap.TANDEM, Eigenschap.STEVIG),
     /**
-     * The Pompdraisine: a wooden pump trolley. On the ground slow (x{@link #DRAISINE_GROND}: 225 %); on the draisine net over the Vadsleidingen
+     * The Pompdraisine: a wooden pump trolley. On the ground slow (x{@link #DRAISINE_GROND}: 252 %, just past the Vadsfiets off its roads); on the draisine net over the Vadsleidingen
      * (De Bloeiwegen) it rides by itself and faster than anything ({@link Eigenschap#BUIS}); a second player pumps along (TANDEM). Monteur Spaak.
      */
     POMPDRAISINE(0.30, 0.40, 0, 0.99, "quest", 1.6f, 1.4f, Eigenschap.WEGRIJDER, Eigenschap.TANDEM, Eigenschap.BUIS),
@@ -166,7 +166,7 @@ public enum RijdierSoort {
     }
 
     /** zone11-rijden: the Pompdraisine on the ground (anywhere: its road is the net, {@link Eigenschap#BUIS}). */
-    public static final double DRAISINE_GROND = 0.75;
+    public static final double DRAISINE_GROND = 0.84;
     /** zone11-rijden: how fast a hovering mount sinks (blocks a tick): the Formulierenvlieger glides flatter than the sheep. */
     public static final double ZWEEF_VAL = 0.08, VLIEGER_VAL = 0.055;
 

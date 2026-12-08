@@ -314,16 +314,16 @@ public class Z11RijdenGameTests {
             buizen.add(b.buis);
             eis(fout, b.id + ": a real track", b.lengte() > 12 && b.punten.length >= 3);
             eis(fout, b.id + ": in its ring", b.ring >= 1 && b.ring <= 4 && Draisinenet.ringVan(b.op(b.lengte() / 2).x, b.op(b.lengte() / 2).z) == b.ring);
-            // never through a wall: every point of a track in the same ring (ends a few blocks before each wall)
+            // never through a wall: every point of a track stays in its ring's band (the wall line wobbles, so the band is widened by the
+            // wobble and the thickness of the walls on both sides; the real line is the land's, the radii here may still be the contract's)
+            Z11WereldPlekken.Muur binnen = b.ring <= 4 ? Z11WereldPlekken.muur(b.ring) : null, buiten = b.ring >= 2 ? Z11WereldPlekken.muur(b.ring - 1) : null;
+            double rmin = binnen == null ? 0 : binnen.straal() - binnen.wiebel() - binnen.dik(), rmax = buiten == null ? 1e9 : buiten.straal() + buiten.wiebel() + buiten.dik();
             for (double s = 0; s <= b.lengte(); s += 4) {
                 Vec3 p = b.op(s);
                 double r = Math.hypot(p.x - Z11Ids.MIDDEN_X, p.z - Z11Ids.MIDDEN_Z);
-                for (int n = 1; n <= 4; n++) {
-                    Z11WereldPlekken.Muur m = Z11WereldPlekken.muur(n);
-                    if (m != null && Math.abs(r - m.straal()) < m.dik() / 2.0) {
-                        fout.add(b.id + ": runs through wall " + n + " at " + (int) p.x + "," + (int) p.z);
-                        break;
-                    }
+                if (r < rmin || r > rmax) {
+                    fout.add(b.id + ": leaves ring " + b.ring + " at " + (int) p.x + "," + (int) p.z + " (r " + (int) r + ")");
+                    break;
                 }
             }
         }

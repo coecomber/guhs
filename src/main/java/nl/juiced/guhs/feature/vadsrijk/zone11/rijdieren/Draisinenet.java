@@ -102,7 +102,7 @@ public final class Draisinenet {
                 double d = (px - x) * (px - x) + (pz - z) * (pz - z) + 0.25 * (py - y) * (py - y);
                 if (d < bd) {
                     bd = d;
-                    best = weg[i] + Math.sqrt(l2) * t;
+                    best = weg[i] + (weg[i + 1] - weg[i]) * t;   // (arc length is 3D: a ramp counts its climb)
                 }
             }
             return best;

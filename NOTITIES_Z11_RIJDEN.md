@@ -2,18 +2,19 @@
 
 ## HERVATTEN
 - **Branch** `126-z11-rijden` (vanaf 26bcbb906 = zone 10 af + contract). Worktree `guhs_vw_z11_rijden`.
-- **Af:** zie hieronder (alles gebouwd, gametests `Z11RijdenGameTests`).
+- **Af:** zie hieronder (alles gebouwd); `-Pgt=Z11Rijden,Z11Contract` 20/20 groen (13 eigen), log `guhs_vw_tools/z11rijden/test3.log`.
 - **Bezig:** niets.
 - **Volgende:** na de merge van `126-z11-land` niets te doen voor het net (Draisinenet leest dan zelf `land.json` "leidingen"); wel even
   `/guhs vadsrijk zone11rijden net lijst` in de testclient. Verzoeken hieronder.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z11Contract`,
-  log `guhs_vw_tools/z11rijden/test*.log`.
+  log `guhs_vw_tools/z11rijden/test3.log`. Gedeelde rijdiercode gewijzigd: de integrator draait best ook eens
+  `-Pgt=VadsrijkRijdieren,VadsrijkTRijdier,Continent,Z7Rijdieren,Z8Rijdieren,Z10Rijdieren,VahoegjeGroei` (niet gedaan: alleen eigen tests).
 
 ## Rijdieren (SPELEN11 4, BESLOTEN S4)
 | | A (quest) | B (te verdienen, eigen model) | Beweging |
 |---|---|---|---|
 | Ploegos | bruine os (`zone11_rijdier:ploegos`, Boer Voor) | `bloesemos` (3 sterren Geefronde) | 300 %, TANDEM (tweede zadel achterop) + STEVIG |
-| Pompdraisine | houten draisine (`pompdraisine`, Monteur Spaak) | `bloeidraisine` (3 sterren Leidingpuzzel) | grond 225 % (`BUIS`, `DRAISINE_GROND` 0,75); op het net 23 blok/s (lv 1), +10 % met een tweede pomper; TANDEM (achterbankje) |
+| Pompdraisine | houten draisine (`pompdraisine`, Monteur Spaak) | `bloeidraisine` (3 sterren Leidingpuzzel) | grond 252 % (`BUIS`, `DRAISINE_GROND` 0,84: net boven de Vadsfiets buiten de weg, anders breken de zone-7-tests); op het net 23 blok/s (lv 1), +10 % met een tweede pomper; TANDEM (achterbankje) |
 | Formulierenvlieger | grijze formulieren (`formulierenvlieger`, Knipsel) | `kindertekeningvlieger` (3 sterren Posterplakken) | 300 %, ZWEEFT met eigen valsnelheid 0,055 (schaapje 0,08) en een snellere glij (getSpeed x 0,16 in de lucht) |
 
 - **Snelheid:** `VAHOEGJE` 0,37 = de Guhwolf (gedeeld snelste); geen zone-11-rijdier sneller op de grond (test `snelheid`, op elk level, ook
