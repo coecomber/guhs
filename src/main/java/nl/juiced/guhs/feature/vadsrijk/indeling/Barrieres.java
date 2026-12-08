@@ -95,6 +95,7 @@ public final class Barrieres {
             new Vrij("z8", 5184, -352, 660, 500, -64),            // zone 8 Het Ridderrijk (only while it is open: GrauweNevel.dicht)
             new Vrij("z9", 5952, -1248, 430, 460, -64),           // zone 9 Het Opengeslagen Boek (likewise)
             new Vrij("z10", 5248, -2912, 600, 820, -64),          // zone 10 De Holle Berg (likewise; the Keizerzone in its north-east corner stays forbidden)
+            new Vrij("z11", 6144, -3264, 700, 760, -64),          // zone 11 Het Keizerrijk (likewise; its walls are per player: zone11.Z11Barrieres)
             new Vrij("proeftuin", 3096, 3096, 140, 140, -64));
 
     /** The whole island sea: outside it nothing is pushed (far dev spots, gametests). */

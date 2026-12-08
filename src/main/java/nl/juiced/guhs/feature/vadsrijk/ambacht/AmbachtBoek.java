@@ -73,6 +73,7 @@ public final class AmbachtBoek {
                 case 8 -> "minecraft:shield";
                 case 9 -> "minecraft:book";
                 case 10 -> "minecraft:lantern";   // z10: De Holle Berg
+                case 11 -> "minecraft:pink_tulip";   // z11: Het Keizerrijk
                 default -> "minecraft:string";   // 1.10.4: zone 6 (Het Zijdeland)
             }, d, zone == PiepHaken.ZONE));   // (the secret Paradise is shown, but never counts for the 100 %)
         }

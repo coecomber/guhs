@@ -36,7 +36,7 @@ final class Babbels {
             if (eigen != null) {
                 return Component.translatable(eigen);
             }
-            return regel("roddel.z" + Math.max(1, Math.min(10, stad.zone())), ROD, r);
+            return regel("roddel.z" + Math.max(1, Math.min(11, stad.zone())), ROD, r);   // z11: up to roddel.z11
         }
         if (k < 16) {
             return regel("klets", KLETS, r);

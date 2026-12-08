@@ -41,7 +41,8 @@ public final class SchatKistjes {
                 nl.juiced.guhs.feature.vadsrijk.zone7.verhaal.Z7VerhaalPlekken.SCHAT,
                 nl.juiced.guhs.feature.vadsrijk.zone8.verhaal.Z8VerhaalPlekken.SCHAT,
                 nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9VerhaalPlekken.SCHAT,
-                nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10VerhaalPlekken.SCHAT);   // Z7-verhaal, z8, z9, z10
+                nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10VerhaalPlekken.SCHAT,
+                nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.Z11VerhaalPlekken.SCHAT);   // Z7-verhaal, z8, z9, z10, z11
     }
 
     /** Is this block position one of the treasure spots? */

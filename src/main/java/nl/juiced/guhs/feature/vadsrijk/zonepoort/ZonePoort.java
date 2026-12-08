@@ -66,20 +66,21 @@ public final class ZonePoort {
     /** The bank holds at most this many levels' worth of xp above the soft cap. */
     public static final int BANK_LEVELS = 3;
     /** The level each zone hands you over at (the next zone's entry level). */
-    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0, 0, 0, 0, 0};
+    static final int[] PLAFOND = {0, 20, 30, 50, 56, 60, 0, 0, 0, 0, 0, 0};
     /**
      * 1.10.2: the top level of each zone (index = zone; 0 = the camp counts as zone 1). The per-player level cap is the top of the
      * highest zone you ENTERED + {@link #CAP_EXTRA}: zone 1 -> 22, 2 -> 32, 3 -> 52, 4 -> 58, 5 -> 62; zone 6: none (1.11: cap 100).
      * 1.10.18: +5 -> +2. Zones 4 (50-56) and 5 (56-60) are narrow: with +5 a zone-3 completionist entered zone 4 at its top (55)
      * and walked through zone 5 above its whole range.
      */
-    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70, 70, 82, 86, 92};   // zone 7 Vadswatt (62-70), zone 8 Het Ridderrijk (74-82), zone 9 Het Opengeslagen Boek (79-86), zone 10 De Holle Berg (84-92; the quest xp brake starts at 96): no cap after zone 6, only the quest xp brake
+    static final int[] TOP = {20, 20, 30, 50, 56, 60, 70, 70, 82, 86, 92, 100};   // zone 7 Vadswatt (62-70), zone 8 Het Ridderrijk (74-82), zone 9 Het Opengeslagen Boek (79-86), zone 10 De Holle Berg (84-92; the quest xp brake starts at 96), zone 11 Het Keizerrijk (92-100): no cap after zone 6, only the quest xp brake
     public static final int CAP_EXTRA = 2;
     /**
-     * The highest zone that exists (zone 10 De Holle Berg; the server gate keeps it closed until {@code openZones} = 10). z10-contract:
-     * zone 11 (the Keizerrijk) must add TOP[11], PLAFOND, plekZone and every table that Z8ContractGameTests.zonetabellen loops over.
+     * The highest zone that exists (zone 11 Het Keizerrijk, the last zone of the continent; the server gate keeps it closed until
+     * {@code openZones} = 11, zone 10 until 10). z11-contract: TOP[11], PLAFOND, plekZone and every table Z8ContractGameTests.zonetabellen
+     * loops over know 11.
      */
-    public static final int MAX_ZONE = 10;
+    public static final int MAX_ZONE = 11;
     /** z8: from this many open zones on the per-player gate no longer pushes anyone about (as live since 1.11); only closed zones do. */
     static final int LOS = 7;
     /** 1.11.5: the first zone of the continent. Its door is the only one: every later zone is open with it. */
@@ -429,6 +430,7 @@ public final class ZonePoort {
             case "ridderrijk" -> 8;   // zone 8 Het Ridderrijk
             case "opengeslagen_boek" -> 9;   // zone 9 Het Opengeslagen Boek
             case "holle_berg" -> 10;   // zone 10 De Holle Berg
+            case "keizerrijk" -> 11;   // zone 11 Het Keizerrijk
             default -> 0;
         };
     }

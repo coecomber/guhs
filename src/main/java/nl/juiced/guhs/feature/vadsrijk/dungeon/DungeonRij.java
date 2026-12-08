@@ -285,7 +285,8 @@ public final class DungeonRij {
             return nl.juiced.guhs.feature.vadsrijk.zone6.raid.Z6Raid.inGroep(p)
                     || nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7Raid.inGroep(p)   // Z7-RAID
                     || nl.juiced.guhs.feature.vadsrijk.zone8.raid.Z8Raid.inGroep(p)   // z8
-                    || nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.inGroep(p);   // z10
+                    || nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.inGroep(p)   // z10
+                    || nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11Raid.inGroep(p);   // z11
         } catch (LinkageError e) {
             return false;
         }

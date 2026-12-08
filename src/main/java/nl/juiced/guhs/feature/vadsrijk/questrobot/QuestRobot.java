@@ -985,7 +985,8 @@ public final class QuestRobot {
             6, new String[] {"zone6_klaar", ""},   // (zone 7 Vadswatt is reached on foot over the bridge: no airship line)
             7, new String[] {"zone7_klaar", ""},   // Z7-verhaal
             8, new String[] {"zone8_klaar", ""},   // z8
-            10, new String[] {"zone10_klaar", ""});   // z10 (zone 9 has no main line; zone 11 is reached through the cat flap)
+            10, new String[] {"zone10_klaar", ""},   // z10 (zone 9 has no main line; zone 11 is reached through the cat flap)
+            11, new String[] {"zone11_klaar", ""});   // z11 (Het Keizerrijk: the last zone of the continent)
 
     private void zoneVlaggen(List<Quest> lijst, Set<Integer> gemeld) {
         for (int z = 1; z <= nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE; z++) {   // Z7-verhaal: was 6; z10: every zone (9 has no row)

@@ -28,7 +28,7 @@ import net.minecraft.nbt.CompoundTag;
 public record VondstLook(String item, String stand, int kleur, float schaal, float dx, float hoog, float dz, float draai, boolean vanzelf, boolean puzzel,
         Map<String, JsonObject> plek) {
     /** The data files; a zone adds its own. */
-    public static final List<String> BESTANDEN = List.of("z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9", "zone10", "nl", "pp", "ambacht");
+    public static final List<String> BESTANDEN = List.of("z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9", "zone10", "zone11", "nl", "pp", "ambacht");
     private static final Map<String, VondstLook> ALLE = laad();
 
     private static Map<String, VondstLook> laad() {

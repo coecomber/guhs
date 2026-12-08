@@ -46,6 +46,8 @@ public final class Quests {
     public static final String BESTAND_Z9 = "/data/guhs/vadsrijk/npc/quests_z9.json";
     /** Zone 10 De Holle Berg (tools/features/vadsrijk_zone10_verhaal.py; ids zone10_*): read after zone 9. */
     public static final String BESTAND_Z10 = "/data/guhs/vadsrijk/npc/quests_zone10.json";
+    /** Zone 11 Het Keizerrijk (tools/features/vadsrijk_zone11_verhaal.py; ids zone11_*): read after zone 10. */
+    public static final String BESTAND_Z11 = "/data/guhs/vadsrijk/npc/quests_zone11.json";
     /** Piep-leven: the little quests of Het Piep Paradijs (tools/features/vadsrijk_pp_leven.py; ids pp_*, not on a numbered zone's page). */
     public static final String BESTAND_PP = "/data/guhs/vadsrijk/npc/quests_pp.json";
     /**
@@ -101,6 +103,7 @@ public final class Quests {
         leesNa(m, BESTAND_Z8);   // z8
         leesNa(m, BESTAND_Z9);   // z9
         leesNa(m, BESTAND_Z10);   // z10
+        leesNa(m, BESTAND_Z11);   // z11
         leesNa(m, BESTAND_PP);   // Piep-leven
         return Collections.unmodifiableMap(voegIn(m, BESTAND_AMBACHT));   // 1.10.4
     }

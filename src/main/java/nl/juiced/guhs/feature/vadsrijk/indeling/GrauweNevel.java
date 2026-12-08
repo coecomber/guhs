@@ -203,6 +203,11 @@ public final class GrauweNevel {
         // foot (its last stretch and vadswatt_b east of x 5170 lie under the mountain now) and runs west along the foot to the square
         l.add(weg("z10_oostweg", 22, 4640, -1960, 5000, -2200, 5130, -2222, 5168, -2252));
         l.add(weg("z10_boekweg", 22, 5850, -1700, 5650, -1950, 5557, -2130, 5480, -2122, 5400, -2130, 5320, -2155, 5240, -2168, 5180, -2195, 5168, -2252));
+        // z11: Het Keizerrijk (zone 11), only from openZones 11: land I is open land for everyone (continent rule); the inner rings are shut
+        // by the walls per player (zone11.Z11Barrieres), not by the nevel, so the whole Keizerrijk counts as playable here. De Grauwe Kammen
+        // (unclimbable) and the strip north of the mountain (outside zone 11's tiles) stay in the nevel.
+        l.add(zone("z11"));
+        l.add(vak(VadsrijkZones.Zone.Z11, 0));
         SPEELBAAR = List.copyOf(l);
     }
 

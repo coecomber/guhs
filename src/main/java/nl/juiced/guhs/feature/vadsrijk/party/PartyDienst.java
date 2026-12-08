@@ -218,7 +218,7 @@ public final class PartyDienst {
                 }
             }
             case "rij" -> rij(p, arg);
-            case "raid" -> raid(p, arg == null ? "" : arg);   // (Z7-RAID: "z6" | "z7" | "z8" | "zone10" | "" = by where you stand)
+            case "raid" -> raid(p, arg == null ? "" : arg);   // (Z7-RAID: "z6" | "z7" | "z8" | "zone10" | "zone11" | "" = by where you stand)
             case "nepweg" -> {
                 if (id != null) {
                     nepWeg(p, id);
@@ -402,7 +402,7 @@ public final class PartyDienst {
                     raid(c.getSource().getPlayerOrException());
                     return 1;
                 }).then(Commands.argument("welke", StringArgumentType.word())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Wachtrijen.RAIDS.stream().filter(r -> !r.equals("z8") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open() >= 8).filter(r -> !r.equals("zone10") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open() >= 10), b)).executes(c -> {
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Wachtrijen.RAIDS.stream().filter(r -> !r.equals("z8") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open() >= 8).filter(r -> !r.equals("zone10") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open() >= 10).filter(r -> !r.equals("zone11") || nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.open() >= 11), b)).executes(c -> {
                             raid(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "welke"));   // Z7-RAID
                             return 1;
                         })))
