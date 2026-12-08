@@ -9,6 +9,7 @@
   zijn eigen `Littekens.Vlag` (niet meer in mijn bits).
 - Golfbegin = contractplekken `zone11_dorpspomp_stilleveen`, `zone11_pomp_zuid`, `zone11_omroeptoren`, `zone11_kazerne`, `zone11_schaal`
   (`Z11Kleur.BRON`), anders de poort.
+- **tint11 (verzoek land):** alleen de plankolommen (`mine`) en de ring van het plan; zie 4.
 - **Bezig:** niets.
 - **Volgende:** alleen op verzoek van de integrator.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Kleur,Z11Contract`
@@ -63,7 +64,10 @@ python tools/vadsrijk/zone11/tint11.py                       # alle zone-11-tege
 python tools/vadsrijk/zone11/tint11.py --tegels 95_-50 96_-50 [--droog]
 # of in Python: sys.path += [tools/vadsrijk/zone11]; import tint11; tint11.tint(tegels=[(95, -50)])
 ```
-Alleen kolommen binnen de Keizer-omtrek (`VastelandVorm` KX/KZ) en niet in `bescherm11`'s masker (zone-10 bouw). Opnieuw draaien kan altijd.
+Alleen zone 11's EIGEN kolommen: het landplan `plan11.laad()` (`tools/vadsrijk/_cache/z11_plan.npz`, `mine`; zonder plan schrijft hij niets),
+ring = de ring van het plan (= `vorm11.ring_van`: muren met wiebel, 5 = r <= 156 of de troonburcht). Opnieuw draaien kan altijd.
+Controle 2026-12-08 op de gemergde tegels (126-z11 45fcfc828, kopie): 40 499 blokken in 30 133 kolommen, 0 kolommen buiten zone 11;
+tweede keer 0 blokken. (De extra kolommen t.o.v. de eerste versie liggen in het westen, x 5440..6081: die vielen buiten de oude KX/KZ.)
 Afspraken (bouw in de BEVRIJDE kleur, het wordt vanzelf grauw):
 - `grass_block` > gras; `dirt/coarse_dirt/rooted_dirt/farmland/mud/podzol` (alleen waar zichtbaar) > aarde; alle `*_leaves` (geen azalea) > blad;
 - bloemen > bloem (vorm 0 tulp roze: poppy/tulpen/torchflower; 1 madeliefje geel: dandelion/oxeye/bluet/sunflower; 2 bol wit: allium/lilac/peony; 3 klokjes blauw: lily_of_the_valley/blue_orchid/cornflower);
