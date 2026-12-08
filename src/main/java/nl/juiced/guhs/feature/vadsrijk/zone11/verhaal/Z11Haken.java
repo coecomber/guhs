@@ -1021,7 +1021,7 @@ public final class Z11Haken {
                 continue;
             }
             String[] b = e.getValue();
-            boolean wezens = BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("guhs:vr_zone11_baas_" + b[0]));
+            boolean wezens = BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("guhs:vr_zone11_baas_" + b[0])) && Z11Verhaal.heeft(Z11Ids.ACTIE_VELDBAAS);
             if (wezens) {
                 if (bij(p, b[1], 40) && probeer(p, "baas_" + b[0], 1200)) {
                     Z11Verhaal.doe(p, Z11Ids.ACTIE_VELDBAAS + ":" + b[0]);
