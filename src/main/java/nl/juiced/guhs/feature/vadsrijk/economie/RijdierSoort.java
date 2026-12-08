@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  */
 public enum RijdierSoort {
     // (I-MOUNTS) speed in % of walking: Pluimguh 350, Knuffelhert 320 (jumps high, ~5 blocks), Guhwolf 370 (the fastest, small
-    // hop ~2.4 blocks), Wolkenschaapje 300 (+ double jump and slow fall), Slakkie 85 (half of its old 170 %: slow luxury)
+    // hop ~2.4 blocks; zone11-rijden: the Vahoegje shares it), Wolkenschaapje 300 (+ double jump and slow fall), Slakkie 85 (half of its old 170 %: slow luxury)
     // (T-RIJDIER) + the entity size (width, height) and the traits; three new land mounts (see the class javadoc)
     PLUIMGUH(0.35, 0.72, 0, 2.10, "pluimguh", 1.4f, 2.6f, Eigenschap.KLEUREN),
     KNUFFELHERT(0.32, 0.92, 0, 1.95, "quest", 1.3f, 2.4f),
@@ -73,10 +73,11 @@ public enum RijdierSoort {
     TANDWIELSPIN(0.33, 0.60, 0, 1.18, "baas", 1.6f, 1.3f, Eigenschap.KLIMT),
     /**
      * Vahoegje groeit (2026-11-28): the grown-up Vahoegje, after the Mika Keizer ({@code rijdier.VahoegjeGroei.keizer}): rideable
-     * and it FLIES ({@link Eigenschap#VLIEGT}) in every Vadsrijk zone (zones 1 to the Keizerrijk); the barriers and the zone gate
-     * still push it back like any rider. 360 % on the ground and in the air.
+     * and it FLIES ({@link Eigenschap#VLIEGT}), zone11-rijden (ronde 13): only where the wing rule allows it ({@code rijdier.Vahoegje#magVliegen}:
+     * the islands with books 1-5 at 100 %, the mainland with books 6-11 at 100 %), elsewhere a land mount; the barriers and the zone gate
+     * still push it back like any rider. 370 % on the ground and in the air: exactly the Guhwolf (the shared fastest land mount).
      */
-    VAHOEGJE(0.36, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT),
+    VAHOEGJE(0.37, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT),   // zone11-rijden: 0.37 = the Guhwolf (ronde 13: the shared fastest)
     /**
      * Het Piep Paradijs (piep-wezens): the grown Pluiseenhoorn, for who petted every friend of the Knuffelalbum
      * ({@code piep.wezens.PpWezens}, action {@code pp_rijdier:eenhoorn}). A neat all-rounder between the Pluimguh and the Knuffelhert
@@ -106,7 +107,18 @@ public enum RijdierSoort {
     /** The Rotsbok: a shaggy mountain goat (330 %, a ~3-block jump) that steps up {@link #HOOG_STAP} blocks ({@link Eigenschap#HOOGSTAP}). Steil. */
     ROTSBOK(0.33, 0.70, 0, 1.85, "quest", 1.2f, 1.9f, Eigenschap.HOOGSTAP),
     /** The Glimrups: a glowing caterpillar, slow (250 %) and it climbs walls ({@link Eigenschap#KLIMT}, like the Tandwielspin). Zoemtoon. */
-    GLIMRUPS(0.25, 0.42, 0, 1.10, "quest", 1.6f, 1.4f, Eigenschap.KLIMT);
+    GLIMRUPS(0.25, 0.42, 0, 1.10, "quest", 1.6f, 1.4f, Eigenschap.KLIMT),
+    // zone11-rijden (Het Keizerrijk): zone11.rijdieren.Z11Rijdieren (sources, B looks, the quest action "zone11_rijdier:<id>"). None is faster on the
+    // ground than the Vahoegje (Z11_CONTRACT 5); the Pompdraisine is the fastest of all on the draisine net (its own wagon, zone11.rijdieren.DraisineWagen).
+    /** The Ploegos: a brown ox with a yoke (300 %, a ~1.7-block hop), sturdy, and a second player rides along behind (TANDEM). Boer Voor. */
+    PLOEGOS(0.30, 0.56, 0, 2.08, "quest", 1.6f, 2.6f, Eigenschap.TANDEM, Eigenschap.STEVIG),
+    /**
+     * The Pompdraisine: a wooden pump trolley. On the ground slow (x{@link #DRAISINE_GROND}: 252 %, just past the Vadsfiets off its roads); on the draisine net over the Vadsleidingen
+     * (De Bloeiwegen) it rides by itself and faster than anything ({@link Eigenschap#BUIS}); a second player pumps along (TANDEM). Monteur Spaak.
+     */
+    POMPDRAISINE(0.30, 0.40, 0, 0.99, "quest", 1.6f, 1.4f, Eigenschap.WEGRIJDER, Eigenschap.TANDEM, Eigenschap.BUIS),
+    /** The Formulierenvlieger: a kite of rejected forms (300 %); it glides far ({@link Eigenschap#ZWEEFT}, {@link #VLIEGER_VAL}). Knipsel. */
+    FORMULIERENVLIEGER(0.30, 0.62, 0, 0.92, "quest", 1.2f, 2.0f, Eigenschap.ZWEEFT);
 
     /**
      * T-RIJDIER: what a mount can do besides walking and jumping (one place; add a value for a new behaviour, e.g. a water mount).
@@ -145,7 +157,22 @@ public enum RijdierSoort {
          * zone10-rijden: rails are its road, and on a rail it drives itself along the track (the Mijnlorre: zone10.rijdieren.Spoor); with
          * {@link #WEGRIJDER} it uses its own, milder road factors ({@link #LORRE_WEG}, {@link #LORRE_OFFROAD}).
          */
-        SPOOR
+        SPOOR,
+        /**
+         * zone11-rijden: its road is the draisine net over the Vadsleidingen (the Pompdraisine): there it rides a wagon of its own
+         * (zone11.rijdieren.DraisineWagen, never by its own legs); on the ground always x{@link #DRAISINE_GROND}.
+         */
+        BUIS
+    }
+
+    /** zone11-rijden: the Pompdraisine on the ground (anywhere: its road is the net, {@link Eigenschap#BUIS}). */
+    public static final double DRAISINE_GROND = 0.84;
+    /** zone11-rijden: how fast a hovering mount sinks (blocks a tick): the Formulierenvlieger glides flatter than the sheep. */
+    public static final double ZWEEF_VAL = 0.08, VLIEGER_VAL = 0.055;
+
+    /** zone11-rijden: the sink speed of this hovering mount. */
+    public double zweefVal() {
+        return this == FORMULIERENVLIEGER ? VLIEGER_VAL : ZWEEF_VAL;
     }
 
     /** The Vadsfiets on a road (round 3: its base speed is the road speed) and off the roads (the big penalty). */
@@ -163,6 +190,9 @@ public enum RijdierSoort {
     public double wegFactor(boolean opWeg) {
         if (!heeft(Eigenschap.WEGRIJDER)) {
             return 1;
+        }
+        if (heeft(Eigenschap.BUIS)) {
+            return DRAISINE_GROND;   // zone11-rijden: on its net it rides a wagon, never on its legs
         }
         return heeft(Eigenschap.SPOOR) ? (opWeg ? LORRE_WEG : LORRE_OFFROAD) : (opWeg ? WEG_BONUS : OFFROAD);
     }
