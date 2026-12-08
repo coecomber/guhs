@@ -64375,5 +64375,9 @@
   "block.guhs.vadsrijk_trofee_raid11": "Volle Haak",
   "block.guhs.vadsrijk_trofee_raid11.lore": "Beloning: Het Hof van Nooitgenoeg van Het Vadsrijk verslagen",
   "block.guhs.vadsrijk_trofee_geheim11": "Geheimpjesdoosje van zone 11",
-  "block.guhs.vadsrijk_trofee_geheim11.lore": "Beloning: alle geheimpjes van zone 11 van Het Vadsrijk gevonden"
+  "block.guhs.vadsrijk_trofee_geheim11.lore": "Beloning: alle geheimpjes van zone 11 van Het Vadsrijk gevonden",
+  "vadsrijk.npc.plek.poi.zone11_leidingpaneel_zuid": "bij het wandpaneel van Pompstation Zuid",
+  "vadsrijk.npc.plek.poi.zone11_stempelspel": "aan Het Grote Loket",
+  "vadsrijk.npc.plek.poi.zone11_posterplein_1": "op het Plein van de Wachtrij, bij de posters",
+  "vadsrijk.npc.plek.poi.zone11_leidingpaneel_noord": "bij de wandpanelen van de pompstations (de eerste bij Pompstation Noord)"
 }

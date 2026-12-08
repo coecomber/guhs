@@ -17,7 +17,7 @@ PLEK_POI = {
     "zone11_sokken_pakje": "bij de ingang van Kamp Lekke Buis",
     "zone11_wiel_noord": "bij de kranen van de vier pompstations (de eerste bij Pompstation Noord)",
     "zone11_draisine_start": "bij het begin van de buis, naast Kamp Lekke Buis",
-    "zone11_paneel_noord": "bij de wandpanelen van de pompstations (de eerste bij Pompstation Noord)",
+    "zone11_leidingpaneel_noord": "bij de wandpanelen van de pompstations (de eerste bij Pompstation Noord)",
     "zone11_brood": "bij de bakkerskar op het plein van Stilleveen",
     "zone11_vork": "bij het rek van De Stempelfabriek",
     "zone11_ketel_2": "bij de koudste ketel van De Kaasgasketels",

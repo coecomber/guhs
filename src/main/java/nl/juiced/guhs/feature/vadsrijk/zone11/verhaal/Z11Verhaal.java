@@ -194,14 +194,21 @@ public final class Z11Verhaal {
         finaleScene(p, "vahoegje_groot");
     }
 
-    /** A scene of the finale slice ({@code zone11_finale:<scene>}); without it, or when it did not meld within 3 minutes, our text version. */
+    /**
+     * A scene of the finale slice: {@code zone11_finale:vahoegje} plays vahoegje_groot and vleugels (it melds vahoegje, vleugels; rit and bloeiwegen
+     * follow there by themselves). Without that slice, or when its meld did not come within 3 minutes, our text version ({@link #finaleNet}).
+     */
     static void finaleScene(ServerPlayer p, String id) {
         if (heeft(Z11Ids.ACTIE_FINALE) && !GEVRAAGD.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).containsKey(id)) {
             GEVRAAGD.get(p.getUUID()).put(id, p.level().getGameTime());
-            doe(p, Z11Ids.ACTIE_FINALE + ":" + id);
+            if (id.equals("vahoegje_groot")) {
+                doe(p, Z11Ids.ACTIE_FINALE + ":vahoegje");
+            }
             return;
         }
-        speel(p, id);
+        if (!heeft(Z11Ids.ACTIE_FINALE)) {
+            speel(p, id);
+        }
     }
 
     /** (Z11Haken.langzaam) a finale scene that was asked more than 3 minutes ago and whose meld still waits: our text version now. */
@@ -461,7 +468,7 @@ public final class Z11Verhaal {
                 GuhAdvancements.grant(p, "vr_zone11_bevrijd_" + id.charAt(10));
                 zeg(p, "golf", ChatFormatting.LIGHT_PURPLE);
             }
-            case "vahoegje_groot" -> finaleScene(p, "vleugels");
+            case "vahoegje_groot" -> speel(p, "vleugels");   // (our text version: the next one too)
             case "bloeiwegen" -> {
                 BlockPos b = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken.plek("zone10_onderdak");
                 zet(p, b, 180f);

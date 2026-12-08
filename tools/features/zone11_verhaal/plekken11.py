@@ -125,7 +125,7 @@ POI = {
     "zone11_vatting_4": ("zone11_poort4_buiten", 0, 0, 0),
     # ring II
     "zone11_pluiszak": ("zone11_pluismolen", 3, 0, 2),
-    "zone11_paneel_zuid": ("zone11_pomp_zuid", -3, 0, 3),
+    "zone11_leidingpaneel_zuid": ("zone11_pomp_zuid", -3, 0, 3),
     "zone11_stempelkast": ("zone11_stempelfabriek", -3, 0, 3),
     "zone11_schrijftafel": ("zone11_stempelfabriek", 5, 0, -4),
     "zone11_ketel_1": ("zone11_kaasgasketels", -6, 0, 0),
@@ -138,13 +138,13 @@ POI = {
     # ring III
     "zone11_roze_krijt_1": ("zone11_grauwhoven", 6, 0, 2),
     "zone11_kelderluik": ("zone11_kleurkelder", 2, 6, 2),
-    "zone11_loketraam": ("zone11_loket", 0, 0, 2),
+    "zone11_stempelspel": ("zone11_loket", 0, 0, 2),
     "zone11_aanvraag_een": ("zone11_stempelpaleis", -6, 0, -4),
     "zone11_beeld_keizer": ("zone11_wachtrijplein", 0, 0, -6),
     "zone11_dak_krabbel": ("zone11_wachtrijplein", 26, 3, -14),
     "zone11_rapportblad_1": ("zone11_wachtrijplein", 12, 0, -8),
     "zone11_toeter_tas": ("zone11_wachtrijplein", 34, 0, -20),
-    "zone11_posterplein": ("zone11_wachtrijplein", -6, 0, 6),
+    "zone11_posterplein_1": ("zone11_wachtrijplein", -6, 0, 6),
     "zone11_grote_toeter": ("zone11_omroeptop", -1, 0, 1),
     "zone11_potjes": ("zone11_kleurkelder", -2, 0, 2),
     # ring IV and the Burcht

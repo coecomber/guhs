@@ -378,7 +378,7 @@
         0,
         2
       ],
-      "zone11_paneel_zuid": [
+      "zone11_leidingpaneel_zuid": [
         "zone11_pomp_zuid",
         -3,
         0,
@@ -450,7 +450,7 @@
         6,
         2
       ],
-      "zone11_loketraam": [
+      "zone11_stempelspel": [
         "zone11_loket",
         0,
         0,
@@ -486,7 +486,7 @@
         0,
         -20
       ],
-      "zone11_posterplein": [
+      "zone11_posterplein_1": [
         "zone11_wachtrijplein",
         -6,
         0,
@@ -768,13 +768,13 @@
         0,
         -6
       ],
-      "zone11_paneel_noord": [
+      "zone11_leidingpaneel_noord": [
         "zone11_pomp_noord",
         -3,
         0,
         3
       ],
-      "zone11_paneel_oost": [
+      "zone11_leidingpaneel_oost": [
         "zone11_pomp_oost",
         3,
         0,

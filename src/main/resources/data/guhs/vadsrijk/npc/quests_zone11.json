@@ -509,7 +509,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:zone11_paneel_zuid"
+          "plek": "poi:zone11_leidingpaneel_zuid"
         },
         {
           "soort": "praat",
@@ -821,7 +821,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:zone11_loketraam"
+          "plek": "poi:zone11_stempelspel"
         },
         {
           "soort": "meld",
@@ -990,7 +990,7 @@
           "n": 1,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:zone11_posterplein"
+          "plek": "poi:zone11_posterplein_1"
         },
         {
           "soort": "gebied",
@@ -2366,7 +2366,7 @@
           "n": 3,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:zone11_paneel_noord"
+          "plek": "poi:zone11_leidingpaneel_noord"
         },
         {
           "soort": "praat",

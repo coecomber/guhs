@@ -69,8 +69,8 @@ public final class Z11Haken {
             BRIEFJES = "zone11_briefje";
     /** The story melds a game of the slice spelen stands for, and where you play it (its stand-in spot). */
     static final Map<String, String[]> SPEL = Map.of("geefronde", new String[] {"geefronde", "zone11_geefronde"},
-            "leidingpuzzel", new String[] {"leidingpuzzel", "zone11_paneel_zuid"}, "loket", new String[] {"stempelspel", "zone11_loketraam"},
-            "posters", new String[] {"posterplakken", "zone11_posterplein"});
+            "leidingpuzzel", new String[] {"leidingpuzzel", "zone11_leidingpaneel_zuid"}, "loket", new String[] {"stempelspel", "zone11_stempelspel"},
+            "posters", new String[] {"posterplakken", "zone11_posterplein_1"});
     /** The field bosses (slice wezens): meld -> {boss id, arena area, stand-in line}. */
     static final Map<String, String[]> BAZEN = Map.of("kudde_vol", new String[] {"kudde", "zone11_kudde", "kudde"},
             "pomp_vol", new String[] {"grote_pomp", "zone11_grote_pomp", "pomp"}, "kolos_vol", new String[] {"stempelkolos", "zone11_stempelkolos", "kolos"},
@@ -491,6 +491,10 @@ public final class Z11Haken {
     /** The first clear of Het Hof van Nooitgenoeg (the raid's meld, or its flag; also the stand-in): flag, title, the three scenes. */
     static void raidKlaar(ServerPlayer p) {
         Z11Verhaal.vlag(p, Z11Ids.VLAG_RAID, null);
+        if (Z11Verhaal.heeft(Z11Ids.ACTIE_RAID)) {
+            raidBoekhouding(p);   // (the raid slice asks the three scenes itself, one by one, also after a logout: zone11_scene:piepvel_vrij ...)
+            return;
+        }
         if (!gehad(p, "raid_scenes")) {
             raidBoekhouding(p);
             Z11Verhaal.speel(p, "piepvel_vrij");
