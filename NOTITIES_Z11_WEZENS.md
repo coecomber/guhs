@@ -1,12 +1,18 @@
-# HERVATTEN (slice wezens zone 11, branch 126-z11-wezens)
-- **Af:** alles hieronder; 126-z11 (7bbcc06d5: contract, kleur, land, land1, land2, land4, spelen, rijden, raid) gemerged; spawnplekken opnieuw op de echte
-  vloeren (land1/2/4; land3 nog niet gebouwd: de stadsplekken staan op de oude tegels, opnieuw draaien na land3); gegrepen guhs in `zone11_kooi_1..12`;
-  Grijpers in de loods (band y 145..148 onder de kooien); De Kudde-arena = de wei (r 68) met de bel bij `zone11_kudde_hek`; Pomp-arena r 20 op de nieuwe plek;
-  de drie raidrijen in Bazenboek overgenomen; zone11_drukduim/hendel/fluister hun zone-10-figuur op npc-id.
-- **Testen:** `-Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,Z8Contract,BazenboekGameTests` = 29/30 (log `guhs_vw_tools/z11wezens/test5.log`);
-  de ene rode is `Z8Contract.geenSpoiler` op de raidtekst `vadsrijk.zone11raid.wie.brie` (van raid, niet van mij). Eigen 11/11 groen (+ contract 7/7).
-- **Volgende:** na land3: `PYTHONPATH="tools;tools/features" python -B tools/features/zone11_spawnplekken.py` en test `spawners`.
-- **Verzoeken:** onderaan.
+# HERVATTEN (slice wezens zone 11, branch 126-z11-wezens) - GEPAUZEERD (pc-herstart)
+- **Af (gecommit, NIET meer getest na de laatste merge):** 126-z11 = 7d711c04d gemerged (alle vier ringen + verhaal's run1-fixes).
+  - Spawners paleis_west: de paleisplekken staan nu in het archief (land3, vloer 113), de rode `spawners`-check van run1 is daarmee opgelost.
+  - Stadsrun: `zone11_spawnplekken.py` opnieuw op land3's echte vloeren: alleen straatniveau (straatstenen, nooit `vr_zone11_dak`), niet bij het
+    Keizerbeeld (6403,-3284); 39 plekken, 110 figuren, 0 problemen. Stempelkolos-arena r 18 (rotonde); de kolos (tot ~y 124) past onder het ijzeren
+    kruis (y 127-128, plafond 129).
+  - Bazenboek-rij `zone11_keizer` (vr_zone11_finale_keizer, gebied zone11_schaal, soort verhaal) voor de finale.
+  - De vier `_na`-figuren (opa_zucht, edammer, raclette, volgende) dragen de rol van hun persoon; `Z11Figuur.npcId()` strip `_na`, ZICHT krijgt het eigen
+    id (met `_na`). Alle castrollen weer via `Npcs.soort` (verhaal registreert eerder, wezens vervangt; verhaal hangt `Z11Zicht.ziet` aan ZICHT en zet de set-tags).
+- **Bezig:** de testrun hieronder was gestart en is gestopt voor de pauze.
+- **Volgende:** draaien en groen maken:
+  `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,BazenboekGameTests,Z11VerhaalGameTests`
+  log `guhs_vw_tools/z11wezens/test8.log` (laatste groene eigen run: test5.log, 29/30, de rode was raid's spoilertekst).
+  Daarna hash melden aan de integrator.
+- **Verzoeken nog open:** zie de tabel onderaan (raid-spoilertekst `vadsrijk.zone11raid.wie.brie`, leven-bazenthema's, verhaal: type-doelen na bevrijding + Geefmandje in hq01/02).
 
 # Zone 11 Het Keizerrijk, slice wezens (+ veldbazen, Mika's, magere beestjes, holle guhs, huisdieren, sets, Geefmandje)
 
