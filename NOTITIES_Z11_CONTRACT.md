@@ -24,4 +24,4 @@
 14. **`VoltooiingTitels.CONTINENT_AF`** blijft false (Nerd pas bij de echte release).
 
 ## Log
-- 2026-12-08: contract gebouwd; compile `guhs_vw_tools/z11contract/compile*.log`.
+- 2026-12-08: contract gebouwd, commit 8f7885ae1 (z11 contract); compile `guhs_vw_tools/z11contract/compile*.log`.
