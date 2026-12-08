@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "guhs:vr_zone11_bevrijdersset_hoed_j"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "guhs:vr_zone11_bevrijdersset_hoed_j"
+      }
+    ]
+  }
+}

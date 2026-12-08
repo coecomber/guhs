@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "guhs:item/vadsrijk/zone11/bazen/zone11_baas_jaknikker"
+  }
+}

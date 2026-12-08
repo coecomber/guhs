@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "guhs:vr_zone11_verzetsset_muts_m"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "guhs:vr_zone11_verzetsset_muts_m"
+      }
+    ]
+  }
+}
