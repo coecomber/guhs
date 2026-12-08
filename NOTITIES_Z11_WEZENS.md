@@ -1,13 +1,11 @@
 # HERVATTEN (slice wezens zone 11, branch 126-z11-wezens)
-- **Af:** alle Java (wezens, Mika's, magere beestjes/holle guhs, Geefmandje, veldbazen, huisdieren, sets/buit, castmodellen, spawners per speler bevrijd),
-  modellen/texturen/animaties/iconen (`tools/features/zone11_modellen.py`), teksten (`tools/features/vadsrijk_zone11_wezens.py`), spawnplekken
-  (`tools/features/zone11_spawnplekken.py` -> `data/guhs/vadsrijk/zone11/wezens/spawnplekken.json`, voorlopige hoogtes), gametests
-  `Z11WezensGameTests` + `Z11BazenGameTests`.
-- **Bezig:** zie de laatste testrun hieronder.
-- **Volgende:** zodra land1..4 hun vloeren bouwen: `PYTHONPATH="tools;tools/features" python -B tools/features/zone11_spawnplekken.py` opnieuw draaien (leest de tegels
-  zodra een `land*.json` `"gebouwd": true` heeft, of met `--tegels`), daarna test `spawners`.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract`
-  log `guhs_vw_tools/z11wezens/`.
+- **Af:** alles hieronder; 126-z11 (7bbcc06d5: contract, kleur, land, land1, land2, land4, spelen, rijden, raid) gemerged; spawnplekken opnieuw op de echte
+  vloeren (land1/2/4; land3 nog niet gebouwd: de stadsplekken staan op de oude tegels, opnieuw draaien na land3); gegrepen guhs in `zone11_kooi_1..12`;
+  Grijpers in de loods (band y 145..148 onder de kooien); De Kudde-arena = de wei (r 68) met de bel bij `zone11_kudde_hek`; Pomp-arena r 20 op de nieuwe plek;
+  de drie raidrijen in Bazenboek overgenomen; zone11_drukduim/hendel/fluister hun zone-10-figuur op npc-id.
+- **Testen:** `-Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,Z8Contract,BazenboekGameTests` = 29/30 (log `guhs_vw_tools/z11wezens/test5.log`);
+  de ene rode is `Z8Contract.geenSpoiler` op de raidtekst `vadsrijk.zone11raid.wie.brie` (van raid, niet van mij). Eigen 11/11 groen (+ contract 7/7).
+- **Volgende:** na land3: `PYTHONPATH="tools;tools/features" python -B tools/features/zone11_spawnplekken.py` en test `spawners`.
 - **Verzoeken:** onderaan.
 
 # Zone 11 Het Keizerrijk, slice wezens (+ veldbazen, Mika's, magere beestjes, holle guhs, huisdieren, sets, Geefmandje)
@@ -30,7 +28,7 @@
   hebben; restgrauw-spawners tot `zone11_restgrauw_<n>_vrij`. Aantallen: zie `Z11WezensGameTests.JACHT` (6 per gevraagde soort, 8 voor hq08 en hq15) en `REST`.
 - **Niet-vijanden** `guhs:vr_zone11_figuur_<holle_guh|gegrepen_guh|magere_blub|mager_muisje>` (`figuren/Z11Beestje`, `Z11Beestjes`): lichte figuren op bestaande
   modellen (bezette guh uit de renders; `pp_npc_blub`; `pieppiepmuisje`), nooit de echte Blub of het tambare muisje. Ze staan op `figuren` uit de json (110 plekken:
-  dorpen, Wachtrijplein, overlopen, kazerne) zolang er iemand binnen 56 blokken is (noSave). **Geven:** holle guh = koekje, sok, neuriën (16 ticks ertussen) ->
+  dorpen, Wachtrijplein, overlopen, de twaalf kooien `zone11_kooi_<n>`) zolang er iemand binnen 56 blokken is (noSave). **Geven:** holle guh = koekje, sok, neuriën (16 ticks ertussen) ->
   `zone11:voer_holle_guh`; muisje/Blub/gegrepen guh = een gave (koekje uit het Geefmandje of een kaasknabbel) -> `voer_muisje|voer_blub|voer_gegrepen_guh`.
   Per speler (`extra("zone11wezens").vol`, sync `Z11VoerPayload`): een holle guh blijft gevuld als een quest erom vroeg (anders 10 min), beestjes 20 min rond
   (dan weer hongerig, zodat een latere quest ze ook kan vragen). Bevrijd land: alles rond voor hem; een gave telt toch als een quest erom vraagt (nooit vast).
@@ -82,6 +80,6 @@ zijn kopieen van de bestaande modellen (Piepvel, Ringeling, Brie, Wijsneus, Druk
 | verhaal | `quests_zone11.json` | zijquests die na `grauw_weg_<n>` nog kunnen: opvrolijk-doel op het TYPE (of ook `gebied:zone11_restgrauw_<n>`) | na bevrijding spawnen de gevraagde soorten alleen nog in het restgrauwe hoekje | open |
 | verhaal | `quests_zone11.json` | geef het Geefmandje met `zone11_geefmand:vul` in hq01 of hq02 (ik geef hem ook bij `zone11_binnen` en bij elk kamp) | hq02 vraagt drie gaven | open |
 | leven | `GeluidPlan.BAAS_THEMAS` | thema's `kudde`, `grote_pomp`, `stempelkolos`, `vingerwacht` | nu het algemene thema | open |
-| land1..4 | hun json | de plekken `zone11_kudde`, `zone11_grote_pomp`, `zone11_stempelkolos`, `zone11_vingerwacht` op de arenavloer; `zone11_offerschaal_1..10` op de overlopen; `zone11_kazerne` in de loods | mijn arena's, Blubs, Grijpers en gegrepen guhs staan daarop | open |
-| land4 | bouw | hangkooien in De Grijpkazerne op/naast `zone11_kazerne` binnen ~22 blokken (de gegrepen guhs hangen op een vaste hoogte: nu de ankerhoogte) | de figuren hangen in de kooien | open |
-| integrator | `Z11ContractGameTests.WACHT` | `loot` en `bazen` weg (in mijn branch gedaan) | geleverd | open |
+| land3 | `land3.json` | `zone11_stempelkolos` op de vloer van de stempelzaal, het Stempelpaleis en de terrassen; daarna draai ik `zone11_spawnplekken.py` opnieuw | de stadsplekken staan nu op de oude tegels | open |
+| raid | `vadsrijk.zone11raid.wie.brie` | "Generaal Brie van Bluf" breekt `Z8Contract.geenSpoiler` (de zone-8-onthulling) | rood in mijn testrun, niet mijn tekst | open |
+| integrator | `Z11ContractGameTests.WACHT` | `loot` en `bazen` weg (in mijn branch, na de merge: alleen nog boek, ftb, quests) | geleverd | gedaan |
