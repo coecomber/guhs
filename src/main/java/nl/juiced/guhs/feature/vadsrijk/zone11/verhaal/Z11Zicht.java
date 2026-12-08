@@ -67,6 +67,12 @@ public final class Z11Zicht {
         return Questlog.klaar(p, "zone11_na_3_hand") || Z11Haken.stand(p, Z11Ids.MELD + ":vingers_samen") >= 3;
     }
 
+    /** Is this person there for this player at all (the moment rules; the two sets are only a look: either figure answers)? */
+    public static boolean aanwezig(ServerPlayer p, String defId) {
+        Predicate<ServerPlayer> r = REGELS.get(persoon(defId));
+        return r == null || r.test(p);
+    }
+
     public static boolean ziet(ServerPlayer p, String defId) {
         Predicate<ServerPlayer> r = REGELS.get(defId);
         if (r != null && !r.test(p)) {

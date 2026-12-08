@@ -251,7 +251,7 @@ NPCS = {
         "(hij fluit, vals) Het liedje van Mo. Ik krijg het er niet meer uit. Gelukkig.",
         "Stilte was mijn werk. Nu is het mijn vakantie."],
         _RAND),
-    "zone11_brie": ("Generaal Brie van Bluf", [
+    "zone11_brie": ("Brie, de generaal", [
         "Eenenveertig! Dat is een écht getal!",
         "Ik heb een medaille voor iedereen! Grapje. Ik heb koekjes.",
         "Ik heb nog nooit iets gewonnen. Behalve vrienden. Dat telt dubbel, zegt Uilke."],

@@ -504,7 +504,7 @@ Q("zone11_na_2_welgenoeg", "zij", "zone11_kwast", "Welgenoeg",
 
 Q("zone11_na_3_hand", "zij", "zone11_drukduim", "Vijf vingers, één hand",
   "De vijf Vingers stonden na de raid één keer samen. Ze hebben nog nooit samen gegeten. Maarschalk Drukduim wil ze bij elkaar aan de rand van de volle Schaal. Met koekjes.",
-  [D("meld", meld("vingers_samen"), 3, "Geef Postguh Wisselpost in Grauwhoven de drie uitnodigingen: voor Hertogin Ringeling, Kanselier Wijsneus en Generaal Brie",
+  [D("meld", meld("vingers_samen"), 3, "Geef Postguh Wisselpost in Grauwhoven de drie uitnodigingen: voor Hertogin Ringeling, Kanselier Wijsneus en Brie, de generaal",
      plek="npc:zone11_wisselpost"),
    D("praat", "zone11_piepvel", 1, "Nodig Graaf Piepvel zelf uit, in Kamp Laatste Tree"),
    D("meld", meld("plaatje"), 1, "Maak een plaatje van de vijf Vingers aan de rand van de volle Schaal, bij het kampvuur", plek="poi:zone11_plaatje"),

@@ -370,7 +370,7 @@ MELD = [
     M("zone11_na_3_hand", "vingers_samen", "npc", ["zone11_wisselpost", "zone11_wisselpost", "zone11_wisselpost"], tip="een uitnodiging meegeven (klik op Wisselpost)",
       zin=["Wisselpost neemt de eerste uitnodiging. \"Hertogin Ringeling. Zijdeland. Moederoase. Ze telt haar tenen, zeggen ze. Ik breng hem.\"",
            "De tweede. \"Kanselier Wijsneus. Vadswatt. Hij heeft geen adres. Hij fluit. Ik volg het fluiten.\"",
-           "De derde. \"Generaal Brie. Het toernooiveld. Hij krijgt hem met een medaille erbij. Grapje. Met een koekje.\""]),
+           "De derde. \"Brie, de generaal. Het toernooiveld. Hij krijgt hem met een medaille erbij. Grapje. Met een koekje.\""]),
     M("zone11_na_3_hand", "plaatje", "klik", ["zone11_plaatje"], item="minecraft:map", stand="zweef", hoog=1.2, tip="een plaatje maken",
       namen={"zone11_plaatje": "de rand van de volle Schaal"},
       zin="Ze zitten op de rand. Piepvel, Ringeling, Wijsneus, Brie en Drukduim. Ze weten niet hoe ze moeten kijken. Jij zegt: \"Koekje!\" Ze lachen. Klik. Vijf vingers, één plaatje."),

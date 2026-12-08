@@ -208,7 +208,7 @@ Q(HQ[5], "hoofd", "zone11_pikhouweel", "Waar de pluis heen gaat",
   munten=42000, lv=95, na=[HQ[4]])
 
 Q(HQ[6], "hoofd", "zone11_pikhouweel", "Orders van de generaal",
-  "De Kaasgasketels stoken Grauwgas, zoals in het Roetfront. Ketelmeester Raclette wacht op orders van de Lange Vinger, Generaal Brie van Bluf. Die komen "
+  "De Kaasgasketels stoken Grauwgas, zoals in het Roetfront. Ketelmeester Raclette wacht op orders van zijn generaal, Brie. Die komen "
   "nooit, want Brie poetst nu medailles op het toernooiveld. Zonder orders zet Raclette niks uit. Dan maken we orders.",
   [D("praat", "zone11_raclette", 1, "Praat met Ketelmeester Raclette bij De Kaasgasketels"),
    D("gebied", "zone11_stempelfabriek", 1, "Ga naar De Stempelfabriek in de Pompgordel", plek="gebied:zone11_stempelfabriek"),
@@ -346,9 +346,9 @@ Q(HQ[11], "hoofd", "zone11_kwast", "Het liedje van Mo",
 
 # ===== ring IV: De Hongertrappen (lv 98-99) ======================================================================================
 Q(HQ[12], "hoofd", "zone11_kwast", "Een te dunne ring",
-  "Muur 3 heeft een poort met een kaasje erin gebeiteld. Het slot is voor de ring van de Lange Vinger: Generaal Brie van Bluf. Hij gaf hem je zelf, in het "
+  "Muur 3 heeft een poort met een kaasje erin gebeiteld. Het slot is voor de ring van de generaal: Brie. Hij gaf hem je zelf, in het "
   "Ridderrijk, met een traan. Zijn ring is te dun. Hij heeft hem jaren opgepoetst, tot er bijna niks meer van over was. Past hij nog?",
-  [D("meld", meld("ring3"), 1, "Leg de Keizersring van de Lange Vinger (die Generaal Brie je gaf in het Ridderrijk, zone 8) in de lege vatting van De Lange-Vingerpoort",
+  [D("meld", meld("ring3"), 1, "Leg de Keizersring van de generaal (die Brie je gaf in het Ridderrijk, zone 8) in de lege vatting van De Lange-Vingerpoort",
      plek="poi:zone11_vatting_3"),
    D("gebied", "zone11_hongertrappen", 1, "Loop door De Lange-Vingerpoort en begin aan De Hongertrappen", plek="gebied:zone11_hongertrappen"),
    D("meld", meld("overloop"), 3, "Rust op de eerste drie overlopen van De Hongertrappen (op elke overloop staat een lege offerschaal)", plek="poi:zone11_offerschaal_1"),

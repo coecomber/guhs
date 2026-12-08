@@ -516,7 +516,7 @@ public final class Z11Haken {
     static boolean klikVoor(ServerPlayer p, RijkGuh g) {
         String id = g.npcId();
         String def = g instanceof Z11Guh z ? z.defId() : id;
-        if (id.startsWith("zone11_") && !Z11Zicht.ziet(p, def)) {
+        if (id.startsWith("zone11_") && !Z11Zicht.aanwezig(p, def)) {
             return true;   // (not there for you)
         }
         for (Z11VerhaalPlekken.MeldPlek m : Z11VerhaalPlekken.MELD) {   // a meld at this person (data)

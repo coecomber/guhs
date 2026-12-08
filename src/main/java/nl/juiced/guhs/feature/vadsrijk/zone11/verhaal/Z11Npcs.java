@@ -15,6 +15,7 @@ import nl.juiced.guhs.feature.vadsrijk.npc.NpcDef.Gedrag;
 import nl.juiced.guhs.feature.vadsrijk.npc.NpcPlekken;
 import nl.juiced.guhs.feature.vadsrijk.npc.Npcs;
 import nl.juiced.guhs.feature.vadsrijk.npc.QuestPlek;
+import nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken;
 
 /**
  * The people of Het Keizerrijk (VERHAAL11 13). Names, lines and "where": tools/features/zone11_verhaal/npcs11.py; spots: {@link Z11VerhaalPlekken}
@@ -57,6 +58,7 @@ public final class Z11Npcs {
         NpcPlekken.NPC.putAll(Z11VerhaalPlekken.NPC);
         // (POIs only for the tracker: Z11Haken counts them itself, in story order, with its own radius)
         QuestPlek.POI.putAll(Z11VerhaalPlekken.POI);
+        Z11WereldPlekken.ALLE.forEach(QuestPlek.POI::putIfAbsent);   // (the world's anchors are story spots too: "poi:zone11_dorpspomp_zuchtdorp")
         QuestPlek.GEBIED.putAll(Z11VerhaalPlekken.GEBIED_DOEL);
         NpcPlekken.GEBIED_DOEL.putAll(Z11VerhaalPlekken.GEBIED_DOEL);
         NpcPlekken.KAMPVUUR.putAll(Z11VerhaalPlekken.KAMPVUUR);

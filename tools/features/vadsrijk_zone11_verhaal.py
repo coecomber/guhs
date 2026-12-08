@@ -234,6 +234,7 @@ def teksten():
         t["vadsrijk.wereld.uitkijk." + k] = v
     for k, v in T.KAMPVUUR_NAAM.items():
         t[Z + "kampvuur." + k] = v
+        t[P + "plek.kampvuur." + k] = "bij het kampvuur van " + v
     for k, v in T.BOEK.items():
         t[Z + k] = v
     for k, v in zeg().items():

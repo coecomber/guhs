@@ -99,7 +99,7 @@ RING_GEEN = {
     2: "Boven de poort wijst een stenen vinger naar beneden: STIL. In zijn nagel zit een lege vatting. Er past de ring van een kanselier in. Die heb je nog niet. "
        "Hij ligt in Vadswatt, boven in een toren vol toeters (De Wijstoren, zone 7).",
     3: "In de poort is een kaasje gebeiteld. Midden in het kaasje zit een lege vatting. Er past de ring van een generaal in. Die heb je nog niet. "
-       "Generaal Brie van Bluf heeft hem nog, in het Ridderrijk (zone 8). Hij geeft hem aan wie hem eerlijk verslaat.",
+       "Brie, de generaal, heeft hem nog, in het Ridderrijk (zone 8). Hij geeft hem aan wie hem eerlijk verslaat.",
     4: "Op de deuren drukt een stenen duim, zo groot als een huis. In de duimnagel zit een lege vatting. Er past de ring van een maarschalk in. Die heb je nog niet. "
        "Hij zit in De Holle Berg, aan de duim van wie De Grote Pers bedient (zone 10).",
 }
@@ -108,7 +108,7 @@ RING_LIJN = "Je houdt de ring omhoog. De vatting gloeit even. Maar het verzet is
 # ===== choices on the talking screen (Z11Keuze): id -> (lines, options, good index (-1: all good), line after a wrong one) ===========
 KEUZE = {
     "order": (["Je doopt de pen in de inkt. Hoe onderteken je de order van de generaal?"],
-              ["Getekend: Brie (Generaal, Lange Vinger, Winnaar).", "Getekend: Brie (Generaal, Lange Vinger, Een Beetje Winnaar).",
+              ["Getekend: Brie (Generaal, Winnaar).", "Getekend: Brie (Generaal, Een Beetje Winnaar).",
                "Getekend: Brie (die eigenlijk nog nooit iets gewonnen heeft, maar dat geeft niet)."], -1, ""),
     "op_drie": (["Door alle buizen tegelijk klinkt de stem van Pikhouweel, hol en blikkerig: \"Eén...\" Bong, antwoorden de houwelen. \"Twee...\" Bong.",
                  "Je handen liggen op de hoofdkraan. Wanneer draai je?"],
@@ -119,8 +119,8 @@ KEUZE = {
                "Er komt een geluid uit als een koe met hik. Halloumi piept. \"Dat... was het niet. Ik weet het. Ik heb het gehoord. Uit de Wijstoren. Lang geleden. Probeer nog eens.\""),
 }
 KEUZE_UIT = {   # what follows a good answer (per option when all are good)
-    "order": ["\"AAN ALLE KETELS. UIT. Getekend: Brie (Generaal, Lange Vinger, Winnaar).\" Het stempel staat er schuin op. Dat staat stoerder.",
-              "\"AAN ALLE KETELS. UIT. Getekend: Brie (Generaal, Lange Vinger, Een Beetje Winnaar).\" Eerlijk. Hij zou het goedkeuren.",
+    "order": ["\"AAN ALLE KETELS. UIT. Getekend: Brie (Generaal, Winnaar).\" Het stempel staat er schuin op. Dat staat stoerder.",
+              "\"AAN ALLE KETELS. UIT. Getekend: Brie (Generaal, Een Beetje Winnaar).\" Eerlijk. Hij zou het goedkeuren.",
               "\"AAN ALLE KETELS. UIT. Getekend: Brie (die eigenlijk nog nooit iets gewonnen heeft, maar dat geeft niet).\" Raclette zal later zeggen: \"Dat... klinkt echt als hem.\""],
 }
 
@@ -173,7 +173,7 @@ SCENES = {
         "Dit is de ring die je kreeg toen jullie De Wijstoren stil kregen. De raid van zone 7. Hij zat om de vinger die alles aanwees.",
         "De stenen vinger, die naar beneden wees (STIL), draait langzaam omhoog en wijst naar de lucht. Alle posters op de poort laten los en dwarrelen weg.",
         "Wijsneus (zijn stem, van heel ver): \"Kijk. Daar. Dat is de lucht. Die was er altijd al.\""]),
-    "ringpoort3": ("Keizersring van de Lange Vinger", "gegeven door Generaal Brie van Bluf, in het Ridderrijk (zone 8)", [
+    "ringpoort3": ("Keizersring van de generaal", "gegeven door Brie, in het Ridderrijk (zone 8)", [
         "Je houdt de ring omhoog. Hij is zo dun dat je hem bijna niet ziet. Hij springt in de vatting midden in het gebeitelde kaasje. De vatting gloeit goud. De ring rammelt.",
         "Een flits, warm: het Ridderrijk. Het toernooiveld. Brie poetst medailles naast Scheidsrechter Uilke. Op zijn borst één medaille: \"Voor het Eerlijk Toegeven\".",
         "Deze ring kreeg je niet in een raid. Brie gaf hem je zelf, met een traan, toen hij toegaf dat hij nooit iets gewonnen had. Hij had hem jaren opgepoetst. Tot hij zo dun werd.",
