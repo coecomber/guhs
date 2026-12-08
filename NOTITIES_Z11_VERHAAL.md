@@ -1,12 +1,15 @@
 # Zone 11 Het Keizerrijk, slice verhaal (126-z11-verhaal, van 26bcbb906)
 
 ## HERVATTEN
-- **Klaar:** de data (59 quests, 47 npc's, plekken, teksten, briefjes, brieven, schatten, geheimen, Gids, titels, boekrijen) + generator,
-  de Java-kant (`zone11/verhaal/**`), FTB zone 11 (CHAPTER_VERSION 72), WACHT zonder boek/ftb/quests.
-- **Bezig:** compileren en de gerichte gametests `Z11VerhaalGameTests` (+ `Z11Contract`).
-- **Volgende:** testuitslag in deze notities; Z11_IDS.md bijwerken (eigen kopje).
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Verhaal,Z11Contract,Z8Contract`
-  log `guhs_vw_tools/z11verhaal/t*.log`.
+- **Klaar:** alles van de slice: data (59 quests, 47 npc's, plekken, teksten, 28 briefjes, brieven, schatten, geheimen, Gids, titels, boekrijen) +
+  generator, Java (`zone11/verhaal/**`), FTB zone 11 (CHAPTER_VERSION 72, VadsrijkFtbGameTests bijgewerkt), WACHT zonder boek/ftb/quests,
+  afgestemd op rijden/spelen/raid (126-z11 baeb41423 / 7bbcc06d5, niet gemerged) en gecontroleerd tegen land/land1/land2/land4.json van 126-z11
+  (al mijn ankers bestaan; hun exacte plekken met mijn id's winnen vanzelf).
+- **Bezig:** niets.
+- **Volgende:** na de merge in 126-z11 de gerichte tests nog eens (met wezens/finale erbij moet de robot 59/59 halen); dan de verzoeken.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
+  -Pgt=Z11Verhaal,Z11Contract,Z8Contract,Z10Verhaal,VadsrijkFtb`, log `guhs_vw_tools/z11verhaal/t4.log` (35/35) en t5.log (35/35, na de raid-wijziging).
+  De robot: 51/59 gehaald, 8 wachten op de wezens-slice (opvrolijkdoelen), geen problemen, level 92 -> 97.
 - **Verzoeken:** hoofdstuk 5.
 
 ## 1. Wat waar
@@ -48,6 +51,13 @@
   Volgende (in de rij / dansend). Zonder de kleur-slice beslist `Z11Zicht` zelf op de ringvlag; met kleur alleen kleur (de golf).
 - **Meldingen op plekken zijn data** (`M(...)`: loop/klik/npc, vraag eerst, scene, schakelaar, map, item, actie na). Een vraag: 3 keer fout en een
   bewoner helpt. Elke plek een keer (`zone11_gegeven`).
+- **Andermans rit of spel op een plek** (`M(..., liever=<actie>)`): staat die slice in de boom, dan roept de plek die actie aan en telt niet zelf
+  (die slice meldt): `draisine_rit` -> `zone11_draisine:lekke_buis`, `vliegersprong` (klikplek boven op De Omroeptoren) ->
+  `zone11_rijdier:proefvlieger`, `wachtrij_hulp` -> `zone11_spel:stempelspel`, `posters_wijk` (r3_2, drie pleinen) -> `zone11_spel:posterplakken`.
+  Zonder die slice telt de plek zelf. Spaak leent een draisine (`zone11_draisine:lekke_buis`). B-rijen van de rijdieren via
+  `Z11Rijdieren.heeftB(p, id)` (reflectie).
+- **Raid:** Fluister, Hendel en Drukduim zet de raid (`Z11RaidHeraut`); ik alleen als die klasse er niet is. De raid speelt zelf de drie scenes na de
+  eerste clear; mijn melding-haak doet dan alleen de boekhouding (advancement, titel vr_deurenopener), zonder raid speel ik ze.
 - **Spellen:** mijn verhaalstappen `geefronde`, `leidingpuzzel`, `loket`, `posters` tellen op `zone11spel:<spel>:gespeeld` (vertaling), met
   spelen-slice: `zone11_spel:<spel>` bij aankomst en na 3 minuten helpt een bewoner; zonder: stand-in op de plek. r2_4 en r3_2 vragen
   `zone11spel:<spel>:gespeeld` x3 zelf.
