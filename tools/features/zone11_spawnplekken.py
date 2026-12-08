@@ -70,14 +70,16 @@ SPOTS = [
     ("l4_trede6", "zone11_trappen", ("anker", "zone11_offerschaal_6", 5, 3), 7, {"holle_wachter": 2, "grijper": 1}),
     ("l4_trede8", "zone11_trappen", ("anker", "zone11_offerschaal_8", 5, 3), 7, {"holle_wachter": 2, "grijper": 1}),
     ("l4_trede10", "zone11_trappen", ("anker", "zone11_offerschaal_10", 5, -3), 7, {"holle_wachter": 1, "grijper": 1}),
-    ("kazerne_a", "zone11_kazerne", ("anker", "zone11_kazerne", -10, 20), 6, {"grijper": 3}),
-    ("kazerne_b", "zone11_kazerne", ("anker", "zone11_kazerne", -20, -5), 6, {"grijper": 3}),
-    ("kazerne_c", "zone11_kazerne", ("anker", "zone11_kazerne", 3, 27), 6, {"grijper": 3}),
+    ("kazerne_a", "zone11_kazerne", ("anker", "zone11_kazerne", 0, 0), 5, {"grijper": 3}),        # (the shed: a strip ~40 x 20 along 206 degrees)
+    ("kazerne_b", "zone11_kazerne", ("anker", "zone11_kazerne", -4, -10), 5, {"grijper": 3}),
+    ("kazerne_c", "zone11_kazerne", ("anker", "zone11_kazerne", 6, 12), 5, {"grijper": 3}),
     ("rg4_a", "zone11_restgrauw_4", ("anker", "zone11_restgrauw_4", -9, 0), 9, {"holle_wachter": 6}),
     ("rg4_b", "zone11_restgrauw_4", ("anker", "zone11_restgrauw_4", 9, 0), 9, {"grijper": 6}),
 ]
 # land I is open air (no band)
 OPEN = {"zone11_land1", "zone11_restgrauw_1"}
+# a tighter band where something stands above the floor (the cages of De Grijpkazerne hang 2 above it): (below, above)
+BAND = {"zone11_kazerne": (1, 1)}
 
 # ---- the non-enemies: (kind, anchor, how many, radius from-to) -------------------------------------------------------------------------
 FIGUREN = [
@@ -87,8 +89,10 @@ FIGUREN = [
     ("mager_muisje", "zone11_zuchtdorp", 8, (6, 30)), ("mager_muisje", "zone11_grauwbroek", 6, (6, 30)), ("mager_muisje", "zone11_stilleveen", 6, (6, 30)),
     ("mager_muisje", "zone11_mageroord", 6, (6, 30)), ("mager_muisje", "zone11_holle_hoeve", 6, (6, 30)), ("mager_muisje", "zone11_kruimelkuil", 6, (6, 30)),
     ("magere_blub", "zone11_grauwbroek", 6, (10, 32)), ("magere_blub", "zone11_kruimelkuil", 4, (10, 30)),
-    ("gegrepen_guh", "zone11_kazerne", 12, (4, 22)),
 ]
+# the caged guhs hang in the twelve cages of De Grijpkazerne (land4: zone11_kooi_1..12), one each
+for _n in range(1, 13):
+    FIGUREN.append(("gegrepen_guh", f"zone11_kooi_{_n}", 1, (0, 0)))
 # the skinny Blubs of the stairs: two at every landing (the offerschaal anchors)
 for _n in range(1, 11):
     FIGUREN.append(("magere_blub", f"zone11_offerschaal_{_n}", 2 if _n <= 6 else 1, (3, 6)))
@@ -237,7 +241,7 @@ def beste_vloer(gebieden, gid, wx, wz, y0, straal_, open_):
         for k in range(max(1, r * 2)):
             a = 2 * math.pi * k / max(1, r * 2)
             x, z = int(round(wx + math.cos(a) * r)), int(round(wz + math.sin(a) * r))
-            lo, hi = (40, 220) if open_ else (y0 - 8, y0 + 8)
+            lo, hi = (40, 220) if open_ else (y0 - 8, y0 + 8) if gid not in BAND else (y0 - 1, y0 + 1)
             v = vloeren(x, z, lo, hi)
             if v is None:
                 return None
@@ -297,7 +301,8 @@ def main():
         l = (g.get("minY", -2048), g.get("maxY", 4096))
         r = {"id": sid, "gebied": gid, "centrum": [x, y, z], "straal": straal_, "grot": not open_, "wezens": wezens}
         if not open_:
-            r["minY"], r["maxY"] = max(l[0], y - 2), min(l[1], y + 4)
+            onder, boven = BAND.get(gid, (2, 4))
+            r["minY"], r["maxY"] = max(l[0], y - onder), min(l[1], y + boven)
         if vloer is not None:
             r["vloer"] = vloer
         uit.append(r)

@@ -17,7 +17,9 @@ public final class Z11BazenPlekken {
     public static final BlockPos POMP = plek("zone11_grote_pomp", new BlockPos(5985, 100, -3335));
     public static final BlockPos KOLOS = plek("zone11_stempelkolos", new BlockPos(6015, 115, -3634));
     public static final BlockPos VINGERWACHT = plek("zone11_vingerwacht", new BlockPos(6215, 135, -3455));
-    public static final int KUDDE_STRAAL = 28, POMP_STRAAL = 18, KOLOS_STRAAL = 16, VINGER_STRAAL = 18;
+    public static final int KUDDE_STRAAL = 68, POMP_STRAAL = 20, KOLOS_STRAAL = 16, VINGER_STRAAL = 18;
+    /** The fence of the meadow where Herderin Bel's bell hangs (land1), or null. */
+    public static final BlockPos KUDDE_HEK = Z11WereldPlekken.plek("zone11_kudde_hek");
 
     private Z11BazenPlekken() {
     }

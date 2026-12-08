@@ -46,7 +46,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.wezens.mob.Z11Wezen;
  */
 public class UitgeholdeKudde extends Z11Baas {
     private static final EntityDataAccessor<Boolean> LEEG = SynchedEntityData.defineId(UitgeholdeKudde.class, EntityDataSerializers.BOOLEAN);
-    public static final int SCHAPEN = 12, DICHT = 6, BEL_TICKS = 60, STORM_WAARSCHUW = 40;
+    public static final int SCHAPEN = 12, DICHT = 6, BEL_TICKS = 120, STORM_WAARSCHUW = 40;
     public static final double OM_HEM = 8;
     private int stootCd = 100, stormCd = 160, belT, stormT = -1, roepT;
     private Vec3 stormVan = Vec3.ZERO, stormTot = Vec3.ZERO;
@@ -216,9 +216,9 @@ public class UitgeholdeKudde extends Z11Baas {
         }
         stoten++;
         speel("blaat");
-        double hoek = getRandom().nextDouble() * 360;
-        Vec3 c = zMidden();
-        Vec3 a = Z11BazenPlekken.opVloer(sl, Z11BazenPlekken.rond(c, hoek, zStraal() - 2)), b = Z11BazenPlekken.opVloer(sl, Z11BazenPlekken.rond(c, hoek + 180, zStraal() - 2));
+        double hoek = getRandom().nextDouble() * 360, lang = Math.min(zStraal() - 2, 14);   // (a line through the flock, from another side every time)
+        Vec3 c = position();
+        Vec3 a = Z11BazenPlekken.opVloer(sl, Z11BazenPlekken.rond(c, hoek, lang)), b = Z11BazenPlekken.opVloer(sl, Z11BazenPlekken.rond(c, hoek + 180, lang));
         int n = Math.min(4, l.size());
         int w = tg(30), duur = 26;
         List<Z3Doel> loop = new ArrayList<>(l.subList(0, n));
@@ -253,8 +253,15 @@ public class UitgeholdeKudde extends Z11Baas {
         if (!doelen(Z11BazenRegistry.HERDERSBEL.get()).isEmpty()) {
             return;
         }
-        Vec3 v = Z11BazenPlekken.opVloer(sl, Z11BazenPlekken.rond(zMidden(), 200, zStraal() + 1));
-        zetDoel(sl, Z11BazenRegistry.HERDERSBEL.get(), 0, 0, v);
+        Vec3 c = zMidden(), v;
+        BlockPos hek = Z11BazenPlekken.KUDDE_HEK;
+        if (hek != null && arena() != null) {   // (at the fence of the meadow, just inside the fight: hittable from inside the arena)
+            Vec3 h = Vec3.atBottomCenterOf(hek), r = h.subtract(c).multiply(1, 0, 1);
+            v = r.length() <= zStraal() - 1.5 ? h : c.add(r.normalize().scale(zStraal() - 1.5));
+        } else {
+            v = Z11BazenPlekken.rond(c, 200, Math.min(zStraal() - 1.5, 14));
+        }
+        zetDoel(sl, Z11BazenRegistry.HERDERSBEL.get(), 0, 0, Z11BazenPlekken.opVloer(sl, v));
     }
 
     @Override
@@ -284,7 +291,7 @@ public class UitgeholdeKudde extends Z11Baas {
                 if (d.isRemoved() || d.stand() != 0) {
                     return true;
                 }
-                d.zetPlek(van.lerp(naar, Math.min(1, t / 20.0)));
+                d.zetPlek(van.lerp(naar, Math.min(1, t / 40.0)));
                 return t >= duur;
             });
         }
@@ -300,7 +307,7 @@ public class UitgeholdeKudde extends Z11Baas {
         Vec3 r = naar.subtract(position()).multiply(1, 0, 1);
         r = r.lengthSqr() < 0.01 ? voor() : r.normalize();
         stormVan = position();
-        stormTot = Z11BazenPlekken.opVloer(sl, position().add(r.scale(zStraal() * 1.4)));
+        stormTot = Z11BazenPlekken.opVloer(sl, position().add(r.scale(Math.min(24, zStraal() * 1.4))));
         Vec3 c = zMidden();
         if (stormTot.distanceTo(c) > zStraal()) {
             stormTot = Z11BazenPlekken.opVloer(sl, c.add(stormTot.subtract(c).multiply(1, 0, 1).normalize().scale(zStraal() - 1)));
