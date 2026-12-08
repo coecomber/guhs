@@ -7,8 +7,9 @@ blocks; the ring is set again from the position).
     python tools/vadsrijk/zone11/tint11.py --tegels 95_-50 96_-50 [--droog]
     from tools: import tint11; tint11.tint(tegels=[(95, -50)], droog=False)
 
-What becomes what (only columns of zone 11: inside VastelandVorm's Keizer outline KX/KZ, and never a column the zone-10 slices built on,
-bescherm11's mask; tiles with entities are skipped and reported):
+What becomes what (only zone 11's OWN columns: the land plan's `mine` mask, plan11.laad() = tools/vadsrijk/_cache/z11_plan.npz, which
+already leaves out the mountain, the river bank, the sea and every column the zone-10 slices built on; no plan = nothing is written;
+tiles with entities are skipped and reported):
   grass_block                                    -> vr_zone11_gras
   dirt, coarse_dirt, rooted_dirt, farmland, mud, podzol (only where it is seen: a side touches air or a non-full block)
                                                  -> vr_zone11_aarde
@@ -25,12 +26,11 @@ bescherm11's mask; tiles with entities are skipped and reported):
                                                  -> vr_zone11_dak / vr_zone11_dak_plaat[kleur] (facing/half/shape or type kept)
   light_gray_concrete outside the bowl (r >= 121; the bowl's floor is light grey concrete too)
                                                  -> vr_zone11_leiding (the Vadsleidingen; the gray_concrete bands stay vanilla)
-The ring comes from vorm11's walls (read only): r > wall 1 -> 1, > wall 2 -> 2, > wall 3 -> 3, > 158 -> 4, else 5.
+The ring is the plan's ring = vorm11.ring_van (read only): walls 1-3 with their wobble, 5 = r <= 156 or the throne castle's box.
 """
 import argparse
 import gzip
 import os
-import re
 import sys
 
 import numpy as np
@@ -45,11 +45,8 @@ import tegellezer as TL  # noqa: E402
 import nbtsnel  # noqa: E402
 
 TEGELS = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "structure", "vadsrijk", "tegels")
-VORM = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "indeling", "VastelandVorm.java")
 TX0, TX1, TZ0, TZ1 = 85, 106, -63, -40
 C = (6380, -3640)
-R_MUUR = [620, 440, 290, 150]
-R_BURCHT = 158
 R_KOM = 121
 
 BLOEM = {"poppy": 0, "red_tulip": 0, "pink_tulip": 0, "orange_tulip": 0, "white_tulip": 0, "torchflower": 0,
@@ -67,62 +64,30 @@ VOL_NIET = ("air", "_stairs", "_slab", "_wall", "_fence", "glass", "pane", "bars
             "potatoes", "beetroots", "vr_zone11_bloem", "vr_zone11_gewas", "vr_zone11_blad", "button", "plate", "petals")
 
 
-# ------------------------------------------------------------------------------------------------ the ring (vorm11's formula, read only)
-def wiebel(th, n):
-    t = np.radians(th)
-    return (9 * np.sin(3 * t + n) + 6 * np.sin(5 * t + 2 * n) + 4 * np.sin(9 * t + .5 * n)) * (1.0 if n < 4 else 0.0)
-
-
-def ring(x, z):
-    """ring 1..5 of world columns x/z (arrays)."""
+# ------------------------------------------------------------------------------------------------ the land plan (read only)
+def plan():
+    """(ring per column 0..5, x0, z0) from the land slice's plan: 0 = not zone 11's own column. None when the plan cannot be loaded."""
     try:
-        import vorm11 as V   # the land slice's own formulas when present (read only)
-        r, th = V.polair(x, z)
-        mu = [V.muur_r(th, n) for n in (1, 2, 3)]
-    except Exception:   # (no scipy / vorm11: the same numbers here)
-        dx, dz = np.asarray(x, float) - C[0], np.asarray(z, float) - C[1]
-        r, th = np.hypot(dx, dz), np.degrees(np.arctan2(-dz, dx)) % 360
-        mu = [R_MUUR[n - 1] + wiebel(th, n) for n in (1, 2, 3)]
-    out = np.full(np.shape(r), 5, np.int8)
-    out[r > R_BURCHT] = 4
-    out[r > mu[2]] = 3
-    out[r > mu[1]] = 2
-    out[r > mu[0]] = 1
-    return out, r
-
-
-# ------------------------------------------------------------------------------------------------ which columns are zone 11
-def keizer_veelhoek():
-    try:
-        s = open(VORM, encoding="utf-8").read()
-        kx = [int(v) for v in re.search(r"int\[\] KX = \{([^}]*)\}", s).group(1).split(",")]
-        kz = [int(v) for v in re.search(r"int\[\] KZ = \{([^}]*)\}", s).group(1).split(",")]
-        return np.array(kx, float), np.array(kz, float)
-    except Exception:
+        import plan11 as PL
+        p = PL.laad()
+        return np.where(p["mine"], p["ring"], 0).astype(np.int8), int(p["x0"]), int(p["z0"])
+    except Exception as e:   # (no cache and no zone-10 plan to build it from)
+        print(f"tint11: no land plan ({e})")
         return None
 
 
-def binnen(px, pz, X, Z):
-    """even-odd point in polygon, vectorised over X/Z."""
-    inn = np.zeros(X.shape, bool)
-    n = len(px)
-    j = n - 1
-    for i in range(n):
-        xi, zi, xj, zj = px[i], pz[i], px[j], pz[j]
-        kruis = ((zi > Z) != (zj > Z)) & (X < (xj - xi) * (Z - zi) / np.where(zj - zi == 0, 1e-9, zj - zi) + xi)
-        inn ^= kruis
-        j = i
-    return inn
+def ring_op(pl, gx, gz):
+    """ring 0..5 of world columns gx/gz (arrays) from the plan; 0 outside it."""
+    ring, x0, z0 = pl
+    i, k = gx - x0, gz - z0
+    ok = (i >= 0) & (i < ring.shape[0]) & (k >= 0) & (k < ring.shape[1])
+    out = np.zeros(len(gx), np.int8)
+    out[ok] = ring[i[ok], k[ok]]
+    return out
 
 
-def bescherm():
-    """(mask, x0, z0) of the columns the zone-10 slices built on (bescherm11.py's cache), or None."""
-    try:
-        import bescherm11 as BS
-        import basis10 as BA
-        return BS.laad(), BA.X0, BA.Z0
-    except Exception:
-        return None
+def r_van(gx, gz):
+    return np.hypot(gx + .5 - C[0], gz + .5 - C[1])
 
 
 # ------------------------------------------------------------------------------------------------ state mapping
@@ -194,7 +159,7 @@ def _nbt(pad):
 
 
 # ------------------------------------------------------------------------------------------------ the pass
-def tint_tegel(tx, tz, poly, best, droog=False, log=print):
+def tint_tegel(tx, tz, pl, droog=False, log=print):
     pad = os.path.join(TEGELS, f"t_{tx}_{tz}.nbt")
     if not os.path.exists(pad):
         return 0
@@ -206,21 +171,9 @@ def tint_tegel(tx, tz, poly, best, droog=False, log=print):
         log(f"  t_{tx}_{tz}: has entities, skipped (nbtsnel would drop them)")
         return 0
     gx, gz = xs + tx * 64, zs + tz * 64
-    # zone-11 columns only
-    kol = np.ones(len(xs), bool)
-    if poly is not None:
-        lx = np.arange(64) + tx * 64
-        lz = np.arange(64) + tz * 64
-        X, Z = np.meshgrid(lx, lz, indexing="ij")
-        m = binnen(poly[0], poly[1], X + .5, Z + .5)
-        kol &= m[xs, zs]
-    if best is not None:
-        mask, bx0, bz0 = best
-        i, k = gx - bx0, gz - bz0
-        ok = (i >= 0) & (i < mask.shape[0]) & (k >= 0) & (k < mask.shape[1])
-        geraakt = np.zeros(len(xs), bool)
-        geraakt[ok] = mask[i[ok], k[ok]]
-        kol &= ~geraakt
+    # zone 11's own columns only, with the plan's ring
+    rg = ring_op(pl, gx, gz)
+    kol = rg > 0
     # what is seen (for dirt): a side touching air / a non-full block
     vol = np.zeros((64, 320, 64), bool)
     nietvol = np.array([any(w in s for w in VOL_NIET) for s in palette], bool)
@@ -228,7 +181,7 @@ def tint_tegel(tx, tz, poly, best, droog=False, log=print):
     vol[xs[ok], ys[ok], zs[ok]] = ~nietvol[st[ok]]
     pv = np.pad(vol, 1, constant_values=True)
     gezien = ~(pv[:-2, 1:-1, 1:-1] & pv[2:, 1:-1, 1:-1] & pv[1:-1, :-2, 1:-1] & pv[1:-1, 2:, 1:-1] & pv[1:-1, 1:-1, :-2] & pv[1:-1, 1:-1, 2:])
-    rg, r = ring(gx.astype(float) + .5, gz.astype(float) + .5)
+    r = r_van(gx, gz)
     nieuw_pal = list(palette)
     pidx = {s: i for i, s in enumerate(nieuw_pal)}
     nst = st.copy()
@@ -276,16 +229,16 @@ def tint_tegel(tx, tz, poly, best, droog=False, log=print):
 
 
 def tint(tegels=None, droog=False, log=print):
-    """Converts the given tiles [(tx, tz)] (None = every zone-11 tile). Returns the number of blocks changed."""
-    poly = keizer_veelhoek()
-    if poly is None:
-        log("tint11: no KX/KZ in VastelandVorm: every column of the tiles counts as zone 11")
-    best = bescherm()
+    """Converts the given tiles [(tx, tz)] (None = every zone-11 tile). Returns the number of blocks changed (-1: no land plan)."""
+    pl = plan()
+    if pl is None:
+        log("tint11: without the land plan (tools/vadsrijk/zone11/plan11.py) nothing is tinted")
+        return -1
     if tegels is None:
         tegels = [(tx, tz) for tx in range(TX0, TX1 + 1) for tz in range(TZ0, TZ1 + 1)]
     som = 0
     for tx, tz in tegels:
-        som += tint_tegel(tx, tz, poly, best, droog, log)
+        som += tint_tegel(tx, tz, pl, droog, log)
     log(f"tint11: {som} blocks in {len(tegels)} tiles{' (dry run)' if droog else ''}")
     return som
 
