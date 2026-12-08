@@ -8,9 +8,11 @@
   gold crown, toeters), De Omroeptoren (100 high, square half-step spiral, landings at 142/162/182/202, Halloumi's button room at 202,
   platform 222 with the big iron toeter), the red bakery over De Kleurkelder (hall 13 high, walls of glowing jars `vr_zone11_potjes`,
   campfire, bed, counter, return portal), the yellow school, Mrs Pommel's blue house, three poster squares (flat r 14 + half-step cone),
-  Krabbel's roof route (3 flat roofs, plank bridges, a stair), the draisine stop by De Kleurkelder, De Lange-Vingerpoort's decor
-  (vatting_3, poortdeur_3, two torenbanen, III in stone, name signs), 130 posters / 70 lampjes / 53 toeters near the routes, hidden
-  street light (level >= 7), 114 anchors in `plekken/land3.json`, own block + TF module, gametests `Z11Land3GameTests` (6).
+  Krabbel's roof route (3 flat roofs, plank bridges, a stair), the draisine stop by De Kleurkelder (land3.json "leidingen"), 130 posters /
+  70 lampjes / 53 toeters near the routes, hidden street light (level >= 7), 115 anchors in `plekken/land3.json`, own block + TF module,
+  gametests `Z11Land3GameTests` (6). De Lange-Vingerpoort's gatehouse and decor are land4's (not in our mask).
+- **Merged:** 126-z11 = 1fb73bfab (land1, land2, land4) with a cell merge (`land3_celmerge.py`: ring-III columns ours, the rest theirs; then
+  every non-ring-III column of our tiles as 126-z11 has it).
 - **Bezig:** niets.
 - **Volgende:** only on request (the user looks in the test client; see "Kijken").
 - **Rebuild:** `python tools/vadsrijk/zone11/land3.py` (~2.5 min; needs `tools/vadsrijk/_cache/z11_plan.npz` + `z10_plan.npz` + `z10_basis.npz`
@@ -23,7 +25,8 @@
 | file | what |
 |---|---|
 | `tools/vadsrijk/zone11/land3.py` | the build in order: places -> houses -> decor + light -> anchors -> write -> verbind, vrijpad -> portal (terugportalen) -> tint11 -> herstel -> check |
-| `land3_basis.py` | window (tiles 92..105 x -63..-51, y 60..251), owned mask M (ring III of the plan, minus land2's wall-2 gatehouse within 40 of gate 2, plus wall 3 + passage within 40 of gate 3), ground made solid below the plan's floor, hollow + write only M columns (touched = new, untouched = the land's column), `herstel` (puts every non-M column of our tiles back: verbind re-connects the land's iron-bar collars in walls 2/3) |
+| `land3_basis.py` | window (tiles 92..105 x -63..-51, y 60..251: the CURRENT tiles, ring III's own columns from the land at BASIS), owned mask M (ring III of the plan, minus Muur 2 within 40 of gate 2 (land2) and minus Muur 3 within 40 of gate 3 and De Lange-Vingerpoort's gatehouse frame a -15..14, |b| <= 25 (land4)), ground made solid below the plan's floor, hollow + write only M columns (touched = new, untouched = the land's column), `snapshot` + `herstel` (after verbind/tint every non-M column of our tiles back as it was before the run) |
+| `land3_celmerge.py` | after `git merge 126-z11`: conflicting tiles merged per column (ring III ours, the rest theirs) |
 | `land3_stad.py` | plots (connected plot cells), splitting into row houses (8-12 along the arc, sometimes a 2-wide alley), the house: stone ground floor, coloured concrete upper floors, band + cornice, black-pane windows with grey concrete behind, iron doors, two-tier mansard roofs of roof stairs/slabs, chimneys; flat walkable roofs for the roof route |
 | `land3_plekken.py` | gate 3, Loket, Stempelpaleis, Wachtrijplein, Omroeptoren (+ `spiraal`), bakery + Kleurkelder, school/Pommel, poster squares (`zoek_plein`, `regrade`), draisine stop, roof route, land3.json |
 | `land3_licht.py` | decor near the routes (budget 130 posters, 70 lampjes, 45 kerb toeters + 8 plaza toeters), hidden light blocks on every street/square cell darker than 7 (flood fill) |
@@ -62,24 +65,22 @@ Spiek: `/guhs vadsrijk zone11 plek zone11_kleurkelder` (etc.), `/guhs vadsrijk z
   steps round it (never steeper than half a block per block), so every street that meets it is a ramp.
 - Krabbel's roof route: 3 plots on the plaza's terrace east of it (2 storeys, flat roofs at 121), spruce bridges over the radial streets.
 - Ambacht: BOUWPLAN11 3.3 has no gathering spot in ring III (the city is no field); none built.
-- Gate 3: kleur's decor is axis-aligned (FACING); the door leaves (poortdeur_3) face west while the gate looks 204 degrees (24 off).
 - Return portal: placed by land3 (the search of terugportalen.py needs a street square); its line in terugportalen.txt + patch json.
 
 ## 4. Checks and tests (logs in guhs_vw_tools/z11land3/)
-- `land3_check.py` (after the build): reach 114/114 anchors without jumping from the Plein van de Wachtrij; light >= 7 on 88193/88298 street
-  stand cells (the rest: inside the archive between the cabinets); diff vs the land: only ring III's mask.
+- `land3_check.py` (after the build, log maak12.log): reach 114/114 anchors without jumping from the Plein van de Wachtrij (+ the portal POI);
+  light >= 7 on 89426/89504 street stand cells (the 78 others: inside the archive between the cabinets); diff vs 126-z11 (1fb73bfab):
+  105341 columns changed, 0 outside ring III's mask.
 - gametests: see the last line of HERVATTEN once run.
 
 ## 5. Kijken in de testclient
 - De Kleurkelder: the jars (colours per jar, the glow), the portal, the stair from the bakery (does it read as a secret hatch?).
 - The city from the Omroeptoren top (FPS with F3), and at eye level in the streets round the plaza (posters, toeters, lampjes, light at night).
-- Gate 3: the ring setting decor in the panel groove, the door leaves (24 degrees off), the numeral III.
 - Het Stempelpaleis: the stamp hall with De Stempelkolos (does the boss fit under the iron cross?), the archive's ladders, the roof lookout.
 
 ## 6. Verzoeken
 | aan | wat | waarom | stand |
 |---|---|---|---|
-| kleur | `poortdeur_n` / `vatting_n` with a yaw from the ring geometry (gate angle) instead of the 4-way FACING | gate 3 looks 204 degrees: the leaves are 24 off | open |
 | rijden | the stop by De Kleurkelder (a platform on the oostkust pipe's deck + a 3-wide stone brick stair down to the street, on the side away from the bakery): `land3.json` "leidingen" -> "oostkust" -> "hellingen" `[["helling_kleurkelder", x, y, z]]` (same key structure as land.json; spoor/stops/trappen empty: the track itself is land's) and the anchor `zone11_draisine_kleurkelder` (stand cell on the platform, for the free draisine). Please read `land3.json` "leidingen" too (merge with land.json's per pipe) | land.json is land's file | open |
 | land (bereik11) | `bereik11.doelen()` takes every land3 plot centre (`percelen.land3`): those now lie inside houses; read `plekken/land3.json` for ring III instead | the land's check would report them | open |
 | integrator | `terugportalen.py` STEDEN/GEBIED + `WereldPatch.PORTALEN`: `zone11_kleurkelder` (in branch, `z11-land3 VERZOEK`) | De Kleurkelder's return portal | in branch |
