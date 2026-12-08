@@ -27,12 +27,27 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken;
 public final class Z11Npcs {
     /** Ids of Z11Ids.NPCS that other slices stand in the world (no spot of ours). */
     public static final Set<String> ANDERS = Set.of("zone11_keizer", "zone11_katje", "zone11_pompknecht", "zone11_grijper", "zone11_camembert", "zone11_pecorino");
+    /** The raid's heralds (Z11RaidHeraut places them, rol zone11raid_heraut): ours only while the raid slice is not in the tree. */
+    public static final Set<String> RAID = Set.of("zone11_fluister", "zone11_hendel", "zone11_drukduim");
     private static boolean klaar;
+
+    /** Is the raid slice (its heralds) in this tree? */
+    public static boolean raidSlice() {
+        try {
+            Class.forName("nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11RaidHeraut");
+            return true;
+        } catch (ClassNotFoundException | LinkageError ex) {
+            return false;
+        }
+    }
 
     private Z11Npcs() {
     }
 
     private static void npc(String id, float yaw, GuhVariant v, Gedrag g, @Nullable String rol, float maat, GuhClothes... kleren) {
+        if (RAID.contains(id) && raidSlice()) {
+            return;   // (the raid places Fluister, Hendel and Drukduim; hq16's talk steps work by id)
+        }
         BlockPos plek = Z11VerhaalPlekken.NPC.get(id);
         if (plek == null) {
             com.mojang.logging.LogUtils.getLogger().warn("zone11 verhaal: no spot (anchor missing) for npc {}", id);

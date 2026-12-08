@@ -69,6 +69,9 @@ public final class Z11Zicht {
 
     /** Is this person there for this player at all (the moment rules; the two sets are only a look: either figure answers)? */
     public static boolean aanwezig(ServerPlayer p, String defId) {
+        if (Z11Npcs.RAID.contains(defId) && Z11Npcs.raidSlice()) {
+            return true;   // (the raid's own figure: its own rules)
+        }
         Predicate<ServerPlayer> r = REGELS.get(persoon(defId));
         return r == null || r.test(p);
     }

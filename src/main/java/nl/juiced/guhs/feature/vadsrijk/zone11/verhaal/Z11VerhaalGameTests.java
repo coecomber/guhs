@@ -116,7 +116,7 @@ public class Z11VerhaalGameTests {
             }
             eis(fout, "NPC " + id + ": name + where + lines", t.has(d.naamKey()) && t.has("vadsrijk.npc.plek.npc." + id) && t.has("vadsrijk.npc.praat." + id + ".3"));
             eis(fout, "NPC " + id + " stands in the Keizerrijk: " + d.plek(), hier(d.plek()));
-            eis(fout, "NPC " + id + " is a zone-11 guh", Npcs.type(id) == Z11VerhaalRegistry.GUH.get());
+            eis(fout, "NPC " + id + " is a zone-11 guh", Npcs.type(id) == Z11VerhaalRegistry.GUH.get() || Z11Npcs.RAID.contains(id) && Z11Npcs.raidSlice());
         }
         for (Quest q : z11) {
             if (q == null) {
