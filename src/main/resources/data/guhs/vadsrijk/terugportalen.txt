@@ -10,6 +10,16 @@ terugportaal hoogvads 2713 219 -518 z terugportaal_hoogvads 2715 219 -518 5
 terugportaal luchthaven 2620 217 -455 x terugportaal_luchthaven 2620 217 -453 5
 terugportaal z9_boekenlegger 5976 69 -980 z terugportaal_boekenlegger 5978 69 -980 9
 terugportaal zone10_onderdak 5217 76 -2362 x terugportaal_onderdak 5217 76 -2360 10
+terugportaal zone11_kaarskelder 5762 89 -2722 x zone11_terugportaal_kaarskelder 5762 89 -2720 11
+terugportaal zone11_lekke_buis 5870 100 -3580 x zone11_terugportaal_lekke_buis 5870 100 -3578 11
+terugportaal zone11_laatste_tree 6229 142 -3765 z zone11_terugportaal_laatste_tree 6231 142 -3765 11
+terugportaal zone11_zuchtdorp 5925 89 -3000 x zone11_terugportaal_zuchtdorp 5925 89 -3002 11
+terugportaal zone11_grauwbroek 6050 89 -2770 x zone11_terugportaal_grauwbroek 6050 89 -2768 11
+terugportaal zone11_stilleveen 6320 91 -2850 x zone11_terugportaal_stilleveen 6320 91 -2848 11
+terugportaal zone11_mageroord 6600 90 -2910 x zone11_terugportaal_mageroord 6600 90 -2908 11
+terugportaal zone11_holle_hoeve 5795 94 -3290 x zone11_terugportaal_holle_hoeve 5795 94 -3292 11
+terugportaal zone11_kruimelkuil 6230 85 -2630 x zone11_terugportaal_kruimelkuil 6230 85 -2628 11
+terugportaal zone11_wachtrijplein 6380 113 -3275 x zone11_terugportaal_wachtrijplein 6380 113 -3273 11
 terugportaal rozenkloof 3392 69 -720 x terugportaal_rozenkloof 3392 69 -718 6
 terugportaal saffraanpoort 3746 71 -873 x terugportaal_saffraanpoort 3746 71 -871 6
 terugportaal vadswatt 3830 64 -1858 x terugportaal_vadswatt 3830 64 -1860 7
