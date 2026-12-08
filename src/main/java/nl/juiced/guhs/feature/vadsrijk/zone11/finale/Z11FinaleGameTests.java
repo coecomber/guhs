@@ -31,7 +31,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 
 /**
  * Zone 11 finale: the rules of the solo finale, the scenes and Vahoegje's end form. Run: {@code runGameTestServer -Pgt=Z11FinaleGameTests,Z11Contract}.
- * The copy's middle is put next to the test ({@link Z11Finale#testAnker}); its blocks are not built in a test (the shape is checked by numbers).
+ * Each test's copy has its own test slot next to the test ({@link Z11Finale#testPlek}); its blocks are not built in a test (the shape is checked by numbers).
  */
 public class Z11FinaleGameTests {
     private static final String BATCH = "zone11finale";
@@ -62,9 +62,9 @@ public class Z11FinaleGameTests {
     }
 
     /** The copy next to the test: the middle 80 blocks east of the structure (cleaned up with {@link #weg}). */
-    private static BlockPos hier(GameTestHelper helper) {
+    private static BlockPos hier(GameTestHelper helper, ServerPlayer p) {
         BlockPos a = helper.absolutePos(new BlockPos(1, 2, 1)).offset(90, 0, 0);
-        Z11Finale.testAnker = a;
+        Z11Finale.testPlek(p, a);
         laad(helper.getLevel(), a, 80, true);
         return a;
     }
@@ -76,18 +76,19 @@ public class Z11FinaleGameTests {
             Z11Finale.stop(sl, s);
         }
         Z11FinaleScenes.ruimOp(sl, p.getUUID());
-        if (Z11Finale.testAnker != null) {
-            laad(sl, Z11Finale.testAnker, 80, false);
+        Integer slot = Z11Finale.TEST_SLOT.get(p.getUUID());
+        if (slot != null) {
+            laad(sl, Z11Finale.TEST_ANKER.get(slot), 80, false);
         }
-        Z11Finale.testAnker = null;
+        Z11Finale.testWeg(p);
     }
 
     /** In the copy and down at the bottom, the arrival scene skipped: the fight runs. */
     private static Z11FinaleKeizer inGevecht(GameTestHelper helper, ServerPlayer p, BlockPos a) {
         helper.assertTrue(Z11Finale.start(p, false), "the finale starts");
         Z11Finale.Sessie s = Z11Finale.sessie(p);
-        helper.assertTrue(s != null && s.slot == 0 && s.stand == Z11Finale.Stand.AANKOMST, "a slot, arriving on the balcony");
-        Vec3 bodem = Z11FinaleKom.lokaal(0, 0, 0, -20);
+        helper.assertTrue(s != null && s.slot >= 100 && s.stand == Z11Finale.Stand.AANKOMST, "a slot, arriving on the balcony");
+        Vec3 bodem = Z11FinaleKom.lokaal(s.slot, 0, 0, -20);
         vloer(helper.getLevel(), bodem, 3);
         p.snapTo(bodem.x, bodem.y, bodem.z);
         Z11Finale.aankomst(p, s);
@@ -181,9 +182,10 @@ public class Z11FinaleGameTests {
     @GuhTest(template = "empty", batch = BATCH + "_gevecht", timeoutTicks = 400)
     public static void greepOogMaag(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
-        BlockPos a = hier(helper);
+        ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
+        BlockPos a = hier(helper, p);
         helper.runAfterDelay(10, () -> {
-            ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(a));
+            p.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
             Z11FinaleKeizer k = inGevecht(helper, p, a);
             helper.assertTrue(k.faseNu() == 1 && k.mobLevel() >= 90, "fase 1, his level from the player (no level penalty)");
             k.krijgSchade(k.maxVads() * 3, p);
@@ -242,9 +244,10 @@ public class Z11FinaleGameTests {
     @GuhTest(template = "empty", batch = BATCH + "_plat", timeoutTicks = 200)
     public static void platEnSteuntje(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
-        BlockPos a = hier(helper);
+        ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
+        BlockPos a = hier(helper, p);
         helper.runAfterDelay(10, () -> {
-            ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(a));
+            p.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
             Z11FinaleKeizer k = inGevecht(helper, p, a);
             k.naarFase(sl, 2);
             k.treffers = 2;
@@ -256,7 +259,7 @@ public class Z11FinaleGameTests {
             }
             helper.assertTrue(Z11FinaleData.steuntje(p, 2) && !Z11FinaleData.steuntje(p, 1), "three in one phase: Vahoegje helps (only in that phase)");
             helper.assertTrue(k.tg(40) == 60, "steuntje: telegraphs 50 % longer");
-            helper.assertTrue(Z11Finale.checkpoint(p) != null && Z11FinaleKom.inArena(0, Z11Finale.checkpoint(p).getX(), Z11Finale.checkpoint(p).getZ()),
+            helper.assertTrue(Z11Finale.checkpoint(p) != null && Z11FinaleKom.inArena(Z11Finale.sessie(p).slot, Z11Finale.checkpoint(p).getX(), Z11Finale.checkpoint(p).getZ()),
                     "you wake on the rim of the floor");
             Z11FinaleData.wissel(p, "steuntje");
             helper.assertTrue(!Z11FinaleData.steuntje(p, 2) && k.tg(40) == 40, "steuntje can be switched off");
@@ -271,7 +274,8 @@ public class Z11FinaleGameTests {
     @GuhTest(template = "empty", batch = BATCH + "_gave", timeoutTicks = 200)
     public static void gaveEnScenes(GameTestHelper helper) {
         ServerLevel sl = helper.getLevel();
-        BlockPos a = hier(helper);
+        ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
+        BlockPos a = hier(helper, p);
         List<String> melds = new ArrayList<>(), verslagen = new ArrayList<>(), gebieden = new ArrayList<>();
         NpcApi.MeldHaak m = (q, soort, waarde) -> melds.add(soort + ":" + waarde);
         java.util.function.Consumer<Haken.Verslagen> v = x -> verslagen.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(x.mob().getType()).getPath());
@@ -281,7 +285,7 @@ public class Z11FinaleGameTests {
         Haken.GEBIED_BETREDEN.add(g);
         helper.runAfterDelay(10, () -> {
             try {
-                ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(a));
+                p.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
                 Z11FinaleKeizer k = inGevecht(helper, p, a);
                 helper.assertTrue(gebieden.contains(Z11Ids.SCHAAL), "down at the bottom = area zone11_schaal (hq17 goal 1)");
                 k.naarFase(sl, 4);

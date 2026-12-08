@@ -82,9 +82,31 @@ public final class Z11Finale {
     }
 
     static final Map<UUID, Sessie> SESSIES = new HashMap<>();
-    /** Gametests: the copy's middle at this spot (nothing is built, the slot is 0). */
-    @Nullable
-    public static BlockPos testAnker;
+    /** Gametests: a test slot (100+) has its middle at a spot next to the test (nothing is built); the test's player gets that slot. */
+    public static final Map<Integer, BlockPos> TEST_ANKER = new java.util.concurrent.ConcurrentHashMap<>();
+    static final Map<UUID, Integer> TEST_SLOT = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Gametests: this player's finale will be at spot a (a slot of its own). */
+    public static int testPlek(ServerPlayer p, BlockPos a) {
+        int slot = 100;
+        while (TEST_ANKER.containsKey(slot)) {
+            slot++;
+        }
+        TEST_ANKER.put(slot, a);
+        TEST_SLOT.put(p.getUUID(), slot);
+        return slot;
+    }
+
+    public static void testWeg(ServerPlayer p) {
+        Integer slot = TEST_SLOT.remove(p.getUUID());
+        if (slot != null) {
+            TEST_ANKER.remove(slot);
+        }
+    }
+
+    static boolean test(int slot) {
+        return TEST_ANKER.containsKey(slot);
+    }
     /** Gametests: how many finales were started / finished since the start. */
     public static int gestart, afgerond;
 
@@ -148,7 +170,7 @@ public final class Z11Finale {
             p.sendSystemMessage(Component.translatable(T + "opnieuw.nog_niet").withStyle(ChatFormatting.GRAY));
             return false;
         }
-        int slot = vrijSlot();
+        int slot = vrijSlot(p);
         if (slot < 0) {
             p.sendSystemMessage(Component.translatable(T + "vol").withStyle(ChatFormatting.GRAY));
             return false;
@@ -158,7 +180,7 @@ public final class Z11Finale {
         SESSIES.put(p.getUUID(), s);
         gestart++;
         MinecraftServer server = p.level().getServer();
-        if (testAnker != null || Z11FinaleOpslag.get(server).staat(slot)) {
+        if (test(slot) || Z11FinaleOpslag.get(server).staat(slot)) {
             binnen(p, s);
         } else {
             s.bouwer = new Z11FinaleKom.Bouwer(slot);
@@ -167,9 +189,10 @@ public final class Z11Finale {
         return true;
     }
 
-    static int vrijSlot() {
-        if (testAnker != null) {
-            return SESSIES.values().stream().anyMatch(s -> s.slot == 0) ? -1 : 0;
+    static int vrijSlot(ServerPlayer p) {
+        Integer t = TEST_SLOT.get(p.getUUID());
+        if (t != null) {
+            return SESSIES.values().stream().anyMatch(s -> s.slot == t) ? -1 : t;
         }
         for (int i = 0; i < Z11FinalePlekken.SLOTS; i++) {
             final int n = i;
@@ -259,7 +282,7 @@ public final class Z11Finale {
                 default -> {
                 }
             }
-            if (s.stand != Stand.BOUW && !Z11FinalePlekken.in(p.getX(), p.getY(), p.getZ()) && testAnker == null && nu - s.sinds > 100) {
+            if (s.stand != Stand.BOUW && !Z11FinalePlekken.in(p.getX(), p.getY(), p.getZ()) && !test(s.slot) && nu - s.sinds > 100) {
                 stop(sl, s);   // (gone by another way: a portal, a dev teleport)
                 continue;
             }
@@ -385,12 +408,12 @@ public final class Z11Finale {
         ServerLevel sl = rijk(p);
         if (sl != null) {
             MinecraftServer server = sl.getServer();
-            if (testAnker == null) {
+            if (!test(s.slot)) {
                 Z11FinaleOpslag d = Z11FinaleOpslag.get(server);
                 d.zet(() -> d.klaar++);
             }
+            BlockPos terug = test(s.slot) ? Z11FinaleKom.midden(s.slot) : terug(true);
             stop(sl, s);
-            BlockPos terug = terug(true);
             naar(p, sl, Vec3.atBottomCenterOf(terug), 0);
         }
     }
@@ -523,7 +546,7 @@ public final class Z11Finale {
 
     @Nullable
     static ServerLevel rijk(ServerPlayer p) {
-        if (testAnker != null && p.level() instanceof ServerLevel sl) {
+        if (TEST_SLOT.containsKey(p.getUUID()) && p.level() instanceof ServerLevel sl) {
             return sl;
         }
         return Vadsrijk.level(p.level().getServer());
@@ -541,7 +564,7 @@ public final class Z11Finale {
 
     /** Standing at the troondeur with hq17 open: down you go (once per 10 s per player). */
     static void deur(ServerPlayer p) {
-        if (in(p) || RijkScenes.bezig(p) || testAnker != null) {
+        if (in(p) || RijkScenes.bezig(p) || TEST_SLOT.containsKey(p.getUUID())) {
             return;
         }
         BlockPos b = Z11WereldPlekken.plek("zone11_finale_ingang");

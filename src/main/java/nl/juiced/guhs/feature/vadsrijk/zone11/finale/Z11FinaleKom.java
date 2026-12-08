@@ -35,8 +35,8 @@ public final class Z11FinaleKom {
     public static final int TOREN_Z = -88;
     public static final double PILAAR_R = 5.5, TREDE_BINNEN = 6, TREDE_BUITEN = 9.5, LEUNING = 10.5, BALKON_R = 13;
     public static final int TOP = 100, ONDER = 11;
-    /** The spiral drops this many blocks per radian: at the inner edge (radius 6) exactly half a block per block walked. */
-    public static final double DAAL = 3.0;
+    /** The spiral drops this many blocks per radian: at the inner edge (radius 6) 0,45 per block walked, so with half steps never more than 0,5. */
+    public static final double DAAL = 2.7;
     static final double EIND = Math.PI / 2 + 10 * Math.PI, BEGIN = EIND - (TOP - ONDER) / DAAL;
     /** The ramp from the tower's foot onto the floor: z from {@link #HELLING_Z0} to {@link #HELLING_Z1}, half a block down per block. */
     public static final int HELLING_Z0 = -80, HELLING_Z1 = HELLING_Z0 + 2 * ONDER, HELLING_HALF = 2;
@@ -52,8 +52,12 @@ public final class Z11FinaleKom {
     // ---- places (world) -------------------------------------------------------------------------------------------------------------
 
     public static BlockPos midden(int slot) {
-        int[] m = Z11Finale.testAnker != null ? new int[] {Z11Finale.testAnker.getX(), Z11Finale.testAnker.getZ()} : Z11FinalePlekken.slot(slot);
-        return new BlockPos(m[0], Z11Finale.testAnker != null ? Z11Finale.testAnker.getY() : B, m[1]);
+        BlockPos t = Z11Finale.TEST_ANKER.get(slot);
+        if (t != null) {
+            return t;
+        }
+        int[] m = Z11FinalePlekken.slot(slot);
+        return new BlockPos(m[0], B, m[1]);
     }
 
     static Vec3 lokaal(int slot, double x, double y, double z) {
