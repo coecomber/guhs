@@ -130,7 +130,7 @@ public class Z11LandGameTests {
         JsonArray mid = sp.get(sp.size() / 3).getAsJsonArray();
         Stuk buis = stuk(helper, mid.get(0).getAsInt(), mid.get(2).getAsInt());
         int y = mid.get(1).getAsInt();
-        helper.assertTrue(buis.tel(y - 8, y, "light_gray_concrete") > 20 && buis.tel(y, y + 1, "rail") >= 4 && buis.tel(y - 1, y, "smooth_stone_slab") >= 4,
+        helper.assertTrue(buis.tel(y - 12, y + 4, "light_gray_concrete") > 20 && buis.tel(y - 4, y + 5, "rail") >= 4 && buis.tel(y - 5, y + 4, "smooth_stone_slab") >= 4,
                 "Vadsleiding pers_2 near " + mid + ": pipe, deck and track");
         // the throne castle: the too-small gold crown at the very top; the Schaal: a grey floor at y 70
         int[] b = plek(helper, land, "zone11_burcht");

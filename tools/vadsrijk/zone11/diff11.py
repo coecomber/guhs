@@ -1,5 +1,5 @@
 """Zone 11 land: proof that only zone-11 columns changed. Compares every tile that differs from the base commit (3886d0b47 = zone 10
-finished) column by column: a changed column must be `mine` (plan11) or a sea column where a wall runs into the water.
+finished) column by column: a changed column must be `mine` (plan11), a sea column where a wall runs into the water, or a column of De Grenspoort's door slab (grenspoort11.py).
 
 python tools/vadsrijk/zone11/diff11.py [--basis 3886d0b47]   (exit code 1 on a violation)
 """
@@ -43,6 +43,9 @@ def main():
     zee = PL10.laad()["zee"]
     toegestaan = mine | (zee & (edt(~mine) <= 24))
     X0, Z0 = int(p["x0"]), int(p["z0"])
+    import grenspoort11 as GP          # the contract asked for the great doors' slab of De Grenspoort (zone 10) to be air
+    for (x, z) in GP.kolommen():
+        toegestaan[x - X0, z - Z0] = True
     namen = subprocess.run(["git", "diff", "--name-only", a.basis, "--", REL], cwd=ROOT, capture_output=True, text=True).stdout.split()
     namen += subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", REL], cwd=ROOT, capture_output=True, text=True).stdout.split()
     pal = {"minecraft:air": 0}
