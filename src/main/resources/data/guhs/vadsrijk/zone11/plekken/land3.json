@@ -660,6 +660,21 @@
    "straal": 16
   }
  ],
+ "leidingen": {
+  "oostkust": {
+   "spoor": [],
+   "stops": [],
+   "trappen": [],
+   "hellingen": [
+    [
+     "helling_kleurkelder",
+     6629,
+     132,
+     -3408
+    ]
+   ]
+  }
+ },
  "land3": {
   "decor": {
    "vatting_3": 1,

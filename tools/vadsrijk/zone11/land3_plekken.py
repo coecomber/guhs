@@ -1127,8 +1127,7 @@ def dakroute_af(B, HZ):
 def bouw(B, HZ):
     perc, _ = ST.percelen(B)
     TROEP["perc"] = perc
-    poort3(B)
-    loket(B)
+    loket(B)                               # (De Lange-Vingerpoort's gatehouse and decor: land4)
     paleis(B)
     wachtrij(B)
     omroep(B)

@@ -164,15 +164,17 @@ class Bouw:
     # ---- masks
     def eigen(self):
         """bool [NX, NZ]: the columns land3 writes: ring III of the plan, without the wall-2 structure within 40 of gate 2 (land2's
-        gate), plus the wall-3 structure and passage within 40 of gate 3 (De Lange-Vingerpoort is land3's, both halves)."""
+        gate) and without De Lange-Vingerpoort's gatehouse and Muur 3 within 40 of it (land4's)."""
         m = self.mine & (self.ring == RING)
         (g2x, g2z), _ = V.poort(2)
         (g3x, g3z), _ = V.poort(3)
         muur2 = V.muur_voet(self.X, self.Z, extra=1) & (np.abs(self.r - V.muur_r(self.th, 2)) < 30)
         m &= ~(muur2 & (np.hypot(self.X - g2x, self.Z - g2z) < 40))
         muur3 = V.muur_voet(self.X, self.Z, extra=1) & (np.abs(self.r - V.muur_r(self.th, 3)) < 30)
-        gang3, _ = PL.poort_gang(3, self.X, self.Z)
-        m |= self.mine & (muur3 | gang3) & (np.hypot(self.X - g3x, self.Z - g3z) < 40)
+        m &= ~(muur3 & (np.hypot(self.X - g3x, self.Z - g3z) < 40))
+        # De Lange-Vingerpoort's gatehouse is land4's (both halves of Muur 3 between its towers, its decor): frame a -14..13, |b| <= 24
+        a, b = PL.lokaal(self.X, self.Z, g3x, g3z, V.RINGEN[2][2])
+        m &= ~((a >= -15) & (a <= 14) & (np.abs(b) <= 25))
         return m
 
     def ij(self, x, z):
@@ -197,19 +199,29 @@ class Bouw:
 
     # ---- read the land
     def laad(self):
+        """the window: the CURRENT tiles (the neighbours' work round ring III), with ring III's own columns (M) from the land's
+        tiles at BASIS (so a rerun always starts from the bare ground of ring III)."""
         import verbind as VB
         W = self.W
-        TG = VB._Tegels(CACHE)
-        for t in alle_tegels():
-            p = tegel_pad(t, CACHE)
-            if not os.path.exists(p):
-                continue
-            pal, (xs, ys, zs, st) = TL.lees(p)
-            lut = np.array([W.id(s) for s in pal], np.uint16)
-            ok = (ys >= Y0) & (ys < Y1)
-            W.v[xs[ok] + t[0] * T - X0, ys[ok] - Y0, zs[ok] + t[1] * T - Z0] = lut[st[ok]]
-            for k, raw in TG.nbt(t).items():
-                self.be_land[(k[0] + t[0] * T, k[1], k[2] + t[1] * T)] = raw
+        for map_ in (TEGELS, CACHE):
+            TG = VB._Tegels(map_)
+            for t in alle_tegels():
+                p = tegel_pad(t, map_)
+                if not os.path.exists(p):
+                    continue
+                pal, (xs, ys, zs, st) = TL.lees(p)
+                lut = np.array([W.id(s) for s in pal], np.uint16)
+                ok = (ys >= Y0) & (ys < Y1)
+                gx, gz = xs + t[0] * T - X0, zs + t[1] * T - Z0
+                if map_ == CACHE:
+                    i0, k0 = t[0] * T - X0, t[1] * T - Z0
+                    mt = self.M[i0:i0 + T, k0:k0 + T]
+                    W.v[i0:i0 + T, :, k0:k0 + T][np.broadcast_to(mt[:, None, :], (T, W.s[1], T))] = 0
+                    ok &= mt[xs, zs]
+                W.v[gx[ok], ys[ok] - Y0, gz[ok]] = lut[st[ok]]
+                if map_ == CACHE:
+                    for k, raw in TG.nbt(t).items():
+                        self.be_land[(k[0] + t[0] * T, k[1], k[2] + t[1] * T)] = raw
         self.basis_v = None
         log("land read", W.s, len(W.pal), "states")
 
