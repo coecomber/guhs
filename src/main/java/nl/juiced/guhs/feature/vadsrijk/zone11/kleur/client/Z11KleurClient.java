@@ -82,6 +82,7 @@ public final class Z11KleurClient {
             Z11DecorClient.tick();
         });
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> Z11GolfClient.frame());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderLevelStageEvent.AfterTranslucentBlocks e) -> Z11Ankers.teken(e));
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, (ViewportEvent.RenderFog e) -> Z11Sfeer.mist(e));
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, (ViewportEvent.ComputeFogColor e) -> Z11Sfeer.kleur(e));
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> {
@@ -93,6 +94,7 @@ public final class Z11KleurClient {
             Z11Kleur.Client.wis();
             Z11GolfClient.stop();
             Z11DecorClient.wis();
+            Z11Ankers.vergeet();
             if (Minecraft.getInstance().level == null) {
                 Z11DecorRenderer.vergeet();
             }
