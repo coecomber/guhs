@@ -11,7 +11,7 @@
 - **Volgende:** only on request (Verzoeken, section 6). Rebuild = `python tools/vadsrijk/zone11/land2.py` (~45 s; needs
   `tools/vadsrijk/_cache/z11_plan.npz` + `z11_leidingen.json`: see 1).
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
-  -Pgt=Z11Land2GameTests,Z11ContractGameTests,Z11LandGameTests`, log `guhs_vw_tools/z11land2/t1.log` (result: see 3).
+  -Pgt=Z11Land2GameTests,Z11ContractGameTests,Z11LandGameTests`, log `guhs_vw_tools/z11land2/t1.log`: 13/13 green.
 
 ## 1. Build
 ```
@@ -84,7 +84,7 @@ python tools/vadsrijk/zone11/land2_foto.py <map> [--klad] land2_gordel land2_gro
 - `land2_diff.py`: 84 tiles, ~15.3 k columns changed, **0 outside ring II**; nothing ticking in ring II (no vanilla grass/leaves/crops,
   sand, gravel, fire, unwaxed copper, flowing water).
 - verbind: ~57 tiles rewritten (states), vrijpad: 1 lantern; unknown blocks: none.
-- gametests: see HERVATTEN (log `guhs_vw_tools/z11land2/t1.log`).
+- gametests: **13/13 green** (Z11Land2 3, Z11Land 3, Z11Contract 6 + 1), log `guhs_vw_tools/z11land2/t1.log`.
 
 ## 4. Besloten zonder vraag
 - The pipes run through the middle of every station plot (land's layout); the stations stand round the pipe: pump house beside it with a
