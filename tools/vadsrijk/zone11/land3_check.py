@@ -69,6 +69,21 @@ def bereikt(N, lab, ref, p, tol=2):
     return lab[i] == ref and d <= tol
 
 
+def ref_tegels(ref):
+    """the window's tiles at a git ref (cached per commit hash)."""
+    import subprocess
+    h = subprocess.run(["git", "rev-parse", "--short", ref], cwd=LB.ROOT, capture_output=True, text=True).stdout.strip()
+    map_ = os.path.join(LB.VR, "_cache", f"land3_ref_{h}")
+    os.makedirs(map_, exist_ok=True)
+    for t in LB.alle_tegels():
+        p = LB.tegel_pad(t, map_)
+        if not os.path.exists(p):
+            r = subprocess.run(["git", "show", f"{h}:{LB.TEGELREL}/t_{t[0]}_{t[1]}.nbt"], cwd=LB.ROOT, capture_output=True)
+            if r.returncode == 0:
+                open(p, "wb").write(r.stdout)
+    return map_
+
+
 def main():
     t0 = time.time()
     import verbind as VB
@@ -132,7 +147,8 @@ def main():
     regels.append(f"decor blocks in the window: {dec}")
     # diff against the land's tiles: every changed column must be ring III's (land3's mask)
     M = LB.eigen_masker()
-    TG0 = VB._Tegels(LB.land_tegels())
+    ref = os.environ.get("LAND3_REF", "126-z11")
+    TG0 = VB._Tegels(ref_tegels(ref))
     vreemd, totaal = 0, 0
     for t in LB.alle_tegels():
         a, b = TG.dicht(t), TG0.dicht(t)
@@ -144,7 +160,7 @@ def main():
         i0, k0 = t[0] * 64 - LB.X0, t[1] * 64 - LB.Z0
         vreemd += int((anders & ~M[i0:i0 + 64, k0:k0 + 64]).sum())
         totaal += int(anders.sum())
-    regels.append(f"diff against the land ({LB.BASIS}): {totaal} columns changed, {vreemd} of them outside ring III's mask")
+    regels.append(f"diff against {ref}: {totaal} columns changed, {vreemd} of them outside ring III's mask")
     tekst = "\n".join(regels + [f"({time.time() - t0:.0f} s)"])
     print(tekst)
     with open(os.path.join(LB.VR, "_cache", "land3_check.txt"), "w", encoding="utf-8") as f:

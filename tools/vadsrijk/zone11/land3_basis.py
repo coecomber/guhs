@@ -341,12 +341,7 @@ def schrijf(B, droog=False):
             return i
 
         vol = cur.astype(np.int64) if cur is not None else np.zeros((T, HOOG, T), np.int64)
-        # untouched M columns: exactly the land's tile
-        base = TG0.dicht(t)
-        if base is not None:
-            lut0 = np.array([pid(s) for s in TG0.pal], np.int64)
-            b3 = np.broadcast_to((mt & ~gt)[:, None, :], vol.shape)
-            vol[b3] = lut0[base.astype(np.int64)][b3]
+        # untouched M columns stay as they are in the current tile (a neighbour's gate stair, a rerun that touches less)
         # touched columns: the hollowed window (with a 1-cell border from the window for the neighbours)
         if gt.any():
             a0, a1 = max(i0 - 1, 0), min(i0 + T + 1, NX)
@@ -377,9 +372,10 @@ def schrijf(B, droog=False):
             for k, raw in TG.nbt(t).items():
                 if not mt[k[0], k[2]]:
                     be[k] = raw
-        for (x, y, z), n in B.be_land.items():
-            if x // T == tx and z // T == tz and mt[x - tx * T, z - tz * T] and not (gt[x - tx * T, z - tz * T] and Y0 <= y < Y1):
-                be[(x - tx * T, y, z - tz * T)] = n
+        if cur is not None and os.path.exists(TG.pad(t)):
+            for k, raw in TG.nbt(t).items():
+                if mt[k[0], k[2]] and not (gt[k[0], k[2]] and Y0 <= k[1] < Y1):
+                    be[k] = raw
         for (x, y, z), n in W.be.items():
             if x // T == tx and z // T == tz and gt[x - tx * T, z - tz * T] and Y0 <= y < Y1:
                 be[(x - tx * T, y, z - tz * T)] = n
@@ -408,13 +404,28 @@ def schrijf(B, droog=False):
     return geschreven
 
 
-def herstel(tegels):
+VOOR = os.path.join(VR, "_cache", "land3_voor")
+
+
+def snapshot():
+    """the current tiles of the window before this run writes (herstel puts every non-ring-III column back from here)."""
+    import shutil
+    if os.path.isdir(VOOR):
+        shutil.rmtree(VOOR)
+    os.makedirs(VOOR)
+    for t in alle_tegels():
+        p = tegel_pad(t)
+        if os.path.exists(p):
+            shutil.copy2(p, tegel_pad(t, VOOR))
+
+
+def herstel(tegels, bron=None):
     """after the shared passes (verbind fixes the land's iron-bar collars in walls 2 and 3, tint11): every column of these tiles that
-    is not land3's back exactly as the land wrote it (the diff then shows only ring III)."""
+    is not land3's back exactly as it was before this run (snapshot: the land's and the other rings' work; the diff shows only ring III)."""
     import verbind as VB
     import nbtsnel
     M = eigen_masker()
-    TG0 = VB._Tegels(CACHE)
+    TG0 = VB._Tegels(bron or VOOR)
     TG = VB._Tegels(TEGELS)
     n = 0
     for t in tegels:

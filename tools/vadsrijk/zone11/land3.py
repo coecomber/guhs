@@ -66,6 +66,7 @@ def main():
     import land3_plekken as PK
     import land3_stad as ST
     import land3_licht as LI
+    LB.snapshot()
     B = LB.Bouw()
     log("window ready", f"{time.time() - t0:.0f} s")
     HZ = ST.Huizen(B)
