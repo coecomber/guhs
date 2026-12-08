@@ -177,7 +177,7 @@ BAZEN = {
                      "Rood vlak = de stempel valt. Op AFGEWEZEN kun je even geen vaardigheden gebruiken, op GOEDGEKEURD doe je meer schade. Onder 60%%: rol een "
                      "inktkussen onder de stempel (rechtsklik). Onder 25%%: leg een koekje op een lessenaar."),
     "vingerwacht": ("De Vingerwacht", "Vijf grauwe beelden van de Vingers",
-                    "De beelden komen een voor een tot leven, elk met één beweging: de Pink, de Ringvinger, de Lange Vinger, de Wijsvinger en als laatste "
+                    "De beelden komen een voor een tot leven, elk met één beweging: de Pink, de Ringvinger, de Lange-Vinger, de Wijsvinger en als laatste "
                     "de Duim. Hun eerste beweging is altijd de zachte."),
 }
 DOELEN = {"kudde_schaap": "Holschaap", "kudde_herdersbel": "Herdersbel", "grote_pomp_kraan": "Kraan", "grote_pomp_druppel": "Grauwe Druppel",
@@ -226,7 +226,7 @@ BAZEN_TEKSTEN = {
     "kolos.klaar": "De Stempelkolos stempelt hartjes. Op de vloer. Op de muur. Op Stilton.",
     "vingerwacht.beeld.pink": "De Pink", "vingerwacht.beeld.pink.onder": "Capezwier: stap uit de draaiende cirkel!",
     "vingerwacht.beeld.ringvinger": "De Ringvinger", "vingerwacht.beeld.ringvinger.onder": "Ringschop: let op de rollende ringen!",
-    "vingerwacht.beeld.lange_vinger": "De Lange Vinger", "vingerwacht.beeld.lange_vinger.onder": "Kaastoeter: spring over de soldaatjes!",
+    "vingerwacht.beeld.lange_vinger": "De Lange-Vinger", "vingerwacht.beeld.lange_vinger.onder": "Kaastoeter: spring over de soldaatjes!",
     "vingerwacht.beeld.wijsvinger": "De Wijsvinger", "vingerwacht.beeld.wijsvinger.onder": "Stilte: blijf uit het dode terrein!",
     "vingerwacht.beeld.duim": "De Duim", "vingerwacht.beeld.duim.onder": "Plet: uit de grote cirkel!",
     "vingerwacht.op.pink": "*(een stenen pink komt tot leven)* Nee nee, ik kan het uitleggen!",
@@ -314,7 +314,7 @@ def teksten():
     for k, (f2, f3) in FASEN.items():
         t[f"vadsrijk.kern.beleving.fase.vr_zone11_baas_{k}.2"] = "Fase 2: " + f2
         t[f"vadsrijk.kern.beleving.fase.vr_zone11_baas_{k}.3"] = "Fase 3: " + f3
-    for i, n in enumerate(["De Ringvinger", "De Lange Vinger", "De Wijsvinger", "De Duim"]):
+    for i, n in enumerate(["De Ringvinger", "De Lange-Vinger", "De Wijsvinger", "De Duim"]):
         t[f"vadsrijk.kern.beleving.fase.vr_zone11_baas_vingerwacht.{i + 2}"] = n
     for k, nl in DOELEN.items():
         t[f"entity.guhs.vr_zone11_baas_{k}"] = nl
