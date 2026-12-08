@@ -63,10 +63,12 @@ public final class VrFtbRegistry {
         trofee("zone8", MapColor.COLOR_RED, SoundType.METAL, 0, 2.5, 16);   // z8
         trofee("zone9", MapColor.COLOR_RED, SoundType.WOOD, 5, 1, 9);   // z9
         trofee("zone10", MapColor.STONE, SoundType.STONE, 7, 2, 13.5);   // z10-verhaal: Holle Bergje
+        trofee("zone11", MapColor.COLOR_PINK, SoundType.STONE, 6, 2, 8.5);   // z11-verhaal: Vol Schaaltje
         trofee("raid", MapColor.GOLD, SoundType.METAL, 4, 2.5, 13.5);
         trofee("raid7", MapColor.GOLD, SoundType.COPPER, 5, 4, 14);   // Z7-verhaal: De Wijstoren
         trofee("raid8", MapColor.GOLD, SoundType.METAL, 3, 3, 15);   // z8: De Rijdende Burcht
         trofee("raid10", MapColor.METAL, SoundType.METAL, 2, 4, 15);   // z10-verhaal: De Grote Pers
+        trofee("raid11", MapColor.METAL, SoundType.METAL, 2, 4, 13);   // z11-verhaal: Het Hof van Nooitgenoeg (Volle Haak)
         for (int z = 1; z <= VrFtb.ZONES; z++) {
             trofee("geheim" + z, MapColor.WOOD, SoundType.WOOD, 0, 3.5, 8);
         }

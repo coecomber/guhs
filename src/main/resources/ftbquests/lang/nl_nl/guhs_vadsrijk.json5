@@ -105,6 +105,11 @@
   "quest.4755487998B9B833.quest_desc": [
     "De Knuffelorde vliegt nu ook naar &dDe Holle Berg&r. De quests van zone 10 staan nu in dit hoofdstuk.",
   ],
+  "task.475548CBE353DB39.title": "Zone 11 is open",
+  "quest.475548E2BCE1C3DE.title": "Zone 11 is open!",
+  "quest.475548E2BCE1C3DE.quest_desc": [
+    "De Knuffelorde vliegt nu ook naar &dHet Keizerrijk&r. De quests van zone 11 staan nu in dit hoofdstuk.",
+  ],
   "task.475548B760F75A5E.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.title": "Zone 1 uitgespeeld",
   "quest.475548E2FE540C4D.quest_desc": [
@@ -172,6 +177,13 @@
   "quest.475548F982B65D35.title": "Zone 10 uitgespeeld",
   "quest.475548F982B65D35.quest_desc": [
     "Speel het verhaal van &dDe Holle Berg&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.4755483D25913075.title": "Zone 11 uitgespeeld",
+  "quest.475548429A2B5B80.title": "Zone 11 uitgespeeld",
+  "quest.475548429A2B5B80.quest_desc": [
+    "Speel het verhaal van &dHet Keizerrijk&r helemaal uit, tot en met de laatste hoofdquest. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
@@ -248,6 +260,23 @@
   "quest.475548577C6FE2F3.quest_desc": [
     "Verzamel de vijf huisdieren van De Holle Berg: de Mijnkanarie, het Glimwormpje, het Kristalslakje, het Grotvleermuisje en het Salamandertje. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
   ],
+  "task.47554819731AB0A0.title": "Het Hof van Nooitgenoeg verslagen",
+  "quest.4755489D6D723BF8.title": "Het Hof van Nooitgenoeg verslagen",
+  "quest.4755489D6D723BF8.quest_desc": [
+    "Bestorm met je groep (of heel dapper alleen) &dHet Hof van Nooitgenoeg&r, de raid van zone 11, en vrolijk &dOpper-Grijper Pecorino&r op. De eerste keer telt. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548B1708FF4C0.title": "Vier veldbazen van het Keizerrijk",
+  "quest.475548F5566AA9CF.title": "Het Keizerrijk: de veldbazen",
+  "quest.475548F5566AA9CF.quest_desc": [
+    "Vrolijk de vier veldbazen van het Keizerrijk op: &dDe Uitgeholde Kudde&r, &dDe Grote Pomp&r, &dDe Stempelkolos&r en &dDe Vingerwacht&r. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
+  "task.47554813560F05F3.title": "Vijf huisdieren van het Keizerrijk",
+  "quest.475548F2DBDB844E.title": "Het Keizerrijk: alle huisdieren",
+  "quest.475548F2DBDB844E.quest_desc": [
+    "Verzamel de vijf huisdieren van het Keizerrijk: het Bloeilammetje, het Pompmuisje, het Stempelpootje, het Kleurvlekje en het Roze Maantje. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+  ],
   "task.4755489DA6B6D04B.title": "Geheimpjes van zone 1",
   "quest.475548B8A404DCB1.title": "Alle geheimpjes van zone 1",
   "quest.475548B8A404DCB1.quest_desc": [
@@ -315,6 +344,13 @@
   "quest.475548D2EB88C4CA.title": "Alle geheimpjes van zone 10",
   "quest.475548D2EB88C4CA.quest_desc": [
     "Vind in &dDe Holle Berg&r alle geheimen, schatten, brieven en Gelukssteentjes. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
+    "",
+    "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
+  ],
+  "task.475548F9DCE83970.title": "Geheimpjes van zone 11",
+  "quest.475548D9A7B344A7.title": "Alle geheimpjes van zone 11",
+  "quest.475548D9A7B344A7.quest_desc": [
+    "Vind in &dHet Keizerrijk&r alle geheimen, schatten, brieven en Kinderbriefjes. Je &dVerkenningsboek&r (B) houdt bij wat je nog mist. Met welk karakter of in welke modus maakt niet uit: één keer is genoeg.",
     "",
     "&7Beloning: een pronkstuk voor je eigen wereld. Claimen doe je thuis, in de Guhmensie of de gewone wereld; in het Vadsrijk zelf kan het niet.",
   ],
