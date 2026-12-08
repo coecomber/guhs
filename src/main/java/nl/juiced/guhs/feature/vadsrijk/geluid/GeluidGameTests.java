@@ -35,7 +35,8 @@ public class GeluidGameTests {
         for (Gebieden.Gebied g : Gebieden.alle()) {
             String id = g.id();
             if (id.equals("proeftuin") || g.stad()
-                    || id.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10) {   // z10: silent while closed (GeluidPlan)
+                    || id.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10
+                    || id.startsWith("zone11") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 11) {   // z10, z11: silent while closed (GeluidPlan)
                 continue;
             }
             helper.assertTrue(GeluidPlan.streek(id, 0, 64, 0) != null, "area without music/ambience: " + id);

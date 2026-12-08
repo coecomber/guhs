@@ -44,7 +44,10 @@ public final class GeluidPlan {
             // the humming choir of Het Vergeten Rijk (+ the real tune after hq05), the heart of the Kathedraal (+ warm after hq06), the Pers
             // until the raid, and the dungeon De Diepe Mijn)
             "holleberg_vergeten", "holleberg_vergeten_wijs", "holleberg_kathedraal", "holleberg_kathedraal_warm", "holleberg_pers",
-            "holleberg_diepe_mijn");
+            "holleberg_diepe_mijn",
+            // z11-leven: zone 11, Het Keizerrijk (SPELEN11 9: grey land has no music, only ambience; freed land per player, zone11.leven.Z11Leven:
+            // the fields of land I, birds and a far draisine song in land II, Mo's song in the city, a choir up the stairs, the guh theme at the Schaal)
+            "keizerrijk_akkers", "keizerrijk_gordel", "keizerrijk_stad", "keizerrijk_trap", "keizerrijk_schaal");
 
     /** Every boss theme (after {@code vr.geluid.baas.}). */
     public static final List<String> BAAS_THEMAS = List.of(
@@ -64,6 +67,8 @@ public final class GeluidPlan {
             "wolf",   // z9-leven: zone 9 - the field boss (phase 2: WOLF_OMA)
             // z10-leven: zone 10 - field bosses + the victim fight, the dungeon (De Diepe Mijn), the raid (De Grote Pers; Drukduim phase 3: DRUKDUIM_ZACHT)
             "boorworm", "kristalreus", "bergeshart", "knipperlicht", "stutreus", "diepste_gat", "knarsbeen", "kwark", "drukduim",
+            // z11-leven: zone 11 - field bosses, the raid's quartet (Het Hof van Nooitgenoeg), the finale's first phase (the others: KEIZER_FASEN)
+            "kudde", "grote_pomp", "stempelkolos", "vingerwacht", "camembert", "mascarpone", "pecorino", "keizer",
             "algemeen");
 
     /** The stingers (after {@code vr.geluid.stinger.}). */
@@ -81,7 +86,10 @@ public final class GeluidPlan {
             "toernooi", "burcht",   // z8-leven: the tournament field (a far crowd, banners), inside De Rijdende Burcht
             "papier", "papiernacht", "inkt", "dut",   // z9-leven: the pages by day / by night, the ink, round the thorn hedge (a far snore)
             "paradijs", "feetjes",   // Het Piep Paradijs: birds and leaves by day, crickets and fairy chimes at night (no music there)
-            "glimgrot", "mijn", "rijk", "kristal", "pers", "grauw");   // z10-leven: inside De Holle Berg, warm in the west, greyer to the east
+            "glimgrot", "mijn", "rijk", "kristal", "pers", "grauw",   // z10-leven: inside De Holle Berg, warm in the west, greyer to the east
+            // z11-leven: the grey lands of Het Keizerrijk (wind + sighs + pumps, the pumps' rhythm, the Omroep, the purr), the purr that falters
+            // in freed land IV, the cellars
+            "keizer_grauw", "keizer_pompen", "keizer_omroep", "keizer_spinnen", "keizer_hapert", "keizer_kelder");   // z10-leven: inside De Holle Berg, warm in the west, greyer to the east
 
     /** An area "streek": which theme(s) play there and which ambience bed it has. */
     public record Streek(String id, List<String> themas, String bed) {
@@ -329,6 +337,8 @@ public final class GeluidPlan {
         return switch (bed) {
             case "grot", "wortel", "tempel", "toren", "burcht", "papiernacht",   // (z9: "papiernacht" = a room inside the book)   // (U-Z6MUZIEK: the grey tower: only its drone, day and night)
                     "glimgrot", "mijn", "rijk", "kristal", "pers", "grauw" -> true;   // (z10-leven: inside De Holle Berg there is no day or night)
+            // z11-leven: grey land has no day birds and no crickets either (the grey is the same day and night); the cellars are inside
+            case "keizer_grauw", "keizer_pompen", "keizer_omroep", "keizer_spinnen", "keizer_kelder" -> true;
             default -> false;
         };
     }
@@ -369,6 +379,13 @@ public final class GeluidPlan {
     public static final String WOLF_OMA = "wolf_oma";
     /** z10-leven: Maarschalk Drukduim's third phase: slow, then soft (the loop {@code vr.geluid.baas.drukduim_zacht}; his second phase is his fase loop). */
     public static final String DRUKDUIM_ZACHT = "drukduim_zacht";
+    /** z11-leven: Kamerheer Camembert's third phase: the minuet melts (the loop {@code vr.geluid.baas.camembert_gesmolten}). */
+    public static final String CAMEMBERT_GESMOLTEN = "camembert_gesmolten";
+    /**
+     * z11-leven: the finale's phases 2-4 (the Keizer names them himself per phase, {@code guhs:vr.geluid.baas.<id>}): Het Oog (glass), De Lege
+     * Maag (the instruments fall away), Het Laatste Pootje (a music box, slower and slower). Phase 1 is the boss theme {@code keizer}.
+     */
+    public static final List<String> KEIZER_FASEN = List.of("keizer_oog", "keizer_maag", "keizer_pootje");
 
     /** A foreign boss music id read as one of our themes + whether it names the boss's last (intense) phase. */
     public record Alias(String thema, boolean laatsteFase) {
@@ -404,6 +421,10 @@ public final class GeluidPlan {
             i = id.indexOf(pre);
         }
         if (i < 0) {
+            pre = "vr.zone11raid.muziek.";   // z11-leven: Het Hof van Nooitgenoeg (Camembert and Pecorino have 3 phases, Mascarpone 2)
+            i = id.indexOf(pre);
+        }
+        if (i < 0) {
             return null;
         }
         String r = id.substring(i + pre.length());
@@ -425,7 +446,11 @@ public final class GeluidPlan {
         if (r.equals("drukduim") && fase >= 3) {   // z10-leven: slow, then soft
             return new Alias(DRUKDUIM_ZACHT, false);
         }
-        int laatste = r.equals("wolf") || r.equals("ringeling") || r.equals("wijsneus") || r.equals("streng") || r.equals("brie") ? 3 : 2;
+        if (r.equals("camembert") && fase >= 3) {   // z11-leven: the minuet melts
+            return new Alias(CAMEMBERT_GESMOLTEN, false);
+        }
+        int laatste = r.equals("wolf") || r.equals("ringeling") || r.equals("wijsneus") || r.equals("streng") || r.equals("brie")
+                || r.equals("pecorino") ? 3 : 2;
         return new Alias(r, fase >= laatste);
     }
 
@@ -458,7 +483,7 @@ public final class GeluidPlan {
         if (i < 0) {
             Alias a = alias(id);   // U-Z6MUZIEK: the raid's own ids
             return a == null ? null : a.thema().equals(BRIE_VALS) ? "brie" : a.thema().equals(WOLF_OMA) ? "wolf"
-                    : a.thema().equals(DRUKDUIM_ZACHT) ? "drukduim" : a.thema();
+                    : a.thema().equals(DRUKDUIM_ZACHT) ? "drukduim" : a.thema().equals(CAMEMBERT_GESMOLTEN) ? "camembert" : a.thema();
         }
         String t = id.substring(i + "vr.geluid.baas.".length());
         return BAAS_THEMAS.contains(t) ? t : null;
