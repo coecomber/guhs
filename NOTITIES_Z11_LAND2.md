@@ -12,6 +12,8 @@
   restores every other column). Our columns now EXCLUDE Muur 1 within 40 blocks of De Ringvingerpoort (land1's; ring_van gives its inner
   half ring 2): 11 columns of the pers_1 wall collar that land1 changed stay land1's. `land2_diff.py` now diffs against 126-z11.
   After the merge: 0 columns outside ours vs 126-z11, land1's columns in the 4 tiles equal 126-z11, land2_bereik 60/60, bereik11 376/376.
+- **Merge 126-z11 457f93970** (all four rings + finale; kleur 5ce4037f2 not yet in it): clean; the moestuin decor added, land2.py rerun on
+  the current tiles: land2_diff vs 126-z11 = 3 columns (the decor), 0 outside ring II; land2_bereik 60/60.
 - **Bezig:** niets.
 - **Volgende:** only on request (Verzoeken, section 6). Rebuild = `python tools/vadsrijk/zone11/land2.py` (~45 s; needs
   `tools/vadsrijk/_cache/z11_plan.npz` + `z11_leidingen.json`: see 1).
@@ -75,7 +77,8 @@ python tools/vadsrijk/zone11/land2_foto.py <map> [--klad] land2_gordel land2_gro
   the panel top with STIL above it, decor `poortdeur_2` on the land's door plane (6193,100,-3222), decor `torenbaan` on both gate
   towers, 26 decor posters on the wall and towers, lamp posts and light on the approach; `zone11_poster_stuk`.
 - **Moestuinen** 1 (Lekke Buis), 2 (Oost), 3 (Noord): fenced beds of bare earth (tint) between plank paths, water butt, composter, sign
-  MOESTUIN; anchors `zone11_moestuin_1..3` (the centre). What grows + the water per viewer: VERZOEK to kleur (6).
+  MOESTUIN; anchors `zone11_moestuin_1..3` (the centre) carry kleur's decor `vr_zone11_decor[facing=south,ring=<n>,soort=moestuin]`
+  (crops on the beds within 7 + water in the plank paths per viewer, switch `zone11_moestuin_<n>`).
 - **Gordel** (76 spots on free paving, >= 52 from the sites, 44 apart): sheds, tank pairs, scrap heaps (`zone11_amb_schroot_1..3`),
   cranes with rail strips, pipe-piece stacks, crates with a jaknikker.
 - **Light:** sea-lantern lamp posts at the sites + invisible light 15 one above the paving, greedy so every open lane / site floor cell
@@ -113,7 +116,7 @@ python tools/vadsrijk/zone11/land2_foto.py <map> [--klad] land2_gordel land2_gro
 ## 6. Verzoeken
 | aan | wat | stand |
 |---|---|---|
-| **kleur** | a decor soort `moestuin` (ring = garden 1..3) drawn per viewer with `Z11Stand.Client.schakelaar("zone11_moestuin_<n>")`: off = nothing (the bare beds are blocks), on = crops on the beds + a little water rivulet; place: anchor `zone11_moestuin_<n>` (beds 9 x 5 round it, plank rows every 3 in x). When the soort exists, land2 puts one decor block per garden (one line in `moestuin()`) | open |
+| **kleur** | decor soort `moestuin` (kleur 5ce4037f2): placed on the three garden anchors. NOTE: the soort only parses once 126-z11 contains 5ce4037f2 (not yet when merged here: 457f93970) | done (needs kleur in 126-z11) |
 | **verhaal** | the exact ring II spots are in `land2.json` (land2 wins over your relative ones): every npc (pikhouweel, lekje, spaak, leermeester_smeden, wiekje, gruyere, raclette(+_na), comte, aangever_2) and poi (pluiszak, leidingpaneel_*, stempelkast, schrijftafel (cellar, y 94), ketel_1..3, ploeg_*, hoofdkraan, pluisbaal, sokken_pakje, wiel_*, draisine_start, vork, tredmolen, windmolentje, rubber, poster_stuk, bloem_2), briefjes 8-14, schoorsteen + schat_schoorsteen, both campfires | info |
 | **wezens** | De Grote Pomp's arena = `zone11_grote_pomp` (5956,100,-3342), flat disc r 21, centre pad r 4.5; area r 26 | info |
 | **spelen** | the three panels stand (`vr_zone11_spel_paneel`, facing the door) at the foot of a blind smooth-stone wall 7 wide x 7 high, 4+ free floor in front; anchors = the block | done |

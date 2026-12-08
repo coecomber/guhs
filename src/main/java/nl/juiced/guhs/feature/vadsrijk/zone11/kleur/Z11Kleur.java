@@ -31,7 +31,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken;
  * {@code grauw_weg_<n>}), the client starts the wave on the flip it sees in {@code Z11Stand.Client.BIJ} (not in the first seconds after joining:
  * then everything is drawn freed at once) and the server starts the same wave ({@link Z11Stand#BIJ_VLAG}, or the once-a-second check) so the
  * npc sets swap behind the same front ({@link #vrijOp}). Both compute it from the same data: the start {@link #bron} (the place ids of the
- * contract: the pump of Stilleveen, Pompstation Zuid, De Omroeptoren, the barracks, the Schaal; else gate n) and {@link Z11Golf}.
+ * contract: the pump of Stilleveen, the main tap (zone11_hoofdkraan), De Omroeptoren, the barracks, the Schaal; else gate n) and {@link Z11Golf}.
  * <p>Other slices: set flags with {@code Z11Stand.zet} (or {@link #zetRing} / {@link #zetPoort}); npc sets with the tag
  * {@code zone11_set:<ring>:voor|na} ({@link Z11NpcSets}).
  */
@@ -44,7 +44,7 @@ public final class Z11Kleur {
     /** Spelerdata {@code extra("zone11kleur")}: the dev proof village ({@code px, py, pz}). */
     public static final String DATA = "zone11kleur";
     /** Where the wave of ring 1..5 starts (VERHAAL11 5.2; contract place ids); a missing place = gate n (ring 5: the Schaal's middle). */
-    public static final List<String> BRON = List.of("zone11_dorpspomp_stilleveen", "zone11_pomp_zuid", "zone11_omroeptoren", "zone11_kazerne",
+    public static final List<String> BRON = List.of("zone11_dorpspomp_stilleveen", "zone11_hoofdkraan", "zone11_omroeptoren", "zone11_kazerne",
             Z11Ids.SCHAAL);
 
     /** Per player: the bits last seen (the flip check), and the wave running. */

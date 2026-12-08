@@ -36,7 +36,9 @@ public class Z11DecorBlok extends Block implements EntityBlock {
     public enum Soort implements StringRepresentable {
         POSTER, BUIS_BLOESEM, POMP, JAKNIKKER, WIEK, LAMPJE, FONTEIN, TORENBAAN,
         POORTDEUR_1, POORTDEUR_2, POORTDEUR_3, POORTDEUR_4, VATTING_1, VATTING_2, VATTING_3, VATTING_4,
-        BORD, SCHAAL_VOL, KEIZERRUG, TOETER;
+        BORD, SCHAAL_VOL, KEIZERRUG, TOETER,
+        /** a vegetable garden: crops + a little water per viewer on the switch {@code zone11_moestuin_<ring>} (ring = the garden number 1..3) */
+        MOESTUIN;
 
         @Override
         public String getSerializedName() {
@@ -63,6 +65,9 @@ public class Z11DecorBlok extends Block implements EntityBlock {
      * follow their gate's flag, the rest the land's ring flag (5 = keizer_verslagen).
      */
     public static boolean vrijVoor(Soort s, int ring, int bits) {
+        if (s == Soort.MOESTUIN) {
+            return false;   // (the garden follows its own switch, see moestuin)
+        }
         return s.muur() ? Z11Kleur.poortOpen(bits, s.poort() > 0 ? s.poort() : ring) : Z11Kleur.vrij(bits, ring);
     }
 
@@ -73,6 +78,18 @@ public class Z11DecorBlok extends Block implements EntityBlock {
             case KEIZERRUG -> !Z11Kleur.vrij(bits, 5);
             default -> true;
         };
+    }
+
+    /** The Z11Stand switch of garden n (1..3): it grows for the viewer once that is on. */
+    public static String moestuin(int n) {
+        return "zone11_moestuin_" + n;
+    }
+
+    /** The gate n's yaw (degrees, Minecraft: 0 = south): the doors and the ring setting face outward along the gate's real angle. */
+    public static float poortYaw(int n) {
+        double h = Math.toRadians(Z11Ring.POORT_HOEK[Math.max(1, Math.min(4, n)) - 1]);
+        double ux = Math.cos(h), uz = -Math.sin(h);
+        return (float) Math.toDegrees(Math.atan2(-ux, uz));
     }
 
     public Z11DecorBlok(Properties p) {
