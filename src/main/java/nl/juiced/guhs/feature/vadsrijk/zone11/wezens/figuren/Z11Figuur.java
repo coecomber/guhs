@@ -46,13 +46,20 @@ public class Z11Figuur extends RijkGuh {
                 .withAttachments(EntityAttachments.builder().attach(EntityAttachment.NAME_TAG, 0f, Math.max(m.hoog(), m.top()), 0f));
     }
 
+    /** The person: the second figure {@code <id>_na} answers as {@code <id>} (quests, markers and talk never notice the swap). */
+    @Override
+    public String npcId() {
+        String id = super.npcId();
+        return id != null && id.endsWith("_na") ? id.substring(0, id.length() - 3) : id;
+    }
+
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
         if (!super.broadcastToPlayer(player)) {
             return false;
         }
         for (var z : Z11Figuren.ZICHT) {
-            if (!z.test(player, npcId())) {
+            if (!z.test(player, super.npcId())) {   // (the figure's own id: "_na" is the second set)
                 return false;
             }
         }
