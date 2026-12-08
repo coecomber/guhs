@@ -28,7 +28,10 @@ def main():
     run(z("plan11.py"))
     run(z("maak11.py"))
     env = dict(os.environ, GUHS_VERBIND_LATER="1")
-    for kamp in ("zone11_kaarskelder", "zone11_lekke_buis", "zone11_laatste_tree"):
+    sys.path.insert(0, os.path.join(VR, "stadsleven"))
+    sys.path.insert(0, VR)
+    import terugportalen as TP
+    for kamp in [k for k in TP.STEDEN if k.startswith("zone11_")]:     # the camps and the safe towns of zone 11
         run(os.path.join(VR, "stadsleven", "terugportalen.py"), "--stad", kamp, env=env)
     run(z("grenspoort11.py"))
     run(z("plekken11.py"))

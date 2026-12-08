@@ -387,10 +387,25 @@
    91,
    -2840
   ],
+  "zone11_terugportaal_grauwbroek": [
+   6050,
+   89,
+   -2768
+  ],
+  "zone11_terugportaal_holle_hoeve": [
+   5795,
+   94,
+   -3292
+  ],
   "zone11_terugportaal_kaarskelder": [
    5762,
    89,
    -2720
+  ],
+  "zone11_terugportaal_kruimelkuil": [
+   6230,
+   85,
+   -2628
   ],
   "zone11_terugportaal_laatste_tree": [
    6231,
@@ -401,6 +416,26 @@
    5870,
    100,
    -3578
+  ],
+  "zone11_terugportaal_mageroord": [
+   6600,
+   90,
+   -2908
+  ],
+  "zone11_terugportaal_stilleveen": [
+   6320,
+   91,
+   -2848
+  ],
+  "zone11_terugportaal_wachtrijplein": [
+   6380,
+   113,
+   -3273
+  ],
+  "zone11_terugportaal_zuchtdorp": [
+   5925,
+   89,
+   -3002
   ],
   "zone11_trede900": [
    6219,
