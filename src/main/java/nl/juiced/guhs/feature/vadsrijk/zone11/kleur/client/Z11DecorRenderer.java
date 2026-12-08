@@ -72,6 +72,32 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         boolean vrij, zichtbaar, beweeg;
         float yaw, tijd, afstand, open;
         long zaad;
+        /** the garden's cells relative to the block: {dx, dz, 0 = bed / 1 = path} */
+        int[][] bedden;
+    }
+
+    /** Per garden anchor: its bed and path cells (scanned once: the bare earth / planks one below, air at its level). */
+    private static final Map<Long, int[][]> BEDDEN = new HashMap<>();
+
+    private static int[][] bedden(Level level, BlockPos p) {
+        return BEDDEN.computeIfAbsent(p.asLong(), k -> {
+            List<int[]> uit = new ArrayList<>();
+            for (int dx = -7; dx <= 7; dx++) {
+                for (int dz = -7; dz <= 7; dz++) {
+                    BlockPos b = p.offset(dx, -1, dz);
+                    if (!level.getBlockState(b.above()).isAir() && !(dx == 0 && dz == 0)) {
+                        continue;
+                    }
+                    BlockState st = level.getBlockState(b);
+                    if (st.is(Z11KleurRegistry.AARDE.get()) || st.is(Blocks.COARSE_DIRT) || st.is(Blocks.DIRT) || st.is(Blocks.FARMLAND)) {
+                        uit.add(new int[] {dx, dz, 0});
+                    } else if (st.is(Blocks.SPRUCE_PLANKS) && (dx + dz) % 2 == 0) {
+                        uit.add(new int[] {dx, dz, 1});
+                    }
+                }
+            }
+            return uit.toArray(new int[0][]);
+        });
     }
 
     public Z11DecorRenderer(BlockEntityRendererProvider.Context context) {
@@ -79,6 +105,7 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
 
     static void vergeet() {
         DELEN.clear();
+        BEDDEN.clear();
     }
 
     @Override
@@ -117,9 +144,11 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
             case SCHAAL_VOL -> new AABB(p).inflate(120, 3, 120);
             case KEIZERRUG -> new AABB(p).inflate(140, 20, 140);
             case POORTDEUR_1, POORTDEUR_2, POORTDEUR_3, POORTDEUR_4 -> new AABB(p).inflate(12, 0, 12).expandTowards(0, 27, 0);
-            case WIEK, VATTING_1, VATTING_2, VATTING_3, VATTING_4 -> new AABB(p).inflate(9);
+            case WIEK -> new AABB(p).inflate(9);
             case JAKNIKKER -> new AABB(p).inflate(5, 0, 5).expandTowards(0, 6, 0);
             case TORENBAAN -> new AABB(p).inflate(2, 0, 2).expandTowards(0, 11, 0);
+            case MOESTUIN -> new AABB(p).inflate(8, 1, 8);
+            case VATTING_1, VATTING_2, VATTING_3, VATTING_4 -> new AABB(p).inflate(12).expandTowards(0, 4, 0);
             default -> new AABB(p).inflate(2, 0, 2).expandTowards(0, 6, 0);
         };
     }
@@ -131,7 +160,8 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         BlockPos p = be.getBlockPos();
         s.soort = be.soort();
         s.ring = be.ring();
-        s.yaw = be.facing().toYRot();
+        // the gate parts face outward along the gate's real angle (gate 1 ~222, De Duimpoort ~228: not a compass direction)
+        s.yaw = be.soort().poort() > 0 ? Z11DecorBlok.poortYaw(be.soort().poort()) : be.facing().toYRot();
         Level level = be.getLevel();
         s.tijd = level == null ? 0 : (level.getGameTime() % 240000L) + pt;
         s.afstand = (float) Math.sqrt(camera.distanceToSqr(Vec3.atCenterOf(p)));
@@ -140,6 +170,10 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         s.zichtbaar = Z11DecorBlok.zichtbaar(s.soort, s.ring, bits);
         s.vrij = s.soort.muur() ? Z11Kleur.Client.poortOpen(s.soort.poort() > 0 ? s.soort.poort() : s.ring)
                 : Z11Kleur.Client.vrijOp(s.ring, p.getX() + 0.5, p.getZ() + 0.5);
+        if (s.soort == Soort.MOESTUIN) {
+            s.vrij = nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.Client.schakelaar(Z11DecorBlok.moestuin(s.ring));
+            s.bedden = s.vrij && level != null ? bedden(level, p) : null;
+        }
         s.beweeg = !s.vrij && s.afstand < BEWEEG;
         s.open = s.soort.poort() > 0 ? Z11DecorClient.deur(s.soort.poort(), pt) : s.vrij ? 1 : 0;
     }
@@ -168,6 +202,7 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
             case SCHAAL_VOL -> schaal(s, pose, c);
             case KEIZERRUG -> rug(s, pose, c);
             case TOETER -> toeter(s, pose, c);
+            case MOESTUIN -> moestuin(s, pose, c);
         }
         pose.popPose();
     }
@@ -438,26 +473,33 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
     }
 
     /** The ring setting over a gate: a stone ring with its emblem glowing softly; once the gate is open a golden ring in it, bright. */
+    /** The setting's ring radius per gate (land.json "poorten": (vatting_straal + vatting_kern) / 2) and its inner radius. */
+    static final float[] VATTING_R = {7.6f, 7.6f, 7.6f, 8.1f}, VATTING_KERN = {6.6f, 6.6f, 6.6f, 7.0f};
+
     private static void vatting(State s, PoseStack pose, SubmitNodeCollector c) {
         int n = s.soort.poort();
         int rk = Z11Palet.RINGKLEUR[n - 1];
         float puls = 0.75f + 0.25f * Mth.sin(s.tijd * 0.08f);
         BlockState steen = Blocks.POLISHED_BLACKSTONE.defaultBlockState(), goud = Blocks.GOLD_BLOCK.defaultBlockState();
         int l = s.lightCoords;
-        for (int i = 0; i < 24; i++) {
-            double a = Math.PI * 2 * i / 24;
-            float x = (float) Math.cos(a) * 3.6f, y = 4 + (float) Math.sin(a) * 3.6f;
-            blok(pose, c, steen, x - 0.55f, y - 0.55f, -0.4f, x + 0.55f, y + 0.55f, 0.4f, l);
+        float rr = VATTING_R[n - 1], kern = VATTING_KERN[n - 1];
+        int stukken = 40;
+        for (int i = 0; i < stukken; i++) {
+            double a = Math.PI * 2 * i / stukken;
+            float x = (float) Math.cos(a) * rr, y = 4 + (float) Math.sin(a) * rr;
+            blok(pose, c, steen, x - 0.7f, y - 0.7f, -0.3f, x + 0.7f, y + 0.7f, 0.3f, l);
             if (s.vrij) {
-                float xi = (float) Math.cos(a) * 2.9f, yi = 4 + (float) Math.sin(a) * 2.9f;
-                blok(pose, c, goud, xi - 0.35f, yi - 0.35f, 0.1f, xi + 0.35f, yi + 0.35f, 0.5f, LightCoordsUtil.FULL_BRIGHT);
+                float xi = (float) Math.cos(a) * (kern - 0.2f), yi = 4 + (float) Math.sin(a) * (kern - 0.2f);
+                blok(pose, c, goud, xi - 0.45f, yi - 0.45f, 0.1f, xi + 0.45f, yi + 0.45f, 0.6f, LightCoordsUtil.FULL_BRIGHT);
             }
         }
-        int alfa = s.vrij ? 0xFF : (int) (0x70 * puls);
+        float e = kern * 0.7f;
+        int alfa = s.vrij ? 0xFF : (int) (0x60 * puls);
         int kleur = alfa << 24 | (s.vrij ? 0xFFFFFF : rk);
-        plaat(pose, c, EMBLEEM[n - 1], -2.4f, 1.6f, 2.4f, 6.4f, 0.45f, kleur, LightCoordsUtil.FULL_BRIGHT, true);
+        plaat(pose, c, EMBLEEM[n - 1], -e, 4 - e, e, 4 + e, 0.65f, kleur, LightCoordsUtil.FULL_BRIGHT, true);
         int gloed = (int) ((s.vrij ? 0xB0 : 0x40) * puls) << 24 | rk;
-        plaat(pose, c, GLOED, -5.5f, -1.5f, 5.5f, 9.5f, 0.5f, gloed, LightCoordsUtil.FULL_BRIGHT, true);
+        float g = rr + 3;
+        plaat(pose, c, GLOED, -g, 4 - g, g, 4 + g, 0.7f, gloed, LightCoordsUtil.FULL_BRIGHT, true);
     }
 
     /** The board on two posts: WELGENOEG (grey) / "Wie wil er nog?" with flowers. */
@@ -533,6 +575,32 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
             blok(pose, c, vacht, 122, 0, -3.5f, 134, h, 3.5f, l);
             pose.popPose();
         }
+    }
+
+    /**
+     * A vegetable garden (the block at the garden's middle, at bed level + 1): on its switch {@code zone11_moestuin_<ring>} crops stand on
+     * every bare bed cell round it and a little water lies in the plank paths; before, nothing (the land built the empty beds).
+     */
+    private static void moestuin(State s, PoseStack pose, SubmitNodeCollector c) {
+        if (!s.vrij || s.bedden == null) {
+            return;
+        }
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(s.yaw));   // (cells are world-aligned)
+        int l = s.lightCoords;
+        BlockState[] gewas = {Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7),
+                Blocks.CARROTS.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7),
+                Blocks.BEETROOTS.defaultBlockState().setValue(net.minecraft.world.level.block.BeetrootBlock.AGE, 3),
+                Blocks.POTATOES.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 7)};
+        for (int[] b : s.bedden) {
+            float x = b[0] - 0.5f, z = b[1] - 0.5f;
+            if (b[2] == 0) {
+                blok(pose, c, gewas[Math.floorMod(b[0] * 3 + b[1], 4)], x, 0, z, x + 1, 1, z + 1, l);
+            } else {
+                blok(pose, c, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(), x + 0.3f, -0.02f, z, x + 0.7f, 0.04f, z + 1, l);
+            }
+        }
+        pose.popPose();
     }
 
     /** A horn on a pole: grey (it blares now and then, Z11DecorClient); freed: flowers stick out of it, silent. */
