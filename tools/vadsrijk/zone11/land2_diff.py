@@ -2,7 +2,7 @@
 our columns ticks or falls (no vanilla grass/leaves/crops/farmland left by tint11, no sand/gravel, no fire, no unwaxed copper, no
 flowing water).
 
-python tools/vadsrijk/zone11/land2_diff.py      (exit 1 on a violation)
+python tools/vadsrijk/zone11/land2_diff.py [--basis 126-z11]     (exit 1 on a violation; default: the merged base 126-z11)
 """
 import os
 import subprocess
@@ -24,13 +24,27 @@ TIKT = ("minecraft:grass_block", "minecraft:farmland", "minecraft:wheat", "minec
 
 
 def main():
-    r = subprocess.run(["git", "diff", "--name-only", K.BASIS, "--", K.TEGEL_GIT], cwd=K.ROOT, capture_output=True, text=True)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--basis", default="126-z11")
+    basis = ap.parse_args().basis
+    r = subprocess.run(["git", "diff", "--name-only", basis, "--", K.TEGEL_GIT], cwd=K.ROOT, capture_output=True, text=True)
     namen = [n for n in r.stdout.split() if n.endswith(".nbt")]
     fout, kol, tik = 0, 0, {}
     for nm in namen:
         tx, tz = (int(v) for v in os.path.basename(nm)[2:-4].split("_"))
         pal_b = {}
-        a = K.BRON.dicht(tx, tz)
+        g = subprocess.run(["git", "show", f"{basis}:{nm}"], cwd=K.ROOT, capture_output=True)
+        a = None
+        if g.returncode == 0:
+            import tempfile
+            f = tempfile.NamedTemporaryFile(suffix=".nbt", delete=False)
+            f.write(g.stdout)
+            f.close()
+            pa, (xa, ya, za, sa) = TL.lees(f.name)
+            ia = np.array([K.BRON.id(q) for q in pa], np.uint16)
+            a = np.zeros((64, 320, 64), np.uint16)
+            a[xa, ya, za] = ia[sa]
         pal, (xs, ys, zs, st) = TL.lees(os.path.join(K.ROOT, nm))
         ids = np.array([K.BRON.id(s) for s in pal], np.uint16)
         b = np.zeros((64, 320, 64), np.uint16)

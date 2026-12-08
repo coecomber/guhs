@@ -96,6 +96,18 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
      * Common code (the riding client moves the mount, so both sides ask); zone10.rijdieren fills it.
      */
     public static final java.util.List<java.util.function.Predicate<RijdierEntity>> KLIM_VERBOD = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /**
+     * zone11-rijden: a right click on a mount (server) that another slice handles first (true = handled), e.g. the free verzetsdraisine that
+     * stands parked at a camp (an ownerless Pompdraisine: zone11.rijdieren.Z11Draisines).
+     */
+    public static final java.util.List<java.util.function.BiPredicate<ServerPlayer, RijdierEntity>> KLIK = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** zone11-rijden: the second seat (TANDEM) per species, {height, z} (z > 0 = forward); missing = the Bultguh's old spot. */
+    public static final java.util.Map<RijdierSoort, double[]> ZIT2 = new java.util.concurrent.ConcurrentHashMap<>();
+    /** zone11-rijden: never saved with the chunk (a parked display mount that its slice puts back itself). */
+    public boolean nietBewaren;
+    /** zone11-rijden: Vahoegje may fly here (the wing rule), checked every few ticks; sinking gently after it lost the right in the air. */
+    private boolean magVlieg, daalt, vleugelHup;
+    private int magVliegT = -100;
 
     public static AttributeSupplier.Builder attributen() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.STEP_HEIGHT, RijdierSoort.STAP)
@@ -260,6 +272,12 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void tickRidden(Player player, Vec3 travelVector) {
         super.tickRidden(player, travelVector);
+        if (getVehicle() != null) {   // zone11-rijden: carried (the Pompdraisine on its net wagon): it faces the way the wagon goes
+            float y = getVehicle().getYRot();
+            setRot(y, 0);
+            this.yRotO = this.yBodyRot = this.yHeadRot = y;
+            return;
+        }
         float yaw = spoor != null ? getYRot() + Mth.wrapDegrees(nl.juiced.guhs.feature.vadsrijk.zone10.rijdieren.Spoor.yaw(spoor) - getYRot()) * 0.6f   // zone10-rijden
                 : getYRot() + Mth.wrapDegrees(player.getYRot() - getYRot()) * 0.5f;
         setRot(yaw, 0);
@@ -499,10 +517,41 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
         return id.contains("sand") || id.contains("zand");
     }
 
-    /** Vahoegje groeit: in the air the flying mount is as fast as on the ground (vanilla: half). */
+    /** Vahoegje groeit: in the air the flying mount is as fast as on the ground (vanilla: half). zone11-rijden: the kite glides on. */
     @Override
     protected float getFlyingSpeed() {
-        return soort().vliegt() && getControllingPassenger() instanceof Player ? getSpeed() * 0.21f : super.getFlyingSpeed();
+        if (soort().vliegt() && getControllingPassenger() instanceof Player && magNuVliegen()) {
+            return getSpeed() * 0.21f;
+        }
+        if (soort() == RijdierSoort.FORMULIERENVLIEGER && getControllingPassenger() instanceof Player) {
+            return getSpeed() * 0.16f;   // zone11-rijden: the Formulierenvlieger glides far (a tower = half the city)
+        }
+        return super.getFlyingSpeed();
+    }
+
+    /**
+     * zone11-rijden: may this flying mount fly where it is now ({@code rijdier.Vahoegje#magVliegen}, the wing rule)? Checked every 5 ticks on
+     * both sides (the riding client moves it); without a rider: no.
+     */
+    public boolean magNuVliegen() {
+        if (!soort().vliegt()) {
+            return false;
+        }
+        if (Math.abs(tickCount - magVliegT) >= 5) {
+            magVliegT = tickCount;
+            magVlieg = eigenRuiter() instanceof Player p && nl.juiced.guhs.feature.vadsrijk.rijdier.Vahoegje.magVliegen(p, getX(), getY(), getZ());
+        }
+        return magVlieg;
+    }
+
+    /** zone11-rijden (tests): forget the cached wing check. */
+    public void vergeetVleugels() {
+        magVliegT = -100;
+    }
+
+    /** zone11-rijden: sinking gently because it flew into air it may not fly in (tests, HUD). */
+    public boolean daalt() {
+        return daalt;
     }
 
     /**
@@ -540,10 +589,17 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public void travel(Vec3 input) {
-        if (soort().vliegt() && getControllingPassenger() instanceof Player rider) {   // Vahoegje groeit
+        if (isPassenger()) {
+            return;   // zone11-rijden: carried by a wagon (the draisine net): the wagon places it, it never walks itself
+        }
+        if (soort().vliegt() && getControllingPassenger() instanceof Player rider && magNuVliegen()) {   // Vahoegje groeit (zone11: the wing rule)
+            daalt = false;
             vlieg(rider, input);
             super.travel(input);
             return;
+        }
+        if (soort().vliegt() && isNoGravity() && !onGround()) {
+            daalt = true;   // zone11-rijden: flew into air it may not fly in (or the rider let go): it sinks gently and lands, no fall damage
         }
         if (soort().heeft(RijdierSoort.Eigenschap.ZWEMMER)) {   // z8: the Reuzenzwaan on water (also without a rider: it just floats)
             double top = waterTop();
@@ -583,10 +639,28 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             if (!springt) {
                 springLos = true;
             }
-            if (soort().zweeft() && !onGround() && getDeltaMovement().y < -0.08) {
-                Vec3 dm = getDeltaMovement();   // it hovers: falls gently
-                setDeltaMovement(dm.x, -0.08, dm.z);
+            if (soort().zweeft() && !onGround() && getDeltaMovement().y < -soort().zweefVal()) {
+                Vec3 dm = getDeltaMovement();   // it hovers: falls gently (zone11-rijden: the kite even gentler)
+                setDeltaMovement(dm.x, -soort().zweefVal(), dm.z);
             }
+            if (soort().vliegt()) {   // zone11-rijden: Vahoegje where it may not fly
+                if (onGround()) {
+                    daalt = false;
+                    vleugelHup = false;
+                } else if (springt && !vleugelHup && !daalt && getDeltaMovement().y < 0.02) {
+                    Vec3 dm = getDeltaMovement();   // hold space: it spreads its wings, a metre up, and plops back
+                    setDeltaMovement(dm.x, 0.3, dm.z);
+                    vleugelHup = true;
+                }
+                if (daalt && getDeltaMovement().y < -0.1) {
+                    Vec3 dm = getDeltaMovement();
+                    setDeltaMovement(dm.x * 0.98, -0.1, dm.z * 0.98);
+                }
+                resetFallDistance();
+            }
+        } else if (soort().vliegt() && daalt && getDeltaMovement().y < -0.1) {
+            Vec3 dm = getDeltaMovement();
+            setDeltaMovement(dm.x, -0.1, dm.z);
         }
         super.travel(input);
     }
@@ -594,6 +668,10 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, net.minecraft.world.entity.EntityDimensions dimensions, float partialTick) {
         if (soort().zitplaatsen() > 1 && passenger != getControllingPassenger() && getPassengers().size() > 1) {
+            double[] z2 = ZIT2.get(soort());   // zone11-rijden: the Ploegos' second saddle, the draisine's back bench
+            if (z2 != null) {
+                return new Vec3(0, z2[0], z2[1]).yRot(-getYRot() * Mth.DEG_TO_RAD);
+            }
             return new Vec3(0, soort().zit - 0.12, 0.85).yRot(-getYRot() * Mth.DEG_TO_RAD);   // U-Z6WEZENS: the seat behind (tandem)
         }
         double[] zit = nl.juiced.guhs.feature.vadsrijk.rijdier.Uiterlijk.zit(soort(), uiterlijk());   // z8: a coat with its own model sits elsewhere
@@ -619,6 +697,13 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!level().isClientSide() && player instanceof ServerPlayer sp0) {
+            for (java.util.function.BiPredicate<ServerPlayer, RijdierEntity> k : KLIK) {   // zone11-rijden
+                if (k.test(sp0, this)) {
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
         if (!level().isClientSide() && player instanceof ServerPlayer sp && sp.getUUID().equals(eigenaar) && !isVehicle()) {
             sp.startRiding(this);
         } else if (!level().isClientSide() && player instanceof ServerPlayer sp && !sp.getUUID().equals(eigenaar) && !sp.isPassenger()
@@ -709,6 +794,11 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
     }
 
     @Override
+    public boolean shouldBeSaved() {
+        return !nietBewaren && super.shouldBeSaved();   // zone11-rijden: a parked display mount is put back by its slice
+    }
+
+    @Override
     protected void addAdditionalSaveData(ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Gefloten", eigenaar != null);
@@ -750,7 +840,7 @@ public class RijdierEntity extends PathfinderMob implements GeoEntity {
             if (zwemt) {   // z8
                 return state.setAndContinue(tempo() > 0.35 ? ZWEMSNEL : ZWEM);
             }
-            boolean lucht = !opSpoor() && !onGround() && !isInWater() && (soort().vliegt() || Math.abs(getY() - yo) > 0.02);   // (Vahoegje: flaps while it hovers)
+            boolean lucht = !opSpoor() && !isPassenger() && !onGround() && !isInWater() && (soort().vliegt() || Math.abs(getY() - yo) > 0.02);   // (Vahoegje: flaps while it hovers)
             double v = tempo();
             return state.setAndContinue(lucht ? LUCHT : v > 0.2 ? REN : v > 0.015 || state.isMoving() ? HUP : STIL);
         }));

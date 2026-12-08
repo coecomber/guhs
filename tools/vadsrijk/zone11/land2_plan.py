@@ -20,6 +20,14 @@ P = PL.laad()
 X0, Z0 = int(P["x0"]), int(P["z0"])
 RING, MINE, KL, H = P["ring"], P["mine"], P["kl"], P["H"]
 EIGEN = (RING == 2) & MINE                     # our columns
+# ... minus Muur 1 within 40 blocks of its gate (De Ringvingerpoort and its wall are land1's there: Z11_LANDEN_BRIEF "Your area";
+# the inner half of the wall is ring 2 by vorm11.ring_van): the wall band (+ the pipe collars) within 40 of gate 1
+_I, _K = np.meshgrid(np.arange(RING.shape[0]) + X0, np.arange(RING.shape[1]) + Z0, indexing="ij")
+_r, _th = V.polair(_I, _K)
+(_px, _pz), _ = V.poort(1)
+LAND1_POORT = (np.hypot(_I - _px, _K - _pz) <= 40) & (np.abs(_r - V.muur_r(_th, 1)) <= V.MUUR[1]["d"] / 2 + 5)
+EIGEN &= ~LAND1_POORT
+del _I, _K, _r, _th
 LEID = json.load(open(os.path.join(VR, "_cache", "z11_leidingen.json")))
 LAND = json.load(open(os.path.join(os.path.dirname(os.path.dirname(VR)), "src", "main", "resources", "data", "guhs", "vadsrijk", "zone11",
                                    "plekken", "land.json"), encoding="utf-8"))

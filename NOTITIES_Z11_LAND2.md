@@ -7,6 +7,11 @@
   on lanes and sites; then verbind + vrijpad + tint11 on our tiles and a column restore (only ring II columns change).
   `plekken/land2.json` (60 anchors, 2 areas). Checks green (see 3). Pictures in `renders-keizerrijk/bouw/land2_*.png`.
   Gametests `Z11Land2GameTests` (3).
+- **Merge 126-z11 (36d31f559: land1 + land4):** the 4 shared tiles (t_91_-52, t_91_-53, t_92_-50, t_92_-51) resolved by a cell merge:
+  all tiles taken from 126-z11, then land2.py rerun (it rebuilds only our columns from BASIS + our edits on top of the current tile and
+  restores every other column). Our columns now EXCLUDE Muur 1 within 40 blocks of De Ringvingerpoort (land1's; ring_van gives its inner
+  half ring 2): 11 columns of the pers_1 wall collar that land1 changed stay land1's. `land2_diff.py` now diffs against 126-z11.
+  After the merge: 0 columns outside ours vs 126-z11, land1's columns in the 4 tiles equal 126-z11, land2_bereik 60/60, bereik11 376/376.
 - **Bezig:** niets.
 - **Volgende:** only on request (Verzoeken, section 6). Rebuild = `python tools/vadsrijk/zone11/land2.py` (~45 s; needs
   `tools/vadsrijk/_cache/z11_plan.npz` + `z11_leidingen.json`: see 1).
