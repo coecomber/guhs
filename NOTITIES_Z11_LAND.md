@@ -1,17 +1,17 @@
 # Zone 11 Het Keizerrijk: the land (slice land, branch 126-z11-land, base 3886d0b47)
 
 ## HERVATTEN
-- **Klaar:** the whole ground of zone 11 in 517 tiles: land I-IV, De Grauwe Kammen, the coast, the four walls with towers,
-  merlons, gates (air) and empty ring settings, the Burcht shell + towers + throne castle (to 306, gold crown), De Lege Schaal,
-  the six Vadsleidingen (trestles, deck + rail, crossing stairs, ramps, grilles, intakes, spouts), roads, Grauwhoven's street grid,
-  the great stair (10 landings) + aisles over every tread, Kaarsvet's cellar shell, trees. `land.json` (places, areas, walls,
-  Kammen, plots, track, doors). Checks: leaks 0, `diff11` 0 foreign columns, `bereik11` all targets reached without a jump and
-  the four walls closed without their gates. Gametests `Z11LandGameTests` (3) + `VastelandGameTests`.
+- **Klaar:** the whole ground of zone 11 in 517 tiles (land I-IV, Kammen, coast, four walls with towers/merlons/gates/empty ring
+  settings, Burcht shell + throne castle, Schaal, six Vadsleidingen with track, roads, street grid, great stair + aisles, Kaarsvet's
+  cellar shell, trees); `126-z11` merged (03b1f8c9c, no conflicts); after it: `Z11Wereld.BIOMEN` (keizerrijk, keizerrijk_schaal;
+  "biomen" out of WACHT), three camp return portals (Kaarskelder, Lekke Buis, Laatste Tree), De Grenspoort's door slab air in the
+  tiles, kleur's tint11 run, stapjes.zone_van uses inKeizer in the shared tiles, land.json in the contract format.
 - **Bezig:** niets.
-- **Volgende:** after the integrator merges `126-z11`: rerun `plekken11.py` (it takes soort/lv/ring/biome of the areas from the
-  merged `contract.json`), and run kleur's `tint11.py` on the tiles (its blocks are not in this branch, see Verzoeken).
+- **Volgende:** a rebuild = `python tools/vadsrijk/zone11/alles11.py` (order matters: maak11 wipes our columns, so portals, door
+  slab and tint come after it).
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
-  -Pgt=Z11LandGameTests,VastelandGameTests`, log `guhs_vw_tools/z11land/gametest*.log`.
+  -Pgt=Z11LandGameTests,Z11ContractGameTests,Z8ContractGameTests,VastelandGameTests,VadsrijkGrootteGameTests,VadsrijkPatchGameTests`,
+  log `guhs_vw_tools/z11land/gametest2.log` (gametest1.log = before the merge).
 - **Verzoeken:** section 7.
 
 ## 1. Build (all in tools/vadsrijk/zone11; one process at a time, ~4 min in all)
@@ -20,6 +20,7 @@ python tools/vadsrijk/zone11/bescherm11.py   # once: the Keizerrijk columns zone
 python tools/vadsrijk/zone11/plan11.py --beeld   # ~70 s: heights, classes, network per column (_cache/z11_plan.npz)
 python tools/vadsrijk/zone11/maak11.py       # ~2 min: the 517 tiles (+ _cache/z11_leidingen.json: the pipes' track)
 python tools/vadsrijk/zone11/plekken11.py    # data/guhs/vadsrijk/zone11/plekken/land.json
+python tools/vadsrijk/zone11/alles11.py      # all of it in order, + portals, door slab, tint11, diff11 --herstel, checks
 checks: bereik11.py (reach without jumping), diff11.py (only zone-11 columns changed vs 3886d0b47)
 pictures: kaart11.py <png> [--box ..] [--snede x1,z1,x2,z2,y1,y2], foto11.py <map> [--klad] z11_overzicht z11_ring1 ...
 ```
@@ -112,9 +113,13 @@ minus bescherm11) plus wall heads in the sea next to our coast, and puts every o
 - stapjes.py not run (see 3).
 
 ## 7. Verzoeken
-- **integrator:** after merging `126-z11`, rerun `python tools/vadsrijk/zone11/plekken11.py` (areas take the merged contract.json's
-  soort/lv/ring/biome), then kleur's `tint11.py` over the zone-11 tiles (not done here: its vr_zone11_* blocks are not in this
-  branch; running it here would place unknown blocks).
+- **kleur:** tint11.py also converts grass in columns outside zone 11's own (inside the KX/KZ outline: the mountain foot by the
+  Grenspoort square, the river bank): 221 columns; `diff11.py --herstel` puts them back (alles11 does it). Better: limit tint11 to
+  `_cache/z11_plan.npz` "mine" (or `VadsrijkZones` logic).
+- **land3:** De Kleurkelder's return portal (`zone11_terugportaal_kleurkelder`) comes with the cellar (add it to
+  `terugportalen.py` STEDEN/GEBIED + `WereldPatch.PORTALEN` like the other three).
+- **contract / integrator:** `VadsrijkPatchGameTests.elkeVeiligeZoneHeeftEenPortaal` wants a portal in every `stad` area: the six
+  villages and the Wachtrijplein of zone 11 are `stad` (see gametest2.log); either portals there (land1/land3) or a skip for zone 11.
 - **contract:** `Muur.wiebel` should be the real wobble (19 for walls 1-3, in land.json); a wobble-aware ring area (vorm "ring" with
   the wall formula, `ringvorm` in land.json) would put the land/stad/trappen borders on the real wall lines. The Kammen barrier:
   `kammen.vanafY` from land.json.

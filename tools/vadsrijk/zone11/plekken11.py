@@ -215,9 +215,16 @@ def main():
             rel = (ths - th + 180) % 360 - 180
             lo, hi = rel.min(), rel.max()
             koppen = []
-            for t in (lo, hi):
-                tt = th + t
-                koppen.append([int(round(V.P(float(V.muur_r(tt, n)), tt)[0])), int(round(V.P(float(V.muur_r(tt, n)), tt)[1]))])
+            for t0_, t1_ in ((lo, hi), (hi, lo)):        # the last point of the wall still in zone 11's box (the barrier rows live there)
+                stap_ = .05 if t1_ > t0_ else -.05
+                t = t0_
+                while True:
+                    tt = th + t
+                    x, z = V.P(float(V.muur_r(tt, n)), tt)
+                    if 5442 <= x <= 6845 and -4030 <= z <= -2499 or abs(t - t1_) < .1:
+                        break
+                    t += stap_
+                koppen.append([int(round(x)), int(round(z))])
             lijn = []
             stap = 8 / (V.R_MUUR[n - 1] * math.pi / 180)
             t = lo
@@ -232,14 +239,14 @@ def main():
                               lijn=lijn, torens=[]))
             pl[f"zone11_poort{n}"][1] = muren[-1]["bodem"] if n != 2 else vloer
         else:
-            gx4, gz4 = V.P(V.R_BURCHT + 4, th)
+            gx4, gz4 = V.P(V.R_BURCHT + 2, th)
             pl["zone11_poort4"] = [int(gx4), 150, int(gz4)]
             pl["zone11_poort4_buiten"] = pt(*V.P(V.R_BURCHT + 26, th))
             pl["zone11_muur4"] = [int(gx4), V.BURCHT["yt"], int(gz4)]
             ox, oz = V.P(V.R_BURCHT + 22, th)
             poorten["zone11_poort4"] = dict(deur=[int(ox), 150, int(oz)], breed=br, hoog=ph, hoek=th,
                                             vatting=[int(ox), 214, int(oz)], vatting_straal=9.2, vatting_kern=7.0, duimzegel=True)
-            muren.append(dict(id="zone11_muur4", n=4, straal=V.R_BURCHT + 4, dik=8, wiebel=0, bodem=150, top=V.BURCHT["yt"], poort="zone11_poort4",
+            muren.append(dict(id="zone11_muur4", n=4, straal=V.R_BURCHT, dik=8, wiebel=0, bodem=150, top=V.BURCHT["yt"], poort="zone11_poort4",
                               breed=br, hoog=ph, koppen=[]))
     for n in (1, 2, 3, 4):
         x, y, z = pl[f"zone11_poort{n}"]
@@ -277,6 +284,8 @@ def main():
 
     # ---------------------------------------------------------------- De Grauwe Kammen: outline + height
     km = p["kam"].copy()
+    XX, ZZ = PL10.raster()
+    km &= (XX >= 5444) & (ZZ >= -4028)          # only zone 11's box (the strip west of x 5440 lies in zone 10's tiles)
     km = binary_erosion(binary_dilation(km, iterations=6), iterations=4)
     lb, nlab = label(km)
     kammen = None
@@ -290,6 +299,11 @@ def main():
         c = max(c, key=len)
         c = measure.approximate_polygon(c, tolerance=1.5)
         punten = [[int((q[0] - 1) * S + X0), int((q[1] - 1) * S + Z0)] for q in c[:-1]]
+        # start the outline at its north-west corner, heading east (the contract's test probes (p0 + p1) / 2 + (20, 120))
+        k0 = min(range(len(punten)), key=lambda i: punten[i][0] + (punten[i][1] + 4032) * 1.0)
+        punten = punten[k0:] + punten[:k0]
+        if punten[1][0] < punten[0][0]:
+            punten = [punten[0]] + punten[1:][::-1]
         hoogste_land = float(H[mine & (ring == 1) & ~p["kam"] & (kl != PL.KL["rots"])].max())
         kammen = dict(punten=punten, vanafY=max(112, int(hoogste_land) + 6))
 
