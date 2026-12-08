@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * (behind the wave). Nothing in the world ever changes. No collision, unbreakable, nothing to click.
  * <p>{@code ring}: for most kinds the land it stands in (1..5, 5 = Burcht/Schaal: {@code keizer_verslagen}); for the wall parts
  * ({@code poortdeur_n}, {@code vatting_n}, {@code torenbaan}) the wall / gate number 1..4, which open with the gate flag
- * {@code zone11_poort<n>_open}. {@code facing}: where its front looks (posters, boards, doors: the side you see it from; pipe breaks: along
+ * {@code zone11_poort<n>} (Z11Ids.poortVlag). {@code facing}: where its front looks (posters, boards, doors: the side you see it from; pipe breaks: along
  * the pipe; sails: the way the mill looks).
  */
 public class Z11DecorBlok extends Block implements EntityBlock {
@@ -66,10 +66,10 @@ public class Z11DecorBlok extends Block implements EntityBlock {
         return s.muur() ? Z11Kleur.poortOpen(bits, s.poort() > 0 ? s.poort() : ring) : Z11Kleur.vrij(bits, ring);
     }
 
-    /** Does a viewer with these bits see anything of it at all (the full Schaal only after the finale; the Keizer's back only before)? */
+    /** Does a viewer with these bits see anything of it at all (the full Schaal only with {@code zone11_schaal_vol}; the Keizer's back only before {@code keizer_verslagen})? */
     public static boolean zichtbaar(Soort s, int ring, int bits) {
         return switch (s) {
-            case SCHAAL_VOL -> Z11Kleur.vrij(bits, 5);
+            case SCHAAL_VOL -> (bits & Z11Kleur.SCHAAL_VOL) != 0;
             case KEIZERRUG -> !Z11Kleur.vrij(bits, 5);
             default -> true;
         };

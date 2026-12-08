@@ -107,7 +107,20 @@ public final class VadsrijkClient {
         nl.juiced.guhs.feature.vadsrijk.zone10.hallen.client.Z10HallenClient.init(modBus);   // z10-hallen
         nl.juiced.guhs.feature.vadsrijk.zone10.spelen.client.Z10SpelenClient.init(modBus);   // z10-spelen
         nl.juiced.guhs.feature.vadsrijk.zone10.leven.client.Z10LevenClient.init(modBus);   // z10-leven
-        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11KleurClient.init(modBus);   // z11-kleur VERZOEK
+        nl.juiced.guhs.feature.vadsrijk.zone11.wereld.client.Z11WereldClient.init(modBus);   // z11-land
+        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11KleurClient.init(modBus);   // z11-kleur
+        nl.juiced.guhs.feature.vadsrijk.zone11.land1.client.Z11Land1Client.init(modBus);   // z11-land1
+        nl.juiced.guhs.feature.vadsrijk.zone11.land2.client.Z11Land2Client.init(modBus);   // z11-land2
+        nl.juiced.guhs.feature.vadsrijk.zone11.land3.client.Z11Land3Client.init(modBus);   // z11-land3
+        nl.juiced.guhs.feature.vadsrijk.zone11.land4.client.Z11Land4Client.init(modBus);   // z11-land4
+        nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.client.Z11VerhaalClient.init(modBus);   // z11-verhaal
+        nl.juiced.guhs.feature.vadsrijk.zone11.wezens.client.Z11WezensClient.init(modBus);   // z11-wezens
+        nl.juiced.guhs.feature.vadsrijk.zone11.raid.client.Z11RaidClient.init(modBus);   // z11-raid
+        nl.juiced.guhs.feature.vadsrijk.zone11.finale.client.Z11FinaleClient.init(modBus);   // z11-finale
+        nl.juiced.guhs.feature.vadsrijk.zone11.rijdieren.client.Z11RijdierenClient.init(modBus);   // z11-rijden
+        nl.juiced.guhs.feature.vadsrijk.zone11.spelen.client.Z11SpelenClient.init(modBus);   // z11-spelen
+        nl.juiced.guhs.feature.vadsrijk.zone11.leven.client.Z11LevenClient.init(modBus);   // z11-leven
+        nl.juiced.guhs.feature.vadsrijk.zone11.afwerking.client.Z11AfwerkingClient.init(modBus);   // z11-afwerking
         nl.juiced.guhs.feature.vadsrijk.menu.client.MenuClient.init(modBus);   // U-TABS: the Vadsrijk-menu (key H, all tabs in one frame; keep last)
         nl.juiced.guhs.feature.vadsrijk.vint.client.VIntClient.init(modBus);   // V-INT: key H contexts (menu in the Vadsrijk, einde2 power elsewhere), bond/house/hud/spec tabs
     }

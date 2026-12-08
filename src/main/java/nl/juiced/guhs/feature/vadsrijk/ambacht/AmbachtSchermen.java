@@ -290,7 +290,7 @@ public final class AmbachtSchermen {
             if (zone == PiepHaken.ZONE && !PiepHaken.kent(p)) {
                 continue;   // (the Paradise only once you found it)
             }
-            if (Zone9Haken.verborgen(zone) || Zone10Haken.verborgen(zone)) {
+            if (Zone9Haken.verborgen(zone) || Zone10Haken.verborgen(zone) || Zone11Haken.verborgen(zone)) {
                 continue;   // z9: the closed book
             }
             for (NodeSoort a : NodeSoort.values()) {   // 1.10.4: per spot kind (dives count with the fishing spots)

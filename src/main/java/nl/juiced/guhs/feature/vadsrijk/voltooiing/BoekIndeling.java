@@ -10,7 +10,16 @@ import java.util.List;
  * indented sub-row right under its zone; Het Piep Paradijs ({@link #ERNA}) is a row of its own after zone 7; every other book without a zone number (e.g. the Ambachten) goes under "Overig".
  */
 public final class BoekIndeling {
-    public static final int EILANDEN = 5, MAX_ZONE = 12;
+    /** z11: the continent ends with zone 11 Het Keizerrijk (no "???" row 12 under "Het vasteland" any more). */
+    public static final int EILANDEN = 5, MAX_ZONE = 11;
+    /**
+     * z11-contract: the numbered zones of the "Het vasteland" group, 6..{@value #MAX_ZONE}: the rows that count for Vahoegje's wings over the
+     * mainland (BOUWPLAN11 6.1). Het Piep Paradijs ({@link #ERNA}, a row without a number) does NOT count (ronde 15); no-man's-land books
+     * neither (they are sub-rows, not zones).
+     */
+    public static boolean vleugelZone(int n) {
+        return n > EILANDEN && n <= MAX_ZONE;
+    }
     public static final int KOP = 0, ZONE = 1, PLAATS = 2, SUB = 3;
     /** The end of a no-man's-land book's id. */
     public static final String NIEMANDSLAND = "_niemandsland";

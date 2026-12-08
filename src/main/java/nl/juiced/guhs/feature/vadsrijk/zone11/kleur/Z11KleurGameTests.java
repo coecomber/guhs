@@ -18,6 +18,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
 import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11StandPayload;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11DecorBlok.Soort;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11TintBlok;
 import nl.juiced.guhs.gametest.GuhMockPlayer;
@@ -77,7 +80,7 @@ public class Z11KleurGameTests {
                 && Z11Palet.kleur(Z11TintBlok.Soort.VERF, 1, 0, 0, false) == Z11Palet.kleur(Z11TintBlok.Soort.VERF, 1, 2, 0, false));
         // the client's view: bits, and a wave running for ring 1 from (0, 0)
         Z11Kleur.Client.wis();
-        Z11Kleur.Client.zet(new Z11KleurPayloads.Stand(Z11Kleur.ringBit(2), false, 0, 0));
+        Z11Kleur.Client.zet(Z11Kleur.ringBit(2), true);
         eis(fout, "client: ring 2 freed, ring 1 not", Z11Kleur.Client.vrij(2) && !Z11Kleur.Client.vrij(1) && Z11Kleur.Client.vrijOp(2, 999, 999));
         Z11Golf g = new Z11Golf(1, 0, 0, 10, 110);
         Z11Kleur.Client.golf(g, 0);
@@ -124,6 +127,7 @@ public class Z11KleurGameTests {
             eis(fout, "Schaal empty and the back there before the finale", !Z11DecorBlok.zichtbaar(Soort.SCHAAL_VOL, 5, ba)
                     && Z11DecorBlok.zichtbaar(Soort.KEIZERRUG, 5, ba));
             Z11Kleur.zetRing(a, 5, true);
+            nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.zet(a, nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.VLAG_SCHAAL_VOL, true);
             ba = Z11Kleur.bits(a);
             eis(fout, "after the finale for A: Schaal full, back gone; B still the old", Z11DecorBlok.zichtbaar(Soort.SCHAAL_VOL, 5, ba)
                     && !Z11DecorBlok.zichtbaar(Soort.KEIZERRUG, 5, ba) && Z11DecorBlok.zichtbaar(Soort.KEIZERRUG, 5, bb));
@@ -160,8 +164,8 @@ public class Z11KleurGameTests {
             voor.addTag(Z11NpcSets.tag(1, false));
             na.addTag(Z11NpcSets.tag(1, true));
             eis(fout, "tags", Z11NpcSets.tag(1, false).equals("zone11_set:1:voor") && Z11NpcSets.tag(3, true).equals("zone11_set:3:na"));
-            Z11Kleur.stuur(a, true);
-            Z11Kleur.stuur(b, true);
+            Z11Kleur.controleer(a, true);
+            Z11Kleur.controleer(b, true);
             eis(fout, "both grey: both see the before set", Z11NpcSets.magZien(a, voor) && !Z11NpcSets.magZien(a, na) && Z11NpcSets.magZien(b, voor)
                     && !Z11NpcSets.magZien(b, na));
             Z11Kleur.zetRing(a, 1, true);
@@ -186,53 +190,55 @@ public class Z11KleurGameTests {
         af(helper, fout);
     }
 
-    /** The bitset: from the flags, sent on join and only when changed, a few bytes over the line, the client tells its listeners the old bits. */
+    /** One source of truth: the bits come from the contract's Z11Stand (Z11Ids names); a ring flip starts the wave; the client listeners hear the old bits. */
     @GuhTest(template = "empty", batch = B)
-    public static void bitsetSync(GameTestHelper helper) {
+    public static void bitsUitZ11Stand(GameTestHelper helper) {
         List<String> fout = new ArrayList<>();
         ServerPlayer p = speler(helper);
         try {
             eis(fout, "fresh: nothing", Z11Kleur.bits(p) == 0);
-            eis(fout, "first send", Z11Kleur.stuur(p, true));
-            eis(fout, "not again", !Z11Kleur.stuur(p, false));
-            Questlog.zetVlag(p, "zone11_ring3_vrij", true);
-            Questlog.zetVlag(p, "zone11_poort4_open", true);
-            Questlog.zetVlag(p, Z11Kleur.VLAG_VLEUGELS_VASTELAND, true);
-            nl.juiced.guhs.feature.vadsrijk.wereld.Littekens.zetKlaar(p, true);
+            Z11Kleur.controleer(p, true);
+            eis(fout, "joining: no wave", Z11Kleur.golf(p) == null);
+            Z11Stand.zet(p, Z11Ids.poortVlag(4), true);
+            Z11Stand.zet(p, Z11Ids.VLAG_VLEUGELS_VASTELAND, true);
+            eis(fout, "flag names of the contract", Z11Kleur.vlagRing(3).equals(Z11Ids.ringVrij(3)) && Z11Kleur.vlagRing(5).equals(Z11Ids.VLAG_KEIZER)
+                    && Z11Ids.poortVlag(2).equals("zone11_poort2"));
+            Z11Stand.zet(p, Z11Ids.ringVrij(3), true);   // (verhaal at the start of grauw_weg_3: the hook starts the wave)
             int b = Z11Kleur.bits(p);
-            eis(fout, "bits from the flags", Z11Kleur.vrij(b, 3) && !Z11Kleur.vrij(b, 1) && Z11Kleur.poortOpen(b, 4) && !Z11Kleur.poortOpen(b, 3)
-                    && (b & Z11Kleur.VLEUGELS_VASTELAND) != 0 && (b & Z11Kleur.VLEUGELS_EILANDEN) == 0 && (b & Z11Kleur.LITTEKENS) != 0);
-            eis(fout, "sent when changed (with the wave of ring 3)", Z11Kleur.stuur(p, false) && Z11Kleur.golf(p) != null && Z11Kleur.golf(p).golf().ring() == 3);
+            eis(fout, "bits from Z11Stand", Z11Kleur.vrij(b, 3) && !Z11Kleur.vrij(b, 1) && Z11Kleur.poortOpen(b, 4) && !Z11Kleur.poortOpen(b, 3)
+                    && (b & Z11Kleur.VLEUGELS_VASTELAND) != 0 && (b & Z11Kleur.VLEUGELS_EILANDEN) == 0 && (b & Z11Kleur.SCHAAL_VOL) == 0);
+            eis(fout, "the flip of ring 3 started its wave (via Z11Stand.BIJ_VLAG)", Z11Kleur.golf(p) != null && Z11Kleur.golf(p).golf().ring() == 3);
             Z11Kleur.klaarGolf(p);
-            eis(fout, "keizer_verslagen = ring 5 = the Oog's bit", !Z11Kleur.vrij(b, 5));
-            Questlog.zetVlag(p, Z11Kleur.VLAG_KEIZER, true);
-            eis(fout, "keizer bit", Z11Kleur.vrij(Z11Kleur.bits(p), 5) && (Z11Kleur.bits(p) & Z11Kleur.KEIZER) != 0);
+            Z11Kleur.controleer(p, false);
+            eis(fout, "no second wave without a new flip", Z11Kleur.golf(p) == null);
+            Z11Stand.zet(p, Z11Ids.VLAG_KEIZER, true);
+            Z11Stand.zet(p, Z11Ids.VLAG_SCHAAL_VOL, true);
+            int k = Z11Kleur.bits(p);
+            eis(fout, "keizer_verslagen = ring 5 = the Oog's bit; the full Schaal its own", Z11Kleur.vrij(k, 5) && (k & Z11Kleur.KEIZER) != 0
+                    && (k & Z11Kleur.SCHAAL_VOL) != 0);
+            eis(fout, "the wave starts at the contract's place or the gate", Z11Kleur.bron(1, 0, 0, null).length == 3
+                    && Z11Kleur.bron(1, 10, 10, new double[] {0, 0})[2] == Z11Proef.BEREIK);
             FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-            Z11KleurPayloads.Stand s = new Z11KleurPayloads.Stand(Z11Kleur.bits(p), true, 6380, -3640);
-            Z11KleurPayloads.Stand.STREAM_CODEC.encode(buf, s);
-            eis(fout, "small over the line (" + buf.readableBytes() + " bytes)", buf.readableBytes() <= 10 && Z11KleurPayloads.Stand.STREAM_CODEC.decode(buf).equals(s));
-            Z11KleurPayloads.Golf gp = Z11KleurPayloads.Golf.van(new Z11Golf(2, 6196.4, -3227.6, 300, 900));
-            buf = new FriendlyByteBuf(Unpooled.buffer());
-            Z11KleurPayloads.Golf.STREAM_CODEC.encode(buf, gp);
-            eis(fout, "the wave over the line", Z11KleurPayloads.Golf.STREAM_CODEC.decode(buf).equals(gp) && gp.golf().ring() == 2);
+            Z11KleurPayloads.Proef pr = new Z11KleurPayloads.Proef(true, 6380, -3640);
+            Z11KleurPayloads.Proef.STREAM_CODEC.encode(buf, pr);
+            eis(fout, "the proof payload over the line", Z11KleurPayloads.Proef.STREAM_CODEC.decode(buf).equals(pr));
             int[] gehoord = {-2};
             java.util.function.IntConsumer h = oud -> gehoord[0] = oud;
             Z11Kleur.Client.wis();
             Z11Kleur.Client.BIJ.add(h);
             try {
-                Z11Kleur.Client.zet(new Z11KleurPayloads.Stand(4, false, 0, 0));
-                eis(fout, "client: the first stand says -1 (draw everything)", gehoord[0] == -1 && Z11Kleur.Client.vrij(2));
-                Z11Kleur.Client.zet(new Z11KleurPayloads.Stand(4 | 8, true, 10, 20));
-                eis(fout, "client: told the old bits", gehoord[0] == 4 && Z11Kleur.Client.vrij(3) && Z11Kleur.Client.proef() != null);
+                Z11Kleur.Client.zet(Z11Kleur.bits(new Z11StandPayload(1 << Z11Stand.VLAGGEN.indexOf(Z11Ids.ringVrij(2)), 0, 0)), true);
+                eis(fout, "client: a fresh start says -1 (draw everything)", gehoord[0] == -1 && Z11Kleur.Client.vrij(2));
+                Z11Kleur.Client.zet(Z11Kleur.ringBit(2) | Z11Kleur.ringBit(3), false);
+                eis(fout, "client: told the old bits", gehoord[0] == Z11Kleur.ringBit(2) && Z11Kleur.Client.vrij(3));
                 gehoord[0] = -2;
-                Z11Kleur.Client.zet(new Z11KleurPayloads.Stand(4 | 8, true, 10, 20));
-                eis(fout, "client: the same stand again is quiet", gehoord[0] == -2);
+                Z11Kleur.Client.zet(Z11Kleur.ringBit(2) | Z11Kleur.ringBit(3), false);
+                eis(fout, "client: the same bits again are quiet", gehoord[0] == -2);
             } finally {
                 Z11Kleur.Client.BIJ.remove(h);
                 Z11Kleur.Client.wis();
             }
         } finally {
-            nl.juiced.guhs.feature.vadsrijk.wereld.Littekens.zetKlaar(p, false);
             p.discard();
         }
         af(helper, fout);

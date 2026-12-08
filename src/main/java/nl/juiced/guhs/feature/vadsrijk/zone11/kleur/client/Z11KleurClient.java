@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import nl.juiced.guhs.Guhs;
-import nl.juiced.guhs.feature.vadsrijk.wereld.Littekens;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Golf;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Kleur;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11KleurRegistry;
@@ -24,9 +24,12 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11KleurRegistry;
 /**
  * Zone 11 Het Keizerrijk, slice kleur, client: the tints (layer A, {@link Z11Tinten}), the wave ({@link Z11GolfClient}), the decor
  * ({@link Z11DecorRenderer}, {@link Z11DecorClient}), fog and filter (layer E, {@link Z11Sfeer}); the Oog is drawn by {@code WereldLucht}.
- * The bitset also feeds the zone-1 scars (the Littekens flag is one of its bits). Registered with one line in VadsrijkClient.
+ * The flags come from the contract's {@code Z11Stand.Client} (no sync of its own). Registered with one line in VadsrijkClient.
  */
 public final class Z11KleurClient {
+    /** Ticks since joining: a flag flip in the first two seconds is the join itself, not a wave. */
+    private static int sindsLogin;
+
     private Z11KleurClient() {
     }
 
@@ -49,10 +52,31 @@ public final class Z11KleurClient {
             if (verschil != 0) {
                 Z11GolfClient.herteken(verschil);
             }
-            Littekens.ontvanger.accept((nu & Z11Kleur.LITTEKENS) != 0);
         });
-        Z11KleurRegistry.golfOntvanger = g -> Z11GolfClient.start(g.golf());
+        // the one source of truth: the contract's Z11Stand; a ring flag that turns on while playing starts the wave
+        Z11Stand.Client.BIJ.add(paar -> Minecraft.getInstance().execute(() -> {
+            int oud = Z11Kleur.bits(paar[0]), nu = Z11Kleur.bits(paar[1]);
+            boolean vers = sindsLogin < 40;
+            int nieuw = nu & ~oud & Z11Kleur.RINGEN;
+            Minecraft mc = Minecraft.getInstance();
+            if (!vers && nieuw != 0 && mc.player != null) {
+                for (int n = 5; n >= 1; n--) {
+                    if ((nieuw & Z11Kleur.ringBit(n)) != 0) {
+                        Z11GolfClient.start(Z11Kleur.golfVoor(n, mc.player.getX(), mc.player.getZ(), Z11Kleur.Client.proef()));
+                        break;
+                    }
+                }
+            }
+            Z11Kleur.Client.zet(nu, vers);
+        }));
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
+            sindsLogin = 0;
+            Z11Kleur.Client.zet(Z11Kleur.bits(Z11Stand.Client.nu()), true);
+        });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
+            if (sindsLogin < 1000) {
+                sindsLogin++;
+            }
             Z11GolfClient.tick();
             Z11Sfeer.tick();
             Z11DecorClient.tick();

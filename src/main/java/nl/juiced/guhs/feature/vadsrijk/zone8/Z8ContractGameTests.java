@@ -134,6 +134,9 @@ public class Z8ContractGameTests {
                 }
             }
             for (String r : Wachtrijen.RAIDS) {
+                if (r.equals("zone11")) {
+                    continue;   // z11: the last raid is not one of Vahoegje's growth steps (BOUWPLAN11 7: he grows in hq17/hq18)
+                }
                 eis(fout, r + ": grows Vahoegje", Vahoegje.RAIDS.stream().anyMatch(x -> x.sleutel().equals(r + "raid")));
             }
             eis(fout, "raid queue by place", "z8".equals(Wachtrijen.welk(op(p, 5190, 68, -248), "")) && "z7".equals(Wachtrijen.welk(op(p, 3840, 64, -1866), ""))
@@ -148,12 +151,13 @@ public class Z8ContractGameTests {
         helper.succeed();
     }
 
-    /** Does zone n have this already? (zones 8, 9 and 10 each have their own list of what is still to come) */
+    /** Does zone n have this already? (zones 8, 9, 10 and 11 each have their own list of what is still to come) */
     private static boolean af(int n, String wat) {
         return n < 8 || !(switch (n) {
             case 8 -> WACHT;
             case 9 -> nl.juiced.guhs.feature.vadsrijk.zone9.Z9ContractGameTests.WACHT;
-            default -> nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT;   // z10 (and zone 11 until it has its own: add a case)
+            case 10 -> nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT;   // z10
+            default -> nl.juiced.guhs.feature.vadsrijk.zone11.Z11ContractGameTests.WACHT;   // z11 (the last zone)
         }).contains(wat);
     }
 

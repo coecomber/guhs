@@ -127,6 +127,7 @@ public final class AmbachtVerhaal {
         Zone8Haken.registreer();   // z8: Het Ridderrijk
         Zone9Haken.registreer();   // z9: Het Opengeslagen Boek
         Zone10Haken.registreer();   // z10: De Holle Berg
+        Zone11Haken.registreer();   // z11: Het Keizerrijk
         PiepHaken.registreer();   // Het Piep Paradijs (number 99 in these tables only)
         plekken();
         MateriaalTas.GEGEVEN.add(AmbachtVerhaal::verzameld);

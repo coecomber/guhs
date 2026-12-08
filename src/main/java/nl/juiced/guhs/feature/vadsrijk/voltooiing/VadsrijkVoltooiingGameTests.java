@@ -218,7 +218,7 @@ public class VadsrijkVoltooiingGameTests {
             }
         }
         long plaats = r.stream().filter(x -> x.soort() == BoekIndeling.PLAATS).count();
-        helper.assertTrue(plaats == 5 && n8 > 0, "placeholders for zones 8-12: " + plaats);
+        helper.assertTrue(plaats == 4 && n8 > 0, "placeholders for zones 8-11: " + plaats);   // z11: the continent ends at 11
         helper.assertTrue(kop > 0 && z6 == kop + 1 && nl == z6 + 1, "the mainland: zone 6, then no-man's-land: " + kop + "/" + z6 + "/" + nl);
         helper.assertTrue(r.get(nl).nr() == 6 && r.get(nl + 1).nr() == 7 && r.get(nl + 1).soort() == BoekIndeling.ZONE
                 && r.get(nl + 2).soort() == BoekIndeling.SUB && r.get(nl + 2).index() == 9, "zone 7 with its own no-man's-land under it");
@@ -297,7 +297,7 @@ public class VadsrijkVoltooiingGameTests {
             for (String id : VoltooiingTitels.CONTINENT) {
                 beloond.putBoolean(id, true);
             }
-            helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone9", "zone10", "zone8_niemandsland"))
+            helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone9", "zone10", "zone11", "zone8_niemandsland"))
                     && VoltooiingTitels.CONTINENT.stream().allMatch(id -> Voltooiing.beloond(p, id)), "every page rewarded");
             helper.assertTrue(!VoltooiingTitels.CONTINENT_AF && !nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd)
                     && !nl.juiced.guhs.feature.titels.Titels.kies(p, VoltooiingTitels.CONTINENT_TITEL), "not to be had before the continent is done");
@@ -335,8 +335,9 @@ public class VadsrijkVoltooiingGameTests {
         rijdieren.forEach((z, l) -> helper.assertTrue(ids(Voltooiing.zone(z), "rijdier").equals(l), z + " mounts: " + ids(Voltooiing.zone(z), "rijdier")));
         int som = 0;
         for (int n = 1; n <= nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.MAX_ZONE; n++) {   // 1.12: zones 8 and 9 too
-            if (n == 10 && nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT.contains("boek")) {
-                continue;   // z10: its page comes with the verhaal slice (it takes "boek" off the list)
+            if (n == 10 && nl.juiced.guhs.feature.vadsrijk.zone10.Z10ContractGameTests.WACHT.contains("boek")
+                    || n == 11 && nl.juiced.guhs.feature.vadsrijk.zone11.Z11ContractGameTests.WACHT.contains("boek")) {
+                continue;   // z10, z11: the page comes with the verhaal slice (it takes "boek" off the list)
             }
             ZoneBoek z = Voltooiing.zone("zone" + n);
             Categorie h = categorie(z, "huisdier"), r = categorie(z, "rijdier");

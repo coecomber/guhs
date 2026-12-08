@@ -70,7 +70,8 @@ public final class ReiskaartIndeling {
             new Plek("vadswatt", 7, 3840, -1866, VadsrijkZones.LAND_Z7),
             new Plek("ridderrijk", 8, 5190, -248, VadsrijkZones.LAND_Z8),   // z8: De Driesprong
             new Plek("opengeslagen_boek", 9, 5994, -984, VadsrijkZones.LAND_Z9),   // z9: De Boekenlegger
-            new Plek("holle_berg", 10, 5246, -2371, VadsrijkZones.LAND_Z10));   // z10: Onderdak
+            new Plek("holle_berg", 10, 5246, -2371, VadsrijkZones.LAND_Z10),   // z10: Onderdak
+            new Plek("keizerrijk", 11, 5935, -3010, VadsrijkZones.LAND_Z11));   // z11: Zuchtdorp (Z11WereldPlekken.AANKOMST)
 
     @Nullable
     public static Plek plek(String id) {
@@ -149,5 +150,9 @@ public final class ReiskaartIndeling {
             new Naam("z8_jachtbos", 8, 5340, -110),
             new Naam("z8_dassenland", 8, 5640, -450),
             new Naam("z9_boek", 9, 5940, -1250),
-            new Naam("zone10_berg", 10, 5200, -2900));
+            new Naam("zone10_berg", 10, 5200, -2900),
+            new Naam("zone11_land1", 11, 6150, -2900),   // z11: the rings (labels inside the walls only show the names, never what is there)
+            new Naam("zone11_land2", 11, 6560, -3220),
+            new Naam("zone11_stad", 11, 6300, -3330),
+            new Naam("zone11_burcht", 11, 6380, -3640));
 }

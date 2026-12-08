@@ -485,6 +485,8 @@ class Zones:
                 return zn
         if 5568 <= x <= 6335 and -1664 <= z <= -833:            # zone 9 Het Opengeslagen Boek (indeling.TEGELS)
             return 9
+        if 5824 <= x <= 6847 and -4032 <= z <= -2497 or 5440 <= x <= 5823 and -4032 <= z < -3712:   # zone 11 Het Keizerrijk (indeling.LAND; in zone 10's columns only north of it)
+            return 11
         if 4672 <= x <= 5823 and -3712 <= z <= -2113:          # zone 10 De Holle Berg (indeling.LAND)
             return 10
         if x < 660 and z > -700:

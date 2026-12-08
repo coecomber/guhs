@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * <p>The tables are read at call time (items' {@code lootErbij} adds pieces at server start, so a cache could miss them).
  */
 public final class ZonePools {
-    public static final int ZONES = 10;   // Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*); z9: Het Opengeslagen Boek (z9wezens:*)
+    public static final int ZONES = 11;   // z11: Het Keizerrijk (z11wezens:*); Z7-wezens: zone 7 Vadswatt (z7wezens:* tables); z8: Het Ridderrijk (z8wezens:*); z9: Het Opengeslagen Boek (z9wezens:*)
 
     private ZonePools() {
     }

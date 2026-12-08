@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.BiFunction;
 import java.util.function.IntConsumer;
 
 import javax.annotation.Nullable;
@@ -16,37 +15,40 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import nl.juiced.guhs.feature.vadsrijk.kern.KernPayloads;
 import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
-import nl.juiced.guhs.feature.vadsrijk.npc.Questlog;
-import nl.juiced.guhs.feature.vadsrijk.rijdier.Vahoegje;
-import nl.juiced.guhs.feature.vadsrijk.wereld.Littekens;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11StandPayload;
+import nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken;
 
 /**
- * Zone 11 Het Keizerrijk, slice kleur: "het grauw trekt weg", per player (BOUWPLAN11 4, VERHAAL11 5.2). The server never changes a block; it
- * only keeps every player's client told which lands are freed for him, and starts the wave when one is freed while he is online.
- * <p><b>The bitset</b> ({@link #bits}): the Littekens flag made general, one small int for every per-player sky/land thing: bit 0 the zone-1
- * scars healed ({@code zone1_klaar}), bits 1-4 ring I-IV freed ({@code zone11_ring<n>_vrij}), bit 5 {@code keizer_verslagen} (ring 5 =
- * Burcht + Schaal, and the Oog turns pink), bits 6/7 {@code vleugels_eilanden} / {@code vleugels_vasteland} (Vahoegje's wing rule, BOUWPLAN11
- * 6.1: the flags are set by whoever computes them), bits 8-11 gate 1-4 open ({@code zone11_poort<n>_open}, the decor's doors). Sent on join
- * and on every change (checked once a second, at once after {@link #zetRing} / {@link #zetPoort} / {@link #stuur}).
- * <p><b>The wave</b>: when a ring bit turns on while the player is online (not the first send after joining: then everything is drawn freed at
- * once), {@link Z11KleurPayloads.Golf} goes out first: the client rebuilds that ring's chunk sections behind a growing front ({@link Z11Golf},
- * 18 s), the npc sets swap behind the same front here ({@link #vrijOp}). The start per ring: {@link #BRON} (the story slice may set the real
- * spot: the pump of Stilleveen, the main tap of Pompstation Zuid, De Omroeptoren, the barracks doors), else gate n (VERHAAL11 5.2 / brief).
- * <p>Other slices: set the flags with {@link #zetRing} / {@link #zetPoort} (or {@code Questlog.zetVlag} + {@link #stuur}); never call the
- * client. Npc sets: give an entity the tag {@code zone11_set:<ring>:voor} or {@code zone11_set:<ring>:na} ({@link Z11NpcSets}).
+ * Zone 11 Het Keizerrijk, slice kleur: "het grauw trekt weg", per player (BOUWPLAN11 4, VERHAAL11 5.2). The server never changes a block.
+ * <p><b>One source of truth:</b> the contract's {@link Z11Stand} (sent everywhere in the Vadsrijk, at login and on every change). This class
+ * only reads it, as a small bit layout of its own ({@link #bits}): bits 1-4 ring I-IV freed ({@link Z11Ids#ringVrij}), bit 5
+ * {@code keizer_verslagen} (= ring 5, the Burcht; the Oog turns pink), bits 6/7 the wings, bits 8-11 gate 1-4 open ({@link Z11Ids#poortVlag}),
+ * bit 12 {@code zone11_schaal_vol}. There is no flag sync of its own; the only own payload is the dev proof village ({@link Z11KleurPayloads.Proef}).
+ * The zone-1 scars keep their own {@code Littekens.Vlag}.
+ * <p><b>The wave</b>: when a ring flag turns on while the player is online (verhaal sets it with {@code Z11Stand.zet} at the start of
+ * {@code grauw_weg_<n>}), the client starts the wave on the flip it sees in {@code Z11Stand.Client.BIJ} (not in the first seconds after joining:
+ * then everything is drawn freed at once) and the server starts the same wave ({@link Z11Stand#BIJ_VLAG}, or the once-a-second check) so the
+ * npc sets swap behind the same front ({@link #vrijOp}). Both compute it from the same data: the start {@link #bron} (the place ids of the
+ * contract: the pump of Stilleveen, Pompstation Zuid, De Omroeptoren, the barracks, the Schaal; else gate n) and {@link Z11Golf}.
+ * <p>Other slices: set flags with {@code Z11Stand.zet} (or {@link #zetRing} / {@link #zetPoort}); npc sets with the tag
+ * {@code zone11_set:<ring>:voor|na} ({@link Z11NpcSets}).
  */
 public final class Z11Kleur {
     public static final String K = "vadsrijk.zone11kleur.";
-    public static final String VLAG_KEIZER = Vahoegje.VLAG_KEIZER;
-    public static final String VLAG_VLEUGELS_EILANDEN = "vleugels_eilanden", VLAG_VLEUGELS_VASTELAND = "vleugels_vasteland";
-    /** Bits. */
-    public static final int LITTEKENS = 1, KEIZER = 1 << 5, VLEUGELS_EILANDEN = 1 << 6, VLEUGELS_VASTELAND = 1 << 7;
+    /** Bits (see the class comment). */
+    public static final int KEIZER = 1 << 5, VLEUGELS_EILANDEN = 1 << 6, VLEUGELS_VASTELAND = 1 << 7, SCHAAL_VOL = 1 << 12;
+    /** All ring bits (1..5). */
+    public static final int RINGEN = 0b111110;
     /** Spelerdata {@code extra("zone11kleur")}: the dev proof village ({@code px, py, pz}). */
     public static final String DATA = "zone11kleur";
-    /** Where the wave of ring n starts (the story slice may put its spot here); null / missing = gate n (ring 5: the middle of the Schaal). */
-    public static final Map<Integer, BiFunction<ServerPlayer, Integer, BlockPos>> BRON = new ConcurrentHashMap<>();
+    /** Where the wave of ring 1..5 starts (VERHAAL11 5.2; contract place ids); a missing place = gate n (ring 5: the Schaal's middle). */
+    public static final List<String> BRON = List.of("zone11_dorpspomp_stilleveen", "zone11_pomp_zuid", "zone11_omroeptoren", "zone11_kazerne",
+            Z11Ids.SCHAAL);
 
-    private static final Map<UUID, Integer> GESTUURD = new ConcurrentHashMap<>();
+    /** Per player: the bits last seen (the flip check), and the wave running. */
+    private static final Map<UUID, Integer> GEZIEN = new ConcurrentHashMap<>();
     private static final Map<UUID, Actief> GOLVEN = new ConcurrentHashMap<>();
 
     /** A wave running for a player: since game time {@code start}. */
@@ -57,12 +59,9 @@ public final class Z11Kleur {
     }
 
     // ---- flags ----------------------------------------------------------------------------------------------------------------------
+    /** The Z11Stand flag behind ring n (1..4; 5 = keizer_verslagen). */
     public static String vlagRing(int n) {
-        return n >= 5 ? VLAG_KEIZER : "zone11_ring" + n + "_vrij";
-    }
-
-    public static String vlagPoort(int n) {
-        return "zone11_poort" + n + "_open";
+        return n >= 5 ? Z11Ids.VLAG_KEIZER : Z11Ids.ringVrij(n);
     }
 
     /** The bit of ring n (1..5; 5 = keizer_verslagen). */
@@ -74,9 +73,6 @@ public final class Z11Kleur {
         return 1 << (7 + n);
     }
 
-    /** All ring bits (1..5). */
-    public static final int RINGEN = 0b111110;
-
     public static boolean vrij(int bits, int ring) {
         return ring >= 1 && (bits & ringBit(ring)) != 0;
     }
@@ -85,76 +81,61 @@ public final class Z11Kleur {
         return n >= 1 && n <= 4 && (bits & poortBit(n)) != 0;
     }
 
-    private static boolean vlag(ServerPlayer p, String v) {
-        try {
-            return Questlog.vlag(p, v);
-        } catch (RuntimeException e) {
-            return false;
-        }
-    }
-
-    /** This player's bitset (see the class comment). */
-    public static int bits(ServerPlayer p) {
+    /** The bits of a Z11Stand (server or client). */
+    public static int bits(Z11StandPayload s) {
         int b = 0;
-        try {
-            if (Littekens.klaar(p)) {
-                b |= LITTEKENS;
-            }
-        } catch (RuntimeException e) {
-            // (no data yet)
-        }
         for (int n = 1; n <= 4; n++) {
-            if (vlag(p, vlagRing(n))) {
+            if (Z11Stand.vlag(s, Z11Ids.ringVrij(n))) {
                 b |= ringBit(n);
             }
-            if (vlag(p, vlagPoort(n))) {
+            if (Z11Stand.vlag(s, Z11Ids.poortVlag(n))) {
                 b |= poortBit(n);
             }
         }
-        try {
-            if (Vahoegje.keizer(p)) {
-                b |= KEIZER;
-            }
-        } catch (RuntimeException e) {
-            // (no data yet)
+        if (Z11Stand.vlag(s, Z11Ids.VLAG_KEIZER)) {
+            b |= KEIZER;
         }
-        if (vlag(p, VLAG_VLEUGELS_EILANDEN)) {
+        if (Z11Stand.vlag(s, Z11Ids.VLAG_VLEUGELS_EILANDEN)) {
             b |= VLEUGELS_EILANDEN;
         }
-        if (vlag(p, VLAG_VLEUGELS_VASTELAND)) {
+        if (Z11Stand.vlag(s, Z11Ids.VLAG_VLEUGELS_VASTELAND)) {
             b |= VLEUGELS_VASTELAND;
+        }
+        if (Z11Stand.vlag(s, Z11Ids.VLAG_SCHAAL_VOL)) {
+            b |= SCHAAL_VOL;
         }
         return b;
     }
 
-    /** Frees (or greys again) ring n (1..5) for this player and tells his client at once (with the wave when it turns on). */
+    /** This player's bits (from his quest flags, via Z11Stand). */
+    public static int bits(ServerPlayer p) {
+        try {
+            return bits(Z11Stand.van(p));
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    /** Frees (or greys again) ring n (1..5) for this player (Z11Stand.zet: sent at once; the wave follows the flip). */
     public static void zetRing(ServerPlayer p, int n, boolean vrij) {
-        Questlog.zetVlag(p, vlagRing(n), vrij);
-        if (n >= 5 && !vrij) {
-            Spelers.data(p).gezien.remove("vahoegje:keizer");
-        }
-        stuur(p, false);
+        Z11Stand.zet(p, vlagRing(n), vrij);
+        controleer(p, false);
     }
 
-    /** Opens (or shuts) gate n (1..4) for this player and tells his client at once. */
+    /** Opens (or shuts) gate n (1..4) for this player. */
     public static void zetPoort(ServerPlayer p, int n, boolean open) {
-        Questlog.zetVlag(p, vlagPoort(n), open);
-        stuur(p, false);
+        Z11Stand.zet(p, Z11Ids.poortVlag(n), open);
+        controleer(p, false);
     }
 
-    // ---- sending --------------------------------------------------------------------------------------------------------------------
+    // ---- the flip check (server) ----------------------------------------------------------------------------------------------------
     /**
-     * Sends the bitset when it changed ({@code eerst}: always, and as a fresh start: no wave, the client draws what is freed at once). A ring
-     * that turned on now gets its wave (the highest one, when several turn on together; the others are simply there).
-     *
-     * @return whether something was sent
+     * Looks at this player's bits: a ring that turned on gets its wave (the highest one when several turn on together); any ring change makes
+     * the tracker look again at the npc sets. {@code eerst}: just joined, nothing waves.
      */
-    public static boolean stuur(ServerPlayer p, boolean eerst) {
+    public static void controleer(ServerPlayer p, boolean eerst) {
         int b = bits(p);
-        Integer oud = GESTUURD.get(p.getUUID());
-        if (!eerst && oud != null && oud == b) {
-            return false;
-        }
+        Integer oud = GEZIEN.put(p.getUUID(), b);
         if (!eerst && oud != null) {
             int nieuw = b & ~oud & RINGEN;
             for (int n = 5; n >= 1 && nieuw != 0; n--) {
@@ -164,60 +145,43 @@ public final class Z11Kleur {
                 }
             }
         }
-        GESTUURD.put(p.getUUID(), b);
-        BlockPos pr = proef(p);
-        verstuur(p, new Z11KleurPayloads.Stand(b, pr != null, pr == null ? 0 : pr.getX(), pr == null ? 0 : pr.getZ()));
         if (oud == null || ((oud ^ b) & RINGEN) != 0) {
             Z11NpcSets.kijkOpnieuw(p);
         }
-        return true;
     }
 
-    private static void verstuur(ServerPlayer p, net.minecraft.network.protocol.common.custom.CustomPacketPayload pl) {
-        if (p.connection == null) {
-            return;
+    /** Where the wave of ring n starts for a viewer at (px, pz) with this proof village (null = none): the proof's pump, the place, the gate. */
+    public static double[] bron(int n, double px, double pz, @Nullable double[] proef) {
+        if (proef != null && Math.hypot(px - proef[0], pz - proef[1]) < 300) {
+            return new double[] {proef[0] + Z11Proef.POMP_DX, proef[1] + Z11Proef.POMP_DZ, Z11Proef.BEREIK};
         }
-        try {
-            KernPayloads.stuur(p, pl);
-        } catch (RuntimeException e) {
-            // (a test player without a real connection)
-        }
-    }
-
-    /** Where the wave of ring n starts for this player: his proof village (dev), {@link #BRON}, else gate n / the Schaal. */
-    public static BlockPos bron(ServerPlayer p, int n) {
-        BlockPos pr = proef(p);
-        if (pr != null && pr.closerThan(p.blockPosition(), 300)) {
-            return pr.offset(Z11Proef.POMP_DX, 0, Z11Proef.POMP_DZ);
-        }
-        BiFunction<ServerPlayer, Integer, BlockPos> f = BRON.get(n);
-        BlockPos b = f == null ? null : f.apply(p, n);
+        BlockPos b = Z11WereldPlekken.plek(BRON.get(Math.max(1, Math.min(5, n)) - 1));
         if (b != null) {
-            return b;
+            return new double[] {b.getX() + 0.5, b.getZ() + 0.5, 0};
         }
         if (n >= 5) {
-            return BlockPos.containing(Z11Ring.CX, 150, Z11Ring.CZ);
+            return new double[] {Z11Ring.CX, Z11Ring.CZ, 0};
         }
         double[] g = Z11Ring.poort(n);
-        return BlockPos.containing(g[0], 100, g[1]);
+        return new double[] {g[0], g[1], 0};
     }
 
-    /** Starts the wave of ring n for this player now (also the dev command): the client gets it before the ring's bit. */
+    /** The wave of ring n for a viewer at (px, pz). */
+    public static Z11Golf golfVoor(int n, double px, double pz, @Nullable double[] proef) {
+        double[] o = bron(n, px, pz, proef);
+        return Z11Golf.van(n, o[0], o[1], px, pz, o[2]);
+    }
+
+    /** Starts the wave of ring n for this player now (server side: the npc sets; his client starts its own on the same flip). */
     public static Z11Golf startGolf(ServerPlayer p, int n) {
-        BlockPos o = bron(p, n);
-        BlockPos pr = proef(p);
-        boolean inProef = pr != null && pr.closerThan(p.blockPosition(), 300);
-        Z11Golf g = Z11Golf.van(n, o.getX() + 0.5, o.getZ() + 0.5, p.getX(), p.getZ(), inProef ? Z11Proef.BEREIK : 0);
-        GOLVEN.put(p.getUUID(), new Actief(g, p.level().getGameTime()));
-        verstuur(p, Z11KleurPayloads.Golf.van(g));
-        return g;
-    }
-
-    /** Ends this player's wave now (everything of the ring counts as passed; a skipped scene, the tests). */
-    public static void klaarGolf(ServerPlayer p) {
-        if (GOLVEN.remove(p.getUUID()) != null) {
-            Z11NpcSets.kijkOpnieuw(p);
+        Actief a = GOLVEN.get(p.getUUID());
+        if (a != null && a.golf().ring() == n && p.level().getGameTime() - a.start() < 40) {
+            return a.golf();   // (the hook and the check both saw the flip)
         }
+        BlockPos pr = proef(p);
+        Z11Golf g = golfVoor(n, p.getX(), p.getZ(), pr == null ? null : new double[] {pr.getX() + 0.5, pr.getZ() + 0.5});
+        GOLVEN.put(p.getUUID(), new Actief(g, p.level().getGameTime()));
+        return g;
     }
 
     @Nullable
@@ -225,10 +189,17 @@ public final class Z11Kleur {
         return GOLVEN.get(p.getUUID());
     }
 
+    /** Ends this player's wave now (everything of the ring counts as passed; the tests). */
+    public static void klaarGolf(ServerPlayer p) {
+        if (GOLVEN.remove(p.getUUID()) != null) {
+            Z11NpcSets.kijkOpnieuw(p);
+        }
+    }
+
     /** Is ring n freed for this player at x/z right now (the flag, and the wave front already past the spot)? */
     public static boolean vrijOp(ServerPlayer p, int ring, double x, double z) {
-        Integer gestuurd = GESTUURD.get(p.getUUID());   // (what his client was told; asked per tracked entity, so no flag reading here)
-        if (!vrij(gestuurd != null ? gestuurd : bits(p), ring)) {
+        Integer gezien = GEZIEN.get(p.getUUID());   // (asked per tracked entity: no flag reading here)
+        if (!vrij(gezien != null ? gezien : bits(p), ring)) {
             return false;
         }
         Actief a = GOLVEN.get(p.getUUID());
@@ -254,15 +225,39 @@ public final class Z11Kleur {
         t.putInt("px", b.getX());
         t.putInt("py", b.getY());
         t.putInt("pz", b.getZ());
-        stuur(p, true);
+        stuurProef(p);
+    }
+
+    /** Tells his client where his proof village is (dev; the fog counts it as land I, the wave starts at its pump). */
+    static void stuurProef(ServerPlayer p) {
+        BlockPos pr = proef(p);
+        if (p.connection == null) {
+            return;
+        }
+        try {
+            KernPayloads.stuur(p, new Z11KleurPayloads.Proef(pr != null, pr == null ? 0 : pr.getX(), pr == null ? 0 : pr.getZ()));
+        } catch (RuntimeException e) {
+            // (a test player without a real connection)
+        }
     }
 
     // ---- ticking --------------------------------------------------------------------------------------------------------------------
+    static void register() {
+        Z11Stand.BIJ_VLAG.add((p, vlag) -> {
+            for (int n = 1; n <= 5; n++) {
+                if (vlag.equals(vlagRing(n))) {
+                    controleer(p, false);
+                    return;
+                }
+            }
+        });
+    }
+
     static void tick(MinecraftServer server) {
         long t = server.overworld().getGameTime();
-        if (t % 20 == 0) {
+        if (t % 20 == 7) {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                stuur(p, false);
+                controleer(p, false);
             }
         }
         if (t % 10 == 0 && !GOLVEN.isEmpty()) {
@@ -281,46 +276,49 @@ public final class Z11Kleur {
     }
 
     static void vergeet(UUID id) {
-        GESTUURD.remove(id);
+        GEZIEN.remove(id);
         GOLVEN.remove(id);
     }
 
     // ---- client state (common code, so the gametests can read it) ---------------------------------------------------------------------
-    /** What this client knows: its bits, the running wave, its proof village. The client slice reads it; nothing here touches client classes. */
+    /**
+     * What this client knows: its bits (from {@code Z11Stand.Client}, fed by the client slice), the running wave, its proof village. Nothing
+     * here touches client classes.
+     */
     public static final class Client {
         private static volatile int bits;
-        private static volatile boolean ontvangen;
         @Nullable
         private static volatile Z11Golf golf;
         /** Ticks since the wave started (fractional, set by the client's frame clock). */
         private static volatile double golfT;
         private static volatile boolean proef;
         private static volatile int proefX, proefZ;
-        /** Told the OLD bits after every change. */
+        /** Told the OLD bits after every change (-1 = a fresh start: draw everything). */
         public static final List<IntConsumer> BIJ = new CopyOnWriteArrayList<>();
 
         private Client() {
         }
 
-        public static void zet(Z11KleurPayloads.Stand s) {
+        /** New bits (from Z11Stand.Client, or a test); {@code vers} = a fresh start (joining), listeners get -1. */
+        public static void zet(int nieuw, boolean vers) {
             int oud = bits;
-            boolean eerste = !ontvangen;
-            bits = s.bits();
-            proef = s.proef();
-            proefX = s.proefX();
-            proefZ = s.proefZ();
-            ontvangen = true;
-            if (eerste || oud != s.bits()) {
+            bits = nieuw;
+            if (vers || oud != nieuw) {
                 for (IntConsumer c : BIJ) {
-                    c.accept(eerste ? -1 : oud);
+                    c.accept(vers ? -1 : oud);
                 }
             }
+        }
+
+        public static void zetProef(Z11KleurPayloads.Proef p) {
+            proef = p.proef();
+            proefX = p.x();
+            proefZ = p.z();
         }
 
         /** Back to nothing (logging out). */
         public static void wis() {
             bits = 0;
-            ontvangen = false;
             golf = null;
             proef = false;
         }

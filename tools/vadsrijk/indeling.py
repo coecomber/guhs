@@ -43,6 +43,7 @@ LAND = {
     "z8": (4544, -832, 5823, 127),     # zone 8 Het Ridderrijk
     "z9": (5568, -1664, 6335, -833),   # zone 9 Het Opengeslagen Boek
     "z10": (4672, -3712, 5823, -2113),   # zone 10 De Holle Berg
+    "z11": (5440, -4032, 6847, -2497),   # zone 11 Het Keizerrijk (tx 85..106 x tz -63..-40; overlaps zone 10: only VastelandVorm.inKeizer there)
 }
 
 # airship harbours of the transitions (W-3 §4): id -> (name, x, y-stand, z, zone). POI ids: haven_<van>_<naar>_vertrek

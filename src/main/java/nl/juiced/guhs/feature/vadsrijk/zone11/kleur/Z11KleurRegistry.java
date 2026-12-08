@@ -1,7 +1,6 @@
 package nl.juiced.guhs.feature.vadsrijk.zone11.kleur;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -29,6 +28,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.feature.vadsrijk.kern.VadsrijkCommando;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids;
+import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand;
 import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11TintBlok.Soort;
 
 /**
@@ -37,7 +38,10 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11TintBlok.Soort;
  * <ul>
  * <li>{@code proef}: a small grey village round you (3 houses, trees, a field, a pipe, a poster, a pump, npc sets; {@link Z11Proef});</li>
  * <li>{@code ring <n> vrij|grauw}: free ring n (with the wave) or grey it again; 5 = keizer_verslagen (also the Oog);</li>
- * <li>{@code poort <n> open|dicht}, {@code golf <n>} (play the wave of ring n again), {@code alles grauw}, {@code stand}.</li>
+ * <li>{@code poort <n> open|dicht}, {@code schaal vol|leeg}, {@code golf <n>} (play the wave of ring n again), {@code alles grauw}, {@code stand}.</li>
+ * </ul>
+ * All flags go through the contract's {@code Z11Stand.zet} (one source of truth).
+ * <ul>
  * </ul>
  * Registered with one line in VadsrijkFeature (register + payloads); client {@code client.Z11KleurClient}.
  */
@@ -90,26 +94,17 @@ public final class Z11KleurRegistry {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> Z11Kleur.tick(e.getServer()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
-                Z11Kleur.stuur(p, true);
-            }
-        });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer p) {
-                Z11Kleur.stuur(p, true);
+                Z11Kleur.controleer(p, true);
+                Z11Kleur.stuurProef(p);
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> Z11Kleur.vergeet(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener(Z11KleurRegistry::commandos);
+        Z11Kleur.register();
     }
 
-    /** Client hooks (set by the client slice). */
-    public static Consumer<Z11KleurPayloads.Stand> standOntvanger = Z11Kleur.Client::zet;
-    public static Consumer<Z11KleurPayloads.Golf> golfOntvanger = g -> {
-    };
-
     public static void payloads(PayloadRegistrar registrar) {
-        registrar.playToClient(Z11KleurPayloads.Stand.TYPE, Z11KleurPayloads.Stand.STREAM_CODEC, (s, c) -> c.enqueueWork(() -> standOntvanger.accept(s)));
-        registrar.playToClient(Z11KleurPayloads.Golf.TYPE, Z11KleurPayloads.Golf.STREAM_CODEC, (s, c) -> c.enqueueWork(() -> golfOntvanger.accept(s)));
+        registrar.playToClient(Z11KleurPayloads.Proef.TYPE, Z11KleurPayloads.Proef.STREAM_CODEC, (s, c) -> c.enqueueWork(() -> Z11Kleur.Client.zetProef(s)));
     }
 
     // ---- dev ------------------------------------------------------------------------------------------------------------------------
@@ -132,7 +127,7 @@ public final class Z11KleurRegistry {
         for (int n = 1; n <= 4; n++) {
             s.append(Z11Kleur.poortOpen(b, n) ? n : "-");
         }
-        s.append("], littekens ").append((b & Z11Kleur.LITTEKENS) != 0 ? "heel" : "grijs").append(", bits ").append(b);
+        s.append("], schaal ").append((b & Z11Kleur.SCHAAL_VOL) != 0 ? "vol" : "leeg").append(", bits ").append(b);
         return s.toString();
     }
 
@@ -180,13 +175,21 @@ public final class Z11KleurRegistry {
         w.then(dev("alles").then(Commands.literal("grauw").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             for (int n = 1; n <= 5; n++) {
-                nl.juiced.guhs.feature.vadsrijk.npc.Questlog.zetVlag(p, Z11Kleur.vlagRing(n), false);
+                Z11Kleur.zetRing(p, n, false);
             }
             for (int n = 1; n <= 4; n++) {
-                nl.juiced.guhs.feature.vadsrijk.npc.Questlog.zetVlag(p, Z11Kleur.vlagPoort(n), false);
+                Z11Kleur.zetPoort(p, n, false);
             }
-            nl.juiced.guhs.feature.vadsrijk.kern.Spelers.data(p).gezien.remove("vahoegje:keizer");
-            Z11Kleur.stuur(p, false);
+            Z11Stand.zet(p, Z11Ids.VLAG_SCHAAL_VOL, false);
+            return zeg(c.getSource(), stand(p));
+        })));
+        w.then(dev("schaal").then(Commands.literal("vol").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            Z11Stand.zet(p, Z11Ids.VLAG_SCHAAL_VOL, true);
+            return zeg(c.getSource(), stand(p));
+        })).then(Commands.literal("leeg").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            Z11Stand.zet(p, Z11Ids.VLAG_SCHAAL_VOL, false);
             return zeg(c.getSource(), stand(p));
         })));
         w.then(dev("stand").executes(c -> zeg(c.getSource(), stand(c.getSource().getPlayerOrException()))));

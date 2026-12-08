@@ -22,7 +22,7 @@ public final class ZonePoortConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        OPEN = b.comment("Het Vadsrijk: hoeveel zones er open zijn (1 = alleen Knuffelkamp + zone 1 Het Klodderdal, 6 = t/m Het Zijdeland, 7 = ook Vadswatt, 8 = ook Het Ridderrijk, 9 = ook Het Opengeslagen Boek, 10 = ook De Holle Berg).",
+        OPEN = b.comment("Het Vadsrijk: hoeveel zones er open zijn (1 = alleen Knuffelkamp + zone 1 Het Klodderdal, 6 = t/m Het Zijdeland, 7 = ook Vadswatt, 8 = ook Het Ridderrijk, 9 = ook Het Opengeslagen Boek, 10 = ook De Holle Berg, 11 = ook Het Keizerrijk).",
                         "Alles voorbij deze zone is dicht voor spelers: geen schip, geen reis, geen quests, geen dungeon daar;",
                         "wie er toch komt, wordt vriendelijk teruggezet. Ops en creative mogen er altijd in (testen).",
                         "Tijdens het spelen aanpassen kan ook: /guhs vadsrijk zones open <n> (meteen actief, wordt bewaard).")

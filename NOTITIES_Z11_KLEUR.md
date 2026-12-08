@@ -2,19 +2,24 @@
 
 ## HERVATTEN
 - **Klaar:** alle vier lagen (A tint, B decor, C npc-sets, E mist/filter), de golf, het Oog in alle zones + de Burcht in de verte, de bitset,
-  `tint11.py`, de proef (`/guhs vadsrijk zone11kleur proef`), gametests `Z11Kleur` (5).
-- **Bezig:** niets (wacht op de integrator: merge van `126-z11` zodra het contract er is, dan vlagnamen/plekken gelijk trekken, zie Verzoeken).
-- **Volgende:** (na het contract) `Z11Kleur.BRON` laten wijzen naar `Z11WereldPlekken.plek("zone11_golf_<n>")` (of wat Z11_IDS noemt); poortvlaggen
-  op de namen uit Z11_IDS; de verhaalslice roept `Z11Kleur.zetRing(p, n, true)` aan het begin van `grauw_weg_n`.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Kleur`
-  log `guhs_vw_tools/z11kleur/t1.log`: 6/6 groen (5 eigen + 1). compileJava schoon (c2.log).
+  `tint11.py`, de proef (`/guhs vadsrijk zone11kleur proef`), gametests `Z11Kleur` (5: tintPerVlag, decorPerKijker, npcSetPerKijker, bitsUitZ11Stand, oogMaatPerZone).
+- **Merge 126-z11 (26bcbb906) gedaan** en gelijkgetrokken: ALLE vlaggen komen uit `Z11Stand` (Z11Ids-namen: `zone11_ring<n>_vrij`, `zone11_poort<n>`,
+  `keizer_verslagen`, `zone11_schaal_vol`, `vleugels_*`). Geen eigen vlag-sync meer: de client leest `Z11Stand.Client` (BIJ = de golf op het omslaan),
+  de server `Z11Stand.van` + `Z11Stand.BIJ_VLAG`. Het enige eigen pakketje is dev: `vr_zone11_kleur_proef` (midden van het proefdorp). Littekens houdt
+  zijn eigen `Littekens.Vlag` (niet meer in mijn bits).
+- Golfbegin = contractplekken `zone11_dorpspomp_stilleveen`, `zone11_pomp_zuid`, `zone11_omroeptoren`, `zone11_kazerne`, `zone11_schaal`
+  (`Z11Kleur.BRON`), anders de poort.
+- **Bezig:** niets.
+- **Volgende:** alleen op verzoek van de integrator.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Kleur,Z11Contract`
+  log `guhs_vw_tools/z11kleur/t2.log` (na de merge): 12/12 groen (Z11Kleur 5 + Z11Contract). compileJava schoon (c3.log).
 - **Verzoeken:** zie onderaan.
 
 ## 1. Bestanden
 | bestand | wat |
 |---|---|
-| `zone11/kleur/Z11Kleur.java` | de bitset (bits, versturen bij join/wijziging, 1x per seconde controle), de golf op de server (start, `vrijOp` per plek), `zetRing` / `zetPoort`, `BRON` (golfbegin per ring), `Client` (wat deze client weet; gewone code, zodat de tests het lezen) |
-| `zone11/kleur/Z11KleurPayloads.java` | `vr_zone11_kleur_stand` (bits + proefdorp), `vr_zone11_kleur_golf` (ring, begin, afstand, bereik) |
+| `zone11/kleur/Z11Kleur.java` | bits uit `Z11Stand` (eigen indeling, geen eigen sync), omslag-controle (haak `Z11Stand.BIJ_VLAG` + 1x per seconde), de golf op de server (start, `vrijOp` per plek), `zetRing` / `zetPoort` (via `Z11Stand.zet`), `BRON` (golfbegin per ring = contractplekken), `Client` (wat deze client weet) |
+| `zone11/kleur/Z11KleurPayloads.java` | alleen `vr_zone11_kleur_proef` (dev: midden van het proefdorp) |
 | `zone11/kleur/Z11Golf.java` | de golf als pure wiskunde (server en client dezelfde straal): snel tot vlak voor de speler, langzaam over hem heen, dan naar de verre kant; 18 s |
 | `zone11/kleur/Z11Ring.java` | ringen (zelfde formule als `vorm11.py`), poorten, `mengsel` (24-blokkenovergang over een muur), `nabij` (rand van de zone) |
 | `zone11/kleur/Z11TintBlok.java` | de tintblokken (laag A); `ring` 1-5, `kleur` (verf 0-15, dak 0-7), `vorm` (bloem, gewas 0-3); niets tikt |
@@ -24,7 +29,7 @@
 | `zone11/kleur/Z11OogMaat.java` | het Oog (maat per zone, glad over 200 blokken, knipper na de finale) en de Burcht in de verte (puur) |
 | `zone11/kleur/Z11Proef.java` | het proefdorp |
 | `zone11/kleur/Z11KleurRegistry.java` | blokken, blokentiteit, payloads, events, dev-opdracht |
-| `zone11/kleur/Z11KleurGameTests.java` | `-Pgt=Z11Kleur`: tintPerVlag, decorPerKijker, npcSetPerKijker (twee spelers), bitsetSync, oogMaatPerZone |
+| `zone11/kleur/Z11KleurGameTests.java` | `-Pgt=Z11Kleur`: tintPerVlag, decorPerKijker, npcSetPerKijker (twee spelers), bitsUitZ11Stand, oogMaatPerZone |
 | `zone11/kleur/client/Z11KleurClient.java` | init (tints, renderer, gui-lagen, config, events) |
 | `client/Z11Tinten.java` | de tintbronnen per laag (lezen `Client.vrijOp` + `Z11Palet`) |
 | `client/Z11GolfClient.java` | de golf: secties met tintblokken van die ring herbouwen achter het front (max 8 per frame), roze strook bij de camera, terugval (witte flits + "De vads komt terug...") |
@@ -37,8 +42,8 @@
 
 ## 2. Wat er per speler verandert
 - **A tint:** gras (gras 0, aarde 1, bloemspikkels 2), aarde, blad (kale bleke takken 0, blad 1, bloesem 2), bloem (steel 0, kroonblaadjes 1: grijze knopjes > roze/geel/wit/blauw), gewas (stengels 0, aren/koppen 1), verf (pleister in de eigen kleur), dak + dakplaat, leiding (metaal 0, bloesem 1). Overlaag = een tweede vlak met eigen tintindex; grauw krijgt die tint alfa 0 en wordt dus weggeknipt (cutout). Kost: alleen een herbouw van de secties met die ring, nooit per frame.
-- **De golf:** server zet de vlag (`zetRing`), stuurt eerst `Golf` en dan de `Stand`. Client: lijst van secties met tintblokken van die ring + afstand tot het begin; bij het front: herbouw (max 8 per frame), nog een keer als het front voorbij de sectie is. Bij login: alles meteen goed (geen golf). Terugval: optie uit, sluipen (overslaan), of < ~20 fps in de eerste 2 s.
-- **B decor** (`soort`): poster (MAGER IS MOOI > kindertekening), buis_bloesem (hele buis > gebroken met bloesem), pomp (pompt > stil met bloemen, bloesemfonteintje), jaknikker (knikt binnen 64 > stil met bloempot), wiek (draait binnen 64 > stil, roze zeil), lampje (donker > aan met gloed), fontein (droog > water met bloesem), torenbaan (grijs > ringkleur), poortdeur_1..4 (dicht > zwaait open), vatting_1..4 (lege steen met zacht embleem > gouden ring, fel), bord (WELGENOEG. > Wie wil er nog?), schaal_vol (niets > roze vlak r 118), keizerrug (grauwe kam r 122-134 > weg), toeter (toetert soms > bloemen). Zichtbaar binnen 64; pomp/jaknikker/wiek/poorten/vatting/torenbaan/schaal 160; rug 400.
+- **De golf:** verhaal zet de vlag met `Z11Stand.zet` (actie `zone11_golf:<n>`); de client ziet het omslaan in `Z11Stand.Client.BIJ` en rekent de golf zelf uit (zelfde `Z11Kleur.golfVoor` als de server). Client: lijst van secties met tintblokken van die ring + afstand tot het begin; bij het front: herbouw (max 8 per frame), nog een keer als het front voorbij de sectie is. Bij login: alles meteen goed (geen golf). Terugval: optie uit, sluipen (overslaan), of < ~20 fps in de eerste 2 s.
+- **B decor** (`soort`): poster (MAGER IS MOOI > kindertekening), buis_bloesem (hele buis > gebroken met bloesem), pomp (pompt > stil met bloemen, bloesemfonteintje), jaknikker (knikt binnen 64 > stil met bloempot), wiek (draait binnen 64 > stil, roze zeil), lampje (donker > aan met gloed), fontein (droog > water met bloesem), torenbaan (grijs > ringkleur), poortdeur_1..4 (dicht > zwaait open), vatting_1..4 (lege steen met zacht embleem > gouden ring, fel), bord (WELGENOEG. > Wie wil er nog?), schaal_vol (niets > roze vlak r 118, op `zone11_schaal_vol`), keizerrug (grauwe kam r 122-134 > weg), toeter (toetert soms > bloemen). Zichtbaar binnen 64; pomp/jaknikker/wiek/poorten/vatting/torenbaan/schaal 160; rug 400.
 - **C npc-sets:** tag `zone11_set:<ring>:voor` / `:na`. Ook ops zien alleen hun eigen set (anders snap je in de testclient niets).
 - **E:** mist dichterbij en ontkleurd in grauw land, lichter en warm in bevrijd land; grauwfilter = dunne grijze waas over het scherm (onder de HUD), uit te zetten. Het proefdorp telt als land I binnen 70 blokken.
 - **Het Oog (WereldLucht):** grauw (`lucht_oog.png`) tot `keizer_verslagen`; maat per zone 11/13/16/20/26/60; in zone 11 vast laag in het noordoosten boven de Burcht, dag en nacht; na de finale het roze maantje (11, in zone 11 20 boven de Schaal), knippert 1x per nacht. Scènes met de starende maan: altijd grauw.
@@ -48,7 +53,7 @@
 1. `/guhs vadsrijk zone11kleur proef` (in een testwereld: maakt 69 x 69 x 17 leeg rond je).
 2. `/guhs vadsrijk zone11kleur ring 1 vrij` (de golf vanaf de pomp; nog eens = opnieuw), `... ring 1 grauw`.
 3. `/guhs vadsrijk zone11kleur poort 1 open|dicht`, `... golf <n>`, `... alles grauw`, `... stand`.
-4. Het Oog: `... ring 5 vrij` (= keizer_verslagen, ook Vahoegje!) / `... ring 5 grauw`; ergens in het Vadsrijk 's nachts omhoog kijken.
+4. Het Oog: `... ring 5 vrij` (= keizer_verslagen, ook Vahoegje!) / `... ring 5 grauw`; ergens in het Vadsrijk 's nachts omhoog kijken. De volle Schaal: `... schaal vol|leeg` (`zone11_schaal_vol`).
 5. Opties: Vadsrijk-menu > Instellingen > Grauwfilter / Kleurgolf.
 
 ## 4. tint11.py (voor de landbouwers)
@@ -69,10 +74,9 @@ Afspraken (bouw in de BEVRIJDE kleur, het wordt vanzelf grauw):
 - Decor (laag B) zet de bouwer zelf: `guhs:vr_zone11_decor[soort=...,ring=...,facing=...]` (zie 2; voor poortdeur/vatting/torenbaan is `ring` het muurnummer).
 
 ## Besloten zonder vraag
-- Bitset in een eigen payload (`vr_zone11_kleur_stand`) met de Littekens-bit erin; de oude `Littekens.Vlag` blijft (de client voedt `Littekens.ontvanger` ook uit de bitset), zodat zone 1 niets merkt. Kan later weg.
-- Golfbegin voorlopig de poort van de ring (ring 5: midden van de Schaal); in het proefdorp de pomp. 18 s.
-- Ring 5 = `keizer_verslagen` via `Vahoegje.keizer` (vlag of gezien `vahoegje:keizer`).
-- Poortvlaggen voorlopig `zone11_poort<n>_open`.
+- (na de merge) Eén bron: `Z11Stand`; mijn eerdere eigen bitset-sync is weg (Littekens/vleugels zitten al elders). Golfbegin: de contractplekken; proefdorp: de pomp. 18 s.
+- Ring 5 (Burcht-tint, rug weg, Oog roze) = `keizer_verslagen`; de volle Schaal (decor) = `zone11_schaal_vol`.
+- Een omslag in de eerste 2 s na inloggen is geen golf (dan alles meteen).
 - Dak = trap (+ dakplaat) met eigen `kleur` 0-7; verf `kleur` 0-15.
 - Grauwfilter = dunne grijze waas (geen post-shader: de code heeft geen post-chain), aan/uit in Instellingen; kleurgolf aan/uit (uit = flits).
 - npc-sets gelden ook voor ops in creative.
@@ -85,9 +89,9 @@ Afspraken (bouw in de BEVRIJDE kleur, het wordt vanzelf grauw):
 | integrator | `mixin/RingZichtMixin` | één regel: `Z11NpcSets.magZien` (staat erin) | in branch |
 | integrator | `menu/client/InstellingenPaneel` | twee AanUit-regels (Grauwfilter, Kleurgolf) (staat erin) | in branch |
 | integrator | `tools/features/__init__.py` | `vadsrijk_zone11_kleur` in FEATURES (staat erin, achteraan; het zone-11-contract moet als laatste) | in branch |
-| contract | Z11_IDS | vlagnamen bevestigen: `zone11_ring<n>_vrij`, `zone11_poort<n>_open`, `vleugels_eilanden`, `vleugels_vasteland`; plek-id's voor het golfbegin (`zone11_golf_<n>`?) | open |
-| verhaal | - | aan het begin van `grauw_weg_n`: `Z11Kleur.zetRing(p, n, true)` (of de vlag + `Z11Kleur.stuur(p, false)`); de scène zelf (camera) is van verhaal; optioneel `Z11Kleur.BRON.put(n, (p, r) -> plek)` | open |
-| finale | - | bij de finale `keizer_verslagen` zetten (Vahoegje doet dat al) en daarna `Z11Kleur.stuur(p, false)`: Oog roze, Schaal vol, rug weg, golf ring 5 | open |
+| contract | Z11Stand | lees ringen/keizer uit Z11Stand (contract-verzoek): gedaan, geen dubbele sync | klaar |
+| verhaal | - | aan het begin van `grauw_weg_n`: `Z11Stand.zet(p, Z11Ids.ringVrij(n), true)` (actie `zone11_golf:<n>`); kleur tekent de golf vanzelf | open |
+| finale | - | `keizer_verslagen` en `zone11_schaal_vol` met `Z11Stand.zet`: Oog roze, rug weg, golf ring 5, Schaal vol | open |
 | land1..4 | tegels | na het bouwen `tint11.py` draaien; decorblokken zelf zetten | open |
 | wereldkaart/reiskaart | - | "gekleurd vlak per speler" (4.1 E) niet gedaan: leest `Z11Kleur.Client.vrij(n)` | open |
 | geluid (leven) | - | muziek per land/vlag (4.1 E) niet gedaan: leest `Z11Kleur.Client.vrij(n)` | open |
