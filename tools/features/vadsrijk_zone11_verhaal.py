@@ -265,7 +265,7 @@ def quests_json():
     assert [q["id"] for q in qs if q["soort"] == "hoofd"] == Q.HQ == quest_ids[:18], "main quests in story order"
     pois = set(alle_poi()) | ankers | {s for v in alle_vondst().values() for s in v["plekken"]}
     gebied_ok = set(gebieden) | {"zone10_onderdak"}
-    npcs_ok = set(NPCS) | {"kok"}
+    npcs_ok = set(NPCS) | {"kok", "zone11_fluister", "zone11_hendel", "zone11_drukduim"}   # (the last three: the raid slice places them)
     melds_hier = {(m["quest"], m["meld"]) for m in alle_meld()}
     uit = []
     for q in qs:

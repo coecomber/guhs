@@ -598,6 +598,12 @@ public final class Z11Haken {
         if (wacht == null) {
             return false;
         }
+        for (Quest o : Quests.alle().values()) {   // (a quest of this person to take: offered, even while another of his runs)
+            if (o.gever().equals(id) && !o.auto() && o.id().startsWith("zone11_") && Questlog.beschikbaar(p, o)) {
+                bied(p, g, o);
+                return true;
+            }
+        }
         for (Quest q : Questlog.actieve(p)) {
             if (q != wacht && q.inleveren().equals(id) && Questlog.allesKlaar(p, q)) {
                 return false;   // (something else to hand in here first)
@@ -610,6 +616,18 @@ public final class Z11Haken {
             Praat.scene(p, Z11Verhaal.SLEUTEL, List.of(new Praat.Regel(g, "", NpcDef.gedagKey(id, p.getRandom()))));
         }
         return true;
+    }
+
+    /** Offer a quest on our own question screen (QuestMotor's is busy with the quest that runs): yes takes it. */
+    private static void bied(ServerPlayer p, RijkGuh g, Quest q) {
+        List<Praat.Regel> l = new ArrayList<>(QuestMotor.regels(p, g, q.aanbod(), q.sleutel() + ".aanbod."));
+        Z11Keuze.vraag(p, l, 0, new Z11Keuze.Keus(q.hoofd() ? "vadsrijk.npc.optie.hoofd" : "vadsrijk.npc.optie.ja", x -> {
+            if (Questlog.status(x, q.id()) == 0 && Questlog.beschikbaar(x, q)) {
+                Questlog.neemAan(x, q);
+                QuestMotor.doeActie(x, q.actieAanname(), null);
+            }
+        }), new Z11Keuze.Keus("vadsrijk.npc.optie.later", x -> {
+        }));
     }
 
     /** What a talk step hands you. */
@@ -735,6 +753,9 @@ public final class Z11Haken {
         if (sl == null) {
             return;
         }
+        if (t % 20 == 7) {
+            setTags(sl);
+        }
         for (ServerPlayer p : sl.players()) {
             if (p.isSpectator()) {
                 continue;
@@ -747,6 +768,17 @@ public final class Z11Haken {
                 continue;
             }
             stap(p, sl);
+        }
+    }
+
+    /** The two-set figures carry their set tag whatever made them (our Z11Guh tags itself; a cast figure of the wezens slice gets it here). */
+    static void setTags(ServerLevel sl) {
+        for (String id : Z11Zicht.SET.keySet()) {
+            RijkGuh g = Npcs.levend(sl, id);
+            String tag = Z11Zicht.setTag(id);
+            if (g != null && tag != null && !g.entityTags().contains(tag)) {
+                g.addTag(tag);
+            }
         }
     }
 
@@ -989,7 +1021,7 @@ public final class Z11Haken {
                 continue;
             }
             String[] b = e.getValue();
-            boolean wezens = BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("guhs:vr_zone11_baas_" + b[0]));
+            boolean wezens = BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse("guhs:vr_zone11_baas_" + b[0])) && Z11Verhaal.heeft(Z11Ids.ACTIE_VELDBAAS);
             if (wezens) {
                 if (bij(p, b[1], 40) && probeer(p, "baas_" + b[0], 1200)) {
                     Z11Verhaal.doe(p, Z11Ids.ACTIE_VELDBAAS + ":" + b[0]);
