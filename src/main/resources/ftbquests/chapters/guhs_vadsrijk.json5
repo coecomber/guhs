@@ -3,7 +3,7 @@
   default_quest_shape: "circle",
   filename: "guhs_vadsrijk",
   group: "475548DB0F6F37EB",
-  guhs_chapter_version: 71,
+  guhs_chapter_version: 72,
   icon: {
     components: {
       "ftbquests:icon": "guhs:textures/ftbquests/icon_guhs_vadsrijk.png",
@@ -516,6 +516,27 @@
       size: 0.75,
     },
     {
+      id: "475548E2BCE1C3DE",
+      icon: {
+        id: "minecraft:filled_map",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_poort11",
+          id: "475548CBE353DB39",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 16.0,
+      y: 8.0625,
+      shape: "diamond",
+      hide_dependency_lines: true,
+      invisible: true,
+      size: 0.75,
+    },
+    {
       id: "475548E2FE540C4D",
       icon: {
         id: "guhs:vadsrijk_trofee_zone1",
@@ -832,6 +853,38 @@
       hide_until_deps_complete: true,
     },
     {
+      id: "475548429A2B5B80",
+      icon: {
+        id: "guhs:vadsrijk_trofee_zone11",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_zone11",
+          id: "4755483D25913075",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "475548CA2D348C67",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_zone11",
+          },
+        },
+      ],
+      x: 4.5,
+      y: 13.525,
+      dependencies: [
+        "475548E2BCE1C3DE",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
       id: "475548C298F61A92",
       icon: {
         id: "guhs:vadsrijk_trofee_raid",
@@ -854,7 +907,7 @@
           },
         },
       ],
-      x: 4.5,
+      x: 3.0,
       y: 13.525,
       dependencies: [
         "4755486CD97DA562",
@@ -886,7 +939,7 @@
           },
         },
       ],
-      x: 3.0,
+      x: 1.5,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
@@ -909,7 +962,7 @@
         },
       ],
       rewards: [],
-      x: 1.5,
+      x: 0.0,
       y: 13.525,
       dependencies: [
         "475548C63982C5F9",
@@ -933,7 +986,7 @@
       ],
       rewards: [],
       x: 0.0,
-      y: 13.525,
+      y: 15.025,
       dependencies: [
         "475548C63982C5F9",
       ],
@@ -956,7 +1009,7 @@
         },
       ],
       rewards: [],
-      x: 0.0,
+      x: 1.5,
       y: 15.025,
       dependencies: [
         "475548C63982C5F9",
@@ -987,7 +1040,7 @@
           },
         },
       ],
-      x: 1.5,
+      x: 3.0,
       y: 15.025,
       dependencies: [
         "4755487B9E043D61",
@@ -1010,7 +1063,7 @@
         },
       ],
       rewards: [],
-      x: 3.0,
+      x: 4.5,
       y: 15.025,
       dependencies: [
         "4755482AC415BB2D",
@@ -1033,7 +1086,7 @@
         },
       ],
       rewards: [],
-      x: 4.5,
+      x: 6.0,
       y: 15.025,
       dependencies: [
         "4755482AC415BB2D",
@@ -1055,7 +1108,7 @@
         },
       ],
       rewards: [],
-      x: 6.0,
+      x: 7.5,
       y: 15.025,
       dependencies: [
         "475548DDB5733CAF",
@@ -1078,7 +1131,7 @@
         },
       ],
       rewards: [],
-      x: 7.5,
+      x: 9.0,
       y: 15.025,
       dependencies: [
         "475548DDB5733CAF",
@@ -1110,7 +1163,7 @@
         },
       ],
       x: 9.0,
-      y: 15.025,
+      y: 16.525,
       dependencies: [
         "4755487998B9B833",
       ],
@@ -1132,7 +1185,7 @@
         },
       ],
       rewards: [],
-      x: 9.0,
+      x: 7.5,
       y: 16.525,
       dependencies: [
         "4755487998B9B833",
@@ -1155,10 +1208,87 @@
         },
       ],
       rewards: [],
-      x: 7.5,
+      x: 6.0,
       y: 16.525,
       dependencies: [
         "4755487998B9B833",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "4755489D6D723BF8",
+      icon: {
+        id: "guhs:vadsrijk_trofee_raid11",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_raid11",
+          id: "47554819731AB0A0",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755486E4CFA13DD",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_raid11",
+          },
+        },
+      ],
+      x: 4.5,
+      y: 16.525,
+      dependencies: [
+        "475548E2BCE1C3DE",
+      ],
+      hide_dependency_lines: true,
+      shape: "gear",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548F5566AA9CF",
+      icon: {
+        id: "minecraft:pink_wool",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_zone11_veldbazen",
+          id: "475548B1708FF4C0",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 3.0,
+      y: 16.525,
+      dependencies: [
+        "475548E2BCE1C3DE",
+      ],
+      hide_dependency_lines: true,
+      shape: "hexagon",
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548F2DBDB844E",
+      icon: {
+        id: "minecraft:lead",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_zone11_huisdieren",
+          id: "47554813560F05F3",
+          criterion: "",
+        },
+      ],
+      rewards: [],
+      x: 1.5,
+      y: 16.525,
+      dependencies: [
+        "475548E2BCE1C3DE",
       ],
       hide_dependency_lines: true,
       hide_until_deps_complete: true,
@@ -1465,6 +1595,37 @@
       y: 13.525,
       dependencies: [
         "4755487998B9B833",
+      ],
+      hide_dependency_lines: true,
+      hide_until_deps_complete: true,
+    },
+    {
+      id: "475548D9A7B344A7",
+      icon: {
+        id: "guhs:vadsrijk_trofee_geheim11",
+      },
+      tasks: [
+        {
+          type: "advancement",
+          advancement: "guhs:quest/vr_ftb_geheimen11",
+          id: "475548F9DCE83970",
+          criterion: "",
+        },
+      ],
+      rewards: [
+        {
+          id: "4755487240A7AA9B",
+          type: "item",
+          item: {
+            count: 1,
+            id: "guhs:vadsrijk_trofee_geheim11",
+          },
+        },
+      ],
+      x: 16.0,
+      y: 13.525,
+      dependencies: [
+        "475548E2BCE1C3DE",
       ],
       hide_dependency_lines: true,
       hide_until_deps_complete: true,

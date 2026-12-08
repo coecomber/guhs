@@ -56,6 +56,18 @@ STEDEN = {
     "luchthaven": (5, "z5_luchthaven", "terugportaal_luchthaven", (2630, 217, -420)),
     "z9_boekenlegger": (9, "z9_boekenlegger", "terugportaal_boekenlegger", (5976, 69, -980)),     # zone 9 (zone9/maak9 stamps it too)
     "zone10_onderdak": (10, "zone10_onderdak", "terugportaal_onderdak", (5227, 76, -2352)),     # z10-land: Onderdak (hall 1 floor y 76)
+    # z11-land: the camps of Het Keizerrijk (De Kleurkelder's portal comes with its cellar: land3)
+    "zone11_kaarskelder": (11, "zone11_kaarskelder", "zone11_terugportaal_kaarskelder", (5752, 89, -2712)),
+    "zone11_lekke_buis": (11, "zone11_lekke_buis", "zone11_terugportaal_lekke_buis", (5880, 100, -3570)),
+    "zone11_laatste_tree": (11, "zone11_laatste_tree", "zone11_terugportaal_laatste_tree", (6235, 144, -3765)),
+    # z11-land: every safe town of zone 11 (the six villages, the Plein van de Wachtrij) gets one too (VadsrijkPatchGameTests)
+    "zone11_zuchtdorp": (11, "zone11_zuchtdorp", "zone11_terugportaal_zuchtdorp", (5935, 89, -3010)),
+    "zone11_grauwbroek": (11, "zone11_grauwbroek", "zone11_terugportaal_grauwbroek", (6060, 89, -2760)),
+    "zone11_stilleveen": (11, "zone11_stilleveen", "zone11_terugportaal_stilleveen", (6330, 91, -2840)),
+    "zone11_mageroord": (11, "zone11_mageroord", "zone11_terugportaal_mageroord", (6610, 90, -2900)),
+    "zone11_holle_hoeve": (11, "zone11_holle_hoeve", "zone11_terugportaal_holle_hoeve", (5805, 94, -3300)),
+    "zone11_kruimelkuil": (11, "zone11_kruimelkuil", "zone11_terugportaal_kruimelkuil", (6240, 85, -2620)),
+    "zone11_wachtrijplein": (11, "zone11_wachtrijplein", "zone11_terugportaal_wachtrijplein", (6390, 113, -3265)),
     "rozenkloof": (6, "z6_rozenkloof", "terugportaal_rozenkloof", (3392, 69, -714)),
     "saffraanpoort": (6, "z6_saffraanpoort", "terugportaal_saffraanpoort", (3756, 71, -863)),
     "vadswatt": (7, "z7_vadswatt", "terugportaal_vadswatt", (3840, 64, -1868)),     # 1.11: the Centrale plein (zone7/bouw7 stamps it too)
@@ -71,6 +83,15 @@ GEBIED = {
     "zwamzoet": (-160, -160, 160, 160), "knuffelkamp": (-512, 900, -256, 1150), "z2_kandijkom": (620, -1140, 788, -974), "z2_kandijkom_dok": (664, -973, 744, -856),
     "z9_boekenlegger": (5968, -1010, 6020, -958),
     "zone10_onderdak": (5200, -2400, 5290, -2330),   # z10-land: the flat middle of Onderdak (side terraces start ~28 off the axis)
+    "zone11_kaarskelder": (5738, -2726, 5766, -2698), "zone11_lekke_buis": (5860, -3590, 5900, -3550),   # z11-land (land.json areas)
+    "zone11_laatste_tree": (6217, -3783, 6253, -3747),
+    "zone11_zuchtdorp": (5883, -3062, 5987, -2958),
+    "zone11_grauwbroek": (6012, -2808, 6108, -2712),
+    "zone11_stilleveen": (6272, -2898, 6388, -2782),
+    "zone11_mageroord": (6566, -2944, 6654, -2856),
+    "zone11_holle_hoeve": (5761, -3344, 5849, -3256),
+    "zone11_kruimelkuil": (6196, -2664, 6284, -2576),
+    "zone11_wachtrijplein": (6358, -3297, 6422, -3233),
     "z3_honingtak": (1244, -736, 1564, -416), "z4_lampionhaven": (1780, -531, 1912, -409), "z5_hoogvads": (2526, -625, 2907, -415), "z5_luchthaven": (2578, -467, 2682, -345),
     "z6_rozenkloof": (3236, -800, 3500, -652), "z6_saffraanpoort": (3634, -950, 3890, -742),
     "z7_vadswatt": (3604, -2182, 4096, -1680), "z8_driesprong": (5135, -285, 5250, -205),

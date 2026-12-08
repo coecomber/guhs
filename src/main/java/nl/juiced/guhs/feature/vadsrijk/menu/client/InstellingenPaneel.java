@@ -136,6 +136,8 @@ public class InstellingenPaneel extends MenuPaneel {
                 nl.juiced.guhs.feature.vadsrijk.stadsleven.client.StadslevenConfig.Niveau.VOL));
         opties.add(new AanUit("nepspelers", nl.juiced.guhs.feature.vadsrijk.party.client.NepClientConfig.AAN, true));   // W-PARTY
         opties.add(new Schuif("schermschud", BelevingConfig.SCHUD, 0, 100, 100, true));
+        opties.add(new AanUit("keizerrijkfilter", nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11KleurConfig.FILTER, true));   // z11-kleur VERZOEK
+        opties.add(new AanUit("keizerrijkgolf", nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11KleurConfig.GOLF, true));   // z11-kleur VERZOEK
         opties.add(new Schuif("tekstsnelheid", DialoogConfig.SNELHEID, 0, 3, 2, false));
     }
 

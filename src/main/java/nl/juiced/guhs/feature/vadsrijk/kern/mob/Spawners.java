@@ -167,6 +167,11 @@ public final class Spawners {
     public static final List<BiPredicate<ServerLevel, BlockPos>> VERBODEN = new CopyOnWriteArrayList<>();
     /** U-DECO: extra "not here for THIS spawner" tests (true = forbidden): the arrival clearance (udeco.Aankomstvrij). */
     public static final List<BiPredicate<Spawner, BlockPos>> VERBODEN_VOOR = new CopyOnWriteArrayList<>();
+    /**
+     * z11-wezens VERZOEK: does this player wake this spawner? All must say yes (empty = every player counts). Zone 11: a spawner of a freed
+     * land does not count the players who freed it (BOUWPLAN11 2.7, per player).
+     */
+    public static final List<BiPredicate<Spawner, ServerPlayer>> TELT = new CopyOnWriteArrayList<>();
 
     /** The numbers of the last tick (dev command / notes). */
     public static int laatstActief, laatstLevend, laatstGespawnd, laatstWeg;
@@ -223,7 +228,7 @@ public final class Spawners {
 
     private static boolean spelerBinnen(ServerLevel sl, Spawner s, int afstand) {
         for (ServerPlayer p : sl.players()) {
-            if (p.isSpectator()) {
+            if (p.isSpectator() || !TELT.isEmpty() && !TELT.stream().allMatch(t -> t.test(s, p))) {   // z11-wezens VERZOEK
                 continue;
             }
             double dx = p.getX() - s.centrum().getX(), dz = p.getZ() - s.centrum().getZ();

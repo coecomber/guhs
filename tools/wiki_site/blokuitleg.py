@@ -2945,3 +2945,39 @@ UITLEG["vr_zone10_hal6_lavabloem"] = dict(
        "Mountain (the Vadsrijk).\n"
        "\n"
        "You walk right through it and nothing happens when you click it: it is only there to look nice.")
+# zone 11, Het Keizerrijk (126-z11-spelen): the four start blocks of the games (Z11SpelBlok); you won't find them among your own things
+for _id, _nl, _en in (
+    ("feestbel", "De feestbel op het plein van Stilleveen in Het Keizerrijk (Het Vadsrijk). Rechtsklik erop en De Geefronde begint: zes lange "
+                 "tafels willen soep, sokken, lampjes en koekjes. Haal het bij de kraampjes (twee dingen tegelijk) en klik op het wolkje boven de tafel, "
+                 "voor de Grote Dorpspomp slurpt. Samen heeft ieder een eigen kraampje en telt een toegegooide gave dubbel.",
+     "The dinner bell on the square of Stilleveen in The Empire (the Vadsrijk). Right-click it and De Geefronde begins: six long tables want soup, "
+     "socks, lamps and cookies. Fetch them at the stalls (two things at a time) and click the cloud above the table before the Great Village Pump "
+     "slurps. Together everyone has a stall of his own and a gift thrown to a team mate counts double."),
+    ("paneel", "Het leidingpaneel in een pompstation van De Pompgordel. Rechtsklik erop en de puzzel van vandaag verschijnt op de muur: draai de buizen "
+               "(rechtsklik, linksklik de andere kant op) tot het water van de kraan uit de tuit komt. Hoe minder draaien, hoe meer sterren. Lukt het, "
+               "dan krijgt de moestuin bij dat station water (alleen voor jou).",
+     "The pipe panel in a pump station of De Pompgordel. Right-click it and today's puzzle appears on the wall: turn the pipes (right-click, "
+     "left-click the other way) until the water from the tap comes out of the spout. The fewer turns, the more stars. Done, and the kitchen garden "
+     "of that station gets water (only for you)."),
+    ("loketbel", "Het belletje van Het Grote Loket in Grauwhoven. Rechtsklik erop voor Het Stempelspel: stempel de drie vakjes van elk formulier volgens "
+                 "het reglement, dat bij elk formulier een regel langer wordt. Met z'n tweeën leest de een het reglement en stempelt de ander.",
+     "The bell of Het Grote Loket in Grauwhoven. Right-click it for Het Stempelspel: stamp the three boxes of every form by the rules, which grow "
+     "by one rule with every form. With two, one reads the rules and the other stamps."),
+    ("plakemmer", "De plakemmer op een plein in Grauwhoven. Rechtsklik erop voor Posterplakken: plak kindertekeningen over de tien posters (hou "
+                  "rechtsklik vast), maar niet in het licht van het Oogje. Een plein dat je af hebt, blijft voor jou vol tekeningen.",
+     "The glue bucket on a square in Grauwhoven. Right-click it for Posterplakken: paste children's drawings over the ten posters (hold right-click), "
+     "but not in the light of the Oogje. A square you finished stays full of drawings for you."),
+):
+    UITLEG["vr_zone11_spel_" + _id] = dict(nl=_nl, en=_en)
+# zone 11, Het Keizerrijk (126-z11-land4): the offering bowl on the landings of the great stair (says only what you see; no story beats).
+UITLEG["vr_zone11_offerschaal"] = dict(
+    nl="Een lege stenen schaal op een korte voet. Er staat er een op elke overloop van een heel lange trap in Het Keizerrijk (Het Vadsrijk). "
+       "Je vindt hem niet in je eigen spullen.\n"
+       "\n"
+       "Rechtsklik erop en je leest wat er in de rand gekrast staat. Vraagt een opdracht je om er iets in te leggen, dan leg je het er met "
+       "dezelfde klik in. Je kunt hem niet kapotmaken of meenemen.",
+    en="An empty stone bowl on a short foot. There is one on every landing of a very long stair in Het Keizerrijk (the Vadsrijk). You won't "
+       "find it among your own things.\n"
+       "\n"
+       "Right-click it to read what is scratched into its rim. If a quest asks you to put something in it, the same click puts it in. You "
+       "cannot break it or take it with you.")

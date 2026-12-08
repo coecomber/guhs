@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "guhs:block/vadsrijk/zone11/blad"
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/blad",
+        "y": 90
+      },
+      {
+        "model": "guhs:block/vadsrijk/zone11/blad",
+        "x": 90
+      }
+    ]
+  }
+}
