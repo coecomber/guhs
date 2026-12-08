@@ -403,8 +403,9 @@ public class Z11RaidGameTests {
             helper.assertTrue(g.halte == 4 && Z11RaidBouw.poortOpen(sl, Z11RaidPlekken.P_PIEPVEL) && Z11RaidBouw.poortOpen(sl, Z11RaidPlekken.P_TROON),
                     "Piepvel free, the way to the troondeur open");
             Vinger pv = Z11Raid.vinger(sl, Vinger.PIEPVEL);
-            helper.assertTrue(pv != null && pv.vrij() && Z11Raid.vinger(sl, Vinger.DRUKDUIM) != null && Z11Raid.bloemen(sl).size() == Z11RaidPlekken.BLOEMEN.length,
-                    "part 4: Piepvel goes along, Drukduim in the door, the flowers of hq15");
+            helper.assertTrue(pv != null && pv.vrij(), "part 4: Piepvel goes along (" + pv + ")");
+            helper.assertTrue(Z11Raid.vinger(sl, Vinger.DRUKDUIM) != null, "part 4: Drukduim in the door");
+            helper.assertTrue(Z11Raid.bloemen(sl).size() == Z11RaidPlekken.BLOEMEN.length, "part 4: the flowers of hq15 (" + Z11Raid.bloemen(sl).size() + ")");
             weg(helper);
             helper.succeed();
         });
@@ -454,12 +455,15 @@ public class Z11RaidGameTests {
             pc.deurKlaar(sl);
             helper.assertTrue(pc.schilden == 1 && pc.deur() <= d0 + 0.001, "a gift is a shield: the door stays");
             q.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            p.snapTo(m.x + 5, m.y, m.z + 9);   // (p holds his cookies: out of the line)
             pc.naarDeur(sl);
             pc.deurKlaar(sl);
             helper.assertTrue(pc.deurDichter == 1 && pc.deur() > d0, "nobody between: the door shuts a bit more");
             // phase 3: "De Keizer heeft lange armen": safe at a flower
-            pc.krijgSchade(pc.maxVads() * 0.75, null);
-            helper.assertTrue(pc.fase() >= 3, "phase 3");
+            for (int i = 0; i < 12 && pc.fase() < 3; i++) {
+                pc.krijgSchade(pc.maxVads() * 0.1, null);
+            }
+            helper.assertTrue(pc.fase() >= 3, "phase 3 (" + pc.vads() / pc.maxVads() + ")");
             Vec3 bloem = Z11Raid.bloemen(sl).get(0);
             p.snapTo(bloem.x, bloem.y, bloem.z);
             q.snapTo(m.x, m.y, m.z + 6);

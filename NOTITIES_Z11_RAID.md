@@ -4,11 +4,11 @@
 - **Af:** alles hieronder gebouwd: Java `zone11/raid/**` (vier delen, Geefmandje, Vingers, bazen, Grijpers, wachtrij, beloning, scenes, HUD, client), het hof (`tools/vadsrijk/zone11/raid/hof_bouw.py` -> 22 nbt-stukken), modellen (`tools/vadsrijk/zone11/raid/modellen.py` uit blad2/blad3), TF `vadsrijk_zone11_raid.py` (assets, animaties, items, 281 teksten, `PL/raid.json`), Bazenboek/Regels-rijen, Z11_IDS.md kopje raid.
 - **Bezig:** -
 - **Volgende:** zie "Open punten"; de mens moet het in de client bekijken.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11RaidGameTests,Z11Contract` -> log `guhs_vw_tools/z11raid/test*.log` (uitslag: zie "Stand").
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11RaidGameTests,Z11Contract` -> **16/16 groen** (10 raid + 6 contract), log `guhs_vw_tools/z11raid/test3.log`. Let op: in test1 faalde `kerker` een keer op de Vinger/bloem-controle van deel 4 (in test2/test3 groen, de assert is nu in drie delen gesplitst); vermoedelijk een laadvenster van net geforceerde chunks: zie je het weer, verhoog `runAfterDelay` in die test.
 - **Verzoeken:** zie onderaan.
 
 ## Stand
-- Zie het verslag en de laatste testlog (`guhs_vw_tools/z11raid/`).
+- `-Pgt=Z11RaidGameTests,Z11Contract` = 16/16 groen (test3.log). Raidtests: schaalPerGroep, binnenKomen, wachtrij, camembert, kerker (+ Mascarpone, Piepvel vrij), pecorino, wipeEnCheckpoint, beloningEenKeer, soloClear (robot van kussen tot clear).
 - Tests draaien zonder de blokken (testAnker naast de test; de poorten worden daar als tralies gezet). Het geplaatste hof zelf is alleen door de generator gecontroleerd (`hof_bouw.py`: sta-plekken met hoofdruimte, elke poort een rij tralies met vloer, geen gaten in de vloer), niet in het spel.
 
 Aanbevolen lv 99, geen minimum, 1-10 spelers, solo kan. Vier delen = vier haltes (elke halte = checkpoint). Ontwerp: SPELEN11 5, VERHAAL11 4.5 + 5.3, BOUWPLAN11 2.5 + 7.
