@@ -180,14 +180,14 @@ public final class Z11LevenRegistry {
         if (e.getLevel().isClientSide() || !en.entityTags().contains(StadsLeven.TAG)) {
             return;
         }
-        String tag = stadslevenTag(en.getX(), en.getY(), en.getZ());
+        String tag = setTagVoor(en.getX(), en.getY(), en.getZ());
         if (tag != null) {
             en.addTag(tag);
         }
     }
 
     /** The freed-set tag for a town-life entity at x/y/z (null outside zone 11). */
-    static String stadslevenTag(double x, double y, double z) {
+    static String setTagVoor(double x, double y, double z) {
         if (VadsrijkZones.zoneVan(x, y, z) != VadsrijkZones.Zone.Z11) {
             return null;
         }

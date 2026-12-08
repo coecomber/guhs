@@ -172,7 +172,7 @@ public class Z11LevenGameTests {
             Z11WereldPlekken.Gebied g = Z11WereldPlekken.gebied(id);
             if (g != null) {
                 BlockPos m = g.kern().midden(90);
-                eis(fout, "set tag in " + id, Z11Ritme.tag(Z11Steden.RING.get(id), true).equals(Z11LevenRegistry.stadslevenTag(m.getX() + 0.5, 92, m.getZ() + 0.5)));
+                eis(fout, "set tag in " + id, Z11Ritme.tag(Z11Steden.RING.get(id), true).equals(Z11LevenRegistry.setTagVoor(m.getX() + 0.5, 92, m.getZ() + 0.5)));
             }
         }
         for (String id : Z11Steden.MUZIEK.keySet()) {
