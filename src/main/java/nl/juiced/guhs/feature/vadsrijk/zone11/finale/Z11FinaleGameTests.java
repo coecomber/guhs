@@ -366,6 +366,53 @@ public class Z11FinaleGameTests {
         }
     }
 
+    /** The handshake with verhaal's real quests: hq17 (raid_klaar, Krabbel, our finale_klaar, Krabbel) and hq18 (vahoegje, vleugels, ...). */
+    @GuhTest(template = "empty", batch = BATCH + "_quests", timeoutTicks = 200)
+    public static void handdrukHq17Hq18(GameTestHelper helper) {
+        ServerLevel sl = helper.getLevel();
+        ServerPlayer p = speler(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
+        BlockPos a = hier(helper, p);
+        helper.runAfterDelay(10, () -> {
+            nl.juiced.guhs.feature.vadsrijk.npc.Quest q17 = nl.juiced.guhs.feature.vadsrijk.npc.Quests.van(Z11Finale.HQ17);
+            nl.juiced.guhs.feature.vadsrijk.npc.Quest q18 = nl.juiced.guhs.feature.vadsrijk.npc.Quests.van(Z11Finale.HQ18);
+            helper.assertTrue(q17 != null && q18 != null, "verhaal's hq17 and hq18 exist");
+            Questlog.neemAan(p, q17);
+            helper.assertTrue(!Z11Finale.magNaarBeneden(p), "not down before the raid and Krabbel");
+            NpcApi.meld(p, Z11Ids.MELD, "raid_klaar");
+            Questlog.tel(p, nl.juiced.guhs.feature.vadsrijk.npc.Quest.Doel.Type.PRAAT, d -> d.doel().equals("zone11_krabbel"), 1);
+            helper.assertTrue(Questlog.doelKlaar(p, q17, 0) && Questlog.doelKlaar(p, q17, 1) && Z11Finale.magNaarBeneden(p), "raid + Krabbel: down you go");
+            p.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.juiced.guhs.Guhs.id(Z11Ids.PLUISKOEK))));
+            p.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5);
+            Z11FinaleKeizer k = inGevecht(helper, p, a);
+            k.naarFase(sl, 4);
+            Z11Finale.koekInHand(p);
+            helper.assertTrue(p.getMainHandItem().getItem().toString().contains("pluiskoek") || p.getMainHandItem().is(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.juiced.guhs.Guhs.id(Z11Ids.PLUISKOEK))),
+                    "fase 4: the pluiskoek in your hand");
+            Z11Finale.probeerGeven(p, k);
+            for (int i = 0; i < 4 && Z11FinaleScenes.bezig(p); i++) {
+                Z11FinaleScenes.sla(p);
+            }
+            boolean koek = false;
+            for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+                koek |= p.getInventory().getItem(i).is(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.juiced.guhs.Guhs.id(Z11Ids.PLUISKOEK)));
+            }
+            helper.assertTrue(!koek, "the koek left the bag (he ran off with it)");
+            helper.assertTrue(Questlog.doelKlaar(p, q17, 2), "hq17 goal 2: our meld finale_klaar");
+            Questlog.neemAan(p, q18);
+            Z11FinaleScenes.vahoegjeActie(p);
+            helper.assertTrue(Z11FinaleScenes.bezig(p), "zone11_finale:vahoegje plays vahoegje_groot");
+            Z11FinaleScenes.sla(p);
+            Z11FinaleScenes.sla(p);
+            helper.assertTrue(Questlog.doelKlaar(p, q18, 0) && Questlog.doelKlaar(p, q18, 1), "hq18 goals 0 and 1: vahoegje, vleugels");
+            Z11FinaleScenes.bloeiwegenActie(p);
+            Z11FinaleScenes.sla(p);
+            helper.assertTrue(Questlog.doelKlaar(p, q18, 3), "hq18 goal 3: bloeiwegen");
+            Z11FinaleScenes.ruimOp(sl, p.getUUID());
+            weg(helper, p);
+            helper.succeed();
+        });
+    }
+
     /** Per viewer: the head in the world only for who has not satisfied him; the kitten on Knuffelkamp only for who finished. */
     @GuhTest(template = "empty", batch = BATCH + "_wereld", timeoutTicks = 60)
     public static void kopEnKatje(GameTestHelper helper) {
