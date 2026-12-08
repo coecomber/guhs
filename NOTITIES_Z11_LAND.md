@@ -4,7 +4,7 @@
 - **Klaar:** the whole ground of zone 11 in 517 tiles (land I-IV, Kammen, coast, four walls with towers/merlons/gates/empty ring
   settings, Burcht shell + throne castle, Schaal, six Vadsleidingen with track, roads, street grid, great stair + aisles, Kaarsvet's
   cellar shell, trees); `126-z11` merged (03b1f8c9c, no conflicts); after it: `Z11Wereld.BIOMEN` (keizerrijk, keizerrijk_schaal;
-  "biomen" out of WACHT), three camp return portals (Kaarskelder, Lekke Buis, Laatste Tree), De Grenspoort's door slab air in the
+  "biomen" out of WACHT), return portals in three camps (Kaarskelder, Lekke Buis, Laatste Tree), the six villages and the Plein van de Wachtrij, De Grenspoort's door slab air in the
   tiles, kleur's tint11 run, stapjes.zone_van uses inKeizer in the shared tiles, land.json in the contract format.
 - **Bezig:** niets.
 - **Volgende:** a rebuild = `python tools/vadsrijk/zone11/alles11.py` (order matters: maak11 wipes our columns, so portals, door
@@ -109,6 +109,9 @@ minus bescherm11) plus wall heads in the sea next to our coast, and puts every o
 - Trees: stripped pale oak trunks (bleke stammen) + a few persistent pale-oak leaves at the tips (for the tint: grey-invisible).
 - Grauwbroek lies in a flat polder so its ditches are still water; Kruimelkuil's pit is 7 deep, r 88, the village on its floor.
 - The Kleurkelder anchor is the cellar floor 6 under the city plot nearest (6640,-3420) (land3 builds the bakery and digs it).
+- Return portals also in the six villages and on the Plein van de Wachtrij (stad areas; the user rule "every safe zone a portal").
+- Wall ends (`koppen`) = the last point of the wall inside zone 11's box (the barrier rows only work there); the walls run on into the
+  sea up to 24 blocks past it. Muur 4 data: straal 156 (outer face), gate spot r 158.
 - Muur 1 runs along De Grauwe Kammen to the north coast (buried where the Kammen are higher); `zone11_kammen` area = box x < 5735.
 - stapjes.py not run (see 3).
 
@@ -118,8 +121,9 @@ minus bescherm11) plus wall heads in the sea next to our coast, and puts every o
   `_cache/z11_plan.npz` "mine" (or `VadsrijkZones` logic).
 - **land3:** De Kleurkelder's return portal (`zone11_terugportaal_kleurkelder`) comes with the cellar (add it to
   `terugportalen.py` STEDEN/GEBIED + `WereldPatch.PORTALEN` like the other three).
-- **contract / integrator:** `VadsrijkPatchGameTests.elkeVeiligeZoneHeeftEenPortaal` wants a portal in every `stad` area: the six
-  villages and the Wachtrijplein of zone 11 are `stad` (see gametest2.log); either portals there (land1/land3) or a skip for zone 11.
+- **land1 / land3:** a return portal stands in every village floor and on the Plein van de Wachtrij (14 from the centre; frame
+  positions in `terugportalen.txt`): build round it (the user rule: every safe town has a portal; the gametest checks it).
+- **zone 10 (integrator):** `elkeVeiligeZoneHeeftEenPortaal` also names `zone10_steiger` and `zone10_dorp_dieptal` (not ours).
 - **contract:** `Muur.wiebel` should be the real wobble (19 for walls 1-3, in land.json); a wobble-aware ring area (vorm "ring" with
   the wall formula, `ringvorm` in land.json) would put the land/stad/trappen borders on the real wall lines. The Kammen barrier:
   `kammen.vanafY` from land.json.
