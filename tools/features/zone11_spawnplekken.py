@@ -61,8 +61,8 @@ SPOTS = [
     ("l3_west", "zone11_stad", ("xz", 6100, -3380), 7, {"holhond": 2, "klerk": 2}),
     ("l3_omroep", "zone11_stad", ("xz", 6050, -3530), 7, {"holhond": 2, "posterschim": 2}),
     ("l3_kleur", "zone11_stad", ("xz", 6680, -3500), 7, {"holhond": 2, "stempelaar": 2}),
-    ("paleis_oost", "zone11_stempelpaleis", ("anker", "zone11_stempelpaleis", 38, 0), 6, {"posterschim": 3}),
-    ("paleis_west", "zone11_stempelpaleis", ("anker", "zone11_stempelpaleis", -38, 0), 6, {"posterschim": 3}),
+    ("paleis_oost", "zone11_stempelpaleis", ("xz", 6026, -3600), 6, {"posterschim": 3}),          # (the archive: land3, floor 113, south of the rotunda)
+    ("paleis_west", "zone11_stempelpaleis", ("xz", 6004, -3580), 6, {"posterschim": 3}),
     ("rg3", "zone11_restgrauw_3", ("anker", "zone11_restgrauw_3", 0, 0), 9, {"holhond": 6, "posterschim": 2, "klerk": 2}),
     # land IV: De Hongertrappen (the landings) and De Grijpkazerne
     ("l4_trede2", "zone11_trappen", ("anker", "zone11_offerschaal_2", 5, 3), 7, {"holle_wachter": 2, "grijper": 1}),
@@ -198,6 +198,13 @@ ZACHT = ("air", "water", "lava", "short_grass", "tall_grass", "fern", "flower", 
          "torch", "sign", "banner", "button", "rail", "vine", "sapling", "bush", "mushroom", "pressure_plate", "tripwire", "lever", "glow_lichen",
          "redstone_wire", "candle", "seagrass", "kelp", "dead_bush", "lily_pad", "light", "structure_void")
 SLECHT = ("leaves", "water", "lava", "magma", "fence", "wall", "barrier", "cactus", "campfire")
+# Grauwhoven (land3): only street level counts (never a roof of vr_zone11_dak, never the Keizer statue): the street materials
+STRAAT = ("stone_brick", "polished_andesite", "smooth_stone", "cracked_stone_brick", "andesite", "stone", "cobblestone", "gravel", "vr_zone11_gras",
+          "vr_zone11_aarde", "dirt_path")
+STAD = {"zone11_stad", "zone11_restgrauw_3", "zone11_grauwhoven", "zone11_wachtrijplein"}
+#: (x, z, radius) where nothing stands: the Keizer statue on the Plein van de Wachtrij (land3)
+NIET = [(6403, -3284, 5)]
+_STRAAT = {}
 
 
 def _tegel(tx, tz):
@@ -212,16 +219,19 @@ def _tegel(tx, tz):
         naam = [s.split("[")[0].split(":")[-1] for s in pal]
         vast = [not any(n.endswith(z) or z in n for z in ZACHT) for n in naam]
         slecht = [any(s in n for s in SLECHT) for n in naam]
+        straat = [any(n.startswith(t) for t in STRAAT) and "dak" not in n for n in naam]
         kol = {}
         for x, y, z, s in zip(xs.tolist(), ys.tolist(), zs.tolist(), st.tolist()):
             if vast[s]:
                 kol.setdefault((x, z), {})[y] = slecht[s]
+                if straat[s]:
+                    _STRAAT[(x + tx * 64, y, z + tz * 64)] = True
     _TEGEL[(tx, tz)] = kol
     return kol
 
 
-def vloeren(x, z, lo, hi):
-    """Standing heights in this column between lo and hi (solid, not bad, two free above); None = no tile."""
+def vloeren(x, z, lo, hi, stad=False):
+    """Standing heights in this column between lo and hi (solid, not bad, two free above; in the city: on a street); None = no tile."""
     tx, tz = x // 64, z // 64
     kol = _tegel(tx, tz)
     if kol is None:
@@ -229,7 +239,8 @@ def vloeren(x, z, lo, hi):
     c = kol.get((x - tx * 64, z - tz * 64), {})
     uit = []
     for y in range(hi, lo - 1, -1):
-        if (y - 1) in c and not c[y - 1] and y not in c and (y + 1) not in c:
+        if ((y - 1) in c and not c[y - 1] and y not in c and (y + 1) not in c and (not stad or (x, y - 1, z) in _STRAAT)
+                and not any(math.hypot(x - a, z - b) < r for a, b, r in NIET)):
             uit.append(y)
     return uit
 
@@ -242,7 +253,7 @@ def beste_vloer(gebieden, gid, wx, wz, y0, straal_, open_):
             a = 2 * math.pi * k / max(1, r * 2)
             x, z = int(round(wx + math.cos(a) * r)), int(round(wz + math.sin(a) * r))
             lo, hi = (40, 220) if open_ else (y0 - 8, y0 + 8) if gid not in BAND else (y0 - 1, y0 + 1)
-            v = vloeren(x, z, lo, hi)
+            v = vloeren(x, z, lo, hi, gid in STAD)
             if v is None:
                 return None
             for y in (v[:1] if open_ else sorted(v, key=lambda q: abs(q - y0))[:1]):
@@ -254,7 +265,7 @@ def beste_vloer(gebieden, gid, wx, wz, y0, straal_, open_):
                     for dz in range(-straal_, straal_ + 1, 3):
                         if dx * dx + dz * dz <= straal_ * straal_:
                             n += 1
-                            vv = vloeren(x + dx, z + dz, y - 4, y + 6) if not open_ else vloeren(x + dx, z + dz, 40, 220)[:1]
+                            vv = vloeren(x + dx, z + dz, y - 4, y + 6, gid in STAD) if not open_ else vloeren(x + dx, z + dz, 40, 220)[:1]
                             goed += bool(vv)
                 f = goed / max(1, n)
                 s = f * 100 - r * 0.8
@@ -319,7 +330,7 @@ def main():
             x, z = int(round(a[0] + math.cos(math.radians(hoek)) * r)), int(round(a[2] + math.sin(math.radians(hoek)) * r))
             y = a[1]
             if tegels and soort != "gegrepen_guh":
-                v = vloeren(x, z, y - 8, y + 6)
+                v = vloeren(x, z, y - 8, y + 6, anker in ("zone11_wachtrijplein",))
                 if v:
                     y = min(v, key=lambda q: abs(q - a[1]))
             ring = 0
