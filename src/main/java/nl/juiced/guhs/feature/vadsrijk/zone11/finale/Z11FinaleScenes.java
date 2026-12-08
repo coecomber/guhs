@@ -50,7 +50,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken;
  *       {@code zone11:vahoegje}) and at once {@code vleugels} (meld {@code zone11:vleugels}; the user's rule of ronde 13: a clear scene of its
  *       own that explains the wings: shared fastest on the ground, flying over zones 1-5 once those books are 100 %, over the continent once
  *       zones 6-11 are; Het Piep Paradijs does not count; with the Gids page Vleugels in view);</li>
- *   <li>riding Vahoegje into Kamp Laatste Tree after that: meld {@code zone11:rit}, then {@code bloeiwegen} (Vahoegnir carries you west, the pink
+ *   <li>riding (Vahoegje, or on foot) into Kamp Laatste Tree after that: meld {@code zone11:rit}, then {@code bloeiwegen} (Vahoegnir carries you west, the pink
  *       wave rolls over the world map; meld {@code zone11:bloeiwegen}), and you are set down at Onderdak;</li>
  *   <li>{@code zone11_aftiteling} (verhaal, after hq18): the credits, then {@code na_de_aftiteling} at the campfire of Knuffelkamp.</li>
  * </ul>
@@ -555,19 +555,20 @@ public final class Z11FinaleScenes {
 
     /** hq18 goal 2: riding Vahoegje into Kamp Laatste Tree after the wings; then Vahoegnir carries you west (bloeiwegen). */
     static void rit(ServerPlayer p) {
-        if (!Z11FinaleData.gezien(p, "vleugels") || Z11FinaleData.gezien(p, "rit") || bezig(p) || RijkScenes.bezig(p)) {
-            return;
-        }
-        if (!(p.getVehicle() instanceof RijdierEntity r) || r.soort() != RijdierSoort.VAHOEGJE) {
+        if (!Z11FinaleData.gezien(p, "vleugels") || Z11FinaleData.gezien(p, "bloeiwegen") || bezig(p) || RijkScenes.bezig(p) || Z11Finale.in(p)) {
             return;
         }
         Z11WereldPlekken.Gebied g = Z11WereldPlekken.gebied(p.getX(), p.getY(), p.getZ());
         if (g == null || !g.id().equals("zone11_laatste_tree")) {
             return;
         }
-        Z11FinaleData.zetGezien(p, "rit");
-        NpcApi.meld(p, Z11Ids.MELD, "rit");
-        p.sendSystemMessage(Component.translatable(Z11Finale.T + "rit").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (!Z11FinaleData.gezien(p, "rit")) {   // (on foot counts too: verhaal melds rit at the camp as well)
+            Z11FinaleData.zetGezien(p, "rit");
+            NpcApi.meld(p, Z11Ids.MELD, "rit");
+            if (p.getVehicle() instanceof RijdierEntity r && r.soort() == RijdierSoort.VAHOEGJE) {
+                p.sendSystemMessage(Component.translatable(Z11Finale.T + "rit").withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
+        }
         bloeiwegen(p, false);
     }
 
