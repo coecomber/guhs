@@ -1,0 +1,1748 @@
+{
+ "bron": "tools/features/zone11_spawnplekken.py",
+ "tegels": false,
+ "plekken": [
+  {
+   "id": "l1_weg_zuchtdorp",
+   "gebied": "zone11_land1",
+   "centrum": [
+    5900,
+    92,
+    -2900
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 3,
+    "holschaap": 4
+   }
+  },
+  {
+   "id": "l1_weg_grauwbroek",
+   "gebied": "zone11_land1",
+   "centrum": [
+    6150,
+    92,
+    -2700
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 3,
+    "dorpsteller": 2
+   }
+  },
+  {
+   "id": "l1_weg_stilleveen",
+   "gebied": "zone11_land1",
+   "centrum": [
+    6470,
+    92,
+    -2840
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 3,
+    "holschaap": 4
+   }
+  },
+  {
+   "id": "l1_weg_kruimelkuil",
+   "gebied": "zone11_land1",
+   "centrum": [
+    6300,
+    92,
+    -2720
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 2,
+    "dorpsteller": 2
+   }
+  },
+  {
+   "id": "l1_akker_hoeve",
+   "gebied": "zone11_land1",
+   "centrum": [
+    5850,
+    92,
+    -3150
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "holschaap": 4,
+    "dorpsteller": 2
+   }
+  },
+  {
+   "id": "l1_akker_mageroord",
+   "gebied": "zone11_land1",
+   "centrum": [
+    6600,
+    92,
+    -2780
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 2,
+    "holschaap": 3
+   }
+  },
+  {
+   "id": "l1_weide_kudde",
+   "gebied": "zone11_land1",
+   "centrum": [
+    6260,
+    92,
+    -2960
+   ],
+   "straal": 10,
+   "grot": false,
+   "wezens": {
+    "holschaap": 4,
+    "leegkraai": 2
+   }
+  },
+  {
+   "id": "rg1",
+   "gebied": "zone11_restgrauw_1",
+   "centrum": [
+    5990,
+    92,
+    -2860
+   ],
+   "straal": 12,
+   "grot": false,
+   "wezens": {
+    "leegkraai": 6,
+    "holschaap": 3,
+    "dorpsteller": 2
+   }
+  },
+  {
+   "id": "l2_molen_a",
+   "gebied": "zone11_pluismolen",
+   "centrum": [
+    6462,
+    100,
+    -3095
+   ],
+   "straal": 8,
+   "grot": true,
+   "wezens": {
+    "pluisspook": 3,
+    "pompknecht": 1
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_molen_b",
+   "gebied": "zone11_pluismolen",
+   "centrum": [
+    6480,
+    100,
+    -3118
+   ],
+   "straal": 8,
+   "grot": true,
+   "wezens": {
+    "pluisspook": 3
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_zuid_a",
+   "gebied": "zone11_land2",
+   "centrum": [
+    6240,
+    100,
+    -3120
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 3,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_zuid_b",
+   "gebied": "zone11_land2",
+   "centrum": [
+    6270,
+    100,
+    -3150
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 3,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_fabriek",
+   "gebied": "zone11_stempelfabriek",
+   "centrum": [
+    6080,
+    100,
+    -3180
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pompknecht": 2,
+    "pijpslang": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_ketels",
+   "gebied": "zone11_kaasgasketels",
+   "centrum": [
+    5925,
+    100,
+    -3480
+   ],
+   "straal": 8,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 2,
+    "pluisspook": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_noord",
+   "gebied": "zone11_land2",
+   "centrum": [
+    5880,
+    100,
+    -3660
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 2,
+    "pluisspook": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_oost",
+   "gebied": "zone11_land2",
+   "centrum": [
+    6690,
+    100,
+    -3200
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 2,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_west",
+   "gebied": "zone11_land2",
+   "centrum": [
+    5950,
+    100,
+    -3400
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pluisspook": 2,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l2_midden",
+   "gebied": "zone11_land2",
+   "centrum": [
+    6350,
+    100,
+    -3120
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 2,
+    "pluisspook": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "rg2_a",
+   "gebied": "zone11_restgrauw_2",
+   "centrum": [
+    6590,
+    100,
+    -3080
+   ],
+   "straal": 10,
+   "grot": true,
+   "wezens": {
+    "pluisspook": 6,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "rg2_b",
+   "gebied": "zone11_restgrauw_2",
+   "centrum": [
+    6610,
+    100,
+    -3080
+   ],
+   "straal": 10,
+   "grot": true,
+   "wezens": {
+    "pijpslang": 6,
+    "pompknecht": 2
+   },
+   "minY": 98,
+   "maxY": 104
+  },
+  {
+   "id": "l3_wachtrij",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6300,
+    107,
+    -3240
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "posterschim": 2,
+    "holhond": 2
+   },
+   "minY": 105,
+   "maxY": 111
+  },
+  {
+   "id": "l3_oost",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6480,
+    122,
+    -3330
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holhond": 2,
+    "klerk": 2
+   },
+   "minY": 120,
+   "maxY": 126
+  },
+  {
+   "id": "l3_loket",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6230,
+    119,
+    -3330
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "posterschim": 2,
+    "stempelaar": 2
+   },
+   "minY": 117,
+   "maxY": 123
+  },
+  {
+   "id": "l3_west",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6100,
+    113,
+    -3380
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holhond": 2,
+    "klerk": 2
+   },
+   "minY": 111,
+   "maxY": 117
+  },
+  {
+   "id": "l3_omroep",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6050,
+    116,
+    -3530
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holhond": 2,
+    "posterschim": 2
+   },
+   "minY": 114,
+   "maxY": 120
+  },
+  {
+   "id": "l3_kleur",
+   "gebied": "zone11_stad",
+   "centrum": [
+    6680,
+    119,
+    -3500
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holhond": 2,
+    "stempelaar": 2
+   },
+   "minY": 117,
+   "maxY": 123
+  },
+  {
+   "id": "paleis_oost",
+   "gebied": "zone11_stempelpaleis",
+   "centrum": [
+    6053,
+    115,
+    -3640
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "posterschim": 3
+   },
+   "minY": 113,
+   "maxY": 119
+  },
+  {
+   "id": "paleis_west",
+   "gebied": "zone11_stempelpaleis",
+   "centrum": [
+    5977,
+    115,
+    -3640
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "posterschim": 3
+   },
+   "minY": 113,
+   "maxY": 119
+  },
+  {
+   "id": "rg3",
+   "gebied": "zone11_restgrauw_3",
+   "centrum": [
+    6560,
+    116,
+    -3330
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "holhond": 6,
+    "posterschim": 2,
+    "klerk": 2
+   },
+   "minY": 114,
+   "maxY": 120
+  },
+  {
+   "id": "l4_trede2",
+   "gebied": "zone11_trappen",
+   "centrum": [
+    6136,
+    132,
+    -3541
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 2,
+    "grijper": 1
+   },
+   "minY": 130,
+   "maxY": 136
+  },
+  {
+   "id": "l4_trede4",
+   "gebied": "zone11_trappen",
+   "centrum": [
+    6150,
+    136,
+    -3583
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 2
+   },
+   "minY": 134,
+   "maxY": 140
+  },
+  {
+   "id": "l4_trede6",
+   "gebied": "zone11_trappen",
+   "centrum": [
+    6171,
+    140,
+    -3618
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 2,
+    "grijper": 1
+   },
+   "minY": 138,
+   "maxY": 144
+  },
+  {
+   "id": "l4_trede8",
+   "gebied": "zone11_trappen",
+   "centrum": [
+    6196,
+    144,
+    -3647
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 2,
+    "grijper": 1
+   },
+   "minY": 142,
+   "maxY": 148
+  },
+  {
+   "id": "l4_trede10",
+   "gebied": "zone11_trappen",
+   "centrum": [
+    6225,
+    148,
+    -3674
+   ],
+   "straal": 7,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 1,
+    "grijper": 1
+   },
+   "minY": 146,
+   "maxY": 152
+  },
+  {
+   "id": "kazerne_a",
+   "gebied": "zone11_kazerne",
+   "centrum": [
+    6255,
+    147,
+    -3495
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "grijper": 3
+   },
+   "minY": 145,
+   "maxY": 151
+  },
+  {
+   "id": "kazerne_b",
+   "gebied": "zone11_kazerne",
+   "centrum": [
+    6245,
+    147,
+    -3520
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "grijper": 3
+   },
+   "minY": 145,
+   "maxY": 151
+  },
+  {
+   "id": "kazerne_c",
+   "gebied": "zone11_kazerne",
+   "centrum": [
+    6268,
+    147,
+    -3488
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "grijper": 3
+   },
+   "minY": 145,
+   "maxY": 151
+  },
+  {
+   "id": "rg4_a",
+   "gebied": "zone11_restgrauw_4",
+   "centrum": [
+    6141,
+    136,
+    -3700
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "holle_wachter": 6
+   },
+   "minY": 134,
+   "maxY": 140
+  },
+  {
+   "id": "rg4_b",
+   "gebied": "zone11_restgrauw_4",
+   "centrum": [
+    6159,
+    136,
+    -3700
+   ],
+   "straal": 9,
+   "grot": true,
+   "wezens": {
+    "grijper": 6
+   },
+   "minY": 134,
+   "maxY": 140
+  }
+ ],
+ "figuren": [
+  {
+   "id": "zuchtdorp_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    5927,
+    92,
+    -3009
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    5948,
+    92,
+    -3024
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    5935,
+    92,
+    -2998
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_holle_guh_3",
+   "soort": "holle_guh",
+   "plek": [
+    5920,
+    92,
+    -3028
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_holle_guh_4",
+   "soort": "holle_guh",
+   "plek": [
+    5951,
+    92,
+    -3008
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_holle_guh_5",
+   "soort": "holle_guh",
+   "plek": [
+    5927,
+    92,
+    -3004
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    6324,
+    92,
+    -2841
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    6343,
+    92,
+    -2849
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    6328,
+    92,
+    -2830
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_3",
+   "soort": "holle_guh",
+   "plek": [
+    6320,
+    92,
+    -2857
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_4",
+   "soort": "holle_guh",
+   "plek": [
+    6343,
+    92,
+    -2836
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_5",
+   "soort": "holle_guh",
+   "plek": [
+    6323,
+    92,
+    -2837
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_6",
+   "soort": "holle_guh",
+   "plek": [
+    6336,
+    92,
+    -2856
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_holle_guh_7",
+   "soort": "holle_guh",
+   "plek": [
+    6334,
+    92,
+    -2829
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    6052,
+    92,
+    -2761
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    6075,
+    92,
+    -2770
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    6058,
+    92,
+    -2748
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    6602,
+    92,
+    -2899
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    6622,
+    92,
+    -2913
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    6610,
+    92,
+    -2888
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    5827,
+    92,
+    -3292
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    5851,
+    92,
+    -3297
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    5830,
+    92,
+    -3279
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    6232,
+    86,
+    -2622
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    6256,
+    86,
+    -2627
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    6235,
+    86,
+    -2609
+   ],
+   "ring": 1
+  },
+  {
+   "id": "wachtrijplein_holle_guh_0",
+   "soort": "holle_guh",
+   "plek": [
+    6385,
+    114,
+    -3269
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_1",
+   "soort": "holle_guh",
+   "plek": [
+    6405,
+    114,
+    -3266
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_2",
+   "soort": "holle_guh",
+   "plek": [
+    6383,
+    114,
+    -3258
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_3",
+   "soort": "holle_guh",
+   "plek": [
+    6391,
+    114,
+    -3283
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_4",
+   "soort": "holle_guh",
+   "plek": [
+    6398,
+    114,
+    -3255
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_5",
+   "soort": "holle_guh",
+   "plek": [
+    6383,
+    114,
+    -3266
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_6",
+   "soort": "holle_guh",
+   "plek": [
+    6403,
+    114,
+    -3274
+   ],
+   "ring": 3
+  },
+  {
+   "id": "wachtrijplein_holle_guh_7",
+   "soort": "holle_guh",
+   "plek": [
+    6388,
+    114,
+    -3255
+   ],
+   "ring": 3
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    5929,
+    92,
+    -3010
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    5949,
+    92,
+    -3025
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    5935,
+    92,
+    -2998
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    5917,
+    92,
+    -3030
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    5952,
+    92,
+    -3008
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    5928,
+    92,
+    -3005
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_6",
+   "soort": "mager_muisje",
+   "plek": [
+    5939,
+    92,
+    -3033
+   ],
+   "ring": 1
+  },
+  {
+   "id": "zuchtdorp_mager_muisje_7",
+   "soort": "mager_muisje",
+   "plek": [
+    5942,
+    92,
+    -2998
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    6054,
+    92,
+    -2761
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    6077,
+    92,
+    -2772
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    6058,
+    92,
+    -2749
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    6047,
+    92,
+    -2783
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    6077,
+    92,
+    -2755
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    6053,
+    92,
+    -2756
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    6324,
+    92,
+    -2841
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    6347,
+    92,
+    -2852
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    6328,
+    92,
+    -2829
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    6317,
+    92,
+    -2863
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    6347,
+    92,
+    -2835
+   ],
+   "ring": 1
+  },
+  {
+   "id": "stilleveen_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    6323,
+    92,
+    -2836
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    6604,
+    92,
+    -2900
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    6624,
+    92,
+    -2915
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    6610,
+    92,
+    -2888
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    6592,
+    92,
+    -2920
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    6627,
+    92,
+    -2898
+   ],
+   "ring": 1
+  },
+  {
+   "id": "mageroord_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    6603,
+    92,
+    -2895
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    5829,
+    92,
+    -3292
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    5854,
+    92,
+    -3299
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    5830,
+    92,
+    -3279
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    5826,
+    92,
+    -3315
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    5850,
+    92,
+    -3282
+   ],
+   "ring": 1
+  },
+  {
+   "id": "holle_hoeve_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    5827,
+    92,
+    -3288
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_0",
+   "soort": "mager_muisje",
+   "plek": [
+    6234,
+    86,
+    -2622
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_1",
+   "soort": "mager_muisje",
+   "plek": [
+    6259,
+    86,
+    -2629
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_2",
+   "soort": "mager_muisje",
+   "plek": [
+    6235,
+    86,
+    -2609
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_3",
+   "soort": "mager_muisje",
+   "plek": [
+    6231,
+    86,
+    -2645
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_4",
+   "soort": "mager_muisje",
+   "plek": [
+    6255,
+    86,
+    -2612
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_mager_muisje_5",
+   "soort": "mager_muisje",
+   "plek": [
+    6232,
+    86,
+    -2618
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6050,
+    92,
+    -2761
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6079,
+    92,
+    -2774
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_2",
+   "soort": "magere_blub",
+   "plek": [
+    6057,
+    92,
+    -2745
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_3",
+   "soort": "magere_blub",
+   "plek": [
+    6045,
+    92,
+    -2785
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_4",
+   "soort": "magere_blub",
+   "plek": [
+    6079,
+    92,
+    -2754
+   ],
+   "ring": 1
+  },
+  {
+   "id": "grauwbroek_magere_blub_5",
+   "soort": "magere_blub",
+   "plek": [
+    6049,
+    92,
+    -2755
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6230,
+    86,
+    -2623
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6260,
+    86,
+    -2629
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_magere_blub_2",
+   "soort": "magere_blub",
+   "plek": [
+    6234,
+    86,
+    -2606
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kruimelkuil_magere_blub_3",
+   "soort": "magere_blub",
+   "plek": [
+    6231,
+    86,
+    -2646
+   ],
+   "ring": 1
+  },
+  {
+   "id": "kazerne_gegrepen_guh_0",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6261,
+    147,
+    -3513
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_1",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6271,
+    147,
+    -3529
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_2",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6268,
+    147,
+    -3507
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_3",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6248,
+    147,
+    -3524
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_4",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6277,
+    147,
+    -3518
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_5",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6262,
+    147,
+    -3510
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_6",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6262,
+    147,
+    -3531
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_7",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6273,
+    147,
+    -3509
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_8",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6244,
+    147,
+    -3513
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_9",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6274,
+    147,
+    -3526
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_10",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6265,
+    147,
+    -3508
+   ],
+   "ring": 4
+  },
+  {
+   "id": "kazerne_gegrepen_guh_11",
+   "soort": "gegrepen_guh",
+   "plek": [
+    6252,
+    147,
+    -3528
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_1_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6124,
+    130,
+    -3524
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_1_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6131,
+    130,
+    -3522
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_2_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6129,
+    132,
+    -3546
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_2_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6136,
+    132,
+    -3544
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_3_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6135,
+    134,
+    -3568
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_3_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6142,
+    134,
+    -3566
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_4_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6143,
+    136,
+    -3588
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_4_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6150,
+    136,
+    -3586
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_5_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6153,
+    138,
+    -3606
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_5_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6160,
+    138,
+    -3604
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_6_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6164,
+    140,
+    -3623
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_6_magere_blub_1",
+   "soort": "magere_blub",
+   "plek": [
+    6171,
+    140,
+    -3621
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_7_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6176,
+    142,
+    -3638
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_8_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6189,
+    144,
+    -3652
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_9_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6203,
+    146,
+    -3663
+   ],
+   "ring": 4
+  },
+  {
+   "id": "offerschaal_10_magere_blub_0",
+   "soort": "magere_blub",
+   "plek": [
+    6218,
+    148,
+    -3673
+   ],
+   "ring": 4
+  }
+ ]
+}

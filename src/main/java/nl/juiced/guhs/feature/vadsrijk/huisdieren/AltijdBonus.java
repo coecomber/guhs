@@ -124,6 +124,13 @@ public final class AltijdBonus {
         stat("kristalslakje", Stat.ELEMENTWEERSTAND, 3);
         zet("grotvleermuisje", Soort.VAL, 0.2);
         stat("salamandertje", Stat.HEALKRACHT, 3);
+        // zone 11 Het Keizerrijk (z11-wezens; texts in vadsrijk_zone11_wezens.py): the lamb keeps you fresh, the pump mouse makes you quick, the
+        // stamp paw stands in front of you, the colour spot colours your spells, the pink moon lights the night
+        stat("bloeilammetje", Stat.VADS, 55);
+        stat("pompmuisje", Stat.LOOPSNELHEID, 3);
+        stat("stempelpootje", Stat.VERDEDIGING, 6);
+        stat("kleurvlekje", Stat.ELEMENTSCHADE, 2);
+        zet("roze_maantje", Soort.NACHT, 1);
         // Het Piep Paradijs (piep-wezens): small support bonuses; the fairy also lights a little outside at night, Plonsje holds your breath
         stat("pp_eenhoorntje", Stat.HEALKRACHT, 2);
         stat("pp_draakje", Stat.ELEMENTWEERSTAND, 3);
