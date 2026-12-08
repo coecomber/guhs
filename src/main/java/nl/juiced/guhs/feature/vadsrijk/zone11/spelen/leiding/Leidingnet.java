@@ -73,6 +73,17 @@ public final class Leidingnet {
      * the path is right; 0 = everything turned at random.
      */
     public static Leidingnet maak(int n, long seed, int teDraaien) {
+        Leidingnet net = null;
+        for (int poging = 0; poging < 40; poging++) {   // (a lucky leak through the random part solves it already: the next try)
+            net = maakEen(n, seed + poging * 1_000_003L, teDraaien);
+            if (!net.opgelost()) {
+                return net;
+            }
+        }
+        return net;
+    }
+
+    private static Leidingnet maakEen(int n, long seed, int teDraaien) {
         Random r = new Random(seed);
         int bron = 1 + r.nextInt(n - 2), doel = 1 + r.nextInt(n - 2);
         List<Integer> weg = null;
@@ -158,14 +169,6 @@ public final class Leidingnet {
             }
         }
         int[] volgorde = weg.stream().mapToInt(Integer::intValue).toArray();
-        if (new Leidingnet(n, bron, doel, stuk, draai, pad, volgorde, 0).opgelost()) {   // (a lucky leak through the random part)
-            for (int i : weg) {
-                if (stuk[i] != Stuk.KRUIS) {
-                    draai[i] = scheef(stuk[i], nodig[i], r);
-                    break;
-                }
-            }
-        }
         int min = 0;
         for (int i : weg) {
             min += kortste(stuk[i], draai[i], nodig[i]);

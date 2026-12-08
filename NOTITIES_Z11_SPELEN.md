@@ -4,7 +4,7 @@
 - **Af:** de vier spellen (Geefronde, Leidingpuzzel, Stempelspel, Posterplakken) op de kern van zone 8, startblokken, quest-actie, npc-keuzes, sterren, beloningen, meldingen, per-kijker plakpleinen, TF-module (modellen, texturen, teksten), blokuitleg, gametests `Z11SpelenGameTests`.
 - **Bezig:** niets.
 - **Volgende:** wachten op land1..3 (echte ankers en startblokken, zie "Plekken"); de gebruiker kijkt in de client (zie "Kijken in de client").
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Spelen,Z11Contract`, log `guhs_vw_tools/z11spelen/test*.log` (uitslag onderaan deze notities).
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Spelen,Z11Contract`, log `guhs_vw_tools/z11spelen/test2.log`: **All 16 required tests passed** (9 Z11SpelenGameTests + 6 Z11Contract + 1 default), 2026-12-08.
 - **Verzoeken:** zie onderaan.
 
 ## De kern

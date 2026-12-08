@@ -404,10 +404,10 @@ public class Z11SpelenGameTests {
         h.assertTrue(w != null, "the bell starts it once hq04 runs");
         w.meteen();
         Deelnemer d = w.deelnemer(p);
-        for (int t = 0; t < 30; t++) {
+        for (int t = 0; t < 130; t++) {
             w.stapVoorTest();
         }
-        h.assertTrue(w.wens(0) >= 0, "the first table wants something");
+        h.assertTrue(w.wens(0) >= 0 && w.wens(5) >= 0, "the tables want something");
         w.pak(d, p, 0);
         w.pak(d, p, 1);
         w.pak(d, p, 2);
