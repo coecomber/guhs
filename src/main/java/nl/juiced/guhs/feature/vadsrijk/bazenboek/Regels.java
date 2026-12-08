@@ -57,6 +57,12 @@ final class Regels {
             Bazenboek.REGELS.put(r, Regels::zone10raid);
             Bazenboek.PAS_NA.put(r, nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid::open);
         }
+        // z11-raid: Het Hof van Nooitgenoeg (Camembert, Mascarpone, Pecorino), only in a raid group, after "De laatste duim" (zone11_hq16_duimpoort):
+        // no level asked; NOT a Vahoegje raid
+        for (String r : new String[] {"zone11raid_camembert", "zone11raid_mascarpone", "zone11raid_pecorino"}) {
+            Bazenboek.REGELS.put(r, Regels::zone11raid);
+            Bazenboek.PAS_NA.put(r, nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11Raid::open);
+        }
     }
 
     /** z10-wezens: Het Bergeshart only exists during hq06 (the story starts it); beaten once = always shown as done. */
@@ -67,6 +73,11 @@ final class Regels {
     static Toegang zone10raid(ServerPlayer p) {
         return nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
                 : Toegang.nee(Component.translatable(nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10Raid.dichtTekst(p)));
+    }
+
+    static Toegang zone11raid(ServerPlayer p) {
+        return nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11Raid.open(p) ? Toegang.ja(Component.translatable(K + "toegang.raid"))
+                : Toegang.nee(Component.translatable(nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11Raid.dichtTekst(p)));
     }
 
     static Toegang z8raid(ServerPlayer p) {

@@ -59,6 +59,11 @@ public final class ThuisWaren {
                 return true;
             }
         }
+        for (var d : nl.juiced.guhs.feature.vadsrijk.zone11.spelen.Z11SpelenRegistry.DECO) {   // z11-spelen VERZOEK: het Stempelrekje
+            if (i == d.get().asItem()) {
+                return true;
+            }
+        }
         if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).toString().equals("guhs:vr_z8_oliekannetje")) {   // z8-spelen: the Reus's oil can (slice bazen)
             return true;
         }

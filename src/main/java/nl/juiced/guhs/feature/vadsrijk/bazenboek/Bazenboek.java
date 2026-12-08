@@ -214,12 +214,15 @@ public final class Bazenboek {
         los("zone10raid_knarsbeen", 10, "vr_zone10_raid_baas_knarsbeen", "zone10_pers_buiten", "raid", "zone10raid:knarsbeen", null);
         los("zone10raid_kwark", 10, "vr_zone10_raid_baas_kwark", "zone10_pers_buiten", "raid", "zone10raid:kwark", null);
         los("zone10raid_drukduim", 10, "vr_zone10_raid_baas_drukduim", "zone10_pers_buiten", "raid", "zone10raid:drukduim", null);
-        // zone 11: Het Keizerrijk (guhs_vw_tools/Z11_IDS.md 8; z11-wezens): the four field bosses (the raid's rows zone11raid_<baas> are the raid
-        // slice's, see its notes)
+        // zone 11: Het Keizerrijk (guhs_vw_tools/Z11_IDS.md 8; z11-wezens): the four field bosses and the three raid bosses of Het Hof van
+        // Nooitgenoeg (asked by the raid slice; a row only when its entity exists; access rule = the raid's, in Regels)
         los("zone11_kudde", 11, "vr_zone11_baas_kudde", "zone11_kudde", null, "zone11bazen:kudde", null);
         los("zone11_grote_pomp", 11, "vr_zone11_baas_grote_pomp", "zone11_grote_pomp", null, "zone11bazen:grote_pomp", null);
         los("zone11_stempelkolos", 11, "vr_zone11_baas_stempelkolos", "zone11_stempelkolos", null, "zone11bazen:stempelkolos", null);
         los("zone11_vingerwacht", 11, "vr_zone11_baas_vingerwacht", "zone11_vingerwacht", null, "zone11bazen:vingerwacht", null);
+        los("zone11raid_camembert", 11, "vr_zone11_raid_baas_camembert", "zone11_poortkamer", "raid", "zone11raid:camembert", null);
+        los("zone11raid_mascarpone", 11, "vr_zone11_raid_baas_mascarpone", "zone11_poortkamer", "raid", "zone11raid:mascarpone", null);
+        los("zone11raid_pecorino", 11, "vr_zone11_raid_baas_pecorino", "zone11_poortkamer", "raid", "zone11raid:pecorino", null);
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")

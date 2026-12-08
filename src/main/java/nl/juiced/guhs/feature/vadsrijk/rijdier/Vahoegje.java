@@ -136,6 +136,29 @@ public final class Vahoegje {
         return SCHAAL[Math.max(0, Math.min(SCHAAL.length - 1, stadium))];
     }
 
+    // ---- zone11-rijden: the wing rule (ronde 13 + 15, BOUWPLAN11 6.1, SPELEN11 4.1) ------------------------------------------------
+
+    /**
+     * May the grown Vahoegje of player {@code p} fly at x/y/z? The islands (camp, zones 1-5 and their sea) with the flag
+     * {@code vleugels_eilanden} (all five island books on 100 %), the mainland ({@code indeling.Continent}: zones 6-11, the no-man's-land,
+     * Het Piep Paradijs, the raid pockets) with {@code vleugels_vasteland} (books 6-11 on 100 %; Het Piep Paradijs does not count, but once
+     * the rule holds Vahoegje flies there too). Both sides: the server reads the player's state ({@code zone11.Z11Stand}), the riding client
+     * the synced copy ({@code Z11Stand.Client}). zone11.rijdieren.Vleugels computes the two flags on every book change.
+     */
+    public static boolean magVliegen(net.minecraft.world.entity.player.Player p, double x, double y, double z) {
+        String vlag = vleugelVlag(x, y, z);
+        if (p instanceof ServerPlayer sp) {
+            return nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.vlag(sp, vlag);
+        }
+        return p != null && p.level().isClientSide() && nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.Client.vlag(vlag);
+    }
+
+    /** Which of the two wing flags rules this spot: {@code vleugels_vasteland} on the mainland, else {@code vleugels_eilanden}. */
+    public static String vleugelVlag(double x, double y, double z) {
+        return nl.juiced.guhs.feature.vadsrijk.indeling.Continent.op(x, y, z) ? nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.VLAG_VLEUGELS_VASTELAND
+                : nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids.VLAG_VLEUGELS_EILANDEN;
+    }
+
     /** Dev: force a stage (-1 = automatic again). */
     public static void zetDev(ServerPlayer p, int stadium) {
         if (stadium < 0) {

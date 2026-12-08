@@ -112,7 +112,7 @@ public class VastelandGameTests {
         // 3. placeholder biomes (names in F3 / on the map): no more "De Zee" on the land
         String[][] bio = {{"4000", "-1300", "vl_niemandsland"}, {"4900", "-1300", "vl_paradijs"}, {"4950", "-1774", "vl_paradijsbergen"},
                 {"5200", "-480", "ridderrijk_veld"}, {"5480", "-2280", "holleberg"}, {"5080", "-3200", "holleberg"},   // z10-land: De Holle Berg
-                {"5980", "-1250", "boek"}, {"6250", "-3150", "vl_keizerrijk"}};
+                {"5980", "-1250", "boek"}, {"6250", "-3150", "keizerrijk"}};   // z11-land: the Keizerrijk's own biome (Z11Wereld.BIOMEN)
         for (String[] b : bio) {
             String id = nl.juiced.guhs.feature.vadsrijk.biomen.VadsrijkBiomen.id(Integer.parseInt(b[0]), 64, Integer.parseInt(b[1]));
             helper.assertTrue(b[2].equals(id), "biome at " + b[0] + "," + b[1] + ": " + id + " (want " + b[2] + ")");

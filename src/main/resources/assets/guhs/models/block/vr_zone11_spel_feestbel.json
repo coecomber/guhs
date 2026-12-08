@@ -1,0 +1,171 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "paal": "minecraft:block/stripped_oak_log",
+    "bel": "minecraft:block/gold_block",
+    "klepel": "minecraft:block/dark_oak_planks",
+    "particle": "minecraft:block/stripped_oak_log"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#paal"
+        },
+        "south": {
+          "texture": "#paal"
+        },
+        "east": {
+          "texture": "#paal"
+        },
+        "west": {
+          "texture": "#paal"
+        },
+        "up": {
+          "texture": "#paal"
+        },
+        "down": {
+          "texture": "#paal"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        10,
+        7
+      ],
+      "to": [
+        11,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#paal"
+        },
+        "south": {
+          "texture": "#paal"
+        },
+        "east": {
+          "texture": "#paal"
+        },
+        "west": {
+          "texture": "#paal"
+        },
+        "up": {
+          "texture": "#paal"
+        },
+        "down": {
+          "texture": "#paal"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        8,
+        5.5
+      ],
+      "to": [
+        10.5,
+        13,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bel"
+        },
+        "south": {
+          "texture": "#bel"
+        },
+        "east": {
+          "texture": "#bel"
+        },
+        "west": {
+          "texture": "#bel"
+        },
+        "up": {
+          "texture": "#bel"
+        },
+        "down": {
+          "texture": "#bel"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        13,
+        6.5
+      ],
+      "to": [
+        9.5,
+        14,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bel"
+        },
+        "south": {
+          "texture": "#bel"
+        },
+        "east": {
+          "texture": "#bel"
+        },
+        "west": {
+          "texture": "#bel"
+        },
+        "up": {
+          "texture": "#bel"
+        },
+        "down": {
+          "texture": "#bel"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        7,
+        7.5
+      ],
+      "to": [
+        8.5,
+        8,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#klepel"
+        },
+        "south": {
+          "texture": "#klepel"
+        },
+        "east": {
+          "texture": "#klepel"
+        },
+        "west": {
+          "texture": "#klepel"
+        },
+        "up": {
+          "texture": "#klepel"
+        },
+        "down": {
+          "texture": "#klepel"
+        }
+      }
+    }
+  ]
+}

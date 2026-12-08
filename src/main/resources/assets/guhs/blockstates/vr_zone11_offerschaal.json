@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vadsrijk/zone11/vr_zone11_offerschaal"
+    },
+    "facing=east": {
+      "model": "guhs:block/vadsrijk/zone11/vr_zone11_offerschaal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vadsrijk/zone11/vr_zone11_offerschaal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vadsrijk/zone11/vr_zone11_offerschaal",
+      "y": 270
+    }
+  }
+}

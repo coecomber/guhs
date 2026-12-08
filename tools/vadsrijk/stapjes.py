@@ -674,7 +674,28 @@ def pas_tegel(TG, L, M, t, bereik, puzzels, poi, tel, voorbeelden, droog=False, 
 
 
 # ------------------------------------------------------------------------------------------------ zones / ledger
+_KEIZER = None
+
+
+def in_keizer(x, z):
+    """z11-land: VastelandVorm.inKeizer (the KX/KZ outline, tools/vadsrijk/zone11/keizergrens.py) for the columns zone 10 and 11 share."""
+    global _KEIZER
+    if _KEIZER is None:
+        import re
+        from matplotlib.path import Path
+        src = open(os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "indeling", "VastelandVorm.java"),
+                   encoding="utf-8").read()
+        kx = [int(v) for v in re.search(r"int\[\] KX = \{([^}]*)\}", src).group(1).split(",")]
+        kz = [int(v) for v in re.search(r"int\[\] KZ = \{([^}]*)\}", src).group(1).split(",")]
+        _KEIZER = Path(np.stack([kx, kz], 1))
+    return bool(_KEIZER.contains_point((x + .5, z + .5)))
+
+
 def zone_van(x, z):
+    a0, b0, a1, b1 = IN.TEGELS["z11"]
+    c0, d0, c1, d1 = IN.TEGELS["z10"]
+    if c0 <= x // T <= c1 and d0 <= z // T <= d1 and x // T >= 85 and in_keizer(x, z):
+        return "z11"                 # z11-land: in the shared tiles (tx 85..90) the Keizerrijk is zone 11 (VadsrijkZones.zoneVan does the same)
     for k in ("kamp", "z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9", "z10", "z11"):
         a0, b0, a1, b1 = IN.LAND[k]
         if a0 <= x <= a1 and b0 <= z <= b1:
