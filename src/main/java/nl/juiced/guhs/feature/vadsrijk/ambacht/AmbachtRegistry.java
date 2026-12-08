@@ -159,8 +159,8 @@ public final class AmbachtRegistry {
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z)) {
             return Zone7Haken.KERN;   // z9: likewise (the Grote Boze Wolf)
         }
-        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone10(x, z)) {
-            return Zone7Haken.KERN;   // z10: likewise (cap 80, BOUWPLAN10 B1)
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone10(x, z) || nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone11(x, z)) {
+            return Zone7Haken.KERN;   // z10: likewise (cap 80, BOUWPLAN10 B1); z11: likewise (BOUWPLAN11 B7)
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone6.wereld.Z6WereldPlekken.inZone6(x, z)) {
             return "sterrenkern";   // 1.10.4: zone 6

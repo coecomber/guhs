@@ -747,8 +747,11 @@ public final class VastelandVorm {
         return true;
     }
 
-    /** Forbidden for survival players: the Keizerzone or the ring itself. */
+    /**
+     * Forbidden for survival players: the Keizerzone or the ring itself. z11-contract: the Keizerzone only while the server keeps zone 11
+     * closed; once it is open, land I is open land and its walls are per player (zone11.Z11Barrieres).
+     */
     public static boolean verboden(double x, double y, double z) {
-        return inGebied(x, z) && (inKeizer(x, z) || inRing(x, y, z));
+        return inGebied(x, z) && (inKeizer(x, z) && GrauweNevel.dicht("z11") || inRing(x, y, z));
     }
 }

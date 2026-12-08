@@ -57,6 +57,8 @@ public final class WebRegistry {
         WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone8.kerker.Z8KerkerPlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.KERKER : null);   // z8
         WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.RAID : null);   // z10
         WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone10.kerker.Z10KerkerPlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.KERKER : null);   // z10
+        WebPosities.VERBORGEN_PLEKKEN.add(p -> nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11RaidPlekken.in(p.getX(), p.getY(), p.getZ())
+                || nl.juiced.guhs.feature.vadsrijk.zone11.finale.Z11FinalePlekken.in(p.getX(), p.getY(), p.getZ()) ? WebPosities.RAID : null);   // z11: the raid and the solo finales
     }
 
     /** U-SITE: every player can hide from (and come back on) the live map of guhs.nl/vadsrijk. */

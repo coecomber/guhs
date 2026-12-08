@@ -70,6 +70,9 @@ public final class Terugkeer {
      */
     @Nullable
     public static BlockPos uitgangVoor(double x, double y, double z, boolean inScene) {
+        if (nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11RaidPlekken.in(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone11.finale.Z11FinalePlekken.in(x, y, z)) {
+            return nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.LAATSTE_TREE;   // z11: out of the raid or the finale copy: Kamp Laatste Tree (BOUWPLAN11 6)
+        }
         if (inScene || !Barrieres.inZeegebied(x, z) || Ondergrond.proeftuin(BlockPos.containing(x, y, z))) {
             return null;
         }
@@ -149,7 +152,7 @@ public final class Terugkeer {
         while (z > 0 && ZonePoort.dicht(p, z)) {
             z--;
         }
-        BlockPos hub = hub(z);
+        BlockPos hub = z == 11 ? nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.kamp(p) : hub(z);   // z11: the camp of the furthest land open for him
         if (hub != null) {
             Vec3 v = WereldReizen.veiligeLanding(sl, hub);
             return new Doel(v, 180f, dicht ? "zone_dicht" : "ongeldig");
@@ -178,6 +181,7 @@ public final class Terugkeer {
                 case 8 -> nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8WereldPlekken.DRIESPRONG;   // z8
                 case 9 -> nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9WereldPlekken.BOEKENLEGGER;   // z9
                 case 10 -> nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10WereldPlekken.ONDERDAK;   // z10: Onderdak
+                case 11 -> nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.AANKOMST;   // z11: Zuchtdorp (per player: Z11Stand.kamp)
                 default -> null;
             };
         } catch (RuntimeException | LinkageError e) {

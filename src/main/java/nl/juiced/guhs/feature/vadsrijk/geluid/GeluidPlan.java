@@ -145,6 +145,8 @@ public final class GeluidPlan {
     private static final Streek ZONE9 = new Streek("z9", List.of("boek_papier", "boek_papier_nacht"), "papier");
     /** z10: any zone-10 id without a streek of its own ({@link #EXTRA}: the leven slice) and the zone-10 box: no music (BESLOTEN S7), the warm mine bed. */
     private static final Streek ZONE10 = new Streek("zone10", List.of(), "mijn");
+    /** z11: any zone-11 id without a streek of its own ({@link #EXTRA}: the leven slice, grauw / freed per player) and the zone-11 box: wind over the grauw land. */
+    private static final Streek ZONE11 = new Streek("zone11", List.of(), "weide");
 
     private static Map.Entry<String, Streek> s(String id, String bed, String... themas) {
         return Map.entry(id, new Streek(id, List.of(themas), bed));
@@ -172,6 +174,9 @@ public final class GeluidPlan {
         if (gebied != null) {
             if (gebied.startsWith("zone10") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 10) {
                 return null;   // z10-leven: nothing of the mountain plays while the server keeps it closed (before EXTRA: leven's streken are there)
+            }
+            if (gebied.startsWith("zone11") && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() < 11) {
+                return null;   // z11: nothing of the Keizerrijk plays while the server keeps it closed
             }
             Streek ex = EXTRA.get(gebied);   // U-GROTTEN
             if (ex != null) {
@@ -205,6 +210,9 @@ public final class GeluidPlan {
             if (gebied.startsWith("zone10") && StadsMuziek.stadVan(gebied) == null) {   // z10
                 return ZONE10;
             }
+            if (gebied.startsWith("zone11") && StadsMuziek.stadVan(gebied) == null) {   // z11
+                return ZONE11;
+            }
             if (StadsMuziek.stadVan(gebied) != null) {
                 return null;
             }
@@ -233,6 +241,9 @@ public final class GeluidPlan {
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone9(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 9
                 && StadsMuziek.stadOp(x, y, z) == null) {
             return ZONE9;
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone11(x, z)) {   // z11 (before zone 10: their tiles overlap)
+            return nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 11 && StadsMuziek.stadOp(x, y, z) == null ? ZONE11 : null;
         }
         if (nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones.inZone10(x, z) && nl.juiced.guhs.feature.vadsrijk.indeling.GrauweNevel.OPEN.getAsInt() >= 10
                 && StadsMuziek.stadOp(x, y, z) == null) {
@@ -289,7 +300,7 @@ public final class GeluidPlan {
         if (p.startsWith("vr_z6raid_baas_ster_")) {   // U-Z6MUZIEK: the three constellations share one theme
             return "sterrenbeelden";
         }
-        for (String pre : new String[] {"vr_zone10_raid_baas_", "vr_zone10_kerker_baas_", "vr_zone10_baas_", "vr_z9_baas_", "vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
+        for (String pre : new String[] {"vr_zone11_finale_", "vr_zone11_raid_baas_", "vr_zone11_baas_", "vr_zone10_raid_baas_", "vr_zone10_kerker_baas_", "vr_zone10_baas_", "vr_z9_baas_", "vr_z8raid_baas_", "vr_z8kerker_baas_", "vr_z8_baas_", "vr_z7raid_baas_", "vr_z7kerker_baas_", "vr_z7_baas_", "vr_z6raid_baas_", "vr_z6_baas_", "vr_z5_baas_", "vr_z4_baas_", "vr_z3_baas_", "vr_z2_baas_", "vr_baas_", "vr_"}) {
             if (p.startsWith(pre)) {
                 p = p.substring(pre.length());
                 break;

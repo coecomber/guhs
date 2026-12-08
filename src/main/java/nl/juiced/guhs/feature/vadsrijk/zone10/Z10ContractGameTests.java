@@ -123,7 +123,7 @@ public class Z10ContractGameTests {
         List<String> fout = new ArrayList<>();
         try {
             poort(10);
-            eis(fout, "gate", ZonePoort.MAX_ZONE == 10 && ZonePoort.zoneTop(10) == 92 && ZonePoort.zoneTop(9) == 86 && ZonePoort.plekZone(Z10Ids.REISPLEK) == 10
+            eis(fout, "gate", ZonePoort.MAX_ZONE >= 10 && ZonePoort.zoneTop(10) == 92 && ZonePoort.zoneTop(9) == 86 && ZonePoort.plekZone(Z10Ids.REISPLEK) == 10
                     && ZonePoort.zoneId("z10") == 10 && ZonePoort.zoneId("z1_zw") == 1);
             eis(fout, "box", VadsrijkZones.zoneVan(5246, 76, -2371) == VadsrijkZones.Zone.Z10 && VadsrijkZones.inZone10(4672, -3712) && !VadsrijkZones.inZone10(4671, -2500)
                     && !VadsrijkZones.inZone10(5000, -2112) && VadsrijkZones.zoneVan(5994, 69, -984) == VadsrijkZones.Zone.Z9);
@@ -137,7 +137,7 @@ public class Z10ContractGameTests {
             p.snapTo(5994.5, 69, -983.5);
             eis(fout, "zone 9 keeps the nearest raid", "z8".equals(Wachtrijen.welk(p, "")));
             eis(fout, "Vahoegje grows with the fourth raid", Vahoegje.RAIDS.stream().anyMatch(r -> r.sleutel().equals(Z10Ids.RAID_DATA)) && Vahoegje.RAIDS.size() <= Vahoegje.GEPLANDE_RAIDS);
-            eis(fout, "pool falls back to a lower zone", ZonePools.ZONES == 10 && ZonePools.voorZone(10, null).size() >= 10 && ZonePools.prefix(10).equals("z10wezens:")
+            eis(fout, "pool falls back to a lower zone", ZonePools.ZONES >= 10 && ZonePools.voorZone(10, null).size() >= 10 && ZonePools.prefix(10).equals("z10wezens:")
                     && ZonePools.benoemd("zone10_raid_vilt") && ZonePools.benoemd("z10raid_vilt") && !ZonePools.benoemd("zone10_mob_rotsrol"));
             eis(fout, "main quest xp", Beloningen.HOOFD_XP_ZONE10 == 1.35);
             eis(fout, "craft spots", Z10WereldPlekken.ONDERDAK.equals(AmbachtPlekken.plek(10, "zone10_onderdak")) && AmbachtPlekken.plek(10, "z9_boekenlegger") == null);
@@ -200,7 +200,8 @@ public class Z10ContractGameTests {
             }
             eis(fout, "the Keizerzone stays closed", !Barrieres.vrij(6250.5, 90, -3149.5) && !Barrieres.vrij(6000.5, 90, -3000.5));
             eis(fout, "the ring stays closed", !Barrieres.vrij(4950, 224, -1774));
-            eis(fout, "open", !ZonePoort.serverDicht(p, 10) && ZonePoort.alleOpen());
+            eis(fout, "open (up to 10; z11: zone 11 stays closed)", !ZonePoort.serverDicht(p, 10) && ZonePoort.alleOpen() == (ZonePoort.MAX_ZONE == 10)
+                    && ZonePoort.serverDicht(p, 11));
             klaar(p, Z10Ids.NA);
             ZonePoort.zetHoogste(p, 6);
             eis(fout, "its door is the continent's", !ZonePoort.dicht(p, 10));

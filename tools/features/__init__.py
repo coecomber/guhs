@@ -396,6 +396,11 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_zone10_decor',   # z10-decor VERZOEK: the decor slice's module, before the contract
             'vadsrijk_zone10_afwerking',   # z10-afwerking: the finishing slice (film music, deco recipes, cosmetics, decor texts)
             'vadsrijk_zone10_contract',
+            # zone 11 Het Keizerrijk: likewise (vadsrijk_zone11_*, never z11), its contract module last
+            'vadsrijk_zone11_land', 'vadsrijk_zone11_kleur', 'vadsrijk_zone11_land1', 'vadsrijk_zone11_land2', 'vadsrijk_zone11_land3',
+            'vadsrijk_zone11_land4', 'vadsrijk_zone11_verhaal', 'vadsrijk_zone11_wezens', 'vadsrijk_zone11_raid', 'vadsrijk_zone11_finale',
+            'vadsrijk_zone11_rijden', 'vadsrijk_zone11_spelen', 'vadsrijk_zone11_leven', 'vadsrijk_zone11_afwerking', 'vadsrijk_zone11_wiki',
+            'vadsrijk_zone11_contract',
             ]
 
 

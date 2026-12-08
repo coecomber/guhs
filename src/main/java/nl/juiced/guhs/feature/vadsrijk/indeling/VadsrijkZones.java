@@ -43,6 +43,8 @@ public final class VadsrijkZones {
     public static final int Z9_DX = 0, Z9_DZ = 0;
     /** Zone 10 De Holle Berg: local = world. */
     public static final int Z10_DX = 0, Z10_DZ = 0;
+    /** Zone 11 Het Keizerrijk: local = world. */
+    public static final int Z11_DX = 0, Z11_DZ = 0;
 
     /** The zones of the island sea (zone 1-5) and the mainland (zone 6, U-Z6WERELD; zone 7 Vadswatt; zone 8 Het Ridderrijk). */
     public enum Zone {
@@ -67,7 +69,13 @@ public final class VadsrijkZones {
          * Zone 10 De Holle Berg (z10-contract): tiles tx 73..90, tz -58..-34 (BOUWPLAN10 1.1: the massif + 40). Its north-east corner
          * overlaps the Keizerzone placeholder, which stays forbidden ({@code VastelandVorm.verboden}) until zone 11 moves it.
          */
-        Z10("z10", Z10_DX, Z10_DZ, 4672, -3712, 5823, -2113);
+        Z10("z10", Z10_DX, Z10_DZ, 4672, -3712, 5823, -2113),
+        /**
+         * Zone 11 Het Keizerrijk (z11-contract): tiles tx 85..106, tz -63..-40 (BOUWPLAN11 1.1). Its tiles tx 85..90 overlap zone 10's box:
+         * there zone 11 is only the Keizerrijk itself ({@code VastelandVorm.inKeizer}; De Uitmond, Kaarsvet's cellar, the square outside De
+         * Grenspoort and the east flank stay zone 10). Use {@link #zoneVan}, never {@code Z11.inVak} alone, for "is this zone 11".
+         */
+        Z11("z11", Z11_DX, Z11_DZ, 5440, -4032, 6847, -2497);
 
         public final String id;
         public final int dx, dz;
@@ -119,13 +127,17 @@ public final class VadsrijkZones {
     public static final int[] LAND_Z8 = {4544, -832, 5823, 127};   // zone 8 Het Ridderrijk
     public static final int[] LAND_Z9 = {5568, -1664, 6335, -833};   // zone 9 Het Opengeslagen Boek
     public static final int[] LAND_Z10 = {4672, -3712, 5823, -2113};   // zone 10 De Holle Berg
+    public static final int[] LAND_Z11 = {5440, -4032, 6847, -2497};   // zone 11 Het Keizerrijk (tx 85..106 x tz -63..-40; overlaps zone 10: zoneVan)
 
     // ------------------------------------------------------------------------------------------------ helpers
     /** The zone whose tile box holds x/z (zone 4 wins the zone-4/5 overlap: use {@link #zoneVan(double, double, double)}). */
     @Nullable
     public static Zone zoneVan(double x, double z) {
+        if (Zone.Z11.inVak(x, z) && (!Zone.Z10.inVak(x, z) || VastelandVorm.inKeizer(x, z))) {
+            return Zone.Z11;   // z11: in the columns shared with zone 10 only the Keizerrijk itself
+        }
         for (Zone zo : Zone.values()) {
-            if (zo != Zone.Z5 && zo.inVak(x, z)) {
+            if (zo != Zone.Z5 && zo != Zone.Z11 && zo.inVak(x, z)) {
                 return zo;
             }
         }
@@ -189,6 +201,11 @@ public final class VadsrijkZones {
 
     public static boolean inZone10(double x, double z) {   // zone 10 De Holle Berg
         return Zone.Z10.inVak(x, z);
+    }
+
+    /** Zone 11 Het Keizerrijk: its box, and in the columns shared with zone 10 only the Keizerrijk itself (= {@link #zoneVan} is Z11). */
+    public static boolean inZone11(double x, double z) {
+        return Zone.Z11.inVak(x, z) && (!Zone.Z10.inVak(x, z) || VastelandVorm.inKeizer(x, z));
     }
 
     /** Old camp coordinates -> world. */

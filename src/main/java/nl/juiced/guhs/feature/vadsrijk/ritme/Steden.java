@@ -135,7 +135,8 @@ public final class Steden {
     /** The towns above + zone 8's (z8: the leven slice's list). */
     private static List<Stad> met(Stad... steden) {
         return java.util.stream.Stream.of(java.util.Arrays.asList(steden), nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Steden.ritme(),
-                nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Steden.ritme(), nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10Steden.ritme()).flatMap(List::stream).toList();   // z8, z9, z10
+                nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Steden.ritme(), nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10Steden.ritme(),
+                nl.juiced.guhs.feature.vadsrijk.zone11.leven.Z11Steden.ritme()).flatMap(List::stream).toList();   // z8, z9, z10, z11
     }
 
     private Steden() {
@@ -204,6 +205,7 @@ public final class Steden {
             case Z8 -> 8;   // z8: Het Ridderrijk (dry like zone 7)
             case Z9 -> 9;   // z9: Het Opengeslagen Boek (dry too: paper)
             case Z10 -> 10;   // z10: De Holle Berg (dry: under a mountain)
+            case Z11 -> 11;   // z11: Het Keizerrijk (dry: grauw, not wet)
             case Z7 -> 7;   // Z7-ambacht: Vadswatt (no showers: WeerKlok is dry outside zones 1-6)
             default -> 6;   // (U-Z6WERELD adds Z6 to the enum)
         };

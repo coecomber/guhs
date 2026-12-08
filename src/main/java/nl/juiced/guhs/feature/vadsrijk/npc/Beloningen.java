@@ -68,7 +68,7 @@ public final class Beloningen {
      */
     public static final double HOOFD_XP_ZONE2 = 0.75, HOOFD_XP_LAAT = 0.5;
     /** 1.11.1 (balansronde): with the steeper curve zone 4 x1.10, zone 5 x0.65, zone 7 x1.35; zone 6 back to half (user 2026-11-29). */
-    public static final double HOOFD_XP_ZONE4 = 1.10, HOOFD_XP_ZONE5 = 0.65, HOOFD_XP_ZONE7 = 1.35, HOOFD_XP_ZONE8 = 1.35, HOOFD_XP_ZONE10 = 1.35;   // z10: SPELEN10 11.2
+    public static final double HOOFD_XP_ZONE4 = 1.10, HOOFD_XP_ZONE5 = 0.65, HOOFD_XP_ZONE7 = 1.35, HOOFD_XP_ZONE8 = 1.35, HOOFD_XP_ZONE10 = 1.35, HOOFD_XP_ZONE11 = 1.35;   // z10: SPELEN10 11.2; z11: SPELEN11 11.2
 
     public static double xpFactor(Quest q) {
         if (!q.hoofd()) {
@@ -83,6 +83,7 @@ public final class Beloningen {
             case 7 -> HOOFD_XP_ZONE7;
             case 8 -> HOOFD_XP_ZONE8;
             case 10 -> HOOFD_XP_ZONE10;
+            case 11 -> HOOFD_XP_ZONE11;
             default -> 1.0;
         };
     }

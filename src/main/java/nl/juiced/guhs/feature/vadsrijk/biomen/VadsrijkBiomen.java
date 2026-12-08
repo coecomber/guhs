@@ -43,7 +43,8 @@ public final class VadsrijkBiomen {
             "vl_keizerrijk");
     /** U-OVERGANG: every id incl. the sea-band biomes (tools/features/vadsrijk_u_overgang.py band_ids(), same order). */
     public static final List<String> IDS = metZeeband(java.util.stream.Stream.of(BASIS, nl.juiced.guhs.feature.vadsrijk.zone8.wereld.Z8Wereld.BIOMEN,
-            nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Wereld.BIOMEN, nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10Wereld.BIOMEN).flatMap(List::stream).toList());   // z8, z9, z10
+            nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Wereld.BIOMEN, nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10Wereld.BIOMEN,
+            nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11Wereld.BIOMEN).flatMap(List::stream).toList());   // z8, z9, z10, z11
     public static final int ZEE = IDS.indexOf("zee"), KLOOF = IDS.indexOf("kloof"), TUSSENLAND = IDS.indexOf("tussenland");
 
     /** The Kloof ravine (tools/vadsrijk/wereld/kaart.py KLOOF and GebiedMist.KLOOF_LIJN, world coordinates). */
@@ -139,6 +140,10 @@ public final class VadsrijkBiomen {
         if (z9 != null) {
             return IDS.indexOf(z9);
         }
+        String z11 = nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11Wereld.biome(x, z);   // z11: Het Keizerrijk (before zone 10: their tiles overlap)
+        if (z11 != null) {
+            return IDS.indexOf(z11);
+        }
         String z10 = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10Wereld.biome(x, z);   // z10: De Holle Berg
         if (z10 != null) {
             return IDS.indexOf(z10);
@@ -184,6 +189,10 @@ public final class VadsrijkBiomen {
         String z9 = nl.juiced.guhs.feature.vadsrijk.zone9.wereld.Z9Wereld.biome(x, z);   // z9: Het Opengeslagen Boek
         if (z9 != null) {
             return IDS.indexOf(z9);
+        }
+        String z11 = nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11Wereld.biome(x, z);   // z11: Het Keizerrijk (before zone 10: their tiles overlap)
+        if (z11 != null) {
+            return IDS.indexOf(z11);
         }
         String z10 = nl.juiced.guhs.feature.vadsrijk.zone10.wereld.Z10Wereld.biome(x, z);   // z10: De Holle Berg
         if (z10 != null) {

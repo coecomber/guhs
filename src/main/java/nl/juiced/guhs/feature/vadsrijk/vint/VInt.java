@@ -35,6 +35,11 @@ public final class VInt {
     public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek ZONE10RAID_STREEK =
             new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("zone10raid_pers", java.util.List.of(), "toren");
 
+    /** z11: the pockets of Het Hof van Nooitgenoeg and the solo finale (their music is the raid / finale slice's own; no area themes). */
+    public static final nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek ZONE11RAID_STREEK =
+            new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("zone11raid_hof", java.util.List.of(), "burcht"),
+            ZONE11FINALE_STREEK = new nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.Streek("zone11finale_schaal", java.util.List.of(), "burcht");
+
     private VInt() {
     }
 
@@ -77,6 +82,9 @@ public final class VInt {
         nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) ->
                 nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidPlekken.in(x, y, z) ? ZONE10RAID_STREEK : null);   // z10
         nl.juiced.guhs.feature.vadsrijk.zone10.raid.Z10RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
+        nl.juiced.guhs.feature.vadsrijk.geluid.GeluidPlan.PLEK_STREKEN.add((x, y, z) -> nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11RaidPlekken.in(x, y, z) ? ZONE11RAID_STREEK
+                : nl.juiced.guhs.feature.vadsrijk.zone11.finale.Z11FinalePlekken.in(x, y, z) ? ZONE11FINALE_STREEK : null);   // z11
+        nl.juiced.guhs.feature.vadsrijk.zone11.raid.Z11RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         nl.juiced.guhs.feature.vadsrijk.zone7.raid.Z7RaidHaken.KLAAR.add(p -> nl.juiced.guhs.feature.vadsrijk.gilden.BondXp.deed(p, "bazen", 1, RAID_BOND_XP));
         // u-questrobot's find (z6_s15_oostroute): the tracker pointed every soup bowl at refugee 1; now at the next one without soup
         nl.juiced.guhs.feature.vadsrijk.npc.QuestStap.PLEK_KIEZER.add((p, plek) -> {

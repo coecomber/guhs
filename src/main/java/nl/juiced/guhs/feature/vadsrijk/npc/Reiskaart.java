@@ -25,7 +25,7 @@ import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
  */
 public final class Reiskaart {
     /** All places in map order (their spots: {@link ReiskaartIndeling#PLEKKEN}). */
-    public static final List<String> PLEKKEN = List.of("knuffelkamp", "zwamzoet", "kandijkom", "schemerwortel", "lampionkust", "hoogvads", "zijdeland", "vadswatt", "ridderrijk", "opengeslagen_boek", "holle_berg");   // T-Z4VERHAAL: zone4 -> lampionkust; T-Z5VERHAAL: + hoogvads; U-Z6VERHAAL: + zijdeland; Z7-verhaal: + vadswatt
+    public static final List<String> PLEKKEN = List.of("knuffelkamp", "zwamzoet", "kandijkom", "schemerwortel", "lampionkust", "hoogvads", "zijdeland", "vadswatt", "ridderrijk", "opengeslagen_boek", "holle_berg", "keizerrijk");   // T-Z4VERHAAL: zone4 -> lampionkust; T-Z5VERHAAL: + hoogvads; U-Z6VERHAAL: + zijdeland; Z7-verhaal: + vadswatt
     /** States: open (click to fly), you are here, not discovered yet (grey "?", reason), a teaser for later (grey "?"). */
     public static final int OPEN = 0, HIER = 1, ONBEKEND = 2, TEASER = 3;
     /** How long after opening the map a choice is accepted (ticks): the map can only be used at an airship NPC. */
@@ -54,6 +54,9 @@ public final class Reiskaart {
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone9.verhaal.Z9VerhaalPlekken.zone9(p.getX(), p.getY(), p.getZ())) {
             return "opengeslagen_boek";   // z9
+        }
+        if (nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.Z11VerhaalPlekken.zone11(p.getX(), p.getY(), p.getZ())) {
+            return "keizerrijk";   // z11 (before zone 10: their tiles overlap)
         }
         if (nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10VerhaalPlekken.zone10(p.getX(), p.getY(), p.getZ())) {
             return "holle_berg";   // z10
@@ -102,6 +105,9 @@ public final class Reiskaart {
         if (id.equals("holle_berg") && !nl.juiced.guhs.feature.vadsrijk.zone10.verhaal.Z10Reizen.magZien(p)) {   // z10
             return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
         }
+        if (id.equals("keizerrijk") && !nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.Z11Reizen.magZien(p)) {   // z11
+            return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
+        }
         if (id.equals("hoogvads") && !nl.juiced.guhs.feature.vadsrijk.zone5.verhaal.Z5Verhaal.magZien(p)) {   // T-Z5VERHAAL: a teaser until zone 4 is done
             return new NpcPayloads.ReisPlek(id, TEASER, "vadsrijk.npc.reiskaart.binnenkort", 0);
         }
@@ -127,6 +133,9 @@ public final class Reiskaart {
             }
             if (id.equals("holle_berg") && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.serverDicht(p, 10)) {
                 continue;   // z10: likewise
+            }
+            if (id.equals("keizerrijk") && nl.juiced.guhs.feature.vadsrijk.zonepoort.ZonePoort.serverDicht(p, 11)) {
+                continue;   // z11: likewise
             }
             l.add(plek(p, id));
         }
