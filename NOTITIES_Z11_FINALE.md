@@ -2,9 +2,9 @@
 
 ## HERVATTEN
 - **Af:** kopie per speler (bouwer in Java), De Grauwe Keizer-Mika in vier fasen, plat/steuntje/opties, herspelen, de gave + scenes hapje / wie_wil_er_nog / het_oog / klein_katje, vlaggen + meldingen, vahoegje_groot + vleugels (eigen scene met uitlegpaneel en veertjes), rit + bloeiwegen (wereldkaart-golf), aftiteling + na_de_aftiteling, katje op Knuffelkamp, kop in de wereld, Vahoegje-eindvorm A + B Avondroze, modellen, teksten, gametests.
-- **Bezig:** (zie laatste testlog hieronder).
+- **Bezig:** niets; 126-z11 (5699d87d2: verhaal, rijden, land4) is ingemerged, handdruk hq17/hq18 getest.
 - **Volgende:** wat de gebruiker in de client ziet (zie "Niet gezien door een mens").
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> runGameTestServer --offline -Pgt=Z11FinaleGameTests,Z11Contract` > `guhs_vw_tools/z11finale/t*.log`.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11FinaleGameTests,Z11VerhaalGameTests,Z11Contract` > `guhs_vw_tools/z11finale/t5.log`: alle 8 finale-tests + Z11Contract groen; 3 van de 6 Z11Verhaal-tests rood op dingen buiten de finale (r2_6 gever `zone11_lekje`, rijdier-hints ploegos/pompdraisine/formulierenvlieger, "NPC is a zone-11 guh" voor 22 npc's): integratie verhaal/rijden/wezens. (t4: 14/14 voor de merge.)
 - **Verzoeken:** zie onderaan.
 
 ## Wat er is (Java `zone11/finale/**`, `rijdier/VahoegjeGroei`)
@@ -33,21 +33,21 @@ Tools: `tools/features/z11finale/maak_bron.py` (eenmalig: modellen uit `renders-
 - De kop van de Keizer ligt aan de zuidrand van de bodem (de poten op de vloer), de rug is een ring van grauwe wol met roze ondertoon op de rand, de nek loopt de zuidwand af. De kranen staan aan de voet van de levende buizen op de vloer (de tuiten zitten 80 blokken hoger).
 - Fasen op mechaniek: de balk wacht op 70 / 40 / 10 % tot de mechaniek klaar is (zoals SPELEN11: "dan springt hij erheen").
 - Raken: zijn kop altijd voor 50 %, de liggende poot 150 %, na een spiegeltreffer 4 s 200 %, in de rust van de Lege Maag 100 %; in het zoeklicht x0,9.
-- Geven = rechtermuisknop op de open poot met een lege hand of de pluiskoek; elk ander ding in je hand = "Je wapen helpt hier niet." De koek wordt NIET uit je tas gehaald (verhaal bezit hem; zie verzoeken).
+- Geven = rechtermuisknop op de open poot met een lege hand of de pluiskoek; elk ander ding in je hand = "Je wapen helpt hier niet." De koek gaat uit je tas (verhaal-verzoek; niet bij herspelen).
 - De Geefmandje-gaven in de Lege Maag zijn een teller van het gevecht (4), de mand van Vahoegje vult hem en roept `zone11_geefmand:vul` aan (null-veilig); het item zelf wordt niet gelezen.
 - Toegankelijkheid: chatknoppen bij binnenkomst + `optie`-commando (er is geen algemeen menu); schermschudden wordt nergens gebruikt.
 - De vleugelscene speelt in de wereld zodra hq18 actief is (of een minuut na de finale als er geen hq18 is), na Krabbel; zo vallen de meldingen `vahoegje`/`vleugels` op een actieve quest.
-- `rit` meld ik zelf (op Vahoegje gebied `zone11_laatste_tree` in, na de vleugels), daarna meteen `bloeiwegen` en neerzetten bij `zone10_onderdak`.
+- `rit` meld ik zelf (gebied `zone11_laatste_tree` in na de vleugels, op Vahoegje of te voet; verhaal meldt hem ook op de plek), daarna meteen `bloeiwegen` en neerzetten bij `zone10_onderdak`. De vleugelteksten volgen de regel van rijden: vasteland = `Continent.op` (vleugels_vasteland), elders vleugels_eilanden; waar het niet mag een sprongetje met de vleugels en zacht zakken.
 - Het katje op Knuffelkamp: een figuur voor iedereen met `zone11_klaar` of de aftiteling gezien; 's nachts (dagtijd 12500-23400) en tijdens `na_de_aftiteling`.
 - Muziek: per fase `vr.geluid.baas.keizer[_oog|_maag|_pootje]` (stil tot leven ze maakt).
 
 ## Verzoeken
 | aan | bestand | wat | waarom | stand |
 |---|---|---|---|---|
-| land4 | `PL/land4.json` | plek `zone11_keizer_kop` (waar de kop over de rand ligt bij het troonbalkon, de onderkant van zijn kin), en (optioneel) `zone11_finale_terug` (waar je na de finale op het troonbalkon staat) | zonder anker geen kop in de wereld | open |
+| land4 | `PL/land4.json` | plek `zone11_keizer_kop` (kop bij het troonbalkon), optioneel `zone11_finale_terug` | zonder anker geen kop | `zone11_keizer_kop` geleverd (6413,212,-3751); `_terug` nog open (nu `zone11_troonbalkon`) |
 | integrator (Knuffelkamp) | `wereld/WereldPlekken` | plek `zone11_katje` naast het kampvuur van Kok Knapperkorst (`kampvuur_kamp`), op de grond | nu: kampvuur -3, +2 op de hoogtekaart | open |
-| verhaal | quests hq17/hq18 | hq17 doel 2 = opvrolijk `guhs:vr_zone11_finale_keizer`; doel 1 = gebied `zone11_schaal` (ik vuur de haak in de kopie); doelen 3-4 meld `koek`, `wie_wil_er_nog`; hq18 doel 0-3 meld `vahoegje`, `vleugels`, `rit`, `bloeiwegen`; na de turn-in van hq18 de actie `zone11_aftiteling`; de actie `zone11_finale:start` mag na Krabbel (doel 0) | de finale meldt, verhaal telt | open |
-| verhaal | pluiskoek | haalt verhaal de koek na meld `koek` uit de tas (de Keizer rent ermee weg), of blijft hij een herinnering? Ik verwijder hem niet | eigenaar | open |
+| verhaal | quests hq17/hq18 | hq17: raid_klaar, Krabbel, meld `finale_klaar` (mijn), Krabbel; hq18: `vahoegje`, `vleugels`, `rit`, `bloeiwegen` (mijn), Onderdak, Kok; acties `zone11_finale:start|vahoegje|vleugels|bloeiwegen`, `zone11_aftiteling` | handdruk | af (gemerged, test `handdrukHq17Hq18`) |
+| verhaal | pluiskoek | uit de tas bij het geven | verhaal vroeg het | af: ik haal er een uit de tas (niet bij herspelen) |
 | verhaal | `Z11Gids` | bladzijde Herinneringen: knop `zone11_finale:opnieuw` en `zone11_finale:scene:<id>`; bladzijde Vleugels mag `Z11FinaleScenes.vleugelStand` niet aanroepen (andere slice), maar dezelfde rekensom (Voltooiing per zone 1..11) | herspelen (S9) | open |
 | wezens | `bazenboek/Bazenboek` | rij voor `vr_zone11_finale_keizer` (gebied `zone11_schaal`, soort finale) | Bazen-tab | open |
 | leven | `sounds.json`, `GeluidPlan` | `vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje` (SPELEN11 9) | finale-muziek | open |
