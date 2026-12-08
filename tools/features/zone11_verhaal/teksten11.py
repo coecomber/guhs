@@ -483,6 +483,9 @@ BOEK = {
     "dier.pompdraisine": "De Pompdraisine", "dier.hint.pompdraisine": "Quest 'Over de buizen' (Kamp Lekke Buis)",
     "dier.formulierenvlieger": "De Formulierenvlieger", "dier.hint.formulierenvlieger": "Quest 'Een vlieger van formulieren' (Het Stempelpaleis)",
     "dier.vahoegje": "Vahoegje (groot)", "dier.hint.vahoegje": "Het verhaal van Het Keizerrijk uitspelen",
+    "dier.bloesemos": "De Bloesemos", "dier.hint.bloesemos": "Drie sterren in De Geefronde",
+    "dier.bloeidraisine": "De Bloeidraisine", "dier.hint.bloeidraisine": "Drie sterren in De Leidingpuzzel",
+    "dier.kindertekeningvlieger": "De Kindertekeningvlieger", "dier.hint.kindertekeningvlieger": "Drie sterren in Posterplakken",
 }
 ZEG = {
     "zegt": "%s: %s",
@@ -525,5 +528,6 @@ ZEG = {
     "optie.boot": "Met de smokkelboot terug naar het rooster", "optie.reis.kaarskelder": "Naar De Kaarskelder",
     "optie.reis.lekke_buis": "Naar Kamp Lekke Buis", "optie.reis.kleurkelder": "Naar De Kleurkelder", "optie.reis.laatste_tree": "Naar Kamp Laatste Tree",
     "optie.reiskaart": "De reiskaart",
+    "optie.draisine": "Een draisine lenen voor de buizen",
     "na.vahoegje": "Vahoegje snuffelt aan je tas. Er zit een pluiskoek in. Hij wil hem niet. Hij weet voor wie hij is.",
 }

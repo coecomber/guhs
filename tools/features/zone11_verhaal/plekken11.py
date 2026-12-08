@@ -13,7 +13,7 @@ Side quests add theirs in plekken11_zij.py (same helpers).
 
 
 def M(quest, meld, soort, plekken, n=None, zin=None, spreker="", item="", stand="grond", hoog=0.0, schakelaar=None, map="", na="", scene="",
-      keuze="", open="", straal=0, tip="", namen=None, geef=""):
+      keuze="", open="", straal=0, tip="", namen=None, geef="", liever=""):
     """One meld at its places.
     quest/meld   the quest (id) and its objective "zone11:<meld>"
     soort        "loop" | "klik" | "npc" (plekken = npc ids)
@@ -31,6 +31,7 @@ def M(quest, meld, soort, plekken, n=None, zin=None, spreker="", item="", stand=
     straal       walking radius (loop; default 5)
     tip, namen   the Vindbaar texts: "Rechtsklik: <tip>" and a short name per spot ("Volgende: <naam>")
     geef         a quest item (vr_zone11_npc_<id>) given at each spot
+    liever       an action of another slice: when it is in the tree, the spot calls it instead of counting (that slice melds)
     """
     if isinstance(zin, str):
         zin = [zin]
@@ -38,7 +39,7 @@ def M(quest, meld, soort, plekken, n=None, zin=None, spreker="", item="", stand=
         schakelaar = [schakelaar]
     return dict(quest=quest, meld=meld, soort=soort, plekken=list(plekken), n=n or len(plekken), zin=zin or [], spreker=spreker, item=item,
                 stand=stand, hoog=hoog, schakelaar=schakelaar or [], map=map, na=na, scene=scene, keuze=keuze, open=open, straal=straal, tip=tip,
-                namen=namen or {}, geef=geef)
+                namen=namen or {}, geef=geef, liever=liever)
 
 
 def V(doel, plekken, item, tip, namen, geef="", stand="grond", hoog=0.0, kleur="FFE08A", schaal=1.0, open="", zin=None):
@@ -145,6 +146,8 @@ POI = {
     "zone11_rapportblad_1": ("zone11_wachtrijplein", 12, 0, -8),
     "zone11_toeter_tas": ("zone11_wachtrijplein", 34, 0, -20),
     "zone11_posterplein_1": ("zone11_wachtrijplein", -6, 0, 6),
+    "zone11_posterplein_2": ("zone11_loket", 18, 0, 12),
+    "zone11_posterplein_3": ("zone11_omroeptoren", 18, 0, -12),
     "zone11_grote_toeter": ("zone11_omroeptop", -1, 0, 1),
     "zone11_potjes": ("zone11_kleurkelder", -2, 0, 2),
     # ring IV and the Burcht

@@ -2780,11 +2780,11 @@
       "doelen": [
         {
           "soort": "meld",
-          "doel": "zone11spel:posterplakken:gespeeld",
+          "doel": "zone11:posters_wijk",
           "n": 3,
           "bron": "",
           "kans": 0.0,
-          "plek": "poi:zone11_wijk_1"
+          "plek": "poi:zone11_posterplein_1"
         },
         {
           "soort": "praat",

@@ -54,7 +54,7 @@ public final class Z11VerhaalPlekken {
 
     /** One meld at its places (plekken11.M): see the Python side for the fields. */
     public record MeldPlek(String quest, String meld, String soort, List<String> plekken, int n, List<String> zin, String spreker, List<String> schakelaar,
-            String map, String na, String scene, String keuze, String open, int straal, String geef) {
+            String map, String na, String scene, String keuze, String open, int straal, String geef, String liever) {
         public String doel() {
             return Z11Ids.MELD + ":" + meld;
         }
@@ -100,7 +100,7 @@ public final class Z11VerhaalPlekken {
             for (JsonElement e : v.getAsJsonArray("meld")) {
                 JsonObject m = e.getAsJsonObject();
                 MELD.add(new MeldPlek(s(m, "quest"), s(m, "meld"), s(m, "soort"), lijst(m, "plekken"), m.get("n").getAsInt(), lijst(m, "zin"), s(m, "spreker"),
-                        lijst(m, "schakelaar"), s(m, "map"), s(m, "na"), s(m, "scene"), s(m, "keuze"), s(m, "open"), m.get("straal").getAsInt(), s(m, "geef")));
+                        lijst(m, "schakelaar"), s(m, "map"), s(m, "na"), s(m, "scene"), s(m, "keuze"), s(m, "open"), m.get("straal").getAsInt(), s(m, "geef"), s(m, "liever")));
             }
             for (Map.Entry<String, JsonElement> e : v.getAsJsonObject("vondst").entrySet()) {
                 JsonObject o = e.getValue().getAsJsonObject();

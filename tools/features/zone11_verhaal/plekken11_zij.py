@@ -221,7 +221,7 @@ MELD = [
            "Het vierde, van De Grote Pomp. Het grootste. De pomp knikt nee als je het meeneemt. Hij vindt het goed."]),
     M("zone11_rq_draisine", "hendel", "npc", ["zone11_raclette"], tip="om een hendel vragen (klik op Raclette)",
       zin="Raclette trekt een hendel uit de dichtgedraaide ketel. \"Deze zat er voor niks. Er viel niks meer mee aan te zetten. Hij wil vast graag iets doen.\""),
-    M("zone11_rq_draisine", "draisine_rit", "loop", ["zone11_draisine_start"], straal=6, tip="de draisine op de buis zetten en rijden",
+    M("zone11_rq_draisine", "draisine_rit", "loop", ["zone11_draisine_start"], straal=6, liever="zone11_draisine:lekke_buis", tip="de draisine op de buis zetten en rijden",
       zin="Spaak zet de draisine op de buis. Jij pompt. Hij rolt. Hij rolt harder. Over de bloeiende buis, langs de stations, door de bloemen, helemaal rond. "
           "Als je terug bent, zit er een bloem tussen elke spaak."),
     M(_R + "2_3_pluisspoken", "pluiszak_onderdak", "npc", ["zone11_ploeter", "zone11_ploeter", "zone11_ploeter"], tip="een zak pluis aan Ploeter geven",
@@ -258,7 +258,7 @@ MELD = [
       zin="Helemaal boven. Het waait. Je ziet alles: de dorpen, de buizen, de stad, de trap, de Burcht, en daarachter een grauwe kam die heel langzaam op en neer gaat. "
           "Naast je ligt een oud nest. Er zit iets in dat glimt."),
     # ---- ring III ---------------------------------------------------------------------------------------------------------------
-    M(_R + "3_1_wachtrij", "wachtrij_hulp", "klik", [f"zone11_wachtende_{i}" for i in range(1, 7)], item="minecraft:paper", tip="helpen met wat hij komt halen",
+    M(_R + "3_1_wachtrij", "wachtrij_hulp", "klik", [f"zone11_wachtende_{i}" for i in range(1, 7)], liever="zone11_spel:stempelspel", item="minecraft:paper", tip="helpen met wat hij komt halen",
       namen={f"zone11_wachtende_{i}": "de zigzagrij op het Plein van de Wachtrij" for i in range(1, 7)},
       zin=["Een guh komt voor een formulier om te mogen trouwen. Je geeft hem een stukje papier en zegt: \"Ja.\" Hij rent weg. Naar iemand.",
            "Een guh komt voor een stempel voor een verjaardag. Je tekent een taartje op zijn hand. Hij is jarig. Al veertig jaar.",
@@ -301,7 +301,7 @@ MELD = [
            "Aanvraag: dat mama terugkomt. Afgewezen.", "Aanvraag: een knuffel. Afgewezen.", "Aanvraag: niks. Gewoon even gevraagd worden. Afgewezen."]),
     M("zone11_rq_vlieger", "goedgekeurd", "npc", ["zone11_leerdammer"], tip="de vlieger laten stempelen (klik op Leerdammer)",
       zin="Leerdammer kijkt naar de vlieger. Twaalf afgewezen aanvragen. Hij pakt zijn grootste stempel. GOEDGEKEURD. Twaalf keer. \"Ze waren er allemaal aan toe.\""),
-    M("zone11_rq_vlieger", "vliegersprong", "loop", ["zone11_omroeptop"], straal=6, tip="springen met de vlieger",
+    M("zone11_rq_vlieger", "vliegersprong", "klik", ["zone11_omroeptop"], item="minecraft:paper", stand="zweef", hoog=1.2, liever="zone11_rijdier:proefvlieger", tip="springen met de vlieger",
       zin="Je staat boven op De Omroeptoren. Knipsel zwaait van het dak van het paleis. Je springt. De vlieger vangt de wind. Onder je de hele stad. Je zweeft. Je landt zacht."),
     M(_R + "3_7_archief", "dossier", "klik", [f"zone11_dossier_{i}" for i in range(1, 6)], item="minecraft:book", stand="ligt", tip="het dossier pakken",
       namen={"zone11_dossier_1": "kast P van het archief", "zone11_dossier_2": "kast R van het archief", "zone11_dossier_3": "kast W van het archief",
@@ -377,3 +377,12 @@ MELD = [
 ]
 
 VONDST = {}
+
+# r3_2 (spelen: zone11:posters_wijk once per square): with the slice the square starts Posterplakken, without it walking there counts
+MELD.append(M("zone11_r3_2_posters", "posters_wijk", "loop", ["zone11_posterplein_1", "zone11_posterplein_2", "zone11_posterplein_3"], straal=8,
+              liever="zone11_spel:posterplakken", tip="posters plakken op het plein",
+              namen={"zone11_posterplein_1": "het Plein van de Wachtrij", "zone11_posterplein_2": "het plein bij Het Grote Loket",
+                     "zone11_posterplein_3": "het plein onder De Omroeptoren"},
+              zin=["Je plakt een koe over MAGER IS MOOI. Iemand op een balkon klapt, heel zacht.",
+                   "Een zon over WACHT OP UW BEURT. Een kind wijst. \"Die is van mij! Die heb ik gemaakt!\"",
+                   "Een guh met een hartje over DELEN IS DOM. Het Oogje op de paal kijkt de andere kant op. Toeval."]))

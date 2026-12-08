@@ -124,12 +124,36 @@ final class Z11Boek {
             }
             l.add(new Categorie("huisdier", T + "cat.huisdier", "minecraft:lead", d, true));
         }
+        // the B looks (earned with the games and the book, slice rijden): shown, never counted
+        List<Ding> b = new ArrayList<>();
+        for (int i = 0; i < Z11Ids.RIJDIEREN_B.size(); i++) {
+            String id = Z11Ids.RIJDIEREN_B.get(i);
+            b.add(new Ding("rijdier_" + id, Z + "dier." + id, "", Z + "dier.hint." + id, "", false, p -> heeftB(p, id) ? Staat.KLAAR : Staat.NIETS, null, true));
+        }
+        for (int i = 0; i < l.size(); i++) {
+            Categorie c = l.get(i);
+            if (rijdier && c.id().equals("rijdier")) {
+                List<Ding> d = new ArrayList<>(c.dingen());
+                d.addAll(b);
+                l.set(i, new Categorie(c.id(), c.naamKey(), c.icoon(), d, true));
+            }
+        }
         if (!rijdier) {
-            List<Ding> d = new ArrayList<>();
+            List<Ding> d = new ArrayList<>(b);
             for (String r : List.of("ploegos", "pompdraisine", "formulierenvlieger", "vahoegje")) {
                 d.add(new Ding("rijdier_" + r, Z + "dier." + r, "", Z + "dier.hint." + r, "", false, p -> Staat.NIETS, null, true));
             }
             l.add(new Categorie("rijdier", T + "cat.rijdier", "minecraft:saddle", d, true));
+        }
+    }
+
+    /** Does this player have B look {@code id} (slice rijden's Z11Rijdieren.heeftB(p, id), by name; false while it is not in the tree)? */
+    static boolean heeftB(ServerPlayer p, String id) {
+        try {
+            Class<?> c = Class.forName("nl.juiced.guhs.feature.vadsrijk.zone11.rijdieren.Z11Rijdieren");
+            return (Boolean) c.getMethod("heeftB", ServerPlayer.class, String.class).invoke(null, p, id);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            return false;
         }
     }
 

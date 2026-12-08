@@ -94,6 +94,8 @@ public final class Z11Reizen {
         }
         optie("zone11_ploeter", Z + "optie.boot", p -> Questlog.klaar(p, Z11Ids.NA_BOOT), p -> Z11Verhaal.doe(p, "zone10_boot:rooster"));
         optie("zone11_wisselpost", "vadsrijk.npc.optie.reiskaart", p -> true, Reiskaart::open);
+        // rijden: Spaak lends a draisine for the pipes (its own action; only when that slice is in the tree)
+        optie("zone11_spaak", Z + "optie.draisine", p -> Z11Verhaal.heeft(Z11Ids.ACTIE_DRAISINE), p -> Z11Verhaal.doe(p, Z11Ids.ACTIE_DRAISINE + ":lekke_buis"));
     }
 
     static void optie(String npc, String tekst, Predicate<ServerPlayer> zichtbaar, Consumer<ServerPlayer> doe) {

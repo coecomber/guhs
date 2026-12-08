@@ -393,9 +393,11 @@
     "vanzelf": true
   },
   "zone11:vliegersprong": {
-    "item": "",
-    "kleur": "FFD84A",
-    "vanzelf": true
+    "item": "minecraft:paper",
+    "stand": "zweef",
+    "kleur": "FFE08A",
+    "schaal": 1.0,
+    "hoog": 1.2
   },
   "zone11:dossier": {
     "item": "minecraft:book",
@@ -495,6 +497,11 @@
     "kleur": "FFE08A",
     "schaal": 1.0,
     "hoog": 1.2
+  },
+  "zone11:posters_wijk": {
+    "item": "",
+    "kleur": "FFD84A",
+    "vanzelf": true
   },
   "zone11:ring1": {
     "item": "guhs:vr_z7raid_keizersring",

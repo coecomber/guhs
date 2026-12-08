@@ -333,7 +333,7 @@ def verhaal_json():
         assert v[0] in ankers or v[0] in poi, f"unknown anchor {v[0]}"
     meld = []
     for m in alle_meld():
-        e = {k: m[k] for k in ("quest", "meld", "soort", "plekken", "n", "spreker", "schakelaar", "map", "na", "scene", "keuze", "open", "straal", "geef")}
+        e = {k: m[k] for k in ("quest", "meld", "soort", "plekken", "n", "spreker", "schakelaar", "map", "na", "scene", "keuze", "open", "straal", "geef", "liever")}
         e["zin"] = [Z + mkey(m, i) for i in range(len(m["zin"]))]
         meld.append(e)
     vondst = {}

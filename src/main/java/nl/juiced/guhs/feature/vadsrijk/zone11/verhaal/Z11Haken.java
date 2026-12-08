@@ -295,6 +295,12 @@ public final class Z11Haken {
 
     /** One spot of a meld: a question first, a scene, or the line; then the spot is done and the meld counts. */
     static void plek(ServerPlayer p, Quest q, Z11VerhaalPlekken.MeldPlek m, int i, @Nullable RijkGuh g) {
+        if (!m.liever().isEmpty() && Z11Verhaal.heeft(m.liever().substring(0, m.liever().indexOf(':') < 0 ? m.liever().length() : m.liever().indexOf(':')))) {
+            if (probeer(p, "liever_" + m.liever(), 400)) {
+                Z11Verhaal.doe(p, m.liever());   // (another slice's ride or game here; it melds itself)
+            }
+            return;
+        }
         if (!m.keuze().isEmpty()) {
             vraag(p, q, m, i, g, false);
             return;

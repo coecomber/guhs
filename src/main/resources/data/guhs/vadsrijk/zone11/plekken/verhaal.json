@@ -492,6 +492,18 @@
         0,
         6
       ],
+      "zone11_posterplein_2": [
+        "zone11_loket",
+        18,
+        0,
+        12
+      ],
+      "zone11_posterplein_3": [
+        "zone11_omroeptoren",
+        18,
+        0,
+        -12
+      ],
       "zone11_grote_toeter": [
         "zone11_omroeptop",
         -1,
@@ -1225,6 +1237,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq01_lampje.kelderlampje.0",
           "vadsrijk.zone11verhaal.m.hq01_lampje.kelderlampje.1",
@@ -1248,6 +1261,7 @@
         "open": "",
         "straal": 5,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq01_lampje.holle_guh.0"
         ]
@@ -1269,6 +1283,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq02_zuchtdorp.poster_moos.0"
         ]
@@ -1290,6 +1305,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq03_afgifteboek.boekwissel.0"
         ]
@@ -1311,6 +1327,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq03_afgifteboek.afgiftedag.0"
         ]
@@ -1332,6 +1349,7 @@
         "open": "",
         "straal": 7,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq04_deelfeest.pomp_leeg.0"
         ]
@@ -1353,6 +1371,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq06_pluismolen.pluiszak.0"
         ]
@@ -1374,6 +1393,7 @@
         "open": "",
         "straal": 10,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq06_pluismolen.leiding_volgen.0"
         ]
@@ -1395,6 +1415,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq07_kaasgas.stempel_lenen.0"
         ]
@@ -1416,6 +1437,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq07_kaasgas.order.0"
         ]
@@ -1437,6 +1459,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq07_kaasgas.order_geven.0"
         ]
@@ -1460,6 +1483,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq07_kaasgas.ketels_uit.0",
           "vadsrijk.zone11verhaal.m.hq07_kaasgas.ketels_uit.1",
@@ -1485,6 +1509,7 @@
         "open": "",
         "straal": 6,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq08_kranen.ploeg.0",
           "vadsrijk.zone11verhaal.m.hq08_kranen.ploeg.1",
@@ -1508,6 +1533,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": []
       },
       {
@@ -1527,6 +1553,7 @@
         "open": "",
         "straal": 12,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq08_kranen.stilte.0"
         ]
@@ -1548,6 +1575,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq09_wijsvingerpoort.kelderluik.0"
         ]
@@ -1569,6 +1597,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq10_formulier.koekje_klerk.0"
         ]
@@ -1590,6 +1619,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq10_formulier.aanvraag_een.0"
         ]
@@ -1611,6 +1641,7 @@
         "open": "",
         "straal": 8,
         "geef": "",
+        "liever": "",
         "zin": []
       },
       {
@@ -1630,6 +1661,7 @@
         "open": "",
         "straal": 8,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq11_krabbel.achtervolging.0"
         ]
@@ -1651,6 +1683,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq11_krabbel.tas.0"
         ]
@@ -1672,6 +1705,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": []
       },
       {
@@ -1691,6 +1725,7 @@
         "open": "",
         "straal": 6,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq12_omroep.kleur_open.0"
         ]
@@ -1714,6 +1749,7 @@
         "open": "",
         "straal": 6,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq13_lange_vingerpoort.overloop.0",
           "vadsrijk.zone11verhaal.m.hq13_lange_vingerpoort.overloop.1",
@@ -1757,6 +1793,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq14_hongertrappen.offerschaal.0"
         ]
@@ -1778,6 +1815,7 @@
         "open": "",
         "straal": 5,
         "geef": "",
+        "liever": "",
         "zin": []
       },
       {
@@ -1797,6 +1835,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.hq15_grijpkazerne.kazerne_open.0"
         ]
@@ -1830,6 +1869,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_1_kelders.kelderlampje.0",
           "vadsrijk.zone11verhaal.m.r1_1_kelders.kelderlampje.1",
@@ -1856,6 +1896,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_2_muisjes.muizenkoning.0"
         ]
@@ -1886,6 +1927,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_3_zuchten.zuchtje.0",
           "vadsrijk.zone11verhaal.m.r1_3_zuchten.zuchtje.1",
@@ -1909,6 +1951,7 @@
         "open": "zone11_hq04_deelfeest",
         "straal": 6,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_3_zuchten.zuchten_vrij.0"
         ]
@@ -1932,6 +1975,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_ploegos.hooi.0",
           "vadsrijk.zone11verhaal.m.rq_ploegos.hooi.1",
@@ -1955,6 +1999,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_ploegos.juk.0"
         ]
@@ -1978,6 +2023,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_ploegos.voor.0",
           "vadsrijk.zone11verhaal.m.rq_ploegos.voor.1",
@@ -2001,6 +2047,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_5_oma_plooi.brief_mientje.0"
         ]
@@ -2022,6 +2069,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_5_oma_plooi.voorlezen.0"
         ]
@@ -2043,6 +2091,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_5_oma_plooi.antwoord.0"
         ]
@@ -2070,6 +2119,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_6_blubs.badkuip.0",
           "vadsrijk.zone11verhaal.m.r1_6_blubs.badkuip.1",
@@ -2095,6 +2145,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_7_steentje.steentje.0",
           "vadsrijk.zone11verhaal.m.r1_7_steentje.steentje.1",
@@ -2122,6 +2173,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_8_kraaien.liedje_vangen.0",
           "vadsrijk.zone11verhaal.m.r1_8_kraaien.liedje_vangen.1",
@@ -2155,6 +2207,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r1_9_vogelverschrikker.vogelverschrikker.0",
           "vadsrijk.zone11verhaal.m.r1_9_vogelverschrikker.vogelverschrikker.1",
@@ -2179,6 +2232,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_1_lekke_buis.hangmat.0"
         ]
@@ -2200,6 +2254,7 @@
         "open": "zone11_hq07_kaasgas",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_1_lekke_buis.soepketel.0"
         ]
@@ -2221,6 +2276,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_1_lekke_buis.lampje_buis.0"
         ]
@@ -2242,6 +2298,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_1_lekke_buis.sokken_pakje.0"
         ]
@@ -2266,6 +2323,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_draisine.wiel.0",
           "vadsrijk.zone11verhaal.m.rq_draisine.wiel.1",
@@ -2290,6 +2348,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_draisine.hendel.0"
         ]
@@ -2311,6 +2370,7 @@
         "open": "",
         "straal": 6,
         "geef": "",
+        "liever": "zone11_draisine:lekke_buis",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_draisine.draisine_rit.0"
         ]
@@ -2334,6 +2394,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_3_pluisspoken.pluiszak_onderdak.0",
           "vadsrijk.zone11verhaal.m.r2_3_pluisspoken.pluiszak_onderdak.1",
@@ -2357,6 +2418,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_5_raclette.brood.0"
         ]
@@ -2378,6 +2440,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_5_raclette.kaas.0"
         ]
@@ -2399,6 +2462,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_5_raclette.vork.0"
         ]
@@ -2420,6 +2484,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_5_raclette.fondue.0"
         ]
@@ -2441,6 +2506,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_6_pompmuisjes.tredmolen.0"
         ]
@@ -2462,6 +2528,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_6_pompmuisjes.windmolentje.0"
         ]
@@ -2483,6 +2550,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_8_stempel.rubber.0"
         ]
@@ -2504,6 +2572,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_8_stempel.poster_stuk.0"
         ]
@@ -2525,6 +2594,7 @@
         "open": "zone11_hq09_wijsvingerpoort",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_8_stempel.roze_inkt.0"
         ]
@@ -2546,6 +2616,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_8_stempel.goed_zo.0"
         ]
@@ -2567,6 +2638,7 @@
         "open": "",
         "straal": 6,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r2_9_schoorsteen.schoorsteen_top.0"
         ]
@@ -2593,6 +2665,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "zone11_spel:stempelspel",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_1_wachtrij.wachtrij_hulp.0",
           "vadsrijk.zone11verhaal.m.r3_1_wachtrij.wachtrij_hulp.1",
@@ -2626,6 +2699,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_4_stempelpootje.hartje.0",
           "vadsrijk.zone11verhaal.m.r3_4_stempelpootje.hartje.1",
@@ -2654,6 +2728,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_4_stempelpootje.stempelpootje.0"
         ]
@@ -2680,6 +2755,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_5_kleurvlekje.kleur_stad.0",
           "vadsrijk.zone11verhaal.m.r3_5_kleurvlekje.kleur_stad.1",
@@ -2706,6 +2782,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_6_holhonden.stokje.0"
         ]
@@ -2738,6 +2815,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_vlieger.afgewezen_aanvraag.0",
           "vadsrijk.zone11verhaal.m.rq_vlieger.afgewezen_aanvraag.1",
@@ -2770,6 +2848,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_vlieger.goedgekeurd.0"
         ]
@@ -2777,7 +2856,7 @@
       {
         "quest": "zone11_rq_vlieger",
         "meld": "vliegersprong",
-        "soort": "loop",
+        "soort": "klik",
         "plekken": [
           "zone11_omroeptop"
         ],
@@ -2789,8 +2868,9 @@
         "scene": "",
         "keuze": "",
         "open": "",
-        "straal": 6,
+        "straal": 0,
         "geef": "",
+        "liever": "zone11_rijdier:proefvlieger",
         "zin": [
           "vadsrijk.zone11verhaal.m.rq_vlieger.vliegersprong.0"
         ]
@@ -2816,6 +2896,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_7_archief.dossier.0",
           "vadsrijk.zone11verhaal.m.r3_7_archief.dossier.1",
@@ -2845,6 +2926,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_8_omroep.verzoekje.0",
           "vadsrijk.zone11verhaal.m.r3_8_omroep.verzoekje.1",
@@ -2870,6 +2952,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_8_omroep.uitzending.0"
         ]
@@ -2897,6 +2980,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_9_kleuren.hoekje.0",
           "vadsrijk.zone11verhaal.m.r3_9_kleuren.hoekje.1",
@@ -2926,6 +3010,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r3_10_brievenbus.brievenbus.0",
           "vadsrijk.zone11verhaal.m.r3_10_brievenbus.brievenbus.1",
@@ -2952,6 +3037,7 @@
         "open": "zone11_hq15_grijpkazerne",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_2_schalen.bloembak.0",
           "vadsrijk.zone11verhaal.m.r4_2_schalen.bloembak.1",
@@ -2976,6 +3062,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_3_blubs.badje.0"
         ]
@@ -2997,6 +3084,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_4_piepvel.cape.0"
         ]
@@ -3018,6 +3106,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_4_piepvel.groeten.0"
         ]
@@ -3047,6 +3136,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_5_grijpers.aangever.0",
           "vadsrijk.zone11verhaal.m.r4_5_grijpers.aangever.1",
@@ -3071,6 +3161,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.r4_6_eerste_kom.eerste_kom.0"
         ]
@@ -3092,6 +3183,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.na_1_briefjes.briefjes_bezorgd.0"
         ]
@@ -3113,6 +3205,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.na_2_welgenoeg.plank.0"
         ]
@@ -3134,6 +3227,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.na_2_welgenoeg.welgenoeg.0"
         ]
@@ -3157,6 +3251,7 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.na_3_hand.vingers_samen.0",
           "vadsrijk.zone11verhaal.m.na_3_hand.vingers_samen.1",
@@ -3180,8 +3275,35 @@
         "open": "",
         "straal": 0,
         "geef": "",
+        "liever": "",
         "zin": [
           "vadsrijk.zone11verhaal.m.na_3_hand.plaatje.0"
+        ]
+      },
+      {
+        "quest": "zone11_r3_2_posters",
+        "meld": "posters_wijk",
+        "soort": "loop",
+        "plekken": [
+          "zone11_posterplein_1",
+          "zone11_posterplein_2",
+          "zone11_posterplein_3"
+        ],
+        "n": 3,
+        "spreker": "",
+        "schakelaar": [],
+        "map": "",
+        "na": "",
+        "scene": "",
+        "keuze": "",
+        "open": "",
+        "straal": 8,
+        "geef": "",
+        "liever": "zone11_spel:posterplakken",
+        "zin": [
+          "vadsrijk.zone11verhaal.m.r3_2_posters.posters_wijk.0",
+          "vadsrijk.zone11verhaal.m.r3_2_posters.posters_wijk.1",
+          "vadsrijk.zone11verhaal.m.r3_2_posters.posters_wijk.2"
         ]
       }
     ],

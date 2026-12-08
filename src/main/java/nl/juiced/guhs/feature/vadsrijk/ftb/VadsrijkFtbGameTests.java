@@ -60,7 +60,7 @@ import nl.juiced.guhs.world.ModDimensions;
 public class VadsrijkFtbGameTests {
     private static final String BATCH = "vadsrijk_ftb";
     static final Map<Integer, String> EIND = Map.of(1, "hq12_schaduw", 2, "z2_hq12_hartsplinter", 3, "z3_hq15_hoogvads",
-            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase", 7, "z7_hq05_wijstoren", 8, "z8_hq05_ronde_tafel");
+            4, "z4_hq07_opstijgpier", 5, "z5_hq10_stormrand", 6, "z6_hq10_moederoase", 7, "z7_hq05_wijstoren", 8, "z8_hq05_ronde_tafel", 10, "zone10_hq08_grenspoort", 11, "zone11_hq18_thuis");   // z11-verhaal: + zones 10 and 11
 
     private static ServerPlayer speler(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -301,7 +301,7 @@ public class VadsrijkFtbGameTests {
     public static void decoBlokken(GameTestHelper helper) {
         ServerPlayer p = speler(helper);
         JsonObject nl = lang("nl_nl");
-        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 22 && VrFtbRegistry.ITEMS_PER_ID.size() == 22, "22 trophies (z9: + zone 9, secrets 9)");
+        helper.assertTrue(VrFtbRegistry.TROFEEEN.size() == 28 && VrFtbRegistry.ITEMS_PER_ID.size() == 28, "28 trophies (z11: + zone 11, raid 11, secrets 11)");
         ServerLevel vr = Vadsrijk.level(helper.getLevel().getServer());
         int x = 0;
         for (Map.Entry<String, DeferredBlock<TrofeeBlock>> e : VrFtbRegistry.TROFEEEN.entrySet()) {
@@ -360,9 +360,9 @@ public class VadsrijkFtbGameTests {
             helper.assertTrue(h.contains("guhs:" + id), "the reward " + id + " is in the chapter");
         }
         int invisible = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?invisible\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(invisible == 8, "eight gate quests stay invisible until their zone opens: " + invisible);
+        helper.assertTrue(invisible == 10, "ten gate quests (zones 2-11) stay invisible until their zone opens: " + invisible);
         int verborgen = (int) java.util.regex.Pattern.compile("(?m)^\\s*\"?hide_until_deps_complete\"?\\s*:\\s*true").matcher(h).results().count();
-        helper.assertTrue(verborgen == 34, "34 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
+        helper.assertTrue(verborgen == 44, "44 quests hidden behind the gate: " + verborgen + " (icons/lines: " + quests + ")");
         helper.succeed();
     }
 
