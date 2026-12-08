@@ -63772,15 +63772,11 @@
   "vadsrijk.zone11verhaal.na.ring4.zone11_nogsteeds.0": "De trap is groen. Duizend treden, groen. Ik tel ze. Ik ben bij driehonderd. Ik tel nog steeds.",
   "vadsrijk.zone11verhaal.na.ring4.zone11_bolle.0": "Ronde Blubs overal. Ik moet ze nu tegenhouden. Ze rollen de trap af. Van plezier.",
   "vadsrijk.zone11verhaal.na.ring4.zone11_manchego.0": "Een haak kan ook iets aangeven. Je draait hem gewoon om.",
-  "vadsrijk.zone11verhaal.na.raid.zone11_fluister.0": "(fluisterend) Jullie hebben het hof leeggefluisterd. Nu nog één deur. Die van hem.",
-  "vadsrijk.zone11verhaal.na.raid.zone11_hendel.0": "Ze kwamen terug met lege mandjes. Allemaal. Ik heb ze bijgevuld. Voor de terugweg.",
-  "vadsrijk.zone11verhaal.na.raid.zone11_drukduim.0": "Een. Hand. Vijf. Vingers. Bijna. Vol.",
   "vadsrijk.zone11verhaal.na.raid.zone11_piepvel.0": "Ik heb een cape. Met muisjes erop. Ik kijk er steeds naar. Ze kijken terug.",
   "vadsrijk.zone11verhaal.na.raid.zone11_manchego.0": "Pecorino zit op de trap. Met zijn haken vol sokken. Hij zegt niks. Hij glimlacht. Dat had ik nog nooit gezien.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_kaarsvet.0": "Ik heb mijn lampje uitgeblazen. Voor het eerst. Er is genoeg licht. Ik hou het wel bij me. Voor de zekerheid.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_nogsteeds.0": "Ik had hem een kruimel moeten geven. Nu heeft hij een koek. Dat is beter. Dat is veel beter.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_krabbel.0": "Meterstand: VOL. Ik heb het drie keer opgeschreven. Ik blijf het opschrijven. Het is het mooiste woord dat ik ken.",
-  "vadsrijk.zone11verhaal.na.klaar.zone11_drukduim.0": "Een. Hand. Vijf. Vingers. Het is. Vol.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_ploeter.0": "Mijn boot kan nu overal heen. Overal waar water is. Dat is... heel veel overal.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_kwast.0": "Het Oog is roze. Ik heb geen potje dat zo roze is. Ik ga er een mengen. Het wordt mijn mooiste.",
   "vadsrijk.zone11verhaal.na.klaar.zone11_pikhouweel.0": "Klaar. Alles. Ik weet niet wat ik nu moet doen. Soep. Plan drie. Werkt altijd.",
@@ -65688,5 +65684,7 @@
   "vadsrijk.vondst.plek.zone11.posters_wijk.zone11_posterplein_2": "het plein bij Het Grote Loket",
   "vadsrijk.vondst.plek.zone11.posters_wijk.zone11_posterplein_3": "het plein onder De Omroeptoren",
   "block.guhs.vr_zone11_potjes": "Potjes kleur",
-  "vadsrijk.zone11land3.potjes.uitleg": "Moeder Kwast heeft elke kleur van de stad bewaard. Potje voor potje."
+  "vadsrijk.zone11land3.potjes.uitleg": "Moeder Kwast heeft elke kleur van de stad bewaard. Potje voor potje.",
+  "vadsrijk.zone11verhaal.knop.opnieuw": "De Schaal opnieuw",
+  "vadsrijk.zone11verhaal.knop.vleugels": "De vleugels opnieuw"
 }

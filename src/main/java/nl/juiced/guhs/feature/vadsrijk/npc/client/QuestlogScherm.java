@@ -162,6 +162,7 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
             }
         }
         addRenderableWidget(Button.builder(Component.translatable("gui.guhs.knuffeldal.doei"), b -> onClose()).bounds(left + W - 70, top + H - 24, 60, 16).build(nl.juiced.guhs.feature.vadsrijk.menu.client.RozeKnop::new));
+        herinneringKnop(rijen);   // z11-verhaal
         if (tab == 0) {
             // tracker + beam on/off, and pin/unpin the chosen side quest
             int bx = left + 10 + LIJST + 10;
@@ -178,6 +179,20 @@ public class QuestlogScherm extends Screen implements nl.juiced.guhs.feature.vad
                             b -> kies(NpcPayloads.VolgKeuze.PIN, id)).bounds(left + W - 110, top + 28, 100, 14).build(nl.juiced.guhs.feature.vadsrijk.menu.client.RozeKnop::new));
                 }
             }
+        }
+    }
+
+    /** z11-verhaal: the Gids pages of the end have a button (the finale again, a scene again; BESLOTEN S9). */
+    private void herinneringKnop(List<CompoundTag> rijen) {
+        if (tab != 3 || rijen.isEmpty()) {
+            return;
+        }
+        String id = rijen.get(Math.min(keuze, rijen.size() - 1)).getStringOr("Id", "");
+        String wat = id.equals("zone11_lege_schaal") ? "opnieuw" : id.equals("zone11_vleugels") ? "scene:vleugels" : null;
+        if (wat != null) {
+            addRenderableWidget(Button.builder(Component.translatable("vadsrijk.zone11verhaal.knop." + (wat.equals("opnieuw") ? "opnieuw" : "vleugels")),
+                    b -> ClientPacketDistributor.sendToServer(new nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.Z11Verhaal.HerinneringKnop(wat)))
+                    .bounds(left + W - 180, top + H - 24, 106, 16).build(nl.juiced.guhs.feature.vadsrijk.menu.client.RozeKnop::new));
         }
     }
 
