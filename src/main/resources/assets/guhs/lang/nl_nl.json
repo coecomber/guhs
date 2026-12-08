@@ -62243,5 +62243,8 @@
   "vadsrijk.menu.instellingen.keizerrijkgolf": "Kleurgolf",
   "vadsrijk.menu.instellingen.keizerrijkgolf.uitleg": "Aan: de roze golf rolt over het land. Uit: een witte flits en het land is meteen gekleurd (fijn voor een tragere computer).",
   "guhs.configuration.keizerrijkFilter": "Keizerrijk: grauwfilter",
-  "guhs.configuration.keizerrijkGolf": "Keizerrijk: kleurgolf"
+  "guhs.configuration.keizerrijkGolf": "Keizerrijk: kleurgolf",
+  "block.guhs.vr_zone11_offerschaal": "Lege offerschaal",
+  "vadsrijk.zone11land4.offerschaal.leeg": "In de rand van de schaal is gekrast: AFGIFTE. Hij is leeg. Hij weegt niks. Er staat niemand bij.",
+  "vadsrijk.zone11land4.offerschaal.vol": "Er ligt iets in de schaal. Van jou. Het is genoeg."
 }
