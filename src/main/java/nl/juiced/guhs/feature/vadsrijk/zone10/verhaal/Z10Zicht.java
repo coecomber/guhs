@@ -21,7 +21,9 @@ public final class Z10Zicht {
             "zone10_kristalreus", p -> Questlog.klaar(p, "zone10_kk2_kristalreus"),
             "zone10_drukduim", p -> Questlog.vlag(p, Z10Ids.VLAG_DUIM_OM) || Questlog.klaar(p, Z10Ids.HOOFD.get(7)),   // (on the quay after the raid)
             "zone10_drukduim_poort", p -> Questlog.vlag(p, Z10Ids.VLAG_KLAAR),   // (holding the door)
-            "zone10_salamandertje", p -> !Questlog.klaar(p, "zone10_gp1_salamander"));
+            "zone10_salamandertje", p -> !Questlog.klaar(p, "zone10_gp1_salamander"),
+            // z11-verhaal VERZOEK: Kaarsvet of zone 11 stands in her cellar for who may start the Keizerrijk: one figure, one place
+            "zone10_kaarsvet", p -> !nl.juiced.guhs.feature.vadsrijk.zone11.verhaal.Z11Zicht.kaarsvet(p));
 
     private Z10Zicht() {
     }
