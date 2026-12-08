@@ -34,9 +34,27 @@ def dicht(pad, pal):
     return v
 
 
+def herstel(nm, basis_pad, kolommen):
+    """rewrite tile nm with the given columns (64 x 64 mask) taken from the base tile (block entities of both kept)."""
+    sys.path.insert(0, os.path.join(VR, "wereld"))
+    import verbind as VB
+    TA = VB._Tegels(os.path.dirname(basis_pad))
+    TB = VB._Tegels(os.path.dirname(os.path.join(ROOT, nm)))
+    t = tuple(int(v) for v in os.path.basename(nm)[2:-4].split("_"))
+    os.replace(basis_pad, TA.pad(t))
+    va, vb = TA.dicht(t), TB.dicht(t)
+    lut = np.array([TB.id(s) for s in TA.pal], np.uint16)
+    m = np.broadcast_to(kolommen[:, None, :], vb.shape)
+    vb[m] = lut[va][m]
+    extra = {k: r for k, r in TB.nbt(t).items() if not kolommen[k[0], k[2]] and vb[k]}
+    extra.update({k: r for k, r in TA.nbt(t).items() if kolommen[k[0], k[2]] and vb[k]})
+    TB.schrijf(t, vb, extra=extra or None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--basis", default="3886d0b47")
+    ap.add_argument("--herstel", action="store_true", help="put every column that is not zone 11's back as the base commit has it")
     a = ap.parse_args()
     p = PL.laad()
     mine = p["mine"]
@@ -77,9 +95,13 @@ def main():
             continue
         slecht = d & ~toegestaan[i0:i0 + 64, j0:j0 + 64]
         if slecht.any():
-            fout += int(slecht.sum())
             xs, zs = np.nonzero(slecht)
-            print(f"  t_{tx}_{tz}: {int(slecht.sum())} columns changed that are not zone 11's, e.g. ({xs[0] + tx * 64}, {zs[0] + tz * 64})")
+            print(f"  t_{tx}_{tz}: {int(slecht.sum())} columns changed that are not zone 11's, e.g. ({xs[0] + tx * 64}, {zs[0] + tz * 64})"
+                  + (" -> put back" if a.herstel else ""))
+            if a.herstel and data:
+                herstel(nm, p0, slecht)
+            else:
+                fout += int(slecht.sum())
     print(f"diff11: {n_tegels} tiles changed, {n_kol} columns; not zone 11's: {fout}" + (f"; tiles outside the window {buiten}" if buiten else ""))
     sys.exit(1 if fout else 0)
 

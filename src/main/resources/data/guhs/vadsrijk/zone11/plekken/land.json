@@ -57,6 +57,11 @@
    105,
    -3246
   ],
+  "zone11_grenspoort_buiten": [
+   5691,
+   90,
+   -2914
+  ],
   "zone11_grote_pomp": [
    5985,
    100,
@@ -342,6 +347,21 @@
    70,
    -3640
   ],
+  "zone11_schat_pomp": [
+   5934,
+   89,
+   -3011
+  ],
+  "zone11_schat_schoorsteen": [
+   5919,
+   162,
+   -3650
+  ],
+  "zone11_schat_troonkussen": [
+   6450,
+   176,
+   -3710
+  ],
   "zone11_schoorsteen": [
    5919,
    164,
@@ -366,6 +386,21 @@
    6330,
    91,
    -2840
+  ],
+  "zone11_terugportaal_kaarskelder": [
+   5762,
+   89,
+   -2720
+  ],
+  "zone11_terugportaal_laatste_tree": [
+   6231,
+   142,
+   -3765
+  ],
+  "zone11_terugportaal_lekke_buis": [
+   5870,
+   100,
+   -3578
   ],
   "zone11_trede900": [
    6219,
@@ -406,6 +441,7 @@
  "gebieden": [
   {
    "id": "zone11_kaarskelder",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     92,
@@ -413,7 +449,7 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5752,
    "cz": -2712,
    "straal": 14,
@@ -422,6 +458,7 @@
   },
   {
    "id": "zone11_uitmond",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     92,
@@ -429,13 +466,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5733,
    "cz": -2646,
    "straal": 22
   },
   {
    "id": "zone11_poortvuur",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     92,
@@ -443,7 +481,7 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5685,
    "cz": -2926,
    "straal": 52,
@@ -452,6 +490,7 @@
   },
   {
    "id": "zone11_zuchtdorp",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -459,13 +498,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5935,
    "cz": -3010,
    "straal": 52
   },
   {
    "id": "zone11_grauwbroek",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -473,13 +513,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6060,
    "cz": -2760,
    "straal": 48
   },
   {
    "id": "zone11_stilleveen",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -487,13 +528,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6330,
    "cz": -2840,
    "straal": 58
   },
   {
    "id": "zone11_mageroord",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -501,13 +543,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6610,
    "cz": -2900,
    "straal": 44
   },
   {
    "id": "zone11_holle_hoeve",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -515,13 +558,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5805,
    "cz": -3300,
    "straal": 44
   },
   {
    "id": "zone11_kruimelkuil",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     92,
@@ -529,13 +573,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6240,
    "cz": -2620,
    "straal": 44
   },
   {
    "id": "zone11_kudde",
+   "vorm": "rond",
    "soort": "baas",
    "lv": [
     93,
@@ -543,13 +588,14 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6150,
    "cz": -2930,
    "straal": 70
   },
   {
    "id": "zone11_kammen",
+   "vorm": "doos",
    "soort": "leeg",
    "lv": [
     92,
@@ -557,15 +603,15 @@
    ],
    "ring": 1,
    "biome": "keizerrijk",
-   "vorm": "doos",
+   "keizer": true,
    "x1": 5440,
    "z1": -4032,
    "x2": 5735,
-   "z2": -3380,
-   "keizer": true
+   "z2": -3380
   },
   {
    "id": "zone11_lekke_buis",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     94,
@@ -573,13 +619,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5880,
    "cz": -3570,
    "straal": 20
   },
   {
    "id": "zone11_grote_pomp",
+   "vorm": "rond",
    "soort": "baas",
    "lv": [
     95,
@@ -587,13 +634,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5985,
    "cz": -3335,
    "straal": 44
   },
   {
    "id": "zone11_pluismolen",
+   "vorm": "rond",
    "soort": "wild",
    "lv": [
     94,
@@ -601,13 +649,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6470,
    "cz": -3105,
    "straal": 28
   },
   {
    "id": "zone11_stempelfabriek",
+   "vorm": "rond",
    "soort": "wild",
    "lv": [
     94,
@@ -615,13 +664,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6080,
    "cz": -3180,
    "straal": 36
   },
   {
    "id": "zone11_kaasgasketels",
+   "vorm": "rond",
    "soort": "wild",
    "lv": [
     95,
@@ -629,13 +679,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5925,
    "cz": -3480,
    "straal": 36
   },
   {
    "id": "zone11_loket",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     97,
@@ -643,13 +694,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6175,
    "cz": -3330,
    "straal": 26
   },
   {
    "id": "zone11_stempelpaleis",
+   "vorm": "rond",
    "soort": "wild",
    "lv": [
     97,
@@ -657,13 +709,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6015,
    "cz": -3640,
    "straal": 36
   },
   {
    "id": "zone11_wachtrijplein",
+   "vorm": "rond",
    "soort": "stad",
    "lv": [
     96,
@@ -671,13 +724,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6390,
    "cz": -3265,
    "straal": 32
   },
   {
    "id": "zone11_omroeptoren",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     98,
@@ -685,13 +739,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6105,
    "cz": -3480,
    "straal": 16
   },
   {
    "id": "zone11_stempelkolos",
+   "vorm": "rond",
    "soort": "baas",
    "lv": [
     97,
@@ -699,13 +754,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6015,
    "cz": -3640,
    "straal": 22
   },
   {
    "id": "zone11_laatste_tree",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     98,
@@ -713,13 +769,14 @@
    ],
    "ring": 4,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6235,
    "cz": -3765,
    "straal": 18
   },
   {
    "id": "zone11_vingerwacht",
+   "vorm": "rond",
    "soort": "baas",
    "lv": [
     98,
@@ -727,13 +784,14 @@
    ],
    "ring": 4,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6215,
    "cz": -3455,
    "straal": 30
   },
   {
    "id": "zone11_kazerne",
+   "vorm": "strook",
    "soort": "wild",
    "lv": [
     99,
@@ -741,7 +799,7 @@
    ],
    "ring": 4,
    "biome": "keizerrijk",
-   "vorm": "strook",
+   "keizer": false,
    "punten": [
     [
      6221,
@@ -768,6 +826,7 @@
   },
   {
    "id": "zone11_laatste_trede",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     99,
@@ -775,13 +834,14 @@
    ],
    "ring": 4,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6260,
    "cz": -3509,
    "straal": 8
   },
   {
    "id": "zone11_poort1",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     94,
@@ -789,13 +849,14 @@
    ],
    "ring": 2,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 5918,
    "cz": -3224,
    "straal": 14
   },
   {
    "id": "zone11_poort2",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     96,
@@ -803,13 +864,14 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6196,
    "cz": -3226,
    "straal": 14
   },
   {
    "id": "zone11_poort3",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     98,
@@ -817,35 +879,37 @@
    ],
    "ring": 4,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6109,
    "cz": -3519,
    "straal": 14
   },
   {
    "id": "zone11_poort4",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     99,
     99
    ],
    "ring": 5,
-   "biome": "keizerrijk_schaal",
-   "vorm": "rond",
+   "biome": "keizerrijk",
+   "keizer": false,
    "cx": 6272,
    "cz": -3521,
    "straal": 14
   },
   {
    "id": "zone11_poortkamer",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     99,
     99
    ],
    "ring": 5,
-   "biome": "keizerrijk_schaal",
-   "vorm": "rond",
+   "biome": "keizerrijk",
+   "keizer": false,
    "cx": 6288,
    "cz": -3538,
    "straal": 16,
@@ -854,6 +918,7 @@
   },
   {
    "id": "zone11_schaal",
+   "vorm": "rond",
    "soort": "leeg",
    "lv": [
     100,
@@ -861,13 +926,14 @@
    ],
    "ring": 5,
    "biome": "keizerrijk_schaal",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6380,
    "cz": -3640,
    "straal": 118
   },
   {
    "id": "zone11_kleurkelder",
+   "vorm": "rond",
    "soort": "rust",
    "lv": [
     96,
@@ -875,7 +941,7 @@
    ],
    "ring": 3,
    "biome": "keizerrijk",
-   "vorm": "rond",
+   "keizer": false,
    "cx": 6650,
    "cz": -3421,
    "straal": 16

@@ -144,7 +144,7 @@ def doelen():
         if any(k.startswith(q) for q in ("zone11_omroeptop", "zone11_paleisdak", "zone11_schoorsteen", "zone11_duimtoren", "zone11_muur",
                                          "zone11_burcht", "zone11_troonbalkon", "zone11_kampvuur_schaalrand", "zone11_schaal",
                                          "zone11_rietkop", "zone11_raid_ingang", "zone11_finale_ingang", "zone11_watertoren",
-                                         "zone11_dorpspomp_")):
+                                         "zone11_dorpspomp_", "zone11_schat_")):
             continue
         uit[k] = tuple(v)
     for k in ("zone11_kleurkelder", "zone11_kampvuur_kleurkelder"):      # the cellar under the bakery is land3's: its plot's floor

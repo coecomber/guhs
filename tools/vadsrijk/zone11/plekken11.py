@@ -259,6 +259,22 @@ def main():
     tx_, tz_ = V.P(V.TROON["r"] + 4, V.TROON["hoek"])
     pl["zone11_burcht"] = [int(tx_), 306, int(tz_)]
 
+    # the return portals of the camps (stadsleven/terugportalen.py stamped them), treasure spots the land knows, zone 10's square
+    tp = os.path.join(ROOT, "src", "main", "resources", "data", "guhs", "vadsrijk", "terugportalen.txt")
+    for regel in open(tp, encoding="utf-8"):
+        d = regel.split()
+        if len(d) > 9 and d[1].startswith("zone11_"):
+            pl[d[6]] = [int(d[7]), int(d[8]), int(d[9])]
+    if "zone11_dorpspomp_zuchtdorp" in pl:
+        x, y, z = pl["zone11_dorpspomp_zuchtdorp"]
+        pl["zone11_schat_pomp"] = [x, y, z]
+    x, y, z = pl["zone11_schoorsteen"]
+    pl["zone11_schat_schoorsteen"] = [x, y - 2, z]
+    x, y, z = pl["zone11_troonbalkon"]
+    pl["zone11_schat_troonkussen"] = [x, y, z]
+    z10 = json.load(open(os.path.join(os.path.dirname(PLD), "..", "zone10", "plekken", "land.json"), encoding="utf-8"))["plekken"]
+    pl["zone11_grenspoort_buiten"] = list(z10["zone10_poortplein_buiten"])
+
     # ---------------------------------------------------------------- De Grauwe Kammen: outline + height
     km = p["kam"].copy()
     km = binary_erosion(binary_dilation(km, iterations=6), iterations=4)
