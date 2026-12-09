@@ -492,6 +492,37 @@ public final class Z11Verhaal {
         }
     }
 
+    /** Client -> server: a button on the Gids pages of the end (BESLOTEN S9: the finale again, without loot; a scene again). */
+    public record HerinneringKnop(String wat) implements CustomPacketPayload {
+        public static final Type<HerinneringKnop> TYPE = new Type<>(Guhs.id("vr_zone11_herinnering_knop"));
+        public static final StreamCodec<ByteBuf, HerinneringKnop> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, HerinneringKnop::wat,
+                HerinneringKnop::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The scenes the Gids may show again (the finale slice plays them; without it our text). */
+    static final List<String> HERINNERINGEN = List.of("vahoegje_groot", "vleugels", "bloeiwegen", "aftiteling", "na_de_aftiteling");
+
+    /** A Gids button: only after your own finale. */
+    static void knop(ServerPlayer p, String wat) {
+        if (!Questlog.vlag(p, Z11Ids.VLAG_KEIZER)) {
+            return;
+        }
+        if (wat.equals("opnieuw")) {
+            doe(p, Z11Ids.ACTIE_FINALE + ":opnieuw");
+        } else if (wat.startsWith("scene:") && HERINNERINGEN.contains(wat.substring(6))) {
+            if (heeft(Z11Ids.ACTIE_FINALE)) {
+                doe(p, Z11Ids.ACTIE_FINALE + ":" + wat);
+            } else if (SCENES.containsKey(wat.substring(6))) {
+                speelTekst(p, wat.substring(6));
+            }
+        }
+    }
+
     /** Client side: until when (System.currentTimeMillis) the memory is shown; read by the client overlay. No client classes in here. */
     public static volatile long herinneringTot;
 

@@ -58,7 +58,7 @@ public class Z11Land2GameTests {
         int lcx = Math.floorMod(wx, 64) / 16, lcz = Math.floorMod(wz, 64) / 16;
         StructureTemplate t = KaartFeature.tegel(sl, tx, tz).orElse(null);
         helper.assertTrue(t != null, "zone 11 tile " + tx + "," + tz + " is in the map");
-        int cx = 27000 + (slot % 16) * 6 + lcx, cz = 27000 + (slot / 16) * 6 + lcz;
+        int cx = 28000 + (slot % 16) * 6 + lcx, cz = 28000 + (slot / 16) * 6 + lcz;   // (own spot per ring builder: land1 27000, land2 28000, land3 29000, land4 31000)
         slot++;
         sl.getChunk(cx, cz);
         int x0 = cx * 16, z0 = cz * 16;

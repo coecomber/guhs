@@ -139,6 +139,17 @@ public class Z11KleurGameTests {
             eis(fout, "anchor", sl.getBlockEntity(p) instanceof Z11DecorBlok.Anker k && k.soort() == Soort.JAKNIKKER && k.ring() == 2 && k.facing() == Direction.EAST);
             eis(fout, "no collision", sl.getBlockState(p).getCollisionShape(sl, p).isEmpty());
             eis(fout, "gate numbers", Soort.POORTDEUR_4.poort() == 4 && Soort.VATTING_1.poort() == 1 && Soort.POMP.poort() == 0 && Soort.TORENBAAN.muur());
+            // the gate parts face the gate's real angle (outward), not a compass direction
+            for (int n = 1; n <= 4; n++) {
+                double h = Math.toRadians(Z11Ring.POORT_HOEK[n - 1]);
+                double yaw = Math.toRadians(Z11DecorBlok.poortYaw(n));
+                double fx = -Math.sin(yaw), fz = Math.cos(yaw);   // Minecraft yaw -> the direction its front looks
+                eis(fout, "gate " + n + " faces outward", Math.abs(fx - Math.cos(h)) < 1e-6 && Math.abs(fz + Math.sin(h)) < 1e-6
+                        && Math.abs(Z11DecorBlok.poortYaw(n) % 90) > 1);
+            }
+            eis(fout, "garden switches", Z11DecorBlok.moestuin(2).equals("zone11_moestuin_2") && Z11Stand.SCHAKELAARS.contains(Z11DecorBlok.moestuin(3))
+                    && !Z11DecorBlok.vrijVoor(Soort.MOESTUIN, 1, -1));
+            eis(fout, "wave of ring II from the main tap", Z11Kleur.BRON.get(1).equals("zone11_hoofdkraan"));
         } finally {
             a.discard();
             b.discard();

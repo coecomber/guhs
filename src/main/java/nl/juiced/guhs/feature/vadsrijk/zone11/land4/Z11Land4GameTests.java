@@ -54,7 +54,7 @@ public class Z11Land4GameTests {
         int lcx = Math.floorMod(wx, 64) / 16, lcz = Math.floorMod(wz, 64) / 16;
         StructureTemplate t = KaartFeature.tegel(sl, tx, tz).orElse(null);
         helper.assertTrue(t != null, "zone 11 tile " + tx + "," + tz + " is in the map");
-        int cx = 27000 + (slot % 16) * 6 + lcx, cz = 27000 + (slot / 16) * 6 + lcz;
+        int cx = 31000 + (slot % 16) * 6 + lcx, cz = 31000 + (slot / 16) * 6 + lcz;   // (own spot: land1..3 place theirs at 27000)
         slot++;
         sl.getChunk(cx, cz);
         int x0 = cx * 16, z0 = cz * 16;
