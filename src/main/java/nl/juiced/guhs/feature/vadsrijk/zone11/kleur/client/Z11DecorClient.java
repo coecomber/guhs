@@ -40,7 +40,37 @@ final class Z11DecorClient {
 
     static void wis() {
         ANKERS.clear();
+        sokJaknikker = null;
         deurBegin = true;
+    }
+
+    /** The jaknikker that wears Knus's ring-II sock: the loaded one nearest to the main tap (Pompstation Zuid). Worked out once a second. */
+    @javax.annotation.Nullable
+    private static Z11DecorBlok.Anker sokJaknikker;
+    private static int sokKlok;
+
+    @javax.annotation.Nullable
+    static Z11DecorBlok.Anker sokJaknikker() {
+        return sokJaknikker;
+    }
+
+    private static void kiesSok() {
+        BlockPos kraan = nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.plek("zone11_hoofdkraan");
+        if (kraan == null) {
+            kraan = new BlockPos(6255, 100, -3135);
+        }
+        Z11DecorBlok.Anker best = null;
+        double bd = 120 * 120;
+        for (Z11DecorBlok.Anker a : ANKERS) {
+            if (a.soort() == Soort.JAKNIKKER) {
+                double d = a.getBlockPos().distSqr(kraan);
+                if (d < bd) {
+                    bd = d;
+                    best = a;
+                }
+            }
+        }
+        sokJaknikker = best;
     }
 
     /** How far gate n stands open for this viewer (0..1), smooth between ticks. */
@@ -63,6 +93,9 @@ final class Z11DecorClient {
             return;
         }
         deurBegin = false;
+        if (++sokKlok % 20 == 0) {
+            kiesSok();
+        }
         Vec3 oog = mc.player.getEyePosition();
         long t = l.getGameTime();
         for (Z11DecorBlok.Anker a : ANKERS) {

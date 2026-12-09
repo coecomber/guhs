@@ -15,10 +15,15 @@
   vatting op de maat van land.json (straal 7,6 / 8,1, kern 6,6 / 7,0); WELGENOEG (na_2) en de offerschalen per kijker zonder eigen blok
   (`client/Z11Ankers`, op de ankers `zone11_bord` en `zone11_offerschaal_<n>`); decorsoort `moestuin`; golf ring II vanaf `zone11_hoofdkraan`;
   de reiskaart per speler (`client/Z11Kaart`, een regel in ReiskaartScherm).
+- **Laatste ronde (merge 126-z11 398709fb6, VERHAAL11 9.5):** het Keizerbeeld (sjaal na ring III, na de finale twee sjaals + krijtkroontje;
+  `Z11Ankers` op `zone11_beeld_keizer`, beeld = anker - 8 z); Knus' vierde sok in elke ring (ring I aan de vatting van poort 1, ring II aan de
+  jaknikker het dichtst bij `zone11_hoofdkraan`, ring III aan de grote toeter van Halloumi `zone11_grote_toeter`, ring IV over het duimzegel van
+  De Duimpoort) en na de finale op het Oog (WereldLucht, `lucht_sok.png`); De Grauwe Einder nu ook in de Keizerrijk-lucht (oostelijke horizon),
+  vanaf het troonbalkon (`zone11_troonbalkon`, 50-90 blokken) na de eigen finale weg, met stukjes land die heel ver omhoog vallen.
 - **Bezig:** niets.
 - **Volgende:** alleen op verzoek van de integrator.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Kleur,Z11Contract`
-  log `guhs_vw_tools/z11kleur/t3.log` (na merge 5699d87d2 + vervolg): 12/12 groen (Z11Kleur 5 + Z11Contract). compileJava schoon (c3.log).
+  log `guhs_vw_tools/z11kleur/t4.log` (na merge 398709fb6 + laatste ronde): 12/12 groen (Z11Kleur 5 + Z11Contract). compileJava schoon (c3.log).
 - **Verzoeken:** zie onderaan.
 
 ## 1. Bestanden
