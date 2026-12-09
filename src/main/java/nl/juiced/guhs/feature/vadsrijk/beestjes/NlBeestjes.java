@@ -24,6 +24,7 @@ import nl.juiced.guhs.feature.vadsrijk.indeling.VadsrijkZones;
 import nl.juiced.guhs.feature.vadsrijk.indeling.VastelandVorm;
 import nl.juiced.guhs.feature.vadsrijk.stadsleven.BlubLook;
 import nl.juiced.guhs.feature.vadsrijk.zone10.leven.Z10Leven;
+import nl.juiced.guhs.feature.vadsrijk.zone11.leven.Z11Leven;
 import nl.juiced.guhs.feature.vadsrijk.zone9.leven.Z9Leven;
 
 /**
@@ -136,7 +137,8 @@ public final class NlBeestjes {
     /** Where these animals live: the no-man's-land, (z8-leven) the hills, woods and fields of Het Ridderrijk and (z9-leven) the book. */
     public static boolean leefgebied(double x, double y, double z) {
         return niemandsland(x, y, z) || nl.juiced.guhs.feature.vadsrijk.zone8.leven.Z8Leven.beestjes(x, y, z) || Z9Leven.beestjes(x, y, z)
-                || Z10Leven.beestjes(x, y, z);   // z10-leven
+                || Z10Leven.beestjes(x, y, z)   // z10-leven
+                || nl.juiced.guhs.feature.vadsrijk.zone11.leven.Z11Leven.beestjes(x, y, z);   // z11-leven: freed land only, per viewer
     }
 
     /** z10-leven: inside De Holle Berg (only the fixed spots; the ground is searched near the spot's own height)? */
@@ -256,6 +258,9 @@ public final class NlBeestjes {
             if (!leefgebied(p.getX(), p.getY(), p.getZ()) || !berg && !opMaaiveld(sl, p.getX(), p.getY(), p.getZ())) {
                 continue;
             }
+            if (Z11Leven.beestjes(p.getX(), p.getY(), p.getZ()) && !Z11Leven.vrijVoor(p, p.getX(), p.getY(), p.getZ())) {
+                continue;   // z11-leven: in the Keizerrijk animals come only for who freed that land (and only they see them: the set tag)
+            }
             for (NlPlekken.Plek v : NlPlekken.ALLE) {
                 if (v.pos().distToCenterSqr(p.position()) < ZIEN * ZIEN && !slaapt(sl, v.soort(), v.pos().getX(), v.pos().getZ()) && GROEPEN.stream().noneMatch(g -> v.sleutel().equals(g.vast))) {
                     maak(sl, v.soort(), Vec3.atBottomCenterOf(v.pos()), v.sleutel(), sl.getRandom(), 14);
@@ -283,6 +288,9 @@ public final class NlBeestjes {
             int x = Mth.floor(p.getX() + Math.cos(a) * d), z = Mth.floor(p.getZ() + Math.sin(a) * d);
             if (!sl.isLoaded(new BlockPos(x, 64, z)) || !leefgebied(x, p.getY(), z) || bezet(x, z)) {
                 continue;
+            }
+            if (Z11Leven.beestjes(x, p.getY(), z) && !Z11Leven.vrijVoor(p, x, p.getY(), z)) {
+                continue;   // z11-leven: only in land this player freed
             }
             boolean boek = boek(x, z);
             if (boek && !Z9Leven.wild(x, p.getY(), z)) {
@@ -423,6 +431,15 @@ public final class NlBeestjes {
     }
 
     private static void vul(ServerLevel sl, Groep g, RandomSource r) {
+        NlBeest.volgendeTag = Z11Leven.setTag(g.thuis.x, g.thuis.y, g.thuis.z);   // z11-leven: seen only by who freed that land
+        try {
+            vulSoort(sl, g, r);
+        } finally {
+            NlBeest.volgendeTag = null;
+        }
+    }
+
+    private static void vulSoort(ServerLevel sl, Groep g, RandomSource r) {
         Vec3 c = g.thuis;
         float yaw = r.nextFloat() * 360;
         switch (g.soort) {

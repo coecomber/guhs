@@ -1,0 +1,8 @@
+{
+  "sound_event": "guhs:vr.zone11leven.schijf.grauwhoven",
+  "description": {
+    "translate": "jukebox_song.guhs.zone11_goedemorgen_grauwhoven"
+  },
+  "length_in_seconds": 85.5,
+  "comparator_output": 10
+}

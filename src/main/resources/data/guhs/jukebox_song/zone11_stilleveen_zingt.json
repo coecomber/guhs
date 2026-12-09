@@ -1,0 +1,8 @@
+{
+  "sound_event": "guhs:vr.zone11leven.schijf.stilleveen",
+  "description": {
+    "translate": "jukebox_song.guhs.zone11_stilleveen_zingt"
+  },
+  "length_in_seconds": 80.2,
+  "comparator_output": 10
+}

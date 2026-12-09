@@ -169,6 +169,9 @@ public final class Verzamelen {
             if (dx * dx + dz * dz > (r + g.straal()) * (r + g.straal()) || Math.abs(a.getY() - p.getY()) > 90) {
                 continue;
             }
+            if (!Zone11Haken.voor(p, g)) {
+                continue;   // z11-leven VERZOEK: a zone-11 group this player may not use yet (the orchard's hives before hq04)
+            }
             List<Spot> l = w.spots(sl, g);
             if (l != null) {
                 uit.addAll(l);
@@ -290,6 +293,9 @@ public final class Verzamelen {
         boolean overgeslagen = false;
         BlockPos pos = positie(p, s);
         Groep g = s.groep();
+        if (!Zone11Haken.voor(p, g)) {
+            return "vadsrijk.ambacht.oogst.weg";   // z11-leven VERZOEK: not yet for this player
+        }
         if (g.soort() == NodeSoort.KORF) {
             return Imkeren.klik(p, s, score);
         }
