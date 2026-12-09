@@ -278,6 +278,7 @@ public final class WereldPlekken {
             Map.entry("kampvuur_druipgrotten_3", new BlockPos(-180, 74, -488)),
             Map.entry("kampvuur_haven", new BlockPos(100, 65, 452)),
             Map.entry("kampvuur_kamp", new BlockPos(-384, 87, 1025)),
+            Map.entry("zone11_katje", new BlockPos(-387, 87, 1028)),   // z11-afwerking: the little Keizer-katje by Kok Knapperkorst's fire (finale's request; klinkers, off the log seats)
             Map.entry("kampvuur_klodderweide_1", new BlockPos(240, 69, -126)),
             Map.entry("kampvuur_klodderweide_2", new BlockPos(418, 73, 198)),
             Map.entry("kampvuur_klodderweide_3", new BlockPos(489, 65, -81)),
