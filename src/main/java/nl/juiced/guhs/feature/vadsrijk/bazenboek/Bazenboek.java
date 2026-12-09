@@ -223,6 +223,7 @@ public final class Bazenboek {
         los("zone11raid_camembert", 11, "vr_zone11_raid_baas_camembert", "zone11_poortkamer", "raid", "zone11raid:camembert", null);
         los("zone11raid_mascarpone", 11, "vr_zone11_raid_baas_mascarpone", "zone11_poortkamer", "raid", "zone11raid:mascarpone", null);
         los("zone11raid_pecorino", 11, "vr_zone11_raid_baas_pecorino", "zone11_poortkamer", "raid", "zone11raid:pecorino", null);
+        los("zone11_keizer", 11, "vr_zone11_finale_keizer", "zone11_schaal", "verhaal", null, null);   // (the finale's: a solo copy per player, hq17)
         // the cave dungeons (one boss per cave, in its zone)
         for (GrotBazen.Def d : GrotBazen.alle().values()) {
             Baas g = e("grot_" + d.grot(), grotZone(d.grot()), "guhs:vr_grot_baas_" + d.grot()).gebied("vadsrijk.grotten.naam." + d.grot()).soort("dungeon")

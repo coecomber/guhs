@@ -350,9 +350,9 @@
    "id": "l3_wachtrij",
    "gebied": "zone11_stad",
    "centrum": [
-    6300,
-    107,
-    -3240
+    6295,
+    108,
+    -3243
    ],
    "straal": 7,
    "grot": true,
@@ -360,17 +360,17 @@
     "posterschim": 2,
     "holhond": 2
    },
-   "minY": 105,
-   "maxY": 111,
-   "vloer": 1.0
+   "minY": 106,
+   "maxY": 112,
+   "vloer": 0.87
   },
   {
    "id": "l3_oost",
    "gebied": "zone11_stad",
    "centrum": [
     6480,
-    120,
-    -3330
+    122,
+    -3338
    ],
    "straal": 7,
    "grot": true,
@@ -378,17 +378,17 @@
     "holhond": 2,
     "klerk": 2
    },
-   "minY": 118,
-   "maxY": 124,
-   "vloer": 1.0
+   "minY": 120,
+   "maxY": 126,
+   "vloer": 0.87
   },
   {
    "id": "l3_loket",
    "gebied": "zone11_stad",
    "centrum": [
-    6230,
+    6236,
     119,
-    -3330
+    -3320
    ],
    "straal": 7,
    "grot": true,
@@ -398,15 +398,15 @@
    },
    "minY": 117,
    "maxY": 123,
-   "vloer": 1.0
+   "vloer": 0.93
   },
   {
    "id": "l3_west",
    "gebied": "zone11_stad",
    "centrum": [
-    6100,
+    6103,
     113,
-    -3380
+    -3383
    ],
    "straal": 7,
    "grot": true,
@@ -422,7 +422,7 @@
    "id": "l3_omroep",
    "gebied": "zone11_stad",
    "centrum": [
-    6050,
+    6048,
     119,
     -3530
    ],
@@ -434,7 +434,7 @@
    },
    "minY": 117,
    "maxY": 123,
-   "vloer": 1.0
+   "vloer": 0.87
   },
   {
    "id": "l3_kleur",
@@ -442,7 +442,7 @@
    "centrum": [
     6680,
     122,
-    -3500
+    -3504
    ],
    "straal": 7,
    "grot": true,
@@ -452,32 +452,15 @@
    },
    "minY": 120,
    "maxY": 126,
-   "vloer": 1.0
+   "vloer": 0.87
   },
   {
    "id": "paleis_oost",
    "gebied": "zone11_stempelpaleis",
    "centrum": [
-    6051,
-    121,
-    -3640
-   ],
-   "straal": 6,
-   "grot": true,
-   "wezens": {
-    "posterschim": 3
-   },
-   "minY": 119,
-   "maxY": 125,
-   "vloer": 1.0
-  },
-  {
-   "id": "paleis_west",
-   "gebied": "zone11_stempelpaleis",
-   "centrum": [
-    5979,
+    6026,
     113,
-    -3640
+    -3598
    ],
    "straal": 6,
    "grot": true,
@@ -486,14 +469,31 @@
    },
    "minY": 111,
    "maxY": 117,
-   "vloer": 0.85
+   "vloer": 1.0
+  },
+  {
+   "id": "paleis_west",
+   "gebied": "zone11_stempelpaleis",
+   "centrum": [
+    6004,
+    113,
+    -3580
+   ],
+   "straal": 6,
+   "grot": true,
+   "wezens": {
+    "posterschim": 3
+   },
+   "minY": 111,
+   "maxY": 117,
+   "vloer": 1.0
   },
   {
    "id": "rg3",
    "gebied": "zone11_restgrauw_3",
    "centrum": [
-    6560,
-    114,
+    6558,
+    115,
     -3330
    ],
    "straal": 9,
@@ -503,9 +503,9 @@
     "posterschim": 2,
     "klerk": 2
    },
-   "minY": 112,
-   "maxY": 118,
-   "vloer": 1.0
+   "minY": 113,
+   "maxY": 119,
+   "vloer": 0.83
   },
   {
    "id": "l4_trede2",
@@ -949,7 +949,7 @@
    "plek": [
     6385,
     113,
-    -3269
+    -3273
    ],
    "ring": 3
   },
@@ -959,7 +959,7 @@
    "plek": [
     6405,
     113,
-    -3266
+    -3270
    ],
    "ring": 3
   },
@@ -969,7 +969,7 @@
    "plek": [
     6383,
     113,
-    -3258
+    -3262
    ],
    "ring": 3
   },
@@ -979,7 +979,7 @@
    "plek": [
     6391,
     113,
-    -3283
+    -3287
    ],
    "ring": 3
   },
@@ -989,7 +989,7 @@
    "plek": [
     6398,
     113,
-    -3255
+    -3259
    ],
    "ring": 3
   },
@@ -999,7 +999,7 @@
    "plek": [
     6383,
     113,
-    -3266
+    -3270
    ],
    "ring": 3
   },
@@ -1009,7 +1009,7 @@
    "plek": [
     6403,
     113,
-    -3274
+    -3278
    ],
    "ring": 3
   },
@@ -1019,7 +1019,7 @@
    "plek": [
     6388,
     113,
-    -3255
+    -3259
    ],
    "ring": 3
   },
