@@ -171,6 +171,9 @@ D_ = R_ + "draisine."
 V_ = R_ + "vleugels."
 TEKSTEN = {
     "entity.guhs.vr_zone11_draisinewagen": "Draisinewagen",
+    "vadsrijk.voltooiing.hint.rijdier.ploegos": "Quest 'Een os die weer wil ploegen' bij Boer Voor (De Holle Hoeve, Het Keizerrijk)",
+    "vadsrijk.voltooiing.hint.rijdier.pompdraisine": "Quest 'Over de buizen' bij Monteur Spaak (Kamp Lekke Buis), na 'Alle kranen dicht'",
+    "vadsrijk.voltooiing.hint.rijdier.formulierenvlieger": "Quest 'Een vlieger van formulieren' bij Vliegermaker Knipsel (het dak van het Stempelpaleis), na 'Formulier Nul'",
     "vadsrijk.rijdier.bron.api.zone11_geefronde": "Haal drie sterren in De Geefronde (Stilleveen, Het Keizerrijk).",
     "vadsrijk.rijdier.bron.api.zone11_leidingpuzzel": "Haal drie sterren in De Leidingpuzzel (de pompstations, Het Keizerrijk).",
     "vadsrijk.rijdier.bron.api.zone11_posterplakken": "Haal drie sterren bij Posterplakken (Grauwhoven, Het Keizerrijk).",

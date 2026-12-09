@@ -23,7 +23,7 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.Z11Ids;
 /**
  * Zone 11, slice rijden: the draisine net over the Vadsleidingen (BOUWPLAN11 2.2, BESLOTEN B8; De Bloeiwegen). Both sides know it (pure data).
  * <ul>
- *   <li>the DATA is the land slice's: {@code data/guhs/vadsrijk/zone11/plekken/land.json}, key {@code leidingen} (per pipe the rail polyline
+ *   <li>the DATA is the land slices': {@code data/guhs/vadsrijk/zone11/plekken/land.json} (+ land1..4: {@link #samen}), key {@code leidingen} (per pipe the rail polyline
  *       {@code spoor} [x, y, z] at rail level, the rail ends {@code stops}, the crossing stairs {@code trappen} and the slab ramps
  *       {@code hellingen}); while that file has no pipes (before the merge of 126-z11-land) the provisional snapshot
  *       {@code data/guhs/vadsrijk/zone11/rijdieren/draisinenet.json} (tools/features/z11rijdieren/maak_net.py);</li>
@@ -149,7 +149,7 @@ public final class Draisinenet {
         List<Baan> banen = new ArrayList<>();
         List<Halte> haltes = new ArrayList<>();
         String bron = "voorlopig";
-        JsonObject lei = leidingen("/data/guhs/vadsrijk/zone11/plekken/land.json");
+        JsonObject lei = samen();
         if (lei != null) {
             bron = "land";
         } else {
@@ -192,6 +192,47 @@ public final class Draisinenet {
     private Draisinenet() {
     }
 
+    /**
+     * The pipes of every land source together: the first source with a {@code spoor} for a pipe gives its rails (a later one with a
+     * non-empty {@code spoor} replaces them), {@code hellingen} and {@code trappen} of every source add up (land3's ramp at De Kleurkelder,
+     * land4's stop at Kamp Laatste Tree). Null when no source has any rails (then the provisional snapshot).
+     */
+    @Nullable
+    static JsonObject samen() {
+        JsonObject uit = new JsonObject();
+        for (String b : List.of("land", "land1", "land2", "land3", "land4")) {   // (Z11WereldPlekken's reading order)
+            JsonObject l = leidingen("/data/guhs/vadsrijk/zone11/plekken/" + b + ".json");
+            if (l == null) {
+                continue;
+            }
+            for (Map.Entry<String, JsonElement> e : l.entrySet()) {
+                if (!e.getValue().isJsonObject()) {
+                    continue;
+                }
+                JsonObject o = e.getValue().getAsJsonObject();
+                JsonObject doel = uit.has(e.getKey()) ? uit.getAsJsonObject(e.getKey()) : new JsonObject();
+                if (o.has("spoor") && o.get("spoor").isJsonArray() && !o.getAsJsonArray("spoor").isEmpty()) {
+                    doel.add("spoor", o.getAsJsonArray("spoor"));
+                }
+                for (String k : new String[] {"hellingen", "trappen"}) {
+                    if (o.has(k) && o.get(k).isJsonArray()) {
+                        JsonArray a = doel.has(k) ? doel.getAsJsonArray(k) : new JsonArray();
+                        a.addAll(o.getAsJsonArray(k));
+                        doel.add(k, a);
+                    }
+                }
+                uit.add(e.getKey(), doel);
+            }
+        }
+        JsonObject echt = new JsonObject();
+        for (Map.Entry<String, JsonElement> e : uit.entrySet()) {
+            if (e.getValue().getAsJsonObject().has("spoor")) {
+                echt.add(e.getKey(), e.getValue());
+            }
+        }
+        return echt.isEmpty() ? null : echt;
+    }
+
     @Nullable
     private static JsonObject leidingen(String pad) {
         try (InputStream in = Draisinenet.class.getResourceAsStream(pad)) {
@@ -214,6 +255,14 @@ public final class Draisinenet {
         for (JsonElement e : spoor) {
             JsonArray a = e.getAsJsonArray();
             Vec3 p = new Vec3(a.get(0).getAsDouble() + 0.5, a.get(1).getAsDouble(), a.get(2).getAsDouble() + 0.5);
+            if (dicht(p)) {
+                vorig = null;   // (over De Grauwe Kammen: shut for everyone, so no track there either)
+                if (!nu.isEmpty()) {
+                    stukken.add(nu);
+                    nu = new ArrayList<>();
+                }
+                continue;
+            }
             if (vorig != null && Math.hypot(p.x - vorig.x, p.z - vorig.z) > MUUR_GAT) {
                 stukken.add(nu);
                 nu = new ArrayList<>();
@@ -238,6 +287,15 @@ public final class Draisinenet {
             uit.add(new Baan(buis + "_" + ring + (n > 1 ? "_" + n : ""), buis, ring, uit.size(), st));
         }
         return uit;
+    }
+
+    /**
+     * A rail spot nobody may ride: above De Grauwe Kammen (the barrier {@code zone11_kammen} is shut for everyone from
+     * {@code KAMMEN_VANAF_Y}; the pipe from the north-west runs over them for ~170 blocks).
+     */
+    static boolean dicht(Vec3 p) {
+        return p.y >= nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.KAMMEN_VANAF_Y
+                && nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.inKammen(p.x, p.z);
     }
 
     /** The ring (1..5) by the nominal wall radii (the tracks stop short of every wall, so the middle of a track is well inside its ring). */

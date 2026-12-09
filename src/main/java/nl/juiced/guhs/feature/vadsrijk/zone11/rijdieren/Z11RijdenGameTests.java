@@ -342,6 +342,20 @@ public class Z11RijdenGameTests {
         }
         Draisinenet.Halte lb = Z11Draisines.kampHalte("zone11_lekke_buis");
         eis(fout, "Kamp Lekke Buis: its own ramp", lb != null && lb.id().startsWith("helling_lekke_buis"));
+        eis(fout, "the real data (land + land1..4), not the snapshot: " + Draisinenet.BRON, Draisinenet.BRON.equals("land"));
+        Draisinenet.Halte kk = Z11Draisines.kampHalte("zone11_kleurkelder"), lt = Z11Draisines.kampHalte("zone11_laatste_tree");
+        eis(fout, "De Kleurkelder: land3's own ramp in ring III (" + (kk == null ? "-" : kk.id()) + ")", kk != null && kk.id().startsWith("helling_kleurkelder") && kk.baan().ring == 3);
+        BlockPos ltA = Z11WereldPlekken.plek("zone11_draisine_laatste_tree");
+        eis(fout, "Kamp Laatste Tree: land4's stop in ring IV (" + (lt == null ? "-" : lt.id()) + ")", lt != null && lt.baan().ring == 4 && ltA != null
+                && Math.hypot(lt.plek().x - ltA.getX() - 0.5, lt.plek().z - ltA.getZ() - 0.5) < 3);
+        for (Draisinenet.Baan b : Draisinenet.BANEN) {
+            for (Vec3 p : b.punten) {
+                if (p.y >= Z11WereldPlekken.KAMMEN_VANAF_Y && Z11WereldPlekken.inKammen(p.x, p.z)) {
+                    fout.add(b.id + ": over De Grauwe Kammen at " + (int) p.x + "," + (int) p.z);
+                    break;
+                }
+            }
+        }
         af(helper, fout);
     }
 
@@ -546,6 +560,15 @@ public class Z11RijdenGameTests {
                 opruimen.add(dw);
                 opruimen.add(p.getVehicle());
             }
+            // Knipsel's kite on De Omroeptoren: a click = the lent kite
+            p.stopRiding();
+            Z11Rijdieren.TEST_OVERAL = true;
+            RijdierEntity vlieger = EcoSpul.type(RijdierSoort.FORMULIERENVLIEGER).create(helper.getLevel(), EntitySpawnReason.COMMAND);
+            vlieger.addTag(Z11Draisines.TAG_VLIEGER);
+            opruimen.add(vlieger);
+            eis(fout, "Knipsel's kite: a click = lent", Z11Draisines.klik(p, vlieger) && p.getVehicle() instanceof RijdierEntity kv
+                    && kv.soort() == RijdierSoort.FORMULIERENVLIEGER && kv.geleend());
+            opruimen.add(p.getVehicle());
         } finally {
             p.stopRiding();
             for (var e : opruimen) {
