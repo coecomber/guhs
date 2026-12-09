@@ -1,0 +1,78 @@
+# Guhscape 1.14 POC, slice ui: the interface in the dev test mode (outside the dimension), at 1920x1080.
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_ui.txt -PautocheckWidth=1920 -PautocheckHeight=1080
+# Coordinates below are gui pixels at GUI scale 2 (= the interface's logical pixels there: side panel at 818,293).
+section setup
+/gamemode creative
+/time set 6000
+/gamerule doDaylightCycle false
+/weather clear
+guiscale 2
+wait 60
+waitrender 300
+/guhs guhscape uitest
+wait 40
+/guhs guhscape xp houthakken 4
+wait 20
+
+section inventaris
+mouse 500 200
+wait 5
+shot gs_ui_inventaris gui
+mouse 843 337
+wait 5
+shot gs_ui_inv_hover gui
+rclick 903 337 1
+wait 5
+shot gs_ui_menu gui
+rclick 500 200 0
+wait 5
+
+section skills
+rclick 904 311 0
+wait 5
+mouse 888 380
+wait 5
+shot gs_ui_skills_hover gui
+mouse 888 484
+wait 5
+shot gs_ui_skills_bouwen gui
+mouse 930 484
+wait 5
+shot gs_ui_skills_totaal gui
+
+section andere tabs
+rclick 872 311 0
+wait 5
+shot gs_ui_uitrusting gui
+rclick 936 311 0
+wait 5
+shot gs_ui_quests gui
+rclick 936 520 0
+wait 5
+shot gs_ui_instellingen gui
+rclick 872 520 0
+wait 5
+shot gs_ui_vrienden gui
+
+section levelup en druppels
+rclick 840 520 0
+rclick 840 311 0
+rclick 840 311 0
+wait 5
+/guhs guhscape xp houthakken 120
+wait 8
+shot gs_ui_levelup gui
+mouse 835 78
+wait 5
+shot gs_ui_orb_ren gui
+
+section schaal
+guiscale 3
+wait 20
+mouse 10 10
+shot gs_ui_gui3 gui
+guiscale 1
+wait 20
+shot gs_ui_gui1 gui
+guiscale 2
+quit
