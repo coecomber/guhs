@@ -15870,23 +15870,6 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_1#bokje",
-      "type": "guhs:vr_z8_mob_bokje",
-      "centrum": [
-        4868,
-        80,
-        -581
-      ],
-      "straal": 14,
-      "max": 3,
-      "respawn_s": 42,
-      "min_lv": 74,
-      "max_lv": 76,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
       "id": "z8wezens:z8w_hertenbos_1#stekelvark",
       "type": "guhs:vr_z8_mob_stekelvark",
       "centrum": [
@@ -15904,12 +15887,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_2#bokje",
+      "id": "z8wezens:z8w_hertenbos_1#bokje",
       "type": "guhs:vr_z8_mob_bokje",
       "centrum": [
-        4906,
+        4868,
         80,
-        -521
+        -581
       ],
       "straal": 14,
       "max": 3,
@@ -15938,12 +15921,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_3#bokje",
+      "id": "z8wezens:z8w_hertenbos_2#bokje",
       "type": "guhs:vr_z8_mob_bokje",
       "centrum": [
-        4858,
+        4906,
         80,
-        -481
+        -521
       ],
       "straal": 14,
       "max": 3,
@@ -15972,12 +15955,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_4#bokje",
+      "id": "z8wezens:z8w_hertenbos_3#bokje",
       "type": "guhs:vr_z8_mob_bokje",
       "centrum": [
-        4784,
-        88,
-        -742
+        4858,
+        80,
+        -481
       ],
       "straal": 14,
       "max": 3,
@@ -16006,8 +15989,25 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_5#bokje",
+      "id": "z8wezens:z8w_hertenbos_4#bokje",
       "type": "guhs:vr_z8_mob_bokje",
+      "centrum": [
+        4784,
+        88,
+        -742
+      ],
+      "straal": 14,
+      "max": 3,
+      "respawn_s": 42,
+      "min_lv": 74,
+      "max_lv": 76,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_hertenbos_5#stekelvark",
+      "type": "guhs:vr_z8_mob_stekelvark",
       "centrum": [
         4874,
         88,
@@ -16023,8 +16023,8 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_hertenbos_5#stekelvark",
-      "type": "guhs:vr_z8_mob_stekelvark",
+      "id": "z8wezens:z8w_hertenbos_5#bokje",
+      "type": "guhs:vr_z8_mob_bokje",
       "centrum": [
         4874,
         88,
@@ -16074,23 +16074,6 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_jachtbos_1#everzwijn",
-      "type": "guhs:vr_z8_mob_everzwijn",
-      "centrum": [
-        5287,
-        72,
-        -120
-      ],
-      "straal": 12,
-      "max": 4,
-      "respawn_s": 50,
-      "min_lv": 78,
-      "max_lv": 80,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
       "id": "z8wezens:z8w_jachtbos_1#stekelvark",
       "type": "guhs:vr_z8_mob_stekelvark",
       "centrum": [
@@ -16108,12 +16091,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_jachtbos_2#everzwijn",
+      "id": "z8wezens:z8w_jachtbos_1#everzwijn",
       "type": "guhs:vr_z8_mob_everzwijn",
       "centrum": [
-        5377,
+        5287,
         72,
-        -116
+        -120
       ],
       "straal": 12,
       "max": 4,
@@ -16135,6 +16118,23 @@
       "straal": 12,
       "max": 2,
       "respawn_s": 42,
+      "min_lv": 78,
+      "max_lv": 80,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_jachtbos_2#everzwijn",
+      "type": "guhs:vr_z8_mob_everzwijn",
+      "centrum": [
+        5377,
+        72,
+        -116
+      ],
+      "straal": 12,
+      "max": 4,
+      "respawn_s": 50,
       "min_lv": 78,
       "max_lv": 80,
       "element": "geen",
@@ -16363,23 +16363,6 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_helling_1#piekenier",
-      "type": "guhs:vr_z8_mob_piekenier",
-      "centrum": [
-        4864,
-        104,
-        -196
-      ],
-      "straal": 12,
-      "max": 3,
-      "respawn_s": 42,
-      "min_lv": 76,
-      "max_lv": 78,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
       "id": "z8wezens:z8w_helling_1#schilddrager",
       "type": "guhs:vr_z8_mob_schilddrager",
       "centrum": [
@@ -16397,15 +16380,15 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_helling_2#piekenier",
+      "id": "z8wezens:z8w_helling_1#piekenier",
       "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
-        4904,
+        4864,
         104,
-        -206
+        -196
       ],
-      "straal": 13,
-      "max": 2,
+      "straal": 12,
+      "max": 3,
       "respawn_s": 42,
       "min_lv": 76,
       "max_lv": 78,
@@ -16431,12 +16414,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_helling_3#piekenier",
+      "id": "z8wezens:z8w_helling_2#piekenier",
       "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
-        4868,
+        4904,
         104,
-        -236
+        -206
       ],
       "straal": 13,
       "max": 2,
@@ -16465,14 +16448,14 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_akkerrand_1#piekenier",
+      "id": "z8wezens:z8w_helling_3#piekenier",
       "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
-        5056,
-        87,
-        -120
+        4868,
+        104,
+        -236
       ],
-      "straal": 12,
+      "straal": 13,
       "max": 2,
       "respawn_s": 42,
       "min_lv": 76,
@@ -16499,15 +16482,15 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_akkerrand_2#piekenier",
+      "id": "z8wezens:z8w_akkerrand_1#piekenier",
       "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
-        5365,
-        71,
-        -195
+        5056,
+        87,
+        -120
       ],
       "straal": 12,
-      "max": 1,
+      "max": 2,
       "respawn_s": 42,
       "min_lv": 76,
       "max_lv": 78,
@@ -16533,8 +16516,25 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_1#piekenier",
+      "id": "z8wezens:z8w_akkerrand_2#piekenier",
       "type": "guhs:vr_z8_mob_piekenier",
+      "centrum": [
+        5365,
+        71,
+        -195
+      ],
+      "straal": 12,
+      "max": 1,
+      "respawn_s": 42,
+      "min_lv": 76,
+      "max_lv": 78,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_dassen_1#plopschutter",
+      "type": "guhs:vr_z8_mob_plopschutter",
       "centrum": [
         5502,
         72,
@@ -16567,46 +16567,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_1#plopschutter",
-      "type": "guhs:vr_z8_mob_plopschutter",
+      "id": "z8wezens:z8w_dassen_1#piekenier",
+      "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
         5502,
         72,
         -316
-      ],
-      "straal": 13,
-      "max": 2,
-      "respawn_s": 42,
-      "min_lv": 80,
-      "max_lv": 82,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z8wezens:z8w_dassen_2#trommelaar",
-      "type": "guhs:vr_z8_mob_trommelaar",
-      "centrum": [
-        5530,
-        72,
-        -364
-      ],
-      "straal": 13,
-      "max": 1,
-      "respawn_s": 50,
-      "min_lv": 80,
-      "max_lv": 82,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z8wezens:z8w_dassen_2#plopschutter",
-      "type": "guhs:vr_z8_mob_plopschutter",
-      "centrum": [
-        5530,
-        72,
-        -364
       ],
       "straal": 13,
       "max": 2,
@@ -16635,8 +16601,42 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_3#piekenier",
-      "type": "guhs:vr_z8_mob_piekenier",
+      "id": "z8wezens:z8w_dassen_2#plopschutter",
+      "type": "guhs:vr_z8_mob_plopschutter",
+      "centrum": [
+        5530,
+        72,
+        -364
+      ],
+      "straal": 13,
+      "max": 2,
+      "respawn_s": 42,
+      "min_lv": 80,
+      "max_lv": 82,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_dassen_2#trommelaar",
+      "type": "guhs:vr_z8_mob_trommelaar",
+      "centrum": [
+        5530,
+        72,
+        -364
+      ],
+      "straal": 13,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 80,
+      "max_lv": 82,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_dassen_3#schilddrager",
+      "type": "guhs:vr_z8_mob_schilddrager",
       "centrum": [
         5522,
         72,
@@ -16669,29 +16669,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_3#schilddrager",
-      "type": "guhs:vr_z8_mob_schilddrager",
+      "id": "z8wezens:z8w_dassen_3#piekenier",
+      "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
         5522,
         72,
         -258
-      ],
-      "straal": 13,
-      "max": 2,
-      "respawn_s": 42,
-      "min_lv": 80,
-      "max_lv": 82,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z8wezens:z8w_dassen_4#piekenier",
-      "type": "guhs:vr_z8_mob_piekenier",
-      "centrum": [
-        5560,
-        70,
-        -398
       ],
       "straal": 13,
       "max": 2,
@@ -16720,29 +16703,12 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_5#trommelaar",
-      "type": "guhs:vr_z8_mob_trommelaar",
+      "id": "z8wezens:z8w_dassen_4#piekenier",
+      "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
-        5686,
+        5560,
         70,
-        -394
-      ],
-      "straal": 13,
-      "max": 1,
-      "respawn_s": 50,
-      "min_lv": 80,
-      "max_lv": 82,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z8wezens:z8w_dassen_5#plopschutter",
-      "type": "guhs:vr_z8_mob_plopschutter",
-      "centrum": [
-        5686,
-        70,
-        -394
+        -398
       ],
       "straal": 13,
       "max": 2,
@@ -16771,8 +16737,42 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_6#piekenier",
-      "type": "guhs:vr_z8_mob_piekenier",
+      "id": "z8wezens:z8w_dassen_5#plopschutter",
+      "type": "guhs:vr_z8_mob_plopschutter",
+      "centrum": [
+        5686,
+        70,
+        -394
+      ],
+      "straal": 13,
+      "max": 2,
+      "respawn_s": 42,
+      "min_lv": 80,
+      "max_lv": 82,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_dassen_5#trommelaar",
+      "type": "guhs:vr_z8_mob_trommelaar",
+      "centrum": [
+        5686,
+        70,
+        -394
+      ],
+      "straal": 13,
+      "max": 1,
+      "respawn_s": 50,
+      "min_lv": 80,
+      "max_lv": 82,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z8wezens:z8w_dassen_6#plopschutter",
+      "type": "guhs:vr_z8_mob_plopschutter",
       "centrum": [
         5752,
         76,
@@ -16788,8 +16788,8 @@
       "grot": false
     },
     {
-      "id": "z8wezens:z8w_dassen_6#plopschutter",
-      "type": "guhs:vr_z8_mob_plopschutter",
+      "id": "z8wezens:z8w_dassen_6#piekenier",
+      "type": "guhs:vr_z8_mob_piekenier",
       "centrum": [
         5752,
         76,
@@ -18012,23 +18012,6 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_gal12_b#grotvleermuis",
-      "type": "guhs:vr_zone10_mob_grotvleermuis",
-      "centrum": [
-        5245,
-        66,
-        -2491
-      ],
-      "straal": 9,
-      "max": 3,
-      "respawn_s": 35,
-      "min_lv": 84,
-      "max_lv": 85,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z10wezens:zone10w_gal12_b#rotsrol",
       "type": "guhs:vr_zone10_mob_rotsrol",
       "centrum": [
@@ -18039,6 +18022,23 @@
       "straal": 9,
       "max": 2,
       "respawn_s": 42,
+      "min_lv": 84,
+      "max_lv": 85,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_gal12_b#grotvleermuis",
+      "type": "guhs:vr_zone10_mob_grotvleermuis",
+      "centrum": [
+        5245,
+        66,
+        -2491
+      ],
+      "straal": 9,
+      "max": 3,
+      "respawn_s": 35,
       "min_lv": 84,
       "max_lv": 85,
       "element": "geen",
@@ -18182,23 +18182,6 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_dieptal_oost#boorkever",
-      "type": "guhs:vr_zone10_mob_boorkever",
-      "centrum": [
-        5101,
-        58,
-        -3022
-      ],
-      "straal": 10,
-      "max": 3,
-      "respawn_s": 42,
-      "min_lv": 86,
-      "max_lv": 87,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z10wezens:zone10w_dieptal_oost#persknecht",
       "type": "guhs:vr_zone10_mob_persknecht",
       "centrum": [
@@ -18208,6 +18191,23 @@
       ],
       "straal": 10,
       "max": 2,
+      "respawn_s": 42,
+      "min_lv": 86,
+      "max_lv": 87,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_dieptal_oost#boorkever",
+      "type": "guhs:vr_zone10_mob_boorkever",
+      "centrum": [
+        5101,
+        58,
+        -3022
+      ],
+      "straal": 10,
+      "max": 3,
       "respawn_s": 42,
       "min_lv": 86,
       "max_lv": 87,
@@ -18301,23 +18301,6 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_rijk_1#echootje",
-      "type": "guhs:vr_zone10_mob_echootje",
-      "centrum": [
-        4916,
-        20,
-        -2786
-      ],
-      "straal": 11,
-      "max": 1,
-      "respawn_s": 42,
-      "min_lv": 87,
-      "max_lv": 88,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z10wezens:zone10w_rijk_1#stofmot",
       "type": "guhs:vr_zone10_mob_stofmot",
       "centrum": [
@@ -18335,12 +18318,12 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_rijk_2#echootje",
+      "id": "z10wezens:zone10w_rijk_1#echootje",
       "type": "guhs:vr_zone10_mob_echootje",
       "centrum": [
-        4836,
+        4916,
         20,
-        -2903
+        -2786
       ],
       "straal": 11,
       "max": 1,
@@ -18369,12 +18352,12 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_rijk_3#echootje",
+      "id": "z10wezens:zone10w_rijk_2#echootje",
       "type": "guhs:vr_zone10_mob_echootje",
       "centrum": [
-        4956,
-        24,
-        -2890
+        4836,
+        20,
+        -2903
       ],
       "straal": 11,
       "max": 1,
@@ -18403,12 +18386,12 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_rijk_4#echootje",
+      "id": "z10wezens:zone10w_rijk_3#echootje",
       "type": "guhs:vr_zone10_mob_echootje",
       "centrum": [
-        4919,
-        20,
-        -2981
+        4956,
+        24,
+        -2890
       ],
       "straal": 11,
       "max": 1,
@@ -18430,6 +18413,23 @@
       "straal": 11,
       "max": 2,
       "respawn_s": 35,
+      "min_lv": 87,
+      "max_lv": 88,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_rijk_4#echootje",
+      "type": "guhs:vr_zone10_mob_echootje",
+      "centrum": [
+        4919,
+        20,
+        -2981
+      ],
+      "straal": 11,
+      "max": 1,
+      "respawn_s": 42,
       "min_lv": 87,
       "max_lv": 88,
       "element": "geen",
@@ -18539,23 +18539,6 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_kath_d#boorkever",
-      "type": "guhs:vr_zone10_mob_boorkever",
-      "centrum": [
-        5138,
-        70,
-        -3173
-      ],
-      "straal": 11,
-      "max": 2,
-      "respawn_s": 42,
-      "min_lv": 88,
-      "max_lv": 89,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z10wezens:zone10w_kath_d#boorknecht",
       "type": "guhs:vr_zone10_mob_boorknecht",
       "centrum": [
@@ -18573,8 +18556,25 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_kath_e#boorkever",
+      "id": "z10wezens:zone10w_kath_d#boorkever",
       "type": "guhs:vr_zone10_mob_boorkever",
+      "centrum": [
+        5138,
+        70,
+        -3173
+      ],
+      "straal": 11,
+      "max": 2,
+      "respawn_s": 42,
+      "min_lv": 88,
+      "max_lv": 89,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_kath_e#lavasalamander",
+      "type": "guhs:vr_zone10_mob_lavasalamander",
       "centrum": [
         5047,
         70,
@@ -18607,8 +18607,8 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_kath_e#lavasalamander",
-      "type": "guhs:vr_zone10_mob_lavasalamander",
+      "id": "z10wezens:zone10w_kath_e#boorkever",
+      "type": "guhs:vr_zone10_mob_boorkever",
       "centrum": [
         5047,
         70,
@@ -18619,23 +18619,6 @@
       "respawn_s": 42,
       "min_lv": 88,
       "max_lv": 89,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
-      "id": "z10wezens:zone10w_gal56_a#lavasalamander",
-      "type": "guhs:vr_zone10_mob_lavasalamander",
-      "centrum": [
-        5247,
-        72,
-        -3193
-      ],
-      "straal": 8,
-      "max": 2,
-      "respawn_s": 42,
-      "min_lv": 89,
-      "max_lv": 90,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": true
@@ -18658,17 +18641,17 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_pers_1#lavasalamander",
+      "id": "z10wezens:zone10w_gal56_a#lavasalamander",
       "type": "guhs:vr_zone10_mob_lavasalamander",
       "centrum": [
-        5447,
-        78,
-        -3073
+        5247,
+        72,
+        -3193
       ],
-      "straal": 11,
-      "max": 3,
+      "straal": 8,
+      "max": 2,
       "respawn_s": 42,
-      "min_lv": 90,
+      "min_lv": 89,
       "max_lv": 90,
       "element": "geen",
       "elite_kans": 0.05,
@@ -18684,6 +18667,23 @@
       ],
       "straal": 11,
       "max": 2,
+      "respawn_s": 42,
+      "min_lv": 90,
+      "max_lv": 90,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_pers_1#lavasalamander",
+      "type": "guhs:vr_zone10_mob_lavasalamander",
+      "centrum": [
+        5447,
+        78,
+        -3073
+      ],
+      "straal": 11,
+      "max": 3,
       "respawn_s": 42,
       "min_lv": 90,
       "max_lv": 90,
@@ -18726,23 +18726,6 @@
       "grot": true
     },
     {
-      "id": "z10wezens:zone10w_pers_3#lavasalamander",
-      "type": "guhs:vr_zone10_mob_lavasalamander",
-      "centrum": [
-        5352,
-        78,
-        -3051
-      ],
-      "straal": 11,
-      "max": 3,
-      "respawn_s": 42,
-      "min_lv": 90,
-      "max_lv": 90,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z10wezens:zone10w_pers_3#persknecht_stoker",
       "type": "guhs:vr_zone10_mob_persknecht_stoker",
       "centrum": [
@@ -18752,6 +18735,23 @@
       ],
       "straal": 11,
       "max": 2,
+      "respawn_s": 42,
+      "min_lv": 90,
+      "max_lv": 90,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z10wezens:zone10w_pers_3#lavasalamander",
+      "type": "guhs:vr_zone10_mob_lavasalamander",
+      "centrum": [
+        5352,
+        78,
+        -3051
+      ],
+      "straal": 11,
+      "max": 3,
       "respawn_s": 42,
       "min_lv": 90,
       "max_lv": 90,
@@ -18862,23 +18862,6 @@
       "grot": false
     },
     {
-      "id": "z11wezens:zone11w_l1_weg_zuchtdorp#holschaap",
-      "type": "guhs:vr_zone11_mob_holschaap",
-      "centrum": [
-        5900,
-        93,
-        -2900
-      ],
-      "straal": 10,
-      "max": 4,
-      "respawn_s": 35,
-      "min_lv": 92,
-      "max_lv": 93,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
       "id": "z11wezens:zone11w_l1_weg_zuchtdorp#leegkraai",
       "type": "guhs:vr_zone11_mob_leegkraai",
       "centrum": [
@@ -18891,6 +18874,23 @@
       "respawn_s": 35,
       "min_lv": 92,
       "max_lv": 94,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z11wezens:zone11w_l1_weg_zuchtdorp#holschaap",
+      "type": "guhs:vr_zone11_mob_holschaap",
+      "centrum": [
+        5900,
+        93,
+        -2900
+      ],
+      "straal": 10,
+      "max": 4,
+      "respawn_s": 35,
+      "min_lv": 92,
+      "max_lv": 93,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": false
@@ -18930,23 +18930,6 @@
       "grot": false
     },
     {
-      "id": "z11wezens:zone11w_l1_weg_stilleveen#holschaap",
-      "type": "guhs:vr_zone11_mob_holschaap",
-      "centrum": [
-        6470,
-        90,
-        -2840
-      ],
-      "straal": 10,
-      "max": 4,
-      "respawn_s": 35,
-      "min_lv": 92,
-      "max_lv": 93,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
       "id": "z11wezens:zone11w_l1_weg_stilleveen#leegkraai",
       "type": "guhs:vr_zone11_mob_leegkraai",
       "centrum": [
@@ -18959,6 +18942,23 @@
       "respawn_s": 35,
       "min_lv": 92,
       "max_lv": 94,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
+      "id": "z11wezens:zone11w_l1_weg_stilleveen#holschaap",
+      "type": "guhs:vr_zone11_mob_holschaap",
+      "centrum": [
+        6470,
+        90,
+        -2840
+      ],
+      "straal": 10,
+      "max": 4,
+      "respawn_s": 35,
+      "min_lv": 92,
+      "max_lv": 93,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": false
@@ -19032,6 +19032,23 @@
       "grot": false
     },
     {
+      "id": "z11wezens:zone11w_l1_akker_mageroord#leegkraai",
+      "type": "guhs:vr_zone11_mob_leegkraai",
+      "centrum": [
+        6600,
+        90,
+        -2780
+      ],
+      "straal": 10,
+      "max": 2,
+      "respawn_s": 35,
+      "min_lv": 92,
+      "max_lv": 94,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": false
+    },
+    {
       "id": "z11wezens:zone11w_l1_akker_mageroord#holschaap",
       "type": "guhs:vr_zone11_mob_holschaap",
       "centrum": [
@@ -19049,12 +19066,12 @@
       "grot": false
     },
     {
-      "id": "z11wezens:zone11w_l1_akker_mageroord#leegkraai",
+      "id": "z11wezens:zone11w_l1_weide_kudde#leegkraai",
       "type": "guhs:vr_zone11_mob_leegkraai",
       "centrum": [
-        6600,
+        6260,
         90,
-        -2780
+        -2960
       ],
       "straal": 10,
       "max": 2,
@@ -19083,35 +19100,18 @@
       "grot": false
     },
     {
-      "id": "z11wezens:zone11w_l1_weide_kudde#leegkraai",
-      "type": "guhs:vr_zone11_mob_leegkraai",
-      "centrum": [
-        6260,
-        90,
-        -2960
-      ],
-      "straal": 10,
-      "max": 2,
-      "respawn_s": 35,
-      "min_lv": 92,
-      "max_lv": 94,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": false
-    },
-    {
-      "id": "z11wezens:zone11w_rg1#leegkraai",
-      "type": "guhs:vr_zone11_mob_leegkraai",
+      "id": "z11wezens:zone11w_rg1#holschaap",
+      "type": "guhs:vr_zone11_mob_holschaap",
       "centrum": [
         5990,
         90,
         -2860
       ],
       "straal": 12,
-      "max": 6,
+      "max": 3,
       "respawn_s": 35,
       "min_lv": 92,
-      "max_lv": 94,
+      "max_lv": 93,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": false
@@ -19134,18 +19134,18 @@
       "grot": false
     },
     {
-      "id": "z11wezens:zone11w_rg1#holschaap",
-      "type": "guhs:vr_zone11_mob_holschaap",
+      "id": "z11wezens:zone11w_rg1#leegkraai",
+      "type": "guhs:vr_zone11_mob_leegkraai",
       "centrum": [
         5990,
         90,
         -2860
       ],
       "straal": 12,
-      "max": 3,
+      "max": 6,
       "respawn_s": 35,
       "min_lv": 92,
-      "max_lv": 93,
+      "max_lv": 94,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": false
@@ -19202,23 +19202,6 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_zuid_a#pijpslang",
-      "type": "guhs:vr_zone11_mob_pijpslang",
-      "centrum": [
-        6240,
-        100,
-        -3120
-      ],
-      "straal": 9,
-      "max": 3,
-      "respawn_s": 40,
-      "min_lv": 94,
-      "max_lv": 96,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z11wezens:zone11w_l2_zuid_a#pompknecht",
       "type": "guhs:vr_zone11_mob_pompknecht",
       "centrum": [
@@ -19236,12 +19219,12 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_zuid_b#pijpslang",
+      "id": "z11wezens:zone11w_l2_zuid_a#pijpslang",
       "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
-        6270,
+        6240,
         100,
-        -3150
+        -3120
       ],
       "straal": 9,
       "max": 3,
@@ -19270,15 +19253,15 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_fabriek#pijpslang",
+      "id": "z11wezens:zone11w_l2_zuid_b#pijpslang",
       "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
-        6080,
+        6270,
         100,
-        -3180
+        -3150
       ],
       "straal": 9,
-      "max": 2,
+      "max": 3,
       "respawn_s": 40,
       "min_lv": 94,
       "max_lv": 96,
@@ -19304,18 +19287,18 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_ketels#pijpslang",
+      "id": "z11wezens:zone11w_l2_fabriek#pijpslang",
       "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
-        5925,
+        6080,
         100,
-        -3480
+        -3180
       ],
-      "straal": 8,
+      "straal": 9,
       "max": 2,
       "respawn_s": 40,
-      "min_lv": 95,
-      "max_lv": 95,
+      "min_lv": 94,
+      "max_lv": 96,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": true
@@ -19338,18 +19321,18 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_noord#pijpslang",
+      "id": "z11wezens:zone11w_l2_ketels#pijpslang",
       "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
-        5880,
+        5925,
         100,
-        -3660
+        -3480
       ],
-      "straal": 9,
+      "straal": 8,
       "max": 2,
       "respawn_s": 40,
-      "min_lv": 94,
-      "max_lv": 96,
+      "min_lv": 95,
+      "max_lv": 95,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": true
@@ -19372,8 +19355,25 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_oost#pijpslang",
+      "id": "z11wezens:zone11w_l2_noord#pijpslang",
       "type": "guhs:vr_zone11_mob_pijpslang",
+      "centrum": [
+        5880,
+        100,
+        -3660
+      ],
+      "straal": 9,
+      "max": 2,
+      "respawn_s": 40,
+      "min_lv": 94,
+      "max_lv": 96,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z11wezens:zone11w_l2_oost#pompknecht",
+      "type": "guhs:vr_zone11_mob_pompknecht",
       "centrum": [
         6690,
         100,
@@ -19389,8 +19389,8 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_oost#pompknecht",
-      "type": "guhs:vr_zone11_mob_pompknecht",
+      "id": "z11wezens:zone11w_l2_oost#pijpslang",
+      "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
         6690,
         100,
@@ -19440,8 +19440,8 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_midden#pijpslang",
-      "type": "guhs:vr_zone11_mob_pijpslang",
+      "id": "z11wezens:zone11w_l2_midden#pluisspook",
+      "type": "guhs:vr_zone11_mob_pluisspook",
       "centrum": [
         6350,
         100,
@@ -19457,8 +19457,8 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l2_midden#pluisspook",
-      "type": "guhs:vr_zone11_mob_pluisspook",
+      "id": "z11wezens:zone11w_l2_midden#pijpslang",
+      "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
         6350,
         100,
@@ -19508,23 +19508,6 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_rg2_b#pijpslang",
-      "type": "guhs:vr_zone11_mob_pijpslang",
-      "centrum": [
-        6610,
-        100,
-        -3080
-      ],
-      "straal": 10,
-      "max": 6,
-      "respawn_s": 40,
-      "min_lv": 94,
-      "max_lv": 96,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z11wezens:zone11w_rg2_b#pompknecht",
       "type": "guhs:vr_zone11_mob_pompknecht",
       "centrum": [
@@ -19542,18 +19525,18 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_wachtrij#holhond",
-      "type": "guhs:vr_zone11_mob_holhond",
+      "id": "z11wezens:zone11w_rg2_b#pijpslang",
+      "type": "guhs:vr_zone11_mob_pijpslang",
       "centrum": [
-        6295,
-        108,
-        -3243
+        6610,
+        100,
+        -3080
       ],
-      "straal": 7,
-      "max": 2,
+      "straal": 10,
+      "max": 6,
       "respawn_s": 40,
-      "min_lv": 96,
-      "max_lv": 98,
+      "min_lv": 94,
+      "max_lv": 96,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": true
@@ -19576,8 +19559,25 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_oost#klerk",
-      "type": "guhs:vr_zone11_mob_klerk",
+      "id": "z11wezens:zone11w_l3_wachtrij#holhond",
+      "type": "guhs:vr_zone11_mob_holhond",
+      "centrum": [
+        6295,
+        108,
+        -3243
+      ],
+      "straal": 7,
+      "max": 2,
+      "respawn_s": 40,
+      "min_lv": 96,
+      "max_lv": 98,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z11wezens:zone11w_l3_oost#holhond",
+      "type": "guhs:vr_zone11_mob_holhond",
       "centrum": [
         6480,
         122,
@@ -19593,8 +19593,8 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_oost#holhond",
-      "type": "guhs:vr_zone11_mob_holhond",
+      "id": "z11wezens:zone11w_l3_oost#klerk",
+      "type": "guhs:vr_zone11_mob_klerk",
       "centrum": [
         6480,
         122,
@@ -19644,23 +19644,6 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_west#klerk",
-      "type": "guhs:vr_zone11_mob_klerk",
-      "centrum": [
-        6103,
-        113,
-        -3383
-      ],
-      "straal": 7,
-      "max": 2,
-      "respawn_s": 40,
-      "min_lv": 96,
-      "max_lv": 98,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
       "id": "z11wezens:zone11w_l3_west#holhond",
       "type": "guhs:vr_zone11_mob_holhond",
       "centrum": [
@@ -19678,8 +19661,25 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_omroep#holhond",
-      "type": "guhs:vr_zone11_mob_holhond",
+      "id": "z11wezens:zone11w_l3_west#klerk",
+      "type": "guhs:vr_zone11_mob_klerk",
+      "centrum": [
+        6103,
+        113,
+        -3383
+      ],
+      "straal": 7,
+      "max": 2,
+      "respawn_s": 40,
+      "min_lv": 96,
+      "max_lv": 98,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z11wezens:zone11w_l3_omroep#posterschim",
+      "type": "guhs:vr_zone11_mob_posterschim",
       "centrum": [
         6048,
         119,
@@ -19695,8 +19695,8 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l3_omroep#posterschim",
-      "type": "guhs:vr_zone11_mob_posterschim",
+      "id": "z11wezens:zone11w_l3_omroep#holhond",
+      "type": "guhs:vr_zone11_mob_holhond",
       "centrum": [
         6048,
         119,
@@ -19780,15 +19780,15 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_rg3#posterschim",
-      "type": "guhs:vr_zone11_mob_posterschim",
+      "id": "z11wezens:zone11w_rg3#holhond",
+      "type": "guhs:vr_zone11_mob_holhond",
       "centrum": [
         6558,
         115,
         -3330
       ],
       "straal": 9,
-      "max": 2,
+      "max": 6,
       "respawn_s": 40,
       "min_lv": 96,
       "max_lv": 98,
@@ -19814,35 +19814,18 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_rg3#holhond",
-      "type": "guhs:vr_zone11_mob_holhond",
+      "id": "z11wezens:zone11w_rg3#posterschim",
+      "type": "guhs:vr_zone11_mob_posterschim",
       "centrum": [
         6558,
         115,
         -3330
       ],
       "straal": 9,
-      "max": 6,
+      "max": 2,
       "respawn_s": 40,
       "min_lv": 96,
       "max_lv": 98,
-      "element": "geen",
-      "elite_kans": 0.05,
-      "grot": true
-    },
-    {
-      "id": "z11wezens:zone11w_l4_trede2#holle_wachter",
-      "type": "guhs:vr_zone11_mob_holle_wachter",
-      "centrum": [
-        6147,
-        132,
-        -3530
-      ],
-      "straal": 7,
-      "max": 2,
-      "respawn_s": 45,
-      "min_lv": 98,
-      "max_lv": 99,
       "element": "geen",
       "elite_kans": 0.05,
       "grot": true
@@ -19865,12 +19848,12 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l4_trede4#holle_wachter",
+      "id": "z11wezens:zone11w_l4_trede2#holle_wachter",
       "type": "guhs:vr_zone11_mob_holle_wachter",
       "centrum": [
-        6175,
-        137,
-        -3522
+        6147,
+        132,
+        -3530
       ],
       "straal": 7,
       "max": 2,
@@ -19882,12 +19865,12 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l4_trede6#holle_wachter",
+      "id": "z11wezens:zone11w_l4_trede4#holle_wachter",
       "type": "guhs:vr_zone11_mob_holle_wachter",
       "centrum": [
-        6199,
-        141,
-        -3513
+        6175,
+        137,
+        -3522
       ],
       "straal": 7,
       "max": 2,
@@ -19916,12 +19899,12 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l4_trede8#holle_wachter",
+      "id": "z11wezens:zone11w_l4_trede6#holle_wachter",
       "type": "guhs:vr_zone11_mob_holle_wachter",
       "centrum": [
-        6224,
-        145,
-        -3503
+        6199,
+        141,
+        -3513
       ],
       "straal": 7,
       "max": 2,
@@ -19950,15 +19933,15 @@
       "grot": true
     },
     {
-      "id": "z11wezens:zone11w_l4_trede10#holle_wachter",
+      "id": "z11wezens:zone11w_l4_trede8#holle_wachter",
       "type": "guhs:vr_zone11_mob_holle_wachter",
       "centrum": [
-        6242,
-        149,
-        -3504
+        6224,
+        145,
+        -3503
       ],
       "straal": 7,
-      "max": 1,
+      "max": 2,
       "respawn_s": 45,
       "min_lv": 98,
       "max_lv": 99,
@@ -19977,6 +19960,23 @@
       "straal": 7,
       "max": 1,
       "respawn_s": 40,
+      "min_lv": 98,
+      "max_lv": 99,
+      "element": "geen",
+      "elite_kans": 0.05,
+      "grot": true
+    },
+    {
+      "id": "z11wezens:zone11w_l4_trede10#holle_wachter",
+      "type": "guhs:vr_zone11_mob_holle_wachter",
+      "centrum": [
+        6242,
+        149,
+        -3504
+      ],
+      "straal": 7,
+      "max": 1,
+      "respawn_s": 45,
       "min_lv": 98,
       "max_lv": 99,
       "element": "geen",
@@ -20771,36 +20771,20 @@
       "titel_key": "vadsrijk.zone10bazen.baas.kristalreus"
     },
     {
-      "id": "zone11bazen:kudde",
+      "id": "zone11bazen:stempelkolos",
       "centrum": [
-        6150,
-        92,
-        -2930
+        6015,
+        113,
+        -3640
       ],
-      "straal": 68,
+      "straal": 18,
       "deur": [
-        6150,
-        92,
-        -2859
+        6015,
+        113,
+        -3619
       ],
       "respawn_s": 1200,
-      "titel_key": "vadsrijk.zone11bazen.baas.kudde"
-    },
-    {
-      "id": "zone11bazen:grote_pomp",
-      "centrum": [
-        5956,
-        100,
-        -3342
-      ],
-      "straal": 20,
-      "deur": [
-        5956,
-        100,
-        -3319
-      ],
-      "respawn_s": 1200,
-      "titel_key": "vadsrijk.zone11bazen.baas.grote_pomp"
+      "titel_key": "vadsrijk.zone11bazen.baas.stempelkolos"
     },
     {
       "id": "zone11bazen:vingerwacht",
@@ -20819,20 +20803,36 @@
       "titel_key": "vadsrijk.zone11bazen.baas.vingerwacht"
     },
     {
-      "id": "zone11bazen:stempelkolos",
+      "id": "zone11bazen:grote_pomp",
       "centrum": [
-        6015,
-        113,
-        -3640
+        5956,
+        100,
+        -3342
       ],
-      "straal": 18,
+      "straal": 20,
       "deur": [
-        6015,
-        113,
-        -3619
+        5956,
+        100,
+        -3319
       ],
       "respawn_s": 1200,
-      "titel_key": "vadsrijk.zone11bazen.baas.stempelkolos"
+      "titel_key": "vadsrijk.zone11bazen.baas.grote_pomp"
+    },
+    {
+      "id": "zone11bazen:kudde",
+      "centrum": [
+        6150,
+        92,
+        -2930
+      ],
+      "straal": 68,
+      "deur": [
+        6150,
+        92,
+        -2859
+      ],
+      "respawn_s": 1200,
+      "titel_key": "vadsrijk.zone11bazen.baas.kudde"
     },
     {
       "id": "z6raid:zandwachter",
@@ -52932,9 +52932,9 @@
       "id": "knuffelridder",
       "naam_key": "vadsrijk.kern.klasse.knuffelridder",
       "wapens": [
-        "knots",
+        "hamer",
         "zwaard",
-        "hamer"
+        "knots"
       ],
       "per_level": {
         "1": {
@@ -52991,9 +52991,9 @@
       "id": "pluisjager",
       "naam_key": "vadsrijk.klassen.klasse.pluisjager",
       "wapens": [
-        "katapult",
+        "kruisboog",
         "boog",
-        "kruisboog"
+        "katapult"
       ],
       "per_level": {
         "1": {
@@ -53062,9 +53062,9 @@
       "id": "vadsmagier",
       "naam_key": "vadsrijk.klassen.klasse.vadsmagier",
       "wapens": [
-        "boek",
+        "toverstok",
         "staf",
-        "toverstok"
+        "boek"
       ],
       "per_level": {
         "1": {
