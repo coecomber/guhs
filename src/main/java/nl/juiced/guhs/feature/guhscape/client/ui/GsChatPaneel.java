@@ -94,11 +94,11 @@ final class GsChatPaneel {
         int fy = y0 + CH - 20;
         g.fill(x0 + 6, fy - 2, x0 + CW - 6, fy - 1, 0x60402818);
         for (int i = 0; i < FILTERS.length; i++) {
-            int bx = x0 + 8 + i * 50;
-            boolean h = GsUiTeken.binnen(mx, my, bx, fy, 46, 12);
-            g.fill(bx, fy, bx + 46, fy + 12, i == GsUiStaat.chatFilter ? 0xFF7A3A58 : h ? 0xFF5A4030 : 0xFF3E2C22);
-            GsUiTeken.rand(g, bx, fy, 46, 12, i == GsUiStaat.chatFilter ? GsUiTeken.ROZE : 0xFF6E5444);
-            GsUiTeken.midden(g, Component.translatable("guhscape.chat." + FILTERS[i]).getString(), bx + 23, fy + 2,
+            int bx = x0 + 8 + i * 58;
+            boolean h = GsUiTeken.binnen(mx, my, bx, fy, 54, 12);
+            g.fill(bx, fy, bx + 54, fy + 12, i == GsUiStaat.chatFilter ? 0xFF7A3A58 : h ? 0xFF5A4030 : 0xFF3E2C22);
+            GsUiTeken.rand(g, bx, fy, 54, 12, i == GsUiStaat.chatFilter ? GsUiTeken.ROZE : 0xFF6E5444);
+            GsUiTeken.midden(g, Component.translatable("guhscape.chat." + FILTERS[i]).getString(), bx + 27, fy + 2,
                     i == GsUiStaat.chatFilter ? GsUiTeken.ROZE_L : GsUiTeken.TEKST);
         }
     }
@@ -137,7 +137,7 @@ final class GsChatPaneel {
         }
         int fy = y() + CH - 20;
         for (int i = 0; i < FILTERS.length; i++) {
-            if (GsUiTeken.binnen(mx, my, x() + 8 + i * 50, fy, 46, 12)) {
+            if (GsUiTeken.binnen(mx, my, x() + 8 + i * 58, fy, 54, 12)) {
                 GsUiStaat.chatFilter = i;
                 GsUiStaat.chatScroll = 0;
                 GsUiClient.klikGeluid();

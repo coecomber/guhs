@@ -34,7 +34,7 @@ final class GsXpDruppels {
 
     static void teken(GuiGraphicsExtractor g) {
         long nu = System.currentTimeMillis();
-        int rechts = GsMinimap.x() - 52, onder = GsMinimap.y() + 100, boven = GsMinimap.y() + 4;
+        int rechts = GsMinimap.x() - 58, onder = GsMinimap.y() + 100, boven = GsMinimap.y() + 4;
         Iterator<Druppel> it = DRUPPELS.iterator();
         while (it.hasNext()) {
             Druppel d = it.next();

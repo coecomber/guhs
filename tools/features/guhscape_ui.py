@@ -94,7 +94,7 @@ TEKSTEN = {
     # quests (placeholder names until the story team has the real ones)
     G + "quests.punten": "Questpunten: %s",
     G + "quests.knabbelstede": "Knabbelstede",
-    G + "quests.q_kok": "Kokkerellen voor de Hertog",
+    G + "quests.q_kok": "Taart voor de Hertog",
     G + "quests.q_wol": "Wol voor de Winter",
     G + "quests.niet_gestart": "Nog niet begonnen.",
     G + "quests.meer": "Meer quests volgen. De guhs zijn ze nog aan het verzinnen.",
