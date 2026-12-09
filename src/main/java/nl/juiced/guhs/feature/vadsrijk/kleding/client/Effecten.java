@@ -98,6 +98,7 @@ public final class Effecten {
             case "spoor:lintjes" -> deeltje(l, r.nextBoolean() ? ParticleTypes.CHERRY_LEAVES : ParticleTypes.WAX_ON, x + ox, y + 0.3, z + oz, 0, 0, 0);   // z8-spelen VERZOEK
             case "spoor:muzieknootjes" -> deeltje(l, ParticleTypes.NOTE, x + ox, y + 0.3, z + oz, r.nextInt(24) / 24.0, 0, 0);
             case "spoor:zone10_duimafdrukjes" -> duimafdruk(l, x, y, z, r);   // z10-afwerking
+            case "spoor:zone11_sokjes" -> sokje(l, x, y, z, r);   // z11-afwerking
             default -> {
             }
         }
@@ -112,6 +113,23 @@ public final class Effecten {
         double ox = (linksAf ? -0.18 : 0.18) + (r.nextDouble() - 0.5) * 0.08, oz = (r.nextDouble() - 0.5) * 0.08;
         deeltje(l, new DustParticleOptions(0xB98CA0, 0.75f), x + ox, y + 0.02, z + oz, 0, 0, 0);
         deeltje(l, new DustParticleOptions(0xE0BCCB, 0.5f), x + ox + 0.06, y + 0.03, z + oz + 0.06, 0, 0, 0);
+    }
+
+    // z11-afwerking: the trail of little socks (zone11_sokjes, the raid's rare prize): left and right in turn, each a tiny sock lying flat
+    // (a coloured foot with its toe ahead, a white cuff behind), the colour changes every pair (Tuitje's red one first)
+    private static final int[] SOKKLEUR = {0xD8384A, 0x4A7CD8, 0xF0C040, 0x5AB45A, 0xE07AB8};
+    private static int sokPaar;
+
+    private static void sokje(ClientLevel l, double x, double y, double z, RandomSource r) {
+        linksAf = !linksAf;
+        if (linksAf) {
+            sokPaar = (sokPaar + 1) % SOKKLEUR.length;
+        }
+        double ox = (linksAf ? -0.16 : 0.16) + (r.nextDouble() - 0.5) * 0.06, oz = (r.nextDouble() - 0.5) * 0.06;
+        int kleur = SOKKLEUR[sokPaar];
+        deeltje(l, new DustParticleOptions(kleur, 0.7f), x + ox, y + 0.03, z + oz, 0, 0, 0);
+        deeltje(l, new DustParticleOptions(kleur, 0.55f), x + ox + 0.09, y + 0.03, z + oz + 0.05, 0, 0, 0);
+        deeltje(l, new DustParticleOptions(0xFFF4EA, 0.5f), x + ox - 0.09, y + 0.05, z + oz - 0.05, 0, 0, 0);
     }
 
     /** True while the lamp is on: the work song's beat, kort, kort, kort, lang (a cycle of 40 ticks). */
