@@ -72,7 +72,7 @@ Z11_WEG = re.compile(r"[Kk]atje|[Kk]ater|[Kk]itten|[Pp]oesje|Kinderbriefj|[Bb
                      r"[Pp]luiskoek|Wie wil er nog|Avondroze|Roze Maantje|Hof van Nooitgenoeg|[Ww]elgenoeg|WELGENOEG|Camembert|Mascarpone|"
                      r"Pecorino|Manchego|Opper-Grijper|Kale Kerker|[Tt]roondeur|[Tt]roonzaal|[Tt]roonbalkon|[Tt]roonburcht|Poortkamer|Eerste Kom|"
                      r"eerste kom|kam ademt|berg ademt|Duimtoren|Grijpkazerne|[Kk]eukenkat|Precies Passend|[Vv]leugels? van Vahoegje|Vahoegje groot|De Lege Schaal in|in de Schaal|[Ss]chaal vol|volle Schaal|"
-                     r"Keizer verslagen|keizer_verslagen")
+                     r"Keizer verslagen|keizer_verslagen|Vol Schaaltje|[Gg]egrepen guh")
 # quests of hq14+ (with the side quests that come after them, the letters "Uit Nooitgenoeg" whose last ones lie in the kazerne and on
 # the throne balcony, and the Kinderbriefjes' own quest)
 Z11_QUEST_WEG = {"zone11_hq14_hongertrappen", "zone11_hq15_grijpkazerne", "zone11_hq16_duimpoort", "zone11_hq17_lege_schaal", "zone11_hq18_thuis",
@@ -521,7 +521,7 @@ ACHTER_KLIK = re.compile(r"Doornguhsje|Doornslot|Rijdende Burcht|Generaal Brie|G
 # 126-z11-wiki: words of hq14+ of zone 11 that are NOWHERE on the site, not even behind a click (checked on the raw files)
 NOOIT_11 = re.compile(r"Kinderbriefj|Lieve Keizer|Bloeiweg|Hof van Nooitgenoeg|[Ww]elgenoeg|WELGENOEG|Camembert|Mascarpone|Pecorino|Manchego|"
                       r"Opper-Grijper|Kale Kerker|[Tt]roondeur|Poortkamer|Eerste Kom|kam ademt|Duimtoren|Grijpkazerne|Avondroze|Roze Maantje|"
-                      r"Precies Passend|Keizer-Mika verslagen|zone11_(?:hq1[4-8]|r4_[124-6]|na_\d|r3_10)|vr_zone11_(?:raid|finale)")
+                      r"Precies Passend|Keizer-Mika verslagen|Vol Schaaltje|[Gg]egrepen guh|zone11_(?:hq1[4-8]|r4_[124-6]|na_\d|r3_10)|vr_zone11_(?:raid|finale)")
 
 
 def controle(tekst, n=99):
@@ -604,7 +604,7 @@ def wiki_weg(site, n=99):
             weg.append(pid)
             continue
         # 126-z11-wiki: zone 11's things of hq14+ (the raid, the finale, the Keizer, the letters, the trophy of the raid, De Vingerwacht)
-        if re.search(r"vr_zone11_(raid|finale)|trofee_raid11|vr_zone11_baas_vingerwacht|vr_zone11_npc_(keizer|katje|fluister|hendel|drukduim|manchego|"
+        if re.search(r"vr_zone11_(raid|finale)|trofee_raid11|trofee_zone11|vr_zone11_figuur_gegrepen_guh|vr_zone11_baas_(trofee_)?vingerwacht|vr_zone11_npc_(keizer|katje|fluister|hendel|drukduim|manchego|"
                      r"camembert|pecorino|piepvel|ringeling|wijsneus|brie|grauwe_brief|stapeltje_briefjes|kleurpotloodje|brievenbusje|precies_kroontje|"
                      r"bloeischaaltje)|vr_zone11_vd_briefje|vr_zone11_pluiskoek", low) or (("zone11" in low or "vr_zone11" in low)
                                                                                          and Z11_ITEM_WEG.search(low.split("/")[-1])):

@@ -44,4 +44,9 @@ Niets publiceren (geen push, geen gh-pages).
 - "Uit Nooitgenoeg" (na_4, vijf brieven) niet: twee brieven liggen in de kazerne en op het troonbalkon.
 - r3_10_brievenbus (de Kinderbriefjes) niet.
 - Hubmenu: geen "Zone 12 komt later" meer (het continent is af met zone 11).
+- Het Spinhol (geheim op de trap: het spinnen van heel dichtbij) niet: het verklapt de kat. "Aanvraag Nummer Een" (hq10) wel, zonder tekst.
+- De gegrepen guhs (figuur, hq15) niet, ook niet op de hoofdwiki; de zone-trofee "Vol Schaaltje" niet op de hoofdwiki (de naam verklapt de finale).
+- Hofschrijver Krabbel: geen NPC-pagina op guhs.nl/vadsrijk (al zijn quests zijn hq17+); op de hoofdwiki alleen zijn naampagina (hq11 noemt hem).
+- De kaart: de schijf r < 140 rond de Schaal is leeg (de pagina toont daar de zeekleur/mist); De Duimpoort (r ~150) en de buitenkant van de burcht blijven zichtbaar.
+- Veldbazenset: een gedeelde tabel van alle vier de veldbazen; de Steenlaarzen blijven (ook al valt hij ook bij De Vingerwacht).
 - Patchnotes: niet geschreven (geen 1.13-concept in docs/patchnotes); wie ze schrijft: alles over zone 10/11 achter `:::spoiler`.
