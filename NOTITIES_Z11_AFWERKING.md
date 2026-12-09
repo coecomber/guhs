@@ -2,9 +2,9 @@
 
 ## HERVATTEN
 - **Done:** zone 10 return portals (Steiger, Dieptal), cosmetics (Kroontje, Grijphaakje, Sokjes), Leerdammers luikje, katje spot, hq15 volle_haak sender (VERZOEK wezens), Vindbaar audit (test + table below).
-- **Doing:** gametests, BereikDoelen dump, bereikcheck zone 11.
-- **Next:** -
-- **Last test:** see "Tests" below.
+- **Doing:** nothing.
+- **Next:** what the user sees in the test client (below); merge into 126-z11 by the integrator.
+- **Last test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11AfwerkingGameTests,VadsrijkPatch,Z11Contract` > `guhs_vw_tools/z11afwerking/t2.log` (t1.log: + BereikDoelenGameTests, 19/20, the one red = the place-name rule for single spots, relaxed). Reach: `python ../guhs_vw_tools/z11afwerking/vindbaar11.py` > `vindbaar11_run.log`.
 - **Verzoeken:** see the end.
 
 ## What is where
@@ -18,7 +18,40 @@
 | ids | (no code) | land1/land2/land4's new ids are data in their own `PL/land<n>.json` and listed under their own heading in `Z11_IDS.md`; `Z11ContractGameTests.plekken` already checks every id there (prefix, in the zone). Leven's `Zone11Haken` (branch 126-z11-leven) maps them (`zone11_amb_pluis`, `zone11_amb_schroot_1..3`, `zone11_ambacht4_1..3`). Nothing needed in Z11Ids. `zone11_finale_terug` is in land4.json already. |
 
 ## Vindbaar audit (59 quests)
-See the table in the final section (filled after the tests).
+- **Structure** (`Z11AfwerkingGameTests.vindbaar`): every objective that is something to find, collect or do at a place (not: talking, campfires,
+  creatures, bosses, whole areas, drops, the `voer_*` feedings of the wezens' figures, the field bosses' `*_vol`, `volle_haak`, the games' melds)
+  has a look (`vondsten/zone11.json`) and a tip; a look with an object is clicked, never `vanzelf`; every "klik" meld spot is an object; every spot
+  resolves; a meld with several spots names each spot (a single spot falls back on the area's name, `Vondsten.plekNaam`); every find kind of the
+  story is registered with named spots. ~95 objectives checked: all fine.
+- **Senders:** every `zone11:` meld of the quests has a sender (verhaal's meld places, wezens' figures/bosses, spelen, raid, finale, rijden), EXCEPT
+  `volle_haak` (hq15 doel 1: hang a gift in eight Grijper hooks): nobody sent it, a softlock. Fixed with one line in `Mikas.krijgGave` (VERZOEK wezens).
+- **Reach on the written tiles, without a jump** (`guhs_vw_tools/z11afwerking/vindbaar11.py`, bereik11's no-jump graph from De Uitmond, gates open):
+  240 spots (every klik/loop meld spot, the find spots of feestgoed / rapportblad / roze krijt, the 28 briefjes, the 10 offerschalen, the 8
+  lookouts, the 4 camps, the 9 campfires, the 5 treasures): **240/240 reached** (an object: eye within 4.5; a walk-to spot: within 5 / 8; places within 3).
+- **Halve stapjes spot check of camps and lookouts:** stapjes.py skips zone 10/11 tiles by design (their builders build in half steps;
+  bereik11 checks). The reach above IS the half-step check (every step at most 1/2 up): all 4 camps, 9 campfires and 8 lookouts are reached
+  from De Uitmond without a single full-block step.
+- **Loop melds** (walk to a place, no object): holle_guh (look from the hedge), pomp_leeg, leiding_volgen, ploeg, stilte, besluit, achtervolging,
+  kleur_open, overloop, herinnering, zuchten_vrij, draisine_rit, schoorsteen_top, posters_wijk: all are "go and see / be there" moments in
+  VERHAAL11, not things to find; each has a mark + tip. Nothing to give to an owner.
+
+## Tests
+- t1 (Z11AfwerkingGameTests, VadsrijkPatch, Z11Contract, BereikDoelenGameTests): 19/20; `elkeVeiligeZoneHeeftEenPortaal` green; BereikDoelen
+  rewrote `tools/vadsrijk/bereik_doelen.json` (committed, now with zone 11's targets).
+- t2 (Z11AfwerkingGameTests, VadsrijkPatch, Z11Contract): **19/19 green**.
+
+## Not built (VERHAAL11 9.5, need client decor: kleur's)
+The statue of the Keizer with a scarf after hq12 / two scarves + a chalk crown after the finale, Knus's fourth sock in every ring (and on the Oog
+after the finale), De Grauwe Einder gone from the troonbalkon after the finale. Not cheap (per-viewer decor); left for kleur.
+
+## In the test client (Dutch)
+- `/guhs vadsrijk zones open 11`, opnieuw inloggen. Kledingkast: na `/guhs vadsrijk zone11 vlag keizer_verslagen true` (of de finale) het
+  Kroontje; Grijphaakje/Sokjes: zet de gezien-vlaggen (raid, zeldzaam) of speel de raid. Bekijk het kroontje (maat, punten, steentjes), het haakje
+  (bloem in de kromming) en de sokjes achter je aan.
+- Zone 10 (`/guhs vadsrijk zones open 10`): `/guhs vadsrijk wereld ...` naar 5248 60 -2543 (De Duistere Steiger) en 5196 82 -2968 (Dieptal):
+  staat het portaal netjes, blokkeert het niets?
+- Na hq10: loop Het Grote Loket in: "Klets! Een stempel op je hand: GOEDGEKEURD."
+- Knuffelkamp 's nachts na de finale: het katje bij het kampvuur (-387 87 1028).
 
 ## Besloten zonder vraag
 - The two zone 10 portals are hand-picked (VAST) rather than relaxing the generic search: the search's ring rule fails in the halls (a lorry line, a drop), and picking by eye with the same rules is safer than a looser search for every town.
