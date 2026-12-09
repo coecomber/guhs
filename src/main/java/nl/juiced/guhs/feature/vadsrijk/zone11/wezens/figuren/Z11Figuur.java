@@ -47,12 +47,28 @@ public class Z11Figuur extends RijkGuh {
     }
 
     @Override
+    public void stelIn(nl.juiced.guhs.feature.vadsrijk.npc.NpcDef d) {
+        super.stelIn(d);
+        String tag = Z11Figuren.SET_TAG.get(d.id());
+        if (tag != null) {
+            addTag(tag);
+        }
+    }
+
+    /** The person: the second figure {@code <id>_na} answers as {@code <id>} (quests, markers and talk never notice the swap). */
+    @Override
+    public String npcId() {
+        String id = super.npcId();
+        return id != null && id.endsWith("_na") ? id.substring(0, id.length() - 3) : id;
+    }
+
+    @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
         if (!super.broadcastToPlayer(player)) {
             return false;
         }
         for (var z : Z11Figuren.ZICHT) {
-            if (!z.test(player, npcId())) {
+            if (!z.test(player, super.npcId())) {   // (the figure's own id: "_na" is the second set)
                 return false;
             }
         }

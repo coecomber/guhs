@@ -1,11 +1,11 @@
 # HERVATTEN (slice wezens zone 11, branch 126-z11-wezens)
-- **Af:** alles hieronder; 126-z11 (7bbcc06d5: contract, kleur, land, land1, land2, land4, spelen, rijden, raid) gemerged; spawnplekken opnieuw op de echte
-  vloeren (land1/2/4; land3 nog niet gebouwd: de stadsplekken staan op de oude tegels, opnieuw draaien na land3); gegrepen guhs in `zone11_kooi_1..12`;
-  Grijpers in de loods (band y 145..148 onder de kooien); De Kudde-arena = de wei (r 68) met de bel bij `zone11_kudde_hek`; Pomp-arena r 20 op de nieuwe plek;
-  de drie raidrijen in Bazenboek overgenomen; zone11_drukduim/hendel/fluister hun zone-10-figuur op npc-id.
-- **Testen:** `-Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,Z8Contract,BazenboekGameTests` = 29/30 (log `guhs_vw_tools/z11wezens/test5.log`);
-  de ene rode is `Z8Contract.geenSpoiler` op de raidtekst `vadsrijk.zone11raid.wie.brie` (van raid, niet van mij). Eigen 11/11 groen (+ contract 7/7).
-- **Volgende:** na land3: `PYTHONPATH="tools;tools/features" python -B tools/features/zone11_spawnplekken.py` en test `spawners`.
+- **Af:** 126-z11 = 7d711c04d gemerged. Paleisplekken in het archief (spawners-check groen); stadsplekken op land3's straten (nooit daken of het
+  Keizerbeeld); Stempelkolos-arena r 18 (past onder het ijzeren kruis y 127); Bazenboek-rij `zone11_keizer` (finale); de vier `_na`-figuren dragen de rol
+  van hun persoon, `Z11Figuur.npcId()` stript `_na`, set-tag `zone11_set:<ring>:voor|na` meteen bij het neerzetten (`Z11Figuren.SET_TAG`).
+- **Laatste test:** `-Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,BazenboekGameTests,Z11VerhaalGameTests` = 27/28 (log
+  `guhs_vw_tools/z11wezens/test9.log`). De rode: `Z11VerhaalGameTests.boekenreizen` mist de hint-teksten `vadsrijk.voltooiing.hint.rijdier.<ploegos|
+  pompdraisine|formulierenvlieger>` (rijden/verhaal, niet van wezens).
+- **Volgende:** niets van wezens open; bij nieuwe vloeren `zone11_spawnplekken.py` opnieuw.
 - **Verzoeken:** onderaan.
 
 # Zone 11 Het Keizerrijk, slice wezens (+ veldbazen, Mika's, magere beestjes, holle guhs, huisdieren, sets, Geefmandje)

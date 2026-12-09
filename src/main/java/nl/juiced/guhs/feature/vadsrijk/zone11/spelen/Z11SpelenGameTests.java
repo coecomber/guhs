@@ -258,13 +258,13 @@ public class Z11SpelenGameTests {
         BlockPos blok = h.absolutePos(new BlockPos(4, 2, 1));
         h.getLevel().setBlockAndUpdate(blok, Z11SpelenRegistry.BLOKKEN.get(Z11SpelBlok.Soort.PANEEL).get().defaultBlockState()
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
-        for (String s : Z11SpelPlek.STATIONS) {
-            Z11SpelPlek.test("zone11_pomp_" + s, Vec3.atCenterOf(blok).add(s.equals("zuid") ? 0 : 900, 0, s.equals("noord") ? 900 : 0));
+        for (String s : Z11SpelPlek.STATIONS) {   // (test spots win over the real anchors of land2)
+            Z11SpelPlek.test("zone11_leidingpaneel_" + s, Vec3.atBottomCenterOf(blok).add(s.equals("zuid") ? 0 : 900, 0, s.equals("noord") ? 900 : 0));
         }
         Z11SpelBlok b = (Z11SpelBlok) h.getLevel().getBlockState(blok).getBlock();
         b.klik(p, blok);
         Potje w0 = Z8SpelKern.potje(p);
-        h.assertTrue(w0 instanceof Leidingpuzzel && Z11Spelen.PANEEL.get("zuid").equals(blok), "the panel block starts it at its station");
+        h.assertTrue(w0 instanceof Leidingpuzzel && blok.equals(Z11Spelen.PANEEL.get("zuid")), "the panel block starts it at its station: " + Z11Spelen.PANEEL);
         Z8SpelKern.stop(p, Stopreden.ZELF);
         Leidingpuzzel w = (Leidingpuzzel) Z11Spelen.begin(Leidingpuzzel.soort("zuid"), h.getLevel(), List.of(p, q), false);
         h.assertTrue(w != null && w.net().n == 7, "together: 7 x 7");

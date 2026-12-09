@@ -347,7 +347,8 @@ public class Z11WezensGameTests {
             eis(fout, "cast " + rol, t.has("entity.guhs.vr_zone11_npc_" + rol)
                     && Z11WezensGameTests.class.getResource("/assets/guhs/geckolib/models/entity/vr_zone11_npc_" + rol + ".geo.json") != null);
         }
-        Z11Figuren.ROL.forEach((npc, rol) -> eis(fout, "cast npc " + npc, Z11Ids.NPCS.contains(npc) && Npcs.type(npc) == Z11Figuren.type(rol)));
+        Z11Figuren.ROL.forEach((npc, rol) -> eis(fout, "cast npc " + npc, Z11Ids.NPCS.contains(npc.endsWith("_na") ? npc.substring(0, npc.length() - 3) : npc)
+                && Npcs.type(npc) == Z11Figuren.type(rol)));
         Z11Figuren.ZONE10.keySet().forEach(npc -> eis(fout, "zone-10 face " + npc, Z11Ids.NPCS.contains(npc)));
         for (String f : Z11Ids.MAGER) {
             eis(fout, "non-enemy " + f, Z11WezensRegistry.FIGUUR_TYPES.containsKey(f) && t.has("entity.guhs.vr_zone11_figuur_" + f)

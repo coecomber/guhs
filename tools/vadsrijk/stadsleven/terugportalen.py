@@ -56,6 +56,9 @@ STEDEN = {
     "luchthaven": (5, "z5_luchthaven", "terugportaal_luchthaven", (2630, 217, -420)),
     "z9_boekenlegger": (9, "z9_boekenlegger", "terugportaal_boekenlegger", (5976, 69, -980)),     # zone 9 (zone9/maak9 stamps it too)
     "zone10_onderdak": (10, "zone10_onderdak", "terugportaal_onderdak", (5227, 76, -2352)),     # z10-land: Onderdak (hall 1 floor y 76)
+    # z11-afwerking: zone 10's other two safe towns (VadsrijkPatchGameTests.elkeVeiligeZoneHeeftEenPortaal): De Duistere Steiger (hall 2), Dieptal (hall 3)
+    "zone10_steiger": (10, "zone10_steiger", "terugportaal_steiger", (5263, 60, -2541)),
+    "zone10_dorp_dieptal": (10, "zone10_dorp_dieptal", "terugportaal_dieptal", (5205, 82, -2950)),
     # z11-land: the camps of Het Keizerrijk (De Kleurkelder's portal comes with its cellar: land3)
     "zone11_kaarskelder": (11, "zone11_kaarskelder", "zone11_terugportaal_kaarskelder", (5752, 89, -2712)),
     "zone11_lekke_buis": (11, "zone11_lekke_buis", "zone11_terugportaal_lekke_buis", (5880, 100, -3570)),
@@ -68,6 +71,7 @@ STEDEN = {
     "zone11_holle_hoeve": (11, "zone11_holle_hoeve", "zone11_terugportaal_holle_hoeve", (5805, 94, -3300)),
     "zone11_kruimelkuil": (11, "zone11_kruimelkuil", "zone11_terugportaal_kruimelkuil", (6240, 85, -2620)),
     "zone11_wachtrijplein": (11, "zone11_wachtrijplein", "zone11_terugportaal_wachtrijplein", (6390, 113, -3265)),
+    "zone11_kleurkelder": (11, "zone11_kleurkelder", "zone11_terugportaal_kleurkelder", (6650, 106, -3421)),   # z11-land3 VERZOEK: De Kleurkelder (cellar, spot from land3.py)
     "rozenkloof": (6, "z6_rozenkloof", "terugportaal_rozenkloof", (3392, 69, -714)),
     "saffraanpoort": (6, "z6_saffraanpoort", "terugportaal_saffraanpoort", (3756, 71, -863)),
     "vadswatt": (7, "z7_vadswatt", "terugportaal_vadswatt", (3840, 64, -1868)),     # 1.11: the Centrale plein (zone7/bouw7 stamps it too)
@@ -83,6 +87,7 @@ GEBIED = {
     "zwamzoet": (-160, -160, 160, 160), "knuffelkamp": (-512, 900, -256, 1150), "z2_kandijkom": (620, -1140, 788, -974), "z2_kandijkom_dok": (664, -973, 744, -856),
     "z9_boekenlegger": (5968, -1010, 6020, -958),
     "zone10_onderdak": (5200, -2400, 5290, -2330),   # z10-land: the flat middle of Onderdak (side terraces start ~28 off the axis)
+    "zone10_steiger": (5243, -2564, 5283, -2530), "zone10_dorp_dieptal": (5180, -2976, 5230, -2924),   # z11-afwerking: squares inside the round areas (hal2/hal3.json)
     "zone11_kaarskelder": (5738, -2726, 5766, -2698), "zone11_lekke_buis": (5860, -3590, 5900, -3550),   # z11-land (land.json areas)
     "zone11_laatste_tree": (6217, -3783, 6253, -3747),
     "zone11_zuchtdorp": (5883, -3062, 5987, -2958),
@@ -92,11 +97,18 @@ GEBIED = {
     "zone11_holle_hoeve": (5761, -3344, 5849, -3256),
     "zone11_kruimelkuil": (6196, -2664, 6284, -2576),
     "zone11_wachtrijplein": (6358, -3297, 6422, -3233),
+    "zone11_kleurkelder": (6630, -3440, 6670, -3400),   # z11-land3 VERZOEK
     "z3_honingtak": (1244, -736, 1564, -416), "z4_lampionhaven": (1780, -531, 1912, -409), "z5_hoogvads": (2526, -625, 2907, -415), "z5_luchthaven": (2578, -467, 2682, -345),
     "z6_rozenkloof": (3236, -800, 3500, -652), "z6_saffraanpoort": (3634, -950, 3890, -742),
     "z7_vadswatt": (3604, -2182, 4096, -1680), "z8_driesprong": (5135, -285, 5250, -205),
     "z8_hertenburcht": (4650, -690, 4830, -510), "z8_zwanenburcht": (5470, -765, 5655, -560), "z8_berenburcht": (4745, -172, 4955, 62),
     "z8_dassenburcht": (5555, -345, 5735, -195), "z8_toernooiveld": (4996, -498, 5370, -286),
+}
+# z11-afwerking: hand-picked spots where the search finds none (zone 10's halls: a narrow ledge with a lorry line, a jetty plaza; picked with
+# the same rules but the ring checked by eye, see NOTITIES_Z11_AFWERKING.md): (frame x, stand y, frame z, axis)
+VAST = {
+    "zone10_steiger": (5248, 60, -2545, "x"),        # the west end of the paved jetty plaza, clear of the three jetties and Duister
+    "zone10_dorp_dieptal": (5194, 82, -2968, "z"),   # on the ledge west of the lorry line, by the campfire (the drop side stays open)
 }
 STRAAT = ("klinker", "path", "gravel", "rail", "trap", "stairs", "slab")
 HARTJES = "guhs:tegel_hartjes"
@@ -155,6 +167,11 @@ class Blok:
         return "minecraft:air"
 
 
+def _leeg(n):
+    """Air for the search: what the stamp may clear, and (z11-afwerking) the invisible light blocks of zone 10's halls."""
+    return SP.wisbaar(n) or n == "minecraft:light"
+
+
 def zoek(B, stad, verboden, bezet):
     zone, gid, poi, (mx, my, mz) = STEDEN[stad]
     gx0, gz0, gx1, gz1 = GEBIED[gid]
@@ -177,7 +194,7 @@ def zoek(B, stad, verboden, bezet):
             for (x, _, z) in cel:
                 f = None
                 for yy in range(my + 3, my - 5, -1):
-                    if not SP.wisbaar(SP.kaal(B.naam(x, yy, z))):
+                    if not _leeg(SP.kaal(B.naam(x, yy, z))):
                         f = yy
                         break
                 if f is None or (y is not None and f != y):
@@ -191,13 +208,13 @@ def zoek(B, stad, verboden, bezet):
             if not ok or abs(y + 1 - my) > 3:
                 continue
             # clear above, a walkable ring around it (room to walk round, nothing blocked)
-            if any(not SP.wisbaar(SP.kaal(B.naam(x, yy, z))) for (x, _, z) in cel for yy in range(y + 1, y + 1 + VRIJ)):
+            if any(not _leeg(SP.kaal(B.naam(x, yy, z))) for (x, _, z) in cel for yy in range(y + 1, y + 1 + VRIJ)):
                 continue
             ring = [wereld(cx, 0, cz, as_, u, 0, w) for u in range(-5, 6) for w in (-3, 3)] + \
                    [wereld(cx, 0, cz, as_, u, 0, w) for u in (-5, 5) for w in range(-2, 3)]
-            if any(not SP.wisbaar(SP.kaal(B.naam(x, yy, z))) for (x, _, z) in ring for yy in (y + 1, y + 2)):
+            if any(not _leeg(SP.kaal(B.naam(x, yy, z))) for (x, _, z) in ring for yy in (y + 1, y + 2)):
                 continue
-            if any(SP.wisbaar(SP.kaal(B.naam(x, y, z))) for (x, _, z) in ring):
+            if any(_leeg(SP.kaal(B.naam(x, y, z))) for (x, _, z) in ring):
                 continue
             # 2 blocks away from every published stand spot, the playground and the other portals
             vx0, vx1 = min(c[0] for c in cel) - 2, max(c[0] for c in cel) + 2
@@ -304,6 +321,23 @@ def stempel(TG, plek, gewijzigd):
         d[wx % T, wy, wz % T] = TG.id(s)
 
 
+def anker_cellen():
+    """z11-afwerking: the anchors of zone 10 and 11 (data/guhs/vadsrijk/zone1x/plekken/*.json "plekken": npc spots, doors, quest things; contract.json
+    first, a later file wins per id like Z10/Z11WereldPlekken) are no POI_*.md lines; keep the portal off them too (verbind.poi_cellen's dilation)."""
+    import glob
+    punten = set()
+    for z in ("zone10", "zone11"):
+        bestanden = sorted(glob.glob(os.path.join(RES, z, "plekken", "*.json")), key=lambda p: os.path.basename(p) != "contract.json")
+        plek = {}
+        for p in bestanden:
+            with open(p, encoding="utf-8") as f:
+                for k, v in (json.load(f).get("plekken") or {}).items():
+                    if isinstance(v, list) and len(v) == 3 and all(isinstance(c, int) for c in v):
+                        plek[k] = tuple(v)
+        punten |= set(plek.values())
+    return {(x + dx, y + dy, z + dz) for (x, y, z) in punten for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stad", default=None)
@@ -312,7 +346,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     TG = VB._Tegels(a.map)
     plekken = lees_data()
-    verboden = VB.poi_cellen()
+    verboden = set(VB.poi_cellen()) | anker_cellen()
     bezet = []
     for (x, y, z) in SP.lees_data().values():
         bezet.append((x - 1, z - 1, x + SP.W, z + SP.D))
@@ -325,6 +359,8 @@ def main(argv=None):
         if not B.heeft:
             print(f"terugportaal {stad}: geen tegels, overgeslagen")
             continue
+        if stad not in plekken and stad in VAST:
+            plekken[stad] = VAST[stad]
         if stad not in plekken:
             b = zoek(B, stad, verboden, bezet)
             if b is None:                   # a square without a clear cross of streets (a tree town, a round plaza)

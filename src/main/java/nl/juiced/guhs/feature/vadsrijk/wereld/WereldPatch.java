@@ -63,9 +63,11 @@ public final class WereldPatch {
             "portaal_z8_berenburcht", "portaal_z8_dassenburcht", "portaal_z8_toernooiveld",   // z8-wereld VERZOEK
             "portaal_z9_boekenlegger",   // z9-wereld
             "portaal_zone10_onderdak",   // z10-land
+            "portaal_zone10_steiger", "portaal_zone10_dorp_dieptal",   // z11-afwerking: zone 10's other two safe towns (hall 2 De Duistere Steiger, hall 3 Dieptal)
             "portaal_zone11_kaarskelder", "portaal_zone11_lekke_buis", "portaal_zone11_laatste_tree",
             "portaal_zone11_zuchtdorp", "portaal_zone11_grauwbroek", "portaal_zone11_stilleveen", "portaal_zone11_mageroord",
-            "portaal_zone11_holle_hoeve", "portaal_zone11_kruimelkuil", "portaal_zone11_wachtrijplein");   // z11-land (De Kleurkelder's: land3, with its cellar)
+            "portaal_zone11_holle_hoeve", "portaal_zone11_kruimelkuil", "portaal_zone11_wachtrijplein",
+            "portaal_zone11_kleurkelder");   // z11-land3 VERZOEK (De Kleurkelder, with its cellar)   // z11-land (De Kleurkelder's: land3, with its cellar)
     /** 1.10.4: the STAMP patches ({@link WereldStempel}: a region of the map tiles, cell by cell, over several ticks). */
     public static final List<String> AMBACHT = List.of("ambachtseiland", "kamp_pad");
     /** 1.11 stapjes: half steps on the built walking routes, per zone (tools/vadsrijk/stapjes.py --patch, group "stapjes"). */

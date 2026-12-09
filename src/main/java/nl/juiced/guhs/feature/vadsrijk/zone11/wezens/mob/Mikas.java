@@ -335,6 +335,7 @@ public final class Mikas {
             gaven++;
             verbaasdT = 120;
             laden = -1;
+            nl.juiced.guhs.feature.vadsrijk.npc.NpcApi.meld(p, "zone11", "volle_haak");   // z11-afwerking VERZOEK (wezens): hq15 doel 1 "a gift in eight hooks" had no sender
             getNavigation().stop();
             if (level() instanceof ServerLevel sl) {
                 sl.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 3, 0.4, 0.3, 0.4, 0);

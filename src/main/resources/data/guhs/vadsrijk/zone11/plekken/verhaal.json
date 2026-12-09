@@ -250,24 +250,6 @@
         0,
         3
       ],
-      "zone11_drukduim": [
-        "zone11_poort4",
-        3,
-        0,
-        2
-      ],
-      "zone11_fluister": [
-        "zone11_poortkamer",
-        2,
-        0,
-        2
-      ],
-      "zone11_hendel": [
-        "zone11_poortkamer",
-        4,
-        0,
-        -2
-      ],
       "zone11_ringeling": [
         "zone11_kampvuur_schaalrand",
         2,

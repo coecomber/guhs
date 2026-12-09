@@ -126,7 +126,7 @@ public final class AltijdBonus {
         stat("salamandertje", Stat.HEALKRACHT, 3);
         // zone 11 Het Keizerrijk (z11-wezens; texts in vadsrijk_zone11_wezens.py): the lamb keeps you fresh, the pump mouse makes you quick, the
         // stamp paw stands in front of you, the colour spot colours your spells, the pink moon lights the night
-        stat("bloeilammetje", Stat.VADS, 55);
+        stat("bloeilammetje", Stat.VADS, 50);   // (pet bonuses stay small: at most 50, VadsrijkBeestjesGameTests.altijdBonus)
         stat("pompmuisje", Stat.LOOPSNELHEID, 3);
         stat("stempelpootje", Stat.VERDEDIGING, 6);
         stat("kleurvlekje", Stat.ELEMENTSCHADE, 2);

@@ -10,7 +10,7 @@
 - **Bezig:** niets.
 - **Volgende:** wat de gebruiker in de testclient ziet (onderaan); verzoeken opvolgen als de integrator ze toewijst.
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
-  -Pgt=Z11Land4GameTests,Z11LandGameTests,Z11ContractGameTests`, log `guhs_vw_tools/z11land4/t1.log`: **13/13 groen** (BUILD SUCCESSFUL).
+  -Pgt=Z11Land4GameTests,Z11LandGameTests,Z11ContractGameTests`, log `guhs_vw_tools/z11land4/t2.log` (na merge 126-z11 = 40faeac80): **13/13 groen**. Testchunks staan op 31000 (land1..3 en hun tests plaatsen op 27000: in de gezamenlijke run overschreven ze elkaar, zo kwam `zone11_eerste_kom` rood in run1).
 - **Verzoeken:** hoofdstuk 6.
 
 ## 1. Bouwen (een proces tegelijk)

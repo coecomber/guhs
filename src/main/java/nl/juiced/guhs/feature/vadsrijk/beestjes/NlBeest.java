@@ -44,14 +44,27 @@ public class NlBeest extends Entity implements GeoEntity {
         setNoGravity(true);
     }
 
+    /**
+     * z11-leven: the entity tag the next animals of NlBeestjes get BEFORE they join the level (the npc-set tag {@code zone11_set:<ring>:na}:
+     * the tracker asks the set rule the moment the entity is added). Null = none. Server thread only.
+     */
+    @javax.annotation.Nullable
+    static String volgendeTag;
+
     /** Server: one animal here. Null when the level refuses it. */
     static NlBeest maak(ServerLevel sl, Vec3 waar, float yaw, String model, String textuur, String animBestand, String anim, float schaal) {
-        return maak(BeestjesRegistry.BEEST.get(), sl, waar, yaw, model, textuur, animBestand, anim, schaal);
+        return maak(BeestjesRegistry.BEEST.get(), sl, waar, yaw, model, textuur, animBestand, anim, schaal, volgendeTag);
     }
 
     /** z10-leven: the same with another prop type (BeestjesRegistry.FIGUUR: the atmosphere figures of De Holle Berg). */
     public static NlBeest maak(EntityType<NlBeest> type, ServerLevel sl, Vec3 waar, float yaw, String model, String textuur, String animBestand, String anim,
             float schaal) {
+        return maak(type, sl, waar, yaw, model, textuur, animBestand, anim, schaal, null);
+    }
+
+    /** z11-leven: the same with an entity tag set before it joins (the zone-11 npc sets: {@code zone11_set:<ring>:voor|na}). */
+    public static NlBeest maak(EntityType<NlBeest> type, ServerLevel sl, Vec3 waar, float yaw, String model, String textuur, String animBestand, String anim,
+            float schaal, @javax.annotation.Nullable String tag) {
         NlBeest b = type.create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if (b == null) {
             return null;
@@ -62,6 +75,9 @@ public class NlBeest extends Entity implements GeoEntity {
         b.entityData.set(ANIM, anim);
         b.entityData.set(SCHAAL, schaal);
         b.snapTo(waar.x, waar.y, waar.z, yaw, 0);
+        if (tag != null) {
+            b.addTag(tag);
+        }
         return sl.addFreshEntity(b) ? b : null;
     }
 
