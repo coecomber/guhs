@@ -10,6 +10,8 @@ terugportaal hoogvads 2713 219 -518 z terugportaal_hoogvads 2715 219 -518 5
 terugportaal luchthaven 2620 217 -455 x terugportaal_luchthaven 2620 217 -453 5
 terugportaal z9_boekenlegger 5976 69 -980 z terugportaal_boekenlegger 5978 69 -980 9
 terugportaal zone10_onderdak 5217 76 -2362 x terugportaal_onderdak 5217 76 -2360 10
+terugportaal zone10_steiger 5248 60 -2545 x terugportaal_steiger 5248 60 -2543 10
+terugportaal zone10_dorp_dieptal 5194 82 -2968 z terugportaal_dieptal 5196 82 -2968 10
 terugportaal zone11_kaarskelder 5762 89 -2722 x zone11_terugportaal_kaarskelder 5762 89 -2720 11
 terugportaal zone11_lekke_buis 5870 100 -3580 x zone11_terugportaal_lekke_buis 5870 100 -3578 11
 terugportaal zone11_laatste_tree 6229 142 -3765 z zone11_terugportaal_laatste_tree 6231 142 -3765 11
