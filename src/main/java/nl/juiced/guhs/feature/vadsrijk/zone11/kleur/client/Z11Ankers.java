@@ -48,6 +48,10 @@ import nl.juiced.guhs.feature.vadsrijk.zone11.kleur.Z11Kleur;
  * {@code zone11_bord} (BURCHT / WEL / GENOEG). The sign is found by its text near the anchor, so the plank follows the sign's facing.</li>
  * <li>The offering bowls of De Hongertrappen ({@code vr_zone11_offerschaal} at {@code zone11_offerschaal_<n>}): a little gift lies in a bowl
  * once its switch {@code zone11_offerschaal_<n>} is on; after ring IV is freed every bowl overflows with flowers (VERHAAL11 5.2).</li>
+ * <li>The Keizer's statue on the Plein van de Wachtrij ({@code zone11_beeld_keizer}, VERHAAL11 9.5): a scarf after ring III, after the
+ * finale two scarves and a chalk crown.</li>
+ * <li>Knus's fourth sock of ring III on Halloumi's great horn ({@code zone11_grote_toeter}); the socks of rings I, II, IV hang on decor
+ * (the ring setting of gate 1, one jaknikker by the main tap, the thumb seal) and the one on the Oog in WereldLucht.</li>
  * </ul>
  * Per frame and only within 48 blocks; the spots are looked up once.
  */
@@ -94,6 +98,21 @@ final class Z11Ankers {
                 }
             }
         }
+        // the Keizer's statue on the Plein van de Wachtrij (VERHAAL11 9.5): a scarf once ring III is freed (grauw_weg_3), after the finale
+        // two scarves and a crown drawn on in chalk, smaller (then smaller still, then just right)
+        boolean sjaal = Z11Kleur.Client.vrij(3), finale = Z11Kleur.Client.keizer();
+        BlockPos beeld = Z11WereldPlekken.plek("zone11_beeld_keizer");
+        if ((sjaal || finale) && beeld != null && Vec3.atCenterOf(beeld).closerThan(cam, ZICHT + 16)) {
+            beeld(pose, buffers, cam, l, beeld.offset(0, 0, -8), sjaal, finale);
+        }
+        // Knus's fourth sock of ring III: on Halloumi's great horn on De Omroeptoren (rings I, II, IV: Z11DecorRenderer)
+        BlockPos toeter = Z11WereldPlekken.plek("zone11_grote_toeter");
+        if (toeter == null) {
+            toeter = Z11WereldPlekken.plek("zone11_omroeptop");
+        }
+        if (toeter != null && Vec3.atCenterOf(toeter).closerThan(cam, ZICHT)) {
+            sok(pose, buffers, cam, l, toeter);
+        }
         // the offering bowls
         boolean vol = Z11Kleur.Client.vrij(4);
         for (int n = 1; n <= 10; n++) {
@@ -111,6 +130,59 @@ final class Z11Ankers {
                 schaal(pose, buffers, cam, l, schaal, gift, vol, n);
             }
         }
+    }
+
+    /** The scarves and the chalk crown on the statue (the land3 build: head a ball r 3.6 at y+23, the neck at y+20, facing south). */
+    private static void beeld(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, ClientLevel l, BlockPos voet, boolean sjaal, boolean finale) {
+        int licht = LevelRenderer.getLightCoords(l, voet.above(20).south(5));
+        RenderType rt = RenderTypes.cutoutMovingBlock();
+        VertexConsumer vc = buffers.getBuffer(rt);
+        float cx = (float) (voet.getX() + 0.5 - cam.x), y = (float) (voet.getY() - cam.y), cz = (float) (voet.getZ() + 0.5 - cam.z);
+        if (sjaal) {
+            ring(pose, vc, Blocks.RED_WOOL.defaultBlockState(), cx, y + 19.8f, cz, 2.5f, 0.9f, licht);
+            blok(pose, vc, Blocks.RED_WOOL.defaultBlockState(), cx + 1.0f, y + 16.4f, cz + 3.3f, cx + 1.9f, y + 19.8f, cz + 3.9f, licht);
+            blok(pose, vc, Blocks.WHITE_WOOL.defaultBlockState(), cx + 1.0f, y + 16.2f, cz + 3.3f, cx + 1.9f, y + 16.6f, cz + 3.9f, licht);
+        }
+        if (finale) {
+            ring(pose, vc, Blocks.PINK_WOOL.defaultBlockState(), cx, y + 19.0f, cz, 2.9f, 0.8f, licht);
+            blok(pose, vc, Blocks.PINK_WOOL.defaultBlockState(), cx - 2.1f, y + 15.6f, cz + 3.4f, cx - 1.3f, y + 18.8f, cz + 4.1f, licht);
+            // the chalk crown on the forehead: just right (three points on a band)
+            BlockState krijt = Blocks.WHITE_CONCRETE.defaultBlockState();
+            float zf = cz + 3.52f, b = y + 24.9f;
+            blok(pose, vc, krijt, cx - 1.2f, b, zf, cx + 1.2f, b + 0.12f, zf + 0.05f, licht);
+            for (float px : new float[] {-1.1f, 0f, 1.1f}) {
+                blok(pose, vc, krijt, cx + px - 0.06f, b + 0.12f, zf, cx + px + 0.06f, b + 0.62f, zf + 0.05f, licht);
+            }
+            blok(pose, vc, krijt, cx - 1.2f, b + 0.12f, zf, cx - 1.08f, b + 0.36f, zf + 0.05f, licht);
+            blok(pose, vc, krijt, cx + 1.08f, b + 0.12f, zf, cx + 1.2f, b + 0.36f, zf + 0.05f, licht);
+        }
+        buffers.endBatch(rt);
+    }
+
+    /** A ring of wool cubes round (x, z) at height y: a knitted scarf. */
+    private static void ring(PoseStack pose, VertexConsumer vc, BlockState st, float x, float y, float z, float r, float dik, int licht) {
+        int n = 22;
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n;
+            float px = x + (float) Math.cos(a) * r, pz = z + (float) Math.sin(a) * r;
+            blok(pose, vc, st, px - 0.55f, y - dik / 2, pz - 0.55f, px + 0.55f, y + dik / 2, pz + 0.55f, licht);
+        }
+    }
+
+    /** Knus's sock hanging at a spot (grey wool, red thread, heel and toe). */
+    private static void sok(PoseStack pose, MultiBufferSource.BufferSource buffers, Vec3 cam, ClientLevel l, BlockPos p) {
+        int licht = LevelRenderer.getLightCoords(l, p);
+        RenderType rt = RenderTypes.cutoutMovingBlock();
+        VertexConsumer vc = buffers.getBuffer(rt);
+        float x = (float) (p.getX() + 0.5 - cam.x), y = (float) (p.getY() + 0.9 - cam.y), z = (float) (p.getZ() + 0.5 - cam.z);
+        BlockState grijs = Blocks.LIGHT_GRAY_WOOL.defaultBlockState(), rood = Blocks.RED_WOOL.defaultBlockState();
+        blok(pose, vc, Blocks.WHITE_WOOL.defaultBlockState(), x - 0.17f, y - 0.14f, z - 0.12f, x + 0.17f, y, z + 0.12f, licht);
+        blok(pose, vc, grijs, x - 0.16f, y - 0.75f, z - 0.11f, x + 0.16f, y - 0.14f, z + 0.11f, licht);
+        blok(pose, vc, rood, x - 0.165f, y - 0.38f, z - 0.115f, x + 0.165f, y - 0.33f, z + 0.115f, licht);
+        blok(pose, vc, rood, x - 0.16f, y - 1.0f, z - 0.11f, x + 0.16f, y - 0.75f, z + 0.11f, licht);
+        blok(pose, vc, grijs, x - 0.16f, y - 1.0f, z + 0.11f, x + 0.16f, y - 0.75f, z + 0.42f, licht);
+        blok(pose, vc, rood, x - 0.16f, y - 1.0f, z + 0.42f, x + 0.16f, y - 0.78f, z + 0.54f, licht);
+        buffers.endBatch(rt);
     }
 
     /** The spot near an anchor: the NOOIT sign for the board, the bowl block for a bowl. Looked up once per anchor (while its chunks are there). */

@@ -368,6 +368,23 @@ def tex_plank_welgenoeg():
     return im
 
 
+def tex_lucht_sok():
+    """Knus's sock, as it hangs on the Oog after the finale: grey wool with a red thread, a red heel and toe."""
+    S = 32
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    grijs, rood, licht = (176, 172, 176, 255), (214, 64, 72, 255), (232, 230, 232, 255)
+    d.rectangle([11, 2, 20, 20], fill=grijs)                 # leg
+    d.rectangle([11, 2, 20, 5], fill=licht)                  # cuff
+    d.rounded_rectangle([11, 16, 29, 25], radius=4, fill=grijs)   # foot
+    d.rounded_rectangle([23, 16, 29, 25], radius=4, fill=rood)    # toe
+    d.rectangle([11, 20, 15, 25], fill=rood)                 # heel
+    d.line([(11, 10), (20, 10)], fill=rood)                  # the red thread
+    for y in range(6, 20, 2):
+        d.line([(12, y), (19, y)], fill=(162, 158, 162, 255))
+    return im
+
+
 def tex_gloed():
     S = 64
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
@@ -615,6 +632,7 @@ def textures():
         _png(tex_embleem(n), TD, f"embleem_{n}.png")
     _png(tex_gloed(), TD, "gloed.png")
     _png(tex_plank_welgenoeg(), TD, "plank_welgenoeg.png")
+    _png(tex_lucht_sok(), TD, "lucht_sok.png")
     _png(tex_vlak(), TD, "vlak.png")
     _png(tex_burcht(False), TD, "lucht_burcht_grauw.png")
     _png(tex_burcht(True), TD, "lucht_burcht_vrij.png")
