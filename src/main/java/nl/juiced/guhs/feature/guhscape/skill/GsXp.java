@@ -13,7 +13,7 @@ package nl.juiced.guhs.feature.guhscape.skill;
 public final class GsXp {
     public static final int MAX_LEVEL = 99;
     /** The "higher rates" multiplier on every XP gain (MECHANIEK 12.2: 5). */
-    public static final double RATE = 5.0;
+    public static final double RATE = 10.0;   // user 2026-12-09: x10
     /** Max XP per skill (whole XP); XP keeps counting after 99 up to this. */
     public static final long MAX_XP = 50_000_000L;
     public static final long MAX_TIENDEN = MAX_XP * 10;
