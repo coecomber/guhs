@@ -88,7 +88,7 @@ Z11_RINGGEBIED = {"zone11_land1", "zone11_land2", "zone11_stad", "zone11_trappen
                   "zone11_hongertrappen", "zone11_keizerrijk", "zone11_kammen"}
 # map points / book rows / finds of hq14+ (ids)
 Z11_PLEK_WEG = re.compile(r"zone11_(briefje_\d+|duimtoren|troonbalkon|kampvuur_schaalrand|schaalrand|schat_grijphaak|schat_troonkussen|"
-                          r"geheim_eerste_kom|geheim_kam_ademt|raid_\w+|finale_\w+|poortkamer|keizer\w*|katje|brief_(grijp|verlanglijstje)|"
+                          r"geheim_eerste_kom|geheim_kam_ademt|geheim_spinhol|spinhol|raid_\w+|finale_\w+|poortkamer|keizer\w*|katje|brief_(grijp|verlanglijstje)|"
                           r"offerschaal_\d+|laatste_trede|kazerne\w*|vingerwacht\w*|kooi_\d+|bord|welgenoeg\w*)$")
 # item / loot ids of hq14+: the raid, the finale, De Vingerwacht's loot, the letters and the pluiskoek
 Z11_ITEM_WEG = re.compile(r"^(?:vr_)?zone11_(raid_|finale_|baas_wijsvingerzwaard|baas_vingersteentje|npc_(grauwe_brief|stapeltje_briefjes|kleurpotloodje|"
@@ -198,6 +198,14 @@ def _schoon_quest(q, test):
     b["items"] = [x for x in b.get("items", []) if not test(x[0])]
 
 
+def _in_schaal(pos):
+    """126-z11-wiki: a spot inside the burcht ring the map hides (nevel.SCHAAL_VERBORGEN): the Schaalrand campfire, the balcony, ..."""
+    from . import nevel
+    if not (isinstance(pos, list) and len(pos) >= 2 and all(isinstance(c, (int, float)) for c in pos)):
+        return False
+    return ((pos[0] - nevel.SCHAAL_X) ** 2 + (pos[-1] - nevel.SCHAAL_Z) ** 2) ** 0.5 < nevel.SCHAAL_VERBORGEN
+
+
 def _z11_weg(data):
     """126-z11-wiki: takes everything of hq14+ out of the data (every --open-zones: it is never on the site). Returns the counts."""
     tel = {}
@@ -216,7 +224,7 @@ def _z11_weg(data):
     for z in data.get("zones", []):
         if isinstance(z.get("gebieden"), list):
             z["gebieden"] = [g for g in z["gebieden"] if g not in Z11_GEBIED_WEG]
-    houd("punten", lambda x: not Z11_PLEK_WEG.search(_id(x).split(":")[-1]) and x.get("gebied") not in Z11_GEBIED_WEG)
+    houd("punten", lambda x: not Z11_PLEK_WEG.search(_id(x).split(":")[-1]) and x.get("gebied") not in Z11_GEBIED_WEG and not _in_schaal(x.get("pos")))
     houd("items", lambda i: not Z11_ITEM_WEG.search(i["id"]))
     items = {i["id"] for i in data.get("items", [])}
     data["sets"] = [x for x in data.get("sets", []) if not any(Z11_ITEM_WEG.search(i) for i in x.get("stukken", []))]
@@ -234,17 +242,24 @@ def _z11_weg(data):
                 elif isinstance(v, list):
                     ru[k][r] = [a for a in v if not Z11_WEG.search(str(a)) and not any(w in str(a) for w in Z11_RIJDIER_WEG)]
     houd("gids", lambda g: g["id"] not in Z11_GIDS_WEG)
-    houd("geheimen_lijst", lambda g: not Z11_PLEK_WEG.search(_id(g)) and g.get("gebied") not in Z11_GEBIED_WEG)
+    houd("geheimen_lijst", lambda g: not Z11_PLEK_WEG.search(_id(g).split(":")[-1]) and g.get("gebied") not in Z11_GEBIED_WEG and not _in_schaal(g.get("pos")))
     data["geheimen"] = {k: v for k, v in data.get("geheimen", {}).items() if k not in Z11_GEBIED_WEG}
     for v in data.get("vindplekken") or []:
-        v["dingen"] = [x for x in v.get("dingen", []) if not Z11_PLEK_WEG.search(_id(x)) and x.get("gebied") not in Z11_GEBIED_WEG]
+        v["dingen"] = [x for x in v.get("dingen", []) if not Z11_PLEK_WEG.search(_id(x)) and x.get("gebied") not in Z11_GEBIED_WEG
+                       and not _in_schaal(x.get("pos"))]
         v["quests"] = [q for q in v.get("quests", []) if q not in weg_q]
     for z in data.get("boek", []):
         for c in z.get("categorieen", []):
             c["dingen"] = [e for e in c.get("dingen", []) if not (Z11_PLEK_WEG.search(_id(e)) or e.get("gebied") in Z11_GEBIED_WEG
+                                                                   or _id(e) in Z11_QUEST_WEG or _id(e) in Z11_GEBIED_WEG
+                                                                   or _in_schaal(e.get("pos")) and _id(e) not in Z11_RINGGEBIED
                                                                    or (z["zone"].startswith("zone11") or "zone11" in _id(e)) and
                                                                    (Z11_WEG.search(str(e.get("naam") or "")) or Z11_WEG.search(str(e.get("hint") or ""))))]
         z["categorieen"] = [c for c in z.get("categorieen", []) if c.get("dingen")]
+        for c in z.get("categorieen", []):   # (a ring's row points at the Schaal's middle: no map link)
+            for e in c["dingen"]:
+                if _in_schaal(e.get("pos")):
+                    e["pos"] = None
     for w in data.get("wezens", []):
         if _zone(w) == "zone11":
             w["gebieden"] = [g for g in w.get("gebieden", []) if g not in Z11_GEBIED_WEG]
@@ -372,6 +387,7 @@ def pas_toe(bron, data):
     vt = data.get("vertaal") or {}
     data["vertaal"] = {k: v for k, v in vt.items() if not re.search(r"z8raid|raid8|z8verhaal\.(na|onthuld)|z9verhaal\.(brief|scene)|zone10verhaal\.(scene|brief|tablet|na)|"
                                                                   r"zone11(raid|finale)|zone11verhaal\.(scene|brief|na)|zone11_(raid|finale|keizer|katje)|raid11", k)
+                       and not NOOIT_11.search(k) and not NOOIT_11.search(str(v))
                        and not (re.search(r"zone11", k) and (Z11_WEG.search(str(v)) or Z11_PLEK_WEG.search(k.rsplit(".", 1)[-1].split(":")[-1])))
                        and not (k.startswith("loot:") and k[5:] in weg_items)
                        and not verboden("zone11" if "zone11" in k else "zone10" if "zone10" in k else "zone8" if "z8" in k else "zone9" if "z9" in k else "", v)}

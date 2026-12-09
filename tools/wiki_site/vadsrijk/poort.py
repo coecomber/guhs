@@ -59,11 +59,14 @@ OOK_VANAF = {
     "Lege Schaal": (5, "126-z11-wiki: a zone-11 place; the zone-5 dream quest and the lore name the Empty Bowl"),
     "Vingers": (5, "126-z11-wiki: a zone-11 guide topic; the lore of zone 5 on calls the Keizer's five generals his Vingers"),
     "De Uitmond": (10, "126-z11-wiki: a zone-11 rest area on zone 10's side of the line, where zone 10's smugglers' quest ends"),
+    "Juffrouw Stoffer": (10, "126-z11-wiki: a zone-11 NPC; zone 10's quest texts name her (the archivist of the hidden hall, ??? on the site)"),
+    "Wachter Nogsteeds": (10, "126-z11-wiki: a zone-11 NPC; zone 10's quest texts name him (the guard of the hidden hall, ??? on the site)"),
     "Kampvuur aan de Saffraanweg": (7, "120-wiki: a no-man's-land campfire that is live since 1.11 (zone 7's book page); with 1.12 it lies by zone 8's gate arch"),
 }
 # 120-wiki: names of zone 8/9 things that are plain words (or hide in one: "De kus" in "De kust"): they never tag a text
 GEWOON = {"De kus", "Inschrijving", "Trekken", "Grauwe brief", "De legende", "Weken", "Zitplek", "Decor", "Zitje", "Speelding", "Landschap", "Toestel", "Baanding", "Mandje",
-          "De poort", "De aflossing"}   # (125-z10-wiki: zone 10's gate and a hidden quest title; plain words in older texts too)
+          "De poort", "De aflossing",
+          "Achteraan aansluiten"}   # (126-z11-wiki: a zone-11 quest title, a plain phrase in a zone-8 quest text)   # (125-z10-wiki: zone 10's gate and a hidden quest title; plain words in older texts too)
 GIDS_ZONE = {"rijdieren": 3}
 RIJDIER_ZONE = 3   # the first mount is chosen in the Pluimstal (zone 3)   # guide topics without a zN_ prefix that talk about a later zone (same as pages.GIDS_ZONE)
 
@@ -488,6 +491,7 @@ def _tegels_continent(src, dst, kaart, n, nv):
     from PIL import Image
     from . import nevel
     T = kaart.get("tegel", 256)
+    kx0, kx1, kz0, kz1 = min(nv.kx) - 64, max(nv.kx) + 64, min(nv.kz) - 64, max(nv.kz) + 64   # (126-z11-wiki: round the Keizerrijk)
     for zs in os.listdir(src):
         s = 2.0 ** int(zs)
         for xs in os.listdir(os.path.join(src, zs)):
@@ -504,15 +508,26 @@ def _tegels_continent(src, dst, kaart, n, nv):
                 X, Z = np.meshgrid(tx0 + g, tz0 + g)
                 kd = nv.kaartdiepte(X, Z, n)
                 fd = nevel.fade(kd)
-                if s < 1 and (kd <= -1999).any():   # (126-z11-wiki: a hard-closed part (the Keizerrijk while zone 11 is closed): one grid cell
-                    from scipy import ndimage          #  more round it, the downscaled tile blurs open land over that edge otherwise)
-                    fd = np.where(ndimage.maximum_filter(kd <= -1999, size=3), 0, fd)
+                hard = None
+                if n < nevel.KEIZER_VANAF and tx0 < kx1 and tx0 + T / s > kx0 and tz0 < kz1 and tz0 + T / s > kz0:
+                    # (126-z11-wiki: the Keizerrijk is a hard edge (DICHT) the coarse fade grid can step over: near it, every pixel is
+                    #  tested, and below zoom 0 three pixels round it go too (the downscaled tile blurs open land over that edge))
+                    from scipy import ndimage
+                    gp = (np.arange(T) + 0.5) / s
+                    Xp, Zp = np.meshgrid(tx0 + gp, tz0 + gp)
+                    hard = nv.kaartdiepte(Xp, Zp, n) <= -1999
+                    if hard.any():   # (three pixels round it: the release check samples every 4th pixel, and lower zooms blur)
+                        hard = ndimage.maximum_filter(hard, size=7)
+                    if hard.all():
+                        continue
                 if fd.max() <= 0:
                     continue
                 im = Image.open(os.path.join(src, zs, xs, f)).convert("RGBA")
                 a = np.array(im)
-                if fd.min() < 1:
+                if fd.min() < 1 or hard is not None and hard.any():
                     f4 = np.repeat(np.repeat(fd, 4, 0), 4, 1)[:T, :T]
+                    if hard is not None:
+                        f4 = np.where(hard, 0, f4)
                     a[..., 3] = (a[..., 3] * f4).astype(np.uint8)
                     a[a[..., 3] == 0] = 0
                 if a[..., 3].max() == 0:

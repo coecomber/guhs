@@ -211,7 +211,16 @@ def _z11_statics(root):
     for m in v.get("meld") or []:   # (a meld goal points at its places: the first one is where the tracker goes)
         pts = [POI.get(x) or NPC.get(x) for x in m.get("plekken") or []]
         MELD.setdefault((m["quest"], m["meld"]), [b for b in pts if b])
-    return dict(NPC=NPC, POI=POI, VONDST=VONDST, SCHAT=SCHAT, GEBIED_DOEL=DOEL, KAMPVUUR=VUUR, MELD=MELD)
+    VQ = {}
+    try:   # (the quest whose goal is the find: "verzamel guhs:vr_zone11_npc_<x>" or "teller:zone11_<x>")
+        qs = json.load(open(os.path.join(root, "src", "main", "resources", "data", "guhs", "vadsrijk", "npc", "quests_zone11.json"), encoding="utf-8"))["quests"]
+        for soort, x in (v.get("vondst") or {}).items():
+            for q in qs:
+                if any(str(d.get("doel")) == x.get("doel") for d in q.get("doelen", [])):
+                    VQ.setdefault(soort, q["id"])
+    except (OSError, ValueError, KeyError):
+        pass
+    return dict(NPC=NPC, POI=POI, VONDST=VONDST, SCHAT=SCHAT, GEBIED_DOEL=DOEL, KAMPVUUR=VUUR, MELD=MELD, VONDST_QUEST=VQ)
 
 
 def _z10_statics(root):
