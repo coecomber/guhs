@@ -51,6 +51,7 @@ public final class Z11FinaleHud {
         Z11FinalePayloads.ontvanger = t -> Minecraft.getInstance().execute(() -> ontvang(t));
         RijkHud.voegToe("zone11finale", 144, Z11FinaleHud::teken);
         NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Post e) -> over(e.getGuiGraphics(), Minecraft.getInstance().font));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> muziek());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             staat = null;
             scene = null;
@@ -67,6 +68,36 @@ public final class Z11FinaleHud {
         staat = soort.equals("hud") ? t : null;
         ontvangen = System.currentTimeMillis();
     }
+
+    @Nullable
+    private static String muziekNu;
+
+    /**
+     * The finale's own music (slice leven, {@code vr.zone11leven.finale.<stuk>}) as THE music through {@code GeluidSpeler.extra}: {@code gave}
+     * over the four scenes after the koek, {@code bloeiwegen}, {@code aftiteling}, {@code na} (na_de_aftiteling). Like zone 10's films: only calls
+     * extra when it wants something or wanted something last tick, so it never takes the slot from another user.
+     */
+    static void muziek() {
+        String wil = null;
+        CompoundTag s = scene;
+        if (s != null && sceneTik() <= s.getIntOr("duur", 0)) {
+            wil = switch (s.getStringOr("id", "")) {
+                case "hapje", "wie_wil_er_nog", "het_oog", "klein_katje" -> "gave";
+                case "bloeiwegen" -> "bloeiwegen";
+                case "aftiteling" -> "aftiteling";
+                case "na_de_aftiteling" -> "na";
+                default -> null;
+            };
+        }
+        String id = wil == null ? null : MUZIEK + wil;
+        if (id != null || muziekNu != null) {
+            nl.juiced.guhs.feature.vadsrijk.geluid.client.GeluidSpeler.extra(id, false);
+        }
+        muziekNu = id;
+    }
+
+    /** Slice leven's sound ids of the finale pieces (Z11LevenRegistry.finaleId). */
+    public static final String MUZIEK = "vr.zone11leven.finale.";
 
     static boolean actief() {
         return staat != null && System.currentTimeMillis() - ontvangen < 2500;

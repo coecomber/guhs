@@ -2,7 +2,7 @@
 
 ## HERVATTEN
 - **Af:** kopie per speler (bouwer in Java), De Grauwe Keizer-Mika in vier fasen, plat/steuntje/opties, herspelen, de gave + scenes hapje / wie_wil_er_nog / het_oog / klein_katje, vlaggen + meldingen, vahoegje_groot + vleugels (eigen scene met uitlegpaneel en veertjes), rit + bloeiwegen (wereldkaart-golf), aftiteling + na_de_aftiteling, katje op Knuffelkamp, kop in de wereld, Vahoegje-eindvorm A + B Avondroze, modellen, teksten, gametests.
-- **Bezig:** niets; 126-z11 (5699d87d2: verhaal, rijden, land4) is ingemerged, handdruk hq17/hq18 getest.
+- **Bezig:** niets; 126-z11 (93c19abf1: o.a. verhaal, rijden, land4, leven) is ingemerged; muziek van leven speelt (baas per fase, `vr.zone11leven.finale.gave|bloeiwegen|aftiteling|na` via `GeluidSpeler.extra` in `client/Z11FinaleHud.muziek`). Laatste test t6: Z11Finale + Z11Contract 15/15 groen.
 - **Volgende:** wat de gebruiker in de client ziet (zie "Niet gezien door een mens").
 - **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11FinaleGameTests,Z11VerhaalGameTests,Z11Contract` > `guhs_vw_tools/z11finale/t5.log`: alle 8 finale-tests + Z11Contract groen; 3 van de 6 Z11Verhaal-tests rood op dingen buiten de finale (r2_6 gever `zone11_lekje`, rijdier-hints ploegos/pompdraisine/formulierenvlieger, "NPC is a zone-11 guh" voor 22 npc's): integratie verhaal/rijden/wezens. (t4: 14/14 voor de merge.)
 - **Verzoeken:** zie onderaan.
@@ -50,7 +50,7 @@ Tools: `tools/features/z11finale/maak_bron.py` (eenmalig: modellen uit `renders-
 | verhaal | pluiskoek | uit de tas bij het geven | verhaal vroeg het | af: ik haal er een uit de tas (niet bij herspelen) |
 | verhaal | `Z11Gids` | bladzijde Herinneringen: knop `zone11_finale:opnieuw` en `zone11_finale:scene:<id>`; bladzijde Vleugels mag `Z11FinaleScenes.vleugelStand` niet aanroepen (andere slice), maar dezelfde rekensom (Voltooiing per zone 1..11) | herspelen (S9) | open |
 | wezens | `bazenboek/Bazenboek` | rij voor `vr_zone11_finale_keizer` (gebied `zone11_schaal`, soort finale) | Bazen-tab | open |
-| leven | `sounds.json`, `GeluidPlan` | `vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje` (SPELEN11 9) | finale-muziek | open |
+| leven | `sounds.json`, `GeluidPlan` | `vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje` (SPELEN11 9) | finale-muziek | af (gemerged, aangesloten) |
 | integrator (kleding) | `kleding/Cosmetica` | hoed Precies Passend Kroontje (bron: `Z11FinaleData.klaar`) | SPELEN11 6.7 | open |
 | rijden | `RijdierSoort.VAHOEGJE` | hitbox/zit passen bij het nieuwe model (3,3 hoog, zadel op 2,05; `VahoegjeGroei.ZIT_Y/ZIT_Z` via `Uiterlijk.eigenModel(VAHOEGJE, "")`) | het oude model was kleiner | open |
 
