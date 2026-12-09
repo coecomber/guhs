@@ -1,30 +1,19 @@
 # Zone 11, slice rijden: Ploegos, Pompdraisine (+ draisinenet), Formulierenvlieger (A + B), Vahoegje 0.37 + vleugelregel (2026-12-08)
 
-## HERVATTEN (gepauzeerd 2026-12-08 avond, PC-herstart)
-- **Branch** `126-z11-rijden`, WIP-commit (zie git log). `126-z11` 00e725df0 is al gemerged (merge 64f8d3813, lang via lang3.py).
-- **Af:** alle rijdieren, net, vleugelregel (zie hieronder); eerdere run `-Pgt=Z11Rijden,Z11Contract` 20/20 groen (test3.log, voor de merge).
-  Na de merge (in de WIP, NOG NIET GETEST): het net leest `land.json` + land1..4 "leidingen" samen (`Draisinenet.samen`; land3
-  `helling_kleurkelder`, land4 trap Laatste Tree; ankers `zone11_draisine_kleurkelder`/`_laatste_tree` zetten de gratis draisines daar);
-  punten boven De Grauwe Kammen vallen uit de baan; de wagen stopt waar geen rail ligt (geladen chunk); RijdierScherm tekent de vlieger
-  op 6,6 hoog (`z11-rijden VERZOEK`, integrator ok); test `net` controleert de nieuwe haltes en de Kammen.
-- **Bezig:** test5 (`-Pgt=Z11Rijden,Z11Contract`, log `guhs_vw_tools/z11rijden/test5.log`) was gestart en is gestopt voor de pauze.
-  test4 crashte op een static-init-volgorde (BRONNEN na het static-blok); dat is in de WIP opgelost, maar nog niet gedraaid.
-- **Volgende (run1 van de integrator, `guhs_vw_tools/z11int/run1.log`):**
-  1. eerst `126-z11` = 40faeac80 mergen (lang via `python ../guhs_vw_tools/lang3.py HEAD 126-z11`); daarin finale's nieuwe Vahoegje-model + kleur.
-  2. `Z10RijdierenGameTests.balans`: de toets "Mijnlorre op weg/rail about the Vahoegje" (`> vahoegje - 0.01`) ging uit van 0,36; Vahoegje
-     is nu 0,37. Plan: referentie in de test naar `vahoegje - 0.02` (de lorre blijft 0,354, net onder de Vahoegje; zone 10's bedoeling).
-  3. lang `vadsrijk.voltooiing.hint.rijdier.ploegos|pompdraisine|formulierenvlieger` (boekhints, zoals zone 10) in de TF-module
-     (bv. "Quest 'Een os die weer wil ploegen' bij Boer Voor (De Holle Hoeve)", "Quest 'Over de buizen' bij Monteur Spaak (Kamp Lekke
-     Buis), als de pompen stilstaan", "Quest 'Een vlieger van formulieren' bij Vliegermaker Knipsel (het dak van het Stempelpaleis)").
-     Faalt nu in `Z11VerhaalGameTests.boekenreizen` en `VadsrijkVoltooiingGameTests.huisdierenEnRijdieren`.
-  4. Vahoegje: hitbox (nu 1,9 x 1,9) en zitplek (`RijdierSoort.VAHOEGJE.zit` 1,40) nalopen tegen finale's nieuwe model (3,3 hoog, zadel
-     op 2,05): zit naar ~2,05 (of `Uiterlijk.eigenModel` als finale het als eigen model registreert), hoogte ~3,0.
-  5. Draaien: `-Pgt=Z11Rijden,Z10Rijdieren,VadsrijkVoltooiing,Z11Verhaal` (+ Z11Contract), hash melden aan de integrator.
-- **Laatste testcommando:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z11_rijden kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z11Contract`,
-  log `guhs_vw_tools/z11rijden/test<n>.log` (laatste groene: test3.log).
-- **Verzoeken:** zie onderaan (land3/land4-haltes zijn er nu; noordwest over De Grauwe Kammen blijft dicht).
-- Buisbegin tegen de echte tegels (scratch-script met `tegellezer`): geen rots boven de rails, maar pers_1 (eerste ~14 blok) en pers_2
-  (eerste ~22 blok) hebben geen rails/dek; noordwest loopt ~170 blok over De Grauwe Kammen boven y 124.
+## HERVATTEN
+- **Branch** `126-z11-rijden`; `126-z11` 7d711c04d gemerged (lang via `lang3.py HEAD 126-z11`). Alles af, niets bezig.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z11_rijden kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z10Rijdieren,VadsrijkVoltooiing,Z11Verhaal,Z11Contract`
+  = **41/41 groen**, log `guhs_vw_tools/z11rijden/test6.log`.
+- **Run1-fixes (integrator):** `Z10RijdierenGameTests.balans` referentie `vahoegje - 0.02` (Vahoegje 0,37, lorre blijft 0,354);
+  boekhints `vadsrijk.voltooiing.hint.rijdier.ploegos|pompdraisine|formulierenvlieger` (TF-module); Vahoegje zit 2,05 en hitbox 1,9 x 2,6
+  voor finale's nieuwe model (finale zet zelf `Uiterlijk.eigenModel` op 2,05 / -0,12; hitbox = zit + 0,5 zoals Pluimguh/Ploegos).
+- **Net:** leest `land.json` + land1..4 "leidingen" samen (`Draisinenet.samen`); land3 `helling_kleurkelder`, land4 trap Laatste Tree; de
+  ankers `zone11_draisine_kleurkelder` / `_laatste_tree` zetten die gratis draisines op hun eigen halte (test `net`).
+  Buisbegin tegen de echte tegels: geen rots boven de rails, wel geen rails/dek in de eerste ~14 (pers_1) en ~22 (pers_2) blok, en
+  noordwest ligt ~170 blok over De Grauwe Kammen boven y 124: die punten vallen uit de baan, en de wagen stopt (draaischijf) waar geen rail ligt.
+- **Nieuw:** Knipsels vlieger staat geparkeerd op `zone11_omroeptop` (klik = geleende vlieger), want rq_vlieger vraagt de sprong voordat de
+  vlieger van jou is en niemand riep `proefvlieger` aan. rq_draisine kan met de gratis draisine van Kamp Lekke Buis.
+- **Volgende:** testclient: `net lijst`, een rit over de gordel, de vlieger van de Omroeptoren, Vahoegje met/zonder vleugels.
 
 ## Rijdieren (SPELEN11 4, BESLOTEN S4)
 | | A (quest) | B (te verdienen, eigen model) | Beweging |

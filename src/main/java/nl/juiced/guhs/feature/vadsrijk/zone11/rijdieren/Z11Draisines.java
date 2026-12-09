@@ -51,6 +51,8 @@ public final class Z11Draisines {
     public static final String K = "vadsrijk.zone11rijden.draisine.";
     /** The entity tag of a parked verzetsdraisine (+ ":" + camp). */
     public static final String TAG = "zone11_verzetsdraisine";
+    /** The entity tag of Knipsel's kite parked on top of De Omroeptoren (rq_vlieger's jump before the kite is yours). */
+    public static final String TAG_VLIEGER = "zone11_proefvlieger";
     /** The quest that opens the net (VERHAAL11: rq_draisine "na hq08"). */
     public static final String OPEN_NA = Z11Ids.HOOFD.get(7);
     /** Get on within this many blocks (flat) of a halte, on your own Pompdraisine. */
@@ -342,10 +344,46 @@ public final class Z11Draisines {
             sl.addFreshEntity(r);
             GEPARKEERD.put(kamp, r.getUUID());
         }
+        parkeerVlieger(sl);
+    }
+
+    /** Knipsel's kite on top of De Omroeptoren (vindbaar: you click it, then you jump): like the free draisines, never saved. */
+    static void parkeerVlieger(ServerLevel sl) {
+        BlockPos top = Z11WereldPlekken.plek("zone11_omroeptop");
+        if (top == null) {
+            return;
+        }
+        Vec3 o = Vec3.atBottomCenterOf(top);
+        UUID id = GEPARKEERD.get(TAG_VLIEGER);
+        Entity e = id == null ? null : sl.getEntity(id);
+        if (e != null && e.isAlive()) {
+            if (sl.getNearestPlayer(o.x, o.y, o.z, 96, false) == null) {
+                e.discard();
+                GEPARKEERD.remove(TAG_VLIEGER);
+            }
+            return;
+        }
+        if (sl.getNearestPlayer(o.x, o.y, o.z, 48, false) == null || !sl.isLoaded(top)) {
+            return;
+        }
+        RijdierEntity r = EcoSpul.type(RijdierSoort.FORMULIERENVLIEGER).create(sl, EntitySpawnReason.MOB_SUMMONED);
+        if (r == null) {
+            return;
+        }
+        r.nietBewaren = true;
+        r.snapTo(o.x, o.y, o.z, 0, 0);
+        r.addTag(TAG_VLIEGER);
+        r.setNoAi(true);
+        sl.addFreshEntity(r);
+        GEPARKEERD.put(TAG_VLIEGER, r.getUUID());
     }
 
     /** RijdierEntity.KLIK: a right click on a parked verzetsdraisine. */
     static boolean klik(ServerPlayer p, RijdierEntity r) {
+        if (r.entityTags().contains(TAG_VLIEGER) && r.eigenaar() == null) {
+            Z11Rijdieren.leen(p, RijdierSoort.FORMULIERENVLIEGER, Z11Rijdieren.PROEFVLIEGER);   // (Knipsel's kite: lent, it flies off when you let go)
+            return true;
+        }
         if (!r.entityTags().contains(TAG) || r.eigenaar() != null) {
             return false;
         }

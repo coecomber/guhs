@@ -560,6 +560,15 @@ public class Z11RijdenGameTests {
                 opruimen.add(dw);
                 opruimen.add(p.getVehicle());
             }
+            // Knipsel's kite on De Omroeptoren: a click = the lent kite
+            p.stopRiding();
+            Z11Rijdieren.TEST_OVERAL = true;
+            RijdierEntity vlieger = EcoSpul.type(RijdierSoort.FORMULIERENVLIEGER).create(helper.getLevel(), EntitySpawnReason.COMMAND);
+            vlieger.addTag(Z11Draisines.TAG_VLIEGER);
+            opruimen.add(vlieger);
+            eis(fout, "Knipsel's kite: a click = lent", Z11Draisines.klik(p, vlieger) && p.getVehicle() instanceof RijdierEntity kv
+                    && kv.soort() == RijdierSoort.FORMULIERENVLIEGER && kv.geleend());
+            opruimen.add(p.getVehicle());
         } finally {
             p.stopRiding();
             for (var e : opruimen) {
