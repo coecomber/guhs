@@ -74,6 +74,8 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         long zaad;
         /** the garden's cells relative to the block: {dx, dz, 0 = bed / 1 = path} */
         int[][] bedden;
+        /** Knus's fourth sock hangs here (VERHAAL11 9.5: one per ring, at an odd spot) */
+        boolean sok;
     }
 
     /** Per garden anchor: its bed and path cells (scanned once: the bare earth / planks one below, air at its level). */
@@ -170,6 +172,7 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         s.zichtbaar = Z11DecorBlok.zichtbaar(s.soort, s.ring, bits);
         s.vrij = s.soort.muur() ? Z11Kleur.Client.poortOpen(s.soort.poort() > 0 ? s.soort.poort() : s.ring)
                 : Z11Kleur.Client.vrijOp(s.ring, p.getX() + 0.5, p.getZ() + 0.5);
+        s.sok = s.soort == Soort.VATTING_1 || s.soort == Soort.POORTDEUR_4 || s.soort == Soort.JAKNIKKER && Z11DecorClient.sokJaknikker() == be;
         if (s.soort == Soort.MOESTUIN) {
             s.vrij = nl.juiced.guhs.feature.vadsrijk.zone11.Z11Stand.Client.schakelaar(Z11DecorBlok.moestuin(s.ring));
             s.bedden = s.vrij && level != null ? bedden(level, p) : null;
@@ -370,6 +373,9 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         blok(pose, c, donker, -0.32f, 2.5f, 3.5f, 0.32f, 3.0f, 3.75f, l);
         // counterweight
         blok(pose, c, ijzer, -0.5f, 2.6f, -3.0f, 0.5f, 3.5f, -2.3f, l);
+        if (s.sok) {
+            sok(pose, c, 0.34f, 3.0f, 3.62f, 1.2f, l, s.tijd);
+        }
         if (!s.beweeg && s.vrij) {
             blok(pose, c, Blocks.POTTED_PINK_TULIP.defaultBlockState(), -0.4f, 4.1f, 2.75f, 0.4f, 4.9f, 3.55f, l);
             tros(pose, c, 0, 3.0f, -2.65f, 0.45f, l);
@@ -462,6 +468,9 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
             if (n == 4) {
                 // the stone thumb seal, half on each leaf
                 blok(pose, c, Blocks.SMOOTH_STONE.defaultBlockState(), kant < 0 ? -3 : 0, h * 0.4f, 0.5f, kant < 0 ? 0 : 3, h * 0.4f + 5, 0.9f, l);
+                if (s.sok && kant > 0) {
+                    sok(pose, c, 1.6f, h * 0.4f + 5.1f, 1.05f, 1.6f, l, s.tijd);   // over the stone thumb, like on Drukduim's
+                }
             }
             pose.popPose();
         }
@@ -500,6 +509,25 @@ public class Z11DecorRenderer implements BlockEntityRenderer<Z11DecorBlok.Anker,
         int gloed = (int) ((s.vrij ? 0xB0 : 0x40) * puls) << 24 | rk;
         float g = rr + 3;
         plaat(pose, c, GLOED, -g, 4 - g, g, 4 + g, 0.7f, gloed, LightCoordsUtil.FULL_BRIGHT, true);
+        if (s.sok) {
+            sok(pose, c, 0.9f, 4 - rr - 0.6f, 0.4f, 1.4f, l, s.tijd);
+        }
+    }
+
+    /** Knus's sock hanging from (x, y, z): grey wool with a red thread, a red heel and toe; it sways a little. */
+    static void sok(PoseStack pose, SubmitNodeCollector c, float x, float y, float z, float m, int l, float tijd) {
+        pose.pushPose();
+        pose.translate(x, y, z);
+        pose.mulPose(Axis.ZP.rotationDegrees(5 * Mth.sin(tijd * 0.05f)));
+        pose.scale(m, m, m);
+        BlockState grijs = Blocks.LIGHT_GRAY_WOOL.defaultBlockState(), rood = Blocks.RED_WOOL.defaultBlockState(), wit = Blocks.WHITE_WOOL.defaultBlockState();
+        blok(pose, c, wit, -0.14f, -0.12f, -0.1f, 0.14f, 0f, 0.1f, l);
+        blok(pose, c, grijs, -0.13f, -0.62f, -0.09f, 0.13f, -0.12f, 0.09f, l);
+        blok(pose, c, rood, -0.135f, -0.3f, -0.095f, 0.135f, -0.26f, 0.095f, l);
+        blok(pose, c, rood, -0.13f, -0.82f, -0.09f, 0.13f, -0.62f, 0.09f, l);
+        blok(pose, c, grijs, -0.13f, -0.82f, 0.09f, 0.13f, -0.62f, 0.34f, l);
+        blok(pose, c, rood, -0.13f, -0.82f, 0.34f, 0.13f, -0.64f, 0.44f, l);
+        pose.popPose();
     }
 
     /** The board on two posts: WELGENOEG (grey) / "Wie wil er nog?" with flowers. */

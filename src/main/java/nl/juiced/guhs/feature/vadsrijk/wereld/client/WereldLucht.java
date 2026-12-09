@@ -48,6 +48,8 @@ final class WereldLucht {
     private static final Identifier MAAN = Guhs.id("textures/vadsrijk/wereld/lucht_maan.png");
     /** (z11-kleur) Het Oog: grey, a vague pupil, no face (tools/features/vadsrijk_zone11_kleur.py); the pink MAAN only after keizer_verslagen. */
     private static final Identifier OOG = Guhs.id("textures/vadsrijk/wereld/lucht_oog.png");
+    /** (z11-kleur) Knus's sock (on the Oog after the finale) and zone 3's Grauwe Einder streak. */
+    private static final Identifier SOK = Guhs.id("textures/vadsrijk/zone11/lucht_sok.png"), EINDER = Guhs.id("textures/vadsrijk/wereld/z3_einder.png");
     private static final Identifier BURCHT_GRAUW = Guhs.id("textures/vadsrijk/zone11/lucht_burcht_grauw.png"),
             BURCHT_VRIJ = Guhs.id("textures/vadsrijk/zone11/lucht_burcht_vrij.png");
     /** (z11-kleur) The Oog's size now, its share of the zone-11 place (0..1), eased; the targets are worked out twice a second. */
@@ -119,6 +121,10 @@ final class WereldLucht {
             pose.mulPose(Axis.ZP.rotationDegrees(14f));
             SkyDraw.drawNow("Vadsrijk second moon", SkyDraw.CELESTIAL_TRANSLUCENT, vlak(oogMaat, oogMaat * Math.max(1f - knip, 0.06f)), SkyDraw.texture(maanTex),
                     SkyDraw.white(maanA * (1f - oog11)), m(mv, pose));
+            if (keizer) {   // (z11-kleur, VERHAAL11 9.5) after the finale one of Knus's socks hangs on it. How? Nobody knows.
+                SkyDraw.drawNow("Vadsrijk moon sock", SkyDraw.CELESTIAL_TRANSLUCENT, vlakBij(oogMaat * 0.34f, oogMaat * 0.62f, oogMaat * 0.55f), SkyDraw.texture(SOK),
+                        SkyDraw.white(maanA * (1f - oog11)), m(mv, pose));
+            }
             pose.popPose();
         }
         if (!oogShot && oog11 > 0.001f && mc.player != null) {
@@ -128,6 +134,21 @@ final class WereldLucht {
             float h = keizer ? 13f : 24f, s92 = oogMaat * 0.92f;
             SkyDraw.drawNow("Vadsrijk Oog", SkyDraw.CELESTIAL_TRANSLUCENT, bord(az, h, s92, s92 * Math.max(1f - knip, 0.06f)), SkyDraw.texture(maanTex),
                     SkyDraw.white(Math.max(maanA, 0.85f) * oog11), mv);
+            if (keizer) {
+                SkyDraw.drawNow("Vadsrijk Oog sock", SkyDraw.CELESTIAL_TRANSLUCENT, bord(az + s92 * 0.35f, h - s92 * 0.5f, s92 * 0.32f, s92 * 0.32f), SkyDraw.texture(SOK),
+                        SkyDraw.white(Math.max(maanA, 0.85f) * oog11), mv);
+            }
+            // (z11-kleur, VERHAAL11 9.5 / 12.1) De Grauwe Einder, the grey streak on the eastern horizon since zone 4: in the Keizerrijk too;
+            // from the throne balcony after the player's own finale it is gone, and far behind it bits of land fall upwards
+            float balkon = keizer ? balkon(mc) : 0f;
+            if (balkon < 0.999f) {
+                SkyDraw.drawNow("Vadsrijk Grauwe Einder", SkyDraw.CELESTIAL_TRANSLUCENT, horizon(90f, 58f, 2.2f), SkyDraw.texture(EINDER),
+                        new Vector4f(0.62f, 0.62f, 0.68f, 0.6f * oog11 * (1f - balkon)), mv);
+            }
+            if (balkon > 0.001f) {
+                SkyDraw.drawNow("Vadsrijk falling up", SkyDraw.COLOURED_STARS, omhoog(t, ARGB.colorFromFloat(0.75f * balkon * oog11, 0.42f, 0.4f, 0.46f)), null,
+                        SkyDraw.white(1f), mv);
+            }
         }
         // 3. guh constellations at night
         if (nacht > 0.02f) {
@@ -187,6 +208,49 @@ final class WereldLucht {
             SkyDraw.drawNow("Vadsrijk far mist", SkyDraw.COLOURED_STARS, vingers(richting(sc)[0], ARGB.colorFromFloat(a, 0.43f, 0.41f, 0.47f)), null,
                     SkyDraw.white(1f), mv);
         }
+    }
+
+    /** (z11-kleur) 1 on the throne balcony (zone11_troonbalkon), fading out to 0 at 90 blocks from it. */
+    private static float balkon(Minecraft mc) {
+        net.minecraft.core.BlockPos b = nl.juiced.guhs.feature.vadsrijk.zone11.wereld.Z11WereldPlekken.plek("zone11_troonbalkon");
+        if (b == null || mc.player == null) {
+            return 0f;
+        }
+        double d = Math.sqrt(mc.player.distanceToSqr(b.getX() + 0.5, b.getY(), b.getZ() + 0.5));
+        return (float) Mth.clamp((90 - d) / 40, 0, 1);
+    }
+
+    /** (z11-kleur) Far in the east, low: a few small dark bits of land drifting slowly UP (the hook to Gebroken Hemel), then gone. */
+    private static MeshData omhoog(float t, int c) {
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        for (int i = 0; i < 9; i++) {
+            float f = (t * 0.0006f + i * 0.137f) % 1f;
+            float az = 72f + i * 4.3f + 2f * Mth.sin(i * 1.7f), h = 1.5f + f * 16f, s = 0.25f + 0.2f * ((i * 7) % 3);
+            int k = ARGB.color((int) (ARGB.alpha(c) * Math.min(1f, (1f - f) * 3f)), ARGB.red(c), ARGB.green(c), ARGB.blue(c));
+            Vector3f mid = dir(az, h, 92f);
+            Vector3f rechts = new Vector3f(mid).cross(0, 1, 0).normalize(s * 1.4f);
+            Vector3f op = new Vector3f(rechts).cross(mid).normalize(s);
+            Vector3f[] q = {new Vector3f(mid).sub(rechts).sub(op), new Vector3f(mid).add(rechts).sub(op), new Vector3f(mid).add(rechts).add(op),
+                    new Vector3f(mid).sub(rechts).add(op)};
+            for (int[] o : new int[][]{{0, 1, 2, 3}, {3, 2, 1, 0}}) {
+                for (int j : o) {
+                    b.addVertex(q[j].x, q[j].y, q[j].z).setColor(k);
+                }
+            }
+        }
+        return b.buildOrThrow();
+    }
+
+    /** (z11-kleur) A small textured quad at y = 100, half size s, centred at (dx, dz) on the moon's plane. */
+    private static MeshData vlakBij(float s, float dx, float dz) {
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        float[][] p = {{dx - s, dz - s, 0, 0}, {dx + s, dz - s, 1, 0}, {dx + s, dz + s, 1, 1}, {dx - s, dz + s, 0, 1}};
+        for (int[] o : new int[][]{{0, 1, 2, 3}, {3, 2, 1, 0}}) {
+            for (int i : o) {
+                b.addVertex(p[i][0], 99.9f, p[i][1]).setUv(p[i][2], p[i][3]);
+            }
+        }
+        return b.buildOrThrow();
     }
 
     /** (z11-kleur) Eases the Oog's size and place towards the zone the viewer stands in (smooth over 200 blocks, never a jump). */
