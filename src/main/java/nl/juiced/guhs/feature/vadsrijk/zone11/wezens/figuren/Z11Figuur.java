@@ -46,6 +46,15 @@ public class Z11Figuur extends RijkGuh {
                 .withAttachments(EntityAttachments.builder().attach(EntityAttachment.NAME_TAG, 0f, Math.max(m.hoog(), m.top()), 0f));
     }
 
+    @Override
+    public void stelIn(nl.juiced.guhs.feature.vadsrijk.npc.NpcDef d) {
+        super.stelIn(d);
+        String tag = Z11Figuren.SET_TAG.get(d.id());
+        if (tag != null) {
+            addTag(tag);
+        }
+    }
+
     /** The person: the second figure {@code <id>_na} answers as {@code <id>} (quests, markers and talk never notice the swap). */
     @Override
     public String npcId() {

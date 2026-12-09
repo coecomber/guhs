@@ -43,6 +43,13 @@ public final class Z11Figuren {
     public static final List<String> ALLEEN_MODEL = List.of("bezette_guh_bevrijd");
     /** npc id -> role of zone 11 (VERHAAL11 13; agreed in NOTITIES_Z11_WEZENS.md). */
     public static final Map<String, String> ROL = new LinkedHashMap<>();
+    /**
+     * The two-set people this slice draws (BOUWPLAN11 4.2 C, the npc-set agreement {@code zone11_set:<ring>:voor|na}): the figure wears its tag
+     * from the start (the story slice also sets them every second); the same table as the story's sight.
+     */
+    public static final Map<String, String> SET_TAG = Map.of("zone11_opa_zucht", "zone11_set:1:voor", "zone11_opa_zucht_na", "zone11_set:1:na",
+            "zone11_edammer", "zone11_set:1:voor", "zone11_edammer_na", "zone11_set:1:na", "zone11_raclette", "zone11_set:2:voor",
+            "zone11_raclette_na", "zone11_set:2:na", "zone11_volgende", "zone11_set:3:voor", "zone11_volgende_na", "zone11_set:3:na");
     /** npc id -> role of ZONE 10 (the raid's heralds, the same figure as in zone 10). */
     public static final Map<String, String> ZONE10 = new LinkedHashMap<>();
     /** Does this viewer see this figure (npc id)? All must agree; the story slice may add its rules. */
