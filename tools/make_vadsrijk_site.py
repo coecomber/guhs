@@ -15,6 +15,9 @@ X-SITE: --open-zones N (default 1) publishes only the tutorial + zones 1..N (the
 Their story reveals (the raid, who the Das really is, the hidden fairy tale, the word under the dog-ear) follow onthulling.py.
 125-z10-wiki: zone 10 (De Holle Berg): --open-zones 9 leaves it out completely, 10 = everything. Its reveals (Het Vergeten Rijk, Nogdieper,
 the kitchen kitten, the Duim's letter, the Bergeshart) follow onthulling.py too.
+126-z11-wiki: zone 11 (Het Keizerrijk): --open-zones 10 leaves it out completely, 11 = everything. Its spoiler rule (nothing of hq14+: the
+Keizer as a kitten, the Kinderbriefjes, the raid, the finale) holds at every setting: onthulling.py takes it out of the data, nevel.py
+keeps the burcht's middle off the map.
 
 Inputs (all in the repo): quests*.json, lang, POI_*.md, tools/features/vadsrijk*_npc_wiki.py, docs/patchnotes/*.md,
 docs/wiki/vadsrijk_runtime.json (the mod's WikiExport dump) and docs/wiki/vadsrijk_kaart/ (the map tiles of
@@ -44,7 +47,7 @@ def bouw(root, out, live_url=None, echt=False, wiki_url="https://guhs.nl/wiki/",
          open_zones=None, komt_eraan=None):
     """Builds the section into `out`; returns (pages written, notes). Used by make_wiki_site.py too.
     X-SITE: open_zones (default OPEN_ZONES = 1): only the tutorial + zones 1..N are published (pages, data, map, pictures);
-    later zones are one "Binnenkort: nieuwe zones" card. poort.MAX_ZONE (10) = the full site; 6 = everything up to Het Zijdeland."""
+    later zones are one "Binnenkort: nieuwe zones" card. poort.MAX_ZONE (11) = the full site; 6 = everything up to Het Zijdeland."""
     from wiki_site.vadsrijk import poort
     n_open = max(1, min(poort.MAX_ZONE, int(open_zones if open_zones is not None else OPEN_ZONES)))
     t0 = time.time()
@@ -114,7 +117,7 @@ def main():
     ap.add_argument("--live-url", default=None, help="where the live JSON is (default https://live.guhs.nl/)")
     ap.add_argument("--echt", action="store_true", help="the real site: no drafts, no preview banner, indexable")
     ap.add_argument("--open-zones", type=int, default=OPEN_ZONES,
-                    help=f"publish the tutorial + zones 1..N only (default {OPEN_ZONES}, like the server's zone gate; 10 = everything)")
+                    help=f"publish the tutorial + zones 1..N only (default {OPEN_ZONES}, like the server's zone gate; 11 = everything)")
     ap.add_argument("--noindex", action="store_true", help="robots noindex + the preview banner, also with --echt")
     ap.add_argument("--komt-eraan", default=None, metavar="VERSIE",
                     help="SITE-LIVE: with --echt, the real indexable site before the mod is out: a 'komt eraan in Guhs VERSIE' banner, "

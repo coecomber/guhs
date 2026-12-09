@@ -457,7 +457,7 @@ class Bouwer:
         # U-SITE round 3: zone 6 has no FTB header yet -> a 1024x160 band cut from the story concept picture (Rozenkloof)
         # 113-wiki: zone 7's band, cut once from renders-vadswatt/skyline_duinen.png; 120-wiki: zone 8 (renders-ridders/toernooiveld_a_ooghoogte)
         # and zone 9 (renders-sprookjes/_zone/boek2_ooghoogte_1), 1024 x 160 each
-        for zn in (7, 8, 9, 10):   # (125-z10-wiki: zone 10 = renders-holleberg/hal5_kristalkathedraal, cut once)
+        for zn in (7, 8, 9, 10, 11):   # (125-z10-wiki: zone 10 = renders-holleberg/hal5_kristalkathedraal, cut once; 126-z11-wiki: zone 11)
             kop = os.path.join(self.root, "docs", "wiki", f"vadsrijk_kop_zone{zn}.webp")
             if os.path.exists(kop):
                 shutil.copyfile(kop, os.path.join(img, f"kop_zone{zn}.webp"))
@@ -676,7 +676,7 @@ class Bouwer:
         if self.open_zones < 6:   # X-SITE: one card for every zone that is not published yet
             from .poort import teaser
             zk += teaser(t)
-        zeven_en, zeven_nl = {10: ("ten", "tien"), 9: ("nine", "negen"), 8: ("eight", "acht"), 7: ("seven", "zeven")}.get(min(self.open_zones, 10), ("six", "zes"))   # 120-wiki; 125-z10-wiki
+        zeven_en, zeven_nl = {11: ("eleven", "elf"), 10: ("ten", "tien"), 9: ("nine", "negen"), 8: ("eight", "acht"), 7: ("seven", "zeven")}.get(min(self.open_zones, 11), ("six", "zes"))   # 120-wiki; 125-z10-wiki; 126-z11-wiki
         snel = [("gids.html", "New here? The guide", "Nieuw? De gids", "Your first hour, step by step.", "Je eerste uur, stap voor stap."),
                 ("kaart.html", "The world map", "De wereldkaart", "Zones, levels, campfires, bosses, airships.", "Zones, levels, kampvuren, bazen, luchtschepen."),
                 ("quests/index.html", "Quests", "Quests", "Every quest with a walkthrough (spoiler button).", "Elke quest met een walkthrough (spoilerknop)."),
@@ -805,7 +805,9 @@ class Bouwer:
             h += f'<a href="{z["id"]}.html"{cur}{dzone(z["nr"])}>{ESC(z["naam"])} <small>' + (f'lv {z["lv"][0]}-{z["lv"][1]}' if z["lv"] else f'{t("zone", "zone")} ?') + "</small></a>"
         if not any(z["nr"] >= stijl.CONTINENT for z in self.d["zones"]):
             return h + "</nav>"
-        later = [f"Zone {n}" for n in range(max(z["nr"] for z in self.d["zones"] if z["nr"] != stijl.PARADIJS) + 1, stijl.ZONE_MAX + 1)] + ["Het Keizerrijk"]
+        # (126-z11-wiki: Het Keizerrijk IS zone 11, the last zone of the continent: "Zone 10" .. then "Het Keizerrijk" while it is not open)
+        hoogste = max(z["nr"] for z in self.d["zones"] if z["nr"] != stijl.PARADIJS)
+        later = [f"Zone {n}" for n in range(hoogste + 1, 11)] + (["Het Keizerrijk"] if hoogste < 11 else [])
         h += "".join(f'<span class="later" data-zone="{stijl.CONTINENT}">{ESC(n)} <small>{t("coming later", "komt later")}</small></span>' for n in later)
         return h + "</nav>"
 
@@ -844,8 +846,8 @@ class Bouwer:
         from .poort import gids_zone
         gids = "".join(f'<div class="kaartje"><h3>{ESC(g["titel"])}</h3><p>{ESC(g["tekst"])}</p></div>'
                        for g in self.d["gids"] if re.match(r"z[2-9]_|zone1\d_", g["id"]) and gids_zone(g) == n)
-        from . import holleberg   # 125-z10-wiki: De Holle Berg's own cards (dungeon, games, mounts, pets, music)
-        gids += holleberg.kaartjes(self, z, P)
+        from . import holleberg, keizerrijk   # 125-z10-wiki: De Holle Berg's own cards (dungeon, games, mounts, pets, music); 126-z11-wiki: + 11
+        gids += holleberg.kaartjes(self, z, P) + keizerrijk.kaartjes(self, z, P)
         geheim = sum(v for k, v in self.d["geheimen"].items() if (self.gebied.get(k, {}).get("zone") or k) == z["id"])
         info = feiten([(t("Levels", "Levels"), lv(z["lv"])), (t("Town", "Stad"), self.l_gebied(z["hub"], P)),
                        (t("Quests", "Quests"), str(len([q for q in qs if q["soort"] != "geheim"]))), (t("Characters", "Personages"), str(len(npcs))),

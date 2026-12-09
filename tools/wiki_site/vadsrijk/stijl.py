@@ -30,7 +30,7 @@ def _zone_regels():
 
 CSS = r"""
 /* ---- Het Vadsrijk (S-SITE): on top of the wiki stylesheet ---- */
-:root{--vr:#c2577f;--vr-goud:#c8955a;--vr-soft:#f8e4ea;--zone1:#e0559a;--zone2:#5aa9e6;--zone3:#e8a33a;--zone4:#2bb3a3;--zone5:#9b7be0;--zone6:#e07a5f;--zone7:#d9825b;--zone8:#4f6bd8;--zone9:#4f9a5c;--zone10:#b0507a;--ok:#2f9e5b;--uit:#c0392b}
+:root{--vr:#c2577f;--vr-goud:#c8955a;--vr-soft:#f8e4ea;--zone1:#e0559a;--zone2:#5aa9e6;--zone3:#e8a33a;--zone4:#2bb3a3;--zone5:#9b7be0;--zone6:#e07a5f;--zone7:#d9825b;--zone8:#4f6bd8;--zone9:#4f9a5c;--zone10:#b0507a;--zone11:#7a74b8;--ok:#2f9e5b;--uit:#c0392b}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--vr:#f08cb0;--vr-goud:#e6b67a;--vr-soft:#3a2230}}
 :root[data-theme="dark"]{--vr:#f08cb0;--vr-goud:#e6b67a;--vr-soft:#3a2230}
 .brand .word small{font:600 13px var(--body);color:var(--vr-goud);margin-left:6px;letter-spacing:.04em}
@@ -68,9 +68,11 @@ a.kaartje:hover{border-color:var(--vr)}
 .badge.z8{background:color-mix(in srgb,var(--zone8) 20%,transparent);color:#3448a8}
 .badge.z9{background:color-mix(in srgb,var(--zone9) 22%,transparent);color:#2f6e3b}
 .badge.z10{background:color-mix(in srgb,var(--zone10) 20%,transparent);color:#8a2f58}
+.badge.z11{background:color-mix(in srgb,var(--zone11) 22%,transparent);color:#4c4690}
 :root[data-theme="dark"] .badge.z8{color:#a9b8ff}
 :root[data-theme="dark"] .badge.z9{color:#9fdcaa}
 :root[data-theme="dark"] .badge.z10{color:#f2a6c6}
+:root[data-theme="dark"] .badge.z11{color:#c3bdf5}
 .badge.z99{background:color-mix(in srgb,#f0a6c8 34%,transparent);color:#b02c74}
 :root[data-theme="dark"] .badge.z99{color:#ffb3d6}
 /* the hidden place (paradijs.py): its places, the album */

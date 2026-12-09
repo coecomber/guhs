@@ -175,6 +175,8 @@ class Bron:
         out[10] = {k: list(v) for k, v in z10_plekken(self.root).items()}
         out[10].update({m[1]: [int(m[2]), int(m[3]), int(m[4])]
                         for m in re.finditer(r'"(zone10_amb_\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)', _java(self.root, "ambacht/Zone10Haken.java"))})
+        from .bron import z11_plekken   # 126-z11-wiki: zone 11's places are data too (Zone11Haken.plek = Z11WereldPlekken.plek)
+        out[11] = {k: list(v) for k, v in z11_plekken(self.root).items()}
         for z in (8, 9):   # 120-wiki: Zone8Haken/Zone9Haken's own anchors (natural cliffs, the middle of a wood) win over the world spots
             out[z].update({m[1]: [int(m[2]), int(m[3]), int(m[4])]
                            for m in re.finditer(r'"(z\d_amb_\w+)", new BlockPos\((-?\d+), (-?\d+), (-?\d+)\)', _java(self.root, f"ambacht/Zone{z}Haken.java"))})
@@ -259,6 +261,11 @@ class Bron:
             voeg(m[1], 10, m[3], m[2], int(m[4]), int(m[5]), int(m[6]), level=int(m[7]))
         for m in re.finditer(r'"(zone10_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)", "(\d+)"\}', z10):
             voeg(m[1], 10, m[2], "KORF", 7, 4, 26, honing=m[3], level=int(m[4]))
+        z11 = _java(self.root, "ambacht/Zone11Haken.java")   # 126-z11-wiki: zone 11 (Het Keizerrijk): spots of level 62-78
+        for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d+), (\d+)\)', z11):
+            voeg(m[1], 11, m[3], m[2], int(m[4]), int(m[5]), int(m[6]), level=int(m[7]))
+        for m in re.finditer(r'"(zone11_korf_\w+)", new String\[\] \{"(\w+)", "(\w+)", "(\d+)"\}', z11):
+            voeg(m[1], 11, m[2], "KORF", 7, 4, 26, honing=m[3], level=int(m[4]))
         nls = _java(self.root, "ambacht/NiemandslandHaken.java")   # the no-man's-land groups (they count for the nearest zone)
         h6 = (re.search(r'String HONING = "(\w+)"', z6) or [None, ""])[1]
         for m in re.finditer(r'new Plek\("(\w+)", NodeSoort\.(\w+), "(\w+)", (\d+), (\d+), (\d), (\d+)\)', nls):
@@ -279,7 +286,7 @@ class Bron:
             voeg(m[1], 8, m[2], "KORF", 6, int(m[3]), int(m[4]), honing=ppm(m[6]), bron="pp", level=int(m[5]))
         if self.paradijs and not any(g["bron"] == "pp" for g in out):
             self.notes.append("ambachtgids: no Piep Paradijs spots parsed from PiepHaken.java")
-        for zone in (6, 7, 8, 9, 10):
+        for zone in (6, 7, 8, 9, 10, 11):
             if not any(g["zone"] == zone and g["level"] for g in out):
                 self.notes.append(f"ambachtgids: no spot levels parsed for zone {zone}")
         gd = _java(self.root, "grotten/GrotData.java")

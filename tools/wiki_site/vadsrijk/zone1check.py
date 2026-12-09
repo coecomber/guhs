@@ -130,6 +130,7 @@ def release(argv):
                     if i and len(i) >= 6:
                         # (120-wiki: also an open thing's id without its zone prefix: zone 5's NPC z5_inktvlek is not zone 9's Inktvlek)
                         vroeg = any(i in (y.get("id") or "", y.get("kort") or "", re.sub(r"^z\d_", "", y.get("id") or ""))
+                                    or (y.get("kort") or "").endswith("_" + i)   # (126-z11-wiki: zone 10's persknecht_stempelaar vs 11's stempelaar)
                                     for kk in ("bazen", "wezens", "items", "npcs", "quests")
                                     for y in full.get(kk, []) if poort.znr(y.get("zone")) <= a.open_zones)
                         if not vroeg:
