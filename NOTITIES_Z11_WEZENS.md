@@ -1,18 +1,12 @@
-# HERVATTEN (slice wezens zone 11, branch 126-z11-wezens) - GEPAUZEERD (pc-herstart)
-- **Af (gecommit, NIET meer getest na de laatste merge):** 126-z11 = 7d711c04d gemerged (alle vier ringen + verhaal's run1-fixes).
-  - Spawners paleis_west: de paleisplekken staan nu in het archief (land3, vloer 113), de rode `spawners`-check van run1 is daarmee opgelost.
-  - Stadsrun: `zone11_spawnplekken.py` opnieuw op land3's echte vloeren: alleen straatniveau (straatstenen, nooit `vr_zone11_dak`), niet bij het
-    Keizerbeeld (6403,-3284); 39 plekken, 110 figuren, 0 problemen. Stempelkolos-arena r 18 (rotonde); de kolos (tot ~y 124) past onder het ijzeren
-    kruis (y 127-128, plafond 129).
-  - Bazenboek-rij `zone11_keizer` (vr_zone11_finale_keizer, gebied zone11_schaal, soort verhaal) voor de finale.
-  - De vier `_na`-figuren (opa_zucht, edammer, raclette, volgende) dragen de rol van hun persoon; `Z11Figuur.npcId()` strip `_na`, ZICHT krijgt het eigen
-    id (met `_na`). Alle castrollen weer via `Npcs.soort` (verhaal registreert eerder, wezens vervangt; verhaal hangt `Z11Zicht.ziet` aan ZICHT en zet de set-tags).
-- **Bezig:** de testrun hieronder was gestart en is gestopt voor de pauze.
-- **Volgende:** draaien en groen maken:
-  `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,BazenboekGameTests,Z11VerhaalGameTests`
-  log `guhs_vw_tools/z11wezens/test8.log` (laatste groene eigen run: test5.log, 29/30, de rode was raid's spoilertekst).
-  Daarna hash melden aan de integrator.
-- **Verzoeken nog open:** zie de tabel onderaan (raid-spoilertekst `vadsrijk.zone11raid.wie.brie`, leven-bazenthema's, verhaal: type-doelen na bevrijding + Geefmandje in hq01/02).
+# HERVATTEN (slice wezens zone 11, branch 126-z11-wezens)
+- **Af:** 126-z11 = 7d711c04d gemerged. Paleisplekken in het archief (spawners-check groen); stadsplekken op land3's straten (nooit daken of het
+  Keizerbeeld); Stempelkolos-arena r 18 (past onder het ijzeren kruis y 127); Bazenboek-rij `zone11_keizer` (finale); de vier `_na`-figuren dragen de rol
+  van hun persoon, `Z11Figuur.npcId()` stript `_na`, set-tag `zone11_set:<ring>:voor|na` meteen bij het neerzetten (`Z11Figuren.SET_TAG`).
+- **Laatste test:** `-Pgt=Z11WezensGameTests,Z11BazenGameTests,Z11Contract,BazenboekGameTests,Z11VerhaalGameTests` = 27/28 (log
+  `guhs_vw_tools/z11wezens/test9.log`). De rode: `Z11VerhaalGameTests.boekenreizen` mist de hint-teksten `vadsrijk.voltooiing.hint.rijdier.<ploegos|
+  pompdraisine|formulierenvlieger>` (rijden/verhaal, niet van wezens).
+- **Volgende:** niets van wezens open; bij nieuwe vloeren `zone11_spawnplekken.py` opnieuw.
+- **Verzoeken:** onderaan.
 
 # Zone 11 Het Keizerrijk, slice wezens (+ veldbazen, Mika's, magere beestjes, holle guhs, huisdieren, sets, Geefmandje)
 
