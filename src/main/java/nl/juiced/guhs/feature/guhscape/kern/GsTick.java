@@ -1,0 +1,174 @@
+package nl.juiced.guhs.feature.guhscape.kern;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import com.mojang.logging.LogUtils;
+
+import org.slf4j.Logger;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import nl.juiced.guhs.feature.guhscape.actie.GsActie;
+import nl.juiced.guhs.feature.guhscape.mob.GsGevecht;
+import nl.juiced.guhs.feature.guhscape.mob.GsKippen;
+import nl.juiced.guhs.feature.guhscape.wereld.GsBomen;
+
+/**
+ * The heartbeat of Guhscape: a game tick every 0.6 s ({@link #SERVER_TICKS} = 12 server ticks), the same moment for everybody.
+ * Each game tick, in this order:
+ * <ol>
+ *   <li>every player in Guhscape: the first action of their queue gets a tick ({@link GsActie#tick}); an action that ends with
+ *   {@link GsActie.Stand#KLAAR_DOOR} hands the same tick to the next one (at most {@link #MAX_PER_TICK} per tick); then the
+ *   client hears where the guh walked ({@link GsPayloads.Stap}) and, when it changed, the HP/run status;</li>
+ *   <li>the chickens (wander, fight back, come back in their pen);</li>
+ *   <li>the trees (a felled tree whose time has come grows back).</li>
+ * </ol>
+ */
+public final class GsTick {
+    private static final Logger LOG = LogUtils.getLogger();
+    /** Server ticks per game tick (0.6 s). */
+    public static final int SERVER_TICKS = 12;
+    /** How many actions one player may finish in one tick (KLAAR_DOOR chains). */
+    public static final int MAX_PER_TICK = 4;
+
+    private static int teller;
+    private static long nu;
+    private static final Map<UUID, GsLoper> LOPERS = new HashMap<>();
+
+    private GsTick() {
+    }
+
+    /** The current game tick number. */
+    public static long nu() {
+        return nu;
+    }
+
+    /** Puts an action at the END of the player's queue (contract API). */
+    public static void plan(ServerPlayer p, GsActie a) {
+        loper(p).rij.addLast(a);
+    }
+
+    /** A new click: the queue is emptied (the busy action stops) and this action is next. */
+    public static void vervang(ServerPlayer p, GsActie a) {
+        stop(p);
+        loper(p).rij.addLast(a);
+    }
+
+    /** Stops everything the player was doing (the walk too). */
+    public static void stop(ServerPlayer p) {
+        GsLoper l = loper(p);
+        GsActie eerste = l.rij.peekFirst();
+        l.rij.clear();
+        if (eerste != null) {
+            eerste.gestopt(p);
+        }
+        l.actieBegin = -1;
+        l.kijkNaar(null);
+        GsBeweging.stop(p);
+    }
+
+    /** The names of the queued actions (busy one first), for tests and /guhs guhscape info. */
+    public static List<String> rij(ServerPlayer p) {
+        List<String> uit = new ArrayList<>();
+        for (GsActie a : loper(p).rij) {
+            uit.add(a.naam());
+        }
+        return uit;
+    }
+
+    /** The live state of this player (made on first use, on the tile they stand on). */
+    public static GsLoper loper(ServerPlayer p) {
+        return LOPERS.computeIfAbsent(p.getUUID(), u -> {
+            BlockPos b = p.blockPosition();
+            BlockPos g = GsPad.grond(p.level(), b.getX(), b.getY(), b.getZ());
+            return new GsLoper(g != null ? g : b);
+        });
+    }
+
+    /** Forget the live state (logged out, left Guhscape). */
+    public static void vergeet(UUID speler) {
+        LOPERS.remove(speler);
+    }
+
+    static void serverTick(MinecraftServer server) {
+        if (++teller < SERVER_TICKS) {
+            return;
+        }
+        teller = 0;
+        nu++;
+        ServerLevel level = GsKern.level(server);
+        if (level == null) {
+            return;
+        }
+        for (ServerPlayer p : new ArrayList<>(level.players())) {
+            try {
+                tickSpeler(p);
+                GsGevecht.tickSpeler(p, nu);
+                verstuur(p);
+            } catch (RuntimeException e) {
+                LOG.error("Guhscape: game tick of {} failed", p.getScoreboardName(), e);
+                loper(p).rij.clear();
+            }
+        }
+        try {
+            GsKippen.tick(level, nu);
+        } catch (RuntimeException e) {
+            LOG.error("Guhscape: chickens' game tick failed", e);
+        }
+        try {
+            GsBomen.tick(level);
+        } catch (RuntimeException e) {
+            LOG.error("Guhscape: trees' game tick failed", e);
+        }
+    }
+
+    /** One game tick of one player's queue (also called directly by the game tests). */
+    public static void tickSpeler(ServerPlayer p) {
+        GsLoper l = loper(p);
+        for (int i = 0; i < MAX_PER_TICK; i++) {
+            GsActie a = l.rij.peekFirst();
+            if (a == null) {
+                return;
+            }
+            GsActie.Stand s = a.tick(p, nu);
+            if (s == GsActie.Stand.BEZIG) {
+                return;
+            }
+            if (l.rij.peekFirst() == a) {   // (the action may have replaced the queue itself)
+                l.rij.pollFirst();
+            }
+            l.actieBegin = -1;
+            if (s == GsActie.Stand.KLAAR) {
+                return;
+            }
+        }
+    }
+
+    /** What the client has to hear after this tick: the walked tiles / what to face / a jump, and the status when changed. */
+    static void verstuur(ServerPlayer p) {
+        GsLoper l = loper(p);
+        GsSpelerData d = GsSpelerData.van(p);
+        if (!l.stappen.isEmpty() || l.kijkNieuw || l.reset || l.padKlaar) {
+            GsPayloads.stuur(p, new GsPayloads.Stap(List.copyOf(l.stappen), l.kijk, l.padKlaar && l.pad.isEmpty(), l.reset, d.rennen));
+            l.stappen.clear();
+            l.kijkNieuw = false;
+            l.reset = false;
+            l.padKlaar = false;
+        }
+        int max = GsGevecht.maxHp(p);
+        int hp = GsGevecht.hp(p);
+        int ren = d.rennen ? 1 : 0;
+        if (hp != l.laatsteHp || max != l.laatsteMax || ren != l.laatsteRen) {
+            l.laatsteHp = hp;
+            l.laatsteMax = max;
+            l.laatsteRen = ren;
+            GsPayloads.stuur(p, new GsPayloads.Status(hp, max, d.rennen));
+        }
+    }
+}

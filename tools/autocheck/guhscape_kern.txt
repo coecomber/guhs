@@ -1,0 +1,79 @@
+# 1.14 Guhscape POC, kern slice: log in, the camera from above, real mouse clicks (walk, right-click menu), fighting a chicken
+# (hitsplats, HP bar), picking up, chopping a tree, zoom.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_kern.txt -PautocheckTimeout=15
+# (window 1280x720: gui coordinates are about 427 x 240, the guh stands in the middle)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section guhscape: in
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 40
+mouse 300 150
+wait 4
+shot gs_01_aankomst gui
+
+section a real left click on the ground (walk there)
+rclick 300 150 0
+wait 8
+shot gs_02_klik_lopen gui
+wait 40
+shot gs_03_onderweg gui
+wait 60
+
+section a real right click (the menu), then its first line
+mouse 213 100
+wait 4
+rclick 213 100 1
+wait 4
+shot gs_04_menu gui
+rclick 213 118 0
+wait 80
+
+section walk to the pen (test command, same action as a click)
+/guhs guhscape loop 9 -2
+wait 90
+shot gs_05_bij_hok gui
+
+section fight a chicken
+/guhs guhscape aanval
+wait 40
+shot gs_06_vechten gui
+wait 30
+shot gs_07_vechten gui
+wait 120
+shot gs_08_na_gevecht gui
+
+section pick up
+/guhs guhscape pak
+wait 80
+shot gs_09_gepakt gui
+
+section chop a tree (running)
+/guhs guhscape rennen aan
+/guhs guhscape hak
+wait 60
+shot gs_10_hakken gui
+wait 400
+shot gs_11_hakken_later gui
+
+section zoom out and in
+rscroll 213 120 -6
+wait 30
+shot gs_12_uitgezoomd gui
+rscroll 213 120 10
+wait 30
+shot gs_13_ingezoomd gui
+/guhs guhscape info
+wait 10
+shot gs_14_info gui
+
+section out
+/guhs guhscape uit
+wait 60
+shot gs_15_thuis gui
+quit

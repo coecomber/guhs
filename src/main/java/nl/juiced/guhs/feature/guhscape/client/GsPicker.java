@@ -1,0 +1,128 @@
+package nl.juiced.guhs.feature.guhscape.client;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
+import nl.juiced.guhs.feature.guhscape.mob.GsKip;
+import nl.juiced.guhs.feature.guhscape.wereld.GsBoom;
+import nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied;
+
+/**
+ * What is under the cursor: a ray from the camera through the mouse ({@link GsCamera#straal}), checked against the Guhscape creatures,
+ * the items on the ground, the trees, the bank booth and the ground (the tile you would walk to).
+ */
+public final class GsPicker {
+    public static final double BEREIK = 90;
+
+    public enum Soort {
+        KIP, ITEM, BOOM, STRONK, LOKET
+    }
+
+    /** Something to click: a kind, the entity (creatures, items) or block, how far along the ray. */
+    public record Doel(Soort soort, @Nullable Entity entity, BlockPos pos, double afstand) {
+    }
+
+    /** All of it: the targets (nearest first) and the tile under the cursor (null: the sky). */
+    public record Resultaat(List<Doel> doelen, @Nullable BlockPos tile) {
+        public static final Resultaat LEEG = new Resultaat(List.of(), null);
+    }
+
+    private GsPicker() {
+    }
+
+    public static Resultaat onder(double guiX, double guiY) {
+        Minecraft mc = Minecraft.getInstance();
+        ClientLevel level = mc.level;
+        if (level == null || mc.player == null) {
+            return Resultaat.LEEG;
+        }
+        Vec3[] s = GsCamera.straal(guiX, guiY);
+        Vec3 van = s[0], naar = van.add(s[1].scale(BEREIK));
+        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, mc.player));
+        double blokAfstand = blok.getType() == HitResult.Type.MISS ? BEREIK : blok.getLocation().distanceTo(van);
+        List<Doel> doelen = new ArrayList<>();
+        BlockPos tile = null;
+        if (blok.getType() == HitResult.Type.BLOCK) {
+            BlockPos b = blok.getBlockPos();
+            BlockState st = level.getBlockState(b);
+            Soort soort = blokSoort(level, b, st);
+            if (soort != null) {
+                doelen.add(new Doel(soort, null, b, blokAfstand));
+            }
+            if (st.getCollisionShape(level, b).isEmpty()) {
+                tile = b;   // (a flower, short grass, water: that tile itself)
+            } else {
+                tile = blok.getDirection() == Direction.UP ? b.above() : b.relative(blok.getDirection());
+            }
+        }
+        // creatures and items along the ray (items count a little wider: they are small)
+        AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(BEREIK, blokAfstand + 2)))).inflate(1.5);
+        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof GsKip || e instanceof ItemEntity)) {
+            if (e instanceof GsKip k && (k.isDeadOrDying() || k.isRemoved())) {
+                continue;
+            }
+            AABB doos = e.getBoundingBox().inflate(e instanceof ItemEntity ? 0.3 : 0.12);
+            Optional<Vec3> raak = doos.clip(van, naar);
+            if (doos.contains(van)) {
+                continue;
+            }
+            boolean opTile = e instanceof ItemEntity && tile != null && e.blockPosition().getX() == tile.getX() && e.blockPosition().getZ() == tile.getZ();
+            if (raak.isPresent() && raak.get().distanceTo(van) <= blokAfstand + 0.6) {
+                doelen.add(new Doel(e instanceof GsKip ? Soort.KIP : Soort.ITEM, e, e.blockPosition(), raak.get().distanceTo(van)));
+            } else if (opTile) {
+                doelen.add(new Doel(Soort.ITEM, e, e.blockPosition(), blokAfstand + 0.01));
+            }
+        }
+        // creatures first, then items, then things in the world; nearest first within a kind
+        doelen.sort(Comparator.comparingInt((Doel d) -> d.soort == Soort.KIP ? 0 : d.soort == Soort.ITEM ? 1 : 2).thenComparingDouble(Doel::afstand));
+        return new Resultaat(doelen, tile);
+    }
+
+    /** A tree, a stump or the bank booth? */
+    @Nullable
+    static Soort blokSoort(ClientLevel level, BlockPos b, BlockState st) {
+        for (GsBoom.Soort s : GsBoom.Soort.values()) {
+            if (st.is(s.log)) {
+                BlockState boven = level.getBlockState(b.above());
+                BlockState onder = level.getBlockState(b.below());
+                return boven.is(s.log) || boven.is(s.blad) || onder.is(s.log) ? Soort.BOOM : Soort.STRONK;
+            }
+            if (st.is(s.blad)) {
+                return Soort.BOOM;
+            }
+        }
+        if (GsTestgebied.isLoket(level, b)) {
+            return Soort.LOKET;
+        }
+        return null;
+    }
+
+    /** The kind of tree (for its name) of a tree block. */
+    @Nullable
+    static GsBoom.Soort boomSoort(ClientLevel level, BlockPos b) {
+        BlockState st = level.getBlockState(b);
+        for (GsBoom.Soort s : GsBoom.Soort.values()) {
+            if (st.is(s.log) || st.is(s.blad)) {
+                return s;
+            }
+        }
+        return null;
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "guhs:guhscape",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "guhs:guhscape",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

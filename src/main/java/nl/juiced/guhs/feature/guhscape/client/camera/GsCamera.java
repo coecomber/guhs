@@ -1,0 +1,182 @@
+package nl.juiced.guhs.feature.guhscape.client.camera;
+
+import javax.annotation.Nullable;
+
+import org.lwjgl.glfw.GLFW;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import nl.juiced.guhs.feature.guhscape.client.GsContextMenu;
+import nl.juiced.guhs.feature.guhscape.kern.GsKern;
+
+/**
+ * The point-and-click camera of Guhscape: from above at an angle, always looking at your guh, orbiting around it.
+ * <ul>
+ *   <li>rotate: arrow keys left/right (and up/down to tilt), or hold the middle mouse button and drag;</li>
+ *   <li>zoom: the scroll wheel (smooth);</li>
+ *   <li>north is up at the start; the camera never bumps into blocks (it looks over everything, as in the old game).</li>
+ * </ul>
+ * Set every frame by {@code mixin.client.GsCameraMixin} after the game worked out its own camera ({@link #stand}). The field of
+ * view is fixed ({@link #FOV}) so zooming is only the distance.
+ */
+public final class GsCamera {
+    public static final float FOV = 52f;
+    public static final float PITCH_MIN = 24f, PITCH_MAX = 74f, PITCH_START = 46f;
+    public static final double AFSTAND_MIN = 4.5, AFSTAND_MAX = 26, AFSTAND_START = 12;
+    /** Degrees per second with the arrow keys; degrees per screen pixel when dragging with the middle mouse button. */
+    public static final float DRAAI_TOETS = 150f, KANTEL_TOETS = 70f, DRAAI_MUIS = 0.32f, KANTEL_MUIS = 0.22f;
+    /** The point looked at: this far above the feet. */
+    public static final double MIDDEN_HOOGTE = 0.9;
+
+    /** Target angles / distance (input changes these) and the smoothed ones the camera uses. */
+    private static float yaw = 180f, pitch = PITCH_START, yawNu = 180f, pitchNu = PITCH_START;
+    private static double afstand = AFSTAND_START, afstandNu = AFSTAND_START;
+    private static long vorigeNano;
+    private static boolean slepen;
+    private static double sleepX, sleepY;
+    private static boolean actief;
+
+    private GsCamera() {
+    }
+
+    public record Stand(double x, double y, double z, float yaw, float pitch) {
+    }
+
+    /** Is the Guhscape camera in charge right now? */
+    public static boolean actief() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && GsKern.isInGuhscape(mc.player) && mc.getCameraEntity() == mc.player;
+    }
+
+    /** Entered Guhscape: north up, the start tilt and zoom. */
+    public static void begin() {
+        yaw = yawNu = 180f;
+        pitch = pitchNu = PITCH_START;
+        afstand = afstandNu = AFSTAND_START;
+        vorigeNano = 0;
+        slepen = false;
+    }
+
+    /** Every frame (before the camera is set up): keys and dragging move the targets, the real values follow smoothly. */
+    public static void frame() {
+        if (!actief()) {
+            actief = false;
+            slepen = false;
+            return;
+        }
+        if (!actief) {
+            actief = true;
+            begin();
+        }
+        Minecraft mc = Minecraft.getInstance();
+        long nu = System.nanoTime();
+        float dt = vorigeNano == 0 ? 0f : Math.min(0.1f, (nu - vorigeNano) / 1.0e9f);
+        vorigeNano = nu;
+        Window w = mc.getWindow();
+        if (mc.screen == null && !GsContextMenu.isOpen()) {
+            int lr = (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_LEFT) ? 1 : 0) - (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_RIGHT) ? 1 : 0);
+            int ud = (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_UP) ? 1 : 0) - (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_DOWN) ? 1 : 0);
+            yaw += lr * DRAAI_TOETS * dt;
+            pitch = Mth.clamp(pitch + ud * KANTEL_TOETS * dt, PITCH_MIN, PITCH_MAX);
+        }
+        if (slepen) {
+            double mx = mc.mouseHandler.xpos(), my = mc.mouseHandler.ypos();
+            yaw += (float) (mx - sleepX) * DRAAI_MUIS;
+            pitch = Mth.clamp(pitch + (float) (my - sleepY) * KANTEL_MUIS, PITCH_MIN, PITCH_MAX);
+            sleepX = mx;
+            sleepY = my;
+        }
+        float k = 1f - (float) Math.exp(-dt * 14.0);
+        yawNu += Mth.wrapDegrees(yaw - yawNu) * k;
+        pitchNu += (pitch - pitchNu) * k;
+        afstandNu += (afstand - afstandNu) * (1f - (float) Math.exp(-dt * 10.0));
+    }
+
+    /** Middle mouse button down / up: drag to rotate. */
+    public static void sleep(boolean aan) {
+        Minecraft mc = Minecraft.getInstance();
+        slepen = aan;
+        sleepX = mc.mouseHandler.xpos();
+        sleepY = mc.mouseHandler.ypos();
+    }
+
+    /** The scroll wheel: one notch = 12 % closer / further. */
+    public static void zoom(double notches) {
+        afstand = Mth.clamp(afstand * Math.pow(0.88, notches), AFSTAND_MIN, AFSTAND_MAX);
+    }
+
+    /** The camera for this frame, or null when Guhscape is not in charge (called by the camera mixin). */
+    @Nullable
+    public static Stand stand(float partial) {
+        if (!actief()) {
+            return null;
+        }
+        LocalPlayer p = Minecraft.getInstance().player;
+        double px = Mth.lerp(partial, p.xo, p.getX()), py = Mth.lerp(partial, p.yo, p.getY()) + MIDDEN_HOOGTE, pz = Mth.lerp(partial, p.zo, p.getZ());
+        Vec3 kijk = Vec3.directionFromRotation(pitchNu, yawNu);
+        return new Stand(px - kijk.x * afstandNu, py - kijk.y * afstandNu, pz - kijk.z * afstandNu, yawNu, pitchNu);
+    }
+
+    /** The fixed field of view inside Guhscape. */
+    public static void fov(ViewportEvent.ComputeFov event) {
+        if (actief() && event.usedConfiguredFov()) {
+            event.setFOV(FOV);
+        }
+    }
+
+    /** Turn (smoothly) back to north-up, e.g. a click on the ui's compass. */
+    public static void noord() {
+        yaw = yawNu + Mth.wrapDegrees(180f - yawNu);
+    }
+
+    /** The compass direction the camera faces (degrees, 180 = north), e.g. for a minimap or a compass. */
+    public static float yaw() {
+        return yawNu;
+    }
+
+    // =====================================================================================================================
+    // screen <-> world (the same maths as the game's perspective projection)
+    // =====================================================================================================================
+
+    /** The ray through this point of the GUI (gui-scaled coordinates): origin + direction (normalised). */
+    public static Vec3[] straal(double guiX, double guiY) {
+        Minecraft mc = Minecraft.getInstance();
+        Camera c = mc.gameRenderer.getMainCamera();
+        Window w = mc.getWindow();
+        double nx = 2 * guiX / w.getGuiScaledWidth() - 1, ny = 1 - 2 * guiY / w.getGuiScaledHeight();
+        double tan = Math.tan(Math.toRadians(c.getFov()) / 2), aspect = w.getWidth() / (double) Math.max(1, w.getHeight());
+        var f = c.forwardVector();
+        var u = c.upVector();
+        var l = c.leftVector();
+        Vec3 d = new Vec3(f.x() + u.x() * ny * tan - l.x() * nx * tan * aspect, f.y() + u.y() * ny * tan - l.y() * nx * tan * aspect,
+                f.z() + u.z() * ny * tan - l.z() * nx * tan * aspect).normalize();
+        return new Vec3[] {c.position(), d};
+    }
+
+    /** Where this world point is on the GUI (gui-scaled x, y), or null when it is behind the camera. */
+    @Nullable
+    public static double[] opScherm(Vec3 p) {
+        Minecraft mc = Minecraft.getInstance();
+        Camera c = mc.gameRenderer.getMainCamera();
+        Window w = mc.getWindow();
+        Vec3 v = p.subtract(c.position());
+        var f = c.forwardVector();
+        var u = c.upVector();
+        var l = c.leftVector();
+        double z = v.x * f.x() + v.y * f.y() + v.z * f.z();
+        if (z < 0.05) {
+            return null;
+        }
+        double x = -(v.x * l.x() + v.y * l.y() + v.z * l.z()), y = v.x * u.x() + v.y * u.y() + v.z * u.z();
+        double tan = Math.tan(Math.toRadians(c.getFov()) / 2), aspect = w.getWidth() / (double) Math.max(1, w.getHeight());
+        double nx = x / (z * tan * aspect), ny = y / (z * tan);
+        return new double[] {(nx + 1) / 2 * w.getGuiScaledWidth(), (1 - ny) / 2 * w.getGuiScaledHeight()};
+    }
+}

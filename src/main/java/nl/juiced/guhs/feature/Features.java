@@ -211,6 +211,7 @@ public final class Features {
         nl.juiced.guhs.feature.vadsrijk.VadsrijkFeature.register(modBus);   // 1.10 Het Vadsrijk (kern + slices, see CONTRACT_VADSRIJK.md)
         nl.juiced.guhs.feature.slijmhuisje.SlijmhuisjeFeature.register(modBus);   // 1.10.10: Het Slijmhuisje
         nl.juiced.guhs.feature.guhwinter.GuhwinterFeature.register(modBus);   // 1.10.10 Guhwinter (kern + slices, see guhs_winter/CONTRACT.md)
+        nl.juiced.guhs.feature.guhscape.GuhscapeFeature.register(modBus);   // 1.14 Guhscape POC: kern (see guhscape/CONTRACT_POC.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -344,6 +345,7 @@ public final class Features {
         nl.juiced.guhs.feature.erfenis.ftb.ErfenisFtbFeature.payloads(registrar);   // 1.9 Een opknapper!: FTB (overview/map opened)
         nl.juiced.guhs.feature.vadsrijk.VadsrijkFeature.payloads(registrar);   // 1.10 Het Vadsrijk
         nl.juiced.guhs.feature.guhwinter.GuhwinterFeature.payloads(registrar);   // 1.10.10 Guhwinter
+        nl.juiced.guhs.feature.guhscape.GuhscapeFeature.payloads(registrar);   // 1.14 Guhscape POC: kern
     }
 
     public static void creative(Consumer<ItemStack> output) {
@@ -426,6 +428,7 @@ public final class Features {
         nl.juiced.guhs.feature.safari.lobby.SafariLobby.creative(output);   // 1.6.0 Op Safari! S2
         // --- guhpixel ---
         nl.juiced.guhs.feature.guhpixel.GuhpixelFeature.creative(output);
+        nl.juiced.guhs.feature.guhscape.GuhscapeFeature.creative(output);   // 1.14 Guhscape POC: the retro guh-pc
         // --- bbq2 ---
         nl.juiced.guhs.feature.vadskracht.VadskrachtFeature.creative(output);
         nl.juiced.guhs.feature.wereld.WereldFeature.creative(output);

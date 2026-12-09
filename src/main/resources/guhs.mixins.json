@@ -30,6 +30,8 @@
   "client": [
     "client.FtbQuestsImageMixin",
     "client.FtbQuestsLocaleMixin",
+    "client.GsCameraMixin",
+    "client.GsMuisMixin",
     "client.GuhrioCameraMixin",
     "client.LevelRendererMixin",
     "client.UHudEmotePoseMixin",

@@ -1,0 +1,140 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "guhs:block/retro_guhpc_kast",
+    "kast": "guhs:block/retro_guhpc_kast",
+    "scherm": "guhs:block/retro_guhpc_scherm",
+    "toets": "guhs:block/retro_guhpc_toets",
+    "oor": "guhs:block/retro_guhpc_oor"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        1
+      ],
+      "to": [
+        14,
+        1.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kast"
+        },
+        "east": {
+          "texture": "#kast"
+        },
+        "south": {
+          "texture": "#kast"
+        },
+        "west": {
+          "texture": "#kast"
+        },
+        "up": {
+          "texture": "#toets"
+        },
+        "down": {
+          "texture": "#kast"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        0,
+        5.5
+      ],
+      "to": [
+        13.5,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#scherm"
+        },
+        "east": {
+          "texture": "#kast"
+        },
+        "south": {
+          "texture": "#kast"
+        },
+        "west": {
+          "texture": "#kast"
+        },
+        "up": {
+          "texture": "#kast"
+        },
+        "down": {
+          "texture": "#kast"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        12,
+        9
+      ],
+      "to": [
+        6.5,
+        14.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oor"
+        },
+        "east": {
+          "texture": "#oor"
+        },
+        "south": {
+          "texture": "#oor"
+        },
+        "west": {
+          "texture": "#oor"
+        },
+        "up": {
+          "texture": "#oor"
+        },
+        "down": {
+          "texture": "#oor"
+        }
+      }
+    },
+    {
+      "from": [
+        9.5,
+        12,
+        9
+      ],
+      "to": [
+        12.5,
+        14.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oor"
+        },
+        "east": {
+          "texture": "#oor"
+        },
+        "south": {
+          "texture": "#oor"
+        },
+        "west": {
+          "texture": "#oor"
+        },
+        "up": {
+          "texture": "#oor"
+        },
+        "down": {
+          "texture": "#oor"
+        }
+      }
+    }
+  ]
+}
