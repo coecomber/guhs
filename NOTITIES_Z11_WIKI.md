@@ -3,7 +3,9 @@
 ## HERVATTEN
 - **Klaar:** alles hieronder; runtime dump opnieuw (VadsrijkWeb 6/6, `guhs_vw_tools/z11wiki/web1.log`), nevel_java.json opnieuw gedumpt (gelijk: OK),
   kaart opnieuw gebakken (`z11wiki/kaart1.log`), vadsrijk-site 9/10/11 gebouwd + zone1check --release: 0 lekken, 0 dode links.
-- **Bezig:** hoofdwiki (make_wiki_site --open-zones 9/10/11) + zone1check --release --dir op die builds (`z11wiki/w*.log`, `wcheck*.log`).
+- **Bezig:** niets. Uitslag: vadsrijk 9 = 1619 pagina's, 10 = 1795, 11 = 1949; elk 0 dode links, zone1check --release 0 tekst-/naam-/kaart-/onthullingslekken.
+  Hoofdwiki (make_wiki_site --no-landing): 9 = 5022 pagina's (437 weg), 10 = 5241 (218 weg), 11 = 0 dode links (68 weg); tekstcheck 0 lekken,
+  onthulling.lek 0 (de kaartcheck van zone1check hoort niet bij de hoofdwiki: geen data/kaart.js, die crasht daar, zoals bij zone 10).
 - **Volgende:** als de integrator het zegt: `126-z11` opnieuw mergen (afwerking: cosmetica + 2 zone-10-portalen, finale: muziek), dan dump opnieuw
   (VadsrijkWeb), kaart.py, en de checks 9/10/11 opnieuw (commando's hieronder).
 - **Checks:** `python tools/make_vadsrijk_site.py --open-zones N --out site_build/rN` en `python tools/wiki_site/vadsrijk/zone1check.py --release
