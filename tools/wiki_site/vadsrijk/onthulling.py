@@ -386,7 +386,8 @@ def pas_toe(bron, data):
     # -- the browser's lang keys (vertaal.js): nothing of the raid or the reveal
     vt = data.get("vertaal") or {}
     data["vertaal"] = {k: v for k, v in vt.items() if not re.search(r"z8raid|raid8|z8verhaal\.(na|onthuld)|z9verhaal\.(brief|scene)|zone10verhaal\.(scene|brief|tablet|na)|"
-                                                                  r"zone11(raid|finale)|zone11verhaal\.(scene|brief|na)|zone11_(raid|finale|keizer|katje)|raid11", k)
+                                                                  r"zone11(raid|finale)|zone11verhaal\.(scene|brief|na|spinhol)|zone11_(raid|finale|keizer|katje)|raid11|"
+                                                                  r"zone11\w*\.(\w+\.)*\w*(vingerwacht|spinhol|eerste_kom|kam_ademt|offerschaal)", k)
                        and not NOOIT_11.search(k) and not NOOIT_11.search(str(v))
                        and not (re.search(r"zone11", k) and (Z11_WEG.search(str(v)) or Z11_PLEK_WEG.search(k.rsplit(".", 1)[-1].split(":")[-1])))
                        and not (k.startswith("loot:") and k[5:] in weg_items)

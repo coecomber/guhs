@@ -59,10 +59,10 @@ def kaartjes(b, z, P):
     # the Uitgeholden
     uit.append(_kaart("The Uitgeholden", "De Uitgeholden", p(
         "Grey shells that only follow orders. A hollow guh asks for nothing. Give him something anyway: a biscuit, a sock, a flower from the Geefmandje. "
-        "Three times. The skinny Blubs, mice and grabbed guhs need a nibble too: that counts as cheering up, without a fight. The Mika's flee in a puff of smoke, "
+        "Three times. The skinny Blubs and mice need a nibble too: that counts as cheering up, without a fight. The Mika's flee in a puff of smoke, "
         "like everywhere.",
         "Grauwe omhulsels die alleen nog bevelen volgen. Een holle guh vraagt niks. Geef hem toch iets: een koekje, een sok, een bloem uit het Geefmandje. "
-        "Drie keer. De magere Blubs, muisjes en gegrepen guhs willen ook een knabbel: dat telt als opvrolijken, zonder gevecht. De Mika's vluchten in een "
+        "Drie keer. De magere Blubs en muisjes willen ook een knabbel: dat telt als opvrolijken, zonder gevecht. De Mika's vluchten in een "
         "rookpluim, zoals overal.")))
     # the games
     li = ""

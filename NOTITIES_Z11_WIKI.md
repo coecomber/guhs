@@ -1,11 +1,14 @@
 # NOTITIES_Z11_WIKI: zone 11 Het Keizerrijk op guhs.nl/vadsrijk (slice wiki, 126-z11-wiki)
 
 ## HERVATTEN
-- **Klaar:** zie "Wat erin zit" hieronder.
-- **Bezig:** runtime dump (VadsrijkWeb) + nevel_java.json, daarna builds 9 / 10 / 11 + zone1check --release.
-- **Volgende:** kaart.py opnieuw bakken (mist_10 + zone-11-omtrek), checks, notities bijwerken, commit.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <wt> kaartPak runGameTestServer --offline -Pgt=VadsrijkWeb` -> `guhs_vw_tools/z11wiki/web1.log`
-- **Verzoeken:** (geen)
+- **Klaar:** alles hieronder; runtime dump opnieuw (VadsrijkWeb 6/6, `guhs_vw_tools/z11wiki/web1.log`), nevel_java.json opnieuw gedumpt (gelijk: OK),
+  kaart opnieuw gebakken (`z11wiki/kaart1.log`), vadsrijk-site 9/10/11 gebouwd + zone1check --release: 0 lekken, 0 dode links.
+- **Bezig:** hoofdwiki (make_wiki_site --open-zones 9/10/11) + zone1check --release --dir op die builds (`z11wiki/w*.log`, `wcheck*.log`).
+- **Volgende:** als de integrator het zegt: `126-z11` opnieuw mergen (afwerking: cosmetica + 2 zone-10-portalen, finale: muziek), dan dump opnieuw
+  (VadsrijkWeb), kaart.py, en de checks 9/10/11 opnieuw (commando's hieronder).
+- **Checks:** `python tools/make_vadsrijk_site.py --open-zones N --out site_build/rN` en `python tools/wiki_site/vadsrijk/zone1check.py --release
+  --open-zones N --dir site_build/rN` (N = 9, 10, 11; ~4 min samen, parallel kan).
+- **Verzoeken:** geen.
 
 ## Opdracht
 Wiki voor zone 11 achter `--open-zones 11` (zone 10 blijft op 10, live is 9); spoilerregel BOUWPLAN11 10 / VERHAAL11: niets van hq14+ op de site
