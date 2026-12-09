@@ -66,7 +66,7 @@ public final class Z11Verhaaltjes {
 
     /** The stamp itself (also the dev/test entry). */
     public static void stempel(ServerLevel sl, ServerPlayer p) {
-        p.displayClientMessage(Component.translatable("vadsrijk.zone11afwerking.goedgekeurd").withStyle(ChatFormatting.GREEN), true);
+        p.sendOverlayMessage(Component.translatable("vadsrijk.zone11afwerking.goedgekeurd").withStyle(ChatFormatting.GREEN));
         sl.playSound(null, p.blockPosition(), SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.8f, 1.4f);
         double hoek = Math.toRadians(p.yBodyRot);
         sl.sendParticles(p, new DustParticleOptions(0x3CB44A, 0.9f), true, false, p.getX() - Math.cos(hoek) * 0.4, p.getY() + 0.9,
