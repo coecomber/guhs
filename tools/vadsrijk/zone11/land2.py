@@ -858,7 +858,7 @@ def lekke_buis():
 
 def moestuin(W, r, n):
     """an empty vegetable garden (moestuin n): beds of bare earth (tint) between plank paths, a fence, a water butt, a sign. What
-    grows in it and the water from the station are per viewer (switch zone11_moestuin_<n>, kleur's decor: VERZOEK)."""
+    grows in it and the water from the station are per viewer: kleur's decor soort moestuin (ring = n) on the garden's middle."""
     x0, z0, x1, z1 = r
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1):
@@ -870,6 +870,8 @@ def moestuin(W, r, n):
                 W.zet(x, Y - 1, z, "spruce_planks")
             else:
                 W.zet(x, Y - 1, z, "coarse_dirt")
+    # kleur's per-viewer decor (switch zone11_moestuin_<n>): crops on the bare beds within 7 and water in the plank paths
+    W.zet((x0 + x1) // 2, Y, (z0 + z1) // 2, f"guhs:vr_zone11_decor[facing=south,ring={n},soort=moestuin]")
     W.zet(x1 - 1, Y, z1 - 1, "water_cauldron[level=3]")
     W.zet(x0 + 1, Y, z1 - 1, "composter[level=3]")
     S.bord(W, (x0 + x1) // 2 + 1, Y, z0, ["MOESTUIN", "", "(nog niks)", ""], rot=8)

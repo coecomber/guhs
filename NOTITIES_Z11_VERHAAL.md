@@ -7,9 +7,12 @@
   (al mijn ankers bestaan; hun exacte plekken met mijn id's winnen vanzelf).
 - **Bezig:** niets.
 - **Volgende:** na de merge in 126-z11 de gerichte tests nog eens (met wezens/finale erbij moet de robot 59/59 halen); dan de verzoeken.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline
-  -Pgt=Z11Verhaal,Z11Contract,Z8Contract,Z10Verhaal,VadsrijkFtb`, log `guhs_vw_tools/z11verhaal/t4.log` (35/35) en t5.log (35/35, na de raid-wijziging).
-  De robot: 51/59 gehaald, 8 wachten op de wezens-slice (opvrolijkdoelen), geen problemen, level 92 -> 97.
+- **Laatste test (na merge 126-z11 = 40faeac80):** `-Pgt=Z11Verhaal,Z11Contract`, log `guhs_vw_tools/z11verhaal/t7.log`: alles groen behalve
+  `boekEnReizen` (de hints `vadsrijk.voltooiing.hint.rijdier.<ploegos|pompdraisine|formulierenvlieger>` zijn van rijden). Robot 59/59, level 92 -> 98.
+  Na de merge: castfiguren van wezens krijgen mijn zichtregel (reflectie op `Z11Figuren.ZICHT`) en de set-tag (elke seconde, `Z11Haken.setTags`);
+  een gever biedt zijn volgende quest ook aan terwijl een andere van hem loopt (eigen vraagscherm); Fluister/Hendel/Drukduim staan alleen in de raid
+  (tekst en plek van de raid); Gids-knoppen "De Schaal opnieuw" (`zone11_finale:opnieuw`) en "De vleugels opnieuw" (`zone11_finale:scene:vleugels`);
+  veldbaas-stand-in ook als de baas bestaat maar niemand `zone11_veldbaas` beantwoordt.
 - **Verzoeken:** hoofdstuk 5.
 
 ## 1. Wat waar
@@ -100,6 +103,7 @@
 | land3 | `zone11_kelderluik` (luik met het verfspatje boven De Kleurkelder), `zone11_roze_krijt_1..5`, `zone11_loketraam`, `zone11_aanvraag_een` (archief), `zone11_beeld_keizer`, `zone11_dak_krabbel`, `zone11_rapportblad_1..5`, `zone11_toeter_tas`, `zone11_posterplein`, `zone11_grote_toeter` (boven in De Omroeptoren: een vloer op `zone11_omroeptop`), `zone11_potjes` | idem | open |
 | land4 | `zone11_kazernedeur`, `zone11_eerste_kom` (de losse steen onder de onderste trede), `zone11_spinhol` (een spleet tussen twee overlopen waar je in kunt bukken), vloer bij `zone11_troonbalkon` en `zone11_finale_ingang` | idem | open |
 | kleur | de npc-sets: tag `zone11_set:<ring>:<voor|na>` staat op mijn `Z11Guh` (ook voor wezens' castfiguren als die mijn id's overnemen, zie wezens) | per kijker | open |
+| wezens | de "_na"-figuren (`zone11_opa_zucht_na`, `zone11_edammer_na`, `zone11_raclette_na`, `zone11_volgende_na`) dezelfde rol geven als hun persoon en in `Z11Figuur.npcId()` het "_na" weglaten (nu blijven ze een gewone guh naast een castmodel) | zelfde gezicht in beide sets | open |
 | wezens | stuur `zone11:voer_holle_guh` (na de derde gave), `voer_muisje`, `voer_blub`, `voer_gegrepen_guh`, `volle_haak` (gave in een Grijperhaak), `<kudde|pomp|kolos|vingerwacht>_vol`; luister naar `zone11_veldbaas:<id>` (veldbaas nu oproepen); geef castfiguren voor mijn npc-id's alleen met de set-tag (`Z11Zicht.setTag`) en `Z11Zicht.ziet` in broadcastToPlayer, of laat de "_na"-id's en Kaarsvet/Krabbel/Piepvel/Drukduim/de Vingers bij mijn `Z11Guh` | anders zien alle spelers beide sets | open |
 | raid | eerste clear: `extra("zone11raid").clear` + `Z11Stand.zet(zone11_raid)` en/of melding `zone11:raid_klaar`; de drie scenes mag de raid zelf vragen met `zone11_scene:piepvel_vrij+vijf_vingers+troondeur` (dan doe ik de boekhouding, niet twee keer); Fluister/Hendel: mijn NpcDef wordt overschreven als jij dezelfde id registreert | hq17 doel 0, FTB raid11, Krabbel en Piepvel zichtbaar | open |
 | finale | `zone11_finale:start` (start de kopie); aan het eind `keizer_verslagen` + `zone11_schaal_vol` + melding `zone11:finale_klaar`; neem `vr_zone11_pluiskoek` uit de tas bij het geven; ondersteun `zone11_finale:vahoegje_groot`, `:vleugels`, `:bloeiwegen` en meld aan hun eind `zone11:vahoegje` / `vleugels` / `bloeiwegen` (anders na 3 minuten mijn tekstversie); `zone11_aftiteling` speelt ook `na_de_aftiteling` (met de briefjesregel bij 28 briefjes of na_1 klaar) | hq17, hq18 | open |

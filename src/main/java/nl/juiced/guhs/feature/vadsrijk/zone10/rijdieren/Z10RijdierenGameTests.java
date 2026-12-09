@@ -169,7 +169,7 @@ public class Z10RijdierenGameTests {
             helper.assertTrue(!s.zweeft() && !s.vliegt() && !s.stevig() && !s.water() && !s.glijdt() && s.zitplaatsen() == 1 && !s.traag(), s.id() + ": a plain land mount");
         }
         helper.assertTrue(LORRE.heeft(RijdierSoort.Eigenschap.WEGRIJDER) && LORRE.heeft(RijdierSoort.Eigenschap.SPOOR), "the Mijnlorre: road and rails");
-        helper.assertTrue(LORRE.snelheidOp(1, true) > LORRE.snelheidOp(1, false) * 1.3 && LORRE.snelheidOp(1, true) > vahoegje - 0.01,
+        helper.assertTrue(LORRE.snelheidOp(1, true) > LORRE.snelheidOp(1, false) * 1.3 && LORRE.snelheidOp(1, true) > vahoegje - 0.02,   // (z11-rijden: the Vahoegje is 0.37 now, ronde 13; the lorre stays 0.354, just below it)
                 "the Mijnlorre on road and rail: about the Vahoegje, much slower off them: " + LORRE.snelheidOp(1, true) + " / " + LORRE.snelheidOp(1, false));
         helper.assertTrue(BOK.heeft(RijdierSoort.Eigenschap.HOOGSTAP) && BOK.stap() == RijdierSoort.HOOG_STAP && LORRE.stap() == RijdierSoort.STAP && RUPS.stap() == RijdierSoort.STAP,
                 "only the Rotsbok steps 3");

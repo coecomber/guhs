@@ -258,15 +258,34 @@ public class DraisineWagen extends Entity {
         s = ns;
     }
 
-    /** Is the way blocked at p (solid blocks where the rider's body would go: the pipe running into the rock)? */
+    /**
+     * Is the way blocked at p: solid blocks where the rider's body would go (the pipe running into the rock), or no rails there at all (the
+     * pipe's first stretch out of De Holle Berg has none: the land lays rails only where there is a deck)? Only in loaded chunks; a rail
+     * anywhere in the 3 x 3 x 3 round the spot counts (the track's line cuts the corners of the rails' 4-connected staircase).
+     */
     boolean dicht(Vec3 p) {
         BlockPos a = BlockPos.containing(p.x, p.y + 1.2, p.z);
         if (!level().isLoaded(a)) {
             return false;   // (never load a chunk for this; the rider's own chunks are loaded anyway)
         }
-        return !level().getBlockState(a).getCollisionShape(level(), a).isEmpty()
-                && !level().getBlockState(a.above()).getCollisionShape(level(), a.above()).isEmpty();
+        if (!level().getBlockState(a).getCollisionShape(level(), a).isEmpty()
+                && !level().getBlockState(a.above()).getCollisionShape(level(), a.above()).isEmpty()) {
+            return true;
+        }
+        if (!RAILS_NODIG) {
+            return false;
+        }
+        BlockPos m = BlockPos.containing(p.x, p.y, p.z);
+        for (BlockPos q : BlockPos.betweenClosed(m.offset(-1, -1, -1), m.offset(1, 1, 1))) {
+            if (net.minecraft.world.level.block.BaseRailBlock.isRail(level().getBlockState(q))) {
+                return false;
+            }
+        }
+        return true;
     }
+
+    /** (tests: a wagon in the test world, far from any real pipe) rails are not needed under it. */
+    static boolean RAILS_NODIG = true;
 
     /**
      * Which way onto track {@code w.b} at a wissel: -1 / +1 = along it toward smaller / bigger s; 0 = stay on this track. With a choice

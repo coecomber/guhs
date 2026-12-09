@@ -68,6 +68,7 @@ STEDEN = {
     "zone11_holle_hoeve": (11, "zone11_holle_hoeve", "zone11_terugportaal_holle_hoeve", (5805, 94, -3300)),
     "zone11_kruimelkuil": (11, "zone11_kruimelkuil", "zone11_terugportaal_kruimelkuil", (6240, 85, -2620)),
     "zone11_wachtrijplein": (11, "zone11_wachtrijplein", "zone11_terugportaal_wachtrijplein", (6390, 113, -3265)),
+    "zone11_kleurkelder": (11, "zone11_kleurkelder", "zone11_terugportaal_kleurkelder", (6650, 106, -3421)),   # z11-land3 VERZOEK: De Kleurkelder (cellar, spot from land3.py)
     "rozenkloof": (6, "z6_rozenkloof", "terugportaal_rozenkloof", (3392, 69, -714)),
     "saffraanpoort": (6, "z6_saffraanpoort", "terugportaal_saffraanpoort", (3756, 71, -863)),
     "vadswatt": (7, "z7_vadswatt", "terugportaal_vadswatt", (3840, 64, -1868)),     # 1.11: the Centrale plein (zone7/bouw7 stamps it too)
@@ -92,6 +93,7 @@ GEBIED = {
     "zone11_holle_hoeve": (5761, -3344, 5849, -3256),
     "zone11_kruimelkuil": (6196, -2664, 6284, -2576),
     "zone11_wachtrijplein": (6358, -3297, 6422, -3233),
+    "zone11_kleurkelder": (6630, -3440, 6670, -3400),   # z11-land3 VERZOEK
     "z3_honingtak": (1244, -736, 1564, -416), "z4_lampionhaven": (1780, -531, 1912, -409), "z5_hoogvads": (2526, -625, 2907, -415), "z5_luchthaven": (2578, -467, 2682, -345),
     "z6_rozenkloof": (3236, -800, 3500, -652), "z6_saffraanpoort": (3634, -950, 3890, -742),
     "z7_vadswatt": (3604, -2182, 4096, -1680), "z8_driesprong": (5135, -285, 5250, -205),

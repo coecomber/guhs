@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guhs:block/vadsrijk/zone11/potjes"
+    },
+    "facing=east": {
+      "model": "guhs:block/vadsrijk/zone11/potjes",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guhs:block/vadsrijk/zone11/potjes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guhs:block/vadsrijk/zone11/potjes",
+      "y": 270
+    }
+  }
+}

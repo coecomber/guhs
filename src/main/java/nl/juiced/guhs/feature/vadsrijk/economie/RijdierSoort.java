@@ -77,7 +77,7 @@ public enum RijdierSoort {
      * the islands with books 1-5 at 100 %, the mainland with books 6-11 at 100 %), elsewhere a land mount; the barriers and the zone gate
      * still push it back like any rider. 370 % on the ground and in the air: exactly the Guhwolf (the shared fastest land mount).
      */
-    VAHOEGJE(0.37, 0.70, 0, 1.40, "baas", 1.9f, 1.9f, Eigenschap.VLIEGT),   // zone11-rijden: 0.37 = the Guhwolf (ronde 13: the shared fastest)
+    VAHOEGJE(0.37, 0.70, 0, 2.05, "baas", 1.9f, 2.6f, Eigenschap.VLIEGT),   // zone11-rijden: 0.37 = the Guhwolf (ronde 13: the shared fastest); seat 2.05 + hitbox 2.6 for finale's grown model (3.3 high, like the Pluimguh/Ploegos: hitbox = seat + 0.5)
     /**
      * Het Piep Paradijs (piep-wezens): the grown Pluiseenhoorn, for who petted every friend of the Knuffelalbum
      * ({@code piep.wezens.PpWezens}, action {@code pp_rijdier:eenhoorn}). A neat all-rounder between the Pluimguh and the Knuffelhert

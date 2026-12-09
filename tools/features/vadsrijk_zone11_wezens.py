@@ -64,7 +64,7 @@ BUIG = ["U... u ziet er... gekleurd uit.", "Goedendag. Ik bedoel: goede dag. Een
         "Ik pomp niet meer. Ik zwaai. Kijk. *(zwaait verkeerd om)*"]
 HUISDIEREN = {
     "bloeilammetje": ("Bloeilammetje", "Een wit lammetje met roze krulletjes en een madeliefje achter zijn oor. Waar het stilstaat, groeien even bloemetjes. "
-                      "Blaat vals als jij springt.", "Van Herderin Bel, na De Uitgeholde Kudde.", "Vads +55 (het houdt je fris)"),
+                      "Blaat vals als jij springt.", "Van Herderin Bel, na De Uitgeholde Kudde.", "Vads +50 (het houdt je fris)"),
     "pompmuisje": ("Pompmuisje", "Een rond pieppiepmuisje met een kraantje als hoedje. Rent rondjes om je heen als jij rent. Sta je stil, dan draait het "
                    "aan zijn kraantje en komt er een druppel uit.", "Een quest van Pompwachter Lekje.", "Loopsnelheid +3%% (het rent je vooruit)"),
     "stempelpootje": ("Stempelpootje", "Een levend stempeltje op vier pootjes, met roze inkt. Stempelt hartjes achter je op de grond. Stempelt soms je schoen.",

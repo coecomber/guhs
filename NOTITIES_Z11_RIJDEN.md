@@ -1,14 +1,19 @@
 # Zone 11, slice rijden: Ploegos, Pompdraisine (+ draisinenet), Formulierenvlieger (A + B), Vahoegje 0.37 + vleugelregel (2026-12-08)
 
 ## HERVATTEN
-- **Branch** `126-z11-rijden` (vanaf 26bcbb906 = zone 10 af + contract). Worktree `guhs_vw_z11_rijden`.
-- **Af:** zie hieronder (alles gebouwd); `-Pgt=Z11Rijden,Z11Contract` 20/20 groen (13 eigen), log `guhs_vw_tools/z11rijden/test3.log`.
-- **Bezig:** niets.
-- **Volgende:** na de merge van `126-z11-land` niets te doen voor het net (Draisinenet leest dan zelf `land.json` "leidingen"); wel even
-  `/guhs vadsrijk zone11rijden net lijst` in de testclient. Verzoeken hieronder.
-- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z11Contract`,
-  log `guhs_vw_tools/z11rijden/test3.log`. Gedeelde rijdiercode gewijzigd: de integrator draait best ook eens
-  `-Pgt=VadsrijkRijdieren,VadsrijkTRijdier,Continent,Z7Rijdieren,Z8Rijdieren,Z10Rijdieren,VahoegjeGroei` (niet gedaan: alleen eigen tests).
+- **Branch** `126-z11-rijden`; `126-z11` 7d711c04d gemerged (lang via `lang3.py HEAD 126-z11`). Alles af, niets bezig.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh C:/Users/Juiced/Documents/MineScapeStory/guhs_vw_z11_rijden kaartPak runGameTestServer --offline -Pgt=Z11Rijden,Z10Rijdieren,VadsrijkVoltooiing,Z11Verhaal,Z11Contract`
+  = **41/41 groen**, log `guhs_vw_tools/z11rijden/test6.log`.
+- **Run1-fixes (integrator):** `Z10RijdierenGameTests.balans` referentie `vahoegje - 0.02` (Vahoegje 0,37, lorre blijft 0,354);
+  boekhints `vadsrijk.voltooiing.hint.rijdier.ploegos|pompdraisine|formulierenvlieger` (TF-module); Vahoegje zit 2,05 en hitbox 1,9 x 2,6
+  voor finale's nieuwe model (finale zet zelf `Uiterlijk.eigenModel` op 2,05 / -0,12; hitbox = zit + 0,5 zoals Pluimguh/Ploegos).
+- **Net:** leest `land.json` + land1..4 "leidingen" samen (`Draisinenet.samen`); land3 `helling_kleurkelder`, land4 trap Laatste Tree; de
+  ankers `zone11_draisine_kleurkelder` / `_laatste_tree` zetten die gratis draisines op hun eigen halte (test `net`).
+  Buisbegin tegen de echte tegels: geen rots boven de rails, wel geen rails/dek in de eerste ~14 (pers_1) en ~22 (pers_2) blok, en
+  noordwest ligt ~170 blok over De Grauwe Kammen boven y 124: die punten vallen uit de baan, en de wagen stopt (draaischijf) waar geen rail ligt.
+- **Nieuw:** Knipsels vlieger staat geparkeerd op `zone11_omroeptop` (klik = geleende vlieger), want rq_vlieger vraagt de sprong voordat de
+  vlieger van jou is en niemand riep `proefvlieger` aan. rq_draisine kan met de gratis draisine van Kamp Lekke Buis.
+- **Volgende:** testclient: `net lijst`, een rit over de gordel, de vlieger van de Omroeptoren, Vahoegje met/zonder vleugels.
 
 ## Rijdieren (SPELEN11 4, BESLOTEN S4)
 | | A (quest) | B (te verdienen, eigen model) | Beweging |
@@ -86,10 +91,9 @@ Zone 11 open: `/guhs vadsrijk zones open 11` + opnieuw inloggen; plekken `/guhs 
 - `RijdierEntity.travel` doet niets als het rijdier zelf ergens op zit (de wagen plaatst hem); hij kijkt dan de kant van zijn voertuig op.
 
 ## Verzoeken
-- **land:** op- en afritten (of oversteektrappen) bij **De Kleurkelder** (oostkust-buis, ring III) en **Kamp Laatste Tree** (noordwest-buis,
-  ring IV): nu hebben ring III en IV geen haltes, dus staat de gratis draisine van die kampen op de dichtstbijzijnde halte van een ander land.
-  Optioneel een anker `zone11_draisine_<kamp>` in `land.json` (plek op het plateau) als je een andere halte wilt dan de dichtste.
-  Na de merge leest het net `land.json` "leidingen" zelf; houd die sleutel en het formaat (`spoor`, `hellingen`, `trappen`).
+- **land:** (gedaan door land3/land4) halte bij De Kleurkelder en Kamp Laatste Tree. Houd "leidingen" en het formaat (`spoor`, `hellingen`,
+  `trappen`). Nog open (klein): de eerste ~170 blok van de noordwest-buis liggen boven De Grauwe Kammen (dicht voor iedereen): daar rijdt
+  niets; als dat stuk bereikbaar moet zijn, moet de Kammen-barriere er een gat voor krijgen.
 - **verhaal:** rq_ploegos beloning `zone11_rijdier:ploegos`; rq_draisine: doel `meld zone11:draisine_rit`, beloning `zone11_rijdier:pompdraisine`,
   Monteur Spaak kan de rol `zone11_draisine:lekke_buis` krijgen (meteen op het net); rq_vlieger: een klikding of Knipsel bovenop De Omroeptoren
   met `zone11_rijdier:proefvlieger`, doel `meld zone11:vliegersprong`, beloning `zone11_rijdier:formulierenvlieger`. Boekrijen voor de
@@ -99,4 +103,4 @@ Zone 11 open: `/guhs vadsrijk zones open 11` + opnieuw inloggen; plekken `/guhs 
 - **finale:** het eindmodel van Vahoegje en de B-vorm **Avondroze Vahoegje** (bron: Verkenningsboek zone 11 op 100 %): als vacht met eigen
   model (`Uiterlijk.eigenModel(RijdierSoort.VAHOEGJE, "avondroze_vahoegje", ...)`, geo `vr_eco_vahoegje_avondroze_vahoegje`); de concepten
   staan al in `renders-keizerrijk/_bron/wezens/modellen/rijdier_vahoegje*`. Mijn `magVliegen` werkt met elk model.
-- **integrator:** `economie/client/RijdierScherm`: de Formulierenvlieger is 6,3 hoog (voorbeeld kleiner tekenen, zoals de Glimrups-uitzondering).
+- **integrator:** (gedaan, met ok) `RijdierScherm`: de Formulierenvlieger in het voorbeeld getekend op 6,6 hoog (gemerkt `z11-rijden VERZOEK`).

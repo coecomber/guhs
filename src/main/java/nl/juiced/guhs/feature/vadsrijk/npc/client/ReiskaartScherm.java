@@ -165,6 +165,7 @@ public final class ReiskaartScherm extends Screen implements nl.juiced.guhs.feat
                 mist(g, d, p.staat() == Reiskaart.TEASER);
             }
         }
+        nl.juiced.guhs.feature.vadsrijk.zone11.kleur.client.Z11Kaart.teken(g, sx(0), sy(0));   // z11-kleur VERZOEK: Het Keizerrijk grey / coloured per player
         // the airship routes, dotted (bright between two open places)
         long t = Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getGameTime() : 0;
         for (String[] r : ReiskaartIndeling.ROUTES) {

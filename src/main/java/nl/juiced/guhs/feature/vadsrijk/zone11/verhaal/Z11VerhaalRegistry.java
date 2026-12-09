@@ -115,6 +115,7 @@ public final class Z11VerhaalRegistry {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GUH.get(), GuhEntity.createAttributes().build()));
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(Z11Zicht::verbind));
         NpcHaken.EIGEN_POI.add(id -> id.startsWith("zone11_"));   // the zone11_ places are found by this slice's own check
         // the zone's book page shows only once the server opened zone 11 (until then the grey "???" row)
         Voltooiing.VERBORGEN.put(Z11Ids.BOEK, p -> ZonePoort.open() >= Z11Ids.ZONE);
@@ -148,6 +149,11 @@ public final class Z11VerhaalRegistry {
     public static void payloads(PayloadRegistrar registrar) {
         registrar.playToClient(Z11Verhaal.HerinneringPayload.TYPE, Z11Verhaal.HerinneringPayload.STREAM_CODEC,
                 (s, c) -> c.enqueueWork(() -> Z11Verhaal.herinneringTot = System.currentTimeMillis() + s.ticks() * 50L));
+        registrar.playToServer(Z11Verhaal.HerinneringKnop.TYPE, Z11Verhaal.HerinneringKnop.STREAM_CODEC, (s, c) -> c.enqueueWork(() -> {
+            if (c.player() instanceof ServerPlayer p) {
+                Z11Verhaal.knop(p, s.wat());
+            }
+        }));
     }
 
     /** The craft teachers' workshops (Kaarsvet's cellar, Kamp Lekke Buis). */
