@@ -3,6 +3,10 @@
 ## HERVATTEN
 - **Klaar:** alles hieronder; runtime dump opnieuw (VadsrijkWeb 6/6, `guhs_vw_tools/z11wiki/web1.log`), nevel_java.json opnieuw gedumpt (gelijk: OK),
   kaart opnieuw gebakken (`z11wiki/kaart1.log`), vadsrijk-site 9/10/11 gebouwd + zone1check --release: 0 lekken, 0 dode links.
+- **2026-12-09 middag:** final 126-z11 (f9cd075d2) gemerged (lang via lang3.py: 7 sleutels erbij), de drie afwerking-cosmetica
+  (Precies Passend Kroontje = finale, Grijphaakje + Sokjes = raid) van de site (`Z11_KLEDING_WEG`, NOOIT_11), dump opnieuw (`z11wiki/web2.log`, 6/6),
+  kaart opnieuw (tegels gelijk), checks 9/10/11 opnieuw: 0 lekken, 0 dode links. Gevonden en gerepareerd: twee regexen hadden een backspace-teken
+  in plaats van `` (mijn Z11_WEG en de prestaties-regel van zone 10 in poort.py; een heredoc slikt `\`).
 - **Bezig:** niets. Uitslag: vadsrijk 9 = 1619 pagina's, 10 = 1795, 11 = 1949; elk 0 dode links, zone1check --release 0 tekst-/naam-/kaart-/onthullingslekken.
   Hoofdwiki (make_wiki_site --no-landing): 9 = 5022 pagina's (437 weg), 10 = 5241 (218 weg), 11 = 0 dode links (68 weg); tekstcheck 0 lekken,
   onthulling.lek 0 (de kaartcheck van zone1check hoort niet bij de hoofdwiki: geen data/kaart.js, die crasht daar, zoals bij zone 10).
