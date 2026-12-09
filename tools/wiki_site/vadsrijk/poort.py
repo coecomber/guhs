@@ -278,8 +278,8 @@ def filter_data(full, n):
         if isinstance(ru.get(k), dict):
             ru[k] = {r: v for r, v in ru[k].items() if r in rij and tz(r, " ".join(map(str, v))) <= n}
     if isinstance(ru.get("prestaties"), list):
-        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone (?:[2-9]|1\d)", x) or
-                            re.search(r"zone (\d+)", x) and int(re.search(r"zone (\d+)", x)[1]) <= n and tz(x) <= n]
+        ru["prestaties"] = [x for x in ru["prestaties"] if tz(x) <= n and not re.search(r"zone (?:[2-9]|1\d)\b", x) or
+                            re.search(r"zone (\d+)\b", x) and int(re.search(r"zone (\d+)\b", x)[1]) <= n and tz(x) <= n]
     # nested references to removed things (item sources, boss loot, NPC quest lists, ...)
     weg = set()
     for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen"):

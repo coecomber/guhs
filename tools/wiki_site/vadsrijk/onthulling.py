@@ -68,11 +68,11 @@ OVERAL = re.compile(r"Brie van Bluf|Lange Vinger|Generaal Brie|Rijdende Burcht|D
 
 # ---- zone 11 --------------------------------------------------------------------------------------------------------------------
 # what only exists from hq14 on (the kitten, the Kinderbriefjes, the raid, the finale, what comes after): as text anywhere in zone-11 things
-Z11_WEG = re.compile(r"[Kk]atje|[Kk]ater|[Kk]itten|[Pp]oesje|Kinderbriefj|[Bb]riefjes? aan de Keizer|Lieve Keizer|Bloeiweg|[Aa]ftiteling|"
+Z11_WEG = re.compile(r"\b[Kk]atje|\b[Kk]ater\b|[Kk]itten|[Pp]oesje|Kinderbriefj|[Bb]riefjes? aan de Keizer|Lieve Keizer|Bloeiweg|[Aa]ftiteling|"
                      r"[Pp]luiskoek|Wie wil er nog|Avondroze|Roze Maantje|Hof van Nooitgenoeg|[Ww]elgenoeg|WELGENOEG|Camembert|Mascarpone|"
                      r"Pecorino|Manchego|Opper-Grijper|Kale Kerker|[Tt]roondeur|[Tt]roonzaal|[Tt]roonbalkon|[Tt]roonburcht|Poortkamer|Eerste Kom|"
                      r"eerste kom|kam ademt|berg ademt|Duimtoren|Grijpkazerne|[Kk]eukenkat|Precies Passend|[Vv]leugels? van Vahoegje|Vahoegje groot|De Lege Schaal in|in de Schaal|[Ss]chaal vol|volle Schaal|"
-                     r"Keizer verslagen|keizer_verslagen|Vol Schaaltje|[Gg]egrepen guh")
+                     r"Keizer verslagen|keizer_verslagen|Vol Schaaltje|[Gg]egrepen guh|Grijphaakje|zone11_(?:kroontje|grijphaakje|sokjes)")
 # quests of hq14+ (with the side quests that come after them, the letters "Uit Nooitgenoeg" whose last ones lie in the kazerne and on
 # the throne balcony, and the Kinderbriefjes' own quest)
 Z11_QUEST_WEG = {"zone11_hq14_hongertrappen", "zone11_hq15_grijpkazerne", "zone11_hq16_duimpoort", "zone11_hq17_lege_schaal", "zone11_hq18_thuis",
@@ -95,6 +95,8 @@ Z11_ITEM_WEG = re.compile(r"^(?:vr_)?zone11_(raid_|finale_|baas_wijsvingerzwaard
                           r"brievenbusje|precies_kroontje|bloeischaaltje)|vd_briefje|pluiskoek)")
 Z11_GIDS_WEG = {"zone11_burcht", "zone11_lege_schaal", "zone11_vleugels", "zone11_schaal"}
 Z11_HUISDIER_WEG = {"roze_maantje"}
+# the Kledingkast things of hq14+: the finale's Precies Passend Kroontje, the raid's Grijphaakje and Sokjes (afwerking)
+Z11_KLEDING_WEG = {"zone11_kroontje", "zone11_grijphaakje", "zone11_sokjes"}
 Z11_RIJDIER_WEG = {"avondroze_vahoegje", "avondroze"}
 
 VERKLAPT_NL = "(Dit stukje verklapt het verhaal: speel het zelf!)"
@@ -242,6 +244,11 @@ def _z11_weg(data):
                 elif isinstance(v, list):
                     ru[k][r] = [a for a in v if not Z11_WEG.search(str(a)) and not any(w in str(a) for w in Z11_RIJDIER_WEG)]
     houd("gids", lambda g: g["id"] not in Z11_GIDS_WEG)
+    kl = data.get("kleding") or {}
+    if isinstance(kl.get("dingen"), list):
+        voor = len(kl["dingen"])
+        kl["dingen"] = [x for x in kl["dingen"] if _id(x) not in Z11_KLEDING_WEG]
+        tel["kleding"] = voor - len(kl["dingen"])
     houd("geheimen_lijst", lambda g: not Z11_PLEK_WEG.search(_id(g).split(":")[-1]) and g.get("gebied") not in Z11_GEBIED_WEG and not _in_schaal(g.get("pos")))
     data["geheimen"] = {k: v for k, v in data.get("geheimen", {}).items() if k not in Z11_GEBIED_WEG}
     for v in data.get("vindplekken") or []:
@@ -521,7 +528,7 @@ ACHTER_KLIK = re.compile(r"Doornguhsje|Doornslot|Rijdende Burcht|Generaal Brie|G
 # 126-z11-wiki: words of hq14+ of zone 11 that are NOWHERE on the site, not even behind a click (checked on the raw files)
 NOOIT_11 = re.compile(r"Kinderbriefj|Lieve Keizer|Bloeiweg|Hof van Nooitgenoeg|[Ww]elgenoeg|WELGENOEG|Camembert|Mascarpone|Pecorino|Manchego|"
                       r"Opper-Grijper|Kale Kerker|[Tt]roondeur|Poortkamer|Eerste Kom|kam ademt|Duimtoren|Grijpkazerne|Avondroze|Roze Maantje|"
-                      r"Precies Passend|Keizer-Mika verslagen|Vol Schaaltje|[Gg]egrepen guh|zone11_(?:hq1[4-8]|r4_[124-6]|na_\d|r3_10)|vr_zone11_(?:raid|finale)")
+                      r"Precies Passend|Keizer-Mika verslagen|Vol Schaaltje|[Gg]egrepen guh|Grijphaakje|zone11_(?:kroontje|grijphaakje|sokjes)|zone11_(?:hq1[4-8]|r4_[124-6]|na_\d|r3_10)|vr_zone11_(?:raid|finale)")
 
 
 def controle(tekst, n=99):
