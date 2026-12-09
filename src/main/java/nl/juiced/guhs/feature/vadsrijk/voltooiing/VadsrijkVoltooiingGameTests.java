@@ -285,7 +285,7 @@ public class VadsrijkVoltooiingGameTests {
         }
     }
 
-    /** z8: "Nerd" belongs to the whole continent: nobody has it yet; who wore it wears no title now (never some other one), told once. */
+    /** z8: "Nerd" belongs to the whole continent; 1.13.0: the continent is complete, so every continent page rewarded = Nerd. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void nerdKomtLater(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
@@ -299,16 +299,15 @@ public class VadsrijkVoltooiingGameTests {
             }
             helper.assertTrue(nerd != null && VoltooiingTitels.CONTINENT.containsAll(List.of("zone8", "zone9", "zone10", "zone11", "zone8_niemandsland"))
                     && VoltooiingTitels.CONTINENT.stream().allMatch(id -> Voltooiing.beloond(p, id)), "every page rewarded");
-            helper.assertTrue(!VoltooiingTitels.CONTINENT_AF && !nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd)
-                    && !nl.juiced.guhs.feature.titels.Titels.kies(p, VoltooiingTitels.CONTINENT_TITEL), "not to be had before the continent is done");
+            // 1.13.0: the continent is complete (zones 10 + 11): every page rewarded = Nerd; the login clean-up leaves it alone
+            helper.assertTrue(VoltooiingTitels.CONTINENT_AF && nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd), "earnable now the continent is done");
             t.putString(nl.juiced.guhs.feature.titels.Titels.KEUZE, VoltooiingTitels.CONTINENT_TITEL);
             t.putString(nl.juiced.guhs.feature.titels.Titels.BEKEND, "guhkenner," + VoltooiingTitels.CONTINENT_TITEL);
             VoltooiingTitels.nerdAf(p);
-            helper.assertTrue(nl.juiced.guhs.feature.titels.Titels.actief(p) == null && t.getStringOr(nl.juiced.guhs.feature.titels.Titels.BEKEND, "").equals("guhkenner")
-                    && t.getBooleanOr("guhs_nerd_later", false), "no title, forgotten as known, told");
-            t.putString(nl.juiced.guhs.feature.titels.Titels.KEUZE, "guhkenner");
-            VoltooiingTitels.nerdAf(p);
-            helper.assertTrue(nl.juiced.guhs.feature.titels.Titels.keuze(p).equals("guhkenner"), "another choice stays");
+            helper.assertTrue(nl.juiced.guhs.feature.titels.Titels.keuze(p).equals(VoltooiingTitels.CONTINENT_TITEL)
+                    && !t.getBooleanOr("guhs_nerd_later", false), "worn Nerd stays, nobody is told it is put away");
+            Voltooiing.map(p, "beloond").remove("zone11");
+            helper.assertTrue(!nl.juiced.guhs.feature.titels.Titels.heeft(p, nerd), "one page short = no Nerd");
         } finally {
             for (String k : List.of(nl.juiced.guhs.feature.titels.Titels.KEUZE, nl.juiced.guhs.feature.titels.Titels.BEKEND, "guhs_nerd_later")) {
                 t.remove(k);

@@ -3,6 +3,16 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.13.0 — Minecraft 26.1.2
+
+- **Zone 10, De Holle Berg** (lv 84-92): a hollow mountain range with seven giant halls (the resistance town Onderdak, De Glimgrot with its underground lake and smuggling quay, the miners' valley Dieptal, a hidden hall, De Kristalkathedraal, the fortress De Grote Pers and De Grenspoort); 43 quests, 21 Gelukssteentjes for De Gelukswand, the smugglers' boat under the mountain to the outer ring of Het Keizerrijk, 15 creatures, field bosses De Grote Boorworm and De Kristalreus, the Bergeshart fight, the dungeon De Diepe Mijn (lift cage down, three bosses), the raid for 1-10 players, 5 pets, 3 mounts with two looks each (Mijnlorre that drives itself on rails, Rotsbok, Glimrups that climbs walls), four games (Lorrierace for up to 6, Echospel, Kristalstemmen, Koekjespers), town music and the miners' choir, gathering spots and deco recipes, return portals at De Duistere Steiger and Dieptal.
+- **Zone 11, Het Keizerrijk** (lv 92-100): four rings around the Lege Schaal (De Bezette Dorpen, De Pompgordel, the capital Grauwhoven, De Hongertrappen), each wall opened by a Keizersring with its own scene; 59 quests; freeing a ring plays a colour wave that turns the grey land green and pink again (houses, plants, round guhs, music, no attacks in freed land), per player and for good; the Geefmandje (cookies, socks, flowers) for quests and the raid; 4 field bosses, the raid for 1-10 players and the solo finale against the Keizer (your own copy, retryable through the Gids); 5 pets, 3 mounts with two looks each (Ploegos for two, Pompdraisine, Formulierenvlieger that glides) and the draisine network over the Vadsleidingen (a resistance draisine to borrow at the camps); four games (Geefronde, Leidingpuzzel, Stempelspel, Posterplakken); music per land (grey and freed), town life, gathering spots and critters in freed land.
+- **The continent is complete** (zones 6-11). Both new zones are open to whoever finished Hoogvads; levels are advice. Never-visited land of the new zones is generated fresh.
+- **The second moon (het Oog)** is grey and grows towards the east; it turns pink per player after their own finale.
+- **Vahoegje** grows up after the finale: a land mount as fast as the Guhwolf (0.37) that flies over zones 1-5 once all five Verkenningsboeken are at 100 %, and over the continent once zones 6-11 are (Het Piep Paradijs does not count); elsewhere a wing hop with a hint. The Gids has a Vleugels page.
+- **Verkenningsboek and website:** pages for both zones; the map on guhs.nl shows them.
+- **Title Nerd** can be earned now that the continent is complete (every continent page rewarded, Het Piep Paradijs included).
+
 ## 1.12.5 — Minecraft 26.1.2
 
 - **Campfire travel:** the travel screen now has a row of zone tabs on top (arrows, a click or the mouse wheel go through the zones) and shows only that zone's campfires below; it opens on the zone you stand in.
