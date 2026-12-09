@@ -34,9 +34,9 @@ public class GsUiGameTests {
         // on a player: RATE, tenths, start levels, Bouwen, the cap
         ServerPlayer p = GuhMockPlayer.of(helper);
         helper.assertTrue(GsSkills.level(p, GsSkill.LEVENSPUNTEN) == 10 && GsSkills.level(p, GsSkill.HOUTHAKKEN) == 1, "start: HP 10, rest 1");
-        GsSkills.geefXp(p, GsSkill.HOUTHAKKEN, 12.5);       // x5 = 62.5
+        GsSkills.geefXp(p, GsSkill.HOUTHAKKEN, 62.5 / GsXp.RATE);   // = 62.5 XP at any RATE
         helper.assertTrue(GsSkills.tienden(p, GsSkill.HOUTHAKKEN) == 625 && GsSkills.level(p, GsSkill.HOUTHAKKEN) == 1, "62.5 XP, still lv 1");
-        GsSkills.geefXp(p, GsSkill.HOUTHAKKEN, 4.5);        // +22.5 = 85 -> lv 2
+        GsSkills.geefXp(p, GsSkill.HOUTHAKKEN, 22.5 / GsXp.RATE);   // +22.5 = 85 -> lv 2
         helper.assertTrue(GsSkills.xp(p, GsSkill.HOUTHAKKEN) == 85 && GsSkills.level(p, GsSkill.HOUTHAKKEN) == 2, "85 XP = lv 2");
         GsSkills.geefXp(p, GsSkill.BOUWEN, 1000);
         helper.assertTrue(GsSkills.xp(p, GsSkill.BOUWEN) == 0 && GsSkills.level(p, GsSkill.BOUWEN) == 1, "Bouwen gains nothing yet");
