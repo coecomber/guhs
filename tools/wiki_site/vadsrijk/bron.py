@@ -46,8 +46,13 @@ ZONES = [
     # Duim's letter) follow onthulling.py. Published only with --open-zones 10.
     dict(id="zone10", nr=10, boek="zone10", ring="zone10_berg", hub="zone10_onderdak", quests="quests_zone10.json", lv=(84, 92), kleur="#b0507a",
          extra_gebieden=()),
+    # 126-z11-wiki: zone 11 (Het Keizerrijk, four rings round the Lege Schaal). Its ids start with zone11_ (never z11_: zone 1's z11_slijmgel).
+    # The spoiler rule (BOUWPLAN11 10, VERHAAL11): nothing of hq14+ on the site (the Keizer as a kitten, the Kinderbriefjes, the raid, the
+    # finale); the site shows the land up to De Duimpoort (onthulling.py). Published only with --open-zones 11.
+    dict(id="zone11", nr=11, boek="zone11", ring="zone11_keizerrijk", hub="zone11_zuchtdorp", quests="quests_zone11.json", lv=(92, 100), kleur="#7a74b8",
+         extra_gebieden=()),
 ]
-ZONE_PREFIX = (("zone10_", "zone10"), ("zone10", "zone10"), ("z10wezens", "zone10"), ("z9_", "zone9"), ("z9", "zone9"), ("z8raid_", "zone8"), ("z8kerker_", "zone8"), ("z8_", "zone8"), ("z8", "zone8"),
+ZONE_PREFIX = (("zone11_", "zone11"), ("zone11", "zone11"), ("z11wezens", "zone11"), ("zone10_", "zone10"), ("zone10", "zone10"), ("z10wezens", "zone10"), ("z9_", "zone9"), ("z9", "zone9"), ("z8raid_", "zone8"), ("z8kerker_", "zone8"), ("z8_", "zone8"), ("z8", "zone8"),
                ("z7raid_", "zone7"), ("z7_", "zone7"), ("z6raid_", "zone6"), ("z6w_", "zone6"), ("z6_", "zone6"), ("z5d_", "zone5"), ("z5_", "zone5"), ("z4_", "zone4"), ("z3_", "zone3"), ("z2_", "zone2"))
 # U-SITE: zone-5 places without a vadsrijk.kern.gebied.* key (the districts also come from POI_Z5.md's table)
 GEBIED_NAAM = {"z5_moeder_wolkwal": "Moeder Wolkwal", "z5_proefarena": "De Proefarena", "z5_buikgangen": "De Buikgangen",
@@ -114,6 +119,11 @@ BAZEN = [
     ("zone10", "vr_zone10_kerker_baas_knipperlicht", "knipperlicht", "vadsrijk.zone10kerker.tip.baas_knipperlicht", None),
     ("zone10", "vr_zone10_kerker_baas_stutreus", "stutreus", "vadsrijk.zone10kerker.tip.baas_stutreus", None),
     ("zone10", "vr_zone10_kerker_baas_diepste_gat", "diepste_gat", "vadsrijk.zone10kerker.tip.baas_diepste_gat", None),
+    # 126-z11-wiki: zone 11's field bosses of ring I-III (De Vingerwacht of ring IV comes after hq14: off the site, onthulling.py; the raid
+    # Het Hof van Nooitgenoeg and the Keizer too)
+    ("zone11", "vr_zone11_baas_kudde", "kudde", "vadsrijk.zone11bazen.tip.baas_kudde", None),
+    ("zone11", "vr_zone11_baas_grote_pomp", "grote_pomp", "vadsrijk.zone11bazen.tip.baas_grote_pomp", None),
+    ("zone11", "vr_zone11_baas_stempelkolos", "stempelkolos", "vadsrijk.zone11bazen.tip.baas_stempelkolos", None),
 ]
 VERHAAL_BAZEN = {"vahoegnir", "mika_spion", "zilverstaart", "grauwe_droom", "bergeshart"}     # story twists: behind the spoiler button
 SOORT_BAAS = {"klodderreus": "verhaal", "koning_klodder": "wereldbaas", "mika_spion": "verhaal", "opperzwam": "kerker",
@@ -128,7 +138,8 @@ SOORT_BAAS = {"klodderreus": "verhaal", "koning_klodder": "wereldbaas", "mika_sp
               "reus": "wereldbaas", "draak": "wereldbaas", "deurwachters": "kerker", "kruimels": "kerker", "harnas": "kerker",
               "wolf": "wereldbaas",
               "boorworm": "wereldbaas", "kristalreus": "wereldbaas", "bergeshart": "verhaal", "knipperlicht": "kerker", "stutreus": "kerker",
-              "diepste_gat": "kerker"}
+              "diepste_gat": "kerker",
+              "kudde": "wereldbaas", "grote_pomp": "wereldbaas", "stempelkolos": "wereldbaas", "vingerwacht": "wereldbaas"}
 # airship lines (the in-game travel map): stop -> (npc id of the captain, zone)
 LUCHTSCHIP = {"knuffelkamp": ("kapitein", "zone1"), "dehaven": ("luchtschipper", "zone1"), "kandijkom": ("z2_kapitein", "zone2"),
               "honingtak": ("z3_kapitein", "zone3"),
@@ -144,14 +155,16 @@ LIJNEN = [("knuffelkamp", "dehaven"), ("dehaven", "kandijkom"), ("dehaven", "hon
           ("honingtak", "lampionhaven"), ("opstijgpier", "hoogvads"), ("staarthaven", "rozenkloof")]
 
 GEHEIM = re.compile(r"^(geheim_(?!.*ingang$)|knuffel_\d|knuffel_ijs|.*aanwijzing_\d|.*_schat(_|$)|schat_\d|relief_|.*_relief_\d|imkerspoor|"
-                    r"zone10_steentje_\d+$|zone10_platte_top$)")   # (125-z10-wiki: the Gelukssteentjes, De Platte Top)
+                    r"zone10_steentje_\d+$|zone10_platte_top$|zone11_schat_\w+$|zone11_geheim_\w+$|zone11_briefje_\d+$)")   # (126-z11-wiki)   # (125-z10-wiki: the Gelukssteentjes, De Platte Top)
 PUBLIEK = [  # (regex on the POI id, kind)
-    (re.compile(r"^(z[89]_|zone10_)?kampvuur_"), "kampvuur"),   # (120-wiki: zone 8/9 spots carry their zone prefix; 125-z10-wiki: zone10_)
+    (re.compile(r"^(z[89]_|zone1[01]_)?kampvuur_"), "kampvuur"),   # (126-z11-wiki: + zone11_)   # (120-wiki: zone 8/9 spots carry their zone prefix; 125-z10-wiki: zone10_)
     # 125-z10-wiki: the lookouts of De Holle Berg are plain anchors (Z10_IDS 4; the one on De Platte Top is a secret: not on the map)
     (re.compile(r"^zone10_(kraaiennest|druppelrand|bovenste_trede|schaal|hartbalkon|poorttoren)$"), "uitkijk"),
+    # 126-z11-wiki: the lookouts of Het Keizerrijk up to De Duimpoort (De Duimtoren and the throne balcony come after hq14: onthulling.py)
+    (re.compile(r"^zone11_(rietkop|watertoren|schoorsteen|omroeptop|paleisdak|trede900)$"), "uitkijk"),
     (re.compile(r"^uitkijk"), "uitkijk"),
     (re.compile(r"^(luchtschip_kapitein|luchtschip_haven_kapitein|dok_kapitein|haven_3_4_kapitein|haven_4_5_kapitein|haven_5_4_kapitein|haven_6_5_kapitein)$"), "luchtschip"),
-    (re.compile(r"^terugportaal_|^z[89]_terugportaal$"), "portaal"),
+    (re.compile(r"^terugportaal_|^z[89]_terugportaal$|^zone11_terugportaal_"), "portaal"),
     (re.compile(r"^(deur_spiegelburcht_voor|werf_ingang|hart_poort|wrak_ingang|z5w_buik_luik|z6w_sterrenwacht_ingang)$"), "kerker"),
     (re.compile(r"^raid_toren_poort$"), "raid"),   # U-SITE round 3: the raid tower door
     (re.compile(r"^z5w_lift_[a-z]+_(boven|onder)$"), "lift"),
@@ -168,6 +181,20 @@ PUBLIEK_ZONE = {("zone7", "kerker_ingang"): ("kerker", "vadsrijk.kern.gebied.z7_
                 ("zone10", "zone10_raid_ingang"): ("raid", "vadsrijk.zone10raid.titel", " (raid)")}
 # 125-z10-wiki: zone 10 has no POI_Z10.md; its places are data (Z10WereldPlekken.BRONNEN, a later source wins)
 Z10_BRONNEN = ("contract", "land", "hal1", "hal2", "hal3", "hal4", "hal5", "hal6", "hal7", "verhaal", "kerker", "raid")
+# 126-z11-wiki: zone 11 too (Z11WereldPlekken: contract, land, land1..4, verhaal, raid, finale; a later source wins per id)
+Z11_BRONNEN = ("contract", "land", "land1", "land2", "land3", "land4", "verhaal", "raid", "finale")
+
+
+def z11_plekken(root):
+    """{id: (x, y, z)} of every anchor of zone 11 (data/guhs/vadsrijk/zone11/plekken/<bron>.json, like Z11WereldPlekken)."""
+    uit = {}
+    d = os.path.join(root, "src", "main", "resources", "data", "guhs", "vadsrijk", "zone11", "plekken")
+    for b in Z11_BRONNEN:
+        j = _lees_json(os.path.join(d, b + ".json"), None) or {}
+        for k, v in (j.get("plekken") or {}).items():
+            if isinstance(v, list) and len(v) >= 3 and all(isinstance(c, (int, float)) for c in v[:3]):
+                uit[k] = (int(v[0]), int(v[1]), int(v[2]))
+    return uit
 
 
 def z10_plekken(root):
@@ -281,6 +308,8 @@ class Bron:
                     out[(zone, m[1])] = (zone, sec, (int(m[2]), int(m[3]), int(m[4])))
         for pid, pos in z10_plekken(self.root).items():   # 125-z10-wiki
             out[("zone10", pid)] = ("zone10", "Z10WereldPlekken", pos)
+        for pid, pos in z11_plekken(self.root).items():   # 126-z11-wiki
+            out[("zone11", pid)] = ("zone11", "Z11WereldPlekken", pos)
         # 1.10.3: the central return portals of the safe towns (tools/vadsrijk/stadsleven/terugportalen.py, also in the tiles)
         try:
             for regel in open(os.path.join(self.root, "src", "main", "resources", "data", "guhs", "vadsrijk", "terugportalen.txt"), encoding="utf-8"):
@@ -379,8 +408,9 @@ class Bron:
         rt = self.rt or {}
         npc_plek = {k: v for k, v in (rt.get("npcs", {}).get("plek", {}) or {}).items()}
         from . import vindplekken   # 125-z10-wiki: zone 10's NPC spots are the story's table (Z10VerhaalPlekken: anchors + offsets)
-        for k, v in (vindplekken.gids(self).k.get("zone10", {}).get("NPC") or {}).items():
-            npc_plek.setdefault(k, list(v))
+        for z in ("zone10", "zone11"):   # (126-z11-wiki: + Z11VerhaalPlekken)
+            for k, v in (vindplekken.gids(self).k.get(z, {}).get("NPC") or {}).items():
+                npc_plek.setdefault(k, list(v))
         poi_plek = {k: v for k, v in (rt.get("npcs", {}).get("poi", {}) or {}).items()}
         for (zone, pid), (_, _, pos) in pois.items():
             poi_plek.setdefault(pid, list(pos))
@@ -653,14 +683,15 @@ class Bron:
             eid = k[len("entity.guhs."):]
             if eid in NIET_WEZENS or "_baas" in eid or eid.startswith(("vr_eco_", "vr_baas", "vr_klodderreus")):
                 continue
-            m = re.match(r"vr_(?:(z[2-9]|zone10)_)?mob_(.+)$", eid)
+            m = re.match(r"vr_(?:(z[2-9]|zone1[01])_)?mob_(.+)$", eid)
             if not m:
                 continue
-            zone = ("zone10" if m[1] == "zone10" else f"zone{m[1][1]}") if m[1] else "zone1"
+            zone = (m[1] if m[1].startswith("zone") else f"zone{m[1][1]}") if m[1] else "zone1"
             kort = m[2]
             tip_pre = {"zone1": "vadsrijk.wezens.tip.", "zone2": "vadsrijk.z2wezens.tip.", "zone3": "vadsrijk.z3wezens.tip.",
                        "zone4": "vadsrijk.z4wezens.tip.", "zone5": "vadsrijk.z5wezens.tip.", "zone6": "vadsrijk.z6wezens.tip.",
-                       "zone7": "vadsrijk.z7wezens.tip.", "zone8": "vadsrijk.z8wezens.tip.", "zone9": "vadsrijk.z9wezens.tip.", "zone10": "vadsrijk.zone10wezens.tip."}[zone]
+                       "zone7": "vadsrijk.z7wezens.tip.", "zone8": "vadsrijk.z8wezens.tip.", "zone9": "vadsrijk.z9wezens.tip.", "zone10": "vadsrijk.zone10wezens.tip.",
+                       "zone11": "vadsrijk.zone11wezens.tip."}[zone]
             sps = sp_per.get(eid, [])
             lvs = [s["min_lv"] for s in sps] + [s["max_lv"] for s in sps]
             gebied_ids = []
@@ -671,7 +702,7 @@ class Bron:
                     gebied_ids.append(g["id"])
             tabel = None
             for key in (f"wezens:{kort}", f"z2wezens:{kort}", f"z3wezens:{kort}", f"z4wezens:{kort}", f"z5wezens:{kort}", f"z6wezens:{kort}", f"z7wezens:{kort}",
-                        f"z8wezens:{kort}", f"z9wezens:{kort}", f"z10wezens:{kort}"):
+                        f"z8wezens:{kort}", f"z9wezens:{kort}", f"z10wezens:{kort}", f"z11wezens:{kort}"):
                 if key in lt:
                     tabel = dict(lt[key], id=key)
             elems = sorted({s["element"] for s in sps if s["element"] != "geen"})
@@ -743,14 +774,14 @@ class Bron:
             iid = bt["id"]
             naam = self.t("vadsrijk.loot." + iid) or (self._itemnaam(bt["item"]) if bt.get("item") else None) or iid.replace("_", " ").capitalize()
             flav = [self.nl[f"vadsrijk.loot.{iid}.flavour.{i}"] for i in range(8) if f"vadsrijk.loot.{iid}.flavour.{i}" in self.nl]
-            zm = re.match(r"z([2-9])(?:baas|droom|raid|kerker)_", iid) or re.match(r"zone(10)_(?:baas|raid|kerker)_", iid)   # (120-wiki: + De Kroonruine's z8kerker_ loot; 125-z10-wiki: zone10_)
+            zm = re.match(r"z([2-9])(?:baas|droom|raid|kerker)_", iid) or re.match(r"zone(1[01])_(?:baas|raid|kerker)_", iid)   # (120-wiki: + De Kroonruine's z8kerker_ loot; 125-z10-wiki: zone10_)
             zone = f"zone{zm[1]}" if zm else ("zone5" if iid.startswith("mw_") else "zone6" if set_van.get(iid) in Z6_SETS else None)
             tabellen = bronnen.get(iid, [])
             if zone is None:
-                zs = {("zone" + re.match(r"z(\d+)", t)[1] if re.match(r"z[2-9]|z10", t) else "zone1") for t in tabellen}
+                zs = {("zone" + re.match(r"z(\d+)", t)[1] if re.match(r"z[2-9]|z1[01]", t) else "zone1") for t in tabellen}
                 zone = sorted(zs)[0] if zs else "zone1"
             baas = None
-            m = re.match(r"(?:z[2-9]|zone10_)?baas_(.+)$", iid)
+            m = re.match(r"(?:z[2-9]|zone1[01]_)?baas_(.+)$", iid)
             bron_baas = []
             for tid in tabellen:
                 kort = tid.split(":")[-1]
@@ -844,16 +875,22 @@ class Bron:
     # 125-z10-wiki: zone 10's mounts (+ their B looks) and pets (quest rewards: no boss in the dump)
     Z89_RIJDIER.update({"mijnlorre": "zone10", "rotsbok": "zone10", "glimrups": "zone10"})
     Z10_HUISDIER = {"mijnkanarie", "lichtpitje", "glimwormpje", "kristalslakje", "grotvleermuisje", "salamandertje"}
+    # 126-z11-wiki: zone 11's mounts (A + the B looks of the games) and pets
+    Z89_RIJDIER.update({"ploegos": "zone11", "pompdraisine": "zone11", "formulierenvlieger": "zone11", "bloesemos": "zone11",
+                        "bloeidraisine": "zone11", "kindertekeningvlieger": "zone11"})
+    Z11_HUISDIER = {"bloeilammetje", "pompmuisje", "stempelpootje", "kleurvlekje", "roze_maantje"}
 
     def _merk_z89(self, data):
         """120-wiki: pets, mounts, clothes and recipes of zone 8 and 9 get their zone (from the runtime dump's pet sources, the ids)."""
         pz = {}
         for h in (self.rt or {}).get("huisdieren", []):
-            m = re.search(r"vr_z([89])_", str(h.get("baas") or "")) or re.search(r"vr_zone(10)_", str(h.get("baas") or ""))
+            m = re.search(r"vr_z([89])_", str(h.get("baas") or "")) or re.search(r"vr_zone(1[01])_", str(h.get("baas") or ""))
             if m:
                 pz[h["id"]] = "zone" + m[1]
         for h in self.Z10_HUISDIER:
             pz.setdefault(h, "zone10")
+        for h in self.Z11_HUISDIER:
+            pz.setdefault(h, "zone11")
         for h in data.get("huisdieren", []):
             if h["id"] in pz:
                 h["zone"] = pz[h["id"]]
@@ -861,11 +898,11 @@ class Bron:
             if r["id"] in self.Z89_RIJDIER:
                 r["zone"] = self.Z89_RIJDIER[r["id"]]
         for d in (data.get("kleding") or {}).get("dingen", []):
-            m = re.match(r"z([89])_", d["id"]) or re.match(r"zone(10)_", d["id"])
+            m = re.match(r"z([89])_", d["id"]) or re.match(r"zone(1[01])_", d["id"])
             if m or d["id"] in self.Z89_KLEDING:
                 d["zone"] = "zone" + m[1] if m else self.Z89_KLEDING[d["id"]]
         for r in (data.get("ambachten") or {}).get("recepten", []):
-            m = re.search(r"(?:^|_)z([89])_", r["id"]) or re.search(r"(?:^|_)zone(10)_", r["id"])
+            m = re.search(r"(?:^|_)z([89])_", r["id"]) or re.search(r"(?:^|_)zone(1[01])_", r["id"])
             if m or r["id"] in self.Z89_RECEPT:
                 r["zone"] = "zone" + m[1] if m else self.Z89_RECEPT[r["id"]]
 
@@ -932,7 +969,7 @@ class Bron:
             if b.get("huisdier"):
                 ex.append(["huisdier", self.t(f"vadsrijk.huisdier.{b['huisdier']}.naam", b["huisdier"]),
                            self.t(f"vadsrijk.huisdier.{b['huisdier']}.bron", "") or "eerste overwinning", None])
-            zp = "" if b["zone"] == "zone1" else "zone10_" if b["zone"] == "zone10" else f"z{b['zone'][4:]}_"
+            zp = "" if b["zone"] == "zone1" else b["zone"] + "_" if b["zone"] in ("zone10", "zone11") else f"z{b['zone'][4:]}_"
             trofee = self.t(f"item.guhs.vr_{zp}baas_trofee_{b['id']}")
             if trofee:
                 ex.append(["trofee", trofee, "zeker, bij je eerste overwinning (deco voor thuis)", "sure, on your first win (decoration for home)"])
@@ -991,7 +1028,7 @@ class Bron:
         recepten.sort(key=lambda r: (r["ambacht"], r["level"], r["naam"]))
         plekken = collections.defaultdict(list)
         for k, v in self.nl.items():
-            m = re.match(r"vadsrijk\.ambacht\.groep\.(z(\d)_([a-z]+)_[a-z0-9_]+)$", k) or re.match(r"vadsrijk\.ambacht\.groep\.(zone(10)_([a-z]+)_[a-z0-9_]+)$", k)
+            m = re.match(r"vadsrijk\.ambacht\.groep\.(z(\d)_([a-z]+)_[a-z0-9_]+)$", k) or re.match(r"vadsrijk\.ambacht\.groep\.(zone(1[01])_([a-z]+)_[a-z0-9_]+)$", k)
             if m:
                 plekken[(m[3], int(m[2]))].append(v)
         soort_van = {"pluk": "verzamelen", "mijn": "verzamelen", "hout": "verzamelen", "korf": "verzamelen", "vis": "vissen", "duik": "vissen"}

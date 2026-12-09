@@ -2981,3 +2981,38 @@ UITLEG["vr_zone11_offerschaal"] = dict(
        "\n"
        "Right-click it to read what is scratched into its rim. If a quest asks you to put something in it, the same click puts it in. You "
        "cannot break it or take it with you.")
+# zone 11, Het Keizerrijk (126-z11-wiki): the blocks of the build that you see (nothing of them is in your own things, nothing of hq14+ here).
+# The clickable things of the story (the hidden cellar hatches, the empty settings above the gates, the boilers, the big horn of De Omroeptoren)
+# are vanilla blocks or per-player decoration at a story spot: their quest page says when and where to click them.
+UITLEG["vr_zone11_decor"] = dict(
+    nl="Een onzichtbaar blokje in Het Keizerrijk (Het Vadsrijk). Wat je erop ziet, tekent je eigen spel: posters, pompen, een gebroken buis vol "
+       "bloesem, molenwieken, lampjes, toeters, de deuren van de grote poorten en de lege vattingen erboven. Het hangt af van hoe ver jij bent: "
+       "zolang jouw land grauw is zie je het grauw, en als jij het land bevrijd hebt, zie je het bevrijd. Een vriend naast je kan dus iets anders "
+       "zien.\n"
+       "\n"
+       "Je kunt er niet tegenaan lopen, het niet kapotmaken en er gebeurt niks als je erop klikt. Vraagt een quest je iets te doen bij een "
+       "poort of een toeter, dan staat op de questpagina waar je moet klikken.",
+    en="An invisible little block in Het Keizerrijk (the Vadsrijk). What you see on it is drawn by your own game: posters, pumps, a broken pipe "
+       "full of blossom, mill sails, lamps, horns, the doors of the big gates and the empty settings above them. It depends on how far you are: "
+       "while your land is grey you see it grey, and once you have freed it you see it freed. A friend next to you may see something else.\n"
+       "\n"
+       "You walk right through it, you can't break it and nothing happens when you click it. If a quest asks you to do something at a gate or a "
+       "horn, its quest page says where to click.")
+UITLEG["vr_zone11_potjes"] = dict(
+    nl="Een plankje met vijf gloeiende potjes verf, elk in een eigen kleur. Honderden staan er in De Kleurkelder, het geheime hol van Moeder "
+       "Kwast onder Grauwhoven in Het Keizerrijk (Het Vadsrijk): zij heeft elke kleur van de stad bewaard, potje voor potje.\n"
+       "\n"
+       "Ze geven licht. Je kunt ze niet kapotmaken of meenemen en er gebeurt niks als je erop klikt.",
+    en="A little shelf with five glowing jars of paint, each one its own colour. Hundreds of them stand in De Kleurkelder, the secret den of "
+       "Moeder Kwast under Grauwhoven in Het Keizerrijk (the Vadsrijk): she kept every colour of the city, jar by jar.\n"
+       "\n"
+       "They give light. You can't break them or take them with you, and nothing happens when you click them.")
+UITLEG["vr_zone11_spel_stempelrek"] = dict(
+    nl="Een rekje vol stempels met roze inkt. Je krijgt het de eerste keer dat je drie sterren haalt in Het Stempelspel bij Het Grote Loket in "
+       "Grauwhoven (Het Keizerrijk, Het Vadsrijk).\n"
+       "\n"
+       "Zet het thuis neer: het is versiering, er gebeurt niks als je erop klikt.",
+    en="A little rack full of stamps with pink ink. You get it the first time you score three stars in Het Stempelspel at Het Grote Loket in "
+       "Grauwhoven (Het Keizerrijk, the Vadsrijk).\n"
+       "\n"
+       "Put it down at home: it is decoration, nothing happens when you click it.")

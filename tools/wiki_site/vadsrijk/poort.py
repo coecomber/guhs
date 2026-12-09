@@ -26,8 +26,9 @@ from html.parser import HTMLParser
 
 from . import stijl
 
-MAX_ZONE = 10   # 113-wiki: the highest zone the site knows (bron.ZONES); 120-wiki: + zone 8 Het Ridderrijk and zone 9 Het Opengeslagen Boek;
-               # 125-z10-wiki: + zone 10 De Holle Berg (its ids: zone10_..., vr_zone10_..., z10wezens:...)
+MAX_ZONE = 11   # 113-wiki: the highest zone the site knows (bron.ZONES); 120-wiki: + zone 8 Het Ridderrijk and zone 9 Het Opengeslagen Boek;
+               # 125-z10-wiki: + zone 10 De Holle Berg (its ids: zone10_..., vr_zone10_..., z10wezens:...);
+               # 126-z11-wiki: + zone 11 Het Keizerrijk (zone11_..., vr_zone11_..., z11wezens:...; never z11_: that is zone 1's z11_slijmgel)
 # 120-wiki: Het Piep Paradijs (zone "?", data-zone 99) is published from --open-zones 7 on (it lies between zone 6 and 7 and was part
 # of the full site when 7 was the last zone); later zones (8, 9) are filtered out around it.
 PP_VANAF = 7
@@ -53,6 +54,11 @@ OOK_VANAF = {
     "Knipperlicht": (1, "125-z10-wiki: a boss of De Diepe Mijn, and Meester Knipperlicht, the lampjesguh of the Guhmension (main wiki)"),
     "Warme voetjes": (1, "125-z10-wiki: a zone-10 quest title, and an FTB quest of the main mod (main wiki)"),
     "Moertje": (7, "125-z10-wiki: a zone-10 boss item, and the zone-7 set bonus '(4) Moertje erbij'"),
+    "Het Keizerrijk": (6, "126-z11-wiki: zone 11's name; the lore (Het Grauwe Keizerrijk, the end of the Long Journey) and the hub menu name it from the continent on"),
+    "Burcht Nooitgenoeg": (5, "126-z11-wiki: a zone-11 place; the zone-5 dream quest (z5_hq08) and the lore name the Keizer's castle"),
+    "Lege Schaal": (5, "126-z11-wiki: a zone-11 place; the zone-5 dream quest and the lore name the Empty Bowl"),
+    "Vingers": (5, "126-z11-wiki: a zone-11 guide topic; the lore of zone 5 on calls the Keizer's five generals his Vingers"),
+    "De Uitmond": (10, "126-z11-wiki: a zone-11 rest area on zone 10's side of the line, where zone 10's smugglers' quest ends"),
     "Kampvuur aan de Saffraanweg": (7, "120-wiki: a no-man's-land campfire that is live since 1.11 (zone 7's book page); with 1.12 it lies by zone 8's gate arch"),
 }
 # 120-wiki: names of zone 8/9 things that are plain words (or hide in one: "De kus" in "De kust"): they never tag a text
@@ -275,7 +281,9 @@ def filter_data(full, n):
     weg = set()
     for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen"):
         weg |= {x["id"] for x in full.get(k, [])} - {x["id"] for x in d.get(k, [])}
-    weg |= {w["kort"] for w in full.get("wezens", []) if w["id"] in weg and w.get("kort")}
+    blijft = {x["id"] for k in ("gebieden", "npcs", "quests", "wezens", "items", "bazen") for x in d.get(k, [])}
+    weg |= {w["kort"] for w in full.get("wezens", []) if w["id"] in weg and w.get("kort") and w["kort"] not in blijft}
+    # (126-z11-wiki: zone 11's creature Klerk has the short name "klerk", which is also zone 1's NPC klerk: an open thing never goes)
 
     def schoon(x):
         if isinstance(x, list):
@@ -296,7 +304,9 @@ def filter_data(full, n):
         if k.startswith("zone:") and not is_open(k[5:], n):
             continue
         if (re.search(r"(^|[._:])z[2-9][a-z]*([._]|$)", k) and int(re.search(r"(^|[._:])z([2-9])", k)[2]) > n
-                or re.search(r"(^|[._:])(?:zone1\d|z1\d[a-z]+)|vr_zone1\d", k) and n < 10   # (125-z10-wiki; zone 1's own z10_..z19_ stay)
+                or re.search(r"(^|[._:])(?:zone1\d|z1\d[a-z]+)|vr_zone1\d", k)
+                and int(re.search(r"(?:zone|z)(1\d)", k[re.search(r"(^|[._:])(?:zone1\d|z1\d[a-z]+)|vr_zone1\d", k).start():])[1]) > n
+                # (125-z10-wiki; zone 1's own z10_..z19_ stay; 126-z11-wiki: by number, zone 10 stays with --open-zones 10)
                 or tz(str(v)) > n or (spat and spat.search(str(v)))):
             continue
         vt[k] = v
@@ -492,7 +502,11 @@ def _tegels_continent(src, dst, kaart, n, nv):
                     continue
                 g = (np.arange(0, T, 4) + 2) / s
                 X, Z = np.meshgrid(tx0 + g, tz0 + g)
-                fd = nevel.fade(nv.kaartdiepte(X, Z, n))
+                kd = nv.kaartdiepte(X, Z, n)
+                fd = nevel.fade(kd)
+                if s < 1 and (kd <= -1999).any():   # (126-z11-wiki: a hard-closed part (the Keizerrijk while zone 11 is closed): one grid cell
+                    from scipy import ndimage          #  more round it, the downscaled tile blurs open land over that edge otherwise)
+                    fd = np.where(ndimage.maximum_filter(kd <= -1999, size=3), 0, fd)
                 if fd.max() <= 0:
                     continue
                 im = Image.open(os.path.join(src, zs, xs, f)).convert("RGBA")

@@ -1,0 +1,44 @@
+# NOTITIES_Z11_WIKI: zone 11 Het Keizerrijk op guhs.nl/vadsrijk (slice wiki, 126-z11-wiki)
+
+## HERVATTEN
+- **Klaar:** zie "Wat erin zit" hieronder.
+- **Bezig:** runtime dump (VadsrijkWeb) + nevel_java.json, daarna builds 9 / 10 / 11 + zone1check --release.
+- **Volgende:** kaart.py opnieuw bakken (mist_10 + zone-11-omtrek), checks, notities bijwerken, commit.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <wt> kaartPak runGameTestServer --offline -Pgt=VadsrijkWeb` -> `guhs_vw_tools/z11wiki/web1.log`
+- **Verzoeken:** (geen)
+
+## Opdracht
+Wiki voor zone 11 achter `--open-zones 11` (zone 10 blijft op 10, live is 9); spoilerregel BOUWPLAN11 10 / VERHAAL11: niets van hq14+ op de site
+(de Keizer als katje, de Kinderbriefjes, de finale, de onthulling van de raid); de wiki toont Het Keizerrijk tot en met De Duimpoort.
+Niets publiceren (geen push, geen gh-pages).
+
+## Wat erin zit
+- `bron.py`: zone 11 in ZONES (lv 92-100, hub Zuchtdorp, ring `zone11_keizerrijk`), voorvoegsels `zone11_` / `z11wezens` (nooit `z11_`: zone 1's
+  `z11_slijmgel`), veldbazen kudde / grote_pomp / stempelkolos, plekken uit `PL/*.json` (`z11_plekken`, volgorde als Z11WereldPlekken), kampvuren,
+  uitkijkpunten (tot De Duimpoort), terugportalen, huisdieren/rijdieren zone 11, wezens/loot/recepten/kleding met `zone11_`.
+- `vindplekken.py`: `_z11_statics` (Z11VerhaalPlekken in Python: verhaal.json anker + verschuiving, een land-id wint), schatten + vondsten
+  (feestgoed, rapportblad, roze krijt), meld-doelen wijzen naar hun plekken (verhaal.json "meld").
+- `onthulling.py`: de zone-11-regel. `_z11_weg` haalt alles van hq14+ uit de data (quests hq14..18, r4_1/2/4/5/6, r3_10 (Kinderbriefjes),
+  na_1..4; npc's van het hof/de raid/de finale; gebieden burcht/schaal/poortkamer/kazerne/laatste_trede/vingerwacht; raid-/finale-items,
+  Vingerwacht-buit, briefjes, pluiskoek; Roze Maantje, Avondroze; gidsbladzijden burcht/lege schaal/vleugels; kaartpunten en boekrijen).
+  `Z11_WEG` = woorden die een zone-11-tekst niet mag zeggen (regel wordt neutraal). Een zone-11-questpagina mag achter zijn spoilers alleen
+  echte tekst tonen die een zone-8-onthulling noemt, nooit iets van hq14+. `NOOIT_11` = woorden die NERGENS op de site mogen staan, ook niet
+  achter een klik (zone1check --release grept de ruwe bestanden).
+- `nevel.py`: `kaartdiepte(n)`: met n < 11 is heel `inKeizer` DICHT (zoals altijd), vanaf 11 alleen een harde schijf r < 140 om het midden van
+  de Schaal (de burcht van binnen, de Schaal en wat eromheen ligt; De Duimpoort op r ~150 blijft zichtbaar).
+- `kaart.py`: MAX_ZONE 11 (mist_10), zone-11-omtrek = Z11-doos EN inKeizer (zone 10 zonder inKeizer), ronde gebieden als cirkel, geen ringen/muren
+  en niets van hq14+. `poort._tegels_continent`: harde rand rond DICHT ook op lage zooms.
+- `poort.py`: MAX_ZONE 11, vertaal-sleutels per zonenummer, OOK_VANAF (Het Keizerrijk 6, Burcht Nooitgenoeg 5, Lege Schaal 5, Vingers 5, De Uitmond 10).
+- `pages.py`: kopband zone 11 (`docs/wiki/vadsrijk_kop_zone11.webp`, uit renders-keizerrijk/ring1_dorpen_na), "elf zones", hubmenu
+  ("Het Keizerrijk komt later" alleen zolang 11 dicht is; geen "Zone 12" meer), `keizerrijk.py` kaartjes (ringen/muren, Uitgeholden, spellen,
+  rijdieren + buizennet, huisdieren, muziek).
+- `stijl.py`: --zone11 kleur + badge. `ambachtgids.py`: Zone11Haken. `blokuitleg.py`: vr_zone11_decor, vr_zone11_potjes, vr_zone11_spel_stempelrek
+  (de spelblokken en de offerschaal hadden al een tekst van spelen/land4).
+
+## Besloten zonder vraag
+- De raid Het Hof van Nooitgenoeg staat helemaal niet op de site (ook geen spoilerkaartje zoals zone 8): hij komt na hq16, de regel zegt niets van hq14+.
+- De Vingerwacht (veldbaas ring IV, r4_1 na hq14) niet op de site; de Grijpkazerne niet (hq15). De Hongertrappen, Kamp Laatste Tree en De Duimpoort wel.
+- "Uit Nooitgenoeg" (na_4, vijf brieven) niet: twee brieven liggen in de kazerne en op het troonbalkon.
+- r3_10_brievenbus (de Kinderbriefjes) niet.
+- Hubmenu: geen "Zone 12 komt later" meer (het continent is af met zone 11).
+- Patchnotes: niet geschreven (geen 1.13-concept in docs/patchnotes); wie ze schrijft: alles over zone 10/11 achter `:::spoiler`.

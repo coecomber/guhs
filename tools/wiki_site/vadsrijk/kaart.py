@@ -46,7 +46,7 @@ MC_JAR = os.path.join(os.environ.get("APPDATA", ""), "PrismLauncher", "libraries
 T = 256
 ZOOMS = (0, -1, -2, -3, -4)
 MIST = 8             # blocks per pixel of mist.webp
-MAX_ZONE = 10        # (poort.MAX_ZONE: mist_<n>.webp for n = 6 .. MAX_ZONE - 1; 125-z10-wiki: + zone 10 De Holle Berg)
+MAX_ZONE = 11        # (poort.MAX_ZONE: mist_<n>.webp for n = 6 .. MAX_ZONE - 1; 125-z10-wiki: + zone 10 De Holle Berg; 126-z11-wiki: + 11)
 ZEERAND = 40         # water fades into the page's sea colour over this many blocks where the map tiles end
 ZEE = (31, 72, 142)  # that sea colour (stijl.py: #kaart background)
 
@@ -437,9 +437,10 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
     X, Z = np.meshgrid(bx0 + (np.arange(W // CEL) + 0.5) * CEL, z0 + (np.arange(H // CEL) + 0.5) * CEL)
     land = grond & zicht
     gb = Bron(root).gebieden()
-    ring_ids = ("z6_zijdeland", "z7_land", "z8_rijk", "z9_boek", "zone10_berg")
+    ring_ids = ("z6_zijdeland", "z7_land", "z8_rijk", "z9_boek", "zone10_berg", "zone11_keizerrijk")
+    keizer = nv.in_keizer(X, Z)
     zone = np.zeros(land.shape, np.int8)
-    for nr in (6, 7, 8, 9, 10):
+    for nr in (6, 7, 8, 9, 10, 11):
         if nr <= 7:
             pol = np.array(PV.vorm(str(nr)))
             m = NV.in_veelhoek(X, Z, pol[:, 0], pol[:, 1])
@@ -450,26 +451,40 @@ def omtrekken(nv, root, diep, vol, D, x0, z0):
             if g["id"].startswith((f"z{nr}_", f"zone{nr}_")) and not g.get("laag") and g["id"] not in ring_ids:
                 b = g["doos"]
                 m |= (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1)
+        if nr == 10:   # (126-z11-wiki: zone 10 and 11 share the columns tx 85..90: the Keizerrijk is VastelandVorm.inKeizer)
+            m &= ~keizer
+        elif nr == 11:
+            m &= keizer
         zone[m & land & (zone == 0)] = nr
     # the coast strips that can only belong to one zone (no slivers of no-man's-land along the sea side of zone 6 and 7)
     over = land & (zone == 0)
     zone[over & (Z > -1000) & (X < 4330)] = 6
     zone[over & (Z < -1601) & (X < 4480)] = 7
     uit = {}
-    for nr, naam in ((6, "zone6"), (7, "zone7"), (8, "zone8"), (9, "zone9"), (10, "zone10"), (0, "niemandsland")):
+    for nr, naam in ((6, "zone6"), (7, "zone7"), (8, "zone8"), (9, "zone9"), (10, "zone10"), (11, "zone11"), (0, "niemandsland")):
         m = land & (zone == nr)
         if nr == 0:
             m = ndimage.binary_opening(m, iterations=4)   # (no outline round the road strips into the nevel)
         uit[naam] = ringen(m, bx0, z0, 250)[:2]
     # areas: the first match wins, like the game
     bezet = np.zeros(land.shape, bool)
+    from wiki_site.vadsrijk import onthulling
     for g in gb:
-        mz = re.match(r"z([6-9])_", g["id"]) or re.match(r"zone(10)_", g["id"])
+        mz = re.match(r"z([6-9])_", g["id"]) or re.match(r"zone(1[01])_", g["id"])
         nr = int(mz[1]) if mz else 0
-        if not nr or g.get("laag") or g["id"] in ring_ids:
+        if not nr or g["id"] in ring_ids:
             continue
         b = g["doos"]
-        m = (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1) & land & (zone == nr) & ~bezet
+        if nr == 11:   # 126-z11-wiki: the round places (villages, camps, works); not the big rings, walls or what lies after hq14
+            lg = g.get("laag") or {}
+            if g["id"] in onthulling.Z11_GEBIED_WEG or g["id"] in onthulling.Z11_RINGGEBIED or lg.get("r_min", 0) > 0:
+                continue
+            vorm = (np.hypot(X - lg["cx"], Z - lg["cz"]) <= lg["r_max"]) if "r_max" in lg else (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1)
+        elif g.get("laag"):
+            continue
+        else:
+            vorm = (X >= b[0]) & (X <= b[2] + 1) & (Z >= b[1]) & (Z <= b[3] + 1)
+        m = vorm & land & (zone == nr) & ~bezet
         bezet |= m
         uit[g["id"]] = ringen(m, bx0, z0, 20, 0.7)[:2]
     return {k: v for k, v in uit.items() if v}

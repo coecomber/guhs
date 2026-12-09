@@ -121,6 +121,11 @@ def _bits(s):
 
 # True = the website's map and marker checks show the Piep Paradijs too (then: nevel.py, kaart.py again)
 SITE_TOONT_PARADIJS = False
+# 126-z11-wiki: Het Keizerrijk (zone 11) is on the map from --open-zones 11 (before that the whole of VastelandVorm.inKeizer stays DICHT),
+# but never its middle: the spoiler rule (BOUWPLAN11 10) shows the land up to De Duimpoort; inside the burcht ring lie the Schaal and
+# what is curled round it. A site rule only (not GrauweNevel): a hard DICHT disc round the Schaal's middle (Z11Ids.MIDDEN_X/Z).
+KEIZER_VANAF = 11
+SCHAAL_X, SCHAAL_Z, SCHAAL_VERBORGEN = 6380, -3640, 140
 
 
 class Nevel:
@@ -225,7 +230,9 @@ class Nevel:
             rr, ri, ro = self.ring(X, Z)
             grens = np.maximum(ri + RING_VRIJ, ro - RING_DIK)
             d = np.where(rr < self.ringmaat["RING_RO"] + 30, np.minimum(d, rr - grens), d)
-        return np.where(self.in_keizer(X, Z), DICHT, d)
+        if n < KEIZER_VANAF:
+            return np.where(self.in_keizer(X, Z), DICHT, d)
+        return np.where(np.hypot(X - SCHAAL_X, Z - SCHAAL_Z) < SCHAAL_VERBORGEN, DICHT, d)
 
     def verborgen(self, pos, n=99):
         """Must a marker at pos ([x, y, z] or [x, z]) stay off the map? (Only on the mainland; far-away spots are instances.)"""

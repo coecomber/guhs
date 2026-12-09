@@ -22,10 +22,11 @@ from .pages import ESC, t, p, slug, zl, ztok, is_nl, nlbadge, filterbalk, zbadge
 
 KLASSE = {"zone1": "NpcPlekken", "zone2": "Z2NpcPlekken", "zone3": "Z3NpcPlekken", "zone4": "Z4VerhaalPlekken", "zone5": "Z5VerhaalPlekken",
           "zone6": "Z6VerhaalPlekken", "zone8": "Z8VerhaalPlekken", "zone9": "Z9VerhaalPlekken",   # 120-wiki: + zones 8, 9
-          "zone10": "Z10VerhaalPlekken"}   # 125-z10-wiki (its table is data + anchors: _z10_statics, not javaplek)
+          "zone10": "Z10VerhaalPlekken",   # 125-z10-wiki (its table is data + anchors: _z10_statics, not javaplek)
+          "zone11": "Z11VerhaalPlekken"}   # 126-z11-wiki (all data: PL/verhaal.json, _z11_statics)
 NS = {"zone1": "vadsrijk.npc", "zone2": "vadsrijk.z2npc", "zone3": "vadsrijk.z3npc", "zone4": "vadsrijk.z4verhaal", "zone5": "vadsrijk.z5verhaal",
       "zone6": "vadsrijk.z6verhaal", "zone8": "vadsrijk.z8verhaal", "zone9": "vadsrijk.z9verhaal", "zone10": "vadsrijk.zone10verhaal",
-      paradijs.ZONE: "vadsrijk.pp_leven"}
+      "zone11": "vadsrijk.zone11verhaal", paradijs.ZONE: "vadsrijk.pp_leven"}
 
 # (zone, kind id, Java map ("VONDST:<soort>" = Z6VerhaalPlekken.VONDST[soort]; "POI:<prefix>" = a numbered POI series), the quest counter
 #  ("teller:<x>" / zone 1's bare "knuffel"/"aanwijzing"), lang sub-namespace for names/texts, also on the Geheimen page?, en, nl)
@@ -91,7 +92,13 @@ SOORTEN = [
         ("spoor", True, "Tufts of wool (Flapoor)", "Plukjes wol (Flapoor)"), ("opateken", True, "Grandpa Bikkel's signs", "De tekens van opa Bikkel"),
         ("tablet", True, "The seven tablets", "De zeven tabletten"), ("boorgat", True, "Drill holes", "Boorgaten"),
         ("nest", True, "Dragons' nests", "Drakennesten"), ("glimzwam", False, "Glow mushrooms", "Glimzwammen"),
-        ("glimvis", False, "Glow fish", "Glimvissen"), ("steenwortel", False, "Stone roots", "Steenwortels"), ("erts", False, "Singing ore", "Zingend erts"))] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
+        ("glimvis", False, "Glow fish", "Glimvissen"), ("steenwortel", False, "Stone roots", "Steenwortels"), ("erts", False, "Singing ore", "Zingend erts"))] + [
+    # 126-z11-wiki: zone 11 (Het Keizerrijk): the treasures and the finds of its quests; the 28 Kinderbriefjes are NOT here (the spoiler
+    # rule: nothing of hq14+ on the site, onthulling.py)
+    ("zone11", "schatten", "SCHAT", None, "schat", True, "Treasure chests", "Schatkisten")] + [
+    ("zone11", k, "VONDST:" + k, ("teller:zone11_" + k) if tel else None, None, False, en, nl) for k, tel, en, nl in (
+        ("feestgoed", False, "Things for the Deelfeest", "Feestgoed"), ("rapportblad", False, "Report pages", "Rapportbladen"),
+        ("roze_krijt", True, "Pink chalk", "Roze krijt"))] + [(paradijs.ZONE, k, "VONDST:" + k, "teller:" + k, "herinnering" if k == "pp_herinnering" else None, False, en, nl) for k, en, nl in paradijs.SETS]
 # a counted event that happens at a series of places: event -> ("poi"|"npc", id prefix)
 MELD_REEKS = {"z3_lantaarn:ring": ("poi", "z3_ring_"), "z3_grotlantaarn:aan": ("poi", "z3_grotlantaarn_"),
               "z5_soep:kom": ("npc", "z5_vluchteling_"), "z6_soep:kom": ("npc", "z6_vluchteling_")}
@@ -159,6 +166,52 @@ def _z89_statics(root, z, st):
             vuur[a] = poi(b)
     uit.update(GEBIED_DOEL=doel, KAMPVUUR=vuur)
     return uit
+
+
+def _z11_statics(root):
+    """126-z11-wiki: Z11VerhaalPlekken in Python: every spot is DATA, relative to an anchor of the world ({id: [anchor, dx, dy, dz]} in
+    PL/verhaal.json, key "verhaal"); the very same id in a world file (contract, land, land1..4) wins, like the Java does."""
+    import json
+    import os
+    from .bron import z11_plekken
+    w = z11_plekken(root)
+    try:
+        v = json.load(open(os.path.join(root, "src", "main", "resources", "data", "guhs", "vadsrijk", "zone11", "plekken", "verhaal.json"),
+                           encoding="utf-8")).get("verhaal") or {}
+        ids = open(os.path.join(root, "src", "main", "java", "nl", "juiced", "guhs", "feature", "vadsrijk", "zone11", "Z11Ids.java"), encoding="utf-8").read()
+    except (OSError, ValueError):
+        return {}
+
+    def waar(pid, r):
+        if pid in w:
+            return w[pid]
+        if isinstance(r, list) and len(r) == 4 and r[0] in w:
+            a = w[r[0]]
+            return (a[0] + int(r[1]), a[1] + int(r[2]), a[2] + int(r[3]))
+        return None
+    NPC = {k: b for k, r in (v.get("npc") or {}).items() for b in [waar(k, r)] if b}
+    POI = dict(w)
+    POI.update({k: b for k, r in (v.get("poi") or {}).items() for b in [waar(k, r)] if b})
+    VONDST = {}
+    for soort, x in (v.get("vondst") or {}).items():
+        for k, r in (x.get("plekken") or {}).items():
+            b = waar(k, r)
+            if b:
+                VONDST.setdefault(soort, {})[k] = b
+                POI.setdefault(k, b)
+
+    def lijst(naam):
+        m = re.search(naam + r"\s*=\s*List\.of\(([^)]*)\)", ids)
+        return re.findall(r'"(\w+)"', m[1]) if m else []
+    SCHAT = {k: w[k] for k in lijst("SCHATTEN") if k in w}
+    VUUR = {k: w["zone11_kampvuur_" + k[7:]] for k in lijst("KAMPVUREN") if "zone11_kampvuur_" + k[7:] in w}
+    hub = w.get("zone11_zuchtdorp")
+    DOEL = {g: POI.get(g) or hub for g in [k for k in w if k.startswith("zone11_")]}
+    MELD = {}
+    for m in v.get("meld") or []:   # (a meld goal points at its places: the first one is where the tracker goes)
+        pts = [POI.get(x) or NPC.get(x) for x in m.get("plekken") or []]
+        MELD.setdefault((m["quest"], m["meld"]), [b for b in pts if b])
+    return dict(NPC=NPC, POI=POI, VONDST=VONDST, SCHAT=SCHAT, GEBIED_DOEL=DOEL, KAMPVUUR=VUUR, MELD=MELD)
 
 
 def _z10_statics(root):
@@ -230,6 +283,9 @@ class Gids:
         for z, naam in KLASSE.items():
             if z == "zone10":   # 125-z10-wiki
                 self.k[z] = _z10_statics(bron.root)
+                continue
+            if z == "zone11":   # 126-z11-wiki
+                self.k[z] = _z11_statics(bron.root)
                 continue
             kl = self.j.klasse(naam)
             if kl:
@@ -430,6 +486,9 @@ class Gids:
             elif doel == "spion:gevangen":
                 keys.append(P + "daken")
                 zet(self.mika_kraam)
+            elif doel.startswith("zone11:"):   # 126-z11-wiki: the places of a zone-11 meld (PL/verhaal.json "meld")
+                for i, pos in enumerate((self.k.get("zone11", {}).get("MELD") or {}).get((qd.get("id"), doel[7:])) or []):
+                    zet(_lijst(pos), None if i == 0 else f"#{i + 1}")
             if doel in MELD_REEKS:
                 bak, pre = MELD_REEKS[doel]
                 m = self.poi if bak == "poi" else self.npc
