@@ -1,28 +1,14 @@
 # Zone 11, slice leven: muziek, geluid, stadsleven, ambacht en beestjes van Het Keizerrijk (branch 126-z11-leven, van 5699d87d2)
 
-## HERVATTEN (gepauzeerd 2026-12-08, PC-herstart)
-- **Klaar (gecommit):** muziek `TV/geluid/keizerrijk.py` (50 stukken, gerenderd, OGG's in de branch) + sfeer `keizerrijk_sfeer.py` (6 bedden, 22 losse);
-  GeluidPlan (5 gebiedsthema's, 8 bazen + fase + fanfare, 6 bedden, binnenBed, alias `vr.zone11raid.muziek.*`, CAMEMBERT_GESMOLTEN, KEIZER_FASEN);
-  `Z11Leven` (grijs = EXTRA voor ELK zone-11-gebied, ook `zone11_kaarskelder` (kelderbed) en `zone11_uitmond`; bevrijd per speler via PLEK_STREKEN);
-  `Z11Steden`, `Z11Ritme` (momenten + rij/dansers met set-tags), `Z11LevenRegistry` (geluiden incl. `vr.geluid.baas.keizer_oog|_maag|_pootje`
-  + `camembert_gesmolten`, finale-stukken, schijven, payload, stadsleven-tag, Schaalvissen, dev-opdracht), `Z11LevenPayload`, `ambacht/Zone11Haken`,
-  NlBeest/NlBeestjes (bevrijd land, set-tag), `GeluidGameTests.streken` slaat zone 11 over zolang dicht (zoals zone 10), VERZOEK-regels in
-  `Z11RaidMuziek` (GELEEND leeg) en `Verzamelen`, TF `vadsrijk_zone11_leven.py` (gedraaid), `Z11LevenGameTests` (8 tests), `Z11_IDS.md` kopje.
-  **126-z11 (40faeac80) is gemerged** (9976add47; lang via langmerge, TF opnieuw gedraaid: geen verschil).
-- **Bezig:** compileren na de merge. De eerste compile (voor de merge) gaf 1 fout (dubbelzinnige methodereferentie, opgelost in 3e commit);
-  de tweede compile kreeg geen gradle-slot voor de pauze (gestopt, `compile2.log` leeg). NOG NIETS GETEST.
-- **Volgende:** 1) `rm -rf .gradle/configuration-cache`; `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> compileJava --offline -q`
-  (log `guhs_vw_tools/z11leven/compile3.log`; GEEN `timeout` eromheen: de slotwachttijd telt mee, de eerste run werd zo afgebroken), fouten fixen.
-  2) `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Leven,Z11Contract,Geluid,StadsMuziek,VadsrijkBeestjes`
-  (log `guhs_vw_tools/z11leven/gametest1.log`). 3) Notities + verslag aan de integrator.
-- **Laatste test:** geen (alleen compile1.log: 1 fout, opgelost).
-- **Open / voor de integrator:**
-  - `GeluidGameTests.streken` rood op 126-z11 ("zone11_kaarskelder"): in mijn branch opgelost op twee manieren (test slaat zone 11 over zolang dicht;
-    en EXTRA heeft een streek voor elk zone-11-gebied incl. de kelders) - nog niet getest.
-  - Finale-muziek `vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje`: gemaakt, in sounds.json, geregistreerd (finale noemt ze al
-    zo in `Z11FinaleKeizer.muziek()`). Gave/bloeiwegen/aftiteling/na = `vr.zone11leven.finale.<stuk>`: de finale-slice moet ze nog afspelen (verzoek).
-  - Raidmuziek: eigen thema's camembert (3 fasen, 3 = gesmolten), mascarpone (2), pecorino (3); `Z11RaidMuziek.GELEEND = Map.of()` (VERZOEK-regel).
-  - Merge 126-z11: gedaan (40faeac80).
+## HERVATTEN (2026-12-09)
+- **Klaar:** alles van de opdracht (zie "Wat er is"); 126-z11 (40faeac80) gemerged; compile schoon (`guhs_vw_tools/z11leven/compile3.log`).
+- **Bezig:** niets.
+- **Volgende:** alleen op verzoek van de integrator.
+- **Laatste test:** `GUHS_SLOTS=2 bash ../guhs_vw_tools/gradle_slot.sh <worktree> kaartPak runGameTestServer --offline -Pgt=Z11Leven,Geluid,Z11Contract,StadsMuziek,VadsrijkBeestjes`
+  log `guhs_vw_tools/z11leven/gametest2.log`: **26/27 groen** (Z11Leven 8/8, Geluid 8/8 incl. `streken` met zone 11, Z11Contract, StadsMuziek,
+  Beestjes); rood = `VadsrijkBeestjesGameTests.altijdBonus` "small: Bonus[STAT, 55, VADS]": een zone-11-huisdier van wezens heeft +55 (regel <= 50),
+  niet van mij (verzoek aan wezens). `gametest1.log` (Z11Leven, Geluid, Z11Contract): 22/23, rood was `zone11_hout_bleek` 2/5 plekken op de
+  echte tegels: nu 3 plekken, straal 28 (3/3 gevonden).
 - **Verzoeken:** onderaan.
 
 ## Muziek opnieuw maken
@@ -64,7 +50,7 @@ Verandert een schijf van lengte: `SCHIJVEN` in die TF-module. Renderlog: `guhs_v
   + de eerste maten op bellen bij de pomp, alleen voor jou), 20:00 binnen/dorpsfeest (elke avond een ander dorp); Grauwhoven: elk heel uur de
   Omroep (grauw), 08:00 Radio Guh (na r3_8: jingle + verzoekje van de dag, 5 soorten x 3). Kranten "Het Zuchtje" (Zuchtdorp) en "Het Volgende
   Nummer" (Grauwhoven).
-- **Ambacht** (`Zone11Haken`, BOUWPLAN11 3.3, cap 80): plukken wortels 62 / pluis 70, hout bleekhout 64, mijnen schroot x3 66 / kammen 74 /
+- **Ambacht** (`Zone11Haken`, BOUWPLAN11 3.3, cap 80): plukken wortels 62 / pluis 70, hout bleekhout 64 (3 plekken, straal 28), mijnen schroot x3 66 / kammen 74 /
   treden x3 78, vissen Uitmond 64 / sloot 72, imkeren boomgaard Kruimelkuil 68 (pas na hq04: `Zone11Haken.voor`, VERZOEK-regels in
   `Verzamelen`). Regels: alleen wild land (of het water van De Uitmond buiten de rustcirkel), niet binnen 6 van een dorp/kamp/arena, niet op een
   route (pad, plaat, trap, grind, kinderkopjes) of naast een Vadsleiding/rail, Kammen alleen de rand. **De volle Schaal** (na `zone11_schaal_vol`,
@@ -109,3 +95,4 @@ Van mij (contract): `geluid/GeluidPlan` (lijsten, binnenBed, alias zone11raid, C
 | integrator | `ambacht/Verzamelen` | 2 regels `Zone11Haken.voor(p, g)` (staan in mijn branch) | de korven pas na hq04 | in 126-z11-leven |
 | finale | `zone11/finale/**` | de Keizer noemt per fase `guhs:vr.geluid.baas.keizer`, `keizer_oog`, `keizer_maag`, `keizer_pootje`; gave/bloeiwegen/aftiteling/na = `vr.zone11leven.finale.<stuk>` | muziek van de finale | open |
 | integrator | `Z11_IDS.md` | mijn kopje onderaan | | gedaan |
+| wezens | `huisdieren/AltijdBonus` | een zone-11-huisdier heeft een VADS-bonus van 55; `VadsrijkBeestjesGameTests.altijdBonus` eist <= 50 | test rood | open |

@@ -51,7 +51,7 @@ public final class Zone11Haken {
     public static final List<Plek> PLEKKEN = List.of(
             new Plek("zone11_pluk_wortels", NodeSoort.KRUID, "zone11_pluk_wortels", 6, 5, 18, 62),
             new Plek("zone11_pluk_pluis", NodeSoort.KRUID, "zone11_amb_pluis", 7, 4, 14, 70),
-            new Plek("zone11_hout_bleek", NodeSoort.HOUT, "zone11_hout_bleek", 6, 5, 22, 64),
+            new Plek("zone11_hout_bleek", NodeSoort.HOUT, "zone11_hout_bleek", 6, 3, 28, 64),
             new Plek("zone11_mijn_schroot_1", NodeSoort.ERTS, "zone11_amb_schroot_1", 6, 3, 12, 66),
             new Plek("zone11_mijn_schroot_2", NodeSoort.ERTS, "zone11_amb_schroot_2", 6, 3, 12, 66),
             new Plek("zone11_mijn_schroot_3", NodeSoort.ERTS, "zone11_amb_schroot_3", 6, 3, 12, 66),
