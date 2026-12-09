@@ -190,7 +190,9 @@ public class Z11AfwerkingGameTests {
                     eis(fout, id + "/" + m + ": a click spot is an object (" + mp.soort() + ")", !mp.soort().equals("klik") || !look.item().isEmpty());
                     for (String plek : mp.plekken()) {
                         eis(fout, id + "/" + m + "/" + plek + ": resolves", mp.soort().equals("npc") || Z11VerhaalPlekken.poi(plek) != null);
-                        eis(fout, id + "/" + m + "/" + plek + ": place name", mp.soort().equals("npc") || taal(VondstLook.plekKey(d.doel(), plek)));
+                        // (a single spot may go without a name of its own: Vondsten.plekNaam falls back on the objective's area)
+                        eis(fout, id + "/" + m + "/" + plek + ": place name", mp.soort().equals("npc") || mp.plekken().size() == 1
+                                || taal(VondstLook.plekKey(d.doel(), plek)));
                     }
                 }
             }
