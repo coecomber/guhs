@@ -112,6 +112,7 @@ public final class GsCommando {
                     GsKern.zetRennen(c.getSource().getPlayerOrException(), false);
                     return 1;
                 })));
+        gs.then(GsPadZien.commando());   // (loop fix: pad zien / pad meet)
         event.getDispatcher().register(Commands.literal("guhs").then(gs));
     }
 

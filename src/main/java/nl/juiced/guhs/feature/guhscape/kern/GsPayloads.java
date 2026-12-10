@@ -185,6 +185,7 @@ public final class GsPayloads {
         r.playToServer(Rennen.TYPE, Rennen.STREAM_CODEC, (p, c) -> opServer(c, sp -> GsKern.zetRennen(sp, p.aan)));
         r.playToServer(Inloggen.TYPE, Inloggen.STREAM_CODEC, (p, c) -> opServer(c, GsKern::inloggen));
         r.playToServer(Uitloggen.TYPE, Uitloggen.STREAM_CODEC, (p, c) -> opServer(c, GsKern::uitloggen));
+        GsPadZien.register(r);   // (loop fix: dev path overlay + frame log)
     }
 
     private static void opServer(IPayloadContext c, Consumer<ServerPlayer> doe) {

@@ -31,6 +31,10 @@ public final class GsLoopClient {
     private static boolean bezig, einde;
     @Nullable
     private static LocalPlayer wie;
+    /** How often something else (a server correction) moved your guh between two client ticks (dev frame log). */
+    static int terugGezet;
+    @Nullable
+    private static Vec3 gezet;
     /** The tile clicked with "Lopen hier" (shown on the ground until you are there). */
     @Nullable
     static BlockPos doelTile;
@@ -60,6 +64,7 @@ public final class GsLoopClient {
                 Vec3 q = s.punten().get(s.punten().size() - 1);
                 naar = q;
                 p.setPos(q.x, q.y, q.z);
+                gezet = q;
                 p.xo = p.xOld = q.x;
                 p.yo = p.yOld = q.y;
                 p.zo = p.zOld = q.z;
@@ -81,6 +86,9 @@ public final class GsLoopClient {
 
     /** Every client tick of your own player in Guhscape, before it moves (so the walk animation sees the step). */
     static void tick(LocalPlayer p) {
+        if (gezet != null && wie == p && gezet.distanceToSqr(p.position()) > 1e-8) {
+            terugGezet++;
+        }
         if (wie != p) {
             wie = p;
             RIJ.clear();
@@ -132,6 +140,7 @@ public final class GsLoopClient {
             }
         }
         p.setPos(pos.x, pos.y, pos.z);
+        gezet = pos;
         p.setDeltaMovement(Vec3.ZERO);
         p.setXRot(Mth.approach(p.getXRot(), 8f, 6f));
     }

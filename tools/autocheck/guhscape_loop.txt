@@ -1,0 +1,103 @@
+# 1.14 Guhscape loop fix: smoothness numbers (frame log) + the path overlay. Logs in through the retro guh-pc ("Maak je guh!" ->
+# Klaar!), walks + runs in Knabbelstede (stairs down from the Hertogsburcht courtyard), then on a test course in the POC test area
+# (flat, stair up, plateau, stair down, slab) walking and running, uncapped and at 30 fps. Every frame goes to run/gs_loopmeting.csv
+# (client: camera + guh as drawn) and run/gs_loopmeting_server.csv (server: the position others are sent); analyse with
+# tools/guhscape/loopmeting.py.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_loop.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Klaar!
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 40
+mouse 10 10
+
+section Knabbelstede: the courtyard down to Kok Puddingbeen and back (stairs), path drawn
+/guhs guhscape pad zien
+/guhs guhscape rennen uit
+/guhs guhscape pad meet stad_lopen
+/guhs guhscape loop 699 560
+wait 30
+shot loop_01_pad_stad gui
+wait 400
+/guhs guhscape pad meet stop
+/guhs guhscape rennen aan
+/guhs guhscape pad meet stad_rennen
+/guhs guhscape tp knabbelstede
+wait 20
+/guhs guhscape loop 699 560
+wait 260
+/guhs guhscape pad meet stop
+shot loop_02_bij_kok gui
+
+section the test course (POC test area, south-east): flat, stair up, plateau, stair down, slab
+/guhs guhscape tp testgebied
+wait 40
+/fill 13 64 18 34 67 22 minecraft:air
+/fill 13 63 18 34 63 22 minecraft:grass_block
+/fill 18 64 18 18 64 22 minecraft:oak_stairs[facing=east]
+/fill 19 64 18 22 64 22 minecraft:stone_bricks
+/fill 23 64 18 23 64 22 minecraft:oak_stairs[facing=west]
+/fill 26 64 18 27 64 22 minecraft:oak_slab[type=bottom]
+/guhs guhscape rennen uit
+/guhs guhscape loop 14 20
+wait 300
+shot loop_03_parcours gui
+
+section walk + run over the course (uncapped)
+/guhs guhscape pad meet parcours_lopen
+/guhs guhscape loop 31 20
+wait 260
+/guhs guhscape pad meet stop
+/guhs guhscape rennen aan
+/guhs guhscape pad meet parcours_rennen
+/guhs guhscape loop 14 20
+wait 140
+/guhs guhscape pad meet stop
+/guhs guhscape rennen uit
+/guhs guhscape pad meet vlak_schuin_lopen
+/guhs guhscape loop 26 32
+wait 220
+/guhs guhscape pad meet stop
+
+section the same at 30 fps
+/guhs guhscape loop 14 20
+wait 300
+/guhs guhscape pad meet parcours_lopen_30 30
+/guhs guhscape loop 31 20
+wait 260
+/guhs guhscape pad meet stop
+/guhs guhscape rennen aan
+/guhs guhscape pad meet parcours_rennen_30 30
+/guhs guhscape loop 14 20
+wait 140
+/guhs guhscape pad meet stop
+
+section path overlay around the chicken pen (target behind the fence)
+/guhs guhscape rennen uit
+/guhs guhscape loop 10 -9
+wait 20
+shot loop_04_pad_hok gui
+wait 200
+/guhs guhscape info
+quit

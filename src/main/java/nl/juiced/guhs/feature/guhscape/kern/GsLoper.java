@@ -35,6 +35,9 @@ public final class GsLoper {
     @Nullable
     Vec3 kijk;
     boolean kijkNieuw, reset, padKlaar;
+    /** For {@code /guhs guhscape pad zien}: a new path was planned / how long the last one sent was / the goal can't be reached. */
+    boolean padZienNieuw, padVast;
+    int padZienVorig;
     /** The last status sent (hp, max, run) to send only changes. */
     int laatsteHp = Integer.MIN_VALUE, laatsteMax, laatsteRen = -1;
 

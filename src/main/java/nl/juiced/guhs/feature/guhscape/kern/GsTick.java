@@ -94,9 +94,11 @@ public final class GsTick {
     /** Forget the live state (logged out, left Guhscape). */
     public static void vergeet(UUID speler) {
         LOPERS.remove(speler);
+        GsPadZien.vergeet(speler);
     }
 
     static void serverTick(MinecraftServer server) {
+        GsPadZien.elkeTick(server);   // (dev frame log only; nothing when nobody measures)
         if (++teller < SERVER_TICKS) {
             return;
         }
@@ -161,6 +163,7 @@ public final class GsTick {
             l.reset = false;
             l.padKlaar = false;
         }
+        GsPadZien.stuur(p);
         int max = GsGevecht.maxHp(p);
         int hp = GsGevecht.hp(p);
         int ren = d.rennen ? 1 : 0;

@@ -44,6 +44,8 @@ public final class GsBeweging {
             List<BlockPos> pad = GsPad.zoek(level, l.tile, doel, richting);
             l.pad.clear();
             l.padSleutel = sleutel;
+            l.padZienNieuw = true;
+            l.padVast = pad == null || pad.isEmpty() || !doel.test(pad.get(pad.size() - 1));
             if (pad == null || pad.isEmpty()) {
                 return Uitkomst.VAST;
             }
@@ -52,7 +54,7 @@ public final class GsBeweging {
         int stappen = GsSpelerData.van(p).rennen ? 2 : 1;
         for (int i = 0; i < stappen && !l.pad.isEmpty(); i++) {
             BlockPos volgende = l.pad.remove(0);
-            if (GsPad.afstand(volgende, l.tile) > 1 || !GsPad.staanbaar(level, volgende)) {
+            if (GsPad.afstand(volgende, l.tile) != 1 || !volgende.equals(GsPad.stap(level, l.tile, volgende.getX() - l.tile.getX(), volgende.getZ() - l.tile.getZ()))) {
                 l.pad.clear();   // (the world changed under the path: plan again next tick)
                 l.padSleutel = null;
                 break;
