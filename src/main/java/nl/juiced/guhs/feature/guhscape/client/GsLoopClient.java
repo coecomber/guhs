@@ -30,7 +30,7 @@ public final class GsLoopClient {
     /** Client ticks of walking kept in stock before the next game tick's tiles come in (absorbs network / tick jitter). */
     static final double VOORSPRONG = 3.0;
     /** How much the pace may change per game tick, and its limits (normal / when far behind after a lag spike). */
-    private static final double BIJSTUUR = 0.02, TEMPO_MIN = 0.8, TEMPO_MAX = 1.15, TEMPO_INHAAL = 1.6;
+    private static final double BIJSTUUR = 0.02, TEMPO_MIN = 0.8, TEMPO_MAX = 1.15, TEMPO_INHAAL = 1.5;
 
     private static final Deque<Stuk> RIJ = new ArrayDeque<>();
     @Nullable
@@ -99,8 +99,9 @@ public final class GsLoopClient {
                 wacht = VOORSPRONG;
             } else {
                 // walking on: once per game tick, nudge the pace toward "VOORSPRONG in stock when the next tiles come in"
+                // (far behind, e.g. the server catching up after a lag spike: gradually faster, at most TEMPO_INHAAL)
                 double v = voorraad();
-                double doel = v > 2 * GsTick.SERVER_TICKS ? TEMPO_INHAAL : Mth.clamp(1.0 + (v - VOORSPRONG) * BIJSTUUR, TEMPO_MIN, TEMPO_MAX);
+                double doel = Mth.clamp(1.0 + (v - VOORSPRONG) * BIJSTUUR, TEMPO_MIN, v > GsTick.SERVER_TICKS ? TEMPO_INHAAL : TEMPO_MAX);
                 tempo += (doel - tempo) * 0.5;
             }
             double d = (double) GsTick.SERVER_TICKS / s.punten().size();
@@ -181,6 +182,22 @@ public final class GsLoopClient {
         gezet = pos;
         p.setDeltaMovement(Vec3.ZERO);
         p.setXRot(Mth.approach(p.getXRot(), 8f, 6f));
+    }
+
+    /**
+     * After the client tick of your player: put the guh back exactly where this tick put it. In between, vanilla's own physics
+     * may have shoved it: mostly the "push out of a block" of a player whose box dips a hair below the top of the next tile's
+     * floor (a dirt path is 15/16 high, the grass beside it 16/16), up to 0.1 block sideways per tick, but also other entities
+     * pushing (chickens, cows, townsguhs). That push was undone again the next tick: the guh, and the camera on it, shook.
+     */
+    static void naTick(LocalPlayer p) {
+        if (gezet != null && wie == p) {
+            if (gezet.distanceToSqr(p.position()) > 1e-10) {
+                p.setPos(gezet.x, gezet.y, gezet.z);
+            }
+            p.setDeltaMovement(Vec3.ZERO);
+            p.setOnGround(true);
+        }
     }
 
     private static void draai(LocalPlayer p, float doel, float max) {

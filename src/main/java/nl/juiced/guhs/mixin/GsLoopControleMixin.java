@@ -38,6 +38,8 @@ public abstract class GsLoopControleMixin {
                 p.absSnapRotationTo(Mth.wrapDegrees(y), Mth.wrapDegrees(x));
             }
         }
+        // (vanilla moves the player's chunk tickets here; after a teleport only this follows the new spot: keep doing it)
+        p.level().getChunkSource().move(p);
         ci.cancel();
     }
 }

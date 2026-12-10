@@ -55,6 +55,11 @@ public final class GsKernClient {
                 GsLoopClient.tick(p);
             }
         });
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof LocalPlayer p && p == Minecraft.getInstance().player && GsCamera.actief()) {
+                GsLoopClient.naTick(p);   // (loop fix: undo vanilla's pushes after the tick)
+            }
+        });
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> {
             GsInvoer.frame();
             GsCamera.frame();
