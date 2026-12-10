@@ -1,0 +1,165 @@
+# 1.14 Guhscape POC, integration (kern + ui): in through the retro guh-pc (a real right click + the Inloggen button), the camera
+# north-up, the panels blocking the world, the run orb, fight + pick up, eat, kern's menu on an inventory item, drop, inventory
+# full while chopping (one message), level up, the quests tab, zoomed in under the oak, the compass, log out + in INSIDE Guhscape.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_int.txt -PautocheckTimeout=20
+# (window 1280x720, GUI scale 2 = 640x360 gui pixels = the interface's logical pixels: side panel at 498,113, slot c,r at
+#  523+30c, 157+26r; tabs y 131: inventaris 520, skills 584, quests 616; minimap at 534,2, compass 541,93, run orb 520,78)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section retro guh-pc: a real right click on the block
+/tp @s 0 200 0
+/setblock 0 199 0 minecraft:stone
+/setblock 0 199 1 minecraft:stone
+/setblock 0 199 2 minecraft:stone
+/setblock 0 200 2 guhs:retro_guhpc
+camera 0.5 200 0.5 0 45
+wait 20
+gui keep
+unlock
+wait 5
+rclick 320 180 1
+wait 20
+shot int_01_loginscherm gui
+press Inloggen
+wait 10
+gui close
+wait 60
+waitrender 300
+wait 40
+guhriopos aankomst
+mouse 300 150
+wait 5
+shot int_02_aankomst gui
+
+section the panels block the world (no "Lopen hier" over the side panel)
+mouse 523 183
+wait 5
+shot int_03_hover_paneel gui
+mouse 560 40
+wait 5
+shot int_03b_hover_minimap gui
+
+section run orb (ui) = kern's running
+/guhs guhscape info
+rclick 520 78 0
+wait 10
+/guhs guhscape info
+wait 5
+shot int_04_ren_orb_aan gui
+/guhs guhscape rennen uit
+wait 10
+shot int_04b_ren_uit_via_kern gui
+
+section walk with a real left click
+rclick 300 150 0
+wait 50
+
+section fight a chicken, pick up
+/guhs guhscape loop 9 -2
+wait 80
+/guhs guhscape aanval
+wait 60
+shot int_05_gevecht gui
+wait 300
+/guhs guhscape pak
+wait 60
+/guhs guhscape pak
+wait 60
+shot int_06_opgepakt gui
+
+section eat (demo inventory: slot 8 = cooked chicken)
+/guhs guhscape inv demo
+wait 10
+mouse 523 209
+wait 5
+shot int_07_hover_kip gui
+rclick 523 209 0
+wait 10
+shot int_08_gegeten gui
+
+section kern's menu on an inventory item, drop it
+mouse 523 183
+wait 3
+rclick 523 183 1
+wait 5
+shot int_09_menu_item gui
+rclick 523 214 0
+wait 20
+mouse 330 190
+wait 5
+shot int_10_gevallen gui
+/guhs guhscape pak
+wait 40
+
+section inventory full while chopping: exactly one message
+/guhs guhscape inv vol
+wait 20
+/guhs guhscape hak
+wait 360
+shot int_11_vol_hakken gui
+
+section chop for real: logs, XP drops, level up
+/guhs guhscape inv leeg
+/guhs guhscape hak
+wait 240
+shot int_12_hakken gui
+
+section quests tab (real names)
+rclick 616 131 0
+wait 5
+mouse 560 163
+wait 5
+shot int_13_quests gui
+rclick 520 131 0
+wait 5
+
+section zoomed in fully under the oak (no leaves in the camera)
+/guhs guhscape loop -20 -12
+wait 120
+rscroll 320 180 25
+wait 40
+guhriopos ingezoomd
+shot int_14_ingezoomd_eik gui
+/guhs guhscape loop -21 -11
+wait 40
+shot int_14b_ingezoomd_eik2 gui
+rscroll 320 180 -5
+wait 30
+shot int_15_iets_uit gui
+
+section compass: back to north
+rclick 541 93 0
+wait 20
+guhriopos kompas
+
+section log out and in again INSIDE Guhscape
+herlog
+waitrender 300
+wait 60
+guhriopos na_herlog
+mouse 300 150
+wait 5
+shot int_16_na_herlog gui
+/guhs guhscape info
+wait 5
+
+section out
+/guhs guhscape uit
+wait 60
+waitrender 200
+shot int_17_thuis gui
+
+section in again through the command (the camera starts north-up again)
+/guhs guhscape in
+wait 60
+waitrender 200
+wait 20
+guhriopos commando_in
+mouse 300 150
+wait 5
+shot int_18_commando_in gui
+quit

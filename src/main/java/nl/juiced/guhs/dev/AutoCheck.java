@@ -108,6 +108,8 @@ public final class AutoCheck {
     /** bbq2: keys held by 'key <name> on' (Super Guhrio's side view is played with the real keys). */
     private static final java.util.Set<net.minecraft.client.KeyMapping> heldKeys = new java.util.LinkedHashSet<>();
     private static boolean opened; // a screen the script opened itself
+    /** 1.14: a 'herlog' is busy (out of the world and back in): the player is away on purpose. */
+    private static boolean herlogBezig;
     /** 2.9 visual QA: the box of the structure the last tplocate found (camrel / relcmd are relative to its min corner). */
     private static BoundingBox lastBox;
     /** 3.0 visual QA: the box of that structure's start piece (= its template; camtpl / looktpl are relative to its min corner). */
@@ -335,6 +337,12 @@ public final class AutoCheck {
                 }
             }
             case RUNNING -> {
+                if (herlogBezig && current != null) {
+                    if (current.tick(mc)) {
+                        current = null;
+                    }
+                    return;
+                }
                 if (mc.player == null || !remote() && mc.getSingleplayerServer() == null) {
                     problem("Left the world unexpectedly at script line " + scriptIndex);
                     startQuit(mc);
@@ -499,6 +507,9 @@ public final class AutoCheck {
                 return command(rest.startsWith("/") ? rest.substring(1) : rest);
             case "wait":
                 return waitTicks(Integer.parseInt(a[1]));
+            case "herlog":
+                // herlog: (1.14 Guhscape) log out of the singleplayer world and open it again: a real log out + log in of the player
+                return herlog();
             case "waitrender":
                 return waitRender(a.length > 1 ? Integer.parseInt(a[1]) : 400);
             case "look":
@@ -1015,6 +1026,7 @@ public final class AutoCheck {
                     note("  guhriopos " + rest + ": " + String.format(Locale.ROOT, "player %.2f %.2f %.2f yaw %.0f ground %s vel %.3f %.3f %.3f | camera %.2f %.2f %.2f yaw %.1f pitch %.1f | ",
                             p.getX(), p.getY(), p.getZ(), p.getYRot(), p.onGround(), p.getDeltaMovement().x, p.getDeltaMovement().y, p.getDeltaMovement().z,
                             cam.position().x, cam.position().y, cam.position().z, cam.yRot(), cam.xRot())
+                            + String.format(Locale.ROOT, "near %.2f | ", cam.getNearPlane(cam.getFov()).getPointOnPlane(0f, 0f).length())
                             + nl.juiced.guhs.feature.guhrio.client.GuhrioClient.devInfo());
                     return true;
                 };
@@ -1338,6 +1350,67 @@ public final class AutoCheck {
     }
 
     // ------------------------------------------------------------------------------------------------ basic actions
+
+    /** 'herlog': leave the world (saving), open the same world again, wait until the player is back in it. */
+    private static Action herlog() {
+        int[] fase = {0};
+        int[] t = {0};
+        return mc -> {
+            t[0]++;
+            if (t[0] > 20 * 180) {
+                problem("herlog: not back in the world after 3 minutes (phase " + fase[0] + ", screen " + (mc.screen == null ? "none" : mc.screen.getClass().getName()) + ")");
+                herlogBezig = false;
+                return true;
+            }
+            switch (fase[0]) {
+                case 0 -> {
+                    if (remote()) {
+                        problem("herlog: only in a singleplayer round");
+                        return true;
+                    }
+                    herlogBezig = true;
+                    note("  herlog: logging out");
+                    if (mc.level != null) {
+                        mc.level.disconnect(Component.literal("AutoCheck herlog"));
+                    }
+                    mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(Component.literal("AutoCheck: herlog...")), false);
+                    fase[0] = 1;
+                    t[0] = 0;
+                }
+                case 1 -> {
+                    if (mc.level == null && mc.getSingleplayerServer() == null && t[0] > 20) {
+                        note("  herlog: opening the world again");
+                        mc.createWorldOpenFlows().openWorld(WORLD, () -> {
+                        });
+                        fase[0] = 2;
+                        t[0] = 0;
+                    }
+                }
+                default -> {
+                    if (mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen s) {
+                        // (a modded world: "experimental settings, make a backup?" -> "I know what I'm doing", as a player would)
+                        for (var child : s.children()) {
+                            if (child instanceof Button b && b.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                                    && tc.getKey().equals("selectWorld.backupJoinSkipButton")) {
+                                note("  herlog: experimental-world question -> skip backup and join");
+                                b.onPress(new net.minecraft.client.input.KeyEvent(org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, 0, 0));
+                                break;
+                            }
+                        }
+                        return false;
+                    }
+                    if (mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && !(mc.screen instanceof LevelLoadingScreen)) {
+                        if (t[0] > 60) {
+                            note("  herlog: back in " + mc.level.dimension().identifier());
+                            herlogBezig = false;
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        };
+    }
 
     private static Action waitTicks(int ticks) {
         int[] left = {ticks};

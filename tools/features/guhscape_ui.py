@@ -55,7 +55,7 @@ TEKSTEN = {
     G + "onderzoek.minecraft.feather": "Veren. Handig voor pijlen, of om iemand mee te kietelen.",
     G + "onderzoek.minecraft.bone": "Botten. Iemand heeft hier ooit erg zijn best gedaan.",
     G + "onderzoek.minecraft.iron_axe": "Een ijzeren bijl. Bomen zijn er een beetje bang voor.",
-    G + "onderzoek.minecraft.gold_nugget": "Glimmende muntjes. Rinkel rinkel.",
+    G + "onderzoek.minecraft.gold_nugget": "Guhlden! Het geld van Oud-Guhland. Rinkel rinkel.",
     # tabs
     G + "tab.inventaris": "Inventaris",
     G + "tab.uitrusting": "Uitrusting",
@@ -91,11 +91,11 @@ TEKSTEN = {
     G + "uitrusting.ring": "Ring",
     G + "uitrusting.leeg": "Leeg",
     G + "uitrusting.komt_later": "Uitrusting komt nog. Voor nu loop je er lekker luchtig bij.",
-    # quests (placeholder names until the story team has the real ones)
+    # quests (the real names of the 1.14 quests, guhscape/NAMEN.md; not playable in the POC yet)
     G + "quests.punten": "Questpunten: %s",
     G + "quests.knabbelstede": "Knabbelstede",
-    G + "quests.q_kok": "Taart voor de Hertog",
-    G + "quests.q_wol": "Wol voor de Winter",
+    G + "quests.q_kok": "De Vlaaibelasting",
+    G + "quests.q_wol": "Een Trui voor Stro-Sjaak",
     G + "quests.niet_gestart": "Nog niet begonnen.",
     G + "quests.meer": "Meer quests volgen. De guhs zijn ze nog aan het verzinnen.",
     # placeholder tabs

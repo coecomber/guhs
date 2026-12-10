@@ -65852,7 +65852,7 @@
   "guhscape.onderzoek.minecraft.feather": "Veren. Handig voor pijlen, of om iemand mee te kietelen.",
   "guhscape.onderzoek.minecraft.bone": "Botten. Iemand heeft hier ooit erg zijn best gedaan.",
   "guhscape.onderzoek.minecraft.iron_axe": "Een ijzeren bijl. Bomen zijn er een beetje bang voor.",
-  "guhscape.onderzoek.minecraft.gold_nugget": "Glimmende muntjes. Rinkel rinkel.",
+  "guhscape.onderzoek.minecraft.gold_nugget": "Guhlden! Het geld van Oud-Guhland. Rinkel rinkel.",
   "guhscape.tab.inventaris": "Inventaris",
   "guhscape.tab.uitrusting": "Uitrusting",
   "guhscape.tab.skills": "Skills",
@@ -65887,8 +65887,8 @@
   "guhscape.uitrusting.komt_later": "Uitrusting komt nog. Voor nu loop je er lekker luchtig bij.",
   "guhscape.quests.punten": "Questpunten: %s",
   "guhscape.quests.knabbelstede": "Knabbelstede",
-  "guhscape.quests.q_kok": "Taart voor de Hertog",
-  "guhscape.quests.q_wol": "Wol voor de Winter",
+  "guhscape.quests.q_kok": "De Vlaaibelasting",
+  "guhscape.quests.q_wol": "Een Trui voor Stro-Sjaak",
   "guhscape.quests.niet_gestart": "Nog niet begonnen.",
   "guhscape.quests.meer": "Meer quests volgen. De guhs zijn ze nog aan het verzinnen.",
   "guhscape.gebeden.titel": "Gebeden",
@@ -65942,5 +65942,6 @@
   "guhscape.skill.jagen": "Jagen",
   "guhscape.skill.bouwen": "Bouwen",
   "guhscape.skill.runenmaken": "Runenmaken",
-  "guhscape.skill.monsterjacht": "Monsterjacht"
+  "guhscape.skill.monsterjacht": "Monsterjacht",
+  "gui.guhs.guhscape.eet_heelt": "Dat smaakt vahoeg. Je voelt je een stuk beter."
 }

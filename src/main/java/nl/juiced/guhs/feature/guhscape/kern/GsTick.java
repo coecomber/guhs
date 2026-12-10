@@ -169,6 +169,9 @@ public final class GsTick {
             l.laatsteMax = max;
             l.laatsteRen = ren;
             GsPayloads.stuur(p, new GsPayloads.Status(hp, max, d.rennen));
+            // (the ui's orbs show the same: HP now, prayer = its level for now, run energy always full in the POC)
+            nl.juiced.guhs.feature.guhscape.ui.GsOrbs.toonRennen(p, d.rennen);
+            nl.juiced.guhs.feature.guhscape.ui.GsOrbs.zet(p, hp, -1, 10000);
         }
     }
 }

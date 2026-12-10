@@ -40,6 +40,7 @@ public final class GsKernClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(GuhscapeFeature.KIP.get(), ChickenRenderer::new));
         modBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelowAll(Guhs.id("guhscape_wereld"), GsOverlay::tekenWereld));
+        GsKoppelingClient.init();
         GsPayloads.stapOntvanger = GsLoopClient::ontvang;
         GsPayloads.splatOntvanger = GsOverlay::splat;
         GsPayloads.statusOntvanger = s -> {

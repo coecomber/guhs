@@ -59,7 +59,7 @@ public final class GsContextMenu {
     }
 
     /** A left or right click (GUI coordinates) while the menu is open: runs a line or closes. Always eats the click. */
-    static boolean klik(double x, double y) {
+    public static boolean klik(double x, double y) {
         if (!open) {
             return false;
         }
@@ -72,7 +72,7 @@ public final class GsContextMenu {
     }
 
     /** The mouse moved: far from the box = closed. */
-    static void muis(double x, double y) {
+    public static void muis(double x, double y) {
         if (open && (x < mx - WEG || x > mx + mw + WEG || y < my - WEG || y > my + mh + WEG)) {
             open = false;
         }
@@ -86,7 +86,7 @@ public final class GsContextMenu {
         return i >= 0 && i < regels.size() ? i : -1;
     }
 
-    static void teken(GuiGraphicsExtractor g, double muisX, double muisY) {
+    public static void teken(GuiGraphicsExtractor g, double muisX, double muisY) {
         if (!open) {
             return;
         }

@@ -271,6 +271,7 @@ public final class GsKern {
     /** Run on / off (payload of the run orb, or the R key). */
     public static void zetRennen(ServerPlayer p, boolean aan) {
         GsSpelerData.van(p).rennen = aan;
+        nl.juiced.guhs.feature.guhscape.ui.GsOrbs.toonRennen(p, aan);   // (R key and run orb are one switch)
     }
 
     /** For the faint: back to the spawn of the test area with full Levenspunten. */

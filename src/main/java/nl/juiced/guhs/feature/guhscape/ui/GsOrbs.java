@@ -36,6 +36,15 @@ public final class GsOrbs {
         sync(p);
     }
 
+    /** Kern: the run state changed elsewhere (the R key): show it on the orb (does not call {@link #rennenHaak}). */
+    public static void toonRennen(ServerPlayer p, boolean aan) {
+        int[] w = van(p);
+        if (w[3] != (aan ? 1 : 0)) {
+            w[3] = aan ? 1 : 0;
+            sync(p);
+        }
+    }
+
     /** Kern: current HP and prayer points (-1 = show the level) and run energy in hundredths of a % (0..10000). */
     public static void zet(ServerPlayer p, int hp, int gebed, int energie) {
         int[] w = van(p);

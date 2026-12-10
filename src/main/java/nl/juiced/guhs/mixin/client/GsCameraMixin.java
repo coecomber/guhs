@@ -4,6 +4,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.Camera;
@@ -13,7 +14,8 @@ import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
 /**
  * 1.14 Guhscape: the point-and-click camera. After the game worked out its own camera ({@code alignWithEntity}), a player in
  * Guhscape gets {@link GsCamera#stand}: from above at an angle, orbiting the guh, never pulled in by blocks. The walk bob is off
- * there (it would shake the whole picture and the clicks).
+ * there (it would shake the whole picture and the clicks). The near clip plane moves out a little ({@link GsCamera#nabij}) so the
+ * camera never shows the inside of the leaves when you zoom in under a tree.
  */
 @Mixin(Camera.class)
 public abstract class GsCameraMixin {
@@ -41,5 +43,10 @@ public abstract class GsCameraMixin {
         if (GsCamera.actief()) {
             cameraState.entityRenderState.bob = 0f;
         }
+    }
+
+    @ModifyArg(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setupPerspective(FFFFF)V"), index = 0)
+    private float guhs$guhscapeNabij(float zNear) {
+        return GsCamera.nabij(zNear);
     }
 }

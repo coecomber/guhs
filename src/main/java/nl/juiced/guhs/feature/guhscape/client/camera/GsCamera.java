@@ -29,11 +29,16 @@ import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 public final class GsCamera {
     public static final float FOV = 52f;
     public static final float PITCH_MIN = 24f, PITCH_MAX = 74f, PITCH_START = 46f;
-    public static final double AFSTAND_MIN = 4.5, AFSTAND_MAX = 26, AFSTAND_START = 12;
+    public static final double AFSTAND_MIN = 6, AFSTAND_MAX = 26, AFSTAND_START = 12;   // (int: min 6, not 4.5: never under the crown of a tree)
     /** Degrees per second with the arrow keys; degrees per screen pixel when dragging with the middle mouse button. */
     public static final float DRAAI_TOETS = 150f, KANTEL_TOETS = 70f, DRAAI_MUIS = 0.32f, KANTEL_MUIS = 0.22f;
     /** The point looked at: this far above the feet. */
     public static final double MIDDEN_HOOGTE = 0.9;
+    /**
+     * The near clip plane may move up to this far out (blocks). Everything between the camera and that plane is not drawn, so when
+     * you zoom in under a tree the camera never sits inside the leaves (int: the "camera in the leaves" fix). See {@link #nabij}.
+     */
+    public static final double NABIJ_MAX = 5.0;
 
     /** Target angles / distance (input changes these) and the smoothed ones the camera uses. */
     private static float yaw = 180f, pitch = PITCH_START, yawNu = 180f, pitchNu = PITCH_START;
@@ -42,6 +47,8 @@ public final class GsCamera {
     private static boolean slepen;
     private static double sleepX, sleepY;
     private static boolean actief;
+    /** The near clip plane of this frame (blocks along the view direction). */
+    private static float nabij = 0.05f;
 
     private GsCamera() {
     }
@@ -124,6 +131,24 @@ public final class GsCamera {
         return new Stand(px - kijk.x * afstandNu, py - kijk.y * afstandNu, pz - kijk.z * afstandNu, yawNu, pitchNu);
     }
 
+    /**
+     * The near clip plane for this frame (called by the camera mixin with the game's own value, 0.05): in Guhscape it moves out to
+     * cut away leaves and the like right at the camera, but stays well before the guh (70 % of the distance) and before the ground
+     * at the bottom edge of the screen (80 % of its depth), so only what is between the camera and your guh disappears.
+     */
+    public static float nabij(float standaard) {
+        if (!actief()) {
+            nabij = standaard;
+            return standaard;
+        }
+        double p = Math.toRadians(pitchNu), half = Math.toRadians(FOV / 2.0);
+        double hoogte = MIDDEN_HOOGTE + afstandNu * Math.sin(p);   // (camera above the feet)
+        double grond = hoogte / (Math.sin(p) + Math.cos(p) * Math.tan(half));   // (depth of the ground at the bottom edge)
+        double n = Math.min(Math.min(0.7 * afstandNu, 0.8 * grond), NABIJ_MAX);
+        nabij = (float) Math.max(standaard, n);
+        return nabij;
+    }
+
     /** The fixed field of view inside Guhscape. */
     public static void fov(ViewportEvent.ComputeFov event) {
         if (actief() && event.usedConfiguredFov()) {
@@ -157,7 +182,9 @@ public final class GsCamera {
         var l = c.leftVector();
         Vec3 d = new Vec3(f.x() + u.x() * ny * tan - l.x() * nx * tan * aspect, f.y() + u.y() * ny * tan - l.y() * nx * tan * aspect,
                 f.z() + u.z() * ny * tan - l.z() * nx * tan * aspect).normalize();
-        return new Vec3[] {c.position(), d};
+        double voor = d.x * f.x() + d.y * f.y() + d.z * f.z();
+        Vec3 van = actief() && voor > 0.05 ? c.position().add(d.scale(nabij / voor)) : c.position();
+        return new Vec3[] {van, d};
     }
 
     /** Where this world point is on the GUI (gui-scaled x, y), or null when it is behind the camera. */

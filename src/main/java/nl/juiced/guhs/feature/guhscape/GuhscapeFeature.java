@@ -62,6 +62,7 @@ public final class GuhscapeFeature {
         modBus.addListener((EntityAttributeCreationEvent event) -> event.put(KIP.get(), GsKip.attributen().build()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GsCommando.register(event));
         GsKern.register();
+        GsKoppeling.server();   // (integration: the hooks between kern and ui)
     }
 
     public static void payloads(PayloadRegistrar registrar) {

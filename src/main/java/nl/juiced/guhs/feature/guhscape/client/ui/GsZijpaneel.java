@@ -8,6 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
+import nl.juiced.guhs.feature.guhscape.client.GsContextMenu;
+import nl.juiced.guhs.feature.guhscape.client.GsMenuRegel;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.inv.GsItemActie;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
@@ -224,16 +226,22 @@ final class GsZijpaneel {
         GsUiTeken.tekst(g, Component.translatable("guhscape.quests.punten", 0), r[0] + 4, r[1] + 4, GsUiTeken.ROZE_L);
         g.fill(r[0] + 4, r[1] + 15, r[0] + r[2] - 4, r[1] + 16, 0x60F48FB1);
         GsUiTeken.tekst(g, Component.translatable("guhscape.quests.knabbelstede"), r[0] + 4, r[1] + 20, GsUiTeken.TEKST_DOF);
-        for (int i = 0; i < QUESTS.length; i++) {
-            int ty = r[1] + 33 + i * 12;
-            boolean h = GsUiTeken.binnen(mx, my, r[0] + 2, ty - 1, r[2] - 4, 11);
-            GsUiTeken.tekst(g, Component.translatable(QUESTS[i]), r[0] + 8, ty, h ? 0xFFFF9090 : GsUiTeken.ROOD);
+        int ty = r[1] + 33;
+        for (String q : QUESTS) {
+            // (a long quest name wraps onto a second, indented line)
+            List<FormattedCharSequence> regels = GsUiTeken.font().split(Component.translatable(q), r[2] - 14);
+            int hoog = regels.size() * 10;
+            boolean h = GsUiTeken.binnen(mx, my, r[0] + 2, ty - 1, r[2] - 4, hoog + 1);
+            for (int j = 0; j < regels.size(); j++) {
+                g.text(GsUiTeken.font(), regels.get(j), r[0] + (j == 0 ? 8 : 12), ty + j * 10, h ? 0xFFFF9090 : GsUiTeken.ROOD, true);
+            }
             if (h) {
-                tip.add(Component.translatable(QUESTS[i]));
+                tip.add(Component.translatable(q));
                 tip.add(Component.translatable("guhscape.quests.niet_gestart"));
             }
+            ty += hoog + 2;
         }
-        woorden(g, Component.translatable("guhscape.quests.meer"), r[0] + 4, r[1] + 33 + QUESTS.length * 12 + 8, r[2] - 8, GsUiTeken.TEKST_DOF);
+        woorden(g, Component.translatable("guhscape.quests.meer"), r[0] + 4, ty + 8, r[2] - 8, GsUiTeken.TEKST_DOF);
     }
 
     private static void leeg(GuiGraphicsExtractor g, int[] r, String titel, String uitleg) {
@@ -402,10 +410,11 @@ final class GsZijpaneel {
     }
 
     private static void menu(int v, ItemStack st, double mx, double my) {
-        List<GsUiMenu.Regel> regels = new ArrayList<>();
+        List<GsMenuRegel> regels = new ArrayList<>();
         for (GsItemActie a : GsItemActie.voor(st)) {
-            regels.add(new GsUiMenu.Regel(a.naam(), st.getHoverName(), () -> voerUit(v, a)));
+            regels.add(new GsMenuRegel(a.naam(), st.getHoverName(), () -> voerUit(v, a)));
         }
-        GsUiMenu.open((int) mx, (int) my, regels);
+        float s = GsUiTeken.schaal();   // (kern's menu works in GUI-scaled coordinates, the interface in its own logical pixels)
+        GsContextMenu.open((int) Math.round(mx * s), (int) Math.round(my * s), regels);
     }
 }

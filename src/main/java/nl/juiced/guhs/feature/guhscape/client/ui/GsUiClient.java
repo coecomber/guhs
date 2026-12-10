@@ -35,6 +35,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
 import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.client.GuhKeys;
+import nl.juiced.guhs.feature.guhscape.client.GsContextMenu;
+import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
 import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
@@ -46,8 +48,8 @@ import org.lwjgl.glfw.GLFW;
  * Guhscape (or in the dev test mode: key F6 or {@code /guhs guhscape uitest}):
  * <ul>
  *   <li>side panel bottom right ({@link GsZijpaneel}), minimap + orbs top right ({@link GsMinimap}), chat bottom left
- *   ({@link GsChatPaneel}), XP drops ({@link GsXpDruppels}), the mouse-over line top left, tooltips, the temporary right-click
- *   menu ({@link GsUiMenu});</li>
+ *   ({@link GsChatPaneel}), XP drops ({@link GsXpDruppels}), the mouse-over line top left, tooltips; the right-click menu is
+ *   kern's {@link GsContextMenu} (one look for world and interface);</li>
  *   <li>the vanilla HUD (hotbar, hearts, hunger, armour, air, xp bar, crosshair, effects, item name, chat when not typing) and
  *   JourneyMap's minimap are hidden;</li>
  *   <li>clicks: {@code InputEvent.MouseButton.Pre} at HIGH priority takes every click that lands on the interface (and cancels
@@ -105,7 +107,7 @@ public final class GsUiClient {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             GsUiStaat.wis();
-            GsUiMenu.sluit();
+            GsContextMenu.sluit();
             GsJmStil.terug();
         });
     }
@@ -171,7 +173,7 @@ public final class GsUiClient {
         } else if (mc.screen == null && !mc.mouseHandler.isMouseGrabbed()) {
             mc.mouseHandler.grabMouse();
         }
-        GsUiMenu.sluit();
+        GsContextMenu.sluit();
     }
 
     public static void stuur(CustomPacketPayload p) {
@@ -216,14 +218,14 @@ public final class GsUiClient {
         }
         double mx = GsUiTeken.muisX(), my = GsUiTeken.muisY();
         boolean muisVrij = !mc.mouseHandler.isMouseGrabbed() && (mc.screen == null || mc.screen instanceof GsUiDoorlaat);
-        if (!muisVrij || GsUiMenu.isOpen()) {
+        if (!muisVrij || GsContextMenu.isOpen()) {
             // (no hover effects under a grabbed cursor; under an open menu only the menu reacts)
             if (!muisVrij) {
                 mx = -1000;
                 my = -1000;
             }
         }
-        double hx = GsUiMenu.isOpen() ? -1000 : mx, hy = GsUiMenu.isOpen() ? -1000 : my;
+        double hx = GsContextMenu.isOpen() ? -1000 : mx, hy = GsContextMenu.isOpen() ? -1000 : my;
         float s = GsUiTeken.schaal();
         g.pose().pushMatrix();
         g.pose().scale(s, s);
@@ -245,11 +247,14 @@ public final class GsUiClient {
             g.nextStratum();
             GsUiTeken.tooltip(g, tip, (int) hx, (int) hy);
         }
-        if (GsUiMenu.isOpen()) {
-            g.nextStratum();
-            GsUiMenu.teken(g, mx, my);
-        }
         g.pose().popMatrix();
+        if (GsContextMenu.isOpen() && !GsCamera.actief()) {
+            // (the dev test mode outside the dimension: kern only draws its menu inside Guhscape, so draw it here)
+            double gx = mx * s, gy = my * s;
+            GsContextMenu.muis(gx, gy);
+            g.nextStratum();
+            GsContextMenu.teken(g, gx, gy);
+        }
     }
 
     // ---- input ----------------------------------------------------------------------------------------------------------------
@@ -266,6 +271,15 @@ public final class GsUiClient {
 
     static boolean raakt(double mx, double my) {
         return GsZijpaneel.raakt(mx, my) || GsMinimap.raakt(mx, my) || GsChatPaneel.raakt(mx, my);
+    }
+
+    /** Kern ({@code GsInvoer.uiRaakt}): is this point (GUI-scaled coordinates) on the interface? */
+    public static boolean raaktGui(double guiX, double guiY) {
+        if (!GsUiStaat.actief() || Minecraft.getInstance().options.hideGui) {
+            return false;
+        }
+        float s = GsUiTeken.schaal();
+        return raakt(guiX / s, guiY / s);
     }
 
     private static void muisKnop(InputEvent.MouseButton.Pre e) {
@@ -294,8 +308,10 @@ public final class GsUiClient {
             return;
         }
         double mx = GsUiTeken.muisX(), my = GsUiTeken.muisY();
-        if (GsUiMenu.isOpen()) {
-            GsUiMenu.klik(mx, my);
+        if (GsContextMenu.isOpen()) {
+            // (inside Guhscape kern's own listener took this click first; this is the dev test mode outside it)
+            float s = GsUiTeken.schaal();
+            GsContextMenu.klik(mx * s, my * s);
             e.setCanceled(true);
             INGEDRUKT.add(knop);
             return;
