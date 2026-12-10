@@ -1,0 +1,109 @@
+# 1.14 Guhscape, integration round 2 (int + muziek + poppetje + stad): the retro guh-pc login opens "Maak je guh!", Klaar! logs
+# in and lands in Knabbelstede's courtyard (the Knabbelstede unlock line), walk as a guh to Kok Puddingbeen and talk, then in the
+# POC test area (/guhs guhscape tp testgebied) chop + fight (HP bar / hitsplats at guh height), then Instellingen -> Muzieklijst.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_int2.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+# (1920x1080 at GUI scale 2: creator panel 150,52 660x448; side panel 818,293, Instellingen tab 936,520, Muzieklijst button 880,433)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape muziek reset
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator
+gui keep
+use 2 121 0
+wait 10
+shot int2_01_login gui
+press Inloggen
+wait 20
+mouse 10 10
+shot int2_02_maker gui
+
+section honing, muizenoren, kokkie; Klaar! logs in
+click 744 139
+click 725 201
+click 647 286
+wait 10
+shot int2_03_keuze gui
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 40
+mouse 10 10
+shot int2_04_binnen gui
+
+section in Knabbelstede: walk to Kok Puddingbeen (699, 558) and talk
+rscroll 480 270 -4
+wait 20
+shot int2_05_knabbelstede gui
+/guhs guhscape rennen aan
+/guhs guhscape loop 699 560
+wait 60
+shot int2_06_lopen_stad gui
+wait 500
+waitrender 300
+/guhs guhscape info
+/guhs guhscape stad praat
+wait 80
+/guhs guhscape info
+shot int2_07_kok_praten gui
+/guhs guhscape rennen uit
+
+section the POC test area: chop as a guh
+/guhs guhscape tp testgebied
+wait 40
+waitrender 300
+rscroll 480 270 4
+/guhs guhscape loop 9 -2
+wait 14
+shot int2_08_lopen gui
+wait 200
+/guhs guhscape info
+/guhs guhscape hak
+wait 300
+/guhs guhscape info
+shot int2_09_hakken gui
+wait 5
+shot int2_10_hakken gui
+wait 60
+
+section fight a chicken (HP bar + splats on the guh avatar)
+/guhs guhscape aanval
+wait 200
+/guhs guhscape info
+shot int2_11_gevecht gui
+wait 20
+shot int2_12_gevecht gui
+rscroll 480 270 6
+wait 30
+shot int2_13_gevecht_dichtbij gui
+wait 200
+
+section Instellingen -> Muzieklijst
+rclick 936 520 0
+wait 5
+mouse 880 433
+wait 5
+shot int2_14_instellingen gui
+rclick 880 433 0
+wait 5
+mouse 870 384
+wait 5
+shot int2_15_muzieklijst gui
+
+section out
+/guhs guhscape uit
+wait 60
+shot int2_16_thuis gui
+quit
