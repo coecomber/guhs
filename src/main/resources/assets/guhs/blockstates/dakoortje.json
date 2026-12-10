@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,kleur=lila": {
+      "model": "guhs:block/dakoortje_lila"
+    },
+    "facing=east,kleur=lila": {
+      "model": "guhs:block/dakoortje_lila",
+      "y": 90
+    },
+    "facing=south,kleur=lila": {
+      "model": "guhs:block/dakoortje_lila",
+      "y": 180
+    },
+    "facing=west,kleur=lila": {
+      "model": "guhs:block/dakoortje_lila",
+      "y": 270
+    },
+    "facing=north,kleur=roze": {
+      "model": "guhs:block/dakoortje_roze"
+    },
+    "facing=east,kleur=roze": {
+      "model": "guhs:block/dakoortje_roze",
+      "y": 90
+    },
+    "facing=south,kleur=roze": {
+      "model": "guhs:block/dakoortje_roze",
+      "y": 180
+    },
+    "facing=west,kleur=roze": {
+      "model": "guhs:block/dakoortje_roze",
+      "y": 270
+    }
+  }
+}
