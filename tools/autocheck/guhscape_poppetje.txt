@@ -1,0 +1,103 @@
+# 1.14 Guhscape, slice poppetje: the first login through the retro guh-pc opens "Maak je guh!", choices, turning, Willekeurig,
+# Klaar! logs in; inside you are a guh (walking, chopping, close up); /guhs guhscape poppetje opens it again.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_poppetje.txt -PautocheckTimeout=15 -PautocheckWidth=1920 -PautocheckHeight=1080
+# (gui keep: AutoCheck closes screens it did not open itself)
+# (1920x1080 at GUI scale 2: the creator is drawn at k = 2, so its UI pixels are exactly gui coordinates: panel 150,52 660x448)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+
+section first login: the pc, Inloggen -> the creator
+/guhs guhscape poppetje vergeet
+wait 10
+gui keep
+use 2 121 0
+wait 10
+shot pop_01_login gui
+press Inloggen
+wait 20
+mouse 10 10
+shot pop_02_maker gui
+
+section choices: karamel, puntjes, tovenaartje
+click 588 139
+click 569 201
+click 725 286
+wait 10
+shot pop_03_keuzes gui
+
+section turn the preview twice
+click 359 446
+wait 4
+click 359 446
+wait 20
+shot pop_04_gedraaid gui
+
+section willekeurig
+click 470 463
+wait 20
+shot pop_05_willekeurig gui
+
+section honing, muizenoren, kokkie; hover the Klaar! button
+click 744 139
+click 725 201
+click 647 286
+mouse 713 463
+wait 10
+shot pop_06_keuze gui
+
+section Klaar! logs in
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 40
+mouse 10 10
+shot pop_07_binnen gui
+
+section walk (the walk animation)
+/guhs guhscape loop 9 -2
+wait 14
+shot pop_08_lopen gui
+wait 100
+
+section chop a tree (nod + paw swipe on every swing)
+/guhs guhscape hak
+wait 50
+shot pop_09_hakken gui
+wait 5
+shot pop_10_hakken gui
+wait 5
+shot pop_11_hakken gui
+
+section close up
+rscroll 480 270 10
+wait 30
+shot pop_12_dichtbij gui
+
+section again with the command: flapoortjes, nacht (scroll the colours)
+gui keep
+/guhs guhscape poppetje
+wait 10
+click 779 139
+click 779 139
+click 647 201
+wait 10
+shot pop_13_opnieuw gui
+click 713 463
+gui close
+wait 30
+shot pop_14_flapoortjes gui
+
+section out
+/guhs guhscape uit
+wait 60
+shot pop_15_thuis gui
+quit

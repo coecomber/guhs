@@ -24,6 +24,9 @@ public class GsLoginScherm extends Screen {
     protected void init() {
         int left = (width - W) / 2, top = (height - H) / 2;
         addRenderableWidget(Button.builder(Component.translatable("gui.guhs.guhscape.login.inloggen"), b -> {
+            if (nl.juiced.guhs.feature.guhscape.poppetje.client.GsPoppetjeClient.eersteKeer()) {
+                return;   // (the first time: "Maak je guh!" first, its "Klaar!" logs in)
+            }
             ClientPacketDistributor.sendToServer(new GsPayloads.Inloggen());
             onClose();
         }).bounds(left + W / 2 - 60, top + H - 50, 120, 20).build());
