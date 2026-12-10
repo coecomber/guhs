@@ -1,0 +1,94 @@
+# 1.14 Guhscape, slice stad: Knabbelstede through the game camera (the kern's point-and-click camera, zoomed out).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_stad.txt -PautocheckTimeout=20
+# (window 1280x720: gui coordinates are about 427 x 240, the guh stands in the middle)
+# Shots: the courtyard (respawn), the square with the well, the Kookhuis + Kok Puddingbeen (talking), the Hertogsbrug and the
+# willows, the castle from the drawbridge, the church, the mill, the meadows, and the check in the chat.
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section guhscape: in, build the town, to the courtyard
+/guhs guhscape in
+wait 60
+/guhs guhscape bouw knabbelstede
+wait 80
+/guhs guhscape stad tp
+wait 40
+waitrender 400
+wait 60
+mouse 400 20
+rscroll 213 120 -3
+wait 30
+shot stad_01_binnenplaats gui
+rscroll 213 120 -6
+wait 30
+shot stad_02_binnenplaats_ver gui
+
+section the square with the well
+/guhs guhscape stad naar 86 84
+wait 40
+waitrender 300
+wait 30
+shot stad_03_plein gui
+
+section the Kookhuis: talk to Kok Puddingbeen
+/guhs guhscape stad naar 86 69
+wait 40
+waitrender 300
+wait 20
+shot stad_04_kookhuis gui
+/guhs guhscape stad praat
+wait 40
+shot stad_05_praten gui
+
+section the Hertogsbrug, the river, the willows
+/guhs guhscape stad naar 60 60
+wait 40
+waitrender 300
+wait 30
+shot stad_06_brug gui
+
+section the Hertogsburcht from the drawbridge
+/guhs guhscape stad naar 114 64
+wait 40
+waitrender 300
+wait 30
+shot stad_07_burcht gui
+
+section the church and the Terugvindhuisje
+/guhs guhscape stad naar 64 87
+wait 40
+waitrender 300
+wait 30
+shot stad_08_kerk gui
+/guhs guhscape stad naar 63 109
+wait 40
+waitrender 300
+wait 30
+shot stad_09_terugvindhuisje gui
+
+section the mill and the fields
+/guhs guhscape stad naar 48 76
+wait 40
+waitrender 300
+wait 30
+shot stad_10_molen gui
+
+section the meadows over the river
+/guhs guhscape stad naar 52 36
+wait 40
+waitrender 300
+wait 30
+shot stad_11_weides gui
+
+section the check
+/guhs guhscape bouw knabbelstede check
+wait 40
+shot stad_12_check gui
+
+section out
+/guhs guhscape uit
+wait 40
+quit

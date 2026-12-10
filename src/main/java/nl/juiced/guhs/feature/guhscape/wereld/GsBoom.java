@@ -21,7 +21,8 @@ public final class GsBoom {
      */
     public enum Soort {
         BOOM("boom", Blocks.OAK_LOG, Blocks.OAK_LEAVES, Items.OAK_LOG, 4, 2, 1, 64, 200, 25.0, 0, 60),
-        EIK("eik", Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_LEAVES, Items.DARK_OAK_LOG, 5, 3, 15, 32, 100, 37.5, 45, 14);
+        EIK("eik", Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_LEAVES, Items.DARK_OAK_LOG, 5, 3, 15, 32, 100, 37.5, 45, 14),
+        WILG("wilg", Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, Items.JUNGLE_LOG, 4, 3, 30, 16, 50, 67.5, 50, 14);   // (slice stad: Knabbelstede's willows)
 
         public final String id;
         public final Block log, blad;

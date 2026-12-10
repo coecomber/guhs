@@ -167,6 +167,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhwinter.client.GuhwinterClient.init(modBus);   // 1.10.10 Guhwinter (slices: see GuhwinterClient)
         nl.juiced.guhs.feature.guhscape.client.GsKernClient.init(modBus);   // 1.14 Guhscape POC: kern (camera, clicks, walking, hitsplats)
         nl.juiced.guhs.feature.guhscape.ui.GsUiFeature.client(modBus);   // 1.14 Guhscape POC, slice ui
+        nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.init(modBus);   // 1.14 Guhscape, slice stad: townsguh renderer
     }
 
     private FeaturesClient() {
