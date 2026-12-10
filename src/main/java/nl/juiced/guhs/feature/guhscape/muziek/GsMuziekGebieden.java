@@ -6,6 +6,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
+import nl.juiced.guhs.feature.guhscape.stad.GsKnabbelstedeData;
+import nl.juiced.guhs.feature.guhscape.stad.GsStad;
 import nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied;
 
 /**
@@ -17,8 +19,12 @@ import nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied;
  * (both sides must add it: put it in common code, not only on the server). Tile coordinates = block x/z in {@code guhs:guhscape}.
  */
 public final class GsMuziekGebieden {
-    /** The areas known at start-up. For now only the POC test area (around 0,64,0), mapped to Knabbelstede. */
+    /** The areas known at start-up: the built Knabbelstede (its 150x150 scene + the grass ring) and the POC test area (around 0,64,0). */
     private static final List<GsMuziekGebied> STANDAARD = List.of(
+            new GsMuziekGebied("knabbelstede", GsMuziekNummer.KNABBELSTEDE,
+                    GsStad.oorsprong().getX() - GsStad.ROK, GsStad.oorsprong().getZ() - GsStad.ROK,
+                    GsStad.oorsprong().getX() + GsKnabbelstedeData.BREED - 1 + GsStad.ROK,
+                    GsStad.oorsprong().getZ() + GsKnabbelstedeData.DIEP - 1 + GsStad.ROK),
             new GsMuziekGebied("poc_testgebied", GsMuziekNummer.KNABBELSTEDE,
                     -GsTestgebied.HALF - 2, -GsTestgebied.HALF - 2, GsTestgebied.HALF + 1, GsTestgebied.HALF + 1));
 

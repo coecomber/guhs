@@ -41,6 +41,20 @@ public final class GsCommando {
                     GsKern.reset(c.getSource().getPlayerOrException(), true);
                     return zeg(c.getSource(), "Guhscape: testgebied opnieuw gebouwd, je skills/inventaris/levenspunten gewist.");
                 })));
+        gs.then(Commands.literal("tp").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("testgebied").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    ServerLevel level = GsKern.level(c.getSource().getServer());
+                    if (level == null) {
+                        return 0;
+                    }
+                    nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied.zorg(level);
+                    return GsKern.zetOp(p, nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied.SPAWN) ? 1 : 0;
+                }))
+                .then(Commands.literal("knabbelstede").executes(c -> {
+                    ServerLevel level = GsKern.level(c.getSource().getServer());
+                    return level != null && GsKern.zetOp(c.getSource().getPlayerOrException(), nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level)) ? 1 : 0;
+                })));
         gs.then(Commands.literal("info").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             GsLoper l = GsTick.loper(p);

@@ -178,12 +178,12 @@ public final class GsKern {
         }
         boolean eerste = !d.ooitIngelogd;
         if (tile == null) {
-            tile = GsTestgebied.SPAWN;
+            tile = nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level);   // (first time / no valid tile: Knabbelstede's courtyard)
         }
         d.ooitIngelogd = true;
         Vec3 pos = GsBeweging.stand(level, tile);
         BlockPos eind = tile;
-        p.teleport(new TeleportTransition(level, pos, Vec3.ZERO, GsTestgebied.SPAWN_YAW, 0f, e -> {
+        p.teleport(new TeleportTransition(level, pos, Vec3.ZERO, nl.juiced.guhs.feature.guhscape.stad.GsStad.respawnYaw(), 0f, e -> {
         }));
         if (!isInGuhscape(p)) {
             return false;
@@ -275,16 +275,26 @@ public final class GsKern {
         nl.juiced.guhs.feature.guhscape.ui.GsOrbs.toonRennen(p, aan);   // (R key and run orb are one switch)
     }
 
-    /** For the faint: back to the spawn of the test area with full Levenspunten. */
+    /** For the faint: back to the respawn in the starter town (Knabbelstede's courtyard) with full Levenspunten. */
     public static void naarSpawn(ServerPlayer p) {
         ServerLevel level = level(p.level().getServer());
         if (level == null || !isInGuhscape(p)) {
             return;
         }
-        GsTick.stop(p);
-        Vec3 pos = GsBeweging.stand(level, GsTestgebied.SPAWN);
-        p.teleportTo(pos.x, pos.y, pos.z);
-        GsBeweging.zet(p, GsTestgebied.SPAWN);
+        zetOp(p, nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level));
         GsGevecht.heel(p);
+    }
+
+    /** Put a player who is in Guhscape on this tile (stops their action; test helpers and the respawn). */
+    public static boolean zetOp(ServerPlayer p, BlockPos tile) {
+        ServerLevel level = level(p.level().getServer());
+        if (level == null || !isInGuhscape(p)) {
+            return false;
+        }
+        GsTick.stop(p);
+        Vec3 pos = GsBeweging.stand(level, tile);
+        p.teleportTo(pos.x, pos.y, pos.z);
+        GsBeweging.zet(p, tile);
+        return true;
     }
 }
