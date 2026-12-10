@@ -214,6 +214,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.GuhscapeFeature.register(modBus);   // 1.14 Guhscape POC: kern (see guhscape/CONTRACT_POC.md)
         nl.juiced.guhs.feature.guhscape.ui.GsUiFeature.register(modBus);   // 1.14 Guhscape POC, slice ui (see guhscape/CONTRACT_POC.md)
         nl.juiced.guhs.feature.guhscape.muziek.GsMuziekFeature.register(modBus);   // 1.14 Guhscape: area music (guhscape/muziek/MUZIEK.md)
+        nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.register(modBus);   // 1.14 Guhscape, slice poppetje (player = guh avatar + creator)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -350,6 +351,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.GuhscapeFeature.payloads(registrar);   // 1.14 Guhscape POC: kern
         nl.juiced.guhs.feature.guhscape.ui.GsUiFeature.payloads(registrar);   // 1.14 Guhscape POC, slice ui
         nl.juiced.guhs.feature.guhscape.muziek.GsMuziekFeature.payloads(registrar);   // 1.14 Guhscape: area music
+        nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.payloads(registrar);   // 1.14 Guhscape, slice poppetje
     }
 
     public static void creative(Consumer<ItemStack> output) {
