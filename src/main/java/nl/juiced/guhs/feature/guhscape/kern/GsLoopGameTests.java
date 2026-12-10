@@ -45,10 +45,19 @@ public class GsLoopGameTests {
     private static String rel(GameTestHelper h, List<BlockPos> pad) {
         StringBuilder s = new StringBuilder();
         for (BlockPos p : pad) {
-            BlockPos r = h.relativePos(p);
+            BlockPos r = p;   // (absolute: the test may be placed rotated)
             s.append(" (").append(r.getX()).append(',').append(r.getY()).append(',').append(r.getZ()).append(')');
         }
         return s.toString();
+    }
+
+    /** The expected path: these relative tiles as absolute positions (the test may be placed rotated). */
+    private static List<BlockPos> verwacht(GameTestHelper h, int... xyz) {
+        List<BlockPos> l = new java.util.ArrayList<>();
+        for (int i = 0; i < xyz.length; i += 3) {
+            l.add(h.absolutePos(new BlockPos(xyz[i], xyz[i + 1], xyz[i + 2])));
+        }
+        return l;
     }
 
     /** Every step of the path is one allowed step (no jumps, no cut corners). */
@@ -70,8 +79,8 @@ public class GsLoopGameTests {
         vloer(h);
         List<BlockPos> pad = zoek(h, new BlockPos(1, 1, 1), new BlockPos(6, 1, 3));
         String s = rel(h, pad);
-        h.assertTrue(s.equals(" (2,1,2) (3,1,3) (4,1,3) (5,1,3) (6,1,3)"), "diagonal first, then straight:" + s);
-        h.assertTrue(s.equals(rel(h, zoek(h, new BlockPos(1, 1, 1), new BlockPos(6, 1, 3)))), "deterministic");
+        h.assertTrue(pad.equals(verwacht(h, 2, 1, 2, 3, 1, 3, 4, 1, 3, 5, 1, 3, 6, 1, 3)), "diagonal first, then straight:" + s);
+        h.assertTrue(pad.equals(zoek(h, new BlockPos(1, 1, 1), new BlockPos(6, 1, 3))), "deterministic");
         h.succeed();
     }
 
@@ -137,7 +146,7 @@ public class GsLoopGameTests {
         h.setBlock(new BlockPos(5, 1, 8), dicht.setValue(FenceGateBlock.OPEN, true));
         pad = zoek(h, van, naar);
         geldig(h, van, pad);
-        h.assertTrue(rel(h, pad).equals(" (5,1,9) (5,1,8) (5,1,7) (5,1,6) (5,1,5)"), "straight through the open gate:" + rel(h, pad));
+        h.assertTrue(pad.equals(verwacht(h, 5, 1, 9, 5, 1, 8, 5, 1, 7, 5, 1, 6, 5, 1, 5)), "straight through the open gate:" + rel(h, pad));
         h.succeed();
     }
 
@@ -161,7 +170,7 @@ public class GsLoopGameTests {
         h.setBlock(new BlockPos(5, 2, 5), deur.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER).setValue(DoorBlock.OPEN, true));
         pad = zoek(h, van, naar);
         geldig(h, van, pad);
-        h.assertTrue(rel(h, pad).equals(" (3,1,5) (4,1,5) (5,1,5) (6,1,5) (7,1,5) (8,1,5)"), "through the open door:" + rel(h, pad));
+        h.assertTrue(pad.equals(verwacht(h, 3, 1, 5, 4, 1, 5, 5, 1, 5, 6, 1, 5, 7, 1, 5, 8, 1, 5)), "through the open door:" + rel(h, pad));
         h.succeed();
     }
 
@@ -173,9 +182,9 @@ public class GsLoopGameTests {
     @GuhTest(template = "empty", batch = BATCH)
     public static void doelAchterHek(GameTestHelper h) {
         vloer(h);
-        for (int x = 0; x < 12; x++) {
+        for (int x = -8; x < 20; x++) {
             if (x != 9) {
-                h.setBlock(new BlockPos(x, 1, 6), Blocks.OAK_FENCE.defaultBlockState());   // (a fence across, opening at x 9)
+                h.setBlock(new BlockPos(x, 1, 6), Blocks.OAK_FENCE.defaultBlockState());   // (a long fence across, opening at x 9)
             }
         }
         BlockPos doel = h.absolutePos(new BlockPos(3, 1, 7));
@@ -183,9 +192,11 @@ public class GsLoopGameTests {
         Predicate<BlockPos> naast = t -> GsPad.naast(t, doel);
         List<BlockPos> pad = GsPad.zoek(h.getLevel(), h.absolutePos(van), naast, doel);
         geldig(h, van, pad);
-        h.assertTrue(!pad.isEmpty() && naast.test(pad.get(pad.size() - 1)) && pad.get(pad.size() - 1).getZ() > doel.getZ() - 1,
+        BlockPos eindHek = pad.isEmpty() ? null : pad.get(pad.size() - 1);
+        h.assertTrue(eindHek != null && naast.test(eindHek) && !eindHek.equals(h.absolutePos(new BlockPos(3, 1, 6))),
                 "next to the target on its own side of the fence:" + rel(h, pad));
-        h.assertTrue(pad.contains(h.absolutePos(new BlockPos(9, 1, 6))), "through the opening:" + rel(h, pad));
+        h.assertTrue(pad.contains(h.absolutePos(new BlockPos(9, 1, 6))), "through the opening " + rel(h, List.of(h.absolutePos(new BlockPos(9, 1, 6))))
+                + " from" + rel(h, List.of(h.absolutePos(van))) + ":" + rel(h, pad));
         // walking it with the real tick code, the target moving on the way
         ServerPlayer p = GuhMockPlayer.of(h);
         try {

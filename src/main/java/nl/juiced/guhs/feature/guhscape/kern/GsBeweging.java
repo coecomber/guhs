@@ -104,5 +104,6 @@ public final class GsBeweging {
         l.stappen.clear();
         l.stappen.add(stand(p.level(), tile));
         l.reset = true;
+        l.stopSchuif();
     }
 }

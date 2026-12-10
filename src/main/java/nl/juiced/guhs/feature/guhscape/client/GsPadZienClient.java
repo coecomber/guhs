@@ -45,6 +45,8 @@ public final class GsPadZienClient {
     private static BufferedWriter meting;
     private static String label = "";
     private static int vorigeFps = -1;
+    @Nullable
+    private static net.minecraft.client.InactivityFpsLimit vorigeRust;
 
     private GsPadZienClient() {
     }
@@ -107,6 +109,10 @@ public final class GsPadZienClient {
                 mc.options.framerateLimit().set(vorigeFps);
                 vorigeFps = -1;
             }
+            if (vorigeRust != null) {
+                mc.options.inactivityFpsLimit().set(vorigeRust);
+                vorigeRust = null;
+            }
             if (m.label().isEmpty()) {
                 return;
             }
@@ -117,6 +123,9 @@ public final class GsPadZienClient {
                 meting.write("label,nano,spel,camx,camy,camz,px,py,pz,terug,fps\n");
             }
             label = m.label();
+            // (no idle throttling while measuring: AutoCheck gives no input, the game would drop to 30 fps as if you were away)
+            vorigeRust = mc.options.inactivityFpsLimit().get();
+            mc.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
             if (m.fps() > 0) {
                 vorigeFps = mc.options.framerateLimit().get();
                 mc.options.framerateLimit().set(m.fps());

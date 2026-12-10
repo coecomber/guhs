@@ -41,6 +41,61 @@ public final class GsLoper {
     /** The last status sent (hp, max, run) to send only changes. */
     int laatsteHp = Integer.MIN_VALUE, laatsteMax, laatsteRen = -1;
 
+    /** The server's own smooth walk along the tiles (see {@code GsTick.schuif}): queued points, the current stretch. */
+    private final Deque<Vec3> sRij = new ArrayDeque<>();
+    private final Deque<Integer> sDuur = new ArrayDeque<>();
+    @Nullable
+    private Vec3 sVan, sNaar;
+    private int sT, sLengte;
+
+    /** After a game tick: the tiles walked in it go into the server's smooth walk (a jump clears it). */
+    void speelAf(Vec3 nu) {
+        if (reset) {
+            stopSchuif();
+            return;
+        }
+        int n = stappen.size();
+        for (Vec3 q : stappen) {
+            sRij.addLast(q);
+            sDuur.addLast(Math.max(1, GsTick.SERVER_TICKS / n));
+        }
+        if (sNaar == null && !sRij.isEmpty()) {
+            sNaar = nu;
+        }
+    }
+
+    /** A jump (teleport): the server's smooth walk stops at once. */
+    void stopSchuif() {
+        sRij.clear();
+        sDuur.clear();
+        sVan = sNaar = null;
+        sT = 0;
+    }
+
+    /** One server tick of the server's smooth walk: where the player is now (null: standing, nothing to do). */
+    @Nullable
+    Vec3 schuif() {
+        if (sNaar == null) {
+            return null;
+        }
+        if (sVan == null || sT >= sLengte) {
+            if (sVan != null) {
+                sT -= sLengte;
+            }
+            if (sRij.isEmpty()) {
+                Vec3 eind = sNaar;
+                sVan = sNaar = null;
+                sT = 0;
+                return eind;
+            }
+            sVan = sNaar;
+            sNaar = sRij.pollFirst();
+            sLengte = sDuur.pollFirst();
+        }
+        sT++;
+        return sVan.lerp(sNaar, Math.min(1.0, sT / (double) sLengte));
+    }
+
     GsLoper(BlockPos tile) {
         this.tile = tile.immutable();
     }

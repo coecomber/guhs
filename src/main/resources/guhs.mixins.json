@@ -10,6 +10,7 @@
     "FtbClaimMixin",
     "FtbKeuzeClaimMixin",
     "GameTestInfoMixin",
+    "GsLoopControleMixin",
     "GuhGolemMixin",
     "GuhGolemSensorMixin",
     "GuhrioDuwMixin",

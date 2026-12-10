@@ -53,6 +53,8 @@ def maat(ts, xs, ys, zs, rand=12.0):
         return None
     s = [x[1] for x in kern]
     med = statistics.median(s)
+    if med <= 1e-6:
+        med = statistics.mean(s) or 1e-6
     gem = statistics.mean(s)
     sd = statistics.pstdev(s)
     d = [abs(s[i] - s[i - 1]) / med for i in range(1, len(s))]

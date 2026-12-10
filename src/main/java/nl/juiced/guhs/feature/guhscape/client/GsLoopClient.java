@@ -15,19 +15,29 @@ import nl.juiced.guhs.feature.guhscape.kern.GsTick;
 
 /**
  * Your own guh walking in Guhscape, smooth: the server sends the tiles of each game tick ({@link GsPayloads.Stap}); here the guh
- * walks them at a steady pace (one tile in 12 client ticks, two when running), always facing where it goes, and faces its target
- * (a tree, a chicken) when it stands still. The game's own interpolation between client ticks does the rest. When it falls behind
- * (lag) it walks a bit faster until it caught up.
+ * plays them back at a steady pace (one tile in 12 client ticks, two when running), always facing where it goes, and faces its
+ * target (a tree, a chicken) when it stands still. The game's own interpolation between client ticks does the rest.
+ * <p>Loop fix (1.14): the playback runs a little behind the server ({@link #VOORSPRONG} client ticks of walking in stock), so a
+ * game tick that arrives one client tick early or late never makes the guh stop or hurry. The pace is only adjusted once per game
+ * tick, by a few percent, from how much is in stock just before the new tiles arrive (server lag = a bit slower, a backlog = a bit
+ * faster). Before, the pace jumped between 0.92x, 1.08x and 2x inside every game tick (2x on every tick while running, because two
+ * tiles were always "in stock"): the guh, and the camera on it, lurched.
  */
 public final class GsLoopClient {
-    private record Stuk(Vec3 naar, int duur) {
+    private record Stuk(Vec3 naar, double duur) {
     }
+
+    /** Client ticks of walking kept in stock before the next game tick's tiles come in (absorbs network / tick jitter). */
+    static final double VOORSPRONG = 3.0;
+    /** How much the pace may change per game tick, and its limits (normal / when far behind after a lag spike). */
+    private static final double BIJSTUUR = 0.02, TEMPO_MIN = 0.8, TEMPO_MAX = 1.15, TEMPO_INHAAL = 1.6;
 
     private static final Deque<Stuk> RIJ = new ArrayDeque<>();
     @Nullable
     private static Vec3 van, naar, kijk;
-    private static int duur;
-    private static double t;
+    private static double duur, t, tempo = 1.0;
+    /** Client ticks still to wait before a walk starts (to build the stock). */
+    private static double wacht;
     private static boolean bezig, einde;
     @Nullable
     private static LocalPlayer wie;
@@ -49,6 +59,17 @@ public final class GsLoopClient {
         einde = false;
         doelTile = null;
         wie = null;
+        tempo = 1.0;
+        wacht = 0;
+    }
+
+    /** Client ticks of walking still in stock (the rest of the current tile plus the queued ones). */
+    private static double voorraad() {
+        double v = bezig ? Math.max(0, duur - t) : 0;
+        for (Stuk s : RIJ) {
+            v += s.duur;
+        }
+        return v;
     }
 
     static void ontvang(GsPayloads.Stap s) {
@@ -60,6 +81,7 @@ public final class GsLoopClient {
             RIJ.clear();
             bezig = false;
             doelTile = null;
+            tempo = 1.0;
             if (!s.punten().isEmpty()) {
                 Vec3 q = s.punten().get(s.punten().size() - 1);
                 naar = q;
@@ -69,9 +91,19 @@ public final class GsLoopClient {
                 p.yo = p.yOld = q.y;
                 p.zo = p.zOld = q.z;
             }
-        } else {
-            int n = s.punten().size();
-            int d = n >= 2 ? GsTick.SERVER_TICKS / 2 : GsTick.SERVER_TICKS;
+        } else if (!s.punten().isEmpty()) {
+            boolean stond = !bezig && RIJ.isEmpty();
+            if (stond) {
+                // a new walk: build a small stock first, at the normal pace
+                tempo = 1.0;
+                wacht = VOORSPRONG;
+            } else {
+                // walking on: once per game tick, nudge the pace toward "VOORSPRONG in stock when the next tiles come in"
+                double v = voorraad();
+                double doel = v > 2 * GsTick.SERVER_TICKS ? TEMPO_INHAAL : Mth.clamp(1.0 + (v - VOORSPRONG) * BIJSTUUR, TEMPO_MIN, TEMPO_MAX);
+                tempo += (doel - tempo) * 0.5;
+            }
+            double d = (double) GsTick.SERVER_TICKS / s.punten().size();
             for (Vec3 q : s.punten()) {
                 RIJ.addLast(new Stuk(q, d));
             }
@@ -100,26 +132,32 @@ public final class GsLoopClient {
             RIJ.clear();
             bezig = false;
         }
+        double stap = tempo;
         if (!bezig && !RIJ.isEmpty()) {
-            Stuk s = RIJ.pollFirst();
-            van = naar;
-            naar = s.naar;
-            duur = Math.max(1, s.duur);
-            t = 0;
-            bezig = true;
+            if (wacht >= 1.0 && !einde) {
+                wacht -= 1.0;   // (still building the stock; a one-tile walk that already ended starts at once)
+                stap = 0;
+            } else {
+                Stuk s = RIJ.pollFirst();
+                van = naar;
+                naar = s.naar;
+                duur = s.duur;
+                t = 0;
+                bezig = true;
+                wacht = 0;
+            }
         }
         Vec3 pos;
         if (bezig) {
-            // a steady pace that never runs dry: a hair slower while the next tile is not in yet, a hair faster when it is,
-            // double when behind (lag); what is left of a finished tile carries over into the next one (no stop between tiles)
-            t += RIJ.isEmpty() ? (einde ? 1.0 : 0.92) : RIJ.size() >= 2 ? 2.0 : 1.08;
+            t += stap;
             while (bezig && t >= duur) {
+                // what is left of a finished tile carries over into the next one: no stop between tiles
                 t -= duur;
                 if (!RIJ.isEmpty()) {
                     Stuk s = RIJ.pollFirst();
                     van = naar;
                     naar = s.naar;
-                    duur = Math.max(1, s.duur);
+                    duur = s.duur;
                 } else {
                     bezig = false;
                     t = 0;

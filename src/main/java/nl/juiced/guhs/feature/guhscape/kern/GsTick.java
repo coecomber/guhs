@@ -98,11 +98,41 @@ public final class GsTick {
     }
 
     static void serverTick(MinecraftServer server) {
+        if (++teller >= SERVER_TICKS) {
+            teller = 0;
+            spelTick(server);
+        }
+        schuif(server);
         GsPadZien.elkeTick(server);   // (dev frame log only; nothing when nobody measures)
-        if (++teller < SERVER_TICKS) {
+    }
+
+    /**
+     * Every server tick (loop fix): the server moves each player in Guhscape along the tiles walked (MECHANIEK 18.1), at exactly
+     * 1/12 tile per server tick walking, 1/6 running. That is the position other players see (vanilla entity tracking) and the
+     * one chunk loading follows; the client's own move packets are ignored in Guhscape ({@code mixin.GsLoopControleMixin}).
+     * Your own client walks the same tiles by itself ({@code GsLoopClient}), a few ticks behind, so this is never sent to it.
+     */
+    private static void schuif(MinecraftServer server) {
+        ServerLevel level = GsKern.level(server);
+        if (level == null || LOPERS.isEmpty()) {
             return;
         }
-        teller = 0;
+        for (ServerPlayer p : level.players()) {
+            GsLoper l = LOPERS.get(p.getUUID());
+            if (l == null) {
+                continue;
+            }
+            net.minecraft.world.phys.Vec3 pos = l.schuif();
+            if (pos != null && !p.isPassenger() && pos.distanceToSqr(p.position()) > 1e-10) {
+                p.setPos(pos.x, pos.y, pos.z);
+                p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                p.resetFallDistance();
+                level.getChunkSource().move(p);
+            }
+        }
+    }
+
+    private static void spelTick(MinecraftServer server) {
         nu++;
         ServerLevel level = GsKern.level(server);
         if (level == null) {
@@ -158,6 +188,7 @@ public final class GsTick {
         GsSpelerData d = GsSpelerData.van(p);
         if (!l.stappen.isEmpty() || l.kijkNieuw || l.reset || l.padKlaar) {
             GsPayloads.stuur(p, new GsPayloads.Stap(List.copyOf(l.stappen), l.kijk, l.padKlaar && l.pad.isEmpty(), l.reset, d.rennen));
+            l.speelAf(p.position());
             l.stappen.clear();
             l.kijkNieuw = false;
             l.reset = false;

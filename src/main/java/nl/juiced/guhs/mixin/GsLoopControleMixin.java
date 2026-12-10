@@ -3,42 +3,41 @@ package nl.juiced.guhs.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 
 /**
- * 1.14 Guhscape (loop fix): inside Guhscape the guh walks the tile grid at a steady pace (the server decides the tiles, the
- * client glides between them), so its position moves smoothly THROUGH the edge of a stair or slab. The vanilla movement check
- * saw that as "colliding with something new" (the box dips into the next step for a moment) and sent the player back with a
- * teleport, every tick, all the way up a stair: the screen shook. Inside Guhscape the server takes the position as it is (the
- * same as for a player without physics); the game's logic never uses it anyway (it uses the logical tile, {@code GsLoper.tile}).
- * The "moved too quickly" check before this still applies.
+ * 1.14 Guhscape (loop fix): inside Guhscape the SERVER moves the player (smoothly along the tiles of the logical path, every
+ * server tick: {@code GsTick.schuif}), as MECHANIEK.md 18.1 says; the position in the client's move packets is ignored there,
+ * only its rotation (where the guh faces) is taken.
+ * <p>Before, the client's own (smooth) position was checked by the vanilla movement check: on every stair or slab the player's
+ * box dips into the next step for a moment, the server saw "colliding with something new" and teleported the player back, up
+ * to every client tick all the way up a stair: the whole screen shook (measured: 66 corrections on one walk through
+ * Knabbelstede). And because the client's packets arrive 0, 1 or 2 per server tick, other players saw the guh jerk too.
  */
 @Mixin(ServerGamePacketListenerImpl.class)
 public abstract class GsLoopControleMixin {
     @Shadow
     public ServerPlayer player;
 
-    /** The server's own replay of the move: without collisions in Guhscape (so no "moved wrongly"). */
-    @Redirect(method = "handleMovePlayer", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerPlayer;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"))
-    private void guhs$gsVrijBewegen(ServerPlayer p, MoverType type, Vec3 delta) {
-        if (GsKern.isInGuhscape(p)) {
-            p.setPos(p.getX() + delta.x, p.getY() + delta.y, p.getZ() + delta.z);
-        } else {
-            p.move(type, delta);
+    @Inject(method = "handleMovePlayer", at = @At("HEAD"), cancellable = true)
+    private void guhs$gsAlleenDraaien(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+        ServerPlayer p = this.player;
+        if (p == null || !GsKern.isInGuhscape(p) || !p.level().getServer().isSameThread() || p.isPassenger()) {
+            return;   // (off the server thread vanilla first hands the packet over to it; then this runs again)
         }
-    }
-
-    /** "No physics" for the acceptance test in Guhscape: no teleport back when the box touches a step. */
-    @Redirect(method = "handleMovePlayer", at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ServerPlayer;noPhysics:Z",
-            opcode = org.objectweb.asm.Opcodes.GETFIELD))
-    private boolean guhs$gsGeenTerugzetten(ServerPlayer p) {
-        return p.noPhysics || GsKern.isInGuhscape(p);
+        if (packet.hasRotation()) {
+            float y = packet.getYRot(p.getYRot()), x = packet.getXRot(p.getXRot());
+            if (Float.isFinite(y) && Float.isFinite(x)) {
+                p.absSnapRotationTo(Mth.wrapDegrees(y), Mth.wrapDegrees(x));
+            }
+        }
+        ci.cancel();
     }
 }
