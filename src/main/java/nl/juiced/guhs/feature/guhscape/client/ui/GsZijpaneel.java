@@ -116,7 +116,14 @@ final class GsZijpaneel {
             case 4 -> leeg(g, r, "guhscape.gebeden.titel", "guhscape.gebeden.leeg");
             case 5 -> leeg(g, r, "guhscape.spreuken.titel", "guhscape.spreuken.leeg");
             case 6 -> leeg(g, r, "guhscape.vrienden.titel", "guhscape.vrienden.leeg");
-            default -> instellingen(g, r, mx, my);
+            default -> {
+                GsZijpaneelHaak.Paneel sub = GsZijpaneelHaak.geopend();   // (a registered sub-panel, e.g. the music list)
+                if (sub != null) {
+                    sub.teken(g, r[0], r[1], r[2], r[3], mx, my, tip);
+                } else {
+                    instellingen(g, r, mx, my);
+                }
+            }
         }
     }
 
@@ -268,7 +275,14 @@ final class GsZijpaneel {
                 GsUiTeken.tekst(g, teksten[i], b[0] + 4, b[1] + 6, GsUiTeken.TEKST);
             }
         }
-        woorden(g, Component.translatable("guhscape.instellingen.uitleg"), r[0] + 4, r[1] + 104, r[2] - 8, GsUiTeken.TEKST_DOF);
+        // one button per registered sub-panel (GsZijpaneelHaak) under the own rows
+        for (int i = 0; i < GsZijpaneelHaak.PANELEN.size(); i++) {
+            int[] b = knop(r, teksten.length + i);
+            boolean h = GsUiTeken.binnen(mx, my, b[0], b[1], b[2], b[3]);
+            GsZijpaneelHaak.knop(g, b[0], b[1], b[2], b[3], h);
+            GsUiTeken.tekst(g, GsZijpaneelHaak.PANELEN.get(i).knop(), b[0] + 4, b[1] + 6, GsUiTeken.TEKST);
+        }
+        woorden(g, Component.translatable("guhscape.instellingen.uitleg"), r[0] + 4, r[1] + 104 + 26 * GsZijpaneelHaak.PANELEN.size(), r[2] - 8, GsUiTeken.TEKST_DOF);
     }
 
     private static Component aanUit(boolean b) {
@@ -315,6 +329,7 @@ final class GsZijpaneel {
         if (t >= 0) {
             GsUiStaat.tab = t;
             GsUiStaat.gekozenVak = -1;
+            GsZijpaneelHaak.sluit();
             GsUiClient.klikGeluid();
             return;
         }
@@ -338,8 +353,21 @@ final class GsZijpaneel {
             }
             return;
         }
+        if (GsUiStaat.tab == 7 && GsZijpaneelHaak.geopend() != null) {
+            int[] r = inhoud();
+            GsZijpaneelHaak.geopend().druk(mx, my, knop, r[0], r[1], r[2], r[3]);
+            return;
+        }
         if (GsUiStaat.tab == 7 && knop == 0) {
             int[] r = inhoud();
+            for (int i = 0; i < GsZijpaneelHaak.PANELEN.size(); i++) {
+                int[] b = knop(r, 3 + i);
+                if (GsUiTeken.binnen(mx, my, b[0], b[1], b[2], b[3])) {
+                    GsUiClient.klikGeluid();
+                    GsZijpaneelHaak.open = i;
+                    return;
+                }
+            }
             for (int i = 0; i < 3; i++) {
                 int[] b = knop(r, i);
                 if (GsUiTeken.binnen(mx, my, b[0], b[1], b[2], b[3])) {

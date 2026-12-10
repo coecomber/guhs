@@ -1,0 +1,63 @@
+# Guhscape 1.14, slice muziek: log in (the POC test area = Knabbelstede: the unlock line in the chat panel), open the music list
+# (Instellingen -> Muzieklijst), hover a free and a locked track, click one (Handmatig), the mode button, unlock all, volume.
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_muziek.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+# Coordinates: gui pixels at GUI scale 2 (= the interface's logical pixels: side panel at 818,293, content area at 825,323).
+section setup
+/gamemode creative
+/time set 6000
+/gamerule doDaylightCycle false
+/weather clear
+guiscale 2
+wait 60
+waitrender 300
+/guhs guhscape muziek reset
+wait 5
+
+section in
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 40
+mouse 500 200
+wait 5
+shot gs_muziek_binnen gui
+
+section de lijst
+rclick 936 520 0
+wait 5
+mouse 880 433
+wait 5
+shot gs_muziek_instellingen gui
+rclick 880 433 0
+wait 5
+mouse 870 384
+wait 5
+shot gs_muziek_lijst gui
+mouse 870 396
+wait 5
+shot gs_muziek_op_slot gui
+rclick 870 360 0
+wait 10
+mouse 880 450
+wait 5
+shot gs_muziek_handmatig gui
+
+section alles vrij + volume
+/guhs guhscape muziek alles
+wait 10
+rclick 900 480 0
+wait 5
+mouse 940 480
+wait 5
+shot gs_muziek_alles gui
+rclick 880 450 0
+rclick 880 450 0
+wait 5
+rclick 934 330 0
+wait 5
+shot gs_muziek_terug gui
+
+section uit
+/guhs guhscape uit
+wait 40
+quit

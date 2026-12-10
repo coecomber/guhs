@@ -14981,5 +14981,61 @@
         "stream": true
       }
     ]
+  },
+  "guhscape.muziek.inloggen": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/inloggen",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.guhschool": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/guhschool",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.knabbelstede": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/knabbelstede",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.de_hoofdstad": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/de_hoofdstad",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.bos_en_mijnberg": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/bos_en_mijnberg",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.de_kust": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/de_kust",
+        "stream": true
+      }
+    ]
+  },
+  "guhscape.muziek.het_woestijnrandje": {
+    "sounds": [
+      {
+        "name": "guhs:guhscape/muziek/het_woestijnrandje",
+        "stream": true
+      }
+    ]
   }
 }
