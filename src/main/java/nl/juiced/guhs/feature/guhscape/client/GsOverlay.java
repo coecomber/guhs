@@ -13,6 +13,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
 import nl.juiced.guhs.feature.guhscape.kern.GsPayloads;
@@ -97,7 +98,7 @@ public final class GsOverlay {
                 it.remove();
                 continue;
             }
-            Vec3 p = en.getPosition(partial).add(0, en.getBbHeight() + 0.45, 0);
+            Vec3 p = en.getPosition(partial).add(0, hoogte(en) + 0.45, 0);
             double[] s = GsCamera.opScherm(p);
             if (s == null) {
                 continue;
@@ -117,7 +118,7 @@ public final class GsOverlay {
                 it.remove();
                 continue;
             }
-            Vec3 p = en.getPosition(partial).add(0, en.getBbHeight() * 0.5, 0);
+            Vec3 p = en.getPosition(partial).add(0, hoogte(en) * 0.5, 0);
             double[] s = GsCamera.opScherm(p);
             if (s == null) {
                 continue;
@@ -134,6 +135,14 @@ public final class GsOverlay {
             }
         }
     }
+
+    /** Visible height for the bar/splat anchor: in Guhscape every player is drawn as a guh avatar (slice poppetje),
+     *  which is only 0.8 high while the player hitbox stays 1.8, so use the guh's height for players. */
+    private static double hoogte(Entity en) {
+        return en instanceof Player ? GUH_HOOGTE : en.getBbHeight();
+    }
+
+    private static final double GUH_HOOGTE = 0.8;   // ModEntities.GUH .sized(0.9f, 0.8f)
 
     private static void splatTeken(GuiGraphicsExtractor g, Font font, int cx, int cy, Splat sp) {
         int kleur = sp.soort == GsPayloads.SPLAT_MIS ? BLAUW : sp.soort == GsPayloads.SPLAT_HEEL ? 0xFF30A040 : ROOD;
