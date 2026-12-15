@@ -1,0 +1,506 @@
+{
+ "titel": "Oud-Guhland v4: testgebied (Knabbelstede + 3 bazenholen)",
+ "X_START": 0,
+ "Z_START": -400,
+ "stukmaat": [
+  50,
+  44,
+  50
+ ],
+ "y_basis": {
+  "0": 57,
+  "-1": 13,
+  "1": 101
+ },
+ "DataVersion": 4790,
+ "afspraken": {
+  "gras": 63,
+  "water_tot_en_met": 62,
+  "opgevuld_vanaf": 40,
+  "lucht": "niet opgenomen in de stukken (de dimensie is leeg)",
+  "plekken_y": "y = het blok waarop het ding/de speler staat (voeten op y+1)",
+  "ontbrekende_stukken": "zee: de lader vult zee en bodem"
+ },
+ "stukken": [
+  {
+   "bestand": "stukken/stuk_12_17_-1.nbt",
+   "i": 12,
+   "j": 17,
+   "k": -1,
+   "x": 600,
+   "z": 450,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_12_17.nbt",
+   "i": 12,
+   "j": 17,
+   "k": 0,
+   "x": 600,
+   "z": 450,
+   "y": 57,
+   "blokken": 20065
+  },
+  {
+   "bestand": "stukken/stuk_12_18_-1.nbt",
+   "i": 12,
+   "j": 18,
+   "k": -1,
+   "x": 600,
+   "z": 500,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_12_18.nbt",
+   "i": 12,
+   "j": 18,
+   "k": 0,
+   "x": 600,
+   "z": 500,
+   "y": 57,
+   "blokken": 17958
+  },
+  {
+   "bestand": "stukken/stuk_12_19_-1.nbt",
+   "i": 12,
+   "j": 19,
+   "k": -1,
+   "x": 600,
+   "z": 550,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_12_19.nbt",
+   "i": 12,
+   "j": 19,
+   "k": 0,
+   "x": 600,
+   "z": 550,
+   "y": 57,
+   "blokken": 17902
+  },
+  {
+   "bestand": "stukken/stuk_12_20_-1.nbt",
+   "i": 12,
+   "j": 20,
+   "k": -1,
+   "x": 600,
+   "z": 600,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_12_20.nbt",
+   "i": 12,
+   "j": 20,
+   "k": 0,
+   "x": 600,
+   "z": 600,
+   "y": 57,
+   "blokken": 18151
+  },
+  {
+   "bestand": "stukken/stuk_13_17_-1.nbt",
+   "i": 13,
+   "j": 17,
+   "k": -1,
+   "x": 650,
+   "z": 450,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_13_17.nbt",
+   "i": 13,
+   "j": 17,
+   "k": 0,
+   "x": 650,
+   "z": 450,
+   "y": 57,
+   "blokken": 18446
+  },
+  {
+   "bestand": "stukken/stuk_13_18_-1.nbt",
+   "i": 13,
+   "j": 18,
+   "k": -1,
+   "x": 650,
+   "z": 500,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_13_18.nbt",
+   "i": 13,
+   "j": 18,
+   "k": 0,
+   "x": 650,
+   "z": 500,
+   "y": 57,
+   "blokken": 18579
+  },
+  {
+   "bestand": "stukken/stuk_13_19_-1.nbt",
+   "i": 13,
+   "j": 19,
+   "k": -1,
+   "x": 650,
+   "z": 550,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_13_19.nbt",
+   "i": 13,
+   "j": 19,
+   "k": 0,
+   "x": 650,
+   "z": 550,
+   "y": 57,
+   "blokken": 19800
+  },
+  {
+   "bestand": "stukken/stuk_13_20_-1.nbt",
+   "i": 13,
+   "j": 20,
+   "k": -1,
+   "x": 650,
+   "z": 600,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_13_20.nbt",
+   "i": 13,
+   "j": 20,
+   "k": 0,
+   "x": 650,
+   "z": 600,
+   "y": 57,
+   "blokken": 18631
+  },
+  {
+   "bestand": "stukken/stuk_14_17_-1.nbt",
+   "i": 14,
+   "j": 17,
+   "k": -1,
+   "x": 700,
+   "z": 450,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_14_17.nbt",
+   "i": 14,
+   "j": 17,
+   "k": 0,
+   "x": 700,
+   "z": 450,
+   "y": 57,
+   "blokken": 17197
+  },
+  {
+   "bestand": "stukken/stuk_14_18_-1.nbt",
+   "i": 14,
+   "j": 18,
+   "k": -1,
+   "x": 700,
+   "z": 500,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_14_18.nbt",
+   "i": 14,
+   "j": 18,
+   "k": 0,
+   "x": 700,
+   "z": 500,
+   "y": 57,
+   "blokken": 20278
+  },
+  {
+   "bestand": "stukken/stuk_14_19_-1.nbt",
+   "i": 14,
+   "j": 19,
+   "k": -1,
+   "x": 700,
+   "z": 550,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_14_19.nbt",
+   "i": 14,
+   "j": 19,
+   "k": 0,
+   "x": 700,
+   "z": 550,
+   "y": 57,
+   "blokken": 19605
+  },
+  {
+   "bestand": "stukken/stuk_14_20_-1.nbt",
+   "i": 14,
+   "j": 20,
+   "k": -1,
+   "x": 700,
+   "z": 600,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_14_20.nbt",
+   "i": 14,
+   "j": 20,
+   "k": 0,
+   "x": 700,
+   "z": 600,
+   "y": 57,
+   "blokken": 18758
+  },
+  {
+   "bestand": "stukken/stuk_15_17_-1.nbt",
+   "i": 15,
+   "j": 17,
+   "k": -1,
+   "x": 750,
+   "z": 450,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_15_17.nbt",
+   "i": 15,
+   "j": 17,
+   "k": 0,
+   "x": 750,
+   "z": 450,
+   "y": 57,
+   "blokken": 17935
+  },
+  {
+   "bestand": "stukken/stuk_15_18_-1.nbt",
+   "i": 15,
+   "j": 18,
+   "k": -1,
+   "x": 750,
+   "z": 500,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_15_18.nbt",
+   "i": 15,
+   "j": 18,
+   "k": 0,
+   "x": 750,
+   "z": 500,
+   "y": 57,
+   "blokken": 18416
+  },
+  {
+   "bestand": "stukken/stuk_15_19_-1.nbt",
+   "i": 15,
+   "j": 19,
+   "k": -1,
+   "x": 750,
+   "z": 550,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_15_19.nbt",
+   "i": 15,
+   "j": 19,
+   "k": 0,
+   "x": 750,
+   "z": 550,
+   "y": 57,
+   "blokken": 18082
+  },
+  {
+   "bestand": "stukken/stuk_15_20_-1.nbt",
+   "i": 15,
+   "j": 20,
+   "k": -1,
+   "x": 750,
+   "z": 600,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_15_20.nbt",
+   "i": 15,
+   "j": 20,
+   "k": 0,
+   "x": 750,
+   "z": 600,
+   "y": 57,
+   "blokken": 17847
+  },
+  {
+   "bestand": "stukken/stuk_9_21_-1.nbt",
+   "i": 9,
+   "j": 21,
+   "k": -1,
+   "x": 450,
+   "z": 650,
+   "y": 13,
+   "blokken": 40563
+  },
+  {
+   "bestand": "stukken/stuk_9_21.nbt",
+   "i": 9,
+   "j": 21,
+   "k": 0,
+   "x": 450,
+   "z": 650,
+   "y": 57,
+   "blokken": 18632
+  },
+  {
+   "bestand": "stukken/stuk_9_22_-1.nbt",
+   "i": 9,
+   "j": 22,
+   "k": -1,
+   "x": 450,
+   "z": 700,
+   "y": 13,
+   "blokken": 40648
+  },
+  {
+   "bestand": "stukken/stuk_9_22.nbt",
+   "i": 9,
+   "j": 22,
+   "k": 0,
+   "x": 450,
+   "z": 700,
+   "y": 57,
+   "blokken": 18664
+  },
+  {
+   "bestand": "stukken/stuk_9_8_-1.nbt",
+   "i": 9,
+   "j": 8,
+   "k": -1,
+   "x": 450,
+   "z": 0,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_9_8.nbt",
+   "i": 9,
+   "j": 8,
+   "k": 0,
+   "x": 450,
+   "z": 0,
+   "y": 57,
+   "blokken": 66368
+  },
+  {
+   "bestand": "stukken/stuk_9_9_-1.nbt",
+   "i": 9,
+   "j": 9,
+   "k": -1,
+   "x": 450,
+   "z": 50,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_9_9.nbt",
+   "i": 9,
+   "j": 9,
+   "k": 0,
+   "x": 450,
+   "z": 50,
+   "y": 57,
+   "blokken": 22464
+  },
+  {
+   "bestand": "stukken/stuk_10_8_-1.nbt",
+   "i": 10,
+   "j": 8,
+   "k": -1,
+   "x": 500,
+   "z": 0,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_10_8.nbt",
+   "i": 10,
+   "j": 8,
+   "k": 0,
+   "x": 500,
+   "z": 0,
+   "y": 57,
+   "blokken": 60362
+  },
+  {
+   "bestand": "stukken/stuk_10_9_-1.nbt",
+   "i": 10,
+   "j": 9,
+   "k": -1,
+   "x": 500,
+   "z": 50,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_10_9.nbt",
+   "i": 10,
+   "j": 9,
+   "k": 0,
+   "x": 500,
+   "z": 50,
+   "y": 57,
+   "blokken": 21879
+  },
+  {
+   "bestand": "stukken/stuk_11_8_-1.nbt",
+   "i": 11,
+   "j": 8,
+   "k": -1,
+   "x": 550,
+   "z": 0,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_11_8.nbt",
+   "i": 11,
+   "j": 8,
+   "k": 0,
+   "x": 550,
+   "z": 0,
+   "y": 57,
+   "blokken": 40825
+  },
+  {
+   "bestand": "stukken/stuk_11_9_-1.nbt",
+   "i": 11,
+   "j": 9,
+   "k": -1,
+   "x": 550,
+   "z": 50,
+   "y": 13,
+   "blokken": 42500
+  },
+  {
+   "bestand": "stukken/stuk_11_9.nbt",
+   "i": 11,
+   "j": 9,
+   "k": 0,
+   "x": 550,
+   "z": 50,
+   "y": 57,
+   "blokken": 20626
+  }
+ ]
+}

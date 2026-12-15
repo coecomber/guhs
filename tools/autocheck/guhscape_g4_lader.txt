@@ -1,0 +1,102 @@
+# 1.14 Guhscape golf 4, agent lader: the world builder's test area through the lader. A new player logs in (retro guh-pc ->
+# creator), skips the Guhschool and lands on the respawn of plekken.csv in Knabbelstede (placed from the package); the status
+# command; the Stierenwei, the Keienhol, Laatste Lantaarn (oven from the register) and the molehill: "Binnengaan" -> the arena
+# below, "Naar buiten" back up; the zone names of gebieden.csv under the minimap.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_lader.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> skip the Guhschool -> the respawn of plekken.csv
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+/guhs guhscape guhschool debug_overslaan
+gui close
+wait 80
+waitrender 400
+mouse 10 10
+shot g4l_01_respawn gui
+/guhs guhscape wereld status
+wait 20
+shot g4l_02_status gui
+
+section Knabbelstede from the package: walk to the Stierenwei gate
+/guhs guhscape loop 676 488
+wait 200
+waitrender 300
+mouse 10 10
+shot g4l_03_stierenwei gui
+
+section Laatste Lantaarn and the Keienhol (Noordkam)
+/guhs guhscape wereld tp 11 9
+wait 60
+waitrender 400
+mouse 10 10
+shot g4l_04_laatste_lantaarn gui
+/guhs guhscape loop 571 92
+wait 160
+clientcmd gsbeeld muis 572.5 64.5 94.5
+wait 10
+shot g4l_05_oven_hover gui
+/guhs guhscape wereld tp 10 8
+wait 60
+waitrender 400
+mouse 10 10
+shot g4l_06_noordkam gui
+
+section the molehill: Binnengaan -> the arena, Naar buiten -> back
+/guhs guhscape wereld tp 9 22
+wait 60
+waitrender 400
+/guhs guhscape loop 470 698
+wait 200
+waitrender 200
+clientcmd gsbeeld muis 470.5 66.6 700.5
+wait 10
+rclick hier 1
+wait 6
+shot g4l_07_molshoop_menu gui
+rclick 10 10 0
+wait 4
+clientcmd gsbeeld muis 470.5 66.6 700.5
+wait 4
+rclick hier 0
+wait 120
+waitrender 300
+mouse 10 10
+shot g4l_08_molshopengangen gui
+clientcmd gsbeeld muis 470.5 51.6 710.5
+wait 10
+rclick hier 1
+wait 6
+shot g4l_09_uitgang_menu gui
+rclick 10 10 0
+wait 4
+clientcmd gsbeeld muis 470.5 51.6 710.5
+wait 4
+rclick hier 0
+wait 120
+waitrender 300
+mouse 10 10
+shot g4l_10_weer_boven gui

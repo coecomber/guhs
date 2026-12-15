@@ -69,21 +69,23 @@ public final class GsStadNpcs {
     static void onderhoud(ServerLevel level, BlockPos o) {
         for (int i = 0; i < GsKnabbelstedeData.NPC_ID.length; i++) {
             int[] p = GsKnabbelstedeData.NPC_PLEK[i];
-            BlockPos plek = o.offset(p[0], p[1], p[2]);
+            String id = GsKnabbelstedeData.NPC_ID[i];
+            BlockPos plek = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcPlek(id, o.offset(p[0], p[1], p[2]));   // (golf 4 lader)
             if (!level.isPositionEntityTicking(plek)) {
                 continue;
             }
-            String id = GsKnabbelstedeData.NPC_ID[i];
             List<GsStadGuh> daar = level.getEntitiesOfClass(GsStadGuh.class, new AABB(plek).inflate(12), g -> id.equals(g.npcId) && !g.isRemoved());
             if (daar.isEmpty()) {
-                spawn(level, id, plek, GsKnabbelstedeData.NPC_YAW[i]);
+                spawn(level, id, plek, nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcYaw(id, GsKnabbelstedeData.NPC_YAW[i]));
             } else {
                 for (int k = 1; k < daar.size(); k++) {
                     daar.get(k).discard();   // (never two of the same)
                 }
             }
         }
-        for (Extra x : EXTRA) {
+        for (Extra x0 : EXTRA) {
+            Extra x = new Extra(x0.id(), nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcPlek(x0.id(), x0.plek()),   // (golf 4 lader)
+                    nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcYaw(x0.id(), x0.yaw()), x0.kleren(), x0.naamSleutel());
             if (!level.isPositionEntityTicking(x.plek())) {
                 continue;
             }

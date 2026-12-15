@@ -1,0 +1,16 @@
+naam,x1,z1,x2,z2,ouder
+Knabbelstede,615,490,764,639,
+Hertogsburcht,713,520,746,551,Knabbelstede
+Koeienwei,677,493,703,508,Knabbelstede
+Kippenhof,691,538,705,547,Knabbelstede
+Schapenwei,627,512,657,536,Knabbelstede
+Kookhuis,691,550,703,557,Knabbelstede
+Kerkje van Sint-Hooi,672,579,685,587,Knabbelstede
+Moestuin,714,586,723,596,Knabbelstede
+Stierenwei,661,457,689,485,Knabbelstede
+Hooilanden,450,650,500,750,
+Molshopengangen,454,684,486,716,Hooilanden
+De Noordkam,450,0,600,60,
+Keienhol,500,10,526,36,De Noordkam
+Dichte Pas,556,20,577,40,De Noordkam
+Laatste Lantaarn,540,75,595,100,

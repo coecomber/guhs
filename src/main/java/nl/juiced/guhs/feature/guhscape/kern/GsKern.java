@@ -176,6 +176,7 @@ public final class GsKern {
         if (d.ooitIngelogd && !d.plek.isEmpty()) {
             BlockPos b = BlockPos.of(d.plek.getLongOr("Tile", 0L));
             level.getChunk(b);   // (load it to check the tile)
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.nu(level, b);   // (golf 4 lader: the world package's cells there stand)
             tile = GsPad.staanbaar(level, b) ? b : null;
         }
         boolean eerste = !d.ooitIngelogd;
@@ -298,6 +299,7 @@ public final class GsKern {
             return false;
         }
         GsTick.stop(p);
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.nu(level, tile);   // (golf 4 lader: the world package's cells there stand)
         Vec3 pos = GsBeweging.stand(level, tile);
         p.teleportTo(pos.x, pos.y, pos.z);
         GsBeweging.zet(p, tile);

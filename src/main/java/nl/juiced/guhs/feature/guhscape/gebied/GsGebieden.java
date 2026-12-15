@@ -81,7 +81,15 @@ public final class GsGebieden {
         l.add(ks("zuidweg", 80, 88, 90, 149, 0));
         l.add(ks("straatjes", 60, 58, 130, 135, -1));          // the rest of the town's core
         l.add(ks("knabbeloever", 0, 0, 60, 60, -2));           // the north bank: meadows and willows
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.gebieden(l);   // (golf 4 lader: gebieden.csv replaces the map zones in the world package's frame)
         return l;
+    }
+
+    /** Golf 4 lader: the standard list again (another world package; zones added by others since start-up are gone). */
+    public static void herlaad() {
+        List<GsZone> l = standaard();
+        ZONES.clear();
+        ZONES.addAll(l);
     }
 
     /** Adds a zone; one with the same id is replaced. */

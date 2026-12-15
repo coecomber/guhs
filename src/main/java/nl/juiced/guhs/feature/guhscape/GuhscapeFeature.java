@@ -63,6 +63,7 @@ public final class GuhscapeFeature {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> GsCommando.register(event));
         GsKern.register();
         GsKoppeling.server();   // (integration: the hooks between kern and ui)
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.register();   // (golf 4 lader: the world package, plekken register)
     }
 
     public static void payloads(PayloadRegistrar registrar) {

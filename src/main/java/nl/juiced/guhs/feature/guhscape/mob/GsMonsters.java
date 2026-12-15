@@ -95,6 +95,7 @@ public final class GsMonsters {
             l.addAll(VAST);
         }
         l.addAll(EXTRA);
+        l.addAll(nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.monsterSpawns());   // (golf 4 lader: monster,<id> of plekken.csv)
         return l;
     }
 
@@ -154,7 +155,10 @@ public final class GsMonsters {
 
     /** A monster of this spawn point on exactly this tile (also for the game tests). */
     public static Mob maak(ServerLevel level, Spawn s, BlockPos t) {
-        Mob m = type(s.soort()).get().create(level, EntitySpawnReason.EVENT);
+        Mob m = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.maakMonster(level, s.id(), t);   // (golf 4 lader: by GsSpawnRegister)
+        if (m == null) {
+            m = type(s.soort()).get().create(level, EntitySpawnReason.EVENT);
+        }
         if (m == null) {
             return null;
         }

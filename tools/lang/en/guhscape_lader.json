@@ -1,0 +1,23 @@
+{
+  "gui.guhs.guhscape.lader.actie.ingang": "Binnengaan",
+  "gui.guhs.guhscape.lader.actie.uitgang": "Naar buiten",
+  "gui.guhs.guhscape.lader.actie.klimmen": "Klimmen",
+  "gui.guhs.guhscape.lader.actie.boot": "Instappen",
+  "gui.guhs.guhscape.lader.naam.ingang": "Ingang",
+  "gui.guhs.guhscape.lader.naam.uitgang": "Uitgang",
+  "gui.guhs.guhscape.lader.naam.klimmen": "Ladder",
+  "gui.guhs.guhscape.lader.naam.boot": "Bootje",
+  "gui.guhs.guhscape.lader.plek.molshopengangen_in": "Enorme molshoop",
+  "gui.guhs.guhscape.lader.plek.molshopengangen_uit": "Gang naar boven",
+  "gui.guhs.guhscape.lader.plek.dichte_pas": "Hek van de Dichte Pas",
+  "gui.guhs.guhscape.lader.plek.riool_tikkerdam": "Rioolputje",
+  "gui.guhs.guhscape.lader.onderzoek.ingang": "Daar kun je naar binnen. Of erin vallen, dat kan ook.",
+  "gui.guhs.guhscape.lader.onderzoek.uitgang": "Daar is licht. Waarschijnlijk is dat buiten.",
+  "gui.guhs.guhscape.lader.onderzoek.klimmen": "Een ladder. Hij gaat omhoog en omlaag, net wat je wil.",
+  "gui.guhs.guhscape.lader.onderzoek.boot": "Een bootje. Het ruikt naar vis en avontuur.",
+  "gui.guhs.guhscape.lader.dicht": "Het zit dicht. Op het bordje staat: nog niet gebouwd. Njeg.",
+  "gui.guhs.guhscape.lader.gedaan.ingang": "Je gaat naar binnen.",
+  "gui.guhs.guhscape.lader.gedaan.uitgang": "Je komt weer buiten. Frisse lucht!",
+  "gui.guhs.guhscape.lader.gedaan.klimmen": "Je klimt. Vahoeg.",
+  "gui.guhs.guhscape.lader.gedaan.boot": "Je stapt in en roeit weg."
+}

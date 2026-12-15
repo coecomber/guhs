@@ -182,6 +182,10 @@ public final class GsGuhschool {
     /** The world position of an anchor (scene x, y, z of {@link GsGuhschoolData#ANKER_PLEK}), or null for an unknown id. */
     @Nullable
     public static BlockPos anker(String id) {
+        BlockPos r = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.anker(id);   // (golf 4 lader: anker,<id> of plekken.csv first)
+        if (r != null) {
+            return r;
+        }
         for (int i = 0; i < GsGuhschoolData.ANKER_ID.length; i++) {
             if (GsGuhschoolData.ANKER_ID[i].equals(id)) {
                 int[] a = GsGuhschoolData.ANKER_PLEK[i];

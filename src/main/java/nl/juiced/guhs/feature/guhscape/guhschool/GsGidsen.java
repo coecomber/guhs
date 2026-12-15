@@ -69,14 +69,14 @@ public final class GsGidsen {
     static void onderhoud(ServerLevel level, BlockPos o) {
         for (int i = 0; i < GsGuhschoolData.GIDS_ID.length; i++) {
             int[] p = GsGuhschoolData.GIDS_PLEK[i];
-            BlockPos plek = o.offset(p[0], p[1], p[2]);
+            String id = GsGuhschoolData.GIDS_ID[i];
+            BlockPos plek = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcPlek(id, o.offset(p[0], p[1], p[2]));   // (golf 4 lader)
             if (!level.isPositionEntityTicking(plek)) {
                 continue;
             }
-            String id = GsGuhschoolData.GIDS_ID[i];
             List<GsGids> daar = level.getEntitiesOfClass(GsGids.class, new AABB(plek).inflate(12), g -> id.equals(g.gidsId()) && !g.isRemoved());
             if (daar.isEmpty()) {
-                spawn(level, id, plek, GsGuhschoolData.GIDS_YAW[i]);
+                spawn(level, id, plek, nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcYaw(id, GsGuhschoolData.GIDS_YAW[i]));
             } else {
                 for (int k = 1; k < daar.size(); k++) {
                     daar.get(k).discard();

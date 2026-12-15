@@ -155,11 +155,18 @@ public final class GsStad {
      */
     public static BlockPos respawnTile() {
         int[] r = GsKnabbelstedeData.RESPAWN;
-        return oorsprong().offset(r[0], r[1], r[2]);
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.respawn(oorsprong().offset(r[0], r[1], r[2]));   // (golf 4 lader: respawn,start)
     }
 
     public static float respawnYaw() {
-        return GsKnabbelstedeData.RESPAWN_YAW;
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.respawnYaw(GsKnabbelstedeData.RESPAWN_YAW);
+    }
+
+    /** Golf 4 lader: does the world package cover the town (then the lader places it from the package, not from our pieces)? */
+    public static boolean doorWereld() {
+        BlockPos o = oorsprong();
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.bedekt(o.getX(), o.getZ(), o.getX() + GsKnabbelstedeData.BREED - 1,
+                o.getZ() + GsKnabbelstedeData.DIEP - 1);
     }
 
     /** {@link #respawnTile()}, after making sure the town stands. */
@@ -179,6 +186,16 @@ public final class GsStad {
 
     /** Builds the town when it is not there yet (or an older version). The kern's login calls this (one line). */
     public static void zorg(ServerLevel level) {
+        if (doorWereld()) {   // (golf 4 lader: the town comes from the world package; its cells now, the rest as before)
+            BlockPos o = oorsprong();
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.zetDoos(level, o.getX(), o.getZ(), o.getX() + GsKnabbelstedeData.BREED - 1,
+                    o.getZ() + GsKnabbelstedeData.DIEP - 1);
+            if (Data.van(level).gebouwd < VERSIE) {
+                Data.van(level).gebouwd = VERSIE;
+                Data.van(level).setDirty();
+            }
+            return;
+        }
         if (Data.van(level).gebouwd < VERSIE) {
             bouw(level, oorsprong());
             Data d = Data.van(level);
@@ -350,12 +367,13 @@ public final class GsStad {
         // (the kern's "/guhs guhscape reset" rebuilds the test area and empties these lists: put the town's back)
         int[] p0 = GsKnabbelstedeData.BOOM_PLEK[0];
         BlockPos eerste = o.offset(p0[0], p0[1], p0[2]);
-        if (d.bomen.stream().noneMatch(b -> b.stam.equals(eerste))) {
+        boolean wereld = doorWereld();   // (golf 4 lader: then the trees and the pen come from plekken.csv)
+        if (!wereld && d.bomen.stream().noneMatch(b -> b.stam.equals(eerste))) {
             bomen(level, o);
         }
         int[] h = GsKnabbelstedeData.HOK;
         BlockPos midden = o.offset(h[0], h[1], h[2]);
-        if (d.hokken.stream().noneMatch(x -> x.midden.equals(midden))) {
+        if (!wereld && d.hokken.stream().noneMatch(x -> x.midden.equals(midden))) {
             hok(level, o);
         }
         GsStadNpcs.onderhoud(level, o);

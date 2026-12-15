@@ -115,9 +115,12 @@ public final class GsBosWereld {
         GsJagen.VELDEN.clear();
         GsVissen.PlekSoort NET = GsVissen.PlekSoort.NET_AAS, VLIEG = GsVissen.PlekSoort.VLIEG, KOOI = GsVissen.PlekSoort.KOOI;
         // Knabbelstede (scene coordinates, KAART.md / maak_knabbelstede.py)
-        groep("knabbel_west", true, 5, 66, 34, 90, NET, NET, NET);        // the Knabbel south-west of the town: netten + aasvissen
-        groep("knabbel_brug", true, 36, 45, 56, 64, VLIEG, VLIEG);         // west of the Hertogsbrug: vliegvissen + snoek
-        groep("knabbel_steiger", true, 68, 33, 74, 46, KOOI, KOOI);        // around the steiger: kooien + paling
+        if (!nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.heeft("visplek")) {   // (golf 4 lader: else the groups of plekken.csv, below)
+            groep("knabbel_west", true, 5, 66, 34, 90, NET, NET, NET);        // the Knabbel south-west of the town: netten + aasvissen
+            groep("knabbel_brug", true, 36, 45, 56, 64, VLIEG, VLIEG);         // west of the Hertogsbrug: vliegvissen + snoek
+            groep("knabbel_steiger", true, 68, 33, 74, 46, KOOI, KOOI);        // around the steiger: kooien + paling
+        }
+        lader();
         BlockPos o = GsStad.oorsprong();
         FORNUIZEN.add(new Fornuis(o.offset(74, 7, 64), Direction.WEST, true));   // buitenfornuis of the Kookhuis, by the cauldron
         GsJagen.VELDEN.add(new GsJagen.Jaagveld("schapenwei_west", stadDoos(0, 15, 11, 50),
@@ -134,6 +137,45 @@ public final class GsBosWereld {
         FORNUIZEN.add(new Fornuis(new BlockPos(13, 64, 3), Direction.NORTH, false));
         GsJagen.VELDEN.add(new GsJagen.Jaagveld("test_wei", new AABB(14, 60, 12, 29, 70, 29),
                 List.of(GsJagen.Beest.KWETTERPIEPER, GsJagen.Beest.PATRIJS, GsJagen.Beest.WOLPLUISJE)));
+    }
+
+    /**
+     * Golf 4 lader: the fishing spots of plekken.csv ({@code visplek,<net_aas|vlieg|kooi>,x,y,z,<groep>}): one group per extra (the
+     * spots of a group move among each other), its box the spots + 3; and {@code jaagveld,<naam>,x,y,z,x1;z1;x2;z2} (all three beasts).
+     */
+    private static void lader() {
+        Map<String, List<nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek>> per = new LinkedHashMap<>();
+        for (var p : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("visplek")) {
+            per.computeIfAbsent(p.extra().isEmpty() ? p.id() + "_" + p.x() + "_" + p.z() : p.extra(), k -> new ArrayList<>()).add(p);
+        }
+        for (Map.Entry<String, List<nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek>> e : per.entrySet()) {
+            int x0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+            List<GsVissen.PlekSoort> soorten = new ArrayList<>();
+            for (var p : e.getValue()) {
+                x0 = Math.min(x0, p.x() - 3);
+                z0 = Math.min(z0, p.z() - 3);
+                x1 = Math.max(x1, p.x() + 3);
+                z1 = Math.max(z1, p.z() + 3);
+                for (GsVissen.PlekSoort s : GsVissen.PlekSoort.values()) {
+                    if (p.id().startsWith(s.id) || s.id.startsWith(p.id()) || (s == GsVissen.PlekSoort.VLIEG && p.id().contains("vlieg"))
+                            || (s == GsVissen.PlekSoort.KOOI && p.id().contains("kooi"))) {
+                        soorten.add(s);
+                        break;
+                    }
+                }
+            }
+            if (!soorten.isEmpty()) {
+                String naam = "csv_" + e.getKey();
+                GROEPEN.put(naam, new Groep(new GroepDef(naam, x0, z0, x1, z1, true, List.copyOf(soorten))));
+            }
+        }
+        for (var p : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("jaagveld")) {
+            int[] a = p.arena();
+            if (a != null) {
+                GsJagen.VELDEN.add(new GsJagen.Jaagveld(p.id(), new AABB(a[0], p.y() - 3, a[1], a[2] + 1, p.y() + 8, a[3] + 1),
+                        List.of(GsJagen.Beest.KWETTERPIEPER, GsJagen.Beest.PATRIJS, GsJagen.Beest.WOLPLUISJE)));
+            }
+        }
     }
 
     // =====================================================================================================================

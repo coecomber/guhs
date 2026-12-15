@@ -199,8 +199,11 @@ public final class Dieverij {
     public static List<KraamPlek> kraamPlekken() {
         List<KraamPlek> l = new ArrayList<>();
         int[] k = DorpPlekken.KS_KOEK, g = DorpPlekken.KS_GROENTE;
-        l.add(new KraamPlek(DorpPlekken.Plaats.KS, Kraam.KOEK, DorpPlekken.ks(k[0], k[1], k[2]), Direction.EAST));
-        l.add(new KraamPlek(DorpPlekken.Plaats.KS, Kraam.GROENTE, DorpPlekken.ks(g[0], g[1], g[2]), Direction.WEST));
+        // (golf 4 lader: kraam,<koekkraam|bakker|groentekraam|groente> of plekken.csv first, facing in extra)
+        l.add(new KraamPlek(DorpPlekken.Plaats.KS, Kraam.KOEK, nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.pos("kraam", DorpPlekken.ks(k[0], k[1], k[2]),
+                "koekkraam", "koek", "bakker"), nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.kant("kraam", Direction.EAST, "koekkraam", "koek", "bakker")));
+        l.add(new KraamPlek(DorpPlekken.Plaats.KS, Kraam.GROENTE, nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.pos("kraam", DorpPlekken.ks(g[0], g[1], g[2]),
+                "groentekraam", "groente"), nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.kant("kraam", Direction.WEST, "groentekraam", "groente")));
         int y = DorpPlekken.TEST_Y;
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.KOEK, new BlockPos(72, y, -26), Direction.EAST));
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.GROENTE, new BlockPos(72, y, -20), Direction.EAST));
