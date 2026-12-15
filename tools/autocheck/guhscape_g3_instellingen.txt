@@ -21,6 +21,7 @@ waitrender 300
 /guhs guhscape tp testgebied
 wait 60
 waitrender 300
+gui keep
 mouse 10 10
 wait 5
 shot g3i_01_binnen gui

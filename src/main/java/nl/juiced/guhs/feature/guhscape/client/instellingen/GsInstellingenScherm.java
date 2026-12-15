@@ -101,7 +101,7 @@ public class GsInstellingenScherm extends Screen {
     }
 
     private static int[] standaardKnop() {
-        return new int[] {px() + CAT_W + 16, py() + PH - 28, 78, 16};
+        return new int[] {px() + 10, py() + PH - 28, CAT_W, 16};
     }
 
     private static int[] sluitKnop() {
@@ -192,7 +192,7 @@ public class GsInstellingenScherm extends Screen {
         int[] kl = klaarKnop();
         GsInstTeken.roodKnop(g, kl[0], kl[1], kl[2], kl[3], Component.translatable(GsInstellingLijst.PREFIX + "klaar"),
                 GsInstTeken.binnen(mx, my, kl[0], kl[1], kl[2], kl[3]));
-        GsInstTeken.tekst(g, Component.translatable(GsInstellingLijst.PREFIX + "bewaard"), x0 + 12, y0 + PH - 24, GsInstTeken.DOF);
+        GsInstTeken.tekst(g, Component.translatable(GsInstellingLijst.PREFIX + "bewaard"), x0 + CAT_W + 18, y0 + PH - 24, GsInstTeken.DOF);
         if (!tip.isEmpty()) {
             g.nextStratum();
             GsInstellingenUi.tooltip(g, tip, (int) mx, (int) my);

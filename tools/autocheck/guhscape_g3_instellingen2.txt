@@ -14,6 +14,7 @@ waitrender 300
 /guhs guhscape tp testgebied
 wait 60
 waitrender 300
+gui keep
 
 section F-keys after the restart: F3 spreuken, F5 inventaris
 rkey 292
@@ -30,6 +31,22 @@ wait 4
 shot g3i2_03_xp_midden gui
 wait 10
 shot g3i2_04_xp_midden gui
+
+section a fight: bigger hitsplats (many quick shots)
+/guhs guhscape aanval
+wait 120
+shot g3i2_s1 gui
+wait 3
+shot g3i2_s2 gui
+wait 3
+shot g3i2_s3 gui
+wait 3
+shot g3i2_s4 gui
+wait 3
+shot g3i2_s5 gui
+wait 3
+shot g3i2_s6 gui
+wait 100
 
 section the settings screen after the restart
 rclick 936 520 0
@@ -66,13 +83,13 @@ wait 5
 rclick 888 428 0
 wait 10
 rclick 354 188 0
-rclick 443 381 0
+rclick 354 381 0
 rclick 354 210 0
-rclick 443 381 0
+rclick 354 381 0
 rclick 354 232 0
-rclick 443 381 0
+rclick 354 381 0
 rclick 354 298 0
-rclick 443 381 0
+rclick 354 381 0
 wait 5
 shot g3i2_10_standaard gui
 rclick 617 381 0

@@ -16,13 +16,13 @@ import nl.juiced.guhs.feature.guhscape.client.ui.GsZijpaneelHaak;
 public final class GsInstellingenTab {
     private static final String P = GsInstellingLijst.PREFIX;
     private static final String[] VOLUMES = {GsInstellingLijst.VOL_MUZIEK, GsInstellingLijst.VOL_EFFECTEN, GsInstellingLijst.VOL_OMGEVING};
-    private static final int KNOP_Y = 96;
+    private static final int KNOP_Y = 92;
 
     private GsInstellingenTab() {
     }
 
     private static int[] knop(int x, int y, int w, int i) {
-        return new int[] {x + 4, y + KNOP_Y + i * 22, w - 8, 18};
+        return new int[] {x + 4, y + KNOP_Y + i * 21, w - 8, 18};
     }
 
     public static void teken(GuiGraphicsExtractor g, int x, int y, int w, int h, double mx, double my, List<Component> tip) {
@@ -64,7 +64,7 @@ public final class GsInstellingenTab {
                         GsFToetsen.naam(GsFToetsen.toets(5)), GsFToetsen.naam(GsFToetsen.toets(1))));
             }
         }
-        int ty = y + KNOP_Y + (teksten.length + panelen.size()) * 22 + 4;
+        int ty = y + KNOP_Y + (teksten.length + panelen.size()) * 21 + 3;
         if (ty + 20 < y + h) {
             GsInstTeken.woorden(g, Component.translatable(P + "tab.hint"), x + 4, ty, w - 8, GsInstTeken.DOF);
         }
