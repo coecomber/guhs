@@ -273,44 +273,53 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
         return modus == BIJ ? Math.max(0, af - 2) : af;
     }
 
-    /** Up to {@code n} steps (8 directions, his whole 3 x 3 on the floor) toward a better place, see {@link #JAGEN}. */
+    /**
+     * Up to {@code n} steps (8 directions, his whole 3 x 3 on the floor) along the shortest way to a place with score 0 (a breadth-first
+     * search over the room's middle tiles: around pillars too); no way there: toward the best reachable place.
+     */
     private void stap(int n, BlockPos doel, int modus) {
-        if (kamer == null) {
+        if (kamer == null || score(tile, doel, modus) == 0) {
             return;
         }
-        BlockPos m = tile;
-        for (int i = 0; i < n; i++) {
-            int huidig = score(m, doel, modus);
-            if (huidig == 0) {
-                break;
-            }
-            BlockPos best = null;
-            int bestScore = huidig * 2;
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    if (dx == 0 && dz == 0) {
-                        continue;
-                    }
-                    BlockPos q = m.offset(dx, 0, dz);
-                    if (!kamer.koningPast(q)) {
-                        continue;
-                    }
-                    int sc = score(q, doel, modus) * 2 + (dx != 0 && dz != 0 ? 1 : 0);   // (straight before diagonal on a tie)
-                    if (sc < bestScore) {
-                        bestScore = sc;
-                        best = q;
-                    }
+        java.util.Map<BlockPos, BlockPos> van = new java.util.HashMap<>();
+        java.util.ArrayDeque<BlockPos> rij = new java.util.ArrayDeque<>();
+        van.put(tile, tile);
+        rij.add(tile);
+        BlockPos best = tile, eind = null;
+        int bestScore = score(tile, doel, modus);
+        while (!rij.isEmpty() && eind == null) {
+            BlockPos m = rij.poll();
+            for (int[] d : RICHTING) {
+                BlockPos q = m.offset(d[0], 0, d[1]);
+                if (van.containsKey(q) || !kamer.koningPast(q)) {
+                    continue;
                 }
+                van.put(q, m);
+                int sc = score(q, doel, modus);
+                if (sc == 0) {
+                    eind = q;
+                    break;
+                }
+                if (sc < bestScore) {
+                    bestScore = sc;
+                    best = q;
+                }
+                rij.add(q);
             }
-            if (best == null) {
-                break;
-            }
-            m = best;
         }
-        if (!m.equals(tile)) {
-            loopNaar(m);
+        BlockPos doelTegel = eind != null ? eind : best;
+        if (doelTegel.equals(tile)) {
+            return;
         }
+        List<BlockPos> pad = new ArrayList<>();
+        for (BlockPos q = doelTegel; !q.equals(tile); q = van.get(q)) {
+            pad.add(0, q);
+        }
+        loopNaar(pad.get(Math.min(n, pad.size()) - 1));
     }
+
+    /** Straight before diagonal (the search's neighbour order). */
+    private static final int[][] RICHTING = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
     // =====================================================================================================================
     // the fight
@@ -753,7 +762,7 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
         List<BlockPos> goed = new ArrayList<>(), redelijk = new ArrayList<>();
         for (BlockPos t : kamer.vloerTegels()) {
             int bAf = Math.max(Math.abs(t.getX() - tile.getX()), Math.abs(t.getZ() - tile.getZ()));
-            if (bAf < 5) {
+            if (bAf < 5 || !eetPlek(t)) {
                 continue;
             }
             int pAf = Integer.MAX_VALUE;
@@ -789,6 +798,18 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
         renVanaf = nu + 2;
         aanloop = null;
         zeg(inKamer, "gui.guhs.guhscape.riool.kaas");
+    }
+
+    /** Is there a middle tile within 2 of this cheese where his 3 x 3 fits? */
+    private boolean eetPlek(BlockPos t) {
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (kamer != null && kamer.koningPast(t.offset(dx, 0, dz))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void rennen(ServerLevel level, List<ServerPlayer> inKamer, long nu) {
