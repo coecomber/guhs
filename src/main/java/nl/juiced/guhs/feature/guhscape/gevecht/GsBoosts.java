@@ -47,6 +47,15 @@ public final class GsBoosts {
         return Math.max(0, basis + GsGevechtData.van(p).boost[s.ordinal()]);
     }
 
+    /** A restore potion: a drained level goes up by {@code n}, never above the base (boosts stay as they are). */
+    public static void herstel(ServerPlayer p, GsSkill s, int n) {
+        GsGevechtData d = GsGevechtData.van(p);
+        if (d.boost[s.ordinal()] < 0) {
+            d.boost[s.ordinal()] = Math.min(0, d.boost[s.ordinal()] + Math.max(0, n));
+            d.vuil = true;
+        }
+    }
+
     /** All boosts gone (fainting). */
     public static void wis(ServerPlayer p) {
         GsGevechtData d = GsGevechtData.van(p);

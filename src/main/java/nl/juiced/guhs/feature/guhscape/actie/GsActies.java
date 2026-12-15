@@ -64,7 +64,7 @@ public final class GsActies {
             GsLoper l = GsTick.loper(p);
             l.kijkNaar(Vec3.atCenterOf(boom.stam.above()));
             if (!begonnen) {
-                if (GsSkills.level(p, GsSkill.HOUTHAKKEN) < boom.soort.level) {
+                if (nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.HOUTHAKKEN) < boom.soort.level) {
                     GsBericht.stuur(p, "gui.guhs.guhscape.boom.te_laag." + boom.soort.id);
                     return Stand.KLAAR;
                 }
@@ -86,7 +86,7 @@ public final class GsActies {
                 return Stand.BEZIG;
             }
             l.rolTimer = tick + TRY_TICKS;
-            if (p.getRandom().nextDouble() >= boom.soort.kans(GsSkills.level(p, GsSkill.HOUTHAKKEN))) {
+            if (p.getRandom().nextDouble() >= boom.soort.kans(nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.HOUTHAKKEN))) {
                 return Stand.BEZIG;
             }
             if (!GsInventaris.voegToe(p, new ItemStack(boom.soort.hout))) {

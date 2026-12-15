@@ -184,7 +184,7 @@ public final class GsVissen {
                 l.kijkNaar(null);
                 return Stand.KLAAR;
             }
-            int lv = GsSkills.level(p, GsSkill.VISSEN);
+            int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.VISSEN);
             for (Vis v : kandidaten(methode, lv)) {
                 if (p.getRandom().nextDouble() < GsEis.kans(v.laag, v.hoog, lv)) {
                     vang(p, v);

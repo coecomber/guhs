@@ -96,6 +96,7 @@ public final class GsWereldbeeldClient {
             GsVereisten.blok(s.blad, GsSkill.HOUTHAKKEN, s.level, "gui.guhs.guhscape.actie.hakken");
         }
         GsVereisten.monster(e -> e instanceof GsKip, e -> GsKip.LEVEL);
+        GsVereistenG3.koppel();   // (golf 3 afronding: the other slices' requirements and monsters)
     }
 
     /** Test hook: put the mouse on the screen spot of this world point (so AutoCheck can hover a tree or a chicken). */

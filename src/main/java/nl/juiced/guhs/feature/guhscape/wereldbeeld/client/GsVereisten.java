@@ -9,6 +9,7 @@ import java.util.function.ToIntFunction;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -92,6 +93,19 @@ public final class GsVereisten {
         ENTITIES.add(new EntityEis(wie, new Eis(skill, level, actie)));
     }
 
+    /** A requirement that depends on WHERE the block is (a stall, a patch, an obstacle), or on its state (a full rock). */
+    @FunctionalInterface
+    public interface PlekBron {
+        @Nullable
+        Eis eis(BlockPos pos, BlockState st);
+    }
+
+    private static final List<PlekBron> PLEKKEN = new CopyOnWriteArrayList<>();
+
+    public static void plek(PlekBron bron) {
+        PLEKKEN.add(bron);
+    }
+
     /** A kind of monster and how to read its combat level (on the client entity). */
     public static void monster(Predicate<Entity> wie, ToIntFunction<Entity> gevechtsLevel) {
         MONSTERS.add(new Monster(wie, gevechtsLevel));
@@ -125,6 +139,19 @@ public final class GsVereisten {
     @Nullable
     public static Eis voor(BlockState st, @Nullable String actie) {
         return hoogste(voor(st), actie);
+    }
+
+    /** Like {@link #voor(BlockState, String)}, plus the place-bound requirements ({@link #plek}). */
+    @Nullable
+    public static Eis voor(BlockPos pos, BlockState st, @Nullable String actie) {
+        List<Eis> l = voor(st);
+        for (PlekBron b : PLEKKEN) {
+            Eis e = b.eis(pos, st);
+            if (e != null) {
+                l.add(e);
+            }
+        }
+        return hoogste(l, actie);
     }
 
     @Nullable

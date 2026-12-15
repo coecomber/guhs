@@ -36,10 +36,13 @@ public final class GsQuestItems {
             () -> new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.4f).build()));
     public static final DeferredItem<Item> OORTJESMUTS = los("gs_roze_oortjesmuts");
     public static final DeferredItem<Item> KRAAIENKNOOPJE = los("gs_kraaienknoopje");
+    /** Golf 3 afronding: the farm items Koken and Pijlmaken (skills-bos) ask for by id. */
+    public static final DeferredItem<Item> EMMER_WATER = los("gs_emmer_water");
+    public static final DeferredItem<Item> BOOGPEES = los("gs_boogpees");
 
     /** The ids (for the resource tool's check and the creative tab). */
     public static final List<DeferredItem<Item>> ALLE = List.of(EMMER, EMMER_MELK, POT, POT_MEEL, EI, GRAAN, SCHAAR, WOLPLUK, BOL_WOL, IJZERDRAAD, KNOOPJE,
-            PIJLENPIKKER, KOKSMUTS, OEFENVLAAI, OORTJESMUTS, KRAAIENKNOOPJE);
+            PIJLENPIKKER, KOKSMUTS, OEFENVLAAI, OORTJESMUTS, KRAAIENKNOOPJE, EMMER_WATER, BOOGPEES);
 
     private GsQuestItems() {
     }

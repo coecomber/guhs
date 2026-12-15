@@ -73,7 +73,7 @@ public final class GsTreffers {
             v.gsZetHp(hp - echt);
             GsGevecht.splat(doel, echt, raak ? GsPayloads.SPLAT_RAAK : GsPayloads.SPLAT_MIS, hp - echt, v.gsStats().maxHp());
             if (p != null) {
-                if (echt > 0) {
+                if (echt > 0 && v.gsGeeftXp()) {
                     geefXp(p, soort, echt);
                 }
                 GsGevechtData.van(p).gevechtTot = nu + 8;

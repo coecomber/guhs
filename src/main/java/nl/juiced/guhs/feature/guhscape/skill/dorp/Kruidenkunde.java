@@ -106,11 +106,20 @@ public final class Kruidenkunde {
             return plus + level * procent / 100;
         }
 
-        /** What one sip does. Boost potions go through GsBoosts; the others only say so until their system exists. */
+        /**
+         * What one sip does. Boost potions go through GsBoosts; gebed gives prayer points back (7 + Gebed/4), herstel raises drained
+         * combat levels (10 + 30%); tegengif and energie only say so until poison and run energy exist.
+         */
         void drink(ServerPlayer p) {
             if (skill != null) {
                 int b = boost(GsSkills.level(p, skill));
                 GsBoosts.boost(p, skill, b, b);
+            } else if (this == GEBED) {
+                nl.juiced.guhs.feature.guhscape.gevecht.GsGebeden.herstel(p, 7 + GsSkills.level(p, GsSkill.GEBED) / 4);
+            } else if (this == HERSTEL) {
+                for (GsSkill s : new GsSkill[] {GsSkill.AANVALLEN, GsSkill.KRACHT, GsSkill.VERDEDIGING, GsSkill.BOOGSCHIETEN, GsSkill.MAGIE}) {
+                    GsBoosts.herstel(p, s, 10 + GsSkills.level(p, s) * 30 / 100);
+                }
             }
             GsBericht.stuur(p, "gui.guhs.guhscape.dorp.drank.effect." + naam);
         }

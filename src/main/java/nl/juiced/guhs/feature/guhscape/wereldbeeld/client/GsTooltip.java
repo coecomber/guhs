@@ -102,7 +102,7 @@ public final class GsTooltip {
             return uit;
         }
         if (o.blok != null) {
-            GsVereisten.Eis eis = GsVereisten.voor(o.blok, actie);
+            GsVereisten.Eis eis = o.pos != null ? GsVereisten.voor(o.pos, o.blok, actie) : GsVereisten.voor(o.blok, actie);
             if (eis != null && eis.level() > 1) {
                 uit.add(eisRegel(eis));
             }
@@ -133,14 +133,14 @@ public final class GsTooltip {
 
     // ---- what is under the mouse (the nearest creature in front of the first block that is drawn, else that block) -------------
 
-    private record Onder(@Nullable Entity entity, @Nullable BlockState blok) {
+    private record Onder(@Nullable Entity entity, @Nullable BlockState blok, @Nullable net.minecraft.core.BlockPos pos) {
     }
 
     private static Onder onder(double gx, double gy) {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         if (level == null || mc.player == null || !GsCamera.actief()) {
-            return new Onder(null, null);
+            return new Onder(null, null, null);
         }
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
@@ -165,6 +165,6 @@ public final class GsTooltip {
             }
         }
         BlockState st = blok.getType() == HitResult.Type.BLOCK ? level.getBlockState(blok.getBlockPos()) : null;
-        return new Onder(beste, st);
+        return new Onder(beste, st, st == null ? null : blok.getBlockPos());
     }
 }

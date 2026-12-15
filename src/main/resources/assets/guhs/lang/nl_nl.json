@@ -67916,5 +67916,20 @@
   "guhscape.onderzoek.guhs.gs_rattenbotten": "Rattenbotjes. Klein, maar heilig genoeg.",
   "guhscape.onderzoek.guhs.gs_grote_botten": "Grote botten. Daar heeft iets heel hard op gekauwd.",
   "guhscape.onderzoek.guhs.gs_proefbrood": "Een proefbrood van de legerkeuken. Geneest 7.",
-  "guhscape.onderzoek.guhs.gs_proefkoekje": "Een knapperig proefkoekje. Snel weg te knabbelen, ook vlak na ander eten (4)."
+  "guhscape.onderzoek.guhs.gs_proefkoekje": "Een knapperig proefkoekje. Snel weg te knabbelen, ook vlak na ander eten (4).",
+  "item.guhs.gs_wilgen_kortboog": "Wilgen kortboog",
+  "item.guhs.gs_wilgen_langboog": "Wilgen langboog",
+  "item.guhs.gs_rauwe_kip": "Rauwe kip",
+  "item.guhs.gs_rauw_vlees": "Rauw vlees",
+  "item.guhs.gs_wolvenvacht": "Wolvenvacht",
+  "item.guhs.gs_emmer_water": "Emmer water",
+  "item.guhs.gs_boogpees": "Boogpees",
+  "guhscape.onderzoek.guhs.gs_wilgen_kortboog": "Een buigzame kortboog van wilgenhout. Hij huilt een beetje als je hem spant.",
+  "guhscape.onderzoek.guhs.gs_wilgen_langboog": "Een lange boog van wilgenhout. Lang, slank en een tikje dramatisch.",
+  "guhscape.onderzoek.guhs.gs_rauwe_kip": "Rauwe kip. Eerst bakken, anders krijg je buikpijn van het tokken.",
+  "guhscape.onderzoek.guhs.gs_rauw_vlees": "Rauw vlees. Nog niet eetbaar, wel heel rood.",
+  "guhscape.onderzoek.guhs.gs_wolvenvacht": "Een ruige vacht van een wolf. Hij ruikt naar avontuur en natte hond.",
+  "guhscape.onderzoek.guhs.gs_emmer_water": "Een emmer vol water. Klotst bij elke stap.",
+  "guhscape.onderzoek.guhs.gs_boogpees": "Een strakke pees van gesponnen vlas. Hij zingt als je eraan plukt.",
+  "gui.guhs.guhscape.quest.vlas.gesponnen": "Je spint het vlas tot een boogpees. Strak, sterk en een beetje kriebelig."
 }

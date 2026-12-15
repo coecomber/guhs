@@ -163,7 +163,7 @@ public final class GsJagen {
             return "gui.guhs.guhscape.bos.jagen.geen_veld";
         }
         GsBosData d = GsBosData.van(level);
-        if (d.vallenVan(p.getUUID()) >= maxVallen(GsSkills.level(p, GsSkill.JAGEN))) {
+        if (d.vallenVan(p.getUUID()) >= maxVallen(nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.JAGEN))) {
             return "gui.guhs.guhscape.bos.jagen.te_veel";
         }
         BlockState s = level.getBlockState(tile);
@@ -335,7 +335,7 @@ public final class GsJagen {
         if (veld == null || r.nextDouble() >= LANGS_KANS) {
             return;
         }
-        int lv = GsSkills.level(eigenaar, GsSkill.JAGEN);
+        int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(eigenaar, GsSkill.JAGEN);
         List<Beest> kan = new ArrayList<>();
         for (Beest b : veld.beesten()) {
             if (b.val == v.soort && b.level <= lv) {

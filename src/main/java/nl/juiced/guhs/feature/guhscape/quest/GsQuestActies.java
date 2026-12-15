@@ -207,7 +207,7 @@ public final class GsQuestActies {
             }
             GsTick.loper(p).kijkNaar(Vec3.atCenterOf(wiel));
             if (volgende < 0) {
-                if (!GsBoerderij.heeft(p, GsQuestItems.WOLPLUK.get())) {
+                if (!GsBoerderij.kanSpinnen(p)) {
                     GsBericht.stuur(p, T("wol.geen_pluk", "Je hebt geen wol om te spinnen. Scheer eerst een schaap."));
                     return Stand.KLAAR;
                 }
@@ -221,7 +221,7 @@ public final class GsQuestActies {
                 return Stand.KLAAR;
             }
             volgende = tick + SPIN_TICKS;
-            return GsBoerderij.heeft(p, GsQuestItems.WOLPLUK.get()) ? Stand.BEZIG : Stand.KLAAR;
+            return GsBoerderij.kanSpinnen(p) ? Stand.BEZIG : Stand.KLAAR;
         }
 
         @Override

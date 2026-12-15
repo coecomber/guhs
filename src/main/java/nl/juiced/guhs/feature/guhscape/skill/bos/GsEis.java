@@ -17,7 +17,7 @@ public record GsEis(GsSkill skill, int level) {
 
     /** Does this player have it (current level)? */
     public boolean heeft(ServerPlayer p) {
-        return GsSkills.level(p, skill) >= level;
+        return nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, skill) >= level;
     }
 
     /** The message when you lack it: "Je hebt Vissen-level 20 nodig om dit te doen." */

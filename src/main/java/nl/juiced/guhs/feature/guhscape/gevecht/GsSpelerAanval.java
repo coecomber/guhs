@@ -77,9 +77,13 @@ public final class GsSpelerAanval {
             if (spreuk != null && gegooid) {
                 return Stand.KLAAR;
             }
+            boolean wacht = false;
             if (!v.gsAanvalbaar(p)) {
-                GsBericht.stuur(p, "gui.guhs.guhscape.gevecht.niet_aanvalbaar");
-                return Stand.KLAAR;
+                if (!v.gsEvenWachten(p)) {
+                    GsBericht.stuur(p, "gui.guhs.guhscape.gevecht.niet_aanvalbaar");
+                    return Stand.KLAAR;
+                }
+                wacht = true;   // (a countdown: walk into reach, swing as soon as it starts)
             }
             if (doel instanceof GsMonsterEntity m && m.gsBrein().vechtMetAnder(p, nu)) {
                 GsBericht.stuur(p, "gui.guhs.guhscape.gevecht.iemand_anders");
@@ -90,7 +94,7 @@ public final class GsSpelerAanval {
             int bereik = bereik(p, sp);
             boolean afstand = bereik > 1 || sp != null;
             ServerLevel level = (ServerLevel) p.level();
-            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, t, daar, bereik, afstand), daar, daar);
+            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, v, t, daar, bereik, afstand), daar, daar);
             if (u == GsBeweging.Uitkomst.VAST) {
                 GsBericht.stuur(p, "gui.guhs.guhscape.kan_er_niet_bij");
                 return Stand.KLAAR;
@@ -100,7 +104,7 @@ public final class GsSpelerAanval {
             }
             GsLoper l = GsTick.loper(p);
             l.kijkNaar(doel.position().add(0, doel.getBbHeight() * 0.5, 0));
-            if (nu < l.aanvalKlaar) {
+            if (wacht || nu < l.aanvalKlaar) {
                 return Stand.BEZIG;
             }
             int snelheid;
@@ -149,17 +153,22 @@ public final class GsSpelerAanval {
         return Math.min(10, w.bereik + extra);
     }
 
-    /** Melee: straight next to it. Afstand: within the range, not on its tile, with a clear line. */
-    static boolean inBereik(ServerLevel level, BlockPos t, BlockPos daar, int bereik, boolean afstand) {
+    /**
+     * Melee: straight next to it ({@link GsVechter#gsMeleePlek}). Afstand: within the range, not on it, with a clear line (a block of
+     * its own body, e.g. the barriers under a big Mika, does not block the line).
+     */
+    static boolean inBereik(ServerLevel level, GsVechter v, BlockPos t, BlockPos daar, int bereik, boolean afstand) {
         if (!afstand) {
-            return GsPad.naast(t, daar);
+            return v.gsMeleePlek(t, daar);
         }
-        int d = GsPad.afstand(t, daar);
+        int d = v.gsAfstand(t, daar);
         if (d == 0 || d > bereik) {
             return false;
         }
         Vec3 a = Vec3.atCenterOf(t).add(0, 0.6, 0), b = Vec3.atCenterOf(daar).add(0, 0.6, 0);
-        return level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
+        net.minecraft.world.phys.BlockHitResult hit = level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
+                net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return hit.getType() == HitResult.Type.MISS || v.gsAfstand(hit.getBlockPos(), daar) == 0;
     }
 
     // ---- the attack -----------------------------------------------------------------------------------------------------------

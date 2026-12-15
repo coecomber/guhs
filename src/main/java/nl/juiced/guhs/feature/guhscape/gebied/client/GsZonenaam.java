@@ -110,7 +110,7 @@ public final class GsZonenaam {
         int mx = GsWereldbeeldUi.minimapX(), mw = GsWereldbeeldUi.minimapW();
         int cx = mx + mw / 2;
         int x = Math.min(cx - w / 2, GsWereldbeeldUi.lw() - 3 - w);
-        int y = GsWereldbeeldUi.minimapY() + mw + 2;
+        int y = GsWereldbeeldUi.minimapY() + mw + 14;   // (golf 3 afronding: below gevecht's spec orb, which ends at minimap + 116)
         int h = b == null ? 12 : 22;
         g.fill(x, y, x + w, y + h, STRIP);
         GsWereldbeeldUi.rand(g, x, y, w, h, RAND);

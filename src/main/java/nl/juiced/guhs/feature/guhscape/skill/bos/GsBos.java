@@ -39,7 +39,6 @@ public final class GsBos {
 
     public static void register(IEventBus modBus) {
         GsBosItems.register(modBus);
-        GsBosItemsStub.register(modBus);   // STUB golf3: the lead removes this line with GsBosItemsStub
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GsBos::naRegistratie));
         nl.juiced.guhs.world.TikWacht.post("GsBos", e -> GsBosWereld.serverTick(e.getServer()));
         // item on item: ours first, then whatever was there (kern's dry "Daar gebeurt niks." stays the fallback)

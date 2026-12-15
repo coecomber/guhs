@@ -103,6 +103,12 @@ public final class GsGevechtItems {
         boog("gewoon_langboog", GsWapenSoort.LANGBOOG, 8, 1, 2, null);
         boog("eiken_kortboog", GsWapenSoort.KORTBOOG, 14, 5, 3, "dubbelschot");
         boog("eiken_langboog", GsWapenSoort.LANGBOOG, 14, 5, 3, null);
+        boog("wilgen_kortboog", GsWapenSoort.KORTBOOG, 20, 20, 4, null);   // (golf 3 afronding: Pijlmaken strings willow bows too)
+        boog("wilgen_langboog", GsWapenSoort.LANGBOOG, 20, 20, 4, null);
+        // (golf 3 afronding) monster drops that Koken and others ask for by id: raw chicken/meat and the wolf's pelt
+        for (String id : new String[] {"gs_rauwe_kip", "gs_rauw_vlees", "gs_wolvenvacht"}) {
+            item(id, 1);
+        }
         int[][] pijl = {{7, 1, 1}, {10, 2, 1}, {16, 3, 5}};   // afstandskracht, tier, eis
         for (int m = 0; m < 3; m++) {
             String id = "gs_" + METALEN[m] + "_pijl";

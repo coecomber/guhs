@@ -67,12 +67,18 @@ public final class RitmeClient {
         if (m == null) {
             return;
         }
+        for (GsMenuRegel r : uit) {   // (the general picker already hit him: gevecht's own lines are there)
+            if (r.doel() != null && r.doel().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && "entity.guhs.gs_ritme_mika".equals(t.getKey())) {
+                return;
+            }
+        }
         int level = hud != null && hud.mika() == m.getId() ? RitmeNiveau.values()[hud.niveau()].level : m.niveau.level;
         MutableComponent naam = Component.translatable("entity.guhs.gs_ritme_mika").withColor(GEEL);
         naam.append(Component.translatable("gui.guhs.guhscape.level", level).withColor(ROOD));
         int id = m.getId();
         uit.add(0, new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.aanvallen"), naam,
-                () -> ClientPacketDistributor.sendToServer(new GsPayloads.Klik("ritme_aanval", id, m.blockPosition()))));
+                () -> ClientPacketDistributor.sendToServer(new GsPayloads.Klik("aanval", id, m.blockPosition()))));
         uit.add(new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.onderzoeken"), naam,
                 () -> ClientPacketDistributor.sendToServer(new GsPayloads.Klik("ritme_onderzoek", id, m.blockPosition()))));
     }

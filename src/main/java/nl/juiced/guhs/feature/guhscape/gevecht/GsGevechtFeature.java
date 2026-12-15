@@ -54,17 +54,13 @@ public final class GsGevechtFeature {
         GsGevechtItems.ITEMS.register(modBus);
         ENTITY_TYPES.register(modBus);
         ATTACHMENTS.register(modBus);
-        stub("register", modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(RAT.get(), GsRat.attributen().build());
             e.put(REUZENSPIN.get(), GsReuzenspin.attributen().build());
             e.put(WOLF.get(), GsWolf.attributen().build());
             e.put(DISTELKOBOLD.get(), GsDistelkobold.attributen().build());
         });
-        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
-            GsGevechtItems.naRegistratie();
-            stub("naRegistratie", null);
-        }));
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GsGevechtItems::naRegistratie));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> GsGevechtCommando.register(e));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
@@ -85,21 +81,5 @@ public final class GsGevechtFeature {
 
     public static void payloads(PayloadRegistrar r) {
         GsGevechtPayloads.register(r);
-    }
-
-    /** The test stubs of other agents' items ({@code GsGevechtStub}; the lead deletes that file when merging, this keeps working). */
-    private static void stub(String methode, IEventBus modBus) {
-        try {
-            Class<?> c = Class.forName("nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtStub");
-            if (modBus != null) {
-                c.getMethod(methode, IEventBus.class).invoke(null, modBus);
-            } else {
-                c.getMethod(methode).invoke(null);
-            }
-        } catch (ClassNotFoundException e) {
-            // (merged: the real items exist)
-        } catch (ReflectiveOperationException e) {
-            com.mojang.logging.LogUtils.getLogger().warn("Guhscape gevecht: stub {} failed", methode, e);
-        }
     }
 }

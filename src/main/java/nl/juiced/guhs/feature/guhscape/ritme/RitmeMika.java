@@ -130,6 +130,41 @@ public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
         return open && levend() && p.getUUID().equals(speler);
     }
 
+    /** The frame's (0, 0) of the slot this Mika stands in. */
+    private net.minecraft.core.BlockPos anker() {
+        int slot = RitmeArena.slotVan(blockPosition());
+        return slot < 0 ? blockPosition() : RitmeArena.anker(slot);
+    }
+
+    /** Melee only along a side of the body, not at a corner (RitmeKegel). */
+    @Override
+    public boolean gsMeleePlek(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
+        net.minecraft.core.BlockPos a = anker();
+        return RitmeKegel.melee(t.getX() - a.getX(), t.getZ() - a.getZ());
+    }
+
+    /** Bows and spells measure to the nearest tile of the 3x5 body. */
+    @Override
+    public int gsAfstand(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
+        net.minecraft.core.BlockPos a = anker();
+        int x = t.getX() - a.getX(), z = t.getZ() - a.getZ();
+        int dx = Math.max(Math.abs(x) - RitmeKegel.LIJF_X, 0);
+        int dz = Math.max(Math.max(RitmeKegel.LIJF_Z0 - z, z - RitmeKegel.LIJF_Z1), 0);
+        return Math.max(dx, dz);
+    }
+
+    /** Clicked during the countdown: walk there and hit as soon as it starts. */
+    @Override
+    public boolean gsEvenWachten(ServerPlayer p) {
+        return levend() && p.getUUID().equals(speler);
+    }
+
+    /** Practice: no XP. */
+    @Override
+    public boolean gsGeeftXp() {
+        return false;
+    }
+
     @Override
     public void gsGeraakt(ServerPlayer door, int schade) {
         if (schade > 0 && level() instanceof ServerLevel sl) {

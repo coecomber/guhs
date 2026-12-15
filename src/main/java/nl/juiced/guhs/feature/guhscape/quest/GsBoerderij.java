@@ -304,10 +304,36 @@ public final class GsBoerderij {
         }
     }
 
-    /** One ball of wool at the wheel (the action repeats while there are tufts). */
+    /** Flax (Landbouw's {@code gs_vlas}, by id) spins into a bowstring for Pijlmaken: Ambacht 10, 15 basis-XP. */
+    static final String VLAS = "guhs:gs_vlas";
+    static final int PEES_LEVEL = 10;
+    static final double PEES_XP = 15;
+
+    @javax.annotation.Nullable
+    static Item vlas() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse(VLAS)).orElse(null);
+    }
+
+    /** Is there something to spin (wool, or flax with Ambacht 10)? */
+    public static boolean kanSpinnen(ServerPlayer p) {
+        Item v = vlas();
+        return heeft(p, GsQuestItems.WOLPLUK.get())
+                || v != null && heeft(p, v) && nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.AMBACHT) >= PEES_LEVEL;
+    }
+
+    /** One ball of wool (or one bowstring from flax) at the wheel (the action repeats while there is something to spin). */
     public static boolean spinEen(ServerPlayer p) {
         if (!GsInventaris.verwijder(p, GsQuestItems.WOLPLUK.get(), 1)) {
-            return false;
+            Item v = vlas();
+            if (v == null || nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.AMBACHT) < PEES_LEVEL
+                    || !GsInventaris.verwijder(p, v, 1)) {
+                return false;
+            }
+            GsInventaris.voegToe(p, new ItemStack(GsQuestItems.BOOGPEES.get()));
+            GsSkills.geefXp(p, GsSkill.AMBACHT, PEES_XP);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.BLOCKS, 0.7f, 1.2f);
+            zeg(p, T("vlas.gesponnen", "Je spint het vlas tot een boogpees. Strak, sterk en een beetje kriebelig."));
+            return true;
         }
         GsInventaris.voegToe(p, new ItemStack(GsQuestItems.BOL_WOL.get()));
         GsSkills.geefXp(p, GsSkill.AMBACHT, SPIN_XP);

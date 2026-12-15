@@ -25,4 +25,26 @@ public interface GsVechter {
     /** It reached 0 Levenspunten (called once). */
     default void gsDood(ServerPlayer doder) {
     }
+
+    // ---- golf 3 afronding: big bodies and practice targets (the ritme-Mika); the defaults are the normal one-tile monster ----
+
+    /** Is tile {@code t} a melee spot ({@code tile} = its tile)? Default: straight next to it. */
+    default boolean gsMeleePlek(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
+        return nl.juiced.guhs.feature.guhscape.kern.GsPad.naast(t, tile);
+    }
+
+    /** Tiles from {@code t} to its body (0 = on/in it), for bows and spells. Default: to its tile. */
+    default int gsAfstand(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
+        return nl.juiced.guhs.feature.guhscape.kern.GsPad.afstand(t, tile);
+    }
+
+    /** Not attackable yet but soon (a countdown): "Aanvallen" walks there and waits instead of stopping. */
+    default boolean gsEvenWachten(ServerPlayer p) {
+        return false;
+    }
+
+    /** Do hits on it give combat XP? (a practice target: no) */
+    default boolean gsGeeftXp() {
+        return true;
+    }
 }

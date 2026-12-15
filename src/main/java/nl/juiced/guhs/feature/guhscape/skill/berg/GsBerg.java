@@ -61,7 +61,6 @@ public final class GsBerg {
     public static void register(IEventBus modBus) {
         GsBergBlokken.BLOCKS.register(modBus);
         GsBergItems.ITEMS.register(modBus);
-        GsBergGevechtStub.register(modBus);   // STUB golf3: de lead verwijdert dit bij het samenvoegen
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GsBerg::opzet));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> commando(e));
         nl.juiced.guhs.world.TikWacht.post("GsBerg", e -> tick(e.getServer()));

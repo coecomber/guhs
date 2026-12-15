@@ -76,7 +76,7 @@ public final class GsBergActies {
     /** The best pickaxe you carry (bag or worn) that your Mijnbouw level allows, or null. */
     @Nullable
     public static GsRots.Houweel besteHouweel(ServerPlayer p) {
-        int lv = GsSkills.level(p, GsSkill.MIJNBOUW);
+        int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.MIJNBOUW);
         GsRots.Houweel best = null;
         List<ItemStack> alles = new ArrayList<>(GsInventaris.vakken(p));
         alles.addAll(GsBerg.gedragen.apply(p));
@@ -152,7 +152,7 @@ public final class GsBergActies {
             }
             GsLoper l = GsTick.loper(p);
             l.kijkNaar(Vec3.atCenterOf(rots));
-            int lv = GsSkills.level(p, GsSkill.MIJNBOUW);
+            int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.MIJNBOUW);
             GsRots.Houweel h = besteHouweel(p);
             if (!begonnen) {
                 if (lv < soort.level) {
@@ -269,7 +269,7 @@ public final class GsBergActies {
                     if (metHeb == null) {
                         metHeb = m;
                     }
-                    if (GsSkills.level(p, GsSkill.SMEDEN) >= GsRecepten.TIER_LEVEL[t]) {
+                    if (nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.SMEDEN) >= GsRecepten.TIER_LEVEL[t]) {
                         eerste = m;
                     }
                 }
@@ -302,7 +302,7 @@ public final class GsBergActies {
         }
         ItemStack icoon = GsBergItems.stapel(r.uit(), 1);
         boolean bestaat = !icoon.isEmpty();
-        int lv = GsSkills.level(p, r.skill());
+        int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, r.skill());
         if (!bestaat || lv < r.level()) {
             kan = 0;
         }
@@ -334,7 +334,7 @@ public final class GsBergActies {
         if (GsBergItems.item(r.uit()).isEmpty()) {
             return Component.translatable(B + "bestaat_nog_niet");
         }
-        if (GsSkills.level(p, r.skill()) < r.level()) {
+        if (nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, r.skill()) < r.level()) {
             return Component.translatable(B + "te_laag", r.level(), Component.translatable("guhscape.skill." + r.skill().id()));
         }
         for (String g : r.gereedschap()) {
@@ -417,7 +417,7 @@ public final class GsBergActies {
             for (GsRecept.Stuk s : r.in()) {
                 GsInventaris.verwijder(p, GsBergItems.item(s.item()).orElseThrow(), s.n());
             }
-            int lv = GsSkills.level(p, r.skill());
+            int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, r.skill());
             if (p.getRandom().nextDouble() < GsRecepten.faalKans(r, lv, draagt(p, "gs_smeltring"))) {
                 GsBericht.stuur(p, r.station() == Station.BEITEL ? Component.translatable(B + "gruis", itemNaam(r.uit()))
                         : Component.translatable(B + "ijzer_mislukt"));
@@ -494,7 +494,7 @@ public final class GsBergActies {
                 return Stand.KLAAR;
             }
             GsTick.loper(p).kijkNaar(Vec3.atCenterOf(altaar));
-            int lv = GsSkills.level(p, GsSkill.RUNENMAKEN);
+            int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.RUNENMAKEN);
             if (lv < rune.level) {
                 GsBericht.stuur(p, Component.translatable(B + "te_laag", rune.level, Component.translatable("guhscape.skill.runenmaken")));
                 return Stand.KLAAR;

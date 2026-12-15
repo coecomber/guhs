@@ -85,7 +85,7 @@ public final class RitmeFeature {
             GsBericht.stuur(p, "gui.guhs.guhscape.ritme.niet_jouw");
             return;
         }
-        GsTick.vervang(p, new RitmeVecht(m));
+        nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, m);   // (golf 3 afronding: gevecht's real attack, bow and magic too)
     }
 
     // =====================================================================================================================

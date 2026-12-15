@@ -56,7 +56,7 @@ import nl.juiced.guhs.feature.guhscape.ritme.RitmeKegel.Kant;
  *   {@link RitmePatroon}. {@link RitmeNiveau#waarschuwing} ticks before, the cone's floor turns red (only for this player: fake
  *   block updates, the world itself never changes), with a hi-hat; one tick before, the slam animation winds up; on the beat it
  *   lands (drum + thump, dust): whoever stands in the cone then takes {@link RitmeNiveau#schade} (typeless, {@code ONWEERBAAR}),
- *   the floor flashes and is sand again a tick later. In between you hit him back (melee: {@link RitmeVecht}).
+ *   the floor flashes and is sand again a tick later. In between you hit him back (gevecht's "Aanvallen", melee spots from {@link RitmeKegel#melee}).
  *   Beaten within {@link #LIMIET} ticks: your time goes on the scoreboard ({@link RitmeData}, the board by the entrance, a chat
  *   line for a record). Too late: the fight ends.</li>
  *   <li>Fainting in the arena (a slam that would take your last Levenspunten) costs nothing: back to the start of the arena with
