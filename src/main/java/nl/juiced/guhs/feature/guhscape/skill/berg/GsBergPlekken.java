@@ -221,11 +221,11 @@ public final class GsBergPlekken {
                 zet(level, kaart(x, z), s);
             }
         }
-        // the rim: boulders on the west and south side (the north-east stays open: the way in)
+        // the rim: boulders on the south-west side (north and east stay open)
         for (int i = 0; i < 36; i++) {
             double hoek = Math.PI * 2 * i / 36;
-            if (hoek > Math.PI * 1.25 && hoek < Math.PI * 1.95) {
-                continue;   // (north-east: open)
+            if (hoek < Math.PI * 0.35 || hoek > Math.PI * 1.25) {
+                continue;   // (north and east open: the way in, and the potter's corner)
             }
             int x = kx + (int) Math.round(Math.cos(hoek) * 9.6), z = kz + (int) Math.round(Math.sin(hoek) * 8.6);
             int h = hash(x, z);

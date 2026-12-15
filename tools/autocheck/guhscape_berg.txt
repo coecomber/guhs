@@ -58,13 +58,14 @@ rclick 900 40 0
 wait 4
 
 section the oven: Smelten -> screen, Brons (Alles)
+gui keep
 /guhs guhscape berg doe oven
 wait 60
 mouse 319 215
 wait 4
 shot berg_04_oven gui
 click 319 215
-wait 100
+wait 260
 mouse 10 10
 shot berg_05_staven gui
 
@@ -75,30 +76,30 @@ mouse 319 269
 wait 4
 shot berg_06_aambeeld gui
 click 319 269
-wait 30
+wait 80
 mouse 10 10
 shot berg_07_pijlpunten gui
 
 section pottery: barrel, wheel, kiln
 /guhs guhscape berg doe waterton
-wait 40
+wait 120
 /guhs guhscape berg doe pottenbakkerswiel
 wait 40
 mouse 319 260
 wait 4
 shot berg_08_wiel gui
 click 319 260
-wait 60
+wait 160
 /guhs guhscape berg doe pottenoven
 wait 30
 click 319 260
-wait 60
+wait 160
 mouse 10 10
 shot berg_09_potten gui
 
 section runes at the Pluisaltaar
 /guhs guhscape berg doe altaar
-wait 50
+wait 200
 shot berg_10_runen gui
 wait 10
 
@@ -117,6 +118,11 @@ shot berg_12_pluisaltaar gui
 wait 40
 waitrender 300
 shot berg_13_smidse gui
+/guhs guhscape berg doe aambeeld
+wait 100
+shot berg_14_smidse_aambeeld gui
+gui close
+wait 5
 
 section out
 /guhs guhscape uit
