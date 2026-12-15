@@ -256,6 +256,7 @@ public final class GsInventaris {
                 GsBericht.stuur(p, "guhscape.bericht.begraaf");
                 GsSkills.geefXp(p, GsSkill.GEBED, 4.5);
             }
+            case SCHOONMAKEN -> nl.juiced.guhs.feature.guhscape.skill.dorp.Kruidenkunde.schoonmaken(p, vak);   // (golf 3, skills-dorp)
             case GEBRUIK -> {
                 // (the client selects the item; a use on something else comes as gebruikOp or, later, through kern's actions)
             }

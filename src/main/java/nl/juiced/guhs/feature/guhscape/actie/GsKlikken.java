@@ -33,6 +33,9 @@ public final class GsKlikken {
         if (p.blockPosition().distSqr(k.pos()) > BEREIK * BEREIK) {
             return;
         }
+        if (nl.juiced.guhs.feature.guhscape.skill.dorp.DorpBezig.weigert(p)) {
+            return;   // (golf 3, skills-dorp: busy on an obstacle / stunned: clicks are ignored, MECHANIEK 1.4)
+        }
         Entity e = k.entity() >= 0 ? level.getEntity(k.entity()) : null;
         if (e != null && e.distanceToSqr(p) > BEREIK * BEREIK) {
             e = null;
@@ -69,6 +72,9 @@ public final class GsKlikken {
             case "onderzoek" -> onderzoek(p, level, e, k.pos());
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
             default -> {
+                if (k.actie().startsWith("dorp:")) {
+                    nl.juiced.guhs.feature.guhscape.skill.dorp.DorpKlik.klik(p, k.actie(), e, k.pos());   // (golf 3, skills-dorp)
+                }
             }
         }
     }
