@@ -216,6 +216,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.muziek.GsMuziekFeature.register(modBus);   // 1.14 Guhscape: area music (guhscape/muziek/MUZIEK.md)
         nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.register(modBus);   // 1.14 Guhscape, slice poppetje (player = guh avatar + creator)
         nl.juiced.guhs.feature.guhscape.stad.GsStad.register(modBus);   // 1.14 Guhscape, slice stad: Knabbelstede (guhscape/rapporten/RAPPORT_stad.md)
+        nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.register(modBus);   // 1.14 Guhscape golf 3: het Guhschool-eiland (guhscape/rapporten/RAPPORT_g3_guhschool.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -353,6 +354,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.ui.GsUiFeature.payloads(registrar);   // 1.14 Guhscape POC, slice ui
         nl.juiced.guhs.feature.guhscape.muziek.GsMuziekFeature.payloads(registrar);   // 1.14 Guhscape: area music
         nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.payloads(registrar);   // 1.14 Guhscape, slice poppetje
+        nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.payloads(registrar);   // 1.14 Guhscape golf 3: Guhschool
     }
 
     public static void creative(Consumer<ItemStack> output) {

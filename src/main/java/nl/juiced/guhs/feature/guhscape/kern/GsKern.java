@@ -177,6 +177,9 @@ public final class GsKern {
             tile = GsPad.staanbaar(level, b) ? b : null;
         }
         boolean eerste = !d.ooitIngelogd;
+        if (tile == null && eerste) {
+            tile = nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.eersteStart(p, level);   // (golf 3 guhschool: a newcomer starts on the island)
+        }
         if (tile == null) {
             tile = nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level);   // (first time / no valid tile: Knabbelstede's courtyard)
         }
