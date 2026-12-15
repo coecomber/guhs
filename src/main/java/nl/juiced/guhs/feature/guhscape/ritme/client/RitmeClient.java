@@ -63,6 +63,12 @@ public final class RitmeClient {
 
     /** Adds "Aanvallen" (top) and "Onderzoeken" (bottom) when the cursor is on the ritme-Mika. */
     public static void regels(List<GsMenuRegel> uit, double gx, double gy) {
+        net.minecraft.core.BlockPos sifon = sifonOnder(gx, gy);
+        if (sifon != null) {
+            Component naam = Component.translatable("gui.guhs.guhscape.ritme.sifon").withColor(0xFF00FFFF);
+            uit.add(0, new GsMenuRegel(Component.translatable("gui.guhs.guhscape.ritme.actie.omdraaien"), naam,
+                    () -> ClientPacketDistributor.sendToServer(new GsPayloads.Klik("ritme_sifon", -1, sifon))));
+        }
         RitmeMika m = onder(gx, gy);
         if (m == null) {
             return;
@@ -77,7 +83,25 @@ public final class RitmeClient {
                 () -> ClientPacketDistributor.sendToServer(new GsPayloads.Klik("ritme_onderzoek", id, m.blockPosition()))));
     }
 
-    /** The ritme-Mika under the cursor: its whole body (3 wide, 5 long, as drawn), blocks in front are ignored (open arena). */
+    /** A standing (charged) siphon under the cursor in a ritme arena, or null. */
+    @Nullable
+    static net.minecraft.core.BlockPos sifonOnder(double gx, double gy) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            return null;
+        }
+        Vec3[] s = GsCamera.straal(gx, gy);
+        net.minecraft.world.phys.BlockHitResult b = mc.level.clip(new net.minecraft.world.level.ClipContext(s[0], s[0].add(s[1].scale(90)),
+                net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+        if (b.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            return null;
+        }
+        net.minecraft.world.level.block.state.BlockState st = mc.level.getBlockState(b.getBlockPos());
+        return st.is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR) && st.getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE) > 0
+                && nl.juiced.guhs.feature.guhscape.ritme.RitmeArena.slotVan(b.getBlockPos()) >= 0 ? b.getBlockPos() : null;
+    }
+
+    /** The ritme-Mika under the cursor: its whole 5x5 body, blocks in front are ignored (open arena). */
     @Nullable
     static RitmeMika onder(double gx, double gy) {
         Minecraft mc = Minecraft.getInstance();
@@ -90,7 +114,7 @@ public final class RitmeClient {
         AABB zoek = new AABB(van, naar).inflate(3);
         for (RitmeMika m : level.getEntitiesOfClass(RitmeMika.class, zoek, x -> !x.isRemoved() && !x.isDeadOrDying())) {
             Vec3 p = m.position();
-            AABB lijf = new AABB(p.x - 1.5, p.y, p.z - 2.5, p.x + 1.5, p.y + 2.7, p.z + 2.5);
+            AABB lijf = new AABB(p.x - 2.5, p.y, p.z - 2.5, p.x + 2.5, p.y + 5.3, p.z + 2.5);
             Optional<Vec3> raak = lijf.clip(van, naar);
             if (raak.isPresent()) {
                 return m;
@@ -113,14 +137,15 @@ public final class RitmeClient {
         int w = mc.getWindow().getGuiScaledWidth(), gh = mc.getWindow().getGuiScaledHeight();
         RitmeNiveau n = RitmeNiveau.values()[Math.max(0, Math.min(RitmeNiveau.values().length - 1, h.niveau()))];
         // top middle: name, level, time
-        Component kop = Component.translatable("gui.guhs.guhscape.ritme.hud.kop", Component.translatable("gui.guhs.guhscape.ritme.niveau." + n.id()));
+        Component kop = Component.translatable(h.woest() ? "gui.guhs.guhscape.ritme.hud.kop_woest" : "gui.guhs.guhscape.ritme.hud.kop",
+                Component.translatable("gui.guhs.guhscape.ritme.niveau." + n.id()));
         Component tijd = Component.translatable("gui.guhs.guhscape.ritme.hud.tijd", nl.juiced.guhs.feature.guhscape.ritme.RitmeArena.tijd(h.verstreken()),
                 nl.juiced.guhs.feature.guhscape.ritme.RitmeArena.tijd(h.limiet()));
         int bw = Math.max(font.width(kop), font.width(tijd)) + 12, x0 = w / 2 - bw / 2, y0 = 4;
         g.fill(x0 - 1, y0 - 1, x0 + bw + 1, y0 + 25, RAND);
         g.fill(x0, y0, x0 + bw, y0 + 24, HOUT);
         g.fill(x0, y0 + 12, x0 + bw, y0 + 13, ROZE);
-        g.text(font, kop, w / 2 - font.width(kop) / 2, y0 + 2, GEEL, true);
+        g.text(font, kop, w / 2 - font.width(kop) / 2, y0 + 2, h.woest() ? ROOD : GEEL, true);
         int tijdKleur = h.limiet() - h.verstreken() <= 30 && h.fase() == RitmePayloads.VECHT ? ROOD : WIT;
         g.text(font, tijd, w / 2 - font.width(tijd) / 2, y0 + 15, tijdKleur, true);
         if (h.fase() == RitmePayloads.AFTELLEN && h.aftel() > 0) {
@@ -134,6 +159,14 @@ public final class RitmeClient {
         if (h.fase() == RitmePayloads.VECHT && GsInstellingen.aan("hulp.baasteller", true)) {
             teller(g, font, h, w);
         }
+        if (h.fase() == RitmePayloads.SIFON) {
+            // the siphon phase: how many are turned, ticks left (always shown: it is the task, not a helper)
+            Component t = Component.translatable("gui.guhs.guhscape.ritme.hud.sifons", h.sifonsOm(), h.sifons(), h.totSlag());
+            int tw = font.width(t) + 10, tx = w / 2 - tw / 2, ty = y0 + 30;
+            g.fill(tx - 1, ty - 1, tx + tw + 1, ty + 13, 0xFF7A3AA0);
+            g.fill(tx, ty, tx + tw, ty + 12, HOUT);
+            g.text(font, t, tx + 5, ty + 2, 0xFFE0B0FF, true);
+        }
     }
 
     /** The baasvaardigheid-teller: ticks to the next slam above the Mika (or under the top box when he is off screen). */
@@ -142,9 +175,10 @@ public final class RitmeClient {
         Entity m = h.mika() >= 0 && mc.level != null ? mc.level.getEntity(h.mika()) : null;
         double[] s = null;
         if (m != null) {
-            s = GsCamera.opScherm(m.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)).add(0, 3.1, 0));
+            s = GsCamera.opScherm(m.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)).add(0, 3.5, 0));
         }
-        int cx = s != null ? (int) Math.round(s[0]) : w / 2, cy = s != null ? (int) Math.round(s[1]) : 58;
+        // beside him (right of his head on screen, never over him or the top box); under the top box when he is off screen
+        int cx = s != null ? (int) Math.round(s[0]) + 62 : w / 2, cy = s != null ? (int) Math.round(s[1]) + 12 : 58;
         boolean rood = h.kant() >= 0;
         String getal = Integer.toString(h.totSlag());
         int cellen = Math.max(1, h.interval()), cel = cellen > 6 ? 4 : 6;

@@ -31,7 +31,13 @@ import nl.juiced.guhs.gametest.GuhTest;
  *   medium walking = no hit; hard running = no hit, hard walking from there = hit (hard asks you to run).</li>
  *   <li>{@link #flauwVallenIsOefenen}: hard, two slams = fainted: back at the start, full Levenspunten, the Mika healed, counting
  *   down again, nothing else lost.</li>
- *   <li>{@link #winnenGeeftScore}: the Mika at 0: won, the time on the scoreboard (a record), the phase KLAAR.</li>
+ *   <li>{@link #winnenGeeftScore}: a killing blow before the enrage starts it instead; after it, the Mika at 0: won, the time on the
+ *   scoreboard (a record), the phase KLAAR.</li>
+ *   <li>{@link #animatieOpDeTel}: the model's slam (hit at 2.4 s, speed 7 / beat) lands on the beat for every level.</li>
+ *   <li>{@link #sifonsGelukt} / {@link #sifonsMislukt}: the siphon phase (80/60/40/20 %), turned in time or the shockwave.</li>
+ *   <li>{@link #woedeBliksemEnVloer}: the enrage at 5 % (+20 % once), lightning on your tile, the floor crumbling only far from the
+ *   cones (so "always dodgeable" stays true).</li>
+ *   <li>{@link #verwegBliksem}: far away you get a lightning shadow on every slam; one step dodges it.</li>
  * </ul>
  */
 public class RitmeGameTests {
@@ -67,9 +73,11 @@ public class RitmeGameTests {
         for (int[] t : vloerTegels()) {
             int x = t[0], z = t[1] - RitmeArena.ANKER_Z;
             int aantal = 0;
-            for (Kant k : Kant.values()) {
+            for (Kant k : Kant.ENKEL) {
                 aantal += RitmeKegel.in(k, x, z) ? 1 : 0;
             }
+            h.assertTrue(RitmeKegel.in(Kant.BEIDE, x, z) == (RitmeKegel.in(Kant.LINKS, x, z) || RitmeKegel.in(Kant.RECHTS, x, z)),
+                    "beide = links + rechts at " + x + "," + z);
             h.assertTrue(aantal <= 1, "tile " + x + "," + z + " is in " + aantal + " cones");
             if (aantal == 1) {
                 inBereik++;
@@ -84,6 +92,9 @@ public class RitmeGameTests {
         h.assertTrue(RitmeKegel.welke(0, RitmeArena.START_Z - RitmeArena.ANKER_Z) == null, "start out of reach");
         h.assertTrue(RitmeKegel.welke(RitmeArena.BORD[0], RitmeArena.BORD[1] - RitmeArena.ANKER_Z) == null, "board out of reach");
         h.assertTrue(inBereik > 50, "the cones cover the front: " + inBereik);
+        for (int x = -1; x <= 1; x++) {
+            h.assertTrue(!RitmeKegel.in(Kant.BEIDE, x, RitmeKegel.LIJF_Z1 + 1), "beide: the middle three columns in front are safe");
+        }
         h.succeed();
     }
 
@@ -150,11 +161,10 @@ public class RitmeGameTests {
             h.assertTrue(s.fase == RitmeArena.Fase.AFTELLEN, "still counting down after " + RitmeArena.AFTEL + " ticks");
             ticks(level, s, p, t0 + RitmeArena.AFTEL, t0 + RitmeArena.AFTEL);
             h.assertTrue(s.fase == RitmeArena.Fase.VECHT && s.volgende == s.begin + 6, "the fight starts, first slam 6 ticks later");
-            h.assertTrue(s.kant == Kant.MIDDEN, "the song starts in the middle (bar MLMR)");
+            h.assertTrue(s.kant == Kant.RECHTS, "the song starts on the right (bar RLBM)");
             // stand in the coming cone, still
             int[] tegel = RitmeKegel.tegels(s.kant).get(0);
-            BlockPos daar = RitmeArena.wereld(0, 0, 2);
-            RitmeArena.zetSpeler(p, daar);
+            RitmeArena.zetSpeler(p, vloerTegel(s.kant));
             long slag = s.volgende;
             ticks(level, s, p, s.begin + 1, slag - 3);
             h.assertTrue(s.getoond.isEmpty(), "not red yet 3 ticks before the slam");
@@ -173,7 +183,7 @@ public class RitmeGameTests {
             for (int i = 0; i < 8; i++) {
                 lied.append(pt.volgende().name().charAt(0));
             }
-            h.assertTrue(lied.toString().equals("MLMRMRML"), "the song starts with its two fixed bars: " + lied);
+            h.assertTrue(lied.toString().equals("RLBMLRMB"), "the song starts with its two fixed bars: " + lied);
             h.assertTrue(tegel.length == 2, "cone tiles");
         } finally {
             RitmeArena.proefEinde(p, s);
@@ -254,6 +264,150 @@ public class RitmeGameTests {
         h.succeed();
     }
 
+    /** Each level: the model's slam (hit 2.4 s in, at speed 7 / beat) started voorsprong server ticks early lands on the beat. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void animatieOpDeTel(GameTestHelper h) {
+        for (RitmeNiveau n : RitmeNiveau.values()) {
+            double snel = RitmeMika.snelheid(n.interval);
+            double raakNa = RitmeMika.SLAG_RAAK / snel;   // (seconds after the start)
+            double start = RitmeMika.voorsprong(n.interval) / 20.0;
+            h.assertTrue(Math.abs(start - raakNa) <= 0.025 + 1e-9, n + ": the hit lands " + (start - raakNa) + " s off the beat");
+            h.assertTrue(Math.abs(RitmeMika.SLAG_LENGTE / snel - n.interval * 0.6) < 1e-9, n + ": one slam fills exactly one beat");
+            h.assertTrue(raakNa >= n.waarschuwing * 0.6, n + ": the red warning falls inside the wind-up");
+        }
+        h.succeed();
+    }
+
+    /** Drives a fresh fight through its count-down; returns the first fight tick. */
+    private static long totVecht(ServerLevel level, RitmeArena.Sessie s, ServerPlayer p) {
+        long t = s.faseTick;
+        ticks(level, s, p, t, t + RitmeArena.AFTEL);
+        return t + RitmeArena.AFTEL;
+    }
+
+    /** Siphons: at 80 % the slams stop and 3 siphons rise (medium); all turned in time = he takes 5 %; then the song goes on. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void sifonsGelukt(GameTestHelper h) {
+        opzet(h);
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = GuhMockPlayer.of(h);
+        RitmeArena.Sessie s = RitmeArena.proefSessie(level, p, RitmeNiveau.MEDIUM, ZAAD);
+        try {
+            long t = totVecht(level, s, p);
+            int max = RitmeNiveau.MEDIUM.hp;
+            s.mika.hp = (int) (max * 0.8);
+            ticks(level, s, p, t + 1, t + 1);
+            h.assertTrue(s.fase == RitmeArena.Fase.SIFON && s.sifons.size() == RitmeFasen.sifonAantal(RitmeNiveau.MEDIUM), "siphons: " + s.sifons.size());
+            h.assertTrue(!s.mika.gsAanvalbaar(p), "he can't be hit while the siphons stand");
+            for (BlockPos b : s.sifons) {
+                h.assertTrue(level.getBlockState(b).is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR), "a siphon stands at " + b.toShortString());
+            }
+            int hp = s.mika.hp;
+            for (BlockPos b : List.copyOf(s.sifons)) {
+                h.assertTrue(RitmeFasen.draaiOm(level, s, p, b), "turned");
+            }
+            ticks(level, s, p, t + 2, t + 2);
+            int verwacht = Math.max(1, (int) Math.round(max * RitmeFasen.SIFON_SCHADE));
+            h.assertTrue(s.mika.hp == hp - verwacht, "the siphons drain him: " + s.mika.hp + " was " + hp);
+            ticks(level, s, p, t + 3, t + 2 + RitmeFasen.TREFFER_TICKS);
+            h.assertTrue(s.fase == RitmeArena.Fase.VECHT && s.mika.gsAanvalbaar(p) && s.sifons.isEmpty(), "the song goes on, the siphons are gone");
+            h.assertTrue(s.drempel == 1, "the 80 % threshold is used up");
+        } finally {
+            RitmeArena.proefEinde(p, s);
+        }
+        h.succeed();
+    }
+
+    /** Siphons missed (easy): the shockwave hits you, wherever you stand, 3 ticks into the clap; then the song goes on. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void sifonsMislukt(GameTestHelper h) {
+        opzet(h);
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = GuhMockPlayer.of(h);
+        RitmeArena.Sessie s = RitmeArena.proefSessie(level, p, RitmeNiveau.MAKKELIJK, ZAAD);
+        try {
+            long t = totVecht(level, s, p);
+            s.mika.hp = (int) (RitmeNiveau.MAKKELIJK.hp * 0.6);   // (two thresholds at once: one siphon phase)
+            ticks(level, s, p, t + 1, t + 1);
+            h.assertTrue(s.fase == RitmeArena.Fase.SIFON && s.drempel == 2, "one siphon phase for 80 and 60 %");
+            int hp = GsGevecht.hp(p);
+            long einde = t + 1 + RitmeFasen.sifonTijd(RitmeNiveau.MAKKELIJK);
+            ticks(level, s, p, t + 2, einde + RitmeFasen.SCHOKGOLF_RAAK - 1);
+            h.assertTrue(s.schokgolfGeraakt == 0 && GsGevecht.hp(p) == hp, "no shockwave before the clap lands");
+            ticks(level, s, p, einde + RitmeFasen.SCHOKGOLF_RAAK, einde + RitmeFasen.SCHOKGOLF_RAAK);
+            h.assertTrue(s.schokgolfGeraakt == 1 && GsGevecht.hp(p) == hp - RitmeNiveau.MAKKELIJK.schade(GsGevecht.maxHp(p)), "the shockwave hits");
+            ticks(level, s, p, einde + RitmeFasen.SCHOKGOLF_RAAK + 1, einde + RitmeFasen.SCHOKGOLF_TICKS);
+            h.assertTrue(s.fase == RitmeArena.Fase.VECHT && s.sifons.isEmpty(), "the song goes on");
+        } finally {
+            RitmeArena.proefEinde(p, s);
+        }
+        h.succeed();
+    }
+
+    /** Enrage at 5 %: +20 %, 4 ticks of shaking, then lightning on your tile (shadow 2 ticks) and the floor crumbling far from the cones. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void woedeBliksemEnVloer(GameTestHelper h) {
+        opzet(h);
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = GuhMockPlayer.of(h);
+        RitmeArena.Sessie s = RitmeArena.proefSessie(level, p, RitmeNiveau.MEDIUM, ZAAD);
+        try {
+            long t = totVecht(level, s, p);
+            int max = RitmeNiveau.MEDIUM.hp;
+            s.drempel = RitmeFasen.DREMPELS.length;   // (the siphons are done)
+            s.mika.hp = 2;
+            ticks(level, s, p, t + 1, t + 1);
+            h.assertTrue(s.fase == RitmeArena.Fase.WOEDE && s.woest, "enraged");
+            h.assertTrue(s.mika.hp == 2 + (int) Math.round(max * RitmeFasen.WOEDE_HEAL), "healed once by 20 %: " + s.mika.hp);
+            long eind = t + 1 + RitmeFasen.WOEDE_TICKS;
+            ticks(level, s, p, t + 2, eind);
+            h.assertTrue(s.fase == RitmeArena.Fase.VECHT, "the song goes on, enraged");
+            // standing still (on the start, out of the cones' reach): the first lightning finds you
+            BlockPos start = RitmeArena.start(0);
+            h.assertTrue(GsTick.loper(p).tile.getX() == start.getX() && GsTick.loper(p).tile.getZ() == start.getZ(), "on the start");
+            // (first lightning: it starts BLIKSEM_VOORAF ticks after the enrage, strikes BLIKSEM_VOORAF ticks later)
+            ticks(level, s, p, eind + 1, eind + 2 * RitmeFasen.BLIKSEM_VOORAF - 1);
+            h.assertTrue(s.bliksemGeraakt == 0 && !s.inslagen.isEmpty(), "a shadow grows first");
+            ticks(level, s, p, eind + 2 * RitmeFasen.BLIKSEM_VOORAF, eind + 2 * RitmeFasen.BLIKSEM_VOORAF);
+            h.assertTrue(s.bliksemGeraakt >= 1, "the lightning struck the tile you stood still on");
+            ticks(level, s, p, eind + 2 * RitmeFasen.BLIKSEM_VOORAF + 1, eind + 8);
+            h.assertTrue(!s.ingestort.isEmpty(), "the floor crumbles");
+            for (BlockPos b : s.ingestort) {
+                h.assertTrue(RitmeFasen.magInstorten(0, b), "only far from the cones: " + b.toShortString());
+                h.assertTrue(!GsPad.staanbaar(level, b), "a hole you can't stand in: " + b.toShortString());
+            }
+        } finally {
+            RitmeArena.proefEinde(p, s);
+        }
+        h.succeed();
+    }
+
+    /** Far away (out of every cone's reach): a lightning shadow grows on your own tile on every slam; one step dodges it. */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void verwegBliksem(GameTestHelper h) {
+        for (boolean stap : new boolean[] {false, true}) {
+            opzet(h);
+            ServerLevel level = h.getLevel();
+            ServerPlayer p = GuhMockPlayer.of(h);
+            RitmeArena.Sessie s = RitmeArena.proefSessie(level, p, RitmeNiveau.MOEILIJK, ZAAD);
+            try {
+                long t = totVecht(level, s, p);
+                long slag = s.volgende;
+                ticks(level, s, p, t + 1, slag);
+                h.assertTrue(s.inslagen.size() == 1, "a shadow on the far player's tile");
+                if (stap) {
+                    BlockPos hier = GsTick.loper(p).tile;
+                    GsTick.vervang(p, new GsActies.Loop(hier.offset(1, 0, 0)));
+                }
+                ticks(level, s, p, slag + 1, slag + RitmeNiveau.MOEILIJK.waarschuwing);
+                h.assertTrue(s.bliksemGeraakt == (stap ? 0 : 1), stap ? "one step dodges it (walking, even on hard)" : "standing still: struck");
+            } finally {
+                RitmeArena.proefEinde(p, s);
+            }
+        }
+        h.succeed();
+    }
+
     @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
     public static void flauwVallenIsOefenen(GameTestHelper h) {
         opzet(h);
@@ -297,6 +451,14 @@ public class RitmeGameTests {
             h.assertTrue(s.mika != null && s.mika.gsAanvalbaar(p), "the Mika can be hit during the fight");
             RitmeData d = RitmeData.van(level);
             int voor = d.beste[RitmeNiveau.MAKKELIJK.ordinal()];
+            // a killing blow before the enrage starts the enrage instead
+            s.drempel = RitmeFasen.DREMPELS.length;   // (the siphon phases are not what this test is about)
+            s.mika.gsZetHp(0);
+            s.mika.gsDood(p);
+            h.assertTrue(!s.gewonnen && s.fase == RitmeArena.Fase.WOEDE && s.woest && s.mika.levend(), "no dying before the enrage");
+            long t2 = GsTick.nu() + 100;
+            ticks(level, s, p, t2, t2 + RitmeFasen.WOEDE_TICKS);
+            h.assertTrue(s.fase == RitmeArena.Fase.VECHT, "the enrage is over");
             s.mika.gsZetHp(0);
             s.mika.gsDood(p);
             h.assertTrue(s.gewonnen && s.fase == RitmeArena.Fase.KLAAR, "won");

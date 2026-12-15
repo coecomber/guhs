@@ -66068,5 +66068,13 @@
   "gui.guhs.guhscape.ritme.bord.regel": "%s: %s (%s)",
   "gui.guhs.guhscape.ritme.bord.leeg": "%s: nog niemand",
   "gui.guhs.guhscape.ritme.hud.kop": "Ritme-Mika (%s)",
-  "gui.guhs.guhscape.ritme.hud.tijd": "Tijd %s / %s"
+  "gui.guhs.guhscape.ritme.hud.tijd": "Tijd %s / %s",
+  "gui.guhs.guhscape.ritme.hud.kop_woest": "Ritme-Mika (%s) - WOEDEND",
+  "gui.guhs.guhscape.ritme.hud.sifons": "Sifons omgedraaid: %s / %s  (nog %s ticks)",
+  "gui.guhs.guhscape.ritme.sifon": "Sifon",
+  "gui.guhs.guhscape.ritme.actie.omdraaien": "Omdraaien",
+  "gui.guhs.guhscape.ritme.sifon.begin": "De Ritme-Mika houdt de maat in en zuigt energie uit de vloer! Draai de %s sifons om, je hebt %s.",
+  "gui.guhs.guhscape.ritme.sifon.gelukt": "De sifons slaan terug! De Ritme-Mika hapert even. Tik... tak... au.",
+  "gui.guhs.guhscape.ritme.sifon.mislukt": "Te laat! De Ritme-Mika klapt in zijn pootjes en de schokgolf rolt over het zand.",
+  "gui.guhs.guhscape.ritme.woede": "De Ritme-Mika raakt helemaal uit de maat! Rode bliksem, en de vloer brokkelt af. Vahoeg!"
 }

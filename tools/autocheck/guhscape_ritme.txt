@@ -26,18 +26,30 @@ rscroll 213 120 -5
 wait 30
 shot ritme_02_arena_overzicht gui
 
-section the three cones, beat paused
+section the four cones, beat paused (each with the model's slam: shot at the paw's highest point and just after the hit)
 /guhs guhscape ritme info
 /guhs guhscape ritme pauze
-/guhs guhscape ritme toon links
-wait 6
-shot ritme_03_kegel_links gui
-/guhs guhscape ritme toon midden
-wait 6
-shot ritme_04_kegel_midden gui
 /guhs guhscape ritme toon rechts
-wait 6
-shot ritme_05_kegel_rechts gui
+wait 30
+shot ritme_03_kegel_rechts gui
+wait 12
+shot ritme_03_kegel_rechts_raak gui
+/guhs guhscape ritme toon links
+wait 30
+shot ritme_04_kegel_links gui
+wait 12
+shot ritme_04_kegel_links_raak gui
+/guhs guhscape ritme toon midden
+wait 30
+shot ritme_05_kegel_midden gui
+wait 12
+shot ritme_05_kegel_midden_raak gui
+/guhs guhscape ritme toon beide
+wait 30
+shot ritme_05_kegel_beide gui
+wait 12
+shot ritme_05_kegel_beide_raak gui
+wait 40
 /guhs guhscape ritme pauze
 
 section the beat running (medium: a slam every 6 game ticks = 72 client ticks; a shot every 6 client ticks)
@@ -76,6 +88,32 @@ shot ritme_07_menu gui
 mouse 400 20
 wait 4
 
+section phases: siphons at 80 % (zoomed out), turned in time
+/guhs guhscape ritme fase sifon
+wait 24
+/guhs guhscape ritme info
+shot ritme_12_sifons gui
+wait 30
+shot ritme_12_sifons_b gui
+/guhs guhscape ritme draai
+wait 14
+shot ritme_13_sifon_treffer gui
+wait 40
+
+section phases: the enrage at 5 %: lightning shadows on your tile, the floor crumbling at the edge
+/guhs guhscape ritme fase woede
+wait 20
+shot ritme_14_woede gui
+wait 40
+shot ritme_15_bliksem_a gui
+wait 14
+shot ritme_15_bliksem_b gui
+wait 60
+/guhs guhscape ritme info
+shot ritme_16_vloer gui
+wait 80
+shot ritme_16_vloer_b gui
+
 section attack: walk to a melee spot, hit him between the slams (strong: level 99 Aanvallen + Kracht)
 /guhs guhscape xp aanvallen 1000000
 /guhs guhscape xp kracht 1000000
@@ -96,8 +134,8 @@ shot ritme_09_dichtbij_b gui
 wait 24
 shot ritme_09_dichtbij_c gui
 
-section the Mika falls: time + record on the board, back where we came from
-wait 140
+section the Mika falls (after his enrage): time + record, back where we came from
+wait 200
 shot ritme_09_gewonnen gui
 /guhs guhscape ritme info
 wait 100
