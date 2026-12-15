@@ -129,6 +129,9 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
     public UUID doelwit;
     /** Test / screenshot helper: no attacks while paused. */
     public boolean pauze;
+    /** Test / screenshot helper: the next attack is this one (then the song goes on). */
+    @Nullable
+    public Soort dwing;
     /** Called once, when the death animation is over: (the king, who gets the drop). */
     @Nullable
     public BiConsumer<Rattenkoning, UUID> naDood;
@@ -553,6 +556,12 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
             }
             return;
         }
+        if (dwing != null) {
+            Soort d = dwing;
+            dwing = null;
+            begin(level, d, doel, nu);
+            return;
+        }
         Soort s = lied.volgende();
         if (s.melee() && !naast(pt)) {
             if (doen == Doen.VECHT) {
@@ -710,7 +719,11 @@ public class Rattenkoning extends PathfinderMob implements GeoEntity, GsVechter 
         boolean geveld = false;
         for (Iterator<Steen> it = stenen.iterator(); it.hasNext();) {
             Steen s = it.next();
-            if (s.valt() > nu) {
+            if (s.valt() > nu) {   // (still coming: grit trickles down from the vault, visible above a guh standing there)
+                BlockPos t = s.tile();
+                level.sendParticles(new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.GRAVEL.defaultBlockState()), t.getX() + 0.5, t.getY() + 3.2,
+                        t.getZ() + 0.5, 6, 0.25, 0.1, 0.25, 0);
+                level.sendParticles(ParticleTypes.SMOKE, t.getX() + 0.5, t.getY() + 0.1, t.getZ() + 0.5, 3, 0.3, 0.02, 0.3, 0);
                 continue;
             }
             it.remove();

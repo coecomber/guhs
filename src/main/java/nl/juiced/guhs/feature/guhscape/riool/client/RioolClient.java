@@ -249,7 +249,7 @@ public final class RioolClient {
         Component label = Component.translatable("gui.guhs.guhscape.riool.teller." + SOORT[Math.min(SOORT.length - 1, t.soort())]);
         String getal = Integer.toString(t.ticks());
         int bw = Math.max(font.width(label), 10) + font.width(getal) + 14;
-        int bx = (int) Math.round(s[0]) - bw / 2, by = (int) Math.round(s[1]) - 8;
+        int bx = (int) Math.round(s[0]) - bw / 2, by = Math.max(y + 28, (int) Math.round(s[1]) - 8);   // (never over the boss bar)
         g.fill(bx, by, bx + bw, by + 13, 0xC0000000);
         g.fill(bx, by, bx + bw, by + 1, kleur);
         g.fill(bx, by + 12, bx + bw, by + 13, kleur);

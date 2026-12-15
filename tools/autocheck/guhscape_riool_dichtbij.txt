@@ -1,0 +1,92 @@
+# 1.14 Guhscape golf 3, agent rattenkoning: close-ups of the fight (zoomed in): the sleeping king, each wind-up forced with
+# "riool doe <soort>" (bite, tail, magic, ranged, stones: the shadows), the cheese, the swarm, his fall and the loot.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_riool_dichtbij.txt -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section in, melee set, to the gate
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 70
+/guhs guhscape gevecht stats gebed 70
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+/guhs guhscape riool kamer
+wait 30
+waitrender 300
+mouse 400 20
+rscroll 213 120 3
+wait 20
+shot riool_d01_poort gui
+
+section close to the king: attack, then each wind-up
+/guhs guhscape riool aanval
+wait 20
+rscroll 213 120 3
+wait 20
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape riool doe bijt
+wait 36
+shot riool_d02_bijt_a gui
+wait 4
+shot riool_d02_bijt_b gui
+/guhs guhscape riool doe staart
+wait 36
+shot riool_d03_staart_a gui
+wait 4
+shot riool_d03_staart_b gui
+/guhs guhscape riool doe magie
+wait 40
+shot riool_d04_magie_a gui
+wait 8
+shot riool_d04_magie_b gui
+wait 8
+shot riool_d04_magie_c gui
+/guhs guhscape riool doe boog
+wait 40
+shot riool_d05_boog_a gui
+wait 8
+shot riool_d05_boog_b gui
+wait 8
+shot riool_d05_boog_c gui
+/guhs guhscape riool doe stenen
+wait 40
+shot riool_d06_stenen_a gui
+wait 14
+shot riool_d06_stenen_b gui
+wait 10
+/guhs guhscape riool info
+shot riool_d06_stenen_c gui
+wait 14
+shot riool_d06_stenen_d gui
+wait 14
+shot riool_d06_stenen_e gui
+
+section the cheese close by
+/guhs guhscape riool hp 79
+wait 14
+shot riool_d07_kaas_a gui
+wait 14
+shot riool_d07_kaas_b gui
+wait 30
+shot riool_d07_eten gui
+
+section swarm and his fall
+/guhs guhscape riool hp 29
+wait 80
+shot riool_d08_zwerm gui
+wait 30
+shot riool_d08_zwerm_b gui
+/guhs guhscape riool hp 1
+/guhs guhscape riool aanval
+wait 30
+shot riool_d09_dood gui
+wait 40
+/guhs guhscape riool info
+shot riool_d09_loot gui

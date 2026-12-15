@@ -74,10 +74,14 @@ public final class RioolCommando {
         r.then(Commands.literal("info").executes(c -> {
             Rattenkoning k = Riool.ECHT.koning;
             if (k == null) {
-                return zeg(c.getSource(), "Geen Rattenkoning.");
+                ServerLevel level = GsKern.level(c.getSource().getServer());
+                int n = level == null ? 0 : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                        new net.minecraft.world.phys.AABB(Riool.ECHT.kamer.midden()).inflate(9, 3, 9)).size();
+                return zeg(c.getSource(), "Geen Rattenkoning; spullen in de kamer: " + n);
             }
             return zeg(c.getSource(), "Rattenkoning: " + k.hp + "/" + k.max + ", fase " + k.fase + ", " + k.doen + ", tick " + GsTick.nu() + ", volgende "
-                    + k.volgende + " " + k.lied.volgende() + ", zwerm " + k.zwerm.size() + ", op " + k.tile.toShortString());
+                    + k.volgende + " " + k.lied.volgende() + ", zwerm " + k.zwerm.size() + ", stenen " + k.stenen.size() + ", op " + k.tile.toShortString()
+                    + ", spullen in de kamer " + k.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, k.getBoundingBox().inflate(8)).size());
         }));
         r.then(Commands.literal("aanval").executes(c -> {   // (AutoCheck: next to the king and "Aanvallen")
             ServerPlayer p = c.getSource().getPlayerOrException();
@@ -88,6 +92,16 @@ public final class RioolCommando {
             nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, k);
             return 1;
         }));
+        for (KoningLied.Soort s : KoningLied.Soort.values()) {   // (the next attack is this one)
+            r.then(Commands.literal("doe").then(Commands.literal(s.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> {
+                Rattenkoning k = Riool.ECHT.koning;
+                if (k == null) {
+                    return 0;
+                }
+                k.dwing = s;
+                return zeg(c.getSource(), "Rattenkoning: straks " + s);
+            })));
+        }
         r.then(Commands.literal("kroontje").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             return GsInventaris.voegToe(p, new ItemStack(RioolFeature.KROONTJE.get())) ? 1 : 0;
