@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
@@ -90,7 +91,8 @@ public final class GsSpelerAanval {
             int bereik = bereik(p, sp);
             boolean afstand = bereik > 1 || sp != null;
             ServerLevel level = (ServerLevel) p.level();
-            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, t, daar, bereik, afstand), daar, daar);
+            int grootte = v.gsGrootte();   // (big monsters: reach the square around the middle tile)
+            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, t, daar, bereik, afstand, grootte), daar, daar);
             if (u == GsBeweging.Uitkomst.VAST) {
                 GsBericht.stuur(p, "gui.guhs.guhscape.kan_er_niet_bij");
                 return Stand.KLAAR;
@@ -147,6 +149,21 @@ public final class GsSpelerAanval {
         }
         int extra = GsUitrusting.stijl(p).soort() == GsWapenSoort.StijlSoort.LANGEAFSTAND ? 2 : 0;
         return Math.min(10, w.bereik + extra);
+    }
+
+    /** {@link #inBereik} for a monster of {@code grootte} x {@code grootte} tiles around {@code daar}: melee from a tile straight next to
+     *  the square (not a corner), ranged from within the range of the nearest tile of the square (not under it). */
+    public static boolean inBereik(ServerLevel level, BlockPos t, BlockPos daar, int bereik, boolean afstand, int grootte) {
+        if (grootte <= 1) {
+            return inBereik(level, t, daar, bereik, afstand);
+        }
+        int half = grootte / 2, dx = t.getX() - daar.getX(), dz = t.getZ() - daar.getZ();
+        int ax = Math.abs(dx), az = Math.abs(dz);
+        if (!afstand) {
+            return Math.abs(t.getY() - daar.getY()) <= 1 && (ax <= half && az == half + 1 || az <= half && ax == half + 1);
+        }
+        BlockPos dichtst = daar.offset(Mth.clamp(dx, -half, half), 0, Mth.clamp(dz, -half, half));
+        return GsPad.afstand(t, dichtst) > 0 && inBereik(level, t, dichtst, bereik, true);
     }
 
     /** Melee: straight next to it. Afstand: within the range, not on its tile, with a clear line. */

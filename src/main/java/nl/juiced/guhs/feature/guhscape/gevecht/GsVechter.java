@@ -18,6 +18,11 @@ public interface GsVechter {
         return true;
     }
 
+    /** Its footprint in tiles (odd: 1, 3, 5; the entity stands on the middle tile). Melee reaches it from any tile straight next to the square. */
+    default int gsGrootte() {
+        return 1;
+    }
+
     /** A hit landed (also a 0). */
     default void gsGeraakt(ServerPlayer door, int schade) {
     }

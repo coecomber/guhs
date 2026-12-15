@@ -66,6 +66,7 @@ public final class GsKlikken {
             }
             case "onderzoek" -> onderzoek(p, level, e, k.pos());
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
+            case "riool_trap", "riool_pak", "riool_onderzoek" -> nl.juiced.guhs.feature.guhscape.riool.KaasActie.klik(p, k.actie(), e);   // (riool: cheese)
             default -> {
             }
         }
@@ -74,6 +75,8 @@ public final class GsKlikken {
     private static void onderzoek(ServerPlayer p, ServerLevel level, Entity e, BlockPos pos) {
         if (e instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m) {
             GsBericht.stuur(p, m.gsBrein().soort.onderzoek());   // (gevecht: every monster's own examine text)
+        } else if (e instanceof nl.juiced.guhs.feature.guhscape.gevecht.GsVechter v) {   // (other fighters, e.g. bosses: by their name key)
+            GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek." + v.gsStats().naamSleutel().replace("entity.guhs.", ""));
         } else if (e instanceof ItemEntity it) {
             GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek.item." + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).getPath());
         } else {

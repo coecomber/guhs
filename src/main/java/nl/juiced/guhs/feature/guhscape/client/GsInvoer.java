@@ -233,6 +233,7 @@ public final class GsInvoer {
         uit.addAll(onderzoek);
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.regels(uit, gx, gy);   // (slice stad: "Praten-met" a townsguh)
         nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.regels(uit, r.doelen());   // (gevecht: a chosen spell -> "Werpen")
+        nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.regels(uit, gx, gy);   // (riool: "Wegtrappen" / "Oppakken" a cheese chunk)
         return uit;
     }
 

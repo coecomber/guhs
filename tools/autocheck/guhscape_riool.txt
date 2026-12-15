@@ -1,0 +1,149 @@
+# 1.14 Guhscape golf 3, agent rattenkoning: Het Riool onder Tikkerdam and De Rattenkoning through the game camera.
+# In with /guhs guhscape in + /guhs guhscape riool: the entrance, the long corridor with the stream, the half step down, the gate,
+# the sleeping king in the throne room; then a fight (melee set, level 70): the boss bar + counter, bite / magic / ranged wind-ups,
+# the stones' shadows, 80 % cheese (hover + menu on it), running and eating, below 30 % stamping + swarm, and his fall.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_riool.txt -PautocheckTimeout=20
+# (window 1280x720: gui coordinates about 427 x 240, the guh stands in the middle)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section guhscape: in, a melee set, the riool entrance
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 70
+/guhs guhscape gevecht stats gebed 70
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+/guhs guhscape gevecht invoer draag 6
+/guhs guhscape gevecht invoer draag 7
+/guhs guhscape gevecht invoer draag 8
+wait 10
+/guhs guhscape riool
+wait 20
+waitrender 400
+wait 20
+mouse 400 20
+shot riool_01_ingang gui
+rscroll 213 120 -6
+wait 30
+shot riool_02_ingang_ver gui
+
+section the corridor (walk down it: a few tiles at a time)
+/guhs guhscape riool kamer
+wait 30
+waitrender 300
+shot riool_03_poort gui
+rscroll 213 120 -3
+wait 20
+shot riool_04_poort_ver gui
+
+section the sleeping king, then the fight
+/guhs guhscape riool aanval
+wait 24
+/guhs guhscape riool info
+shot riool_05_wakker gui
+wait 7
+shot riool_06_gevecht_a gui
+wait 7
+shot riool_06_gevecht_b gui
+wait 7
+shot riool_06_gevecht_c gui
+wait 7
+shot riool_06_gevecht_d gui
+wait 7
+shot riool_06_gevecht_e gui
+wait 7
+shot riool_06_gevecht_f gui
+wait 7
+shot riool_06_gevecht_g gui
+wait 7
+shot riool_06_gevecht_h gui
+
+section hover over the king (menu line + level colour)
+mouse 213 100
+wait 4
+shot riool_07_hover gui
+mouse 400 20
+
+section 80 %: cheese, phase 2 (magic / ranged), Scherm tegen Toverij on
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape riool hp 79
+wait 14
+/guhs guhscape riool info
+shot riool_08_kaas_a gui
+wait 7
+shot riool_08_kaas_b gui
+wait 7
+shot riool_08_kaas_c gui
+wait 12
+shot riool_08_kaas_d gui
+wait 12
+shot riool_08_eten gui
+/guhs guhscape riool aanval
+wait 10
+shot riool_09_fase2_a gui
+wait 7
+shot riool_09_fase2_b gui
+wait 7
+shot riool_09_fase2_c gui
+wait 7
+shot riool_09_fase2_d gui
+wait 7
+shot riool_09_fase2_e gui
+wait 7
+shot riool_09_fase2_f gui
+wait 7
+shot riool_09_fase2_g gui
+wait 7
+shot riool_09_fase2_h gui
+
+section 55 %: cheese again; hover the cheese for its menu
+/guhs guhscape riool pauze
+/guhs guhscape riool hp 54
+/guhs guhscape riool pauze
+wait 14
+/guhs guhscape riool pauze
+/guhs guhscape riool info
+shot riool_10_kaas2 gui
+/guhs guhscape riool pauze
+wait 30
+
+section below 30 %: stamping, to the middle, the swarm
+/guhs guhscape riool hp 29
+wait 10
+shot riool_11_stamp gui
+wait 30
+shot riool_11_roep gui
+wait 14
+shot riool_11_zwerm_a gui
+wait 14
+shot riool_11_zwerm_b gui
+/guhs guhscape riool info
+wait 14
+shot riool_12_fase3_a gui
+wait 7
+shot riool_12_fase3_b gui
+wait 7
+shot riool_12_fase3_c gui
+
+section his fall
+/guhs guhscape riool hp 1
+/guhs guhscape riool aanval
+wait 40
+shot riool_13_dood_a gui
+wait 20
+shot riool_13_dood_b gui
+wait 40
+shot riool_13_loot gui
+
+section out
+/guhs guhscape riool uit
+wait 40
+waitrender 300
+shot riool_14_terug gui

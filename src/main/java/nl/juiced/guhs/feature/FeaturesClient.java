@@ -171,6 +171,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.client(modBus);   // 1.14 Guhscape, slice poppetje
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.init(modBus);   // 1.14 Guhscape, slice stad: townsguh renderer
         nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.init(modBus);   // 1.14 Guhscape golf 3: gevecht (tabs, orbs, monsters)
+        nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.init(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (renderers, boss bar, cheese menu)
     }
 
     private FeaturesClient() {
