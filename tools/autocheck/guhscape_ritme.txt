@@ -1,0 +1,123 @@
+# 1.14 Guhscape golf 3, agent ritme: the ritme arena through the game camera. In with /guhs guhscape in, then
+# /guhs guhscape ritme medium: the arena, the countdown, the three cones shown red (paused beat), the beat running (red cone,
+# slam animation, dust, the baasvaardigheid-teller above the Mika), attacking the Mika (hitsplats, HP bar), the hover line,
+# hard level, and out again.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_ritme.txt -PautocheckTimeout=15
+# (window 1280x720: gui coordinates are about 427 x 240, the guh stands in the middle)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+wait 40
+
+section guhscape: in, into the arena (medium)
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape ritme medium
+wait 6
+waitrender 400
+wait 4
+mouse 400 20
+/guhs guhscape ritme info
+shot ritme_01_aftellen gui
+rscroll 213 120 -5
+wait 30
+shot ritme_02_arena_overzicht gui
+
+section the three cones, beat paused
+/guhs guhscape ritme info
+/guhs guhscape ritme pauze
+/guhs guhscape ritme toon links
+wait 6
+shot ritme_03_kegel_links gui
+/guhs guhscape ritme toon midden
+wait 6
+shot ritme_04_kegel_midden gui
+/guhs guhscape ritme toon rechts
+wait 6
+shot ritme_05_kegel_rechts gui
+/guhs guhscape ritme pauze
+
+section the beat running (medium: a slam every 6 game ticks = 72 client ticks; a shot every 6 client ticks)
+wait 2
+shot ritme_06_beat_a gui
+wait 6
+shot ritme_06_beat_b gui
+wait 6
+shot ritme_06_beat_c gui
+wait 6
+shot ritme_06_beat_d gui
+wait 6
+shot ritme_06_beat_e gui
+wait 6
+shot ritme_06_beat_f gui
+wait 6
+shot ritme_06_beat_g gui
+wait 6
+shot ritme_06_beat_h gui
+wait 6
+shot ritme_06_beat_i gui
+wait 6
+shot ritme_06_beat_j gui
+wait 6
+shot ritme_06_beat_k gui
+wait 6
+shot ritme_06_beat_l gui
+
+section hover over the Mika (menu line top left) and its right-click menu
+mouse 213 37
+wait 4
+shot ritme_07_hover gui
+rclick 213 37
+wait 6
+shot ritme_07_menu gui
+mouse 400 20
+wait 4
+
+section attack: walk to a melee spot, hit him between the slams (strong: level 99 Aanvallen + Kracht)
+/guhs guhscape xp aanvallen 1000000
+/guhs guhscape xp kracht 1000000
+/guhs guhscape rennen aan
+/guhs guhscape ritme aanval
+wait 50
+/guhs guhscape ritme info
+shot ritme_08_aanval_a gui
+wait 30
+shot ritme_08_aanval_b gui
+wait 30
+shot ritme_08_aanval_c gui
+rscroll 213 120 4
+wait 20
+shot ritme_09_dichtbij gui
+wait 24
+shot ritme_09_dichtbij_b gui
+wait 24
+shot ritme_09_dichtbij_c gui
+
+section the Mika falls: time + record on the board, back where we came from
+wait 140
+shot ritme_09_gewonnen gui
+/guhs guhscape ritme info
+wait 100
+shot ritme_09_terug_na_winst gui
+
+section hard
+/guhs guhscape ritme moeilijk
+wait 60
+rscroll 213 120 -4
+wait 20
+shot ritme_10_moeilijk_a gui
+wait 7
+shot ritme_10_moeilijk_b gui
+wait 7
+shot ritme_10_moeilijk_c gui
+wait 7
+shot ritme_10_moeilijk_d gui
+
+section out
+/guhs guhscape ritme uit
+wait 40
+waitrender 300
+shot ritme_11_terug gui
