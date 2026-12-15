@@ -146,23 +146,26 @@ public class DorpGameTests {
             helper.assertTrue(DorpWereldData.van(level).leeg(level, koek.id), "the stall is empty now");
             Dieverij.steel(p, koek);
             helper.assertTrue(GsInventaris.vrijeVakken(p) == GsInventaris.VAKKEN - 1, "nothing more from an empty stall");
-            // the owner looks: chased off, no loot, busy for a moment
-            DorpWereldData.van(level).terug.remove(koek.id);
+            // the owner looks: chased off, no loot, busy for a moment (a stall of the same kind inside the test structure)
+            BlockPos c = helper.absolutePos(new BlockPos(2, 1, 2));
+            DorpPlekken.Plek hier = new DorpPlekken.Plek("gt_koekkraam", DorpPlekken.Plaats.TEST, DorpPlekken.Soort.KRAAM, "koekkraam", c.offset(-1, 0, -1),
+                    c.offset(0, 3, 1), c, GsSkill.DIEVERIJ, 2, net.minecraft.core.Direction.EAST, java.util.Set.of(), c.getY());
+            DorpWereldData.van(level).terug.remove(hier.id);
             g = DorpFeature.KRAAM_GUH.get().create(level, EntitySpawnReason.EVENT);
-            g.plek = koek.id;
-            g.kant = koek.kant;
-            BlockPos achter = koek.anker.relative(koek.kant.getOpposite());
+            g.plek = hier.id;
+            g.kant = hier.kant;
+            BlockPos achter = c.west();
             g.snapTo(achter.getX() + 0.5, achter.getY(), achter.getZ() + 0.5);
             level.addFreshEntity(g);
             g.zetKijkt(true, 100);
-            GsBeweging.zet(p, koek.anker.relative(koek.kant));
-            Dieverij.steel(p, koek);
+            GsBeweging.zet(p, c.east());
+            Dieverij.steel(p, hier);
             helper.assertTrue(GsInventaris.vrijeVakken(p) == GsInventaris.VAKKEN - 1 && DorpBezig.bezig(p), "caught: no loot, chased off");
             DorpBezig.vrij(p);
             // pickpocketing a louche Mika: caught = a slap and a stun; then a clean try
             m = DorpFeature.MIKA.get().create(level, EntitySpawnReason.EVENT);
             m.zetSoort(Dieverij.MikaSoort.KWAJONGEN);
-            BlockPos mp = helper.absolutePos(new BlockPos(2, 1, 2));
+            BlockPos mp = helper.absolutePos(new BlockPos(4, 1, 4));
             m.snapTo(mp.getX() + 0.5, mp.getY(), mp.getZ() + 0.5);
             level.addFreshEntity(m);
             int hp = GsGevecht.hp(p);
