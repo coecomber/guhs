@@ -232,6 +232,7 @@ public final class GsInvoer {
         }
         uit.addAll(onderzoek);
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.regels(uit, gx, gy);   // (slice stad: "Praten-met" a townsguh)
+        nl.juiced.guhs.feature.guhscape.skill.berg.client.GsBergClient.regels(uit, gx, gy);   // (golf 3 berg: rocks, stations, altars)
         return uit;
     }
 
