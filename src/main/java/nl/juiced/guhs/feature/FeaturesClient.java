@@ -180,6 +180,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsWereldbeeldClient.init(modBus);   // 1.14 Guhscape golf 3: daken, zonenaam, tooltip
         nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.init(modBus);   // 1.14 Guhscape golf 3: gevecht (tabs, orbs, monsters)
         nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.init(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (renderers, boss bar, cheese menu)
+        nl.juiced.guhs.feature.guhscape.baas.client.BaasClient.init(modBus);   // 1.14 Guhscape golf 4: bazenA (renderers, boss bar, menu lines)
     }
 
     private FeaturesClient() {

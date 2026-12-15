@@ -69,7 +69,7 @@ public final class GsTreffers {
                 return;
             }
             int hp = v.gsHp();
-            int echt = Math.max(0, Math.min(schade, hp));
+            int echt = Math.max(0, Math.min(v.gsDemp(schade), hp));   // (golf 4: a protected boss lets nothing through)
             v.gsZetHp(hp - echt);
             GsGevecht.splat(doel, echt, raak ? GsPayloads.SPLAT_RAAK : GsPayloads.SPLAT_MIS, hp - echt, v.gsStats().maxHp());
             if (p != null) {

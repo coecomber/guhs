@@ -32,6 +32,11 @@ public interface GsVechter {
         gsGeraakt(door, schade);
     }
 
+    /** (golf 4 bazen) The damage of a player's hit that really gets through (a protected boss: 0); default all of it. */
+    default int gsDemp(int schade) {
+        return schade;
+    }
+
     /** It reached 0 Levenspunten (called once). */
     default void gsDood(ServerPlayer doder) {
     }
