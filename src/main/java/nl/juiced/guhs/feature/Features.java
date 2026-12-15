@@ -218,6 +218,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.stad.GsStad.register(modBus);   // 1.14 Guhscape, slice stad: Knabbelstede (guhscape/rapporten/RAPPORT_stad.md)
         nl.juiced.guhs.feature.guhscape.instellingen.GsInstellingenFeature.register(modBus);   // 1.14 Guhscape golf 3: instellingen (tick for the hulpjes)
         nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.register(modBus);   // 1.14 Guhscape golf 3: het Guhschool-eiland (guhscape/rapporten/RAPPORT_g3_guhschool.md)
+        nl.juiced.guhs.feature.guhscape.skill.dorp.DorpFeature.register(modBus);   // 1.14 Guhscape golf 3, skills-dorp: Landbouw, Kruidenkunde, Dieverij, Behendigheid
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -357,6 +358,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.payloads(registrar);   // 1.14 Guhscape, slice poppetje
         nl.juiced.guhs.feature.guhscape.instellingen.GsInstellingenFeature.payloads(registrar);   // 1.14 Guhscape golf 3: instellingen
         nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.payloads(registrar);   // 1.14 Guhscape golf 3: Guhschool
+        nl.juiced.guhs.feature.guhscape.skill.dorp.DorpFeature.payloads(registrar);   // 1.14 Guhscape golf 3, skills-dorp
     }
 
     public static void creative(Consumer<ItemStack> output) {

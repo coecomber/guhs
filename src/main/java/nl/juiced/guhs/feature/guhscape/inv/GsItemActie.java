@@ -16,6 +16,7 @@ import net.minecraft.world.item.Items;
 public enum GsItemActie {
     EET("eet"),
     BEGRAAF("begraaf"),
+    SCHOONMAKEN("schoonmaken"),   // (golf 3, skills-dorp: a dirty herb)
     GEBRUIK("gebruik"),
     LAAT_VALLEN("laat_vallen"),
     ONDERZOEK("onderzoek");
@@ -50,6 +51,9 @@ public enum GsItemActie {
         }
         if (st.is(Items.BONE)) {
             l.add(BEGRAAF);
+        }
+        if (nl.juiced.guhs.feature.guhscape.skill.dorp.Kruidenkunde.isVuilKruid(st)) {
+            l.add(SCHOONMAKEN);   // (golf 3, skills-dorp)
         }
         l.add(GEBRUIK);
         l.add(LAAT_VALLEN);

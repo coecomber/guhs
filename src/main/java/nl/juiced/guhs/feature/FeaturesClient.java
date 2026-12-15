@@ -172,6 +172,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.init(modBus);   // 1.14 Guhscape, slice stad: townsguh renderer
         nl.juiced.guhs.feature.guhscape.instellingen.GsInstellingenFeature.client(modBus);   // 1.14 Guhscape golf 3: instellingen, F-keys, hulpjes
         nl.juiced.guhs.feature.guhscape.guhschool.client.GsGuhschoolClient.init(modBus);   // 1.14 Guhscape golf 3: Guhschool (guides, menu, choice, fade)
+        nl.juiced.guhs.feature.guhscape.skill.dorp.client.DorpClient.init(modBus);   // 1.14 Guhscape golf 3, skills-dorp
     }
 
     private FeaturesClient() {

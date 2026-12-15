@@ -95,6 +95,19 @@ public final class GsBeweging {
         return new Vec3(tile.getX() + 0.5, GsPad.standY(level, tile), tile.getZ() + 0.5);
     }
 
+    /**
+     * (golf 3, skills-dorp) A scripted move this game tick: the logical tile becomes {@code tile} and the guh (client and server) goes
+     * smoothly through {@code punten} in this tick (agility obstacles, being chased off). Any path is dropped.
+     */
+    public static void beweegLangs(ServerPlayer p, BlockPos tile, List<Vec3> punten) {
+        GsLoper l = GsTick.loper(p);
+        l.pad.clear();
+        l.padSleutel = null;
+        l.tile = tile.immutable();
+        l.stappen.addAll(punten);
+        l.padKlaar = true;
+    }
+
     /** Teleported (entry, fainting): the logical tile jumps along and the client jumps too. */
     public static void zet(ServerPlayer p, BlockPos tile) {
         GsLoper l = GsTick.loper(p);

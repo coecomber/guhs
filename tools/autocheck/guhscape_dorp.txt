@@ -1,0 +1,116 @@
+# 1.14 Guhscape golf 3, skills-dorp: Landbouw / Kruidenkunde / Dieverij / Behendigheid in Knabbelstede and on the dorpsveld.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_dorp.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+/guhs guhscape in
+wait 100
+waitrender 300
+/guhs guhscape dorp bouw
+wait 60
+/guhs guhscape dorp spullen
+wait 10
+
+section landbouw in Knabbelstede: rake, plant, grow
+/guhs guhscape dorp tp ks landbouw
+wait 60
+waitrender 300
+rscroll 480 270 -3
+wait 20
+mouse 10 10
+shot dorp_01_tuin gui
+/guhs guhscape dorp klik ks_moestuin_1:harken
+wait 300
+shot dorp_02_geharkt gui
+/guhs guhscape dorp klik ks_moestuin_1:planten
+wait 60
+/guhs guhscape dorp klik ks_bloem:harken
+wait 300
+/guhs guhscape dorp klik ks_bloem:planten
+wait 60
+/guhs guhscape dorp klik ks_kruid:harken
+wait 300
+/guhs guhscape dorp klik ks_kruid:planten
+wait 60
+/guhs guhscape dorp groei 4
+wait 20
+shot dorp_03_groeit gui
+/guhs guhscape dorp groei 14
+wait 20
+shot dorp_04_klaar gui
+rclick 500 262 1
+wait 10
+shot dorp_05_menu gui
+rclick 10 10 0
+wait 5
+/guhs guhscape dorp klik ks_moestuin_1:oogsten
+wait 120
+shot dorp_06_geoogst gui
+
+section dieverij in Knabbelstede
+/guhs guhscape dorp tp ks dieverij
+wait 60
+waitrender 300
+mouse 10 10
+shot dorp_07_kramen gui
+/execute if entity @e[type=guhs:gs_dorp_mika]
+/execute if entity @e[type=guhs:gs_dorp_kraam_guh]
+/guhs guhscape dorp klik ks_kraam_koekkraam:stelen
+wait 40
+shot dorp_08_gestolen gui
+/guhs guhscape dorp zak
+wait 60
+shot dorp_09_zakkenrollen gui
+
+section behendigheid: the Hooibalenbaan
+/guhs guhscape dorp tp ks behendigheid
+wait 60
+waitrender 300
+rscroll 480 270 2
+wait 10
+shot dorp_10_baan gui
+/guhs guhscape dorp klik ks_obstakel_hooibalen:over
+wait 60
+shot dorp_11_hooibalen gui
+wait 60
+/guhs guhscape dorp klik ks_obstakel_hekjes:over
+wait 60
+shot dorp_12_hekjes gui
+wait 80
+/guhs guhscape dorp klik ks_obstakel_molenbalk:over
+wait 60
+shot dorp_13_molenbalk gui
+wait 120
+/guhs guhscape dorp klik ks_obstakel_touw:over
+wait 50
+shot dorp_14_touw gui
+wait 100
+/guhs guhscape dorp klik ks_obstakel_ladder:over
+wait 50
+shot dorp_15_ladder gui
+wait 80
+/guhs guhscape dorp klik ks_obstakel_schoorsteen:over
+wait 80
+/guhs guhscape dorp klik ks_obstakel_hooiberg:over
+wait 30
+shot dorp_16_springen gui
+wait 80
+shot dorp_17_ronde gui
+
+section the dorpsveld next to the test area
+/guhs guhscape dorp tp test dieverij
+wait 60
+waitrender 300
+rscroll 480 270 4
+wait 10
+shot dorp_18_veld_kramen gui
+/guhs guhscape dorp tp test behendigheid
+wait 60
+waitrender 300
+shot dorp_19_veld_baan gui
+/guhs guhscape uit
+wait 40
+quit
