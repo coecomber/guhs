@@ -17,17 +17,18 @@ public final class RitmePayloads {
     };
 
     /** Phases (also {@link #UIT}: no fight, hide everything). */
-    public static final int UIT = -1, AFTELLEN = 0, VECHT = 1, KLAAR = 2;
+    public static final int UIT = -1, AFTELLEN = 0, VECHT = 1, KLAAR = 2, SIFON = 3, WOEDE = 4;
 
     private RitmePayloads() {
     }
 
     /**
      * The fight as it stands after this game tick: the Mika's entity id, the phase, game ticks until the next slam, the side shown
-     * red now (-1: none yet), the interval, ticks fought / the limit, the level (ordinal) and the countdown number (aftellen).
+     * red now (-1: none yet), the interval, ticks fought / the limit, the level (ordinal), the countdown number (aftellen), the
+     * siphons turned / standing (siphon phase; totSlag = ticks left then) and whether he is enraged.
      */
-    public record Hud(int mika, int fase, int totSlag, int kant, int interval, int verstreken, int limiet, int niveau, int aftel)
-            implements CustomPacketPayload {
+    public record Hud(int mika, int fase, int totSlag, int kant, int interval, int verstreken, int limiet, int niveau, int aftel,
+                      int sifonsOm, int sifons, boolean woest) implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(Guhs.id("gs_ritme_hud"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Hud> STREAM_CODEC = StreamCodec.ofMember((h, b) -> {
             b.writeVarInt(h.mika);
@@ -39,11 +40,14 @@ public final class RitmePayloads {
             b.writeVarInt(h.limiet);
             b.writeVarInt(h.niveau);
             b.writeVarInt(h.aftel);
+            b.writeVarInt(h.sifonsOm);
+            b.writeVarInt(h.sifons);
+            b.writeBoolean(h.woest);
         }, b -> new Hud(b.readVarInt(), b.readVarInt() - 1, b.readVarInt(), b.readVarInt() - 1, b.readVarInt(), b.readVarInt(), b.readVarInt(),
-                b.readVarInt(), b.readVarInt()));
+                b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean()));
 
         public static Hud uit() {
-            return new Hud(-1, UIT, 0, -1, 1, 0, 1, 0, 0);
+            return new Hud(-1, UIT, 0, -1, 1, 0, 1, 0, 0, 0, 0, false);
         }
 
         @Override

@@ -69,7 +69,7 @@ public final class GsKlikken {
             }
             case "onderzoek" -> onderzoek(p, level, e, k.pos());
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
-            case "ritme_aanval", "ritme_onderzoek" -> nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.klik(p, k.actie(), e);   // (golf 3: ritme arena)
+            case "ritme_aanval", "ritme_onderzoek", "ritme_sifon" -> nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.klik(p, k.actie(), e, k.pos());   // (golf 3: ritme arena)
             default -> {
                 if (k.actie().startsWith("dorp:")) {
                     nl.juiced.guhs.feature.guhscape.skill.dorp.DorpKlik.klik(p, k.actie(), e, k.pos());   // (golf 3, skills-dorp)
