@@ -254,10 +254,15 @@ public final class GsBosWereld {
      * standable bank tile at the same height or one higher.
      */
     public static List<BlockPos> scan(ServerLevel level, GroepDef d) {
+        return scan(level, d, 54, 70);
+    }
+
+    /** {@link #scan(ServerLevel, GroepDef)} over the heights {@code yLaag..yHoog} (water surface). */
+    public static List<BlockPos> scan(ServerLevel level, GroepDef d, int yLaag, int yHoog) {
         List<BlockPos> uit = new ArrayList<>();
         for (int x = d.x0(); x <= d.x1(); x++) {
             for (int z = d.z0(); z <= d.z1(); z++) {
-                for (int y = 70; y >= 54; y--) {
+                for (int y = yHoog; y >= yLaag; y--) {
                     BlockPos w = new BlockPos(x, y, z);
                     if (!level.getFluidState(w).is(Fluids.WATER) || !level.getBlockState(w.above()).isAir()) {
                         continue;
@@ -337,7 +342,13 @@ public final class GsBosWereld {
         definieer();
         Groep g = GROEPEN.get(naam);
         if (g != null) {
-            List<BlockPos> tegels = g.tegels != null ? g.tegels : scan(level, g.def);
+            List<BlockPos> tegels = new ArrayList<>();
+            for (Spot s : g.spots) {
+                if (s.tile != null) {
+                    tegels.add(s.tile);   // (beside a spot that is there now, so "vis" needs no walk across the river)
+                }
+            }
+            tegels.addAll(g.tegels != null ? g.tegels : scan(level, g.def));
             for (BlockPos t : tegels) {
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockPos n = GsPad.grond(level, t.getX() + dir.getStepX(), t.getY(), t.getZ() + dir.getStepZ());

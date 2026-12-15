@@ -81,7 +81,7 @@ public class GsBosGameTests {
         ServerLevel level = h.getLevel();
         BlockPos a = h.absolutePos(new BlockPos(0, 0, 0)), b = h.absolutePos(new BlockPos(6, 0, 6));
         List<BlockPos> tegels = GsBosWereld.scan(level, new GsBosWereld.GroepDef("test", Math.min(a.getX(), b.getX()), Math.min(a.getZ(), b.getZ()),
-                Math.max(a.getX(), b.getX()), Math.max(a.getZ(), b.getZ()), false, List.of(GsVissen.PlekSoort.NET_AAS)));
+                Math.max(a.getX(), b.getX()), Math.max(a.getZ(), b.getZ()), false, List.of(GsVissen.PlekSoort.NET_AAS)), a.getY() - 2, a.getY() + 3);
         BlockPos tile = h.absolutePos(new BlockPos(3, 1, 3));
         h.assertTrue(tegels.contains(tile), "the pool's edge tile beside the bank is a fishing tile: " + tegels);
         h.assertTrue(!tegels.contains(h.absolutePos(new BlockPos(4, 1, 3))), "the middle of the pool has no bank");

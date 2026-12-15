@@ -21,6 +21,8 @@ section Vissen: the Knabbel south-west of the town (netten)
 wait 40
 waitrender 300
 wait 40
+/guhs guhscape bos tp knabbel_west
+wait 40
 mouse 900 30
 rscroll 480 270 -2
 wait 20
@@ -28,12 +30,30 @@ shot bos_01_visplek_west gui
 /guhs guhscape bos vis
 wait 160
 shot bos_02_netten gui
+rclick 516 270 1
+wait 4
+shot bos_02b_menu_oost gui
+rclick 900 30 0
+rclick 444 270 1
+wait 4
+shot bos_02c_menu_west gui
+rclick 900 30 0
+rclick 480 300 1
+wait 4
+shot bos_02d_menu_zuid gui
+rclick 900 30 0
+rclick 480 240 1
+wait 4
+shot bos_02e_menu_noord gui
+rclick 900 30 0
 /guhs guhscape bos info
 
 section Vissen: by the Hertogsbrug (vliegvissen) and the steiger (kooien)
 /guhs guhscape bos tp knabbel_brug
 wait 40
 waitrender 300
+wait 40
+/guhs guhscape bos tp knabbel_brug
 wait 30
 /guhs guhscape bos vis
 wait 120
@@ -41,6 +61,8 @@ shot bos_03_vliegvissen gui
 /guhs guhscape bos tp knabbel_steiger
 wait 40
 waitrender 300
+wait 40
+/guhs guhscape bos tp knabbel_steiger
 wait 30
 /guhs guhscape bos vis
 wait 120
@@ -81,18 +103,18 @@ section Jagen: a snare at the edge of the Schapenwei
 wait 40
 waitrender 300
 /guhs guhscape bos zet
-wait 10
+wait 50
 mouse 900 30
 shot bos_11_strik gui
 /guhs guhscape bos val
-wait 4
+wait 10
 shot bos_12_strik_vol gui
-rclick 480 270 1
+rclick 516 272 1
 wait 4
 shot bos_13_menu gui
 rclick 900 30 0
 /guhs guhscape bos val
-wait 20
+wait 30
 shot bos_14_gevangen gui
 
 section the test area copy: pond (3 spots), fornuis, meadow
@@ -102,6 +124,8 @@ wait 40
 wait 40
 waitrender 300
 wait 40
+/guhs guhscape bos tp test_vijver
+wait 30
 rscroll 480 270 -4
 wait 20
 shot bos_15_test_vijver gui
