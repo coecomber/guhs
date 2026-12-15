@@ -1,0 +1,132 @@
+# 1.14 Guhscape golf 4, agent monsters: the zoo (one of every non-boss model and variant, plus the golf 3 placeholders in their
+# new look), one shot per row from its walkway; then a single monster next to you and its menu.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_monsters.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section in, to the zoo
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 99
+/guhs guhscape monster dierentuin
+wait 80
+waitrender 300
+wait 40
+mouse 10 400
+shot mon_rij01 gui
+
+section the rows
+/guhs guhscape monster dierentuin 2
+wait 30
+waitrender 200
+wait 10
+shot mon_rij02 gui
+/guhs guhscape monster dierentuin 3
+wait 30
+waitrender 200
+wait 10
+shot mon_rij03 gui
+/guhs guhscape monster dierentuin 4
+wait 30
+waitrender 200
+wait 10
+shot mon_rij04 gui
+/guhs guhscape monster dierentuin 5
+wait 30
+waitrender 200
+wait 10
+shot mon_rij05 gui
+/guhs guhscape monster dierentuin 6
+wait 30
+waitrender 200
+wait 10
+shot mon_rij06 gui
+/guhs guhscape monster dierentuin 7
+wait 30
+waitrender 200
+wait 10
+shot mon_rij07 gui
+/guhs guhscape monster dierentuin 8
+wait 30
+waitrender 200
+wait 10
+shot mon_rij08 gui
+/guhs guhscape monster dierentuin 9
+wait 30
+waitrender 200
+wait 10
+shot mon_rij09 gui
+/guhs guhscape monster dierentuin 10
+wait 30
+waitrender 200
+wait 10
+shot mon_rij10 gui
+/guhs guhscape monster dierentuin 11
+wait 30
+waitrender 200
+wait 10
+shot mon_rij11 gui
+/guhs guhscape monster dierentuin 12
+wait 30
+waitrender 200
+wait 10
+shot mon_rij12 gui
+/guhs guhscape monster dierentuin 13
+wait 30
+waitrender 200
+wait 10
+shot mon_rij13 gui
+/guhs guhscape monster dierentuin 14
+wait 30
+waitrender 200
+wait 10
+shot mon_rij14 gui
+/guhs guhscape monster dierentuin 15
+wait 30
+waitrender 200
+wait 10
+shot mon_rij15 gui
+/guhs guhscape monster dierentuin 16
+wait 30
+waitrender 200
+wait 10
+shot mon_rij16 gui
+/guhs guhscape monster dierentuin 17
+wait 30
+waitrender 200
+wait 10
+shot mon_rij17 gui
+/guhs guhscape monster dierentuin 18
+wait 30
+waitrender 200
+wait 10
+shot mon_rij18 gui
+/guhs guhscape monster dierentuin 19
+wait 30
+waitrender 200
+wait 10
+shot mon_rij19 gui
+/guhs guhscape monster dierentuin 20
+wait 30
+waitrender 200
+wait 10
+shot mon_rij20 gui
+
+section one live monster next to you (an aggressive goblin attacks a level-3 guh), and the menu on a peaceful duck
+/guhs guhscape gevecht alles 1
+/guhs guhscape monster dierentuin 1
+wait 30
+/guhs guhscape monster goblin
+wait 60
+shot mon_live_goblin_a gui
+wait 30
+shot mon_live_goblin_b gui
+/guhs guhscape monster mika_schurk heks
+wait 40
+shot mon_live_heks gui

@@ -3,19 +3,10 @@ package nl.juiced.guhs.feature.guhscape.gevecht.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.geckolib.model.DefaultedEntityGeoModel;
-import com.geckolib.renderer.GeoEntityRenderer;
-import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.entity.BoggedRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.SpiderRenderer;
-import net.minecraft.client.renderer.entity.WolfRenderer;
-import net.minecraft.client.renderer.entity.state.BoggedRenderState;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -38,7 +29,6 @@ import nl.juiced.guhs.feature.guhscape.gevecht.GsItemStats;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsMagie;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsVak;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsVechter;
-import nl.juiced.guhs.feature.guhscape.mob.GsRat;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
 
 /**
@@ -137,24 +127,7 @@ public final class GsGevechtClient {
     // ---- renderers --------------------------------------------------------------------------------------------------------------
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-        e.registerEntityRenderer(GsGevechtFeature.RAT.get(), c -> new GeoEntityRenderer<GsRat, LivingEntityRenderState>(c,
-                new DefaultedEntityGeoModel<>(Guhs.id("gs_rat"))).withScale(1.5f));
-        e.registerEntityRenderer(GsGevechtFeature.REUZENSPIN.get(), SpiderRenderer::new);
-        e.registerEntityRenderer(GsGevechtFeature.WOLF.get(), WolfRenderer::new);
-        e.registerEntityRenderer(GsGevechtFeature.DISTELKOBOLD.get(), KoboldRenderer::new);
-    }
-
-    /** The Distelkobold: the bogged, at 70 %. */
-    static final class KoboldRenderer extends BoggedRenderer {
-        KoboldRenderer(EntityRendererProvider.Context c) {
-            super(c);
-            this.shadowRadius = 0.35f;
-        }
-
-        @Override
-        protected void scale(BoggedRenderState state, PoseStack pose) {
-            pose.scale(0.7f, 0.7f, 0.7f);
-        }
+        nl.juiced.guhs.feature.guhscape.mob.model.client.GsModelClient.testMonsters(e);   // (golf 4 monsters: the models' rat, spider, wolf, goblin)
     }
 
     // ---- the menu -------------------------------------------------------------------------------------------------------------

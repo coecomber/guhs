@@ -21,8 +21,16 @@ import nl.juiced.guhs.feature.guhscape.gevecht.GsMonsterStats;
 public record GsMonsterSoort(String id, GsMonsterStats stats, List<Aanval> aanvallen, boolean agressief, boolean altijdAgressief,
                              int jachtBereik, int dwaalStraal, int lijn, int respawn, List<Loot> loot, String onderzoek) {
 
-    /** One attack: kind, max hit, speed in game ticks, reach (1 = melee straight next to it), projectile delay kind. */
-    public record Aanval(GsAanvalType type, int maxHit, int snelheid, int bereik) {
+    /**
+     * One attack: kind, max hit, speed in game ticks, reach (1 = melee straight next to it), projectile delay kind. Golf 4 (models):
+     * the animation it plays, {@code raakTick} (game ticks from the start of the animation to the hit, or to the release of a
+     * projectile; 0 = the hit lands at once, the golf 3 behaviour) and whether it flies ({@code projectiel}).
+     */
+    public record Aanval(GsAanvalType type, int maxHit, int snelheid, int bereik, String anim, int raakTick, boolean projectiel) {
+        /** The golf 3 form: hits at once; beyond melee reach it is a projectile. */
+        public Aanval(GsAanvalType type, int maxHit, int snelheid, int bereik) {
+            this(type, maxHit, snelheid, bereik, "aanval_melee", 0, bereik > 1);
+        }
     }
 
     /** A drop: item id string (with a vanilla fallback while the owner's item does not exist yet), count min..max, 1 in {@code kans}. */

@@ -28,6 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsSchade;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsVechter;
 import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
 import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 import nl.juiced.guhs.feature.guhscape.kern.GsPad;
@@ -61,6 +62,11 @@ public final class GsMonsterBrein {
     @Nullable
     public BlockPos thuis;
     public int straal;
+    /**
+     * Golf 4: where the body stands on its tile, in blocks toward +x / +z (0.5 for an even N x N monster: its tile is the one just
+     * west / north of the middle of its square, see GsModelMonster#gsMeleePlek).
+     */
+    public double midden;
 
     @Nullable
     UUID doelwit;
@@ -104,7 +110,7 @@ public final class GsMonsterBrein {
             BlockPos b = mob.blockPosition();
             BlockPos g = GsPad.grond(mob.level(), b.getX(), b.getY(), b.getZ());
             tile = g != null ? g : b;
-            naar = GsBeweging.stand(mob.level(), tile);
+            naar = stand(tile);
             van = naar;
         }
         return tile;
@@ -114,7 +120,7 @@ public final class GsMonsterBrein {
         tile();
         van = mob.position();
         tile = t.immutable();
-        naar = GsBeweging.stand(mob.level(), t);
+        naar = stand(t);
         stapTicks = GsTick.SERVER_TICKS;
         draai(naar.x - van.x, naar.z - van.z);
     }
@@ -122,10 +128,15 @@ public final class GsMonsterBrein {
     /** Put it on a tile at once (spawn, tests). */
     public void zetOp(BlockPos t) {
         tile = t.immutable();
-        naar = GsBeweging.stand(mob.level(), t);
+        naar = stand(t);
         van = naar;
         stapTicks = 0;
         mob.setPos(naar.x, naar.y, naar.z);
+    }
+
+    private Vec3 stand(BlockPos t) {
+        Vec3 v = GsBeweging.stand(mob.level(), t);
+        return midden == 0 ? v : v.add(midden, 0, midden);
     }
 
     public void kijkNaar(Vec3 p) {
@@ -209,46 +220,75 @@ public final class GsMonsterBrein {
             laatLos(nu, true);
             return;
         }
-        GsMonsterSoort.Aanval a = soort.aanvallen().get(0);
-        boolean zelfdeTile = hier.getX() == daar.getX() && hier.getZ() == daar.getZ();
-        boolean inBereik = !zelfdeTile && (a.bereik() <= 1 ? GsPad.naast(hier, daar) : GsPad.afstand(hier, daar) <= a.bereik());
-        if (zelfdeTile && nu >= bevrorenTot) {
+        GsVechter v = (GsVechter) mob;
+        boolean eronder = v.gsAfstand(daar, hier) == 0;   // (the player stands on (under) its body)
+        List<GsMonsterSoort.Aanval> kan = eronder ? List.of() : inBereik(v, hier, daar);
+        if (eronder && nu >= bevrorenTot) {
             stapOpzij(level, hier);
-        } else if (!inBereik && nu >= bevrorenTot) {
+        } else if (kan.isEmpty() && nu >= bevrorenTot) {
             BlockPos naast = daar;
-            int best = Integer.MAX_VALUE;
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                BlockPos t = daar.relative(dir);
-                int af = GsPad.afstand(t, hier);
-                if (af < best) {
-                    best = af;
-                    naast = t;
+            if (v.gsGrootte() <= 1) {
+                int best = Integer.MAX_VALUE;
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos t = daar.relative(dir);
+                    int af = GsPad.afstand(t, hier);
+                    if (af < best) {
+                        best = af;
+                        naast = t;
+                    }
                 }
             }
             domStap(level, naast, false);
             BlockPos nieuw = tile();
-            inBereik = a.bereik() <= 1 ? GsPad.naast(nieuw, daar) : GsPad.afstand(nieuw, daar) <= a.bereik() && !nieuw.equals(daar);
+            kan = v.gsAfstand(daar, nieuw) == 0 ? List.of() : inBereik(v, nieuw, daar);
         }
-        if (inBereik) {
+        if (!kan.isEmpty()) {
             laatsteKans = nu;
             kijkNaar(doel.position());
             if (nu >= aanvalKlaar) {
-                aanvalKlaar = nu + a.snelheid();
-                laatsteSpeler = doel.getUUID();
-                laatsteGevecht = nu;
-                if (mob instanceof GsMonsterEntity me) {
-                    me.gsAanvalGeluid();
-                }
-                mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
-                if (a.bereik() <= 1) {
-                    GsSchade.npcValtAan(mob, stats(nu), doel, a.type(), a.maxHit());
-                } else {
-                    GsMonsters.projectiel(mob, doel, a, nu);
-                }
+                valAan(level, doel, kan.size() == 1 ? kan.get(0) : kan.get(mob.getRandom().nextInt(kan.size())), nu);
             }
         } else if (nu - laatsteKans > 16) {
             laatLos(nu, false);
         }
+    }
+
+    /**
+     * The attacks that reach the player on {@code daar} from {@code hier}: melee from a melee spot of its body (straight next to its
+     * square, {@link GsVechter#gsMeleePlek}), the others within their reach of its nearest tile.
+     */
+    List<GsMonsterSoort.Aanval> inBereik(GsVechter v, BlockPos hier, BlockPos daar) {
+        List<GsMonsterSoort.Aanval> uit = new ArrayList<>(2);
+        for (GsMonsterSoort.Aanval a : soort.aanvallen()) {
+            if (a.bereik() <= 1 ? v.gsMeleePlek(daar, hier) : v.gsAfstand(daar, hier) <= a.bereik()) {
+                uit.add(a);
+            }
+        }
+        return uit;
+    }
+
+    /**
+     * Golf 4: one attack on this player now (its animation starts now). Melee with {@code raakTick} 0 lands at once (golf 3), with a
+     * raakTick it lands that many game ticks later; a projectile is released at its raakTick and then flies (MECHANIEK 5.6). The roll
+     * is made now, the protection prayer counts when it lands. Returns the rolled damage.
+     */
+    public int valAan(ServerLevel level, ServerPlayer doel, GsMonsterSoort.Aanval a, long nu) {
+        aanvalKlaar = nu + a.snelheid();
+        laatsteSpeler = doel.getUUID();
+        laatsteGevecht = nu;
+        if (mob instanceof GsMonsterEntity me) {
+            me.gsAanvalStart(a);
+        }
+        mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+        if (a.projectiel()) {
+            return GsMonsters.projectiel(mob, doel, a, nu);
+        }
+        if (a.raakTick() <= 0) {
+            return GsSchade.npcValtAan(mob, stats(nu), doel, a.type(), a.maxHit());
+        }
+        int s = GsSchade.rol(stats(nu), doel, a.type(), a.maxHit());
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtTick.planNpcTreffer(nu + a.raakTick(), mob, doel, s, a.type());
+        return s;
     }
 
     /** Its numbers now (weakened: Aanvallen, Boogschieten and Magie -5 %). */
@@ -376,7 +416,7 @@ public final class GsMonsterBrein {
         schade.merge(door.getUUID(), s, Integer::sum);
         laatsteSpeler = door.getUUID();
         laatsteGevecht = nu;
-        if (doelwit == null && hp > 0 && nu >= terugTot) {
+        if (doelwit == null && hp > 0 && nu >= terugTot && (!(mob instanceof GsMonsterEntity me) || me.gsVechtTerug())) {
             doelwit = door.getUUID();
             laatsteKans = nu;
             aanvalKlaar = Math.max(aanvalKlaar, nu + 1);

@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.entity.ChickenRenderer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -38,7 +37,7 @@ public final class GsKernClient {
     }
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(GuhscapeFeature.KIP.get(), ChickenRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> nl.juiced.guhs.feature.guhscape.mob.model.client.GsModelClient.kip(event));   // (golf 4 monsters: the kip model)
         modBus.addListener((RegisterGuiLayersEvent event) -> event.registerBelowAll(Guhs.id("guhscape_wereld"), GsOverlay::tekenWereld));
         GsKoppelingClient.init();
         GsPadZienClient.init(modBus);   // (loop fix: pad zien + frame log)

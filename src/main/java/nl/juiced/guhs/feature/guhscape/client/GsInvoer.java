@@ -213,7 +213,11 @@ public final class GsInvoer {
         for (GsPicker.Doel d : r.doelen()) {
             Component naam = naam(d);
             switch (d.soort()) {
-                case KIP -> uit.add(regel("gui.guhs.guhscape.actie.aanvallen", naam, "aanval", d, gx, gy, true));
+                case KIP -> {
+                    if (!nl.juiced.guhs.feature.guhscape.mob.model.client.GsModelClient.vredig(d.entity())) {   // (golf 4: peaceful animals)
+                        uit.add(regel("gui.guhs.guhscape.actie.aanvallen", naam, "aanval", d, gx, gy, true));
+                    }
+                }
                 case ITEM -> uit.add(regel("gui.guhs.guhscape.actie.pakken", naam, "pak", d, gx, gy, true));
                 case BOOM -> uit.add(regel("gui.guhs.guhscape.actie.hakken", naam, "hak", d, gx, gy, true));
                 case LOKET -> uit.add(regel("gui.guhs.guhscape.actie.bankieren", naam, "bank", d, gx, gy, true));

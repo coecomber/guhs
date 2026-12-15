@@ -70,6 +70,10 @@ public final class GsMonsters {
 
     /** Which entity type wears this monster. */
     static Supplier<? extends EntityType<? extends Mob>> type(GsMonsterSoort s) {
+        Supplier<? extends EntityType<? extends Mob>> model = nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.type(s);   // (golf 4: data monsters)
+        if (model != null) {
+            return model;
+        }
         if (s == GsMonsterSoort.RAT) {
             return GsGevechtFeature.RAT;
         }
@@ -119,6 +123,7 @@ public final class GsMonsters {
                 LOG.error("Guhscape: monsters of {} failed", s.id(), e);
             }
         }
+        nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.tickLos(level, nu);   // (golf 4: monsters without a spawn point)
         GsGevechtTick.naNpcs(level, nu);
     }
 
@@ -158,6 +163,7 @@ public final class GsMonsters {
         if (m == null) {
             return null;
         }
+        nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.naMaak(m, s.soort());   // (golf 4: the data monster's variant)
         Vec3 p = GsBeweging.stand(level, t);
         m.snapTo(p.x, p.y, p.z, level.getRandom().nextFloat() * 360f, 0f);
         GsMonsterBrein b = ((GsMonsterEntity) m).gsBrein();
@@ -177,12 +183,12 @@ public final class GsMonsters {
     }
 
     /** A monster's ranged or magic attack: rolled now, lands later (MECHANIEK 5.6); the prayer counts at landing. */
-    static void projectiel(Mob bron, ServerPlayer p, GsMonsterSoort.Aanval a, long nu) {
+    static int projectiel(Mob bron, ServerPlayer p, GsMonsterSoort.Aanval a, long nu) {
         BlockPos van = ((GsMonsterEntity) bron).gsBrein().tile(), naar = GsTick.loper(p).tile;
         int d = GsPad.afstand(van, naar);
         int vertraging = a.type() == GsAanvalType.MAGIE ? GsFormules.vertragingMagie(d) : GsFormules.vertragingBoog(d);
         int schade = GsSchade.rol(((GsMonsterEntity) bron).gsStats(), p, a.type(), a.maxHit());
-        GsGevechtTick.planNpcTreffer(nu + vertraging, bron, p, schade, a.type());
+        GsGevechtTick.planNpcTreffer(nu + Math.max(0, a.raakTick()) + vertraging, bron, p, schade, a.type());   // (golf 4: released at its raakTick)
         if (bron.level() instanceof ServerLevel sl) {
             Vec3 a0 = bron.position().add(0, bron.getBbHeight() * 0.6, 0), b0 = p.position().add(0, 1, 0);
             for (int i = 0; i <= 8; i++) {
@@ -190,5 +196,6 @@ public final class GsMonsters {
                 sl.sendParticles(a.type() == GsAanvalType.MAGIE ? ParticleTypes.WITCH : ParticleTypes.CRIT, q.x, q.y, q.z, 1, 0, 0, 0, 0);
             }
         }
+        return schade;
     }
 }

@@ -282,8 +282,8 @@ public final class GsQuestBouw {
         }
         int[] w = GsQuestPlekken.P_WEI;
         double cx = GsQuestPlekken.PROEF_X + (w[0] + w[2]) / 2.0 + 0.5, cz = GsQuestPlekken.PROEF_Z + (w[1] + w[3]) / 2.0 + 0.5;
-        spawnDier(level, EntityType.COW, cx - 1.5, cz);
-        Entity schaap = spawnDier(level, EntityType.SHEEP, cx + 1.5, cz + 1);
+        spawnDier(level, nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.STAD_KOE.get(), cx - 1.5, cz);   // (golf 4: the models' look)
+        Entity schaap = spawnDier(level, nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.STAD_SCHAAP.get(), cx + 1.5, cz + 1);
         if (schaap instanceof net.minecraft.world.entity.animal.sheep.Sheep sh) {
             sh.setColor(DyeColor.WHITE);
         }

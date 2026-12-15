@@ -3,8 +3,6 @@ package nl.juiced.guhs.feature.guhscape.mob;
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 
 import net.minecraft.server.level.ServerLevel;
@@ -20,13 +18,11 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * The Guhscape rat (SKILLS 25, Knabbelstede): a bigger, grey-brown cousin of the pieppiepmuisje (its GeckoLib model, an own texture
- * {@code gs_rat}), with the monster framework's rules ({@link GsMonsterSoort#RAT}). Also the base for other monsters that need no
- * vanilla behaviour.
+ * The Guhscape rat (SKILLS 25, Knabbelstede), with the monster framework's rules ({@link GsMonsterSoort#RAT}). Golf 4: the models
+ * session's {@code rattenzwerm_ratje} model without its cork hat (drawn by {@code mob/model/client/GsModelRenderer}; it was a grey
+ * pieppiepmuisje). Also the base of the riool's rats (which keep their own renderer and controllers).
  */
 public class GsRat extends PathfinderMob implements GsMonsterEntity, GeoEntity {
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final GsMonsterBrein brein;
 
@@ -47,6 +43,27 @@ public class GsRat extends PathfinderMob implements GsMonsterEntity, GeoEntity {
     @Override
     public GsMonsterBrein gsBrein() {
         return brein;
+    }
+
+    /** Only the test area's own rat type (the riool's rats trigger their own animations). */
+    private boolean eigenType() {
+        return getType() == nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.RAT.get();
+    }
+
+    @Override
+    public void gsAanvalStart(GsMonsterSoort.Aanval a) {
+        GsMonsterEntity.super.gsAanvalStart(a);
+        if (eigenType()) {
+            triggerAnim(nl.juiced.guhs.feature.guhscape.mob.model.GsModelAnim.ACTIE, "aanval_melee");
+        }
+    }
+
+    @Override
+    public void gsGeraakt(net.minecraft.server.level.ServerPlayer door, int schade) {
+        GsMonsterEntity.super.gsGeraakt(door, schade);
+        if (eigenType() && schade > 0 && brein.levend()) {
+            triggerAnim(nl.juiced.guhs.feature.guhscape.mob.model.GsModelAnim.ACTIE, "geraakt");
+        }
     }
 
     @Override
@@ -126,7 +143,8 @@ public class GsRat extends PathfinderMob implements GsMonsterEntity, GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("beweeg", 3, state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
+        nl.juiced.guhs.feature.guhscape.mob.model.GsModelAnim.standaard(this, controllers,
+                nl.juiced.guhs.feature.guhscape.mob.model.GsModelData.model("rattenzwerm_ratje"));
     }
 
     @Override
