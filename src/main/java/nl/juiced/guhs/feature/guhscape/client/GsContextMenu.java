@@ -29,6 +29,7 @@ public final class GsContextMenu {
     public static void open(int schermX, int schermY, List<GsMenuRegel> l) {
         Minecraft mc = Minecraft.getInstance();
         Font font = mc.font;
+        l = nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.kiesMenu(l);   // (golf 3: Shift + right click = choose the left click)
         List<GsMenuRegel> alle = new ArrayList<>(l);
         alle.add(new GsMenuRegel(Component.translatable("gui.guhs.guhscape.menu.annuleren"), null, () -> {
         }));

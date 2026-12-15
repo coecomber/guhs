@@ -20,6 +20,17 @@ public final class GsMuziekClient {
     private GsMuziekClient() {
     }
 
+    /** The music volume 0..100 (0 = off), for the settings slice (golf 3). */
+    public static int volume() {
+        GsMuziekInstellingen.laad();
+        return GsMuziekInstellingen.volume;
+    }
+
+    public static void zetVolume(int v) {
+        GsMuziekInstellingen.volume = Math.max(0, Math.min(100, v));
+        GsMuziekInstellingen.bewaar();
+    }
+
     public static void init(IEventBus modBus) {
         GsMuziekInstellingen.laad();
         GsZijpaneelHaak.registreer(GsMuziekPaneel.INSTANTIE);

@@ -72,7 +72,7 @@ final class GsChatPaneel {
         List<FormattedCharSequence> regels = new ArrayList<>();
         List<Integer> kleuren = new ArrayList<>();
         for (GsUiStaat.Regel r : GsUiStaat.BERICHTEN) {
-            if (!toon(r.soort())) {
+            if (!nl.juiced.guhs.feature.guhscape.client.instellingen.GsChatFilters.toon(r, GsUiStaat.BERICHTEN) || !toon(r.soort())) {   // (golf 3: chat filters)
                 continue;
             }
             for (FormattedCharSequence s : GsUiTeken.font().split(r.tekst(), tw)) {

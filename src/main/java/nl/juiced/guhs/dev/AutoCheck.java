@@ -774,6 +774,24 @@ public final class AutoCheck {
                     }
                     return true;
                 };
+            case "rkey":
+                // rkey <glfw key code> [shift]: (1.14 Guhscape golf 3) a REAL key press + release through the game's own keyboard
+                // handler (mixins included: Guhscape's F-keys), e.g. rkey 290 = F1, rkey 292 shift = Shift+F3
+                return mc2 -> {
+                    int k = Integer.parseInt(a[1]);
+                    int mods = a.length > 2 && a[2].equalsIgnoreCase("shift") ? org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT : 0;
+                    try {
+                        var m = net.minecraft.client.KeyboardHandler.class.getDeclaredMethod("keyPress", long.class, int.class,
+                                net.minecraft.client.input.KeyEvent.class);
+                        m.setAccessible(true);
+                        var ev = new net.minecraft.client.input.KeyEvent(k, 0, mods);
+                        m.invoke(mc2.keyboardHandler, mc2.getWindow().handle(), 1, ev);
+                        m.invoke(mc2.keyboardHandler, mc2.getWindow().handle(), 0, ev);
+                    } catch (ReflectiveOperationException | RuntimeException e) {
+                        problem("rkey: " + e + (e.getCause() != null ? " / " + e.getCause() : ""));
+                    }
+                    return true;
+                };
             case "rscroll":
                 // rscroll <guiX> <guiY> <amount>: a REAL mouse wheel step there (through the game's mouse handler, like rclick)
                 return mc2 -> {

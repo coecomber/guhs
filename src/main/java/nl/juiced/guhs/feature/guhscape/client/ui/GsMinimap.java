@@ -127,7 +127,7 @@ final class GsMinimap {
     // ---- drawing --------------------------------------------------------------------------------------------------------------
 
     private static float draai() {
-        if (!GsUiStaat.minimapDraait) {
+        if (!nl.juiced.guhs.feature.guhscape.client.instellingen.GsInstellingen.aan("ui.minimap_draait", true)) {   // (golf 3: saved setting)
             return 0f;
         }
         return (float) Math.toRadians(180.0 - Minecraft.getInstance().gameRenderer.getMainCamera().yRot());

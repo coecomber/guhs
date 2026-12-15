@@ -123,7 +123,7 @@ final class GsZijpaneel {
                 if (sub != null) {
                     sub.teken(g, r[0], r[1], r[2], r[3], mx, my, tip);
                 } else {
-                    instellingen(g, r, mx, my);
+                    nl.juiced.guhs.feature.guhscape.client.instellingen.GsInstellingenTab.teken(g, r[0], r[1], r[2], r[3], mx, my, tip);   // (golf 3: instellingen)
                 }
             }
         }
@@ -322,7 +322,7 @@ final class GsZijpaneel {
         if (st.isEmpty()) {
             return null;
         }
-        List<GsItemActie> acties = GsItemActie.voor(st);
+        List<GsItemActie> acties = nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.items(st);   // (golf 3: own order)
         MutableComponent c = acties.get(0).naam().copy().append(" ").append(st.getHoverName().copy().withColor(0xFFC890));
         if (acties.size() > 1) {
             c.append(Component.translatable("guhscape.muis.meer", acties.size() - 1).withColor(0xC8B898));
@@ -364,6 +364,11 @@ final class GsZijpaneel {
         if (GsUiStaat.tab == 7 && GsZijpaneelHaak.geopend() != null) {
             int[] r = inhoud();
             GsZijpaneelHaak.geopend().druk(mx, my, knop, r[0], r[1], r[2], r[3]);
+            return;
+        }
+        if (GsUiStaat.tab == 7) {
+            int[] r = inhoud();
+            nl.juiced.guhs.feature.guhscape.client.instellingen.GsInstellingenTab.druk(mx, my, knop, r[0], r[1], r[2], r[3]);   // (golf 3: instellingen)
             return;
         }
         if (GsUiStaat.tab == 7 && knop == 0) {
@@ -425,7 +430,7 @@ final class GsZijpaneel {
         }
         ItemStack st = GsUiStaat.VAKKEN.get(v);
         if (!st.isEmpty()) {
-            voerUit(v, GsItemActie.voor(st).get(0));
+            voerUit(v, nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.items(st).get(0));   // (golf 3: own order, shift = drop)
         }
     }
 
@@ -439,7 +444,7 @@ final class GsZijpaneel {
 
     private static void menu(int v, ItemStack st, double mx, double my) {
         List<GsMenuRegel> regels = new ArrayList<>();
-        for (GsItemActie a : GsItemActie.voor(st)) {
+        for (GsItemActie a : nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.items(st)) {   // (golf 3: own order)
             regels.add(new GsMenuRegel(a.naam(), st.getHoverName(), () -> voerUit(v, a)));
         }
         float s = GsUiTeken.schaal();   // (kern's menu works in GUI-scaled coordinates, the interface in its own logical pixels)

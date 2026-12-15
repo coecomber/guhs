@@ -90,16 +90,19 @@ public final class GsCamera {
         if (mc.screen == null && !GsContextMenu.isOpen()) {
             int lr = (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_LEFT) ? 1 : 0) - (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_RIGHT) ? 1 : 0);
             int ud = (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_UP) ? 1 : 0) - (InputConstants.isKeyDown(w, GLFW.GLFW_KEY_DOWN) ? 1 : 0);
-            yaw += lr * DRAAI_TOETS * dt;
-            pitch = Mth.clamp(pitch + ud * KANTEL_TOETS * dt, PITCH_MIN, PITCH_MAX);
+            float pijl = nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.pijltjes();   // (golf 3: settings)
+            yaw += lr * DRAAI_TOETS * pijl * dt;
+            pitch = Mth.clamp(pitch + ud * KANTEL_TOETS * pijl * dt, PITCH_MIN, PITCH_MAX);
         }
         if (slepen) {
             double mx = mc.mouseHandler.xpos(), my = mc.mouseHandler.ypos();
-            yaw += (float) (mx - sleepX) * DRAAI_MUIS;
-            pitch = Mth.clamp(pitch + (float) (my - sleepY) * KANTEL_MUIS, PITCH_MIN, PITCH_MAX);
+            float muis = nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.muis();   // (golf 3: settings)
+            yaw += (float) (mx - sleepX) * DRAAI_MUIS * muis;
+            pitch = Mth.clamp(pitch + (float) (my - sleepY) * KANTEL_MUIS * muis, PITCH_MIN, PITCH_MAX);
             sleepX = mx;
             sleepY = my;
         }
+        afstand = Mth.clamp(afstand, nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.zoomMin(), nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.zoomMax());   // (golf 3: zoom limits from the settings)
         float k = 1f - (float) Math.exp(-dt * 14.0);
         yawNu += Mth.wrapDegrees(yaw - yawNu) * k;
         pitchNu += (pitch - pitchNu) * k;
@@ -109,14 +112,14 @@ public final class GsCamera {
     /** Middle mouse button down / up: drag to rotate. */
     public static void sleep(boolean aan) {
         Minecraft mc = Minecraft.getInstance();
-        slepen = aan;
+        slepen = aan && nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.middelknop();   // (golf 3: middle button may be switched off)
         sleepX = mc.mouseHandler.xpos();
         sleepY = mc.mouseHandler.ypos();
     }
 
     /** The scroll wheel: one notch = 12 % closer / further. */
     public static void zoom(double notches) {
-        afstand = Mth.clamp(afstand * Math.pow(0.88, notches), AFSTAND_MIN, AFSTAND_MAX);
+        afstand = Mth.clamp(afstand * Math.pow(0.88, notches), nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.zoomMin(), nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.zoomMax());   // (golf 3: settings)
     }
 
     /** The camera for this frame, or null when Guhscape is not in charge (called by the camera mixin). */

@@ -49,7 +49,7 @@ final class GsUiTeken {
         Window w = Minecraft.getInstance().getWindow();
         int gs = Math.max(1, w.getGuiScale());
         int maxFit = Math.max(1, Math.min(w.getWidth() / MIN_W, w.getHeight() / MIN_H));
-        return Math.max(1, Math.min(maxFit, gs + GsUiStaat.grootteExtra));
+        return Math.max(1, Math.min(maxFit, gs + nl.juiced.guhs.feature.guhscape.client.instellingen.GsInstellingen.getal("ui.grootte", 0)));   // (golf 3: saved setting)
     }
 
     /** The pose scale from gui coordinates to logical ones. */

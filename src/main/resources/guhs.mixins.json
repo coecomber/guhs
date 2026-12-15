@@ -33,6 +33,7 @@
     "client.FtbQuestsLocaleMixin",
     "client.GsCameraMixin",
     "client.GsMuisMixin",
+    "client.GsToetsMixin",
     "client.GuhrioCameraMixin",
     "client.LevelRendererMixin",
     "client.UHudEmotePoseMixin",

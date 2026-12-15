@@ -1,0 +1,184 @@
+# 1.14 Guhscape golf 3, slice instellingen (round 1 of 2): F-keys (F1-F4 + Shift+F3 = debug), tab 7, every category of the
+# settings screen, the key dialog (F5 -> Inventaris), hulpjes (true tile, destination, metronome, big splats, item names),
+# shift-click drop + Shift+right-click left-click choice. A few settings are changed here; round 2 (guhscape_g3_instellingen2.txt,
+# a NEW client start) checks they are still there.
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_instellingen.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+# 1920x1080 at GUI scale 2 = interface k 2: logical pixels = gui pixels (960x540). Side panel 818,293; tab 7 at 936,520;
+# tab content 825,323 (126x185). Settings screen 300,139 (360x262): categories x 354, y 188 + 22*i; rows from y 179, 20 high.
+# Key dialog 320,143: tab 0 key button 453,192; picker F5 494,227.
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+/gamerule doDaylightCycle false
+guiscale 2
+wait 40
+/guhs guhscape reset speler
+wait 10
+/guhs guhscape in
+wait 80
+waitrender 300
+/guhs guhscape tp testgebied
+wait 60
+waitrender 300
+mouse 10 10
+wait 5
+shot g3i_01_binnen gui
+
+section F-keys: F3 spreuken, F2 gebeden, F4 uitrusting, F1 inventaris
+rkey 292
+wait 5
+shot g3i_02_f3_spreuken gui
+rkey 291
+wait 5
+shot g3i_03_f2_gebeden gui
+rkey 293
+wait 5
+shot g3i_04_f4_uitrusting gui
+rkey 290
+wait 5
+shot g3i_05_f1_inventaris gui
+
+section Shift+F3 = the vanilla debug screen (and off again)
+rkey 292 shift
+wait 10
+shot g3i_06_shift_f3_debug gui
+rkey 292 shift
+wait 5
+
+section tab 7 (Instellingen)
+rclick 936 520 0
+wait 5
+mouse 918 381
+wait 5
+shot g3i_07_tab_instellingen gui
+
+section the settings screen: every category
+rclick 888 428 0
+wait 10
+mouse 470 189
+wait 5
+shot g3i_08_bediening gui
+rclick 354 210 0
+wait 5
+mouse 470 229
+wait 5
+shot g3i_09_camera gui
+rclick 354 232 0
+wait 5
+mouse 470 330
+wait 5
+shot g3i_10_chat_xp gui
+rclick 354 254 0
+wait 5
+shot g3i_11_geluid gui
+rclick 354 276 0
+wait 5
+shot g3i_12_weergave gui
+rclick 354 298 0
+wait 5
+mouse 470 249
+wait 5
+shot g3i_13_hulpjes gui
+
+section change a few settings (round 2 checks them after a restart)
+# Hulpjes row 3: metronome sound on
+rclick 470 249 0
+wait 3
+# Chat & XP: druppelplek -> Midden (row 6, right part of the choice), snelheid -> Snel (row 5)
+rclick 354 232 0
+wait 3
+rclick 630 309 0
+wait 3
+rclick 630 289 0
+wait 3
+mouse 700 120
+wait 5
+shot g3i_14_chat_gewijzigd gui
+# Camera: zoom veraf + (row 1 plus)
+rclick 354 210 0
+wait 3
+rclick 640 209 0
+wait 3
+# Bediening: shift-klik = laten vallen ON (row 3)
+rclick 354 188 0
+wait 3
+rclick 470 249 0
+wait 3
+mouse 700 120
+wait 5
+shot g3i_15_bediening_gewijzigd gui
+rclick 354 320 0
+wait 5
+shot g3i_16_linksklik_leeg gui
+rclick 617 381 0
+wait 10
+
+section the key dialog: F5 on Inventaris
+rclick 888 450 0
+wait 10
+mouse 700 120
+wait 5
+shot g3i_17_toetsen gui
+rclick 453 192 0
+wait 5
+mouse 494 227
+wait 5
+shot g3i_18_kiezer gui
+rclick 494 227 0
+wait 5
+mouse 453 192
+wait 5
+shot g3i_19_f5_gezet gui
+rclick 597 377 0
+wait 10
+rkey 292
+wait 5
+rkey 294
+wait 5
+shot g3i_20_f5_inventaris gui
+
+section hulpjes: walk (true tile + destination + metronome), items on the ground, a fight (big splats)
+/guhs guhscape inv demo
+wait 10
+rkey 294
+wait 5
+key sneak on
+rclick 843 337 0
+wait 5
+rclick 873 337 0
+wait 5
+key sneak off
+wait 20
+mouse 480 200
+wait 5
+shot g3i_21_laten_vallen gui
+/guhs guhscape rennen uit
+/guhs guhscape loop 9 -2
+wait 9
+shot g3i_22_echte_tegel gui
+wait 6
+shot g3i_23_echte_tegel gui
+wait 200
+/guhs guhscape aanval
+wait 160
+shot g3i_24_splats gui
+wait 8
+shot g3i_25_splats gui
+wait 100
+
+section Shift + right click on an item: choose the left click
+rkey 294
+wait 3
+key sneak on
+rclick 903 337 1
+wait 5
+key sneak off
+shot g3i_26_linksklik_kiezen gui
+rclick 500 100 0
+wait 5
+
+section out
+/guhs guhscape uit
+wait 40
+quit

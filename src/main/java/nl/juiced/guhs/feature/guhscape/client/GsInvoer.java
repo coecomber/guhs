@@ -232,7 +232,7 @@ public final class GsInvoer {
         }
         uit.addAll(onderzoek);
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.regels(uit, gx, gy);   // (slice stad: "Praten-met" a townsguh)
-        return uit;
+        return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 
     private static GsMenuRegel regel(String actie, Component naam, String soort, GsPicker.Doel d, double gx, double gy, boolean kruis) {

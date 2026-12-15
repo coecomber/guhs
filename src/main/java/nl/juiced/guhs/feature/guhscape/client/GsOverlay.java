@@ -87,7 +87,7 @@ public final class GsOverlay {
         float partial = delta.getGameTimeDeltaPartialTick(false);
         long nu = System.currentTimeMillis();
         BlockPos doel = GsLoopClient.doelTile;
-        if (doel != null) {
+        if (doel != null && nl.juiced.guhs.feature.guhscape.client.instellingen.GsInstellingen.aan("hulp.bestemming", true)) {   // (golf 3: hulpje on/off)
             tegel(g, doel, 0xC0FFE040);
         }
         Font font = mc.font;
@@ -146,11 +146,16 @@ public final class GsOverlay {
 
     private static void splatTeken(GuiGraphicsExtractor g, Font font, int cx, int cy, Splat sp) {
         int kleur = sp.soort == GsPayloads.SPLAT_MIS ? BLAUW : sp.soort == GsPayloads.SPLAT_HEEL ? 0xFF30A040 : ROOD;
+        if (nl.juiced.guhs.feature.guhscape.client.instellingen.GsHulpjes.groteSplats(g, cx, cy)) {   // (golf 3: bigger hitsplats, drawn around 0,0 at 1.5x)
+            cx = 0;
+            cy = 0;
+        }
         rondje(g, cx, cy, 7, 0xFF1A0A08);
         rondje(g, cx, cy, 6, kleur);
         rondje(g, cx - 2, cy - 2, 2, licht(kleur));
         String t = Integer.toString(sp.schade);
         g.text(font, t, cx - font.width(t) / 2, cy - 3, 0xFFFFFFFF, true);
+        nl.juiced.guhs.feature.guhscape.client.instellingen.GsHulpjes.splatKlaar(g);   // (golf 3)
     }
 
     /** The colour a third of the way to white (the shine on a splat). */

@@ -1,0 +1,84 @@
+# 1.14 Guhscape golf 3, slice instellingen (round 2 of 2, a NEW client start after guhscape_g3_instellingen.txt): are the
+# settings of round 1 still there? F5 opens Inventaris (F3 still Spreuken), XP drops in the middle + fast, metronome sound on,
+# shift-click drop on, zoom veraf 28. Then XP drops with the counter.
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_instellingen2.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+/guhs guhscape in
+wait 80
+waitrender 300
+/guhs guhscape tp testgebied
+wait 60
+waitrender 300
+
+section F-keys after the restart: F3 spreuken, F5 inventaris
+rkey 292
+wait 5
+mouse 10 10
+shot g3i2_01_f3_spreuken gui
+rkey 294
+wait 5
+shot g3i2_02_f5_inventaris gui
+
+section XP drops in the middle, with the counter
+/guhs guhscape xp houthakken 4
+wait 4
+shot g3i2_03_xp_midden gui
+wait 10
+shot g3i2_04_xp_midden gui
+
+section the settings screen after the restart
+rclick 936 520 0
+wait 5
+rclick 888 428 0
+wait 10
+rclick 354 188 0
+wait 5
+mouse 700 120
+wait 5
+shot g3i2_05_bediening gui
+rclick 354 210 0
+wait 5
+shot g3i2_06_camera gui
+rclick 354 232 0
+wait 5
+shot g3i2_07_chat_xp gui
+rclick 354 298 0
+wait 5
+shot g3i2_08_hulpjes gui
+rclick 617 381 0
+wait 5
+rclick 888 450 0
+wait 10
+mouse 700 120
+wait 5
+shot g3i2_09_toetsen gui
+
+section put everything back (Standaard in the key dialog and per category)
+rclick 368 377 0
+wait 5
+rclick 597 377 0
+wait 5
+rclick 888 428 0
+wait 10
+rclick 354 188 0
+rclick 443 381 0
+rclick 354 210 0
+rclick 443 381 0
+rclick 354 232 0
+rclick 443 381 0
+rclick 354 298 0
+rclick 443 381 0
+wait 5
+shot g3i2_10_standaard gui
+rclick 617 381 0
+wait 5
+
+section out
+/guhs guhscape uit
+wait 40
+quit
