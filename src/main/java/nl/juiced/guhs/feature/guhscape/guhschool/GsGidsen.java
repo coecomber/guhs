@@ -24,7 +24,6 @@ import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
 import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 import nl.juiced.guhs.feature.guhscape.kern.GsPad;
 import nl.juiced.guhs.feature.guhscape.kern.GsTick;
-import nl.juiced.guhs.feature.guhscape.stad.GsStad;
 
 /**
  * The Guhschool's guides (one per station, names and tone from guhscape/verhaal/VERHAAL.md and GUHSCHOOL.md): what they wear, keeping
@@ -94,7 +93,6 @@ public final class GsGidsen {
         }
         g.zetGids(id);
         g.thuis = plek.immutable();
-        g.addTag(GsStad.TAG);   // (the kern lets Knabbelstede's own creatures in: GsStad.magErin; no extra kern hook)
         g.snapTo(plek.getX() + 0.5, plek.getY(), plek.getZ() + 0.5, yaw, 0f);
         g.setYHeadRot(yaw);
         g.setYBodyRot(yaw);

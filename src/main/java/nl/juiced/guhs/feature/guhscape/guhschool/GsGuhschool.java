@@ -762,7 +762,7 @@ public final class GsGuhschool {
         }
         BlockPos a = anker(plek);
         if (a != null) {
-            for (int r = 0; r <= 2; r++) {
+            for (int r = 1; r <= 3; r++) {   // (beside the object, not on top of it)
                 for (int dx = -r; dx <= r; dx++) {
                     for (int dz = -r; dz <= r; dz++) {
                         BlockPos q = GsPad.grond(level, a.getX() + dx, o.getY() + GsGuhschoolData.GRAS_Y + 1, a.getZ() + dz);

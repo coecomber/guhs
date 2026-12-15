@@ -28,11 +28,13 @@ wait 20
 mouse 10 10
 click 713 463
 gui close
+gui keep
 wait 100
 waitrender 400
 wait 40
 shot g3_guhschool_01_keuze gui
 press Rondleiding volgen
+gui close
 wait 30
 mouse 10 10
 shot g3_guhschool_02_start gui
@@ -135,7 +137,7 @@ shot g3_guhschool_29_roeisnor_praten gui
 
 section the boat: Instappen -> fade -> Knabbelstede
 /guhs guhscape guhschool instappen
-wait 50
+wait 62
 shot g3_guhschool_30_varen gui
 wait 60
 waitrender 400
