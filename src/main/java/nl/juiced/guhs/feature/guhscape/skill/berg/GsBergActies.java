@@ -101,12 +101,8 @@ public final class GsBergActies {
         return null;
     }
 
-    /** The name of an item id: the item's own name, or (another agent's item that isn't there) a made-up "Bronzen dolk". */
+    /** The name of an item id: its lang key, falling back to a made-up "Bronzen dolk" (another agent's item without a name yet). */
     static Component itemNaam(String id) {
-        ItemStack s = GsBergItems.stapel(id, 1);
-        if (!s.isEmpty()) {
-            return s.getHoverName();
-        }
         String rest = id.startsWith("gs_") ? id.substring(3) : id;
         int i = rest.indexOf('_');
         String tekst = i > 0 ? GsBergItems.bijvoeglijk(rest.substring(0, i)) + " " + rest.substring(i + 1).replace('_', ' ') : rest;

@@ -1,8 +1,8 @@
 # 1.14 Guhscape golf 3, skills-berg: the test corner (every rock, the stations, two altars), mining, the oven and anvil screens,
 # pottery, runes; then the places in Knabbelstede (Kiezelkuil, Pluisaltaar, the smidse).
 # Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_berg.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
-# (1920x1080 at GUI scale 2 = 960x540 gui: the make screen is 408 wide at x 276; with tabs its first cell's middle is 319,215, a row is
-#  54 lower, a column 64 to the right)
+# (1920x1080 at GUI scale 2 = 960x540 gui: the make screen is 408 wide at x 276; first cell's middle: oven 319,189, anvil 319,215,
+#  wheel/kiln 319,260; a row is 54 lower, a column 64 to the right)
 section setup
 /gamemode creative
 /time set noon
@@ -61,10 +61,10 @@ section the oven: Smelten -> screen, Brons (Alles)
 gui keep
 /guhs guhscape berg doe oven
 wait 60
-mouse 319 215
+mouse 319 189
 wait 4
 shot berg_04_oven gui
-click 319 215
+click 319 189
 wait 260
 mouse 10 10
 shot berg_05_staven gui
@@ -91,14 +91,14 @@ shot berg_08_wiel gui
 click 319 260
 wait 160
 /guhs guhscape berg doe pottenoven
-wait 30
+wait 80
 click 319 260
 wait 160
 mouse 10 10
 shot berg_09_potten gui
 
 section runes at the Pluisaltaar
-/guhs guhscape berg doe altaar
+/guhs guhscape berg doe zucht
 wait 200
 shot berg_10_runen gui
 wait 10

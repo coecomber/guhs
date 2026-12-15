@@ -240,13 +240,14 @@ public final class GsBerg {
             if (b == null) {
                 return 0;
             }
-            String actie = soort.equals("mijn") || GsRots.van(soort) != null ? "berg_mijn" : soort.equals("altaar") ? "berg_runen" : "berg_station";
+            String actie = soort.equals("mijn") || GsRots.van(soort) != null ? "berg_mijn"
+                    : soort.equals("altaar") || GsRune.van(soort) != null ? "berg_runen" : "berg_station";
             return klik(p, actie, b) ? 1 : 0;
         })));
         event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(berg)));
     }
 
-    /** The nearest (within 24) full rock ("mijn" or a rock kind), altar ("altaar") or station (its id) to the player. */
+    /** The nearest (within 24) full rock ("mijn" or a rock kind), altar ("altaar" or a rune) or station (its id) to the player. */
     static BlockPos dichtsbij(ServerPlayer p, String soort) {
         BlockPos best = null;
         double bestD = Double.MAX_VALUE;
@@ -257,7 +258,7 @@ public final class GsBerg {
             if (st.getBlock() instanceof GsBergBlokken.Rots) {
                 ok = (soort.equals("mijn") || st.getValue(GsBergBlokken.Rots.SOORT) == rots) && st.getValue(GsBergBlokken.Rots.VOL);
             } else if (st.getBlock() instanceof GsBergBlokken.Altaar) {
-                ok = soort.equals("altaar");
+                ok = soort.equals("altaar") || st.getValue(GsBergBlokken.Altaar.RUNE).id.equals(soort);
             } else {
                 Station s = GsBergBlokken.station(st);
                 ok = s != null && s.id.equals(soort);
