@@ -93,6 +93,26 @@ wait 30
 waitrender 300
 shot g3_tut_08_oefenveld_naar_gids gui
 
+section station 10: the real kelderratten (agent gevecht) and fainting on the island
+/guhs guhscape guhschool station 10
+/guhs guhscape guhschool tp rattenhok
+wait 40
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_08b_rattenhok_rat gui
+/guhs guhscape guhschool flauw
+wait 60
+waitrender 300
+shot g3_tut_08c_flauw_schoolplein gui
+
 section station 13: the mini course of skills-dorp (place GS)
 /guhs guhscape guhschool station 13
 /guhs guhscape guhschool tp parcours

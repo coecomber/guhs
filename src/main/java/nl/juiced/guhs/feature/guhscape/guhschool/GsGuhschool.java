@@ -712,6 +712,12 @@ public final class GsGuhschool {
                     GsTutorial.begin(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
                     return 1;
                 })));
+        gs.then(Commands.literal("flauw").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+            // (test helper: a hit that knocks you out, through gevecht's real faint path -> GsKern.naarSpawn -> flauwPlek)
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            nl.juiced.guhs.feature.guhscape.gevecht.GsSchade.opSpeler(p, null, 999, nl.juiced.guhs.feature.guhscape.gevecht.GsAanvalType.ONWEERBAAR);
+            return 1;
+        }));
         gs.then(Commands.literal("afvinken").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             GsTutorial.Station st = GsTutorial.station(GsTutorial.nu(p));
