@@ -1,6 +1,8 @@
 package nl.juiced.guhs.mixin.client;
 
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -23,6 +25,10 @@ import nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDakenRegio;
  */
 @Mixin(RenderSectionRegion.class)
 public abstract class GsDakenRegioMixin implements GsDakenRegio {
+    @Shadow
+    @Final
+    private int minSectionY;
+
     @Unique
     private volatile int guhs$sig;
 
@@ -49,6 +55,6 @@ public abstract class GsDakenRegioMixin implements GsDakenRegio {
         if (s == 0 || layer != LightLayer.SKY) {
             return echt;
         }
-        return GsDaken.lucht(self, pos, echt, s);
+        return GsDaken.lucht(self, pos, echt, s, (this.minSectionY + 3) * 16 - 1);   // (the snapshot is 3 sections high)
     }
 }

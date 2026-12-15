@@ -169,6 +169,11 @@ public final class GsDaken {
      * {@link #ONDER} + a few blocks above the cut), the spot is lit as if outdoors. {@code g} answers hidden blocks as air.
      */
     public static int lucht(BlockGetter g, BlockPos pos, int echt, int s) {
+        return lucht(g, pos, echt, s, Integer.MAX_VALUE);
+    }
+
+    /** As above, looking up no higher than {@code maxY} (a mesh snapshot only holds the section and its neighbours). */
+    public static int lucht(BlockGetter g, BlockPos pos, int echt, int s, int maxY) {
         if (s == 0 || echt >= 15 || (s & 3) == 0) {
             return echt;
         }
@@ -178,7 +183,7 @@ public final class GsDaken {
         }
         BlockPos.MutableBlockPos m = pos.mutable();
         boolean verborgenGezien = false;
-        for (int y = pos.getY() + 1; y < snede + 24; y++) {
+        for (int y = pos.getY() + 1, tot = Math.min(snede + 24, maxY + 1); y < tot; y++) {
             m.setY(y);
             BlockState st = g.getBlockState(m);
             if (st.isAir()) {
