@@ -114,7 +114,7 @@ final class GsZijpaneel {
             case 0 -> inventaris(g, r, mx, my);
             case 1 -> uitrusting(g, r, mx, my, tip);
             case 2 -> skills(g, r, mx, my, tip);
-            case 3 -> quests(g, r, mx, my, tip);
+            case 3 -> nl.juiced.guhs.feature.guhscape.quest.client.GsQuestTab.teken(g, r[0], r[1], r[2], r[3], mx, my, tip);   // (golf 3 quests)
             case 4 -> leeg(g, r, "guhscape.gebeden.titel", "guhscape.gebeden.leeg");
             case 5 -> leeg(g, r, "guhscape.spreuken.titel", "guhscape.spreuken.leeg");
             case 6 -> leeg(g, r, "guhscape.vrienden.titel", "guhscape.vrienden.leeg");
@@ -359,6 +359,11 @@ final class GsZijpaneel {
                 sleepX = mx;
                 sleepY = my;
             }
+            return;
+        }
+        if (GsUiStaat.tab == 3) {
+            int[] r = inhoud();
+            nl.juiced.guhs.feature.guhscape.quest.client.GsQuestTab.druk(mx, my, knop, r[0], r[1], r[2], r[3]);   // (golf 3 quests)
             return;
         }
         if (GsUiStaat.tab == 7 && GsZijpaneelHaak.geopend() != null) {

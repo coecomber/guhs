@@ -172,6 +172,12 @@ public final class GsPoppetjeClient {
         }
     }
 
+    /** golf 3 quests: the guh that stands in for this player (for the conversation box's portrait), or null. */
+    @Nullable
+    public static GuhEntity portret(Player p) {
+        return kopie(p);
+    }
+
     /** The stand-in of this player (made when needed; a new one when the level changed). */
     @Nullable
     private static GuhEntity kopie(Player p) {

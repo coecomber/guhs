@@ -1,0 +1,192 @@
+# 1.14 Guhscape golf 3, slice quests: the tracker (box, minimap star/arrow, glowing marker over the target), the conversation box
+# (chathead, a choice, your own line, a "what happens" line), tab 3 (list, hover, journal), the farm (egg, milk, grain -> flour),
+# the "Quest voltooid!" scroll, Het Scheve Torentje + Uitvinder Vergeetbout.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_quests.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+# (1920x1080 at GUI scale 2 = interface k 2: side panel 818,293; tab 3 (quests) 936,311; first quest row 870,358)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Knabbelstede
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 40
+/guhs guhscape quest reset
+/guhs guhscape quest bouw
+wait 20
+
+section the tracker before the first quest: Kok Puddingbeen
+/guhs guhscape quest naar kok
+wait 40
+waitrender 300
+rscroll 480 270 -2
+wait 30
+mouse 10 10
+shot q3_01_tracker_kok gui
+
+section the conversation box
+/guhs guhscape quest praat kok_puddingbeen
+wait 50
+shot q3_02_gesprek gui
+/guhs guhscape quest antwoord -1
+wait 8
+shot q3_03_keuze gui
+/guhs guhscape quest antwoord 0
+wait 8
+shot q3_04_jij gui
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 4
+/guhs guhscape quest tekst
+/guhs guhscape quest antwoord 0
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 8
+shot q3_05_sys gui
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 10
+/guhs guhscape quest status
+mouse 10 10
+shot q3_06_tracker_ei gui
+
+section tab 3: the list, a hover, the journal
+rclick 936 311 0
+wait 5
+mouse 870 358
+wait 5
+shot q3_07_questlijst gui
+rclick 870 358 0
+wait 5
+mouse 10 10
+shot q3_08_dagboek gui
+
+section the farm: an egg (Gerda first), the cows, grain -> hopper -> lever -> flour
+/guhs guhscape quest naar kippenhof
+wait 30
+waitrender 200
+shot q3_09_nest_markering gui
+/guhs guhscape quest doe ei
+wait 40
+/guhs guhscape quest doe ei
+wait 40
+shot q3_10_ei gui
+/guhs guhscape quest naar koeien
+wait 30
+waitrender 200
+/guhs guhscape quest doe melk
+wait 120
+shot q3_11_melk gui
+/guhs guhscape quest naar molen
+wait 30
+waitrender 200
+shot q3_12_maalhoek gui
+/guhs guhscape quest doe pluk
+wait 160
+/guhs guhscape quest doe trechter
+wait 120
+/guhs guhscape quest doe hendel
+wait 40
+shot q3_13_hendel gui
+/guhs guhscape quest doe schep
+wait 40
+shot q3_14_meel gui
+
+section hand in, the twist, the scroll
+/guhs guhscape quest naar kok
+wait 30
+/guhs guhscape quest praat kok_puddingbeen
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 8
+shot q3_15_twist_keuze gui
+/guhs guhscape quest antwoord 0
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 8
+shot q3_16_keurmeester gui
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 20
+shot q3_17_voltooid gui
+wait 20
+/guhs guhscape quest status
+mouse 10 10
+shot q3_18_minimap_pijl gui
+
+section Het Scheve Torentje and Uitvinder Vergeetbout (Boogschieten 10)
+/guhs guhscape xp boogschieten 110
+/guhs guhscape quest volg kraaitje_vergeetbout
+/guhs guhscape quest naar toren
+wait 40
+waitrender 300
+rscroll 480 270 -3
+wait 30
+shot q3_19_toren gui
+/guhs guhscape quest praat uitvinder_vergeetbout
+wait 50
+/guhs guhscape quest antwoord -1
+wait 8
+shot q3_20_uitvinder gui
+
+section the sheep meadow
+/guhs guhscape quest antwoord -2
+/guhs guhscape quest volg trui_sjaak
+/guhs guhscape quest naar schapen
+wait 40
+waitrender 200
+shot q3_21_schapen gui
+
+section out
+/guhs guhscape uit
+wait 40
+quit

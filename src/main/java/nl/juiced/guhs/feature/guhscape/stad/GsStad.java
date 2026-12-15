@@ -423,6 +423,9 @@ public final class GsStad {
                 m.set(p0.getX() + pos.getIntOr(0, 0), p0.getY() + pos.getIntOr(1, 0), p0.getZ() + pos.getIntOr(2, 0));
                 BlockState is = level.getBlockState(m);
                 totaal++;
+                if (nl.juiced.guhs.feature.guhscape.quest.GsQuestPlekken.eigenInStad(m)) {
+                    continue;   // (golf 3 quests: their own farm things and the inventor's tower, placed by code)
+                }
                 if (is == moet || ((vormBlok(moet.getBlock()) || moet.getBlock() instanceof net.minecraft.world.level.block.CropBlock) && is.getBlock() == moet.getBlock())) {
                     // (shapes come from the neighbours; crops grow)
                     continue;
