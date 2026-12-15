@@ -75,7 +75,7 @@ public final class GsBergItems {
             maak(s);
         }
         // pottery (Ambacht)
-        for (String s : new String[] {"gs_ongebakken_pot", "gs_ongebakken_kom", "gs_kom"}   // (gs_pot is registered by quests; lead golf 3)) {
+        for (String s : new String[] {"gs_ongebakken_pot", "gs_ongebakken_kom", "gs_kom"}) {   // (gs_pot is registered by quests; lead golf 3)
             maak(s);
         }
         // jewellery (Ambacht; enchanting is Magie's)
