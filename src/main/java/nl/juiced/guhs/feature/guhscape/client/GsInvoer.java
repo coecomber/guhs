@@ -239,6 +239,7 @@ public final class GsInvoer {
         nl.juiced.guhs.feature.guhscape.skill.berg.client.GsBergClient.regels(uit, gx, gy);   // (golf 3 berg: rocks, stations, altars)
         nl.juiced.guhs.feature.guhscape.ritme.client.RitmeClient.regels(uit, gx, gy);   // (golf 3 ritme: "Aanvallen" the ritme-Mika)
         nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.regels(uit, r.doelen());   // (gevecht: a chosen spell -> "Werpen")
+        nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.regels(uit, gx, gy);   // (riool: "Wegtrappen" / "Oppakken" a cheese chunk)
         return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 

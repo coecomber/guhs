@@ -1,0 +1,68 @@
+# 1.14 Guhscape golf 3, afronding round 3: the merged riool. A level-50 guh (the entry boss: Rattenkoning cb 60, 300 LP) goes to the
+# throne room, attacks the king (gevecht's attack with the 3x3 reach), and checks the prayers: a bite with Scherm tegen Klappen = 0,
+# without = damage, magic with Scherm tegen Toverij = 0. Gebed 18 = Scherm tegen Klappen, 16 = Scherm tegen Toverij (toggles).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_riool_afronding.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section in, a level-50 melee guh, to the gate
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 50
+/guhs guhscape gevecht stats gebed 50
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+/guhs guhscape riool kamer
+wait 30
+waitrender 300
+mouse 10 400
+shot rio_01_poort gui
+
+section attack the king (wakes up), the boss bar says level-60
+/guhs guhscape riool aanval
+wait 60
+mouse 10 400
+shot rio_02_aanval gui
+/guhs guhscape riool info
+wait 4
+
+section a bite with Scherm tegen Klappen: 0
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape riool doe bijt
+wait 30
+shot rio_03_bijt_gebed_a gui
+wait 10
+shot rio_03_bijt_gebed_b gui
+/guhs guhscape riool info
+
+section a bite without the prayer: damage
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape riool doe bijt
+wait 30
+shot rio_04_bijt_zonder_a gui
+wait 10
+shot rio_04_bijt_zonder_b gui
+/guhs guhscape riool info
+
+section magic with Scherm tegen Toverij: 0
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape riool doe magie
+wait 40
+shot rio_05_magie_gebed_a gui
+wait 14
+shot rio_05_magie_gebed_b gui
+/guhs guhscape riool info
+/guhs guhscape gevecht invoer gebed 16
+wait 4
+
+section out
+/guhs guhscape riool uit
+wait 40
+quit

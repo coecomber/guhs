@@ -224,6 +224,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.skill.berg.GsBerg.register(modBus);   // 1.14 Guhscape golf 3, skills-berg (Mijnbouw, Smeden, Runenmaken, Ambacht)
         nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.register(modBus);   // 1.14 Guhscape golf 3: ritme arena (guhscape/rapporten/RAPPORT_g3_ritme.md)
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.register(modBus);   // 1.14 Guhscape golf 3: gevecht (guhscape/rapporten/RAPPORT_g3_gevecht.md)
+        nl.juiced.guhs.feature.guhscape.riool.RioolFeature.register(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (guhscape/rapporten/RAPPORT_g3_rattenkoning.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -369,6 +370,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.skill.berg.GsBerg.payloads(registrar);   // 1.14 Guhscape golf 3, skills-berg (make screen)
         nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.payloads(registrar);   // 1.14 Guhscape golf 3: ritme arena
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.payloads(registrar);   // 1.14 Guhscape golf 3: gevecht
+        nl.juiced.guhs.feature.guhscape.riool.RioolFeature.payloads(registrar);   // 1.14 Guhscape golf 3: riool + Rattenkoning
     }
 
     public static void creative(Consumer<ItemStack> output) {

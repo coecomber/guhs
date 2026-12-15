@@ -31,6 +31,8 @@ import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
  * </ul>
  */
 public final class GsSchade {
+    /** Places that catch their own faints (a dungeon's entrance...): true = it put the player somewhere itself (with full HP). */
+    public static final java.util.List<java.util.function.Predicate<ServerPlayer>> FLAUW_PLEKKEN = new java.util.concurrent.CopyOnWriteArrayList<>();
     /** The dice of combat (game tests may swap it for a seeded one). */
     public static RandomSource rnd = RandomSource.create();
 
@@ -136,7 +138,9 @@ public final class GsSchade {
         d.gevechtTot = 0;
         GsBericht.stuur(p, "gui.guhs.guhscape.flauw");
         if (GsKern.isInGuhscape(p)) {
-            GsKern.naarSpawn(p);
+            if (FLAUW_PLEKKEN.stream().noneMatch(f -> f.test(p))) {   // (e.g. the riool: back at its entrance)
+                GsKern.naarSpawn(p);
+            }
         } else {
             GsGevecht.heel(p);
         }

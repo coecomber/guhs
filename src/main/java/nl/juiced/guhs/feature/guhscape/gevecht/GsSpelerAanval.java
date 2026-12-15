@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
@@ -94,7 +95,7 @@ public final class GsSpelerAanval {
             int bereik = bereik(p, sp);
             boolean afstand = bereik > 1 || sp != null;
             ServerLevel level = (ServerLevel) p.level();
-            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, v, t, daar, bereik, afstand), daar, daar);
+            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> inBereik(level, v, t, daar, bereik, afstand), daar, daar);   // (size/shape: GsVechter)
             if (u == GsBeweging.Uitkomst.VAST) {
                 GsBericht.stuur(p, "gui.guhs.guhscape.kan_er_niet_bij");
                 return Stand.KLAAR;
@@ -154,8 +155,10 @@ public final class GsSpelerAanval {
     }
 
     /**
-     * Melee: straight next to it ({@link GsVechter#gsMeleePlek}). Afstand: within the range, not on it, with a clear line (a block of
-     * its own body, e.g. the barriers under a big Mika, does not block the line).
+     * Melee: from a melee spot of the target ({@link GsVechter#gsMeleePlek}: straight next to its tile, or next to its N x N square
+     * ({@link GsVechter#gsGrootte}), or an own shape like the ritme-Mika's). Afstand: within the range of its nearest tile
+     * ({@link GsVechter#gsAfstand}), not on/under it, with a clear line (a block of its own body, e.g. the barriers under a big Mika,
+     * does not block the line).
      */
     static boolean inBereik(ServerLevel level, GsVechter v, BlockPos t, BlockPos daar, int bereik, boolean afstand) {
         if (!afstand) {

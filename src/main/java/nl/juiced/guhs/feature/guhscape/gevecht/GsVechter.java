@@ -18,6 +18,11 @@ public interface GsVechter {
         return true;
     }
 
+    /** Its footprint in tiles (odd: 1, 3, 5; the entity stands on the middle tile). Melee reaches it from any tile straight next to the square. */
+    default int gsGrootte() {
+        return 1;
+    }
+
     /** A hit landed (also a 0). */
     default void gsGeraakt(ServerPlayer door, int schade) {
     }
@@ -28,14 +33,24 @@ public interface GsVechter {
 
     // ---- golf 3 afronding: big bodies and practice targets (the ritme-Mika); the defaults are the normal one-tile monster ----
 
-    /** Is tile {@code t} a melee spot ({@code tile} = its tile)? Default: straight next to it. */
+    /**
+     * Is tile {@code t} a melee spot ({@code tile} = its (middle) tile)? Default: straight next to its {@link #gsGrootte} square, not
+     * from a corner (size 1: straight next to its tile). Override for another shape (the ritme-Mika's 5 x 5 body in front of a wall).
+     */
     default boolean gsMeleePlek(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
-        return nl.juiced.guhs.feature.guhscape.kern.GsPad.naast(t, tile);
+        int half = Math.max(0, gsGrootte() / 2);
+        if (half == 0) {
+            return nl.juiced.guhs.feature.guhscape.kern.GsPad.naast(t, tile);
+        }
+        int ax = Math.abs(t.getX() - tile.getX()), az = Math.abs(t.getZ() - tile.getZ());
+        return Math.abs(t.getY() - tile.getY()) <= 1 && (ax <= half && az == half + 1 || az <= half && ax == half + 1);
     }
 
-    /** Tiles from {@code t} to its body (0 = on/in it), for bows and spells. Default: to its tile. */
+    /** Tiles from {@code t} to the nearest tile of its body (0 = on/in it), for bows and spells. Default: its {@link #gsGrootte} square. */
     default int gsAfstand(net.minecraft.core.BlockPos t, net.minecraft.core.BlockPos tile) {
-        return nl.juiced.guhs.feature.guhscape.kern.GsPad.afstand(t, tile);
+        int half = Math.max(0, gsGrootte() / 2);
+        int dx = Math.max(Math.abs(t.getX() - tile.getX()) - half, 0), dz = Math.max(Math.abs(t.getZ() - tile.getZ()) - half, 0);
+        return Math.max(dx, dz);
     }
 
     /** Not attackable yet but soon (a countdown): "Aanvallen" walks there and waits instead of stopping. */
