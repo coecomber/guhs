@@ -378,8 +378,10 @@ public final class GsQuestHud {
         g.text(f, GsQT.T("rol.krijg", "Je krijgt:"), r[0] + 18, r[1] + 47, NAAM, false);
         int y = r[1] + 59;
         for (Component c : v.beloningen()) {
-            g.text(f, Component.literal("• ").append(c), r[0] + 22, y, BRUIN, false);
-            y += 10;
+            for (FormattedCharSequence l : f.split(Component.literal("• ").append(c), r[2] - 40)) {
+                g.text(f, l, r[0] + 22, y, BRUIN, false);
+                y += 10;
+            }
         }
         g.centeredText(f, GsQT.T("rol.punten", "Questpunten: %s", v.qpTotaal()), cx, r[1] + r[3] - 28, BLAUW);
         g.centeredText(f, GsQT.T("rol.sluit", "Klik om te sluiten"), cx, r[1] + r[3] - 16, 0xFF7A6A5A);
