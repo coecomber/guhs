@@ -170,6 +170,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.muziek.GsMuziekFeature.client(modBus);   // 1.14 Guhscape: area music + the music list
         nl.juiced.guhs.feature.guhscape.poppetje.GsPoppetjeFeature.client(modBus);   // 1.14 Guhscape, slice poppetje
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.init(modBus);   // 1.14 Guhscape, slice stad: townsguh renderer
+        nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.init(modBus);   // 1.14 Guhscape golf 3: gevecht (tabs, orbs, monsters)
     }
 
     private FeaturesClient() {

@@ -15,6 +15,9 @@ import net.minecraft.world.item.Items;
  */
 public enum GsItemActie {
     EET("eet"),
+    DRINK("drink"),
+    HANTEER("hanteer"),
+    DRAAG("draag"),
     BEGRAAF("begraaf"),
     GEBRUIK("gebruik"),
     LAAT_VALLEN("laat_vallen"),
@@ -45,10 +48,11 @@ public enum GsItemActie {
         if (st.isEmpty()) {
             return l;
         }
-        if (eetbaar(st)) {
+        if (eetbaar(st) || nl.juiced.guhs.feature.guhscape.gevecht.GsEten.isEten(st)) {
             l.add(EET);
         }
-        if (st.is(Items.BONE)) {
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtItems.acties(st, l);   // (gevecht: Drinken / Hanteren / Dragen)
+        if (st.is(Items.BONE) || nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtItems.isBot(st)) {
             l.add(BEGRAAF);
         }
         l.add(GEBRUIK);

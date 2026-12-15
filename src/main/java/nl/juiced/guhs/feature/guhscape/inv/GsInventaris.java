@@ -212,6 +212,16 @@ public final class GsInventaris {
         return true;
     }
 
+    /** Puts this stack in exactly this slot (replacing what was there; gevecht: the next potion dose stays in its slot). */
+    public static void zet(ServerPlayer p, int vak, ItemStack st) {
+        if (vak < 0 || vak >= VAKKEN) {
+            return;
+        }
+        List<ItemStack> l = lees(p);
+        l.set(vak, st == null ? ItemStack.EMPTY : st.copy());
+        schrijf(p, l);
+    }
+
     /** Swaps two slots (dragging in the interface). */
     public static void wissel(ServerPlayer p, int a, int b) {
         if (a < 0 || b < 0 || a >= VAKKEN || b >= VAKKEN || a == b) {
@@ -246,16 +256,7 @@ public final class GsInventaris {
             return;
         }
         switch (a) {
-            case EET -> {
-                ItemStack gegeten = neemUit(p, vak, 1);
-                GsBericht.stuur(p, Component.translatable("guhscape.bericht.eet", gegeten.getHoverName()));
-                eetHaak.accept(p, gegeten);
-            }
-            case BEGRAAF -> {
-                neemUit(p, vak, 1);
-                GsBericht.stuur(p, "guhscape.bericht.begraaf");
-                GsSkills.geefXp(p, GsSkill.GEBED, 4.5);
-            }
+            case EET, DRINK, HANTEER, DRAAG, BEGRAAF -> nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtTick.itemActie(p, vak, a.id);   // (gevecht: in game ticks)
             case GEBRUIK -> {
                 // (the client selects the item; a use on something else comes as gebruikOp or, later, through kern's actions)
             }

@@ -51,9 +51,7 @@ public final class GsKlikken {
                 }
             }
             case "aanval" -> {
-                if (e instanceof GsKip kip && kip.levend()) {
-                    GsTick.vervang(p, new GsActies.Vecht(kip));
-                }
+                nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, e);   // (gevecht: every GsVechter)
             }
             case "pak" -> {
                 if (e instanceof ItemEntity it && !it.isRemoved()) {
@@ -74,8 +72,8 @@ public final class GsKlikken {
     }
 
     private static void onderzoek(ServerPlayer p, ServerLevel level, Entity e, BlockPos pos) {
-        if (e instanceof GsKip) {
-            GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek.kip");
+        if (e instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m) {
+            GsBericht.stuur(p, m.gsBrein().soort.onderzoek());   // (gevecht: every monster's own examine text)
         } else if (e instanceof ItemEntity it) {
             GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek.item." + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).getPath());
         } else {

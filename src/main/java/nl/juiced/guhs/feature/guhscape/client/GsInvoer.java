@@ -232,6 +232,7 @@ public final class GsInvoer {
         }
         uit.addAll(onderzoek);
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.regels(uit, gx, gy);   // (slice stad: "Praten-met" a townsguh)
+        nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.regels(uit, r.doelen());   // (gevecht: a chosen spell -> "Werpen")
         return uit;
     }
 
@@ -250,10 +251,7 @@ public final class GsInvoer {
     private static Component naam(GsPicker.Doel d) {
         Minecraft mc = Minecraft.getInstance();
         return switch (d.soort()) {
-            case KIP -> {
-                MutableComponent c = Component.translatable("entity.guhs.gs_kip").withColor(GEEL);
-                yield c.append(Component.translatable("gui.guhs.guhscape.level", GsKip.LEVEL).withColor(GROEN));
-            }
+            case KIP -> nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.naam(d.entity());   // (gevecht: name + level in colour)
             case ITEM -> {
                 ItemEntity it = (ItemEntity) d.entity();
                 MutableComponent c = it.getItem().getHoverName().copy().withColor(ORANJE);

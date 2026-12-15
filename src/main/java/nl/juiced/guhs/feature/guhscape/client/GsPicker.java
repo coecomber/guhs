@@ -74,8 +74,8 @@ public final class GsPicker {
         }
         // creatures and items along the ray (items count a little wider: they are small)
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(BEREIK, blokAfstand + 2)))).inflate(1.5);
-        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof GsKip || e instanceof ItemEntity)) {
-            if (e instanceof GsKip k && (k.isDeadOrDying() || k.isRemoved())) {
+        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof nl.juiced.guhs.feature.guhscape.gevecht.GsVechter || e instanceof ItemEntity)) {
+            if (e instanceof net.minecraft.world.entity.LivingEntity k && (k.isDeadOrDying() || k.isRemoved())) {
                 continue;
             }
             AABB doos = e.getBoundingBox().inflate(e instanceof ItemEntity ? 0.3 : 0.12);
@@ -85,7 +85,7 @@ public final class GsPicker {
             }
             boolean opTile = e instanceof ItemEntity && tile != null && e.blockPosition().getX() == tile.getX() && e.blockPosition().getZ() == tile.getZ();
             if (raak.isPresent() && raak.get().distanceTo(van) <= blokAfstand + 0.6) {
-                doelen.add(new Doel(e instanceof GsKip ? Soort.KIP : Soort.ITEM, e, e.blockPosition(), raak.get().distanceTo(van)));
+                doelen.add(new Doel(e instanceof nl.juiced.guhs.feature.guhscape.gevecht.GsVechter ? Soort.KIP : Soort.ITEM, e, e.blockPosition(), raak.get().distanceTo(van)));
             } else if (opTile) {
                 doelen.add(new Doel(Soort.ITEM, e, e.blockPosition(), blokAfstand + 0.01));
             }

@@ -121,7 +121,7 @@ public final class GsKern {
         });
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e) -> {
             Entity en = e.getEntity();
-            if (in(e.getLevel()) && en instanceof Mob && !(en instanceof GsKip) && !e.loadedFromDisk() && !nl.juiced.guhs.feature.guhscape.stad.GsStad.magErin(en)) {
+            if (in(e.getLevel()) && en instanceof Mob && !(en instanceof nl.juiced.guhs.feature.guhscape.gevecht.GsVechter) && !e.loadedFromDisk() && !nl.juiced.guhs.feature.guhscape.stad.GsStad.magErin(en)) {
                 e.setCanceled(true);   // (no stray mobs: Guhscape has only its own creatures)
             }
         });
