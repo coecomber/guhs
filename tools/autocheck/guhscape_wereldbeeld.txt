@@ -1,0 +1,136 @@
+# 1.14 Guhscape golf 3, wereldbeeld: daken verbergen (with / without), zone name under the minimap + region title, the tooltip
+# (requirement red/green, chicken level), and a two-storey test house in the POC test area (stairs up: the new floor stays).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_wereldbeeld.txt -PautocheckWidth=1600 -PautocheckHeight=900 -PautocheckTimeout=20
+# Settings are flipped with the client command /gsbeeld (clientcmd), "weg" = back to the setting's default.
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section guhscape in, build the town, the courtyard
+/guhs guhscape in
+wait 60
+/guhs guhscape bouw knabbelstede
+wait 80
+/guhs guhscape stad tp
+wait 40
+waitrender 400
+wait 60
+mouse 300 60
+clientcmd gsbeeld info
+clientcmd gsbeeld titel
+wait 22
+shot wb_01_titel_knabbelstede gui
+wait 80
+rscroll 400 225 -4
+wait 30
+shot wb_02_burcht_daken_weg gui
+clientcmd gsbeeld daken.verbergen uit
+wait 60
+shot wb_03_burcht_daken_aan gui
+clientcmd gsbeeld daken.verbergen weg
+wait 60
+
+section the square: roofs off / on
+/guhs guhscape stad naar 86 84
+wait 40
+waitrender 300
+wait 40
+clientcmd gsbeeld info
+shot wb_04_plein_daken_weg gui
+clientcmd gsbeeld daken.verbergen uit
+wait 60
+shot wb_05_plein_daken_aan gui
+clientcmd gsbeeld daken.verbergen weg
+wait 40
+
+section the church + Terugvindhuisje (zone name), tree crowns hidden by the willows
+/guhs guhscape stad naar 64 87
+wait 40
+waitrender 300
+wait 40
+shot wb_06_kerkje gui
+/guhs guhscape stad naar 60 60
+wait 40
+waitrender 300
+wait 40
+shot wb_07_brug_kruinen_aan gui
+clientcmd gsbeeld daken.boomkruinen aan
+wait 60
+shot wb_08_brug_kruinen_weg gui
+clientcmd gsbeeld daken.boomkruinen weg
+wait 30
+
+section tooltip: the oak (Houthakken 15) and a chicken in the test area
+/guhs guhscape tp testgebied
+wait 40
+waitrender 300
+/guhs guhscape loop -17 -9
+wait 120
+clientcmd gsbeeld titel
+clientcmd gsbeeld muis -20.5 65.6 -12.5
+wait 12
+shot wb_09_tooltip_eik_rood gui
+/guhs guhscape xp houthakken 30000
+wait 20
+clientcmd gsbeeld muis -20.5 65.6 -12.5
+wait 12
+shot wb_10_tooltip_eik_groen gui
+/guhs guhscape loop 8 -3
+wait 160
+clientcmd gsbeeld muis kip
+wait 10
+shot wb_11_tooltip_kip gui
+
+section a two-storey test house (x 18..28, z -32..-24): ground floor, stairs inside, upper floor at y 69 (feet 70)
+/fill 17 63 -33 29 77 -23 minecraft:air
+/fill 17 63 -33 29 63 -23 minecraft:grass_block
+/fill 18 63 -32 28 75 -24 minecraft:cobblestone hollow
+/fill 19 63 -31 27 63 -25 minecraft:stone_bricks
+/fill 19 69 -31 27 69 -25 minecraft:spruce_planks
+/fill 19 69 -30 19 69 -26 minecraft:air
+/fill 23 64 -24 23 65 -24 minecraft:air
+/fill 18 66 -28 18 67 -28 minecraft:glass
+/fill 28 71 -28 28 72 -28 minecraft:glass
+/fill 19 64 -31 19 64 -27 minecraft:spruce_planks
+/fill 19 65 -31 19 65 -28 minecraft:spruce_planks
+/fill 19 66 -31 19 66 -29 minecraft:spruce_planks
+/fill 19 67 -31 19 67 -30 minecraft:spruce_planks
+/setblock 19 68 -31 minecraft:spruce_planks
+/setblock 19 64 -26 minecraft:oak_stairs[facing=north]
+/setblock 19 65 -27 minecraft:oak_stairs[facing=north]
+/setblock 19 66 -28 minecraft:oak_stairs[facing=north]
+/setblock 19 67 -29 minecraft:oak_stairs[facing=north]
+/setblock 19 68 -30 minecraft:oak_stairs[facing=north]
+/setblock 19 69 -31 minecraft:oak_stairs[facing=north]
+/setblock 26 64 -30 minecraft:crafting_table
+/setblock 25 64 -30 minecraft:barrel[facing=up]
+/setblock 26 70 -30 minecraft:red_bed[facing=north,part=foot]
+/setblock 26 70 -31 minecraft:red_bed[facing=north,part=head]
+/setblock 22 70 -26 minecraft:lantern
+wait 20
+/guhs guhscape loop 23 -21
+wait 120
+shot wb_12_huis_buiten_daken_weg gui
+/guhs guhscape loop 23 -27
+wait 80
+clientcmd gsbeeld info
+shot wb_13_huis_beneden_daken_weg gui
+clientcmd gsbeeld daken.verbergen uit
+wait 60
+shot wb_14_huis_beneden_daken_aan gui
+clientcmd gsbeeld daken.verbergen weg
+wait 40
+
+section up the stairs (two walks: the stair middle, then the upper floor)
+/guhs guhscape loop 19 -28
+wait 80
+clientcmd gsbeeld info
+/guhs guhscape loop 23 -28
+wait 100
+clientcmd gsbeeld info
+wait 40
+shot wb_15_huis_boven gui
+/guhs guhscape info

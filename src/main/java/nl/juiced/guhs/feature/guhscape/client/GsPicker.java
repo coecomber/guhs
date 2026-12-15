@@ -55,7 +55,8 @@ public final class GsPicker {
         }
         Vec3[] s = GsCamera.straal(guiX, guiY);
         Vec3 van = s[0], naar = van.add(s[1].scale(BEREIK));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level,   // (wereldbeeld: through hidden roofs)
+                new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, mc.player));
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? BEREIK : blok.getLocation().distanceTo(van);
         List<Doel> doelen = new ArrayList<>();
         BlockPos tile = null;
@@ -75,7 +76,8 @@ public final class GsPicker {
         // creatures and items along the ray (items count a little wider: they are small)
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(BEREIK, blokAfstand + 2)))).inflate(1.5);
         for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof GsKip || e instanceof ItemEntity)) {
-            if (e instanceof GsKip k && (k.isDeadOrDying() || k.isRemoved())) {
+            if (e instanceof GsKip k && (k.isDeadOrDying() || k.isRemoved())
+                    || nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.entityVerborgen(e)) {   // (wereldbeeld: above your storey)
                 continue;
             }
             AABB doos = e.getBoundingBox().inflate(e instanceof ItemEntity ? 0.3 : 0.12);
