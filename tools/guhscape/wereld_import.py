@@ -36,7 +36,7 @@ JAVA = os.path.join(ROOT, "src", "main", "java", "nl", "juiced", "guhs", "featur
 BLOCKSTATES = os.path.join(ROOT, "src", "main", "resources", "assets", "guhs", "blockstates")
 DATA_VERSION = 4790
 SOORTEN = {"respawn", "npc", "boom", "rots", "visplek", "station", "altaar", "kraam", "kist", "moestuin", "parcours", "bank", "winkel",
-           "monster", "baas", "ingang", "uitgang", "klimmen", "boot", "anker", "jaagveld"}
+           "monster", "baas", "ingang", "uitgang", "klimmen", "boot", "anker", "jaagveld", "jaagplek"}
 CODE_DOELEN = {"riool"}
 STAM = {"minecraft:oak_log": "boom", "minecraft:dark_oak_log": "eik", "minecraft:jungle_log": "wilg"}
 ROTSEN = {"koper", "tin", "klei", "krabbel", "krabbelsteen", "ijzer", "zilver", "kool", "kolen", "steenkool", "goud", "edelsteen"}
@@ -189,7 +189,7 @@ def main():
     if vanilla is None:
         let_op.append("minecraft-jar niet gevonden: vanilla blok-id's niet gecontroleerd")
     onbekend, met_be, entiteiten = Counter(), Counter(), 0
-    blokken_per_stuk = {}
+    groottes = Counter()
     for (i, j, k), p in sorted(stukken.items()):
         try:
             t = lees_nbt(p)
@@ -214,7 +214,7 @@ def main():
         for b in t.get("blocks", []):
             if "nbt" in b:
                 met_be[namen[b["state"]]] += 1
-        blokken_per_stuk[(i, j, k)] = (t, namen)
+        groottes[k] += os.path.getsize(p)
     if onbekend:
         fouten.append("onbekende blokken: %s" % dict(onbekend))
     if entiteiten:
@@ -224,7 +224,8 @@ def main():
     cellen = defaultdict(set)
     for (i, j, k) in stukken:
         cellen[(i, j)].add(k)
-    info.append("%d stukken in %d cellen (lagen %s)" % (len(stukken), len(cellen), sorted({k for (_, _, k) in stukken})))
+    info.append("%d stukken in %d cellen (lagen %s), %.1f MB als .nbt (%s)" % (len(stukken), len(cellen), sorted({k for (_, _, k) in stukken}),
+                sum(groottes.values()) / 1e6, ", ".join("k %d: %.1f MB" % (k, v / 1e6) for k, v in sorted(groottes.items()))))
 
     # a lookup of the blocks around the plekken (air is not in the pieces: a missing block = air)
     rooster = {}
@@ -232,10 +233,13 @@ def main():
     def blok(x, y, z):
         i, j = (x - xs) // maat[0], (z - zs) // maat[2]
         for k, yy in sorted(yb.items()):
-            if yy <= y < yy + maat[1] and (i, j, k) in blokken_per_stuk:
+            if yy <= y < yy + maat[1] and (i, j, k) in stukken:
                 sleutel = (i, j, k)
                 if sleutel not in rooster:
-                    t, namen = blokken_per_stuk[sleutel]
+                    if len(rooster) > 6:
+                        rooster.clear()   # (the plekken are sorted by cell: a few pieces in memory at a time)
+                    t = lees_nbt(stukken[sleutel])
+                    namen = [e.get("Name", "?") for e in (t.get("palette") or (t.get("palettes") or [[]])[0])]
                     rooster[sleutel] = {tuple(b["pos"]): namen[b["state"]] for b in t.get("blocks", [])}
                 return rooster[sleutel].get((x - xs - i * maat[0], y - yy, z - zs - j * maat[2]), "minecraft:air")
         return None
@@ -263,7 +267,7 @@ def main():
     soorten = Counter(p[1] for p in plekken)
     info.append("plekken.csv: %d plekken %s" % (len(plekken), dict(soorten)))
     boomsoort = Counter()
-    for nr, soort, pid, x, y, z, extra in plekken:
+    for nr, soort, pid, x, y, z, extra in sorted(plekken, key=lambda q: ((q[3] - xs) // maat[0], (q[5] - zs) // maat[2], q[0])):
         waar = "regel %d (%s,%s @ %d,%d,%d)" % (nr, soort, pid, x, y, z)
         if soort not in SOORTEN:
             let_op.append("%s: onbekende soort" % waar)
@@ -292,7 +296,7 @@ def main():
             let_op.append("%s: onbekende rots" % waar)
         if soort == "station" and pid not in STATIONS:
             let_op.append("%s: station zonder code" % waar)
-        if soort in ("monster", "baas") and gevecht is not None and pid not in gevecht:
+        if soort in ("monster", "baas") and gevecht is not None and pid not in gevecht and not set(pid.split("/")) & gevecht:
             let_op.append("%s: id niet in gevechtsdata.json" % waar)
         if soort == "baas":
             d = extra.split(";")
@@ -309,8 +313,16 @@ def main():
         if soort == "npc" and ids[pid] > 1:
             let_op.append("%s: npc-id komt %dx voor (alleen de eerste telt)" % (waar, ids[pid]))
         if soort in ("ingang", "uitgang", "klimmen", "boot"):
-            doel = (extra.split(" ")[0] if extra else pid)
-            if doel not in CODE_DOELEN and not any(q[2] == doel and q is not None and (q[2] != pid or q[1] != soort) for q in plekken):
+            doel = re.split(r"[;\s(]", extra, maxsplit=1)[0].strip() if extra else pid
+            if doel[:1].isdigit():
+                doel = ""
+            wegen = [q for q in plekken if q[1] in ("ingang", "uitgang", "klimmen", "boot") and q[0] != nr]
+            gevonden = (doel in CODE_DOELEN or any(q[2] == doel for q in wegen) or any(q[6].split(";")[0].split(" ")[0] == pid for q in wegen)
+                        or any(doel and doel in q[2] and q[1] == soort for q in wegen)
+                        or any(len(w) >= 4 and w in q[2] and q[1] == soort for w in doel.split("_") for q in wegen))
+            if not gevonden and re.search(r"\d+\s*guhlden", extra):
+                info.append("%s: poort met tol (%s)" % (waar, extra))
+            elif not gevonden and soort != "uitgang":
                 let_op.append("%s: doel '%s' bestaat niet: de weg blijft dicht" % (waar, extra or pid))
     if boomsoort:
         info.append("bomen (csv-id, stamsoort): %s; de stamsoort beslist (eiken stam = boom, donkere eik = eik lv 15, jungle = wilg lv 30)"

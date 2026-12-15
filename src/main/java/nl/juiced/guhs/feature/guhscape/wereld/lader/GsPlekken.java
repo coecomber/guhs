@@ -33,7 +33,7 @@ public final class GsPlekken {
     public static final String PAKKET = "wereld";
     /** The kinds of AANLEVERSPEC.md (plus {@code anker}: a Guhschool anchor by its id, and {@code jaagveld}: x1;z1;x2;z2). */
     public static final Set<String> SOORTEN = Set.of("respawn", "npc", "boom", "rots", "visplek", "station", "altaar", "kraam", "kist", "moestuin",
-            "parcours", "bank", "winkel", "monster", "baas", "ingang", "uitgang", "klimmen", "boot", "anker", "jaagveld");
+            "parcours", "bank", "winkel", "monster", "baas", "ingang", "uitgang", "klimmen", "boot", "anker", "jaagveld", "jaagplek");
 
     @Nullable
     private static volatile GsWereldPakket pakket;
@@ -191,11 +191,74 @@ public final class GsPlekken {
         return oud;
     }
 
-    /** A Guhschool anchor from the register ({@code anker,<id>} or any plek with that id), else null. */
+    /** A respawn's feet tile ({@code respawn,<id>}), else {@code oud}. */
+    public static BlockPos respawn(String id, BlockPos oud) {
+        GsPlek p = metId("respawn", id);
+        return p != null ? p.voet() : oud;
+    }
+
+    /** The gebied of the package with this name, or null. */
+    @Nullable
+    public static GsWereldPakket.Gebied gebied(String naam) {
+        GsWereldPakket p = pakket();
+        return p == null ? null : p.gebied(naam);
+    }
+
+    /**
+     * The Guhschool's old anchors (GsGuhschoolData.ANKER_ID) on the island of the world package: {@code anker,<id>} / a plek with
+     * that id first, else this table (old anchor -> kind, id; a "#n" suffix = the n-th of that kind on the island, nearest the
+     * start first). Anchors not in the table have no place on the new island yet (see {@link #ANKER_ONTBREEKT}).
+     */
+    public static final Map<String, String[]> ANKER_KAART = Map.ofEntries(
+            Map.entry("besturing_start", new String[] {"respawn", "guhschool_start"}),
+            Map.entry("vuurmaken_plek", new String[] {"station", "vuurplek"}), Map.entry("vuurmaken_kampvuur", new String[] {"station", "vuurplek"}),
+            Map.entry("vissen_plek", new String[] {"visplek", "net_aas"}), Map.entry("vissen_steigertje", new String[] {"visplek", "net_aas"}),
+            Map.entry("koken_vuur", new String[] {"station", "fornuis"}),
+            Map.entry("mijn_koper_1", new String[] {"rots", "koper#0"}), Map.entry("mijn_koper_2", new String[] {"rots", "koper#0"}),
+            Map.entry("mijn_koper_5", new String[] {"rots", "koper#0"}), Map.entry("mijn_tin_3", new String[] {"rots", "tin#0"}),
+            Map.entry("mijn_tin_4", new String[] {"rots", "tin#0"}),
+            Map.entry("smeden_oven", new String[] {"station", "oven"}), Map.entry("smeden_aambeeld", new String[] {"station", "aambeeld"}),
+            Map.entry("rattenhok_midden", new String[] {"monster", "rattenzwerm_ratje/rat"}), Map.entry("gebed_altaar", new String[] {"altaar", "gebed"}),
+            Map.entry("bank_loket", new String[] {"bank", "guhschool"}), Map.entry("bank_kist", new String[] {"bank", "guhschool"}),
+            Map.entry("steiger_boot", new String[] {"boot", "guhschool_boot"}), Map.entry("steiger_eind", new String[] {"boot", "guhschool_boot"}),
+            Map.entry("bos_boom_1", new String[] {"boom", "#0"}), Map.entry("bos_boom_2", new String[] {"boom", "#1"}),
+            Map.entry("bos_boom_3", new String[] {"boom", "#2"}), Map.entry("bos_boom_4", new String[] {"boom", "#3"}),
+            Map.entry("bos_boom_5", new String[] {"boom", "#0"}), Map.entry("bos_boom_6", new String[] {"boom", "#1"}),
+            Map.entry("bos_boom_7", new String[] {"boom", "#2"}), Map.entry("bos_boom_8", new String[] {"boom", "#3"}));
+    /** The old anchors without a place on the new island (for the report and the status). */
+    public static final List<String> ANKER_ONTBREEKT = List.of("besturing_hekje", "inventaris_kist", "bos_eik", "mijn_gangetje", "ambacht_werkbank",
+            "ambacht_pottenbak", "pijlmaken_tafel", "oefenveld_pop_1..5", "schietbaan_doel_1..3", "schietbaan_stand", "magie_pop", "magie_boek",
+            "gebed_graf", "runen_altaar", "runen_steenhoop", "parcours_start/balk/stapstenen/zigzag/eind", "landbouw_vak_1/2", "kruiden_bed",
+            "kruiden_tafel", "dieverij_kraam", "dieverij_kist", "jagen_strik_1/2", "jagen_hol", "bouwen_kavel");
+
+    /** A Guhschool anchor from the register (see {@link #ANKER_KAART}), else null. */
     @Nullable
     public static BlockPos anker(String id) {
         GsPlek p = zoekId(id, "anker");
-        return p == null ? null : p.voet();
+        if (p != null) {
+            return p.voet();
+        }
+        String[] k = ANKER_KAART.get(id);
+        GsWereldPakket.Gebied eiland = gebied("Guhschool-eiland");
+        GsPlek start = metId("respawn", "guhschool_start");
+        if (k == null || eiland == null || start == null) {
+            return null;
+        }
+        String soort = k[0], kid = k[1];
+        int n = 0;
+        int hekje = kid.indexOf('#');
+        if (hekje >= 0) {
+            n = Integer.parseInt(kid.substring(hekje + 1));
+            kid = kid.substring(0, hekje);
+        }
+        String kidF = kid;
+        List<GsPlek> l = new ArrayList<>(van(soort).stream().filter(x -> (kidF.isEmpty() || x.id().equals(kidF)) && x.x() >= eiland.x0()
+                && x.x() <= eiland.x1() && x.z() >= eiland.z0() && x.z() <= eiland.z1()).toList());
+        if (l.isEmpty()) {
+            return null;
+        }
+        l.sort(java.util.Comparator.comparingInt(x -> Math.abs(x.x() - start.x()) + Math.abs(x.z() - start.z())));
+        return l.get(Math.min(n, l.size() - 1)).voet();
     }
 
     /** Does the active package's frame cover this rectangle (x/z inclusive)? Then the old hard-coded build there is not placed. */

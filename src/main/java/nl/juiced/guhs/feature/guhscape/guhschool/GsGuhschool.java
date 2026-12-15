@@ -165,6 +165,10 @@ public final class GsGuhschool {
     }
 
     public static AABB doos(BlockPos o) {
+        var eiland = doorWereld() ? nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.gebied("Guhschool-eiland") : null;   // (golf 4 lader: the island of the world package)
+        if (eiland != null) {
+            return new AABB(eiland.x0(), Y0 - 17, eiland.z0(), eiland.x1() + 1, Y0 + GsGuhschoolData.HOOG, eiland.z1() + 1);
+        }
         return new AABB(o.getX(), o.getY(), o.getZ(), o.getX() + GsGuhschoolData.BREED, o.getY() + GsGuhschoolData.HOOG,
                 o.getZ() + GsGuhschoolData.DIEP);
     }
@@ -176,7 +180,13 @@ public final class GsGuhschool {
 
     public static BlockPos startTile() {
         int[] s = GsGuhschoolData.START;
-        return oorsprong().offset(s[0], s[1], s[2]);
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.respawn("guhschool_start", oorsprong().offset(s[0], s[1], s[2]));   // (golf 4 lader)
+    }
+
+    /** Golf 4 lader: does the world package cover the old island (then the island comes from the package)? */
+    public static boolean doorWereld() {
+        BlockPos o = oorsprong();
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.bedekt(o.getX(), o.getZ(), o.getX() + GsGuhschoolData.BREED - 1, o.getZ() + GsGuhschoolData.DIEP - 1);
     }
 
     /** The world position of an anchor (scene x, y, z of {@link GsGuhschoolData#ANKER_PLEK}), or null for an unknown id. */
@@ -213,7 +223,8 @@ public final class GsGuhschool {
     /** Where the boat lands: Knabbelstede's steiger (a standable tile near it, else the town's respawn). */
     static BlockPos aankomst(ServerLevel level) {
         BlockPos o = GsStad.oorsprong();
-        BlockPos t = GsPad.grond(level, o.getX() + AANKOMST_STAD[0], o.getY() + AANKOMST_STAD[1], o.getZ() + AANKOMST_STAD[2]);
+        BlockPos a = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.pos("uitgang", o.offset(AANKOMST_STAD[0], AANKOMST_STAD[1], AANKOMST_STAD[2]), "guhschool_aankomst");   // (golf 4)
+        BlockPos t = GsPad.grond(level, a.getX(), a.getY(), a.getZ());
         return t != null ? t : GsStad.respawnTile();
     }
 
@@ -408,6 +419,15 @@ public final class GsGuhschool {
 
     /** Builds the island when it is not there yet (or an older version). */
     public static void zorg(ServerLevel level) {
+        if (doorWereld()) {   // (golf 4 lader: the island's cells from the world package, not our pieces)
+            AABB d = doos(oorsprong());
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.zetDoos(level, (int) d.minX, (int) d.minZ, (int) d.maxX - 1, (int) d.maxZ - 1);
+            if (Data.van(level).gebouwd < VERSIE) {
+                Data.van(level).gebouwd = VERSIE;
+                Data.van(level).setDirty();
+            }
+            return;
+        }
         if (Data.van(level).gebouwd < VERSIE) {
             bouw(level, oorsprong());
             Data d = Data.van(level);
@@ -529,6 +549,10 @@ public final class GsGuhschool {
             return;
         }
         zorg(level);
+        if (doorWereld()) {   // (golf 4 lader: trees from plekken.csv; the practice targets' old places are not on the new island)
+            GsGidsen.onderhoud(level, o);
+            return;
+        }
         GsWereldData d = GsWereldData.van(level);
         int[] p0 = GsGuhschoolData.BOOM_PLEK[0];
         BlockPos eerste = o.offset(p0[0], p0[1], p0[2]);

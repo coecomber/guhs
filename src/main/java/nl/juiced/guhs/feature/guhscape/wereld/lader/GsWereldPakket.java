@@ -360,6 +360,33 @@ public final class GsWereldPakket {
         }
     }
 
+    @Nullable
+    private Map<Long, List<GsPlek>> perCel;
+
+    /** The plekken whose feet tile lies in cell i, j (an index built once). */
+    public List<GsPlek> plekkenIn(int i, int j) {
+        Map<Long, List<GsPlek>> m = perCel;
+        if (m == null) {
+            m = new java.util.HashMap<>();
+            for (GsPlek p : plekken) {
+                m.computeIfAbsent(cel(celVanX(p.x()), celVanZ(p.z())), c -> new ArrayList<>()).add(p);
+            }
+            perCel = m;
+        }
+        return m.getOrDefault(cel(i, j), List.of());
+    }
+
+    /** The gebied with this name (as in gebieden.csv), or null. */
+    @Nullable
+    public Gebied gebied(String naam) {
+        for (Gebied g : gebieden) {
+            if (g.naam().equalsIgnoreCase(naam)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
     /** Short description for the status command. */
     public List<String> beschrijving() {
         List<String> l = new ArrayList<>();

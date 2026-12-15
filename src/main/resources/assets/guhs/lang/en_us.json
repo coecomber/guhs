@@ -68352,5 +68352,18 @@
   "gui.guhs.guhscape.lader.gedaan.ingang": "Je gaat naar binnen.",
   "gui.guhs.guhscape.lader.gedaan.uitgang": "Je komt weer buiten. Frisse lucht!",
   "gui.guhs.guhscape.lader.gedaan.klimmen": "Je klimt. Vahoeg.",
-  "gui.guhs.guhscape.lader.gedaan.boot": "Je stapt in en roeit weg."
+  "gui.guhs.guhscape.lader.gedaan.boot": "Je stapt in en roeit weg.",
+  "gui.guhs.guhscape.lader.gedaan.poort": "De poortwachter knikt. Je mag erdoor.",
+  "gui.guhs.guhscape.lader.tombe": "De tombe is dicht. Iets daarbinnen tikt in de maat. Later misschien.",
+  "gui.guhs.guhscape.lader.te_weinig": "Dat kost %s guhlden, en zoveel heb je niet bij je.",
+  "gui.guhs.guhscape.lader.betaald": "Je betaalt %s guhlden.",
+  "gui.guhs.guhscape.lader.plek.tolpoort": "Tolpoort",
+  "gui.guhs.guhscape.lader.plek.tombe": "Tombe in het Diepe Zand",
+  "gui.guhs.guhscape.lader.plek.riool_rioolmond": "Rioolmond",
+  "gui.guhs.guhscape.lader.plek.wormgat_in": "Het Wormgat",
+  "gui.guhs.guhscape.lader.plek.kas_in": "Overwoekerde Kas",
+  "gui.guhs.guhscape.lader.plek.crypte_in": "Crypte van Huize Bloedworst",
+  "gui.guhs.guhscape.lader.plek.veerpont_knabbelkade": "Veerpont",
+  "gui.guhs.guhscape.lader.plek.veerpont_snorrehaven": "Veerpont",
+  "gui.guhs.guhscape.lader.plek.guhschool_boot": "Bootje naar Knabbelstede"
 }

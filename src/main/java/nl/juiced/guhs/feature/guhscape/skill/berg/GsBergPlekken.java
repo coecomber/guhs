@@ -101,7 +101,8 @@ public final class GsBergPlekken {
     /** Builds what is missing (an older version) and puts the smidse's anvil + oven back. Called every 5 s while players are inside. */
     public static void zorg(ServerLevel level) {
         GsBergData d = GsBergData.van(level);
-        if (d.knabbelstede < VERSIE_KS && GsStad.Data.van(level).gebouwd > 0) {
+        boolean wereld = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.heeft("rots");   // (golf 4 lader: rocks, stations, altars come from plekken.csv)
+        if (d.knabbelstede < VERSIE_KS && GsStad.Data.van(level).gebouwd > 0 && !wereld) {
             bouwKnabbelstede(level);
             d.knabbelstede = VERSIE_KS;
             d.setDirty();
@@ -111,7 +112,7 @@ public final class GsBergPlekken {
             d.test = VERSIE_TEST;
             d.setDirty();
         }
-        if (d.knabbelstede > 0) {
+        if (d.knabbelstede > 0 && !wereld) {
             smidse(level, false);
         }
     }

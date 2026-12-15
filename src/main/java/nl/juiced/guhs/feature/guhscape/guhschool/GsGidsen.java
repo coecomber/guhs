@@ -71,6 +71,9 @@ public final class GsGidsen {
             int[] p = GsGuhschoolData.GIDS_PLEK[i];
             String id = GsGuhschoolData.GIDS_ID[i];
             BlockPos plek = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcPlek(id, o.offset(p[0], p[1], p[2]));   // (golf 4 lader)
+            if (GsGuhschool.doorWereld() && nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.metId("npc", id) == null) {
+                continue;   // (golf 4 lader: a guide without a place on the new island)
+            }
             if (!level.isPositionEntityTicking(plek)) {
                 continue;
             }

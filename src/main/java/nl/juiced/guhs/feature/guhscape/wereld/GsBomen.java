@@ -51,6 +51,7 @@ public final class GsBomen {
     /** The tree this block belongs to (trunk, crown or stump), or null. */
     @Nullable
     public static GsBoom bij(ServerLevel level, BlockPos pos) {
-        return GsWereldData.van(level).boomBij(pos);
+        GsBoom b = GsWereldData.van(level).boomBij(pos);
+        return b != null ? b : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.boomOpStam(level, pos);   // (golf 4 lader: a csv tree, by its log)
     }
 }

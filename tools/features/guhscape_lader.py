@@ -34,6 +34,19 @@ def teksten():
         K + "gedaan.uitgang": "Je komt weer buiten. Frisse lucht!",
         K + "gedaan.klimmen": "Je klimt. Vahoeg.",
         K + "gedaan.boot": "Je stapt in en roeit weg.",
+        K + "gedaan.poort": "De poortwachter knikt. Je mag erdoor.",
+        K + "tombe": "De tombe is dicht. Iets daarbinnen tikt in de maat. Later misschien.",
+        K + "te_weinig": "Dat kost %s guhlden, en zoveel heb je niet bij je.",
+        K + "betaald": "Je betaalt %s guhlden.",
+        K + "plek.tolpoort": "Tolpoort",
+        K + "plek.tombe": "Tombe in het Diepe Zand",
+        K + "plek.riool_rioolmond": "Rioolmond",
+        K + "plek.wormgat_in": "Het Wormgat",
+        K + "plek.kas_in": "Overwoekerde Kas",
+        K + "plek.crypte_in": "Crypte van Huize Bloedworst",
+        K + "plek.veerpont_knabbelkade": "Veerpont",
+        K + "plek.veerpont_snorrehaven": "Veerpont",
+        K + "plek.guhschool_boot": "Bootje naar Knabbelstede",
     }
 
 

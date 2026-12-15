@@ -55,6 +55,9 @@ public final class DorpBouw {
             if (p == DorpPlekken.Plaats.KS && GsStad.Data.van(level).gebouwd < 1) {
                 continue;   // (the town first: GsStad builds it on its own tick)
             }
+            if (p == DorpPlekken.Plaats.KS && (nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.heeft("moestuin") || nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.heeft("parcours"))) {
+                continue;   // (golf 4 lader: the world package has its own patches/course; dorp does not build them from the csv yet)
+            }
             if (p == DorpPlekken.Plaats.GS) {
                 continue;   // (golf 3 tutorial: built together with the Guhschool island, GsTutorialPlekken.zet)
             }

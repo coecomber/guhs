@@ -153,6 +153,7 @@ public final class GsWereldLader {
             return;
         }
         LOG.info("[GsWereldLader] {}", String.join(" | ", p.beschrijving()));
+        GsPlekkenWereld.meldBazen();
         ServerLevel level = GsKern.level(server);
         if (level == null) {
             return;
@@ -288,6 +289,7 @@ public final class GsWereldLader {
     private static void klaar(ServerLevel level, GsWereldPakket p, Data d, long c) {
         d.cellen.put(c, p.versie);
         d.setDirty();
+        vergeetTemplates(level, p, GsWereldPakket.celI(c), GsWereldPakket.celJ(c));
         GsPlekkenWereld.naCel(level, p, GsWereldPakket.celI(c), GsWereldPakket.celJ(c), BlockPos.ZERO);
     }
 
@@ -331,6 +333,41 @@ public final class GsWereldLader {
                     .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setIgnoreEntities(true)
                     .setKnownShape(true);
             t.placeInWorld(level, at, at, st, RandomSource.create(0L), VLAG);
+        }
+        deurenOpen(level, s, schuif, yLaag, yHoog);
+    }
+
+    /**
+     * The world builder counts doors as a way through ("the mod opens them"): every door in the slice stands open (an open door's
+     * panel lies along the side of the doorway, so GsPad walks through).
+     */
+    static void deurenOpen(ServerLevel level, int[] s, BlockPos schuif, int yLaag, int yHoog) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int x = s[0]; x <= s[2]; x++) {
+            for (int z = s[1]; z <= s[3]; z++) {
+                for (int y = yLaag; y <= yHoog; y++) {
+                    m.set(x + schuif.getX(), y + schuif.getY(), z + schuif.getZ());
+                    BlockState st = level.getBlockState(m);
+                    if (st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && !st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN)) {
+                        level.setBlock(m, st.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, true), VLAG);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Forget the templates of a placed cell (StructureTemplateManager keeps every loaded one: 1456 pieces would not fit). */
+    static void vergeetTemplates(ServerLevel level, GsWereldPakket p, int i, int j) {
+        java.util.TreeSet<Integer> lagen = p.stukken.get(GsWereldPakket.cel(i, j));
+        if (lagen == null) {
+            return;
+        }
+        var m = level.getServer().getStructureManager();
+        for (int k : lagen) {
+            m.remove(Guhs.id("guhscape/" + p.naam + "/" + GsWereldPakket.stukNaam(i, j, k)));
+            if (k == 0) {
+                m.remove(Guhs.id("guhscape/" + p.naam + "/stuk_" + i + "_" + j + "_0"));
+            }
         }
     }
 

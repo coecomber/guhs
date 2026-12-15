@@ -169,6 +169,14 @@ public final class GsBosWereld {
                 GROEPEN.put(naam, new Groep(new GroepDef(naam, x0, z0, x1, z1, true, List.copyOf(soorten))));
             }
         }
+        for (var p : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("jaagplek")) {   // (a trap spot: extra starts with its beast)
+            String beest = p.extra().split("[\\s(;]", 2)[0].trim().toLowerCase();
+            for (GsJagen.Beest b : GsJagen.Beest.values()) {
+                if (b.id.equals(beest)) {
+                    GsJagen.VELDEN.add(new GsJagen.Jaagveld(p.id(), new AABB(p.x() - 2, p.y() - 2, p.z() - 2, p.x() + 3, p.y() + 6, p.z() + 3), List.of(b)));
+                }
+            }
+        }
         for (var p : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("jaagveld")) {
             int[] a = p.arena();
             if (a != null) {

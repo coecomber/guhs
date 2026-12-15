@@ -74,6 +74,55 @@ public final class GsPlekkenWereld {
     // the kinds
     // =====================================================================================================================
 
+    /** Bosses that have no boss code at all yet (model or fight still to come): skipped with one log line. */
+    public static final Set<String> GEEN_BAASCODE = Set.of("mijnworm", "prutsel", "demon/prutsel", "roetsnoet", "draak/roetsnoet");
+
+    /**
+     * The GsSpawnRegister id of a csv id: the id itself, else for {@code model/variant} (e.g. {@code demon/prutsel},
+     * {@code rattenzwerm_ratje/rat}) the variant, and for a monster also the model. Null = nobody registered it.
+     */
+    @Nullable
+    public static String registerId(String id, boolean baas) {
+        if (GsSpawnRegister.heeft(id)) {
+            return id;
+        }
+        int s = id.indexOf('/');
+        if (s > 0) {
+            String variant = id.substring(s + 1), model = id.substring(0, s);
+            if (GsSpawnRegister.heeft(variant)) {
+                return variant;
+            }
+            if (!baas && GsSpawnRegister.heeft(model)) {
+                return model;
+            }
+        }
+        return null;
+    }
+
+    /** The old GsMonsterSoort of a csv id (also the variant / model part), or null. */
+    @Nullable
+    static GsMonsterSoort oudeSoort(String id) {
+        GsMonsterSoort s = OUD.get(id);
+        int k = id.indexOf('/');
+        if (s == null && k > 0) {
+            s = OUD.get(id.substring(k + 1));
+            if (s == null) {
+                s = OUD.get(id.substring(0, k));
+            }
+        }
+        return s;
+    }
+
+    /** At server start: one line per boss of the csv that has no boss code (and is skipped). */
+    static void meldBazen() {
+        for (GsPlek pl : GsPlekken.van("baas")) {
+            if (registerId(pl.id(), true) == null) {
+                LOG.info("[GsWereldLader] baas {} op {}: {}", pl.id(), pl.voet().toShortString(),
+                        GEEN_BAASCODE.contains(pl.id()) ? "nog geen baas-code, overgeslagen" : "niet in GsSpawnRegister (nog niet samengevoegd?), overgeslagen");
+            }
+        }
+    }
+
     @Nullable
     static GsRots rots(String id) {
         String s = switch (id) {
@@ -136,16 +185,18 @@ public final class GsPlekkenWereld {
         return switch (p.soort()) {
             case "respawn" -> "start".equals(p.id()) ? "respawn (GsStad.respawnTile)" : "NIET: alleen respawn,start wordt gebruikt";
             case "npc" -> "NPC-plek (GsStadNpcs / GsGidsen, op id)";
-            case "boom" -> "kern-boom (GsBoom)";
+            case "boom" -> "boom (kern-boom zodra iemand hakt, soort uit de stam)";
             case "rots" -> rots(p.id()) != null ? "Mijnbouw-rots " + rots(p.id()).id : "NIET: onbekende rots " + p.id();
             case "station" -> "fornuis".equals(p.id()) ? "fornuis (smoker)" : station(p.id()) != null ? "berg-station " + station(p.id()).id
                     : "NIET: station " + p.id() + " heeft nog geen code";
             case "altaar" -> altaar(p.id()) != null ? "runenaltaar " + altaar(p.id()).id : "NIET: altaar " + p.id() + " heeft nog geen code";
             case "visplek" -> "visplek-groep (GsBosWereld)";
             case "jaagveld" -> "jaagveld (GsJagen)";
-            case "monster" -> GsSpawnRegister.heeft(p.id()) ? "monster via GsSpawnRegister" : OUD.containsKey(p.id()) ? "monster " + p.id() + " (oud)"
-                    : "NIET (nog): " + p.id() + " niet in GsSpawnRegister";
-            case "baas" -> GsSpawnRegister.heeft(p.id()) ? "baas via GsSpawnRegister" : "NIET (nog): baas " + p.id() + " niet in GsSpawnRegister";
+            case "monster" -> registerId(p.id(), false) != null ? "monster via GsSpawnRegister" : oudeSoort(p.id()) != null ? "monster " + p.id() + " (oud)"
+                    : "NIET (nog): monster " + p.id() + " niet in GsSpawnRegister";
+            case "baas" -> registerId(p.id(), true) != null ? "baas via GsSpawnRegister" : GEEN_BAASCODE.contains(p.id())
+                    ? "NIET: baas " + p.id() + " heeft nog geen baas-code" : "NIET (nog): baas " + p.id() + " niet in GsSpawnRegister";
+            case "jaagplek" -> "NIET: jaagplek (" + p.extra() + ") heeft nog geen beest/val-code";
             case "ingang", "uitgang", "klimmen", "boot" -> GsOvergangen.doelTekst(p);
             case "kraam" -> "kraam (Dieverij, KS)";
             case "anker" -> "Guhschool-anker";
@@ -168,7 +219,7 @@ public final class GsPlekkenWereld {
             }
         }
         int n = 0;
-        for (GsPlek pl : p.plekken) {
+        for (GsPlek pl : p.plekkenIn(i, j)) {
             BlockPos v = pl.voet().offset(schuif);
             if (in(v, x0, z0, x1, z1) && zet(level, pl, v)) {
                 n++;
@@ -228,38 +279,100 @@ public final class GsPlekkenWereld {
         }
     }
 
-    /** A tree: the lowest log at v (or one lower / higher) gives its kind; without a log the kern's own tree is built. */
+    /**
+     * A tree plek: nothing to register (8000+ trees: no list per tick). The builder's tree stands in the piece; a tree is made a kern
+     * tree only when somebody chops it ({@link #boomOpStam}, GsBomen.bij's hook). Only a plek without a log gets the kern's own tree.
+     */
     private static boolean boom(ServerLevel level, GsPlek pl, BlockPos v) {
-        GsWereldData d = GsWereldData.van(level);
-        BlockPos stam = null;
+        for (int dy = -1; dy <= 2; dy++) {
+            if (boomSoort(level.getBlockState(v.above(dy))) != null) {
+                return true;
+            }
+        }
+        new GsBoom(v, boomSoort(pl.id())).bouw(level);
+        return true;
+    }
+
+    private static GsWereldPakket boomPakket;
+    private static java.util.Set<Long> boomKolommen = java.util.Set.of();
+
+    /** The columns (x, z) of the boom plekken of the active package (built once per package). */
+    private static synchronized java.util.Set<Long> boomKolommen(GsWereldPakket p) {
+        if (boomPakket != p) {
+            java.util.Set<Long> s = new java.util.HashSet<>();
+            for (GsPlek b : GsPlekken.van("boom")) {
+                s.add(GsWereldPakket.cel(b.x(), b.z()));
+            }
+            boomKolommen = s;
+            boomPakket = p;
+        }
+        return boomKolommen;
+    }
+
+    /**
+     * GsBomen.bij's hook (golf 4): the block {@code pos} (a log or leaves) belongs to a tree of plekken.csv that is not a kern tree
+     * yet: find its trunk (the log column; for leaves the nearest log of the same kind within 4), its lowest log is the stump, the
+     * log kind is the kind (oak = boom, dark oak = eik, jungle = wilg). Only columns of a boom plek count (no house beams). The tree
+     * goes into the kern's list now (and stays: felled it is a stump for everybody). Null = not such a tree.
+     */
+    @Nullable
+    public static GsBoom boomOpStam(ServerLevel level, BlockPos pos) {
+        GsWereldPakket p = GsPlekken.pakket();
+        if (p == null || !p.inRaamXZ(pos.getX(), pos.getZ()) || level.dimension() != nl.juiced.guhs.feature.guhscape.kern.GsKern.DIM) {
+            return null;
+        }
+        BlockState st = level.getBlockState(pos);
         GsBoom.Soort soort = null;
-        for (int dy = -1; dy <= 2 && stam == null; dy++) {
-            GsBoom.Soort s = boomSoort(level.getBlockState(v.above(dy)));
-            if (s != null) {
-                BlockPos b = v.above(dy);
-                while (boomSoort(level.getBlockState(b.below())) == s) {
-                    b = b.below();
-                }
-                stam = b;
+        BlockPos log = null;
+        for (GsBoom.Soort s : GsBoom.Soort.values()) {
+            if (st.is(s.log)) {
+                soort = s;
+                log = pos;
+            } else if (st.is(s.blad)) {
                 soort = s;
             }
         }
-        boolean bouw = stam == null;
-        if (bouw) {
-            stam = v;
-            soort = boomSoort(pl.id());
+        if (soort == null) {
+            return null;
         }
-        BlockPos st = stam;
-        if (d.bomen.stream().anyMatch(b -> b.stam.equals(st))) {
-            return true;
+        java.util.Set<Long> kolommen = boomKolommen(p);
+        if (log == null) {
+            double best = Double.MAX_VALUE;
+            for (int dx = -4; dx <= 4; dx++) {
+                for (int dz = -4; dz <= 4; dz++) {
+                    if (!kolommen.contains(GsWereldPakket.cel(pos.getX() + dx, pos.getZ() + dz))) {
+                        continue;
+                    }
+                    for (int dy = -7; dy <= 1; dy++) {
+                        BlockPos q = pos.offset(dx, dy, dz);
+                        if (level.getBlockState(q).is(soort.log) && dx * dx + dz * dz + dy * dy * 0.25 < best) {
+                            best = dx * dx + dz * dz + dy * dy * 0.25;
+                            log = q;
+                        }
+                    }
+                }
+            }
+            if (log == null) {
+                return null;
+            }
+        }
+        if (!kolommen.contains(GsWereldPakket.cel(log.getX(), log.getZ()))) {
+            return null;
+        }
+        BlockPos stam = log;
+        while (level.getBlockState(stam.below()).is(soort.log)) {
+            stam = stam.below();
+        }
+        GsWereldData d = GsWereldData.van(level);
+        for (GsBoom b : d.bomen) {
+            if (b.stam.equals(stam)) {
+                return b;
+            }
         }
         GsBoom b = new GsBoom(stam, soort);
-        if (bouw) {
-            b.bouw(level);
-        }
         d.bomen.add(b);
         d.vuil();
-        return true;
+        return b;
     }
 
     // =====================================================================================================================
@@ -267,21 +380,11 @@ public final class GsPlekkenWereld {
     // =====================================================================================================================
 
     static void onderhoud(ServerLevel level, GsWereldPakket p) {
-        GsWereldLader.Data ld = GsWereldLader.Data.van(level);
-        GsWereldData d = GsWereldData.van(level);
-        // the trees (the kern's "/guhs guhscape reset" empties the list): put back where missing
-        if (d.bomen.size() < GsPlekken.van("boom").size()) {
-            for (GsPlek pl : GsPlekken.van("boom")) {
-                long cel = GsWereldPakket.cel(p.celVanX(pl.x()), p.celVanZ(pl.z()));
-                if (ld.cellen.getOrDefault(cel, 0) > 0 && level.isLoaded(pl.voet())) {
-                    boom(level, pl, pl.voet());
-                }
-            }
-        }
-        // the bosses
+        // the bosses (the trees need nothing: they become kern trees when chopped)
         long nu = level.getServer().getTickCount();
         for (GsPlek pl : GsPlekken.van("baas")) {
-            if (ZELF.contains(pl.id()) || !GsSpawnRegister.heeft(pl.id()) || !level.isPositionEntityTicking(pl.voet())) {
+            String rid = registerId(pl.id(), true);
+            if (rid == null || ZELF.contains(pl.id()) || !level.isPositionEntityTicking(pl.voet())) {
                 continue;
             }
             String tag = BAAS_TAG + "_" + pl.id();
@@ -300,7 +403,7 @@ public final class GsPlekkenWereld {
             if (nu < op) {
                 continue;
             }
-            Entity e = GsSpawnRegister.maak(pl.id(), level, pl.voet());
+            Entity e = GsSpawnRegister.maak(rid, level, pl.voet());
             if (e == null) {
                 continue;
             }
@@ -330,15 +433,29 @@ public final class GsPlekkenWereld {
     // =====================================================================================================================
 
     /** The spawn points of {@code monster} plekken (same id and tile = one point, counts added); only ids someone can make. */
-    public static List<GsMonsters.Spawn> monsterSpawns() {
+    private static Object spawnSleutel;
+    private static List<GsMonsters.Spawn> spawnCache = List.of();
+
+    public static synchronized List<GsMonsters.Spawn> monsterSpawns() {
         List<GsPlek> l = GsPlekken.van("monster");
         if (l.isEmpty()) {
             return List.of();
         }
+        Object sleutel = List.of(System.identityHashCode(l), GsSpawnRegister.ids().size(), FOUT.size());
+        if (sleutel.equals(spawnSleutel)) {
+            return spawnCache;
+        }
+        spawnSleutel = sleutel;
+        spawnCache = maakSpawns(l);
+        return spawnCache;
+    }
+
+    private static List<GsMonsters.Spawn> maakSpawns(List<GsPlek> l) {
         Map<String, GsMonsters.Spawn> uit = new LinkedHashMap<>();
         for (GsPlek pl : l) {
-            boolean register = GsSpawnRegister.heeft(pl.id()) && !FOUT.contains(pl.id());
-            GsMonsterSoort soort = OUD.get(pl.id());
+            String rid = registerId(pl.id(), false);
+            boolean register = rid != null && !FOUT.contains(rid);
+            GsMonsterSoort soort = oudeSoort(pl.id());
             if (!register && soort == null) {
                 continue;
             }
@@ -347,7 +464,7 @@ public final class GsPlekkenWereld {
             GsMonsters.Spawn al = uit.get(id);
             uit.put(id, new GsMonsters.Spawn(id, soort != null ? soort : GsMonsterSoort.KIP, pl.voet(), straal, aantal + (al == null ? 0 : al.aantal())));
         }
-        return new ArrayList<>(uit.values());
+        return List.copyOf(uit.values());
     }
 
     /** GsMonsters.maak's hook: a monster of a plek made by its registered factory (null = not a plek / not registered: the old way). */
@@ -356,8 +473,8 @@ public final class GsPlekkenWereld {
         if (!spawnId.startsWith(PLEK)) {
             return null;
         }
-        String id = spawnId.substring(PLEK.length(), spawnId.indexOf('@'));
-        if (!GsSpawnRegister.heeft(id) || FOUT.contains(id)) {
+        String id = registerId(spawnId.substring(PLEK.length(), spawnId.indexOf('@')), false);
+        if (id == null || FOUT.contains(id)) {
             return null;
         }
         Entity e = GsSpawnRegister.maak(id, level, tile);
