@@ -1,0 +1,166 @@
+# 1.14 Guhscape golf 3, guhschool: a brand-new player logs in (retro guh-pc -> "Maak je guh!" -> Klaar!) and lands on the
+# Guhschool-eiland (not Knabbelstede), gets the choice board "Rondleiding volgen / Overslaan", follows the tour; then a walk past all
+# stations (tp per station), talking to a few guides, the boat ride (Instappen -> fade -> Knabbelstede's steiger), "Overslaan"
+# (straight to the courtyard) and the check.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_guhschool.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+/guhs guhscape guhschool opnieuw
+wait 10
+
+section login -> creator -> Klaar! -> the island
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+shot g3_guhschool_01_keuze gui
+press Rondleiding volgen
+gui close
+wait 30
+mouse 10 10
+shot g3_guhschool_02_start gui
+rscroll 480 270 -4
+wait 20
+shot g3_guhschool_03_schoolplein gui
+/guhs guhscape guhschool praat
+wait 60
+shot g3_guhschool_04_wijsvinger_praten gui
+
+section overview from the middle, zoomed out
+/guhs guhscape guhschool tp magie_pop
+wait 40
+waitrender 400
+rscroll 480 270 -12
+wait 30
+shot g3_guhschool_05_overzicht gui
+rscroll 480 270 6
+wait 20
+
+section the stations
+/guhs guhscape guhschool tp inventaris
+wait 30
+waitrender 300
+shot g3_guhschool_10_zakkenhoek gui
+/guhs guhscape guhschool tp bos
+wait 30
+waitrender 300
+shot g3_guhschool_11_bos gui
+/guhs guhscape guhschool tp vijver
+wait 30
+waitrender 300
+shot g3_guhschool_12_vijver gui
+/guhs guhscape guhschool tp mijn
+wait 30
+waitrender 300
+shot g3_guhschool_13_mijn gui
+/guhs guhscape guhschool praat
+wait 60
+shot g3_guhschool_14_bonk_praten gui
+/guhs guhscape guhschool tp werkplaats
+wait 30
+waitrender 300
+shot g3_guhschool_15_werkplaats gui
+/guhs guhscape guhschool tp oefenveld
+wait 30
+waitrender 300
+shot g3_guhschool_16_oefenveld gui
+/guhs guhscape guhschool tp schietbaan
+wait 30
+waitrender 300
+shot g3_guhschool_17_schietbaan gui
+/guhs guhscape guhschool tp toverkring
+wait 30
+waitrender 300
+shot g3_guhschool_18_toverkring gui
+/guhs guhscape guhschool tp rattenhok
+wait 30
+waitrender 300
+shot g3_guhschool_19_rattenhok gui
+/guhs guhscape guhschool tp kapel
+wait 30
+waitrender 300
+shot g3_guhschool_20_kapel gui
+/guhs guhscape guhschool tp runen
+wait 30
+waitrender 300
+shot g3_guhschool_21_runen gui
+/guhs guhscape guhschool tp parcours
+wait 30
+waitrender 300
+shot g3_guhschool_22_parcours gui
+/guhs guhscape guhschool tp moestuin
+wait 30
+waitrender 300
+shot g3_guhschool_23_moestuin gui
+/guhs guhscape guhschool tp kraampje
+wait 30
+waitrender 300
+shot g3_guhschool_24_kraampje gui
+/guhs guhscape guhschool tp strikken
+wait 30
+waitrender 300
+shot g3_guhschool_25_strikken gui
+/guhs guhscape guhschool tp bank
+wait 30
+waitrender 300
+shot g3_guhschool_26_bank gui
+/guhs guhscape guhschool tp bouwen
+wait 30
+waitrender 300
+shot g3_guhschool_27_bouwkavel gui
+/guhs guhscape guhschool tp steiger
+wait 30
+waitrender 300
+shot g3_guhschool_28_steiger gui
+/guhs guhscape guhschool praat
+wait 60
+shot g3_guhschool_29_roeisnor_praten gui
+
+section the boat: Instappen -> fade -> Knabbelstede
+/guhs guhscape guhschool instappen
+wait 62
+shot g3_guhschool_30_varen gui
+wait 60
+waitrender 400
+wait 30
+shot g3_guhschool_31_aankomst_knabbelstede gui
+
+section again from the start, then Overslaan
+/guhs guhscape guhschool opnieuw
+wait 40
+waitrender 300
+shot g3_guhschool_32_opnieuw gui
+/guhs guhscape guhschool overslaan
+wait 70
+waitrender 400
+wait 20
+shot g3_guhschool_33_overgeslagen gui
+
+section the check
+/guhs guhscape guhschool check
+wait 40
+shot g3_guhschool_34_check gui
+
+section out
+/guhs guhscape uit
+wait 40
+quit

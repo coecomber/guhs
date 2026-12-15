@@ -121,7 +121,8 @@ public final class GsKern {
         });
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e) -> {
             Entity en = e.getEntity();
-            if (in(e.getLevel()) && en instanceof Mob && !(en instanceof GsKip) && !e.loadedFromDisk() && !nl.juiced.guhs.feature.guhscape.stad.GsStad.magErin(en)) {
+            if (in(e.getLevel()) && en instanceof Mob && !(en instanceof GsKip) && !e.loadedFromDisk() && !nl.juiced.guhs.feature.guhscape.stad.GsStad.magErin(en)
+                    && !(en instanceof nl.juiced.guhs.feature.guhscape.guhschool.GsGids)) {   // (golf 3 guhschool: the guides, also client side)
                 e.setCanceled(true);   // (no stray mobs: Guhscape has only its own creatures)
             }
         });
@@ -177,6 +178,9 @@ public final class GsKern {
             tile = GsPad.staanbaar(level, b) ? b : null;
         }
         boolean eerste = !d.ooitIngelogd;
+        if (tile == null && eerste) {
+            tile = nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.eersteStart(p, level);   // (golf 3 guhschool: a newcomer starts on the island)
+        }
         if (tile == null) {
             tile = nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level);   // (first time / no valid tile: Knabbelstede's courtyard)
         }

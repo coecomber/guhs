@@ -232,6 +232,7 @@ public final class GsInvoer {
         }
         uit.addAll(onderzoek);
         nl.juiced.guhs.feature.guhscape.stad.client.GsStadClient.regels(uit, gx, gy);   // (slice stad: "Praten-met" a townsguh)
+        nl.juiced.guhs.feature.guhscape.guhschool.client.GsGuhschoolClient.regels(uit, gx, gy);   // (golf 3 guhschool: guides, "Instappen" the boat)
         return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 
