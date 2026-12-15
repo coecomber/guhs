@@ -178,6 +178,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.skill.berg.client.GsBergClient.init(modBus);   // 1.14 Guhscape golf 3, skills-berg: make screen
         nl.juiced.guhs.feature.guhscape.ritme.client.RitmeClient.init(modBus);   // 1.14 Guhscape golf 3: ritme arena (Mika, menu, HUD)
         nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsWereldbeeldClient.init(modBus);   // 1.14 Guhscape golf 3: daken, zonenaam, tooltip
+        nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.init(modBus);   // 1.14 Guhscape golf 3: gevecht (tabs, orbs, monsters)
     }
 
     private FeaturesClient() {

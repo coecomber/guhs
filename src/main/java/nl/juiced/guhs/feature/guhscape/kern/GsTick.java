@@ -140,6 +140,7 @@ public final class GsTick {
         }
         for (ServerPlayer p : new ArrayList<>(level.players())) {
             try {
+                nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtTick.invoer(p, nu);   // (gevecht: phase 1 inputs + 4a timers)
                 tickSpeler(p);
                 GsGevecht.tickSpeler(p, nu);
                 verstuur(p);
@@ -205,7 +206,7 @@ public final class GsTick {
             GsPayloads.stuur(p, new GsPayloads.Status(hp, max, d.rennen));
             // (the ui's orbs show the same: HP now, prayer = its level for now, run energy always full in the POC)
             nl.juiced.guhs.feature.guhscape.ui.GsOrbs.toonRennen(p, d.rennen);
-            nl.juiced.guhs.feature.guhscape.ui.GsOrbs.zet(p, hp, -1, 10000);
+            nl.juiced.guhs.feature.guhscape.ui.GsOrbs.zet(p, hp, nl.juiced.guhs.feature.guhscape.gevecht.GsGebeden.punten(p), 10000);
         }
     }
 }

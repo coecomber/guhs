@@ -59,7 +59,7 @@ final class GsMinimap {
                 return true;
             }
         }
-        return false;
+        return nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.minimapRaakt(mx, my, x(), y());   // (gevecht: special attack orb)
     }
 
     // ---- the map texture ------------------------------------------------------------------------------------------------------
@@ -179,6 +179,7 @@ final class GsMinimap {
             tip.add(Component.translatable("guhscape.kompas"));
         }
         orbs(g, mx, my, tip);
+        nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.minimapOrbs(g, x(), y(), mx, my, tip);   // (gevecht: spec orb, quick prayers, flick help)
     }
 
     private static void orbs(GuiGraphicsExtractor g, double mx, double my, List<Component> tip) {
@@ -222,6 +223,9 @@ final class GsMinimap {
     }
 
     static void druk(double mx, double my, int knop) {
+        if (nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.minimapDruk(mx, my, knop, x(), y())) {   // (gevecht: spec + quick prayers)
+            return;
+        }
         int ox = x() + ORB_POS[ORB_REN][0], oy = y() + ORB_POS[ORB_REN][1];
         if (knop == 0 && GsUiTeken.binnen(mx, my, ox - 19, oy, 44, 24)) {
             GsUiStaat.rennen = !GsUiStaat.rennen;

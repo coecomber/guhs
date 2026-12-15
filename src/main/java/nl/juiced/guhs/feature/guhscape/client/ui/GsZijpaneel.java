@@ -24,7 +24,7 @@ import nl.juiced.guhs.feature.guhscape.ui.GsUiPayloads;
  */
 final class GsZijpaneel {
     static final int PW = 140, PH = 245;
-    static final String[] TABS = {"inventaris", "uitrusting", "skills", "quests", "gebeden", "spreuken", "vrienden", "instellingen"};
+    static final String[] TABS = {"inventaris", "uitrusting", "skills", "quests", "gebeden", "spreuken", "vrienden", "instellingen", "gevecht"};
     private static final int SLOT_W = 30, SLOT_H = 26, TEGEL_W = 42, TEGEL_H = 23;
 
     // dragging an inventory item
@@ -52,8 +52,9 @@ final class GsZijpaneel {
     }
 
     private static int[] tabVak(int i) {
-        int rij = i / 4, kol = i % 4;
-        return new int[] {x() + 7 + kol * 32, rij == 0 ? y() + 7 : y() + PH - 29, 30, 22};
+        // (gevecht: 9 tabs, 24 wide; top row 0-3 + gevecht (8), bottom row 4-7 in the middle)
+        int rij = i < 4 || i == 8 ? 0 : 1, kol = i == 8 ? 4 : i % 4;
+        return new int[] {x() + 7 + (rij == 1 ? 12 : 0) + kol * 25, rij == 0 ? y() + 7 : y() + PH - 29, 24, 22};
     }
 
     private static int tabOnder(double mx, double my) {
@@ -93,6 +94,10 @@ final class GsZijpaneel {
     // ---- drawing --------------------------------------------------------------------------------------------------------------
 
     static void teken(GuiGraphicsExtractor g, double mx, double my, List<Component> tip) {
+        if (nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.vraagTab >= 0) {   // (gevecht: the quick prayer menu opens tab 4)
+            GsUiStaat.tab = nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.vraagTab;
+            nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.vraagTab = -1;
+        }
         int px = x(), py = y();
         GsUiTeken.kader(g, px, py, PW, PH, GsUiTeken.VULLING);
         int[] r = inhoud();
@@ -101,22 +106,20 @@ final class GsZijpaneel {
         int hoverTab = tabOnder(mx, my);
         for (int i = 0; i < TABS.length; i++) {
             int[] t = tabVak(i);
-            GsUiTeken.blit(g, i == GsUiStaat.tab ? GsUiTeken.TAB_AAN : GsUiTeken.TAB, t[0], t[1], 30, 22);
+            GsUiTeken.blit(g, i == GsUiStaat.tab ? GsUiTeken.TAB_AAN : GsUiTeken.TAB, t[0], t[1], t[2], t[3]);
             if (i == hoverTab && i != GsUiStaat.tab) {
-                g.fill(t[0] + 1, t[1] + 1, t[0] + 29, t[1] + 21, 0x20FFFFFF);
+                g.fill(t[0] + 1, t[1] + 1, t[0] + t[2] - 1, t[1] + 21, 0x20FFFFFF);
             }
-            GsUiTeken.blit(g, GsUiTeken.tabIcoon(TABS[i]), t[0] + 7, t[1] + 3, 16, 16);
+            GsUiTeken.blit(g, GsUiTeken.tabIcoon(TABS[i]), t[0] + (t[2] - 16) / 2, t[1] + 3, 16, 16);
         }
         if (hoverTab >= 0) {
             tip.add(Component.translatable("guhscape.tab." + TABS[hoverTab]));
         }
         switch (GsUiStaat.tab) {
             case 0 -> inventaris(g, r, mx, my);
-            case 1 -> uitrusting(g, r, mx, my, tip);
+            case 1, 4, 5, 8 -> nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.teken(GsUiStaat.tab, g, r[0], r[1], r[2], r[3], mx, my, tip);   // (gevecht)
             case 2 -> skills(g, r, mx, my, tip);
             case 3 -> nl.juiced.guhs.feature.guhscape.quest.client.GsQuestTab.teken(g, r[0], r[1], r[2], r[3], mx, my, tip);   // (golf 3 quests)
-            case 4 -> leeg(g, r, "guhscape.gebeden.titel", "guhscape.gebeden.leeg");
-            case 5 -> leeg(g, r, "guhscape.spreuken.titel", "guhscape.spreuken.leeg");
             case 6 -> leeg(g, r, "guhscape.vrienden.titel", "guhscape.vrienden.leeg");
             default -> {
                 GsZijpaneelHaak.Paneel sub = GsZijpaneelHaak.geopend();   // (a registered sub-panel, e.g. the music list)
@@ -364,6 +367,11 @@ final class GsZijpaneel {
         if (GsUiStaat.tab == 3) {
             int[] r = inhoud();
             nl.juiced.guhs.feature.guhscape.quest.client.GsQuestTab.druk(mx, my, knop, r[0], r[1], r[2], r[3]);   // (golf 3 quests)
+            return;
+        }
+        if (nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.ownTab(GsUiStaat.tab)) {   // (gevecht: tabs 1, 4, 5, 8)
+            int[] r = inhoud();
+            nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtTabs.druk(GsUiStaat.tab, mx, my, knop, r[0], r[1], r[2], r[3]);
             return;
         }
         if (GsUiStaat.tab == 7 && GsZijpaneelHaak.geopend() != null) {

@@ -15,7 +15,6 @@ import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
 import nl.juiced.guhs.feature.guhscape.kern.GsLoper;
 import nl.juiced.guhs.feature.guhscape.kern.GsPad;
 import nl.juiced.guhs.feature.guhscape.kern.GsTick;
-import nl.juiced.guhs.feature.guhscape.mob.GsGevecht;
 import nl.juiced.guhs.feature.guhscape.mob.GsKip;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkills;
@@ -113,35 +112,10 @@ public final class GsActies {
         }
     }
 
-    /** "Aanvallen": walk next to the chicken (it may walk), then a hit every {@link GsGevecht#SPELER_AANVAL_TICKS} ticks until it dies. */
-    public record Vecht(GsKip kip) implements GsActie {
-        @Override
-        public Stand tick(ServerPlayer p, long tick) {
-            if (!kip.levend() || kip.level() != p.level()) {
-                GsTick.loper(p).kijkNaar(null);
-                return Stand.KLAAR;
-            }
-            BlockPos daar = kip.tile();
-            GsBeweging.Uitkomst u = GsBeweging.naar(p, t -> GsPad.naast(t, daar), daar, daar);
-            if (u == GsBeweging.Uitkomst.VAST) {
-                GsBericht.stuur(p, "gui.guhs.guhscape.kan_er_niet_bij");
-                return Stand.KLAAR;
-            }
-            if (u == GsBeweging.Uitkomst.ONDERWEG) {
-                return Stand.BEZIG;
-            }
-            GsLoper l = GsTick.loper(p);
-            l.kijkNaar(kip.position().add(0, 0.4, 0));
-            if (tick >= l.aanvalKlaar) {
-                l.aanvalKlaar = tick + GsGevecht.SPELER_AANVAL_TICKS;
-                GsGevecht.spelerRaakt(p, kip);
-            }
-            return kip.levend() ? Stand.BEZIG : Stand.KLAAR;
-        }
-
-        @Override
-        public void gestopt(ServerPlayer p) {
-            GsTick.loper(p).kijkNaar(null);
+    /** "Aanvallen": the combat slice's attack action ({@code gevecht.GsSpelerAanval.Vecht}), kept here for older callers. */
+    public static final class Vecht extends nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.Vecht {
+        public Vecht(GsKip kip) {
+            super(kip);
         }
     }
 

@@ -1,9 +1,12 @@
-// STUB golf3: de lead verwijdert dit bij het samenvoegen
 package nl.juiced.guhs.feature.guhscape.gevecht;
 
 import net.minecraft.server.level.ServerPlayer;
 
-/** STUB (contract golf 3, owner: gevecht). Every monster/boss entity implements this; players attack it with "Aanvallen". */
+/**
+ * Guhscape combat (contract golf 3): every monster / boss entity implements this. A player attacks anything that implements it
+ * through the "Aanvallen" option of the menu ({@link GsSpelerAanval}); the hits land through {@link #gsZetHp}, then
+ * {@link #gsGeraakt} (aggro, phases) and at 0 {@link #gsDood} (loot, scoreboard).
+ */
 public interface GsVechter {
     GsMonsterStats gsStats();
 
@@ -15,9 +18,11 @@ public interface GsVechter {
         return true;
     }
 
+    /** A hit landed (also a 0). */
     default void gsGeraakt(ServerPlayer door, int schade) {
     }
 
+    /** It reached 0 Levenspunten (called once). */
     default void gsDood(ServerPlayer doder) {
     }
 }

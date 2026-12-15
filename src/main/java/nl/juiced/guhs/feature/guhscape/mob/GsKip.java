@@ -1,13 +1,11 @@
 package nl.juiced.guhs.feature.guhscape.mob;
 
-import java.util.UUID;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -17,38 +15,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
-import nl.juiced.guhs.feature.guhscape.kern.GsPad;
-import nl.juiced.guhs.feature.guhscape.kern.GsTick;
 
 /**
- * The Guhscape chicken: the vanilla chicken's looks, but it lives on the tile grid. It walks one tile per game tick (smoothly, over
- * the 12 server ticks of that game tick), wanders around its pen, fights back in game ticks, and has its own hit points
- * ({@link #hp}; the vanilla health is only a big buffer so its red hurt flash can show). At 0 it really dies (the vanilla tilt,
- * no poof) and leaves its drops on the ground ({@link GsKippen#drops}). No eggs, no AI goals, nobody can push it.
+ * The Guhscape chicken: the vanilla chicken's looks, the monster framework's rules ({@link GsMonsterBrein}, {@link GsMonsterSoort#KIP}):
+ * it wanders in its pen, pecks back when attacked, really dies (the vanilla tilt, no poof) and leaves bones, a raw chicken and
+ * sometimes feathers. No eggs, no AI goals, nobody can push it.
  */
-public class GsKip extends Chicken {
-    /** Its stats (MECHANIEK.md 6.1): hit points, combat level, attack, defence, max hit, attack speed (game ticks). */
-    public static final int MAX_HP = 3, LEVEL = 1, AANVAL = 1, VERDEDIGING = 1, MAX_HIT = 1, SNELHEID = 4;
+public class GsKip extends Chicken implements GsMonsterEntity {
+    /** Its stats, for older code (the real numbers are in {@link GsMonsterSoort#KIP}). */
+    public static final int MAX_HP = 3, LEVEL = 1;
 
-    /** The logical tile; the body walks from {@link #van} to it during the current game tick. */
-    @Nullable
-    private BlockPos tile;
-    private Vec3 van = Vec3.ZERO, naar = Vec3.ZERO;
-    private int stapTicks;
-    public int hp = MAX_HP;
-    /** Its pen (the middle; it never wanders more than {@link #straal} tiles away). */
-    @Nullable
-    public BlockPos thuis;
-    public int straal = 4;
-    /** Who it fights (and who killed it: the drops' owner). */
-    @Nullable
-    public UUID doelwit;
-    public long aanvalKlaar;
-    /** Where it is wandering to (null: standing). */
-    @Nullable
-    BlockPos wandelDoel;
-    boolean dropsGedaan;
+    private final GsMonsterBrein brein = new GsMonsterBrein(this, GsMonsterSoort.KIP);
 
     public GsKip(EntityType<? extends Chicken> type, Level level) {
         super(type, level);
@@ -60,64 +37,43 @@ public class GsKip extends Chicken {
     }
 
     @Override
-    protected void registerGoals() {
-        // (no goals: it acts in game ticks, GsKippen)
+    public GsMonsterBrein gsBrein() {
+        return brein;
     }
 
-    /** Its tile (made from where it stands the first time). */
+    @Override
+    public SoundEvent gsAanvalSound() {
+        return SoundEvents.CHICKEN_STEP.value();
+    }
+
+    // older callers
     public BlockPos tile() {
-        if (tile == null) {
-            BlockPos b = blockPosition();
-            BlockPos g = GsPad.grond(level(), b.getX(), b.getY(), b.getZ());
-            tile = g != null ? g : b;
-            naar = GsBeweging.stand(level(), tile);
-            van = naar;
-        }
-        return tile;
-    }
-
-    /** One step to this (neighbouring) tile, walked during the coming game tick. */
-    public void stapNaar(BlockPos t) {
-        tile();
-        van = position();
-        tile = t.immutable();
-        naar = GsBeweging.stand(level(), t);
-        stapTicks = GsTick.SERVER_TICKS;
-        float yaw = (float) (Mth.atan2(naar.z - van.z, naar.x - van.x) * (180.0 / Math.PI)) - 90f;
-        setYRot(yaw);
-        setYBodyRot(yaw);
-        setYHeadRot(yaw);
-    }
-
-    /** Turn to look at this point (the one it fights). */
-    public void kijkNaar(Vec3 p) {
-        float yaw = (float) (Mth.atan2(p.z - getZ(), p.x - getX()) * (180.0 / Math.PI)) - 90f;
-        setYRot(yaw);
-        setYBodyRot(yaw);
-        setYHeadRot(yaw);
+        return brein.tile();
     }
 
     public boolean levend() {
-        return isAlive() && hp > 0 && !isRemoved();
+        return brein.levend();
+    }
+
+    @Nullable
+    public BlockPos thuis() {
+        return brein.thuis;
+    }
+
+    public void kijkNaar(Vec3 p) {
+        brein.kijkNaar(p);
+    }
+
+    @Override
+    protected void registerGoals() {
+        // (no goals: it acts in game ticks, GsMonsterBrein)
     }
 
     @Override
     public void tick() {
         eggTime = 6000;   // (never lays eggs)
         super.tick();
-        if (!level().isClientSide() && isAlive()) {
-            tile();
-            Vec3 p;
-            if (stapTicks > 0) {
-                stapTicks--;
-                double t = 1.0 - stapTicks / (double) GsTick.SERVER_TICKS;
-                p = van.lerp(naar, t);
-            } else {
-                p = naar;
-            }
-            setPos(p.x, p.y, p.z);
-            setDeltaMovement(Vec3.ZERO);
-        }
+        brein.serverTick();
     }
 
     @Override
@@ -150,43 +106,23 @@ public class GsKip extends Chicken {
 
     @Override
     protected boolean shouldDropLoot(ServerLevel level) {
-        return false;   // (its drops come from GsKippen, on its tile, when the body is gone)
+        return false;   // (its drops come from the brain, on its tile, when the body is gone)
     }
 
     @Override
     protected void tickDeath() {
-        deathTime++;
-        if (deathTime >= 20 && level() instanceof ServerLevel sl && !isRemoved()) {
-            if (!dropsGedaan) {
-                dropsGedaan = true;
-                GsKippen.drops(sl, this);
-            }
-            remove(RemovalReason.KILLED);   // (no poof cloud: it is simply gone)
-        }
-    }
-
-    @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        GsKippen.gestorven(this);
+        brein.tickDood();
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
-        out.putInt("gs_hp", hp);
-        if (thuis != null) {
-            out.putLong("gs_thuis", thuis.asLong());
-        }
-        out.putInt("gs_straal", straal);
+        brein.schrijf(out);
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
-        hp = in.getIntOr("gs_hp", MAX_HP);
-        long t = in.getLongOr("gs_thuis", Long.MIN_VALUE);
-        thuis = t == Long.MIN_VALUE ? null : BlockPos.of(t);
-        straal = in.getIntOr("gs_straal", 4);
+        brein.lees(in);
     }
 }
