@@ -95,7 +95,17 @@ public final class GsGevechtData implements ValueIOSerializable {
 
     @Override
     public void serialize(ValueOutput out) {
-        out.store("uitrusting", STAPELS, new ArrayList<>(uitrusting));
+        // (golf 3 afronding: the ammo slot holds more than an item's own stack size, e.g. 146 arrows, which the item codec refuses;
+        // so the items go in with count 1 and the counts separately)
+        List<ItemStack> een = new ArrayList<>();
+        int[] aantal = new int[uitrusting.size()];
+        for (int i = 0; i < uitrusting.size(); i++) {
+            ItemStack st = uitrusting.get(i);
+            een.add(st.isEmpty() ? ItemStack.EMPTY : st.copyWithCount(1));
+            aantal[i] = st.isEmpty() ? 0 : st.getCount();
+        }
+        out.store("uitrusting", STAPELS, een);
+        out.putIntArray("uitrusting_n", aantal);
         out.putInt("stijl", stijl);
         out.putBoolean("terugslaan", terugslaan);
         out.putInt("spec", spec);
@@ -110,8 +120,13 @@ public final class GsGevechtData implements ValueIOSerializable {
     @Override
     public void deserialize(ValueInput in) {
         List<ItemStack> l = in.read("uitrusting", STAPELS).orElse(List.of());
+        int[] aantal = in.getIntArray("uitrusting_n").orElse(new int[0]);
         for (int i = 0; i < GsVak.AANTAL; i++) {
-            uitrusting.set(i, i < l.size() ? l.get(i) : ItemStack.EMPTY);
+            ItemStack st = i < l.size() ? l.get(i) : ItemStack.EMPTY;
+            if (!st.isEmpty() && i < aantal.length && aantal[i] > 0) {
+                st = st.copyWithCount(aantal[i]);
+            }
+            uitrusting.set(i, st);
         }
         stijl = in.getIntOr("stijl", 0);
         terugslaan = in.getBooleanOr("terugslaan", true);

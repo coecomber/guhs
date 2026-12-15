@@ -1,0 +1,110 @@
+# 1.14 Guhscape golf 3, afronding round 2: real clicks on fixed screen spots (the guh is always in the middle), the chicken through
+# the attack command, a quest NPC by click, and the ritme-Mika with gevecht's real attack (melee, then the bow).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_afronding2.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> skip the Guhschool
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+press Overslaan
+gui close
+wait 60
+
+section the tree under the canopy above the guh: right-click menu, then Hakken
+/guhs guhscape tp testgebied
+wait 40
+waitrender 300
+/guhs guhscape loop -17 -9
+wait 120
+mouse 485 150
+wait 4
+shot afr2_01_boom_hover gui
+rclick 485 150 1
+wait 6
+shot afr2_02_boom_menu gui
+rkey 256
+wait 4
+rclick 485 150 0
+wait 80
+mouse 10 400
+shot afr2_03_boom_hakken gui
+
+section a chicken: into the pen, hover, attack (gevecht val = the same as the click)
+/guhs guhscape loop 11 -9
+wait 140
+clientcmd gsbeeld muis kip
+wait 4
+shot afr2_04_kip_hover gui
+/guhs guhscape gevecht val kip
+wait 60
+mouse 10 400
+shot afr2_05_kip_gevecht gui
+wait 80
+shot afr2_06_kip_buit gui
+
+section a quest NPC on the proefveld by click: Boerin Kluwen right next to the guh
+/guhs guhscape quest proefveld
+wait 60
+waitrender 300
+wait 20
+mouse 430 320
+wait 4
+shot afr2_07_npc_hover gui
+rclick 430 320 1
+wait 6
+shot afr2_08_npc_menu gui
+rkey 256
+wait 4
+rclick 430 320 0
+wait 80
+shot afr2_09_npc_gesprek gui
+rkey 256
+wait 10
+
+section the ritme-Mika with gevecht's attack: melee (stats up), then the eiken kortboog
+/guhs guhscape gevecht alles 60
+/guhs guhscape ritme makkelijk
+wait 80
+waitrender 300
+/guhs guhscape ritme aanval
+wait 120
+mouse 10 400
+shot afr2_10_ritme_melee gui
+wait 60
+shot afr2_11_ritme_melee2 gui
+/guhs guhscape gevecht testset boog
+wait 10
+/guhs guhscape gevecht invoer hanteer 1
+/guhs guhscape gevecht invoer draag 4
+wait 10
+/guhs guhscape ritme aanval
+wait 100
+shot afr2_12_ritme_boog gui
+wait 80
+shot afr2_13_ritme_boog2 gui
+/guhs guhscape ritme uit
+wait 40
+quit
