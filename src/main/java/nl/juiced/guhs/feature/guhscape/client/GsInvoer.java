@@ -258,7 +258,8 @@ public final class GsInvoer {
         return switch (d.soort()) {
             case KIP -> {
                 MutableComponent c = Component.translatable("entity.guhs.gs_kip").withColor(GEEL);
-                yield c.append(Component.translatable("gui.guhs.guhscape.level", GsKip.LEVEL).withColor(GROEN));
+                yield c.append(Component.translatable("gui.guhs.guhscape.level", GsKip.LEVEL)
+                        .withColor(nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsTooltip.levelKleur(GsKip.LEVEL)));   // (wereldbeeld: colour by level difference)
             }
             case ITEM -> {
                 ItemEntity it = (ItemEntity) d.entity();

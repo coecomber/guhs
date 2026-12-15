@@ -127,6 +127,35 @@ public class GsLoopGameTests {
         h.succeed();
     }
 
+    /**
+     * Halve stapjes (ontwerp ronde 11): a plateau one block up with a plain block edge is a wall (also an upside-down stair); a
+     * slab in front of it (two half steps) makes the way up, and the same way leads down again.
+     */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void halveStapjes(GameTestHelper h) {
+        vloer(h);
+        for (int z = 0; z < 12; z++) {
+            for (int x = 6; x < 12; x++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE_BRICKS.defaultBlockState());   // (the plateau, one block up)
+            }
+        }
+        h.setBlock(new BlockPos(5, 1, 5), Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST)
+                .setValue(StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+        BlockPos van = new BlockPos(1, 1, 5), naar = new BlockPos(8, 2, 5);
+        List<BlockPos> pad = zoek(h, van, naar);
+        h.assertTrue(pad.isEmpty() || !pad.get(pad.size() - 1).equals(h.absolutePos(naar)), "no plain one-block step up:" + rel(h, pad));
+        h.assertTrue(GsPad.stap(h.getLevel(), h.absolutePos(new BlockPos(5, 2, 5)), -1, 0) == null, "and none down either (off the flat top of the stair)");
+        // a bottom slab in front of the edge: up by two half steps
+        h.setBlock(new BlockPos(5, 1, 5), Blocks.OAK_SLAB.defaultBlockState());
+        pad = zoek(h, van, naar);
+        geldig(h, van, pad);
+        h.assertTrue(!pad.isEmpty() && pad.get(pad.size() - 1).equals(h.absolutePos(naar)), "up over the slab:" + rel(h, pad));
+        h.assertTrue(pad.contains(h.absolutePos(new BlockPos(5, 2, 5))), "by way of the slab:" + rel(h, pad));
+        List<BlockPos> terug = GsPad.zoek(h.getLevel(), h.absolutePos(naar), t -> t.equals(h.absolutePos(van)), h.absolutePos(van));
+        h.assertTrue(terug != null && !terug.isEmpty() && terug.get(terug.size() - 1).equals(h.absolutePos(van)), "and down again:" + rel(h, terug));
+        h.succeed();
+    }
+
     /** A pen with a gate: closed = a wall (walk to the nearest tile outside), open = straight through it. */
     @GuhTest(template = "empty", batch = BATCH)
     public static void poort(GameTestHelper h) {

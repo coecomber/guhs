@@ -505,6 +505,14 @@ public final class AutoCheck {
         switch (a[0].toLowerCase(Locale.ROOT)) {
             case "cmd":
                 return command(rest.startsWith("/") ? rest.substring(1) : rest);
+            case "clientcmd":
+                // clientcmd <command>: a CLIENT command (RegisterClientCommandsEvent), e.g. Guhscape's /gsbeeld (golf 3 wereldbeeld)
+                return mc2 -> {
+                    if (!net.neoforged.neoforge.client.ClientCommandHandler.runCommand(rest.startsWith("/") ? rest.substring(1) : rest)) {
+                        problem("clientcmd: unknown client command " + rest);
+                    }
+                    return true;
+                };
             case "wait":
                 return waitTicks(Integer.parseInt(a[1]));
             case "herlog":
