@@ -175,6 +175,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.skill.dorp.client.DorpClient.init(modBus);   // 1.14 Guhscape golf 3, skills-dorp
         nl.juiced.guhs.feature.guhscape.skill.bos.client.GsBosClient.init(modBus);   // 1.14 Guhscape golf 3, skills-bos (menu lines, fishing spots)
         nl.juiced.guhs.feature.guhscape.quest.GsQuestFeature.client(modBus);   // 1.14 Guhscape golf 3: quest list, tracker, conversation box
+        nl.juiced.guhs.feature.guhscape.skill.berg.client.GsBergClient.init(modBus);   // 1.14 Guhscape golf 3, skills-berg: make screen
     }
 
     private FeaturesClient() {

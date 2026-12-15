@@ -1,0 +1,108 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/stone_bricks",
+    "voet": "minecraft:block/stone_bricks",
+    "zuil": "minecraft:block/chiseled_stone_bricks",
+    "top": "guhs:block/gs_altaar_vonk",
+    "zijkant": "minecraft:block/polished_andesite"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#voet"
+        },
+        "east": {
+          "texture": "#voet"
+        },
+        "south": {
+          "texture": "#voet"
+        },
+        "west": {
+          "texture": "#voet"
+        },
+        "up": {
+          "texture": "#voet"
+        },
+        "down": {
+          "texture": "#voet"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zuil"
+        },
+        "east": {
+          "texture": "#zuil"
+        },
+        "south": {
+          "texture": "#zuil"
+        },
+        "west": {
+          "texture": "#zuil"
+        },
+        "up": {
+          "texture": "#zuil"
+        },
+        "down": {
+          "texture": "#zuil"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        9,
+        0.5
+      ],
+      "to": [
+        15.5,
+        12,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#zijkant"
+        },
+        "north": {
+          "texture": "#zijkant"
+        },
+        "east": {
+          "texture": "#zijkant"
+        },
+        "south": {
+          "texture": "#zijkant"
+        },
+        "west": {
+          "texture": "#zijkant"
+        }
+      }
+    }
+  ]
+}

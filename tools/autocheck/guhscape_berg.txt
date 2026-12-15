@@ -1,0 +1,130 @@
+# 1.14 Guhscape golf 3, skills-berg: the test corner (every rock, the stations, two altars), mining, the oven and anvil screens,
+# pottery, runes; then the places in Knabbelstede (Kiezelkuil, Pluisaltaar, the smidse).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_berg.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=15
+# (1920x1080 at GUI scale 2 = 960x540 gui: the make screen is 408 wide at x 276; first cell's middle: oven 319,189, anvil 319,215,
+#  wheel/kiln 319,260; a row is 54 lower, a column 64 to the right)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+wait 10
+
+section login (creator: Klaar!)
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 20
+
+section the test corner
+/guhs guhscape berg bouw
+wait 20
+/guhs guhscape berg tp test
+wait 40
+waitrender 300
+rscroll 480 270 -3
+wait 20
+mouse 10 10
+shot berg_01_testhoek gui
+/guhs guhscape berg kit
+/guhs guhscape berg geef gs_erts_koper 4
+/guhs guhscape berg geef gs_erts_tin 4
+/guhs guhscape berg geef gs_klei 3
+/guhs guhscape berg geef gs_krabbelsteen 8
+wait 5
+
+section mining copper (the rock goes grey for everybody)
+/guhs guhscape berg doe koper
+wait 160
+mouse 10 10
+shot berg_02_mijnen gui
+rclick 480 262 1
+wait 6
+shot berg_03_menu gui
+rclick 900 40 0
+wait 4
+
+section the oven: Smelten -> screen, Brons (Alles)
+gui keep
+/guhs guhscape berg doe oven
+wait 60
+mouse 319 189
+wait 4
+shot berg_04_oven gui
+click 319 189
+wait 260
+mouse 10 10
+shot berg_05_staven gui
+
+section the anvil: Smeden -> screen (hover the arrow tips), make them
+/guhs guhscape berg doe aambeeld
+wait 40
+mouse 319 269
+wait 4
+shot berg_06_aambeeld gui
+click 319 269
+wait 80
+mouse 10 10
+shot berg_07_pijlpunten gui
+
+section pottery: barrel, wheel, kiln
+/guhs guhscape berg doe waterton
+wait 120
+/guhs guhscape berg doe pottenbakkerswiel
+wait 40
+mouse 319 260
+wait 4
+shot berg_08_wiel gui
+click 319 260
+wait 160
+/guhs guhscape berg doe pottenoven
+wait 80
+click 319 260
+wait 160
+mouse 10 10
+shot berg_09_potten gui
+
+section runes at the Pluisaltaar
+/guhs guhscape berg doe zucht
+wait 200
+shot berg_10_runen gui
+wait 10
+
+section Knabbelstede: Kiezelkuil, Pluisaltaar, smidse
+/guhs guhscape berg tp kiezelkuil
+wait 60
+waitrender 300
+rscroll 480 270 -4
+wait 20
+shot berg_11_kiezelkuil gui
+/guhs guhscape berg tp altaar
+wait 40
+waitrender 300
+shot berg_12_pluisaltaar gui
+/guhs guhscape berg tp smidse
+wait 40
+waitrender 300
+shot berg_13_smidse gui
+/guhs guhscape berg doe aambeeld
+wait 100
+shot berg_14_smidse_aambeeld gui
+gui close
+wait 5
+
+section out
+/guhs guhscape uit
+wait 40
+quit

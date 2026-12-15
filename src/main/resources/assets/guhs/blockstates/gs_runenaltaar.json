@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "rune=zucht": {
+      "model": "guhs:block/gs_runenaltaar_zucht"
+    },
+    "rune=plens": {
+      "model": "guhs:block/gs_runenaltaar_plens"
+    },
+    "rune=kruimel": {
+      "model": "guhs:block/gs_runenaltaar_kruimel"
+    },
+    "rune=vonk": {
+      "model": "guhs:block/gs_runenaltaar_vonk"
+    },
+    "rune=pruttel": {
+      "model": "guhs:block/gs_runenaltaar_pruttel"
+    },
+    "rune=ster": {
+      "model": "guhs:block/gs_runenaltaar_ster"
+    },
+    "rune=groei": {
+      "model": "guhs:block/gs_runenaltaar_groei"
+    },
+    "rune=reis": {
+      "model": "guhs:block/gs_runenaltaar_reis"
+    },
+    "rune=nacht": {
+      "model": "guhs:block/gs_runenaltaar_nacht"
+    },
+    "rune=hart": {
+      "model": "guhs:block/gs_runenaltaar_hart"
+    },
+    "rune=vads": {
+      "model": "guhs:block/gs_runenaltaar_vads"
+    }
+  }
+}

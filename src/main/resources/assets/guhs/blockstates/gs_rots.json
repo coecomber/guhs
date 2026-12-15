@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "soort=koper,vol=true": {
+      "model": "guhs:block/gs_rots_koper"
+    },
+    "soort=koper,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=tin,vol=true": {
+      "model": "guhs:block/gs_rots_tin"
+    },
+    "soort=tin,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=klei,vol=true": {
+      "model": "guhs:block/gs_rots_klei"
+    },
+    "soort=klei,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=krabbel,vol=true": {
+      "model": "guhs:block/gs_rots_krabbel"
+    },
+    "soort=krabbel,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=ijzer,vol=true": {
+      "model": "guhs:block/gs_rots_ijzer"
+    },
+    "soort=ijzer,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=zilver,vol=true": {
+      "model": "guhs:block/gs_rots_zilver"
+    },
+    "soort=zilver,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=kool,vol=true": {
+      "model": "guhs:block/gs_rots_kool"
+    },
+    "soort=kool,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=goud,vol=true": {
+      "model": "guhs:block/gs_rots_goud"
+    },
+    "soort=goud,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    },
+    "soort=edelsteen,vol=true": {
+      "model": "guhs:block/gs_rots_edelsteen"
+    },
+    "soort=edelsteen,vol=false": {
+      "model": "guhs:block/gs_rots_leeg"
+    }
+  }
+}
