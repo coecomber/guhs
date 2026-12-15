@@ -86,7 +86,7 @@ public final class GsInstellingLijst {
                 aanUit(TOETSEN_AAN, true),
                 knop("toetsen.instellen", GsToetsenScherm::open),
                 aanUit(ESC_SLUIT, true),
-                aanUit(SHIFT_VALLEN, false),
+                aanUit(SHIFT_VALLEN, true),
                 keuze(AANVALLEN, AANVAL_LAGER, 3),
                 aanUit(LINKSKLIK_KIEZEN, true))));
         CATEGORIEEN.add(new Categorie("camera", List.of(
