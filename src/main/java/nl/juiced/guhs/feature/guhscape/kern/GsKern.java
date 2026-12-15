@@ -286,7 +286,8 @@ public final class GsKern {
         if (level == null || !isInGuhscape(p)) {
             return;
         }
-        zetOp(p, nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level));
+        BlockPos school = nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.flauwPlek(p);   // (golf 3 tutorial: on the island you wake on the schoolplein)
+        zetOp(p, school != null ? school : nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level));
         GsGevecht.heel(p);
     }
 

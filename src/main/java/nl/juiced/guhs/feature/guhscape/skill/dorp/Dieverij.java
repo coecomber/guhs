@@ -71,7 +71,8 @@ public final class Dieverij {
         GROENTE("groentekraam", 8, 19, 8),
         STOFFEN("stoffenkraam", 20, 24, 14),
         VIS("viskraam", 25, 42, 16),
-        KRUIDEN("kruidenkraam", 35, 54, 20);
+        KRUIDEN("kruidenkraam", 35, 54, 20),
+        OEFEN("oefenkraam", 1, 8, 4);   // (golf 3 tutorial: Kramer Achterdocht's practice stall on the Guhschool island)
 
         public final String id;
         public final int level, leeg;
@@ -92,6 +93,7 @@ public final class Dieverij {
                 case STOFFEN -> List.of(b("gs_zijde", Items.STRING, 1, 1, 1));
                 case VIS -> List.of(b("gs_rauwe_sardine", Items.COD, 1, 1, 2), b("gs_rauwe_haring", Items.SALMON, 1, 1, 1));
                 case KRUIDEN -> Kruidenkunde.vuileKruiden(20).stream().map(k -> b(k, null, 1, 1, 1)).toList();
+                case OEFEN -> List.of(b("gs_taartpuntje", Items.PUMPKIN_PIE, 1, 1, 1));
             };
         }
 
@@ -151,7 +153,8 @@ public final class Dieverij {
     /** The chests up to lv 40 (SKILLS 18). */
     public enum Kist {
         MUNTENKISTJE("muntenkistje", 13, 7.8, 150, 250, 1, 2, 12),
-        RIOOLKIST("rioolkist", 28, 25, 120, 240, 2, 3, 20);
+        RIOOLKIST("rioolkist", 28, 25, 120, 240, 2, 3, 20),
+        OEFENKISTJE("oefenkistje", 1, 5, 255, 256, 0, 0, 6);   // (golf 3 tutorial: the practice chest on the Guhschool island)
 
         public final String id;
         public final int level, laag, hoog, tikMin, tikMax, leeg;
@@ -169,6 +172,9 @@ public final class Dieverij {
         }
 
         List<Buit> buit() {
+            if (this == OEFENKISTJE) {
+                return List.of(b(DorpItems.MUNTEN, null, 2, 2, 1));
+            }
             return this == MUNTENKISTJE ? List.of(b(DorpItems.MUNTEN, null, 10, 10, 1))
                     : List.of(b(DorpItems.MUNTEN, null, 25, 25, 3), b("gs_rattenbotten", Items.BONE, 1, 1, 1));
         }
@@ -200,6 +206,8 @@ public final class Dieverij {
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.GROENTE, new BlockPos(72, y, -20), Direction.EAST));
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.STOFFEN, new BlockPos(72, y, -14), Direction.EAST));
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.VIS, new BlockPos(82, y, -26), Direction.EAST));
+        l.add(new KraamPlek(DorpPlekken.Plaats.GS, Kraam.OEFEN, nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.kraam(),
+                nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.kraamKant()));   // (golf 3 tutorial)
         l.add(new KraamPlek(DorpPlekken.Plaats.TEST, Kraam.KRUIDEN, new BlockPos(82, y, -20), Direction.EAST));
         return l;
     }
@@ -207,7 +215,8 @@ public final class Dieverij {
     public static List<KistPlek> kistPlekken() {
         int y = DorpPlekken.TEST_Y;
         return List.of(new KistPlek(DorpPlekken.Plaats.TEST, Kist.MUNTENKISTJE, new BlockPos(90, y, -14)),
-                new KistPlek(DorpPlekken.Plaats.TEST, Kist.RIOOLKIST, new BlockPos(94, y, -14)));
+                new KistPlek(DorpPlekken.Plaats.TEST, Kist.RIOOLKIST, new BlockPos(94, y, -14)),
+                new KistPlek(DorpPlekken.Plaats.GS, Kist.OEFENKISTJE, nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.kist()));   // (golf 3 tutorial)
     }
 
     public static List<MikaPlek> mikaPlekken() {
@@ -311,6 +320,7 @@ public final class Dieverij {
         GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.dorp.dief.gestolen", buit.getHoverName()));
         d.maakLeeg(sl, pl.id, k.leeg);
         DorpBouw.kraamWaren(sl, pl, false);
+        nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(p, "kraam." + k.id);   // (golf 3 tutorial: listening hook)
         return false;
     }
 
@@ -478,6 +488,7 @@ public final class Dieverij {
         GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.dorp.dief.kist_open", buit != null ? buit.getHoverName() : Component.empty()));
         d.maakLeeg(sl, pl.id, k.leeg);
         DorpBouw.kistOpen(sl, pl, true);
+        nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(p, "kist." + k.id);   // (golf 3 tutorial: listening hook)
         return false;
     }
 }

@@ -105,7 +105,7 @@ public final class GsGuhschool {
             () -> AttachmentType.serializable(GsGuhschoolStaat::new).copyOnDeath().build());
 
     /** Raise to have the island placed again on the next {@link #zorg} (a new generator run). */
-    public static final int VERSIE = 1;
+    public static final int VERSIE = 2;   // (2: golf 3 tutorial, the skill objects on the anchors)
     /** Scene (0, 0) on the Oud-Guhland map. */
     public static final int KAART_X = 825, KAART_Z = 802;
     /** World y of scene y 0 (grass top scene y 6 = world y 63, as Knabbelstede). */
@@ -126,6 +126,24 @@ public final class GsGuhschool {
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GIDS.get(), GuhEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> commando(e));
         nl.juiced.guhs.world.TikWacht.post("GsGuhschool", e -> tick(e.getServer()));
+        // golf 3 tutorial: the quest "De Guhschool", its checks every game tick, the stand-ins and report hooks
+        GsTutorial.registreer();
+        GsTutorialPlekken.register();
+        nl.juiced.guhs.world.TikWacht.post("GsTutorial", e -> GsTutorial.tick(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> GsTutorial.vergeet(e.getEntity().getUUID()));
+    }
+
+    /**
+     * GsKern.naarSpawn's hook (golf 3 tutorial): fainting on the island during the school wakes you on the schoolplein, not in
+     * Knabbelstede (that would skip the school by accident). Null = not for this player.
+     */
+    @Nullable
+    public static BlockPos flauwPlek(ServerPlayer p) {
+        if (GsGuhschoolStaat.van(p).staat != GsGuhschoolStaat.BEZIG || !opEiland(p)) {
+            return null;
+        }
+        GsBericht.stuur(p, GsTT.T("flauw", "Je wordt wakker op het schoolplein. Met een rood gezicht. Juf Wijsvinger doet alsof ze niks zag."));
+        return startTile();
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -229,6 +247,7 @@ public final class GsGuhschool {
         s.staat = GsGuhschoolStaat.OVERGESLAGEN;
         s.gevraagd = true;
         GsTick.stop(p);
+        GsTutorial.overslaan(p);   // (golf 3 tutorial: every step ticked, the quest hidden, the starter kit)
         overzetten(p, GsStad.respawn(level), GsStad.respawnYaw(), "gui.guhs.guhscape.guhschool.overgeslagen");
         return true;
     }
@@ -239,10 +258,15 @@ public final class GsGuhschool {
         if (level == null || !GsKern.isInGuhscape(p)) {
             return;
         }
+        if (!GsTutorial.magVaren(p)) {
+            GsGidsen.zegRegel(p, "schipper_roeisnor", GsTT.T("nog_niet_varen", "Eerst de school afmaken, hoor. Of overslaan bij Juf Wijsvinger. Ik roei pas als je klaar bent."));
+            return;
+        }
         GsGuhschoolStaat s = GsGuhschoolStaat.van(p);
         s.staat = GsGuhschoolStaat.KLAAR;
         s.gevraagd = true;
         s.afgevinkt.add("steiger.instappen");
+        GsTutorial.afronden(p);   // (golf 3 tutorial: quest done, the scroll, the starter kit)
         GsGidsen.zegRegel(p, "schipper_roeisnor", "gui.guhs.guhscape.guhschool.varen");
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 0.8f, 1.0f);
         overzetten(p, aankomst(level), AANKOMST_YAW, null);
@@ -319,6 +343,7 @@ public final class GsGuhschool {
             case "onderzoek" -> {
                 if (e instanceof GsGids g && !g.gidsId().isEmpty()) {
                     GsBericht.stuur(p, GsGidsen.naamSleutel(g.gidsId()) + ".onderzoek");
+                    GsTutorial.meld(p, "onderzoek." + g.gidsId());
                 } else if (isBoot(k.pos())) {
                     GsBericht.stuur(p, "gui.guhs.guhscape.guhschool.onderzoek_boot");
                 }
@@ -330,7 +355,26 @@ public final class GsGuhschool {
                 }
             }
             default -> {
+                if (k.actie().startsWith("tut_")) {
+                    GsTutorialPlekken.klik(p, k.actie().substring(4), k.pos());   // (golf 3 tutorial: the stand-ins)
+                }
             }
+        }
+    }
+
+    /** The client reports (golf 3 tutorial): "tab.&lt;n&gt;", "camera", "zoom", "rechtsklik.&lt;gids&gt;". */
+    static void meldVanClient(ServerPlayer p, String wat) {
+        if (!GsKern.isInGuhscape(p)) {
+            return;
+        }
+        if (wat.startsWith("tab.")) {
+            try {
+                GsTutorial.tab(p, Integer.parseInt(wat.substring(4)));
+            } catch (NumberFormatException ignored) {
+                // (nothing)
+            }
+        } else if (wat.equals("camera") || wat.equals("zoom") || wat.startsWith("rechtsklik.")) {
+            GsTutorial.meld(p, wat);
         }
     }
 
@@ -341,7 +385,14 @@ public final class GsGuhschool {
         if (overslaan) {
             overslaan(p);
         } else if (opEiland(p)) {
-            GsGidsen.zegRegel(p, "juf_wijsvinger", "gui.guhs.guhscape.guhschool.gids.juf_wijsvinger.zin1");
+            GsTutorial.start(p);   // (golf 3 tutorial: the quest starts, Juf Wijsvinger begins her talk)
+            GsGids juf = p.level().getEntitiesOfClass(GsGids.class, p.getBoundingBox().inflate(12), g -> "juf_wijsvinger".equals(g.gidsId())).stream()
+                    .findFirst().orElse(null);
+            if (juf != null) {
+                GsTick.vervang(p, new GsGidsen.Praat(juf));
+            } else {
+                GsGidsen.zegRegel(p, "juf_wijsvinger", "gui.guhs.guhscape.guhschool.gids.juf_wijsvinger.zin1");
+            }
         }
     }
 
@@ -389,6 +440,7 @@ public final class GsGuhschool {
                 gidsen++;
             }
         }
+        GsTutorialPlekken.zet(level, o, o.equals(oorsprong()));   // (golf 3 tutorial: the slices' skill objects on the anchors)
         long ms = (System.nanoTime() - t0) / 1_000_000;
         LOG.info("[GsGuhschool] built at {} in {} ms: {} trees, {} guides", o.toShortString(), ms, bomen, gidsen);
         return new Uitkomst(ms, bomen, gidsen);
@@ -472,6 +524,9 @@ public final class GsGuhschool {
             return;
         }
         zorg(level);
+        if (iemand) {
+            GsTutorialPlekken.onderhoud(level);
+        }
         GsWereldData d = GsWereldData.van(level);
         int[] p0 = GsGuhschoolData.BOOM_PLEK[0];
         BlockPos eerste = o.offset(p0[0], p0[1], p0[2]);
@@ -532,7 +587,9 @@ public final class GsGuhschool {
         for (int i = 0; i < GsGuhschoolData.SLEUTEL_PLEK.length; i++) {
             int[] s = GsGuhschoolData.SLEUTEL_PLEK[i];
             BlockState st = level.getBlockState(o.offset(s[0], s[1], s[2]));
-            if (BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString().equals(GsGuhschoolData.SLEUTEL_BLOK[i])) {
+            String daar = BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
+            String ook = GsTutorialPlekken.vervanging(s[0], s[1], s[2]);
+            if (daar.equals(GsGuhschoolData.SLEUTEL_BLOK[i]) || ook != null && java.util.List.of(ook.split("\\|")).contains(daar)) {
                 goed++;
             } else {
                 uit.add("sleutelblok " + GsGuhschoolData.SLEUTEL_BLOK[i] + " mist op " + s[0] + "," + s[1] + "," + s[2]);
@@ -650,6 +707,26 @@ public final class GsGuhschool {
         LiteralArgumentBuilder<CommandSourceStack> gs = Commands.literal("guhschool");
         // everyone: skip the school
         gs.then(Commands.literal("overslaan").executes(c -> overslaan(c.getSource().getPlayerOrException()) ? 1 : 0));
+        // golf 3 tutorial, for testing (op): jump to a station / tick the current one off
+        gs.then(Commands.literal("station").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 19)).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    GsTutorial.start(p);
+                    GsTutorial.begin(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
+                    return 1;
+                })));
+        gs.then(Commands.literal("afvinken").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            GsTutorial.Station st = GsTutorial.station(GsTutorial.nu(p));
+            if (st == null || !GsTutorial.bezig(p)) {
+                return 0;
+            }
+            for (GsTutorial.Stap x : st.stappen()) {
+                nl.juiced.guhs.feature.guhscape.quest.GsQuests.zetTeller(p, GsTutorial.ID, "v." + x.id(), 1);
+            }
+            GsTutorial.controleer(p);
+            return 1;
+        }));
         LiteralArgumentBuilder<CommandSourceStack> op = Commands.literal("bouw").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
                     ServerLevel level = GsKern.level(c.getSource().getServer());
@@ -724,6 +801,12 @@ public final class GsGuhschool {
                 .executes(c -> opnieuw(c.getSource(), c.getSource().getPlayerOrException()))
                 .then(Commands.argument("speler", EntityArgument.player()).executes(c -> opnieuw(c.getSource(), EntityArgument.getPlayer(c, "speler")))));
         event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(gs)));
+        // golf 3 tutorial (user decision): /guhs guhscape kit = the starter kit, for testing
+        event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(Commands.literal("kit")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+                    GsTutorial.startspullen(c.getSource().getPlayerOrException());
+                    return 1;
+                }))));
     }
 
     /** Test helper: the school state forgotten (as new; the choice asked again) and, inside Guhscape, back on the start tile. */
@@ -732,6 +815,7 @@ public final class GsGuhschool {
         s.staat = GsGuhschoolStaat.NIEUW;
         s.gevraagd = false;
         s.afgevinkt.clear();
+        nl.juiced.guhs.feature.guhscape.quest.GsQuests.reset(p, GsTutorial.ID);   // (golf 3 tutorial)
         if (GsKern.isInGuhscape(p)) {
             ServerLevel level = GsKern.level(p.level().getServer());
             if (level != null) {

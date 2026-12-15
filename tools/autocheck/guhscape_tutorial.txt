@@ -1,0 +1,146 @@
+# 1.14 Guhscape golf 3, tutorial: the Guhschool as a quest. A new player logs in, chooses "Rondleiding volgen", Juf Wijsvinger's
+# conversation opens, the tracker (station + tick list), the minimap arrow and the glowing marker lead from station to station; a few
+# real actions (mining copper) tick steps off; the boat finishes the quest (scroll "Quest voltooid!").
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_tutorial.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+/guhs guhscape guhschool opnieuw
+wait 10
+
+section login -> creator -> the island -> "Rondleiding volgen"
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+press Rondleiding volgen
+gui close
+wait 60
+mouse 10 10
+shot g3_tut_01_juf_gesprek gui
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+wait 8
+shot g3_tut_02_juf_keuze gui
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_03_tracker_station1 gui
+/guhs guhscape rennen aan
+wait 20
+shot g3_tut_04_rennen_afgevinkt gui
+
+section station 3: the arrow to the trees
+/guhs guhscape guhschool station 3
+/guhs guhscape guhschool tp bos
+wait 30
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_05_bos_tracker_boom gui
+
+section station 5: Bonk, the real copper rock (skills-berg) ticks off
+/guhs guhscape guhschool station 5
+/guhs guhscape guhschool tp mijn
+wait 30
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_06_mijn_tracker gui
+/guhs guhscape berg doe koper
+wait 120
+shot g3_tut_07_mijn_koper_afgevinkt gui
+
+section station 7: the stand-in dummies (TODO gevecht)
+/guhs guhscape guhschool station 7
+/guhs guhscape guhschool tp oefenveld
+wait 30
+waitrender 300
+shot g3_tut_08_oefenveld_naar_gids gui
+
+section station 13: the mini course of skills-dorp (place GS)
+/guhs guhscape guhschool station 13
+/guhs guhscape guhschool tp parcours
+wait 30
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_09_parcours_balk gui
+
+section station 14: the patches
+/guhs guhscape guhschool station 14
+/guhs guhscape guhschool tp moestuin
+wait 30
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_10_moestuin gui
+
+section station 19: the boat finishes it
+/guhs guhscape guhschool station 19
+/guhs guhscape guhschool tp steiger
+wait 30
+waitrender 300
+/guhs guhscape guhschool praat
+wait 50
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord 2
+wait 20
+shot g3_tut_11_steiger gui
+/guhs guhscape guhschool instappen
+wait 120
+waitrender 300
+wait 20
+shot g3_tut_12_aankomst_voltooid gui
+/guhs guhscape quest tekst
+wait 10
+quit

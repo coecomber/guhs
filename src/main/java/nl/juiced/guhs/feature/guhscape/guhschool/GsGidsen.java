@@ -107,8 +107,13 @@ public final class GsGidsen {
 
     /** A guide's line (a lang key) to this player, with the guide's name in front. */
     static void zegRegel(ServerPlayer p, String gidsId, String sleutel) {
+        zegRegel(p, gidsId, Component.translatable(sleutel));
+    }
+
+    /** A guide's line (any text) to this player, with the guide's name in front. */
+    static void zegRegel(ServerPlayer p, String gidsId, Component tekst) {
         Component regel = Component.translatable(naamSleutel(gidsId)).withStyle(ChatFormatting.YELLOW).append(Component.literal(": ").withStyle(ChatFormatting.YELLOW))
-                .append(Component.translatable(sleutel).withStyle(ChatFormatting.WHITE));
+                .append(tekst.copy().withStyle(ChatFormatting.WHITE));
         if (GsKern.isInGuhscape(p)) {
             GsBericht.stuur(p, regel);
         } else {
@@ -120,6 +125,16 @@ public final class GsGidsen {
     static void zeg(ServerPlayer p, GsGids g) {
         String id = g.gidsId();
         if (id.isEmpty()) {
+            return;
+        }
+        if (GsTutorialGesprekken.wil(p)) {
+            // golf 3 tutorial: the conversation box with the script of GUHSCHOOL.md
+            g.getLookControl().setLookAt(p);
+            if ("juf_wijsvinger".equals(id) || "coach_hupsakee".equals(id)) {
+                g.emotes.start(Emote.ZWAAIEN, false, GuhEmotes.Source.SELF);
+            }
+            GsGuhschoolStaat.van(p).afgevinkt.add("praten." + id);
+            GsTutorialGesprekken.praat(p, g);
             return;
         }
         Map<String, Integer> m = VOLGENDE.computeIfAbsent(p.getUUID(), u -> new HashMap<>());

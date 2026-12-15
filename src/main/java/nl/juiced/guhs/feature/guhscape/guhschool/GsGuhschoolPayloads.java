@@ -50,6 +50,18 @@ public final class GsGuhschoolPayloads {
         }
     }
 
+    /** Client -> server (golf 3 tutorial): what the client saw ("tab.3", "camera", "zoom", "rechtsklik.juf_wijsvinger"). */
+    public record Meld(String wat) implements CustomPacketPayload {
+        public static final Type<Meld> TYPE = new Type<>(Guhs.id("gs_guhschool_meld"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Meld> STREAM_CODEC = StreamCodec.ofMember((m, b) -> b.writeUtf(m.wat, 64),
+                b -> new Meld(b.readUtf(64)));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public record Keuze() implements CustomPacketPayload {
         public static final Type<Keuze> TYPE = new Type<>(Guhs.id("gs_guhschool_keuze"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Keuze> STREAM_CODEC = StreamCodec.unit(new Keuze());
@@ -84,6 +96,11 @@ public final class GsGuhschoolPayloads {
         r.playToServer(Kies.TYPE, Kies.STREAM_CODEC, (p, c) -> {
             if (c.player() instanceof ServerPlayer sp) {
                 GsGuhschool.kies(sp, p.overslaan());
+            }
+        });
+        r.playToServer(Meld.TYPE, Meld.STREAM_CODEC, (p, c) -> {
+            if (c.player() instanceof ServerPlayer sp) {
+                GsGuhschool.meldVanClient(sp, p.wat());
             }
         });
         r.playToClient(Keuze.TYPE, Keuze.STREAM_CODEC, (p, c) -> keuzeOntvanger.accept(p));

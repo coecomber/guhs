@@ -1,0 +1,279 @@
+package nl.juiced.guhs.feature.guhscape.guhschool;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
+import nl.juiced.guhs.feature.guhscape.kern.GsSpelerData;
+import nl.juiced.guhs.feature.guhscape.quest.GsGesprek;
+import nl.juiced.guhs.feature.guhscape.quest.GsQuestStatus;
+import nl.juiced.guhs.feature.guhscape.quest.GsQuests;
+import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
+import nl.juiced.guhs.feature.guhscape.skill.GsSkills;
+import nl.juiced.guhs.feature.guhscape.skill.dorp.DorpSpelerData;
+import nl.juiced.guhs.feature.guhscape.skill.dorp.Landbouw;
+import nl.juiced.guhs.gametest.GuhMockPlayer;
+import nl.juiced.guhs.gametest.GuhTest;
+
+/**
+ * The Guhschool tutorial from the first word of Juf Wijsvinger to the boat (batch gs_tutorial; {@code -Pgt=GsTutorialGameTests}): every
+ * guide's first conversation is clicked through (it hands out its things and ticks "praten"), then every step is done with what the
+ * player would do: some for real (eating a shrimp and burying the bones through the inventory actions), the rest as fake actions
+ * (the items / XP / reports the other slices' actions produce; the test level has no island). After each station the quest is at the
+ * next one; lent tools go back; the boat finishes the quest with the starter kit. A second player skips: hidden quest, the same kit.
+ */
+public class GsTutorialGameTests {
+    private static final String BATCH = "gs_tutorial";
+
+    /** Clicks "verder" until a choice (or the end); then picks the LAST option (close) when there is a choice. */
+    private static void praat(GameTestHelper helper, ServerPlayer p, String gids) {
+        GsGesprek.begin(p, gids, null, b -> GsTutorialGesprekken.inhoud(b, gids));
+        for (int i = 0; i < 60 && "zeg".equals(GsGesprek.wacht(p)); i++) {
+            GsGesprek.antwoord(p, -1);
+        }
+        helper.assertTrue("kies".equals(GsGesprek.wacht(p)), gids + ": the conversation ends with its choices; now " + GsGesprek.wacht(p));
+        String opties = GsGesprek.tekstNu(p);
+        int laatste = opties.split(" \\| ").length - 1;
+        GsGesprek.antwoord(p, laatste);
+        helper.assertTrue("".equals(GsGesprek.wacht(p)), gids + ": closed after 'aan de slag'");
+    }
+
+    private static void geef(ServerPlayer p, String id, int n) {
+        GsTutorial.geef(p, id, n);
+    }
+
+    private static int aantal(ServerPlayer p, String id) {
+        Item it = GsTutorial.item(id);
+        return it == null ? 0 : GsInventaris.aantal(p, it);
+    }
+
+    private static int vak(ServerPlayer p, String id) {
+        Item it = GsTutorial.item(id);
+        for (int i = 0; i < GsInventaris.VAKKEN; i++) {
+            if (it != null && GsInventaris.vak(p, i).is(it)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** The station {@code n} is done: the quest moved on to {@code n + 1}. */
+    private static void verder(GameTestHelper helper, ServerPlayer p, int n) {
+        GsTutorial.controleer(p);
+        GsTutorial.Station s = GsTutorial.station(n);
+        StringBuilder open = new StringBuilder();
+        for (GsTutorial.Stap st : s.stappen()) {
+            if (!GsTutorial.gedaan(p, st)) {
+                open.append(' ').append(st.id());
+            }
+        }
+        helper.assertTrue(GsTutorial.nu(p) == n + 1, "station " + n + " (" + s.id() + ") done, still open:" + open);
+    }
+
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 200)
+    public static void vanJufTotDeBoot(GameTestHelper helper) {
+        ServerPlayer p = GuhMockPlayer.of(helper);
+        GsQuests.reset(p, null);
+        GsInventaris.leeg(p);
+        GsSkills.reset(p);
+        GsGuhschoolStaat.van(p).staat = GsGuhschoolStaat.BEZIG;
+        helper.assertTrue(GsTutorial.stations().size() == 19, "19 stations");
+        helper.assertTrue(GsQuests.quest(GsTutorial.ID) != null && GsQuests.quest(GsTutorial.ID).inLijst(p), "the quest is in the list on the island");
+
+        // ---- 1 schoolplein: another guide first says "first Juf"; Juf starts the tour
+        GsGesprek.begin(p, "smid_bonk", null, b -> GsTutorialGesprekken.inhoud(b, "smid_bonk"));
+        helper.assertTrue(GsGesprek.tekstNu(p).contains("Juf Wijsvinger"), "Bonk: first Juf Wijsvinger");
+        GsGesprek.sluit(p);
+        praat(helper, p, "juf_wijsvinger");
+        helper.assertTrue(GsQuests.status(p, GsTutorial.ID) == GsQuestStatus.BEZIG && GsTutorial.nu(p) == 1, "started at station 1");
+        helper.assertTrue(GsTutorial.gedaan(p, "besturing.praten"), "praten ticked");
+        helper.assertTrue(GsQuests.quest(GsTutorial.ID).tracker(p).lijst().size() == 6, "tracker: the six steps of the schoolplein");
+        GsTutorial.meld(p, "camera");
+        GsTutorial.meld(p, "zoom");
+        GsTutorial.meld(p, "rechtsklik.juf_wijsvinger");
+        GsSpelerData.van(p).rennen = true;
+        BlockPos hekje = GsGuhschool.anker("besturing_hekje");
+        p.teleportTo(hekje.getX() + 0.5, hekje.getY(), hekje.getZ() + 0.5);
+        verder(helper, p, 1);
+
+        // ---- 2 zakkenhoek
+        praat(helper, p, "opa_zakkenvol");
+        helper.assertTrue(aantal(p, "gs_brons_bijl") == 1 && aantal(p, "gs_tondeldoos") == 1 && aantal(p, "gs_klein_net") == 1, "Opa's axe, tinderbox, net");
+        GsTutorial.tab(p, 0);
+        GsTutorial.meld(p, "onderzoek.opa_zakkenvol");
+        GsTutorial.tab(p, 1);
+        verder(helper, p, 2);
+
+        // ---- 3 bos (fake: the XP of chopping and firemaking)
+        praat(helper, p, "houthakker_splinter");
+        GsTutorial.controleer(p);
+        helper.assertTrue(!GsTutorial.gedaan(p, "bos.hakken"), "no chopping without chopping");
+        GsSkills.geefXp(p, GsSkill.HOUTHAKKEN, 25);
+        GsSkills.geefXp(p, GsSkill.VUURMAKEN, 40);
+        verder(helper, p, 3);
+
+        // ---- 4 vijver: fish (fake), cook (fake), EAT for real
+        praat(helper, p, "visvrouw_aanbrand");
+        geef(p, "gs_rauwe_garnalen", 2);
+        GsTutorial.controleer(p);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_rauwe_garnalen"), 2);
+        geef(p, "gs_garnalen", 2);
+        GsTutorial.controleer(p);
+        GsTutorialPlekken.eetHaak();
+        int g = vak(p, "gs_garnalen");
+        helper.assertTrue(g >= 0, "a cooked shrimp in the bag");
+        GsInventaris.klik(p, g, "eet");
+        verder(helper, p, 4);
+
+        // ---- 5 mijn (fake ores, bar, dagger)
+        praat(helper, p, "smid_bonk");
+        helper.assertTrue(aantal(p, "gs_brons_houweel") == 1 && aantal(p, "gs_hamer") == 1, "Bonk's pickaxe and the lent hammer");
+        geef(p, "gs_erts_koper", 1);
+        geef(p, "gs_erts_tin", 1);
+        GsTutorial.controleer(p);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_erts_koper"), 1);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_erts_tin"), 1);
+        geef(p, "gs_staaf_brons", 1);
+        GsTutorial.controleer(p);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_staaf_brons"), 1);
+        geef(p, "gs_brons_dolk", 1);
+        verder(helper, p, 5);
+        helper.assertTrue(aantal(p, "gs_hamer") == 0, "the lent hammer went back");
+
+        // ---- 6 werkplaats
+        praat(helper, p, "juffrouw_priegel");
+        helper.assertTrue(aantal(p, "gs_mes") == 1 && aantal(p, "gs_zachte_klei") == 1 && aantal(p, "gs_veer") >= 15, "Priegel's knife, clay, feathers");
+        geef(p, "gs_ongebakken_pot", 1);
+        geef(p, "gs_pijlschacht", 15);
+        GsTutorial.controleer(p);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_pijlschacht"), 15);
+        geef(p, "gs_gevederde_schacht", 15);
+        verder(helper, p, 6);
+        helper.assertTrue(aantal(p, "gs_mes") == 0, "the lent knife went back");
+        for (String weg : new String[] {"gs_ongebakken_pot", "gs_gevederde_schacht", "gs_zachte_klei", "minecraft:oak_log", "gs_veer"}) {
+            GsInventaris.verwijder(p, GsTutorial.item(weg), aantal(p, weg));   // (the player would use them up; keeps the 28 slots free)
+        }
+
+        // ---- 7 oefenveld (TODO gevecht: the temporary rules)
+        praat(helper, p, "sergeant_stoerpoot");
+        helper.assertTrue(aantal(p, "gs_brons_zwaard") == 1, "Stoerpoot's sword");
+        GsTutorial.tab(p, 2);
+        GsTutorial.tab(p, 1);
+        for (int i = 0; i < 3; i++) {
+            GsTutorial.meld(p, "pop");
+        }
+        verder(helper, p, 7);
+
+        // ---- 8 schietbaan
+        praat(helper, p, "schutter_mikmis");
+        helper.assertTrue(aantal(p, "gs_gewoon_kortboog") == 1 && aantal(p, "gs_brons_pijl") == 25, "Mikmis's bow and arrows");
+        GsTutorial.tab(p, 1);
+        for (int i = 0; i < 3; i++) {
+            GsTutorial.meld(p, "schot");
+        }
+        verder(helper, p, 8);
+
+        // ---- 9 toverkring
+        praat(helper, p, "tovenaar_sputter");
+        helper.assertTrue(aantal(p, "gs_zucht_rune") == 25 && aantal(p, "gs_pruttel_rune") == 15, "Sputter's runes");
+        GsTutorial.tab(p, 5);
+        GsTutorial.meld(p, "spreuk");
+        verder(helper, p, 9);
+
+        // ---- 10 rattenhok (a fake kill report; the bones on the ground picked up)
+        praat(helper, p, "rattenvanger_piepschuw");
+        GsTutorial.meld(p, "rat");
+        GsInventaris.voegToe(p, new ItemStack(net.minecraft.world.item.Items.BONE));
+        verder(helper, p, 10);
+
+        // ---- 11 kapel: BURY for real (Gebed XP)
+        praat(helper, p, "broeder_mompel");
+        int bot = vak(p, "minecraft:bone");
+        helper.assertTrue(bot >= 0, "bones to bury");
+        GsInventaris.klik(p, bot, "begraaf");
+        GsTutorial.tab(p, 4);
+        GsTutorial.meld(p, "altaar");
+        verder(helper, p, 11);
+
+        // ---- 12 runen
+        praat(helper, p, "meester_kribbel");
+        geef(p, "gs_krabbelsteen", 5);
+        GsTutorial.controleer(p);
+        GsSkills.geefXp(p, GsSkill.RUNENMAKEN, 25);
+        verder(helper, p, 12);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_krabbelsteen"), 5);
+
+        // ---- 13 parcours (the reports of Behendigheid.klaar)
+        praat(helper, p, "coach_hupsakee");
+        for (String o : new String[] {"gs_balk", "gs_stenen", "gs_zigzag", "gs_vlag"}) {
+            GsTutorial.meld(p, "obstakel." + o);
+        }
+        verder(helper, p, 13);
+
+        // ---- 14 moestuin (the patch state of skills-dorp; the herb cleaned needs Kruidenkunde 3 from Onkruid)
+        praat(helper, p, "tuinvrouw_onkruid");
+        helper.assertTrue(GsSkills.level(p, GsSkill.KRUIDENKUNDE) >= 3, "Onkruid taught the first herb rules (Kruidenkunde 3)");
+        helper.assertTrue(aantal(p, "gs_hark") == 1 && aantal(p, "gs_plantschepje") == 1 && aantal(p, "gs_zaad_aardappel") == 3, "rake, trowel, seeds");
+        Landbouw.Vak v = DorpSpelerData.van(p).vak(GsTutorialPlekken.MOESTUINEN.get(0));
+        v.onkruid = 0;
+        GsTutorial.controleer(p);
+        v.gewas = "aardappel";
+        geef(p, "gs_vuil_bermkruid", 1);
+        GsTutorial.controleer(p);
+        GsInventaris.verwijder(p, GsTutorial.item("gs_vuil_bermkruid"), 1);
+        geef(p, "gs_bermkruid", 1);
+        verder(helper, p, 14);
+        helper.assertTrue(aantal(p, "gs_hark") == 0 && aantal(p, "gs_plantschepje") == 0, "the lent rake and trowel went back");
+
+        // ---- 15 kraampje, 16 strikken, 17 bank, 18 bouwen
+        praat(helper, p, "kramer_achterdocht");
+        GsTutorial.meld(p, "kraam.oefenkraam");
+        GsTutorial.meld(p, "kist.oefenkistje");
+        verder(helper, p, 15);
+        praat(helper, p, "jager_stilletjes");
+        GsTutorial.meld(p, "val.gezet");
+        GsSkills.geefXp(p, GsSkill.JAGEN, 34);
+        verder(helper, p, 16);
+        praat(helper, p, "juffrouw_kluis");
+        GsTutorial.tab(p, 3);
+        verder(helper, p, 17);
+        helper.assertTrue(!GsTutorial.magVaren(p), "no boat before the last station");
+        praat(helper, p, "timmerguh_morgen");
+        verder(helper, p, 18);
+
+        // ---- 19 steiger: the boat finishes it
+        praat(helper, p, "schipper_roeisnor");
+        helper.assertTrue(GsTutorial.magVaren(p), "the boat may go now");
+        GsTutorial.afronden(p);
+        helper.assertTrue(GsQuests.status(p, GsTutorial.ID) == GsQuestStatus.KLAAR, "De Guhschool is done");
+        helper.assertTrue(GsQuests.questPunten(p) == 0, "no quest points for the school");
+        kit(helper, p);
+
+        // ---- a second newcomer skips
+        ServerPlayer q = GuhMockPlayer.of(helper);
+        GsQuests.reset(q, null);
+        GsInventaris.leeg(q);
+        GsGuhschoolStaat.van(q).staat = GsGuhschoolStaat.BEZIG;
+        GsTutorial.start(q);
+        GsGuhschoolStaat.van(q).staat = GsGuhschoolStaat.OVERGESLAGEN;
+        GsTutorial.overslaan(q);
+        helper.assertTrue(GsTutorial.overgeslagen(q) && !GsQuests.quest(GsTutorial.ID).inLijst(q), "skipped: hidden from the list");
+        helper.assertTrue(GsQuests.gevolgd(q) == null || !GsTutorial.ID.equals(GsQuests.gevolgd(q).id), "skipped: not followed");
+        kit(helper, q);
+        helper.succeed();
+    }
+
+    /** The starter kit is complete and the lent tools are gone. */
+    private static void kit(GameTestHelper helper, ServerPlayer p) {
+        for (String[] s : GsTutorial.STARTSPULLEN) {
+            if (GsTutorial.item(s[0]) != null) {
+                helper.assertTrue(aantal(p, s[0]) >= Integer.parseInt(s[1]), "starter kit: " + s[1] + "x " + s[0] + " (has " + aantal(p, s[0]) + ")");
+            }
+        }
+        for (String id : GsTutorial.LEEN) {
+            helper.assertTrue(aantal(p, id) == 0, "lent tool back: " + id);
+        }
+    }
+}
