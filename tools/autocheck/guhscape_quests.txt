@@ -162,6 +162,9 @@ shot q3_16_keurmeester gui
 /guhs guhscape quest antwoord -1
 /guhs guhscape quest antwoord -1
 /guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
+/guhs guhscape quest antwoord -1
 wait 20
 shot q3_17_voltooid gui
 wait 20

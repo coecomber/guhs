@@ -247,6 +247,7 @@ public final class GsQuestHud {
         int[] d = doos();
         int x = d[0], y = d[1], w = d[2], h = d[3];
         Font f = GsUiBrug.font();
+        g.fill(x + 3, y + 3, x + w - 3, y + h - 3, 0xFFE9D7AE);   // (the parchment is a little see-through: no chat behind it)
         GsUiBrug.kader(g, x, y, w, h, GsUiBrug.PERKAMENT);
         if (gs.soort() == 1) {
             g.centeredText(f, gs.naam().copy().withColor(NAAM), x + w / 2, y + 10, NAAM);
@@ -345,7 +346,7 @@ public final class GsQuestHud {
         float blokMaat = maat * 0.5f;   // (a chathead: head and shoulders fill the box)
         Quaternionf kantel = new Quaternionf().rotateX((float) Math.toRadians(knik));
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI + (float) Math.toRadians(kantelZ)).mul(kantel);
-        Vector3f naar = new Vector3f(0, state.boundingBoxHeight * 0.58f, 0);
+        Vector3f naar = new Vector3f(0, state.boundingBoxHeight * 0.68f, 0);
         int x0 = Math.round((x + dx) * s), y0 = Math.round((y + dy) * s), x1 = Math.round((x + maat + dx) * s), y1 = Math.round((y + maat + dy) * s);
         g.entity(state, blokMaat * s, naar, rot, kantel, x0, y0, x1, y1);
         Font f = GsUiBrug.font();
@@ -364,6 +365,7 @@ public final class GsQuestHud {
     private static void voltooid(GuiGraphicsExtractor g, GsQuestPayloads.Voltooid v) {
         int[] r = rol();
         Font f = GsUiBrug.font();
+        g.fill(r[0] + 3, r[1] + 3, r[0] + r[2] - 3, r[1] + r[3] - 3, 0xFFE9D7AE);
         GsUiBrug.kader(g, r[0], r[1], r[2], r[3], GsUiBrug.PERKAMENT);
         int cx = r[0] + r[2] / 2;
         g.pose().pushMatrix();
