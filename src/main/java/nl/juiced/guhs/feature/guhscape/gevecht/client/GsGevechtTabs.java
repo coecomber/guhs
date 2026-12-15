@@ -132,7 +132,7 @@ public final class GsGevechtTabs {
                 }
             }
         }
-        tekst(g, t("snelheid", GsGevechtClient.snelheid, String.format("%.1f", GsGevechtClient.snelheid * 0.6)).getString(), x + 4, y + 138,
+        tekst(g, t("snelheid", GsGevechtClient.snelheid, String.format("%.1f", GsGevechtClient.snelheid * 0.6).replace('.', ',')).getString(), x + 4, y + 138,
                 GsZijpaneelHaak.TEKST_DOF);
         knop(g, x + 4, y + 152, w - 8, 18, t("bonussen_knop"), mx, my, false);
     }
@@ -149,7 +149,7 @@ public final class GsGevechtTabs {
             int ry = y + 31 + i * 10;
             String naam = t("bonus." + BONUS_NAMEN[i]).getString();
             tekst(g, naam, x + 4, ry, GsZijpaneelHaak.TEKST_DOF);
-            tekst(g, plus(b[i]), x + 58 - GsZijpaneelHaak.font().width(plus(b[i])), ry, plusKleur(b[i]));
+            tekst(g, plus(b[i]), x + 62 - GsZijpaneelHaak.font().width(plus(b[i])), ry, plusKleur(b[i]));
             tekst(g, naam, kol2, ry, GsZijpaneelHaak.TEKST_DOF);
             tekst(g, plus(b[5 + i]), x + w - 4 - GsZijpaneelHaak.font().width(plus(b[5 + i])), ry, plusKleur(b[5 + i]));
         }
@@ -162,7 +162,7 @@ public final class GsGevechtTabs {
             String v = plus(b[idx[i]]) + (i == 2 ? "%" : "");
             tekst(g, v, x + w - 4 - GsZijpaneelHaak.font().width(v), ry, plusKleur(b[idx[i]]));
         }
-        tekst(g, t("snelheid", GsGevechtClient.snelheid, String.format("%.1f", GsGevechtClient.snelheid * 0.6)).getString(), x + 4, y + 140,
+        tekst(g, t("snelheid", GsGevechtClient.snelheid, String.format("%.1f", GsGevechtClient.snelheid * 0.6).replace('.', ',')).getString(), x + 4, y + 140,
                 GsZijpaneelHaak.TEKST_DOF);
         knop(g, x + 4, y + 152, w - 8, 18, t("terug"), mx, my, false);
     }
@@ -230,7 +230,12 @@ public final class GsGevechtTabs {
                 g.fill(r[0] + 1, r[1] + 1, r[0] + r[2] - 1, r[1] + r[3] - 1, 0x40FFE070);
             }
             midden(g, t("stijl." + s.id()), r[0] + r[2] / 2, r[1] + 5, aan ? GsZijpaneelHaak.GEEL : GsZijpaneelHaak.TEKST);
-            midden(g, Component.literal("(").append(t("stijlsoort." + s.soort().id)).append(")"), r[0] + r[2] / 2, r[1] + 16, GsZijpaneelHaak.TEKST_DOF);
+            Component soort = t("stijlsoort." + s.soort().id);   // (small, so "Verdedigend" fits the button)
+            g.pose().pushMatrix();
+            g.pose().translate(r[0] + r[2] / 2f, r[1] + 17);
+            g.pose().scale(0.75f, 0.75f);
+            g.text(GsZijpaneelHaak.font(), soort, -GsZijpaneelHaak.font().width(soort) / 2, 0, GsZijpaneelHaak.TEKST_DOF, true);
+            g.pose().popMatrix();
             if (h) {
                 tip.add(t("stijl." + s.id()).copy().append(" (").append(t("stijlsoort." + s.soort().id)).append(")"));
                 tip.add(t("type." + s.type().name().toLowerCase(java.util.Locale.ROOT)));

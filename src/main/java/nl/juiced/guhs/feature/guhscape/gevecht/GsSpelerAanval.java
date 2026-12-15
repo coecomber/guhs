@@ -159,7 +159,7 @@ public final class GsSpelerAanval {
             return false;
         }
         Vec3 a = Vec3.atCenterOf(t).add(0, 0.6, 0), b = Vec3.atCenterOf(daar).add(0, 0.6, 0);
-        return level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, (Entity) null)).getType() == HitResult.Type.MISS;
+        return level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getType() == HitResult.Type.MISS;
     }
 
     // ---- the attack -----------------------------------------------------------------------------------------------------------
