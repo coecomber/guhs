@@ -32,7 +32,7 @@ wait 100
 waitrender 400
 wait 40
 shot afr_01_guhschool_keuze gui
-press Overslaan
+/guhs guhscape guhschool debug_overslaan
 gui close
 wait 60
 waitrender 300

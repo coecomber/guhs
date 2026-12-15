@@ -83,6 +83,13 @@ public final class GsGevechtItems {
         }
     }
 
+    // ---- golf 3 afronding: the starter kit's axe and wooden shield (the Guhschool hands them out) ----------------------------------
+    static {
+        // the bronze hand axe: a weapon (hack/crush); Houthakken needs no tool (the kern's trees), so it is not a woodcutting requirement
+        wapen("brons_bijl", GsWapenSoort.STRIJDBIJL, b(-2, 4, 2, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0), Map.of(), false, null);
+        pantser("houten_schild", GsVak.SCHILD, b(0, 0, 0, 0, 0, 4, 5, 3, -1, 4, 0, 0, 0, 0), Map.of());
+    }
+
     private static int t(int[] m, int brons, int ijzer, int staal) {
         return m[0] == 0 ? brons : m[0] == 1 ? ijzer : staal;
     }

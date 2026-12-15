@@ -411,9 +411,7 @@ public final class GsTutorial {
             if (s.klaar() != null) {
                 zeg(p, s.gids(), s.klaar());
             }
-            if (neemTerug(p, LEEN)) {
-                GsBericht.stuur(p, T("leen_terug", "%s neemt het geleende gereedschap weer mee.", Component.translatable(GsGidsen.naamSleutel(s.gids()))));
-            }
+            // (golf 3 afronding, user decision: the tools you got at a station are yours to keep)
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.4f);
             GsBericht.stuur(p, T("station_klaar", "Station afgerond: %s.", s.naam()).withStyle(ChatFormatting.GREEN));
             begin(p, n + 1);
@@ -489,7 +487,7 @@ public final class GsTutorial {
      * The starter kit (user decision 2026-12-15): only what the genre gives you after its tutorial island, by our own ids: bronze axe
      * and pickaxe, tinderbox, small net, bucket, pot, some food, bronze dagger and sword, wooden shield, short bow + bronze arrows, a
      * handful of basic runes, some guhlden. The guides hand most of it out on the way; the end (or skipping) tops up what is missing.
-     * Tools a station only needs for its exercise (hammer, knife, rake...) are LENT and taken back ({@link #LEEN}).
+     * Tools a station hands out for its exercise (hammer, knife, rake...: {@link #LEEN}) are yours to keep (user decision).
      */
     public static final String[][] STARTSPULLEN = {
             {"gs_brons_bijl", "1"}, {"gs_brons_houweel", "1"}, {"gs_tondeldoos", "1"}, {"gs_klein_net", "1"}, {"gs_emmer", "1"}, {"gs_pot", "1"},
@@ -527,7 +525,6 @@ public final class GsTutorial {
 
     /** {@code /guhs guhscape kit} and the end of the school: the starter kit, topped up to the numbers above. */
     public static void startspullen(ServerPlayer p) {
-        neemTerug(p, LEEN);
         int gekregen = 0;
         for (String[] s : STARTSPULLEN) {
             Item it = item(s[0]);

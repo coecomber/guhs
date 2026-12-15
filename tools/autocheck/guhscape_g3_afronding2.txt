@@ -29,7 +29,7 @@ gui keep
 wait 100
 waitrender 400
 wait 40
-press Overslaan
+/guhs guhscape guhschool debug_overslaan
 gui close
 wait 60
 

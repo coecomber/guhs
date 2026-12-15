@@ -1,0 +1,101 @@
+# 1.14 Guhscape golf 3, afronding round 4: the merged tutorial. A new player: guh creator -> the tour starts by itself (no
+# "Overslaan" any more), station 1 and 2 (talk, ticked off with the op helper), the oefenveld: Stoerpoot hands out the sword and the
+# wooden shield, then a REAL attack on a straw dummy (gevecht's "Aanvallen" on the invisible practice target) ticks "pop" off; at the
+# end the operator-only debug skip.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_tutorial_afronding.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+/guhs guhscape guhschool opnieuw
+wait 10
+
+section login -> creator -> the tour starts by itself
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+wait 120
+waitrender 400
+wait 60
+mouse 10 400
+shot tut_01_start_juf gui
+rkey 256
+wait 10
+shot tut_02_station1 gui
+
+section station 1 done (op helper), station 2: Opa Zakkenvol
+/guhs guhscape guhschool afvinken
+wait 20
+/guhs guhscape guhschool tp inventaris
+wait 40
+waitrender 300
+/guhs guhscape guhschool praat
+wait 80
+shot tut_03_opa_zakkenvol gui
+rkey 256
+wait 10
+/guhs guhscape guhschool afvinken
+wait 20
+shot tut_04_station3 gui
+
+section the combat station: Sergeant Stoerpoot, then a real attack on a straw dummy
+/guhs guhscape guhschool station 7
+/guhs guhscape guhschool tp oefenveld
+wait 40
+waitrender 300
+/guhs guhscape guhschool praat
+wait 80
+shot tut_05_stoerpoot gui
+rkey 32
+wait 8
+rkey 32
+wait 8
+rkey 32
+wait 8
+rkey 32
+wait 8
+rkey 32
+wait 8
+rkey 32
+wait 8
+rkey 256
+wait 10
+mouse 850 340
+shot tut_06_tas_zwaard_schild gui
+clientcmd gsbeeld muis 867.5 65.5 854.5
+wait 6
+shot tut_07_pop_hover gui
+rclick hier 1
+wait 6
+shot tut_08_pop_menu gui
+rkey 256
+wait 4
+clientcmd gsbeeld muis 867.5 65.5 854.5
+rclick hier 0
+wait 160
+mouse 10 400
+shot tut_09_pop_gemept gui
+wait 80
+shot tut_10_pop_afgevinkt gui
+
+section the operator-only debug skip (players can not skip any more)
+/guhs guhscape guhschool debug_overslaan
+wait 80
+waitrender 300
+mouse 850 340
+shot tut_11_debug_overslaan gui
+quit

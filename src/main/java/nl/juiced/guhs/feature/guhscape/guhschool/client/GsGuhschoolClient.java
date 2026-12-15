@@ -42,7 +42,6 @@ import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 public final class GsGuhschoolClient {
     static final int GEEL = 0xFFFFFF00, CYAAN = 0xFF00FFFF;
     /** The choice screen waits for the guh creator to close. */
-    private static boolean keuzeWacht;
     /** The fade: start (ms), and the three parts in ms. */
     private static long fadeStart = -1;
     private static int fadeUit, fadeZwart, fadeIn;
@@ -52,8 +51,9 @@ public final class GsGuhschoolClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(GsGuhschool.GIDS.get(), GuhRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(GsGuhschool.OEFENDOEL.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new));   // (invisible: the block prop is the look)
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(Guhs.id("gs_guhschool_fade"), GsGuhschoolClient::fade));
-        GsGuhschoolPayloads.keuzeOntvanger = k -> keuzeWacht = true;
         GsGuhschoolPayloads.fadeOntvanger = f -> {
             fadeStart = System.currentTimeMillis();
             fadeUit = f.uit() * 50;
@@ -62,10 +62,6 @@ public final class GsGuhschoolClient {
         };
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
-            if (keuzeWacht && mc.player != null && mc.screen == null && GsKern.isInGuhscape(mc.player)) {
-                keuzeWacht = false;
-                mc.setScreen(new GsGuhschoolKeuzeScherm());
-            }
             kijk(mc);
         });
     }
@@ -88,17 +84,15 @@ public final class GsGuhschoolClient {
             int id = g.getId();
             BlockPos pos = g.blockPosition();
             uit.add(0, new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.praten"), doel, () -> stuur("praat", id, pos)));
-            if ("juf_wijsvinger".equals(g.gidsId())) {
-                uit.add(1, new GsMenuRegel(Component.translatable("gui.guhs.guhscape.guhschool.actie.overslaan"),
-                        Component.translatable("gui.guhs.guhscape.guhschool.naam").withColor(CYAAN), () -> stuur("overslaan", id, pos)));
-            }
             uit.add(new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.onderzoeken"), doel, () -> stuur("onderzoek", id, pos)));
             return;
         }
         BlockPos b = blokOnder(gx, gy);
-        String oefen = b == null ? null : GsTutorialPlekken.soortOp(b);
+        String soortOp = b == null ? null : GsTutorialPlekken.soortOp(b);
+        // (golf 3 afronding: dummy, target and Gerrit are real combat targets now: gevecht's "Aanvallen", no stand-in line)
+        String oefen = soortOp != null && GsTutorialPlekken.isDoel(soortOp) ? null : soortOp;
         if (oefen != null) {
-            // golf 3 tutorial: the stand-ins (TODO gevecht: dummy, target, Gerrit and the altar get the real combat / prayer / magic)
+            // golf 3 tutorial: the stand-ins left (the spell book, the altar, the herb bed)
             Component doel = GsTutorialPlekken.naam(oefen).copy().withColor(CYAAN);
             uit.add(0, new GsMenuRegel(GsTutorialPlekken.werkwoord(oefen), doel, () -> stuur("tut_" + oefen, -1, b)));
             return;

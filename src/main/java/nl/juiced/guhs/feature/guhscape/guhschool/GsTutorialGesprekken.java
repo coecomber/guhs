@@ -127,12 +127,12 @@ public final class GsTutorialGesprekken {
             }
             case "mijn" -> {
                 b.npc(Gezicht.BLIJ, T("mijn.1", "WELKOM BIJ HET MIJNGANGETJE! NEE, IK SCHREEUW NIET. IK PRAAT GEWOON GOED HOORBAAR."));
-                b.npc(T("mijn.2", "HIER, EEN HOUWEEL EN EEN HAMER. DE HAMER LEEN JE. HIJ IS VOOR HET AAMBEELD. NIET VOOR DE STENEN. EN NIET VOOR MIJ."));
+                b.npc(T("mijn.2", "HIER, EEN HOUWEEL EN EEN HAMER. DE HAMER MAG JE HOUDEN. HIJ IS VOOR HET AAMBEELD. NIET VOOR DE STENEN. EN NIET VOOR MIJ."));
                 b.doe(x -> {
                     GsTutorial.geefTot(x.speler(), "gs_brons_houweel", 1);
                     GsTutorial.geefTot(x.speler(), "gs_hamer", 1);
                 });
-                b.sys(T("mijn.sys", "Smid Bonk geeft je een bronzen houweel en leent je een hamer."));
+                b.sys(T("mijn.sys", "Smid Bonk geeft je een bronzen houweel en een hamer."));
                 b.npc(T("mijn.3", "KLIK OP EEN STEEN MET KLEURTJES. KOPER IS ORANJE. TIN IS GRIJS. DE GRIJZE IS NIET STIEKEM KAPOT, DIE HOORT ZO."));
                 b.npc(T("mijn.4", "KOPER EN TIN IN DE OVEN, DAN KRIJG JE BRONS! DAARNA OP HET AAMBEELD MET JE HAMER. WAT JE GAAT MAKEN? EEN DOLK. IEDEREEN BEGINT MET EEN DOLK."));
             }
@@ -148,7 +148,7 @@ public final class GsTutorialGesprekken {
                     GsTutorial.geefTot(x.speler(), "minecraft:oak_log", 1);
                     GsTutorial.geefTot(x.speler(), "gs_veer", 15);
                 });
-                b.sys(T("werkplaats.sys", "Juffrouw Priegel leent je een mes en geeft je een klompje zachte klei, een blok hout en vijftien veertjes."));
+                b.sys(T("werkplaats.sys", "Juffrouw Priegel geeft je een mes, een klompje zachte klei, een blok hout en vijftien veertjes."));
             }
             case "oefenveld" -> {
                 b.npc(Gezicht.BOOS, T("oefenveld.1", "IN DE RIJ! ...Er is maar één rij en jij bent hem. Goed zo. Sorry voor het roepen."));
@@ -219,14 +219,14 @@ public final class GsTutorialGesprekken {
             case "moestuin" -> {
                 b.npc(Gezicht.BLIJ, T("moestuin.1", "Hallo! Ik ben Onkruid. Ja. Echt. Mijn ouders wilden dat ik overal zou opduiken."));
                 b.npc(T("moestuin.2", "Landbouw gaat langzaam. Je zaait, je gaat iets anders doen, en als je terugkomt is het gegroeid. Of opgegeten. Door een slak."));
-                b.npc(T("moestuin.3", "Eerst wieden met de hark. Dat is: mijn naamgenoten eruit trekken. Daarna zaaien met het schepje. Die twee leen je van mij."));
+                b.npc(T("moestuin.3", "Eerst wieden met de hark. Dat is: mijn naamgenoten eruit trekken. Daarna zaaien met het schepje. Die twee mag je houden."));
                 b.doe(x -> {
                     GsTutorial.geefTot(x.speler(), "gs_hark", 1);
                     GsTutorial.geefTot(x.speler(), "gs_plantschepje", 1);
                     GsTutorial.geefTot(x.speler(), "gs_zaad_aardappel", 3);
                     nl.juiced.guhs.feature.guhscape.skill.dorp.Kruidenkunde.tafel(x.speler(), "boekje");
                 });
-                b.sys(T("moestuin.sys", "Tuinvrouw Onkruid leent je een hark en een plantschepje, geeft je drie aardappelzaadjes en leert je de eerste kruidenregels."));
+                b.sys(T("moestuin.sys", "Tuinvrouw Onkruid geeft je een hark, een plantschepje en drie aardappelzaadjes en leert je de eerste kruidenregels."));
                 b.npc(T("moestuin.4", "In het bedje ernaast groeien kruiden. Vies uit de grond, schoon in je drankje. Schoonmaken is Kruidenkunde. Drankjes mengen leer je in de stad. Daar hebben ze flesjes."));
             }
             case "kraampje" -> {
@@ -239,7 +239,7 @@ public final class GsTutorialGesprekken {
                 b.npc(T("strikken.1", "(fluisterend) Sst. Niet bewegen. ...Nu wel. Kom maar. Héél zacht."));
                 b.npc(T("strikken.2", "(fluisterend) Jagen is wachten. Je zet een strik, je loopt een stukje weg, en je wacht. Dieren komen pas als jij doet alsof je er niet bent."));
                 b.doe(x -> GsTutorial.geefTot(x.speler(), "gs_strik", 1));
-                b.sys(T("strikken.sys", "Jager Stilletjes leent je een strik."));
+                b.sys(T("strikken.sys", "Jager Stilletjes geeft je een strik."));
                 b.npc(T("strikken.3", "(fluisterend) Ga op een kaal plekje in het veld staan en kies Zetten op de strik. Dan wachten. Is er iets in? Controleren."));
             }
             case "bank" -> {
@@ -270,14 +270,7 @@ public final class GsTutorialGesprekken {
         List<Keuze> l = new ArrayList<>();
         switch (s.id()) {
             case "besturing" -> {
-                l.add(keuze(T("besturing.k1", "Ik ken dit al. Mag ik overslaan?"), x -> {
-                    x.npc(Gezicht.DENKT, T("besturing.k1a", "Mag ik? Natuurlijk mag je. Je gaat dan meteen naar Knabbelstede, met je startspullen. Zeker weten?"));
-                    x.kies(keuze(T("besturing.k1j", "Ja, overslaan."), y -> y.doe(z -> GsGuhschool.overslaan(z.speler()))),
-                            keuze(T("besturing.k1n", "Nee, toch maar niet."), y -> {
-                                y.npc(Gezicht.BLIJ, T("besturing.k1nn", "Verstandig. Ik wijs je de weg."));
-                                keuzes(y, s, true);
-                            }));
-                }));
+                // (golf 3 afronding, user decision: the school can not be skipped; Juf's "Mag ik overslaan?" is gone)
                 l.add(keuze(T("besturing.k2", "Waarom wijst u zoveel?"), x -> {
                     x.npc(T("besturing.k2a", "Omdat het werkt. Kijk maar. (wijst naar een wolk) Zie je? Die heb je nu ook gezien."));
                     keuzes(x, s, true);

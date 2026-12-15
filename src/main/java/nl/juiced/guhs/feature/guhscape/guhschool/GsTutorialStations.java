@@ -77,7 +77,7 @@ final class GsTutorialStations {
                         T("besturing.r.camera", "Rond en rond. Zo zie je alles. Behalve je eigen oortjes, dat lukt nooit."))
                 .stap("zoom", T("besturing.zoom", "Zoom in en uit."), meld("zoom"), null)
                 .stap("rechtsklik", T("besturing.rechtsklik", "Rechtsklik op Juf Wijsvinger."), meld("rechtsklik.juf_wijsvinger"), null,
-                        T("besturing.r.rechtsklik", "Zie je? \"Praten-met Juf Wijsvinger.\" Heel beleefd. En daaronder \"Overslaan\". Dat is voor guhs die al alles weten. Of denken te weten."))
+                        T("besturing.r.rechtsklik", "Zie je? \"Praten-met Juf Wijsvinger.\" Heel beleefd. En daaronder \"Onderzoeken\". Dat is voor guhs die alles willen weten. Zoals ik."))
                 .stap("rennen", T("besturing.rennen", "Zet Rennen aan."), GsTutorial.rennen(), null,
                         T("besturing.r.rennen", "Rennen kost adem, maar je adem komt vanzelf terug. Loop nu naar het poortje. Ik wijs wel waar het is. Daar."))
                 .stap("hekje", T("besturing.hekje", "Loop naar het poortje."), bij("besturing_hekje", 1), anker("besturing_hekje"))

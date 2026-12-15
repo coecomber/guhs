@@ -149,7 +149,7 @@ section again from the start, then Overslaan
 wait 40
 waitrender 300
 shot g3_guhschool_32_opnieuw gui
-/guhs guhscape guhschool overslaan
+/guhs guhscape guhschool debug_overslaan
 wait 70
 waitrender 400
 wait 20

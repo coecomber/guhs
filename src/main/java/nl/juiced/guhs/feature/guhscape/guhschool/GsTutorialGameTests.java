@@ -23,7 +23,7 @@ import nl.juiced.guhs.gametest.GuhTest;
  * guide's first conversation is clicked through (it hands out its things and ticks "praten"), then every step is done with what the
  * player would do: some for real (eating a shrimp and burying the bones through the inventory actions), the rest as fake actions
  * (the items / XP / reports the other slices' actions produce; the test level has no island). After each station the quest is at the
- * next one; lent tools go back; the boat finishes the quest with the starter kit. A second player skips: hidden quest, the same kit.
+ * next one; the tools handed out are kept; the boat finishes the quest with the starter kit. A second player can not skip.
  */
 public class GsTutorialGameTests {
     private static final String BATCH = "gs_tutorial";
@@ -132,7 +132,7 @@ public class GsTutorialGameTests {
 
         // ---- 5 mijn (fake ores, bar, dagger)
         praat(helper, p, "smid_bonk");
-        helper.assertTrue(aantal(p, "gs_brons_houweel") == 1 && aantal(p, "gs_hamer") == 1, "Bonk's pickaxe and the lent hammer");
+        helper.assertTrue(aantal(p, "gs_brons_houweel") == 1 && aantal(p, "gs_hamer") == 1, "Bonk's pickaxe and hammer");
         geef(p, "gs_erts_koper", 1);
         geef(p, "gs_erts_tin", 1);
         GsTutorial.controleer(p);
@@ -143,7 +143,7 @@ public class GsTutorialGameTests {
         GsInventaris.verwijder(p, GsTutorial.item("gs_staaf_brons"), 1);
         geef(p, "gs_brons_dolk", 1);
         verder(helper, p, 5);
-        helper.assertTrue(aantal(p, "gs_hamer") == 0, "the lent hammer went back");
+        helper.assertTrue(aantal(p, "gs_hamer") == 1, "the hammer is yours to keep");
 
         // ---- 6 werkplaats
         praat(helper, p, "juffrouw_priegel");
@@ -154,20 +154,29 @@ public class GsTutorialGameTests {
         GsInventaris.verwijder(p, GsTutorial.item("gs_pijlschacht"), 15);
         geef(p, "gs_gevederde_schacht", 15);
         verder(helper, p, 6);
-        helper.assertTrue(aantal(p, "gs_mes") == 0, "the lent knife went back");
+        helper.assertTrue(aantal(p, "gs_mes") == 1, "the knife is yours to keep (user decision)");
         for (String weg : new String[] {"gs_ongebakken_pot", "gs_gevederde_schacht", "gs_zachte_klei", "minecraft:oak_log", "gs_veer"}) {
             GsInventaris.verwijder(p, GsTutorial.item(weg), aantal(p, weg));   // (the player would use them up; keeps the 28 slots free)
         }
 
-        // ---- 7 oefenveld (TODO gevecht: the temporary rules)
+        // ---- 7 oefenveld: the real practice targets (golf 3 afronding): hits on GsOefenDoel count by their kind
+        GsOefenDoel pop = doel(helper, GsOefenDoel.POP), schijf = doel(helper, GsOefenDoel.SCHIJF), gerrit = doel(helper, GsOefenDoel.GERRIT);
         praat(helper, p, "sergeant_stoerpoot");
         helper.assertTrue(aantal(p, "gs_brons_zwaard") == 1, "Stoerpoot's sword");
+        helper.assertTrue(aantal(p, "gs_houten_schild") == 1, "Stoerpoot's wooden shield (gevecht owns it now)");
         draag(p, GsVak.WAPEN, "gs_brons_dolk");
         draag(p, GsVak.SCHILD, "gs_houten_schild");
+        helper.assertTrue(GsTutorial.gedragen(GsVak.SCHILD, "gs_houten_schild").ok(p), "the wooden shield worn");
         GsTutorial.tab(p, 8);
+        gerrit.gsGeraakt(p, 1, nl.juiced.guhs.feature.guhscape.gevecht.GsWapenSoort.StijlSoort.PRECIES);   // (melee on Gerrit: not a spell)
+        schijf.gsGeraakt(p, 1, nl.juiced.guhs.feature.guhscape.gevecht.GsUitrusting.stijl(p).soort());   // (melee on a target: not an arrow)
         for (int i = 0; i < 3; i++) {
-            GsTutorial.meld(p, "pop");
+            pop.gsGeraakt(p, i, nl.juiced.guhs.feature.guhscape.gevecht.GsUitrusting.stijl(p).soort());   // (a landed melee hit, also a 0)
         }
+        helper.assertTrue(pop.gsHp() == pop.gsStats().maxHp(), "the dummy never loses Levenspunten");
+        BlockPos voet = pop.blockPosition();
+        helper.assertTrue(pop.gsMeleePlek(voet.east(), voet.above(3)) && !pop.gsMeleePlek(voet.east().north(), voet.above(3)),
+                "melee from straight next to the dummy's foot (not from its top, not from a corner)");
         verder(helper, p, 7);
 
         // ---- 8 schietbaan
@@ -176,7 +185,7 @@ public class GsTutorialGameTests {
         draag(p, GsVak.WAPEN, "gs_gewoon_kortboog");
         draag(p, GsVak.MUNITIE, "gs_brons_pijl");
         for (int i = 0; i < 3; i++) {
-            GsTutorial.meld(p, "schot");
+            schijf.gsGeraakt(p, 1, nl.juiced.guhs.feature.guhscape.gevecht.GsUitrusting.stijl(p).soort());   // (an arrow from the bow)
         }
         verder(helper, p, 8);
 
@@ -184,8 +193,12 @@ public class GsTutorialGameTests {
         praat(helper, p, "tovenaar_sputter");
         helper.assertTrue(aantal(p, "gs_zucht_rune") == 25 && aantal(p, "gs_pruttel_rune") == 15, "Sputter's runes");
         GsTutorial.tab(p, 5);
-        GsTutorial.meld(p, "spreuk");
+        pop.gsGeraakt(p, 1, nl.juiced.guhs.feature.guhscape.gevecht.GsWapenSoort.StijlSoort.SPREUK);   // (a spell on a dummy: not Gerrit)
+        gerrit.gsGeraakt(p, 1, nl.juiced.guhs.feature.guhscape.gevecht.GsWapenSoort.StijlSoort.SPREUK);   // (the Zuchtprik on Gerrit)
         verder(helper, p, 9);
+        pop.discard();
+        schijf.discard();
+        gerrit.discard();
 
         // ---- 10 rattenhok (a fake kill report; the bones on the ground picked up)
         praat(helper, p, "rattenvanger_piepschuw");
@@ -230,7 +243,7 @@ public class GsTutorialGameTests {
         GsInventaris.verwijder(p, GsTutorial.item("gs_vuil_bermkruid"), 1);
         geef(p, "gs_bermkruid", 1);
         verder(helper, p, 14);
-        helper.assertTrue(aantal(p, "gs_hark") == 0 && aantal(p, "gs_plantschepje") == 0, "the lent rake and trowel went back");
+        helper.assertTrue(aantal(p, "gs_hark") == 1 && aantal(p, "gs_plantschepje") == 1, "the rake and trowel are yours to keep");
 
         // ---- 15 kraampje, 16 strikken, 17 bank, 18 bouwen
         praat(helper, p, "kramer_achterdocht");
@@ -256,17 +269,13 @@ public class GsTutorialGameTests {
         helper.assertTrue(GsQuests.questPunten(p) == 0, "no quest points for the school");
         kit(helper, p);
 
-        // ---- a second newcomer skips
+        // ---- a second newcomer can not skip (user decision): an old client's "Overslaan" answer starts the tour
         ServerPlayer q = GuhMockPlayer.of(helper);
         GsQuests.reset(q, null);
         GsInventaris.leeg(q);
         GsGuhschoolStaat.van(q).staat = GsGuhschoolStaat.BEZIG;
-        GsTutorial.start(q);
-        GsGuhschoolStaat.van(q).staat = GsGuhschoolStaat.OVERGESLAGEN;
-        GsTutorial.overslaan(q);
-        helper.assertTrue(GsTutorial.overgeslagen(q) && !GsQuests.quest(GsTutorial.ID).inLijst(q), "skipped: hidden from the list");
-        helper.assertTrue(GsQuests.gevolgd(q) == null || !GsTutorial.ID.equals(GsQuests.gevolgd(q).id), "skipped: not followed");
-        kit(helper, q);
+        GsGuhschool.kies(q, true);
+        helper.assertTrue(GsGuhschoolStaat.van(q).staat == GsGuhschoolStaat.BEZIG && !GsTutorial.overgeslagen(q), "not skipped");
         helper.succeed();
     }
 
@@ -281,7 +290,7 @@ public class GsTutorialGameTests {
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p).zet(vak, new ItemStack(it, n));
     }
 
-    /** The starter kit is complete and the lent tools are gone. */
+    /** The starter kit is complete. */
     private static void kit(GameTestHelper helper, ServerPlayer p) {
         for (String[] s : GsTutorial.STARTSPULLEN) {
             if (GsTutorial.item(s[0]) != null) {
@@ -289,8 +298,15 @@ public class GsTutorialGameTests {
                 helper.assertTrue(heeft == Integer.parseInt(s[1]), "starter kit: exactly " + s[1] + "x " + s[0] + " (has " + heeft + ")");
             }
         }
-        for (String id : GsTutorial.LEEN) {
-            helper.assertTrue(aantal(p, id) == 0, "lent tool back: " + id);
-        }
+    }
+
+    /** A practice target of this kind in the test level (golf 3 afronding). */
+    private static GsOefenDoel doel(GameTestHelper h, int soort) {
+        GsOefenDoel d = GsGuhschool.OEFENDOEL.get().create(h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+        d.zetSoort(soort);
+        BlockPos b = h.absolutePos(new BlockPos(1 + soort, 2, 1));
+        d.snapTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0f, 0f);
+        h.getLevel().addFreshEntity(d);
+        return d;
     }
 }

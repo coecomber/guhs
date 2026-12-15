@@ -204,6 +204,38 @@ public final class GsTutorialPlekken {
     // the stand-ins (menu lines from GsGuhschoolClient; payload Klik "tut_<soort>")
     // =====================================================================================================================
 
+    /** The practice targets that are real combat targets now ({@link GsOefenDoel}); their blocks are no stand-ins any more. */
+    public static boolean isDoel(String soort) {
+        return "oefenpop".equals(soort) || "schijf".equals(soort) || "magiepop".equals(soort);
+    }
+
+    /** Every dummy / target / Gerrit whose chunk is loaded has its invisible {@link GsOefenDoel} (one, a double is removed). */
+    static void onderhoudDoelen(net.minecraft.server.level.ServerLevel level) {
+        for (Plek pl : PLEKKEN) {
+            if (!isDoel(pl.wat())) {
+                continue;
+            }
+            BlockPos a = GsGuhschool.anker(pl.anker());
+            if (a == null || !level.isPositionEntityTicking(a)) {
+                continue;
+            }
+            int soort = "oefenpop".equals(pl.wat()) ? GsOefenDoel.POP : "schijf".equals(pl.wat()) ? GsOefenDoel.SCHIJF : GsOefenDoel.GERRIT;
+            java.util.List<GsOefenDoel> daar = level.getEntitiesOfClass(GsOefenDoel.class, new net.minecraft.world.phys.AABB(a).inflate(0.6), d -> !d.isRemoved());
+            if (daar.isEmpty()) {
+                GsOefenDoel d = GsGuhschool.OEFENDOEL.get().create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                if (d != null) {
+                    d.zetSoort(soort);
+                    d.snapTo(a.getX() + 0.5, a.getY(), a.getZ() + 0.5, 0f, 0f);
+                    level.addFreshEntity(d);
+                }
+            } else {
+                for (int k = 1; k < daar.size(); k++) {
+                    daar.get(k).discard();
+                }
+            }
+        }
+    }
+
     /** Which stand-in thing this block is part of ("oefenpop", "schijf", "magiepop", "boek", "gebedsaltaar", "kruidenbed"), or null. */
     @Nullable
     public static String soortOp(BlockPos b) {

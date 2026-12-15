@@ -85,7 +85,7 @@ import nl.juiced.guhs.storage.GuhSavedData;
  * <ul>
  *   <li>First login (after the guh creator): {@link #eersteStart} puts a new player on the schoolplein instead of Knabbelstede (one
  *   hook in GsKern.inloggen), and shows the choice "Rondleiding" / "Overslaan" once ({@link GsGuhschoolPayloads.Keuze}).</li>
- *   <li>"Overslaan" (that choice, the menu line on Juf Wijsvinger, or {@code /guhs guhscape guhschool overslaan}): {@link #overslaan}
+ *   <li>"Overslaan" is gone for players (user decision, golf 3 afronding); only the operator command {@code /guhs guhscape guhschool debug_overslaan}: {@link #overslaan}
  *   sends you to Knabbelstede's courtyard.</li>
  *   <li>The boat at the jetty ("Instappen"): {@link #varen}, a fade, and you arrive on Knabbelstede's steiger by the Knabbel.</li>
  *   <li>The stations' ANCHORS ({@link #anker(String)}, {@link #ankers()}): where the lead puts the real skill objects.</li>
@@ -101,6 +101,10 @@ public final class GsGuhschool {
     public static final DeferredHolder<EntityType<?>, EntityType<GsGids>> GIDS = ENTITY_TYPES.register("gs_gids_guh",
             () -> EntityType.Builder.<GsGids>of(GsGids::new, MobCategory.MISC).sized(0.9f, 0.8f).eyeHeight(0.55f).clientTrackingRange(10)
                     .noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("gs_gids_guh"))));
+    /** Golf 3 afronding: the practice targets (dummy, shooting target, Gerrit) as real combat targets. */
+    public static final DeferredHolder<EntityType<?>, EntityType<GsOefenDoel>> OEFENDOEL = ENTITY_TYPES.register("gs_oefendoel",
+            () -> EntityType.Builder.<GsOefenDoel>of(GsOefenDoel::new, MobCategory.MISC).sized(0.9f, 2.0f).eyeHeight(1.5f).clientTrackingRange(10)
+                    .noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("gs_oefendoel"))));
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<GsGuhschoolStaat>> STAAT = ATTACHMENTS.register("gs_guhschool",
             () -> AttachmentType.serializable(GsGuhschoolStaat::new).copyOnDeath().build());
 
@@ -124,6 +128,7 @@ public final class GsGuhschool {
         ENTITY_TYPES.register(modBus);
         ATTACHMENTS.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GIDS.get(), GuhEntity.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(OEFENDOEL.get(), GsOefenDoel.attributen().build()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> commando(e));
         nl.juiced.guhs.world.TikWacht.post("GsGuhschool", e -> tick(e.getServer()));
         // golf 3 tutorial: the quest "De Guhschool", its checks every game tick, the stand-ins and report hooks
@@ -259,7 +264,7 @@ public final class GsGuhschool {
             return;
         }
         if (!GsTutorial.magVaren(p)) {
-            GsGidsen.zegRegel(p, "schipper_roeisnor", GsTT.T("nog_niet_varen", "Eerst de school afmaken, hoor. Of overslaan bij Juf Wijsvinger. Ik roei pas als je klaar bent."));
+            GsGidsen.zegRegel(p, "schipper_roeisnor", GsTT.T("nog_niet_varen", "Eerst de school afmaken, hoor. Ik roei pas als je klaar bent."));
             return;
         }
         GsGuhschoolStaat s = GsGuhschoolStaat.van(p);
@@ -348,7 +353,6 @@ public final class GsGuhschool {
                     GsBericht.stuur(p, "gui.guhs.guhscape.guhschool.onderzoek_boot");
                 }
             }
-            case "overslaan" -> overslaan(p);
             case "instappen" -> {
                 if (isBoot(k.pos())) {
                     GsTick.vervang(p, new Instappen(steigerTile()));
@@ -382,9 +386,7 @@ public final class GsGuhschool {
     static void kies(ServerPlayer p, boolean overslaan) {
         GsGuhschoolStaat s = GsGuhschoolStaat.van(p);
         s.gevraagd = true;
-        if (overslaan) {
-            overslaan(p);
-        } else if (opEiland(p)) {
+        if (opEiland(p)) {   // (an old client's "Overslaan" answer starts the tour too: the school can not be skipped)
             GsTutorial.start(p);   // (golf 3 tutorial: the quest starts, Juf Wijsvinger begins her talk)
             GsGids juf = p.level().getEntitiesOfClass(GsGids.class, p.getBoundingBox().inflate(12), g -> "juf_wijsvinger".equals(g.gidsId())).stream()
                     .findFirst().orElse(null);
@@ -514,10 +516,9 @@ public final class GsGuhschool {
             }
             iemand = true;
             GsGuhschoolStaat s = GsGuhschoolStaat.van(p);
-            // the choice "Rondleiding / Overslaan", once, as soon as the guh creator is done
+            // as soon as the guh creator is done: the tour starts (golf 3 afronding, user decision: no "Overslaan" choice any more)
             if (s.staat == GsGuhschoolStaat.BEZIG && !s.gevraagd && GsPoppetjeData.van(p).gemaakt) {
-                s.gevraagd = true;
-                PacketDistributor.sendToPlayer(p, new GsGuhschoolPayloads.Keuze());
+                kies(p, false);
             }
         }
         if (!iemand && nu % 100 != 9) {
@@ -531,6 +532,7 @@ public final class GsGuhschool {
             bomen(level, o);   // (the kern's "/guhs guhscape reset" empties the tree list)
         }
         GsGidsen.onderhoud(level, o);
+        GsTutorialPlekken.onderhoudDoelen(level);   // (golf 3 afronding: the practice targets)
     }
 
     // =====================================================================================================================
@@ -702,8 +704,9 @@ public final class GsGuhschool {
 
     private static void commando(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> gs = Commands.literal("guhschool");
-        // everyone: skip the school
-        gs.then(Commands.literal("overslaan").executes(c -> overslaan(c.getSource().getPlayerOrException()) ? 1 : 0));
+        // (golf 3 afronding, user decision: the school can not be skipped; this debug command is for operators only)
+        gs.then(Commands.literal("debug_overslaan").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .executes(c -> overslaan(c.getSource().getPlayerOrException()) ? 1 : 0));
         // golf 3 tutorial, for testing (op): jump to a station / tick the current one off
         gs.then(Commands.literal("station").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 19)).executes(c -> {

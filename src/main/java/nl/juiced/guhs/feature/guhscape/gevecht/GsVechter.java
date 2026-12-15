@@ -27,6 +27,11 @@ public interface GsVechter {
     default void gsGeraakt(ServerPlayer door, int schade) {
     }
 
+    /** A player's hit landed, with the style it was made in (golf 3 afronding: practice targets count melee / bow / spell apart). */
+    default void gsGeraakt(ServerPlayer door, int schade, GsWapenSoort.StijlSoort stijl) {
+        gsGeraakt(door, schade);
+    }
+
     /** It reached 0 Levenspunten (called once). */
     default void gsDood(ServerPlayer doder) {
     }
