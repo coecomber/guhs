@@ -3,6 +3,10 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.13.1 — Minecraft 26.1.2
+
+- **GuhGuh GO link** (only app → Minecraft): `/guhs go koppel` gives a six-character code (valid 10 minutes) to enter in the phone game GuhGuh GO under Trainer → Minecraft koppelen; `/guhs go status` and `/guhs go ontkoppel`. Achievements in the app give six new titles (GuhGuh GO-pionier, Guhjager, Omvadser, Eierbroeder, Maatje voor altijd, and Kastelenridder for later) and a few plushies and bunting (no gameplay power). The server fetches them every minute and right after you log in; a full bag drops the gift at your feet. Off unless the server has the shared key file (server config `guhs-guhguhgo.toml`, default `/etc/guhs/go-mc.sleutel`); all calls run off the server thread with short timeouts, and a down API never lags or crashes the server.
+
 ## 1.13.0 — Minecraft 26.1.2
 
 - **Zone 10, De Holle Berg** (lv 84-92): a hollow mountain range with seven giant halls (the resistance town Onderdak, De Glimgrot with its underground lake and smuggling quay, the miners' valley Dieptal, a hidden hall, De Kristalkathedraal, the fortress De Grote Pers and De Grenspoort); 43 quests, 21 Gelukssteentjes for De Gelukswand, the smugglers' boat under the mountain to the outer ring of Het Keizerrijk, 15 creatures, field bosses De Grote Boorworm and De Kristalreus, the Bergeshart fight, the dungeon De Diepe Mijn (lift cage down, three bosses), the raid for 1-10 players, 5 pets, 3 mounts with two looks each (Mijnlorre that drives itself on rails, Rotsbok, Glimrups that climbs walls), four games (Lorrierace for up to 6, Echospel, Kristalstemmen, Koekjespers), town music and the miners' choir, gathering spots and deco recipes, return portals at De Duistere Steiger and Dieptal.

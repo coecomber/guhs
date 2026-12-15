@@ -211,6 +211,7 @@ public final class Features {
         nl.juiced.guhs.feature.vadsrijk.VadsrijkFeature.register(modBus);   // 1.10 Het Vadsrijk (kern + slices, see CONTRACT_VADSRIJK.md)
         nl.juiced.guhs.feature.slijmhuisje.SlijmhuisjeFeature.register(modBus);   // 1.10.10: Het Slijmhuisje
         nl.juiced.guhs.feature.guhwinter.GuhwinterFeature.register(modBus);   // 1.10.10 Guhwinter (kern + slices, see guhs_winter/CONTRACT.md)
+        nl.juiced.guhs.feature.guhguhgo.GuhguhgoFeature.register(modBus);   // 1.13.1: the link with the app GuhGuh GO (titles + plushies)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
