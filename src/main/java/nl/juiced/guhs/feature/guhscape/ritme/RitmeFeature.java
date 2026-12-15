@@ -124,6 +124,20 @@ public final class RitmeFeature {
                 return 1;
             })));
         }
+        r.then(Commands.literal("info").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            RitmeArena.Sessie s = RitmeArena.sessie(p);
+            if (s == null) {
+                c.getSource().sendSuccess(() -> Component.literal("Ritme: geen gevecht"), false);
+                return 0;
+            }
+            RitmeMika m = s.mika;
+            String mika = m == null ? "geen" : "id " + m.getId() + " hp " + m.hp + " levend " + m.levend() + " in wereld " + (m.level().getEntity(m.getId()) == m)
+                    + " op " + m.blockPosition().toShortString();
+            c.getSource().sendSuccess(() -> Component.literal("Ritme: slot " + s.slot + ", " + s.niveau.id() + ", fase " + s.fase + ", tick " + GsTick.nu()
+                    + ", volgende " + s.volgende + " " + s.kant + ", poging " + s.pogingen + ", geraakt " + s.geraakt + ", mika " + mika), false);
+            return 1;
+        }));
         r.then(Commands.literal("aanval").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             RitmeArena.Sessie s = RitmeArena.sessie(p);

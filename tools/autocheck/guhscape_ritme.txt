@@ -20,12 +20,14 @@ wait 6
 waitrender 400
 wait 4
 mouse 400 20
+/guhs guhscape ritme info
 shot ritme_01_aftellen gui
 rscroll 213 120 -5
 wait 30
 shot ritme_02_arena_overzicht gui
 
 section the three cones, beat paused
+/guhs guhscape ritme info
 /guhs guhscape ritme pauze
 /guhs guhscape ritme toon links
 wait 6
@@ -77,6 +79,7 @@ section attack: walk to a melee spot, hit him between the slams
 /guhs guhscape rennen aan
 /guhs guhscape ritme aanval
 wait 50
+/guhs guhscape ritme info
 shot ritme_08_aanval_a gui
 wait 30
 shot ritme_08_aanval_b gui

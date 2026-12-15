@@ -144,7 +144,7 @@ public final class RitmeClient {
         if (m != null) {
             s = GsCamera.opScherm(m.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)).add(0, 3.1, 0));
         }
-        int cx = s != null ? (int) Math.round(s[0]) : w / 2, cy = s != null ? (int) Math.round(s[1]) : 44;
+        int cx = s != null ? (int) Math.round(s[0]) : w / 2, cy = s != null ? (int) Math.round(s[1]) : 58;
         boolean rood = h.kant() >= 0;
         String getal = Integer.toString(h.totSlag());
         int cellen = Math.max(1, h.interval()), cel = cellen > 6 ? 4 : 6;

@@ -293,20 +293,37 @@ public final class RitmeArena {
         s.opruimen = -1;
         zetSpeler(p, start(s.slot));
         GsGevecht.heel(p);
-        if (s.mika == null || !s.mika.isAlive() || s.mika.isRemoved()) {
-            if (s.mika != null) {
-                s.mika.discard();
-            }
-            s.mika = maakMika(level, s);
+        if (s.mika != null && (!s.mika.isAlive() || s.mika.isRemoved())) {
+            s.mika.discard();
+            s.mika = null;
         }
         if (s.mika != null) {
             s.mika.hp = s.niveau.hp;
             s.mika.open = false;
         }
+        zorgMika(level, s);
         s.fase = Fase.AFTELLEN;
-        s.faseTick = GsTick.nu();
+        s.faseTick = GsTick.nu() + 1;   // (the first game tick after this one says "3")
         s.patroon = new RitmePatroon(zaad >= 0 ? zaad : level.getRandom().nextLong());
         s.kant = null;
+    }
+
+    /**
+     * The Mika stands there (made when missing). Only once its spot is entity-ticking: the arena's chunks are loaded by building, not
+     * held, and the Mika is never saved, so one made before the player's own chunk ticket arrives would be dropped with the chunk.
+     */
+    static void zorgMika(ServerLevel level, Sessie s) {
+        if (s.mika != null && !s.mika.isRemoved()) {
+            return;
+        }
+        BlockPos a = anker(s.slot);
+        if (!level.isPositionEntityTicking(a)) {
+            return;
+        }
+        s.mika = maakMika(level, s);
+        if (s.mika != null) {
+            s.mika.open = s.fase == Fase.VECHT;
+        }
     }
 
     @Nullable
@@ -319,7 +336,10 @@ public final class RitmeArena {
         int midZ = (RitmeKegel.LIJF_Z0 + RitmeKegel.LIJF_Z1) / 2;
         m.zet(new Vec3(a.getX() + 0.5, a.getY(), a.getZ() + midZ + 0.5), s.niveau, s.speler);
         m.addTag(TAG);
-        level.addFreshEntity(m);
+        if (!level.addFreshEntity(m)) {
+            LOG.warn("Guhscape ritme: the ritme-Mika of slot {} was not let into the level", s.slot);
+            return null;
+        }
         return m;
     }
 
@@ -367,6 +387,9 @@ public final class RitmeArena {
 
     /** One game tick of one fight (also called directly by the game tests). */
     public static void spelTick(ServerLevel level, Sessie s, ServerPlayer p, long nu) {
+        if (s.fase != Fase.KLAAR) {
+            zorgMika(level, s);
+        }
         if (s.pauze) {
             hud(s, p, nu);
             return;
@@ -374,7 +397,9 @@ public final class RitmeArena {
         switch (s.fase) {
             case AFTELLEN -> {
                 long t = nu - s.faseTick;
-                if (t < AFTEL) {
+                if (t < 0) {
+                    // (not yet: the count starts next game tick)
+                } else if (t < AFTEL) {
                     int getal = (int) (AFTEL - t);
                     GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.aftel", getal).withStyle(ChatFormatting.YELLOW));
                     geluid(level, s, SoundEvents.NOTE_BLOCK_PLING.value(), 0.9f, 1.0f);
@@ -590,7 +615,7 @@ public final class RitmeArena {
     /**
      * The arena: a sandstone base, the sand circle ({@link #STRAAL}) with a cut-sandstone ring and a pink guh face in the middle, a low
      * wall round it with 12 pillars (guh ears on top), a high back wall behind the Mika, four pillars on the plain (out of reach of
-     * the slams), barriers where the Mika's body is, and the scoreboard by the start.
+     * the slams), barriers where the Mika's body is, and the scoreboard on the ring wall left of the start.
      */
     public static void bouw(ServerLevel level, int slot) {
         BlockPos m = midden(slot);
@@ -650,8 +675,7 @@ public final class RitmeArena {
                 }
             }
         }
-        // the scoreboard's pedestal
-        level.setBlock(m.offset(BORD[0], 0, BORD[1]), bewerkt, f);
+        // the scoreboard floats above the ring wall, left of the start
         level.setBlock(m.offset(BORD[0], 1, BORD[1]), roze, f);
         bord(level, slot);
     }
@@ -659,7 +683,7 @@ public final class RitmeArena {
     /** The pillars on the plain (middle-relative x, z). */
     static final int[][] ZUILEN = {{-7, 3}, {7, 3}, {-4, 7}, {4, 7}};
     /** The scoreboard's pedestal (middle-relative x, z). */
-    static final int[] BORD = {3, 10};
+    static final int[] BORD = {-8, 9};
 
     private static BlockState vloerBlok(int dx, int dz, double d, BlockState zand, BlockState ring, BlockState roze) {
         if (d >= 9.0 && d < 9.9) {
@@ -721,7 +745,7 @@ public final class RitmeArena {
 
     static void bord(ServerLevel level, int slot) {
         BlockPos m = midden(slot);
-        BlockPos plek = m.offset(BORD[0], 2, BORD[1]);
+        BlockPos plek = m.offset(BORD[0], 2, BORD[1]);   // (on top of the ring wall's pink cap)
         level.getChunk(plek);
         for (net.minecraft.world.entity.Display.TextDisplay oud : level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
                 new net.minecraft.world.phys.AABB(plek).inflate(3), e -> e.entityTags().contains(BORD_TAG))) {
