@@ -26,6 +26,22 @@ public final class GsGevechtPayloads {
     };
     public static Consumer<Tik> tikOntvanger = s -> {
     };
+    public static Consumer<Tab> tabOntvanger = s -> {
+    };
+
+    /** Server -> client (dev command, AutoCheck): open this side panel tab; extra 1 = Uitrusting with the bonus overview. */
+    public record Tab(int tab, int extra) implements CustomPacketPayload {
+        public static final Type<Tab> TYPE = new Type<>(Guhs.id("gs_gevecht_tab"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Tab> STREAM_CODEC = StreamCodec.ofMember((s, b) -> {
+            b.writeVarInt(s.tab);
+            b.writeVarInt(s.extra);
+        }, b -> new Tab(b.readVarInt(), b.readVarInt()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
 
     private GsGevechtPayloads() {
     }
@@ -148,5 +164,6 @@ public final class GsGevechtPayloads {
         });
         r.playToClient(Staat.TYPE, Staat.STREAM_CODEC, (p, c) -> staatOntvanger.accept(p));
         r.playToClient(Tik.TYPE, Tik.STREAM_CODEC, (p, c) -> tikOntvanger.accept(p));
+        r.playToClient(Tab.TYPE, Tab.STREAM_CODEC, (p, c) -> tabOntvanger.accept(p));
     }
 }

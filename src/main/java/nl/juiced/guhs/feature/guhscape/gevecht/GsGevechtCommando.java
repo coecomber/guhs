@@ -115,7 +115,7 @@ public final class GsGevechtCommando {
                     String soort = "gs_" + StringArgumentType.getString(c, "soort");
                     String spreuk = null;
                     net.minecraft.world.entity.Entity e = p.level().getEntities((net.minecraft.world.entity.Entity) null,
-                            new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(40), x -> x instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m
+                            new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(80), x -> x instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m
                                     && m.gsBrein().levend() && m.gsBrein().soort.id().equals(soort)).stream()
                             .min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
                     if (e == null) {
@@ -129,7 +129,7 @@ public final class GsGevechtCommando {
                     String soort = "gs_" + StringArgumentType.getString(c, "soort");
                     String spreuk = StringArgumentType.getString(c, "spreuk");
                     net.minecraft.world.entity.Entity e = p.level().getEntities((net.minecraft.world.entity.Entity) null,
-                            new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(40), x -> x instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m
+                            new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(80), x -> x instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m
                                     && m.gsBrein().levend() && m.gsBrein().soort.id().equals(soort)).stream()
                             .min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
                     if (e == null || GsMagie.spreuk(spreuk) == null) {
@@ -141,6 +141,16 @@ public final class GsGevechtCommando {
         g.then(Commands.literal("invoer").then(Commands.argument("soort", StringArgumentType.word())
                 .then(Commands.argument("a", IntegerArgumentType.integer(-1)).executes(c -> {
                     GsGevechtTick.voegToe(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "soort"), IntegerArgumentType.getInteger(c, "a"), 0);
+                    return 1;
+                }))));
+        g.then(Commands.literal("tab").then(Commands.argument("tab", IntegerArgumentType.integer(0, 8))
+                .executes(c -> {
+                    GsGevechtPayloads.stuur(c.getSource().getPlayerOrException(), new GsGevechtPayloads.Tab(IntegerArgumentType.getInteger(c, "tab"), 0));
+                    return 1;
+                })
+                .then(Commands.argument("extra", IntegerArgumentType.integer(0, 9)).executes(c -> {
+                    GsGevechtPayloads.stuur(c.getSource().getPlayerOrException(), new GsGevechtPayloads.Tab(IntegerArgumentType.getInteger(c, "tab"),
+                            IntegerArgumentType.getInteger(c, "extra")));
                     return 1;
                 }))));
         g.then(Commands.literal("arena").executes(c -> {

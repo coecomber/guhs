@@ -172,6 +172,9 @@ public final class GsMonsterBrein {
         if (nu % 100 == 0 && hp < soort.stats().maxHp()) {
             hp++;
         }
+        if (nu < bevrorenTot) {   // (bound by Kluwen: green threads around its feet)
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR, mob.getX(), mob.getY() + 0.2, mob.getZ(), 4, 0.3, 0.1, 0.3, 0);
+        }
         ServerPlayer doel = geldigDoel(level);
         if (doel == null && soort.agressief() && nu >= terugTot) {
             doel = zoekDoel(level, nu);

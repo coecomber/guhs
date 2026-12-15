@@ -87,6 +87,11 @@ public final class GsGevechtClient {
             actief = t.actief();
             punten = t.punten();
         };
+        GsGevechtPayloads.tabOntvanger = t -> {
+            GsGevechtTabs.vraagTab = t.tab();
+            bonussenTonen = t.extra() == 1;
+            snelKiezen = t.extra() == 2;
+        };
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             gekozenSpreuk = -1;
             snelKiezen = false;
