@@ -314,7 +314,7 @@ public final class Kruidenkunde {
     }
 
     /** The herb table: empty flasks (until the Apotheek exists) and, once, the herb booklet (stand-in for Bosbes' unlock quest). */
-    static boolean tafel(ServerPlayer p, String wat) {
+    public static boolean tafel(ServerPlayer p, String wat) {   // (public: golf 3 tutorial, Tuinvrouw Onkruid)
         if ("boekje".equals(wat)) {
             DorpSpelerData d = DorpSpelerData.van(p);
             if (d.kruidenboekje) {

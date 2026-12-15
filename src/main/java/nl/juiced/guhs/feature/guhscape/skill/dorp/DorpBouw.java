@@ -55,6 +55,9 @@ public final class DorpBouw {
             if (p == DorpPlekken.Plaats.KS && GsStad.Data.van(level).gebouwd < 1) {
                 continue;   // (the town first: GsStad builds it on its own tick)
             }
+            if (p == DorpPlekken.Plaats.GS) {
+                continue;   // (golf 3 tutorial: built together with the Guhschool island, GsTutorialPlekken.zet)
+            }
             if (d.versie(p) < VERSIE || (p == DorpPlekken.Plaats.KS && weg(level))) {
                 bouw(level, p);
                 d.zetVersie(p, VERSIE);
@@ -129,8 +132,8 @@ public final class DorpBouw {
             }
         }
         for (DorpPlekken.Plek pl : DorpPlekken.alle()) {
-            if (pl.soort != DorpPlekken.Soort.KRAAM || pl.kant == null) {
-                continue;
+            if (pl.soort != DorpPlekken.Soort.KRAAM || pl.kant == null || pl.plaats == DorpPlekken.Plaats.GS) {
+                continue;   // (GS: Kramer Achterdocht, a Guhschool guide, "looks the other way": no owner, never caught)
             }
             BlockPos plek = pl.anker.relative(pl.kant.getOpposite());
             if (!level.isPositionEntityTicking(plek)) {
@@ -237,6 +240,7 @@ public final class DorpBouw {
             case STOFFEN -> new BlockState[] {Blocks.PINK_WOOL.defaultBlockState(), Blocks.WHITE_WOOL.defaultBlockState(), Blocks.LIGHT_BLUE_WOOL.defaultBlockState()};
             case VIS -> new BlockState[] {Blocks.PACKED_ICE.defaultBlockState(), Blocks.DRIED_KELP_BLOCK.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState()};
             case KRUIDEN -> new BlockState[] {Blocks.POTTED_FERN.defaultBlockState(), Blocks.POTTED_BLUE_ORCHID.defaultBlockState(), Blocks.POTTED_DANDELION.defaultBlockState()};
+            case OEFEN -> new BlockState[] {Blocks.CAKE.defaultBlockState(), Blocks.PINK_CANDLE_CAKE.defaultBlockState(), Blocks.CAKE.defaultBlockState()};
         };
     }
 
@@ -251,6 +255,10 @@ public final class DorpBouw {
 
     /** Builds one place from scratch (its blocks; the NPCs come with the next tick). */
     public static void bouw(ServerLevel level, DorpPlekken.Plaats p) {
+        if (p == DorpPlekken.Plaats.GS) {
+            bouwGs(level);
+            return;
+        }
         if (p == DorpPlekken.Plaats.TEST) {
             veld(level);
         }
@@ -279,6 +287,29 @@ public final class DorpBouw {
                 e -> e.entityTags().contains(TAG) && (e instanceof DorpMika m && m.plek.startsWith(p.name().toLowerCase())
                         || e instanceof DorpKraamGuh g && g.plek.startsWith(p.name().toLowerCase())))) {
             e.discard();
+        }
+    }
+
+    /**
+     * GS (golf 3 tutorial, the Guhschool island): only what its exercises need, on the island's own props: the patches' soil + the
+     * invisible walls, the practice stall's counter and goods, the practice chest. The mini course is the island's own ground.
+     */
+    static void bouwGs(ServerLevel level) {
+        for (DorpPlekken.Plek pl : DorpPlekken.alle()) {
+            if (pl.plaats != DorpPlekken.Plaats.GS) {
+                continue;
+            }
+            if (pl.soort.isVak()) {
+                for (BlockPos g : pl.grond()) {
+                    zet(level, g, Blocks.COARSE_DIRT.defaultBlockState());
+                    zet(level, g.above(), Blocks.BARRIER.defaultBlockState());
+                    zet(level, g.above(2), Blocks.BARRIER.defaultBlockState());
+                }
+            } else if (pl.soort == DorpPlekken.Soort.KRAAM) {
+                kraam(level, pl);
+            } else if (pl.soort == DorpPlekken.Soort.KIST && !level.getBlockState(pl.anker).is(Blocks.CHEST)) {
+                zet(level, pl.anker, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH));
+            }
         }
     }
 

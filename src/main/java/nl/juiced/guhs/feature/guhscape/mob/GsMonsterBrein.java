@@ -410,6 +410,7 @@ public final class GsMonsterBrein {
             d.laatsteVijand = -1;
         }
         GsSpelerAanval.doelDood(doder, mob);
+        nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(doder, "dood." + soort.id());   // (golf 3 tutorial: listening hook)
         if (mob.level() instanceof ServerLevel sl) {
             mob.invulnerableTime = 0;
             mob.hurtServer(sl, sl.damageSources().generic(), Float.MAX_VALUE);   // (the vanilla tilt and death sound, no poof)

@@ -209,6 +209,7 @@ public final class GsJagen {
             GsBosData d = GsBosData.van(level);
             d.vallen.add(new GsBosData.Val(tile, p.getUUID(), soort, level.getGameTime()));
             d.setDirty();
+            nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(p, "val.gezet");   // (golf 3 tutorial: listening hook)
             level.playSound(null, tile, SoundEvents.TRIPWIRE_ATTACH, SoundSource.PLAYERS, 0.6f, 1.0f);
             BlockPos opzij = GsVuurmaken.stapOpzij(level, tile);
             if (opzij != null) {

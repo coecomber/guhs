@@ -56,6 +56,9 @@ public final class GsMonsters {
             new Spawn("test_wolf", GsMonsterSoort.WOLF, new BlockPos(-24, 64, 26), 3, 2),
             new Spawn("test_distelkobold", GsMonsterSoort.DISTELKOBOLD, new BlockPos(14, 64, 28), 2, 2));
 
+    /** Spawn points of other slices (golf 3 tutorial: the Guhschool's rat pen), added at start-up. */
+    public static final List<Spawn> EXTRA = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     private static final Map<String, Long> TERUG = new HashMap<>();
 
     private GsMonsters() {
@@ -91,6 +94,7 @@ public final class GsMonsters {
         if (GsWereldData.van(level).gebouwd > 0) {
             l.addAll(VAST);
         }
+        l.addAll(EXTRA);
         return l;
     }
 

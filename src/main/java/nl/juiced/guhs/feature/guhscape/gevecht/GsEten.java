@@ -132,6 +132,7 @@ public final class GsEten {
         int na = Math.min(max, voor + heelt(gegeten));
         GsSpelerData.van(p).hp = na;
         GsBericht.stuur(p, Component.translatable(na > voor ? "gui.guhs.guhscape.gevecht.eet_heelt" : "gui.guhs.guhscape.gevecht.eet", gegeten.getHoverName()));
+        nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(p, "eten");   // (golf 3 tutorial: listening hook)
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.6f, 1.1f);
         if (na > voor) {
             GsGevecht.splat(p, na - voor, nl.juiced.guhs.feature.guhscape.kern.GsPayloads.SPLAT_HEEL, na, max);

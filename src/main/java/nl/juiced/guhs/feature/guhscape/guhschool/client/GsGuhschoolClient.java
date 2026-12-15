@@ -30,6 +30,7 @@ import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsGids;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschoolPayloads;
+import nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken;
 import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 
 /**
@@ -65,6 +66,7 @@ public final class GsGuhschoolClient {
                 keuzeWacht = false;
                 mc.setScreen(new GsGuhschoolKeuzeScherm());
             }
+            kijk(mc);
         });
     }
 
@@ -79,6 +81,7 @@ public final class GsGuhschoolClient {
             return;
         }
         GsGids g = onder(gx, gy);
+        laatsteGids = g == null ? null : g.gidsId();   // (the menu that opens next is this guide's: "rechtsklik" for the tutorial)
         if (g != null) {
             MutableComponent naam = g.getCustomName() != null ? g.getCustomName().copy() : Component.translatable("entity.guhs.gs_gids_guh").copy();
             Component doel = naam.withColor(GEEL);
@@ -93,11 +96,77 @@ public final class GsGuhschoolClient {
             return;
         }
         BlockPos b = blokOnder(gx, gy);
+        String oefen = b == null ? null : GsTutorialPlekken.soortOp(b);
+        if (oefen != null) {
+            // golf 3 tutorial: the stand-ins (TODO gevecht: dummy, target, Gerrit and the altar get the real combat / prayer / magic)
+            Component doel = GsTutorialPlekken.naam(oefen).copy().withColor(CYAAN);
+            uit.add(0, new GsMenuRegel(GsTutorialPlekken.werkwoord(oefen), doel, () -> stuur("tut_" + oefen, -1, b)));
+            return;
+        }
         if (b != null && GsGuhschool.isBoot(b)) {
             Component doel = Component.translatable("gui.guhs.guhscape.guhschool.boot").withColor(CYAAN);
             uit.add(0, new GsMenuRegel(Component.translatable("gui.guhs.guhscape.guhschool.actie.instappen"), doel, () -> stuur("instappen", -1, b)));
             uit.add(new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.onderzoeken"), doel, () -> stuur("onderzoek", -1, b)));
         }
+    }
+
+    // =====================================================================================================================
+    // what the tutorial needs to know from the client (golf 3): camera turned, zoomed, the open tab, a right click on a guide
+    // =====================================================================================================================
+
+    private static float laatsteYaw = Float.NaN, gedraaid;
+    private static double zoomRef = -1;
+    private static int zooms;
+    private static int laatsteTab = -1;
+    private static boolean menuOpen;
+    @Nullable
+    private static String laatsteGids;
+
+    /** Every client tick on the island: reports to the server (GsGuhschoolPayloads.Meld), each only when something happened. */
+    static void kijk(Minecraft mc) {
+        if (mc.player == null || mc.level == null || !GsKern.isInGuhscape(mc.player)
+                || !GsGuhschool.doos(GsGuhschool.oorsprong()).inflate(4, 10, 4).contains(mc.player.position())) {
+            laatsteYaw = Float.NaN;
+            laatsteTab = -1;
+            return;
+        }
+        float yaw = GsCamera.yaw();
+        if (!Float.isNaN(laatsteYaw)) {
+            gedraaid += Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - laatsteYaw));
+            if (gedraaid >= 90f) {
+                gedraaid = 0;
+                meld("camera");
+            }
+        }
+        laatsteYaw = yaw;
+        GsCamera.Stand st = GsCamera.stand(1f);
+        if (st != null) {
+            Vec3 c = new Vec3(st.x(), st.y(), st.z());
+            double d = c.distanceTo(mc.player.position().add(0, GsCamera.MIDDEN_HOOGTE, 0));
+            if (zoomRef < 0) {
+                zoomRef = d;
+            } else if (Math.abs(d - zoomRef) > 1.5) {
+                zoomRef = d;
+                if (++zooms >= 2) {
+                    zooms = 0;
+                    meld("zoom");
+                }
+            }
+        }
+        int tab = nl.juiced.guhs.feature.guhscape.client.ui.GsUiBrug.tab();
+        if (tab != laatsteTab) {
+            laatsteTab = tab;
+            meld("tab." + tab);
+        }
+        boolean open = nl.juiced.guhs.feature.guhscape.client.GsContextMenu.isOpen();
+        if (open && !menuOpen && laatsteGids != null) {
+            meld("rechtsklik." + laatsteGids);
+        }
+        menuOpen = open;
+    }
+
+    private static void meld(String wat) {
+        ClientPacketDistributor.sendToServer(new GsGuhschoolPayloads.Meld(wat));
     }
 
     private static void stuur(String actie, int entity, BlockPos pos) {

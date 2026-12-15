@@ -126,6 +126,28 @@ public final class Behendigheid {
                     new double[][] {f(0, 0, 0, 0), f(0.7, 1.2, 0.8, 0), f(1.5, 2.3, -1.5, 0), f(2, 2.6, -3.0, 0), f(2.5, 3.3, -3.4, 0), f(3, 4, -4, 0)},
                     null, null));
 
+    /**
+     * The Guhschool's mini course (golf 3 tutorial, place GS; anchor = its start tile, the course runs WEST): the balance beam, the
+     * stepping stones over the ditch, the slab zigzag, the finish flag. Never fails (a school course).
+     */
+    public static final List<Obstakel> MINI = List.of(
+            new Obstakel("gs_balk", 0, "balanceren_over", 1, 5, 0, 0, 0, 0, p(-7, 0, 0, -1, 1, 0), p(0, 0, 0), p(-9, 0, 0),
+                    new double[][] {f(0, 0, 0, 0), f(1, -1, 0.5, 0), f(2, -2, 1, 0.06), f(3, -3.2, 1, -0.08), f(4, -4.4, 1, 0.08), f(5, -5.6, 1, -0.06),
+                            f(6, -6.8, 1, 0.05), f(7, -8, 0.5, 0), f(8, -9, 0, 0)}, null, null),
+            new Obstakel("gs_stenen", 1, "springen_over", 1, 5, 0, 0, 0, 0, p(-15, -1, -1, -12, 0, -1), p(-11, 0, -1), p(-16, 0, -1),
+                    new double[][] {f(0, 0, 0, 0), f(0.5, -0.6, 0.5, 0), f(1, -1.2, 0, 0), f(1.5, -1.9, 0.5, 0), f(2, -2.5, 0, 0), f(2.5, -3.2, 0.5, 0),
+                            f(3, -3.9, 0, 0), f(3.5, -4.5, 0.4, 0), f(4, -5, 0, 0)}, null, null),
+            new Obstakel("gs_zigzag", 2, "klauteren_over", 1, 5, 0, 0, 0, 0, p(-19, 0, -5, -17, 0, -1), p(-16, 0, -1), p(-20, 0, -7),
+                    new double[][] {f(0, 0, 0, 0), f(1, -1, 0.5, 0), f(2, -2, 0.5, -1), f(3, -2, 0.5, -2), f(4, -3, 0.5, -3), f(5, -3, 0.5, -4),
+                            f(6, -4, 0.5, -5), f(7, -4, 0, -6)}, null, null),
+            new Obstakel("gs_vlag", 3, "aantikken", 1, 5, 0, 0, 0, 0, p(-21, 0, -8, -21, 3, -7), p(-20, 0, -7), p(-20, 0, -7),
+                    new double[][] {f(0, 0, 0, 0), f(1, -0.35, 0.4, -0.2), f(2, 0, 0, 0)}, null, null));
+
+    /** The course of a place: the Hooibalenbaan, or on the Guhschool island the mini course. */
+    public static List<Obstakel> baan(DorpPlekken.Plaats p) {
+        return p == DorpPlekken.Plaats.GS ? MINI : OBSTAKELS;
+    }
+
     /** Per player: the index of the next obstacle of a clean lap (transient, like the old game: a relog starts a new lap). */
     private static final Map<UUID, Integer> VOLGENDE = new HashMap<>();
 
@@ -135,6 +157,11 @@ public final class Behendigheid {
     @Nullable
     public static Obstakel van(String id) {
         for (Obstakel o : OBSTAKELS) {
+            if (o.id.equals(id)) {
+                return o;
+            }
+        }
+        for (Obstakel o : MINI) {
             if (o.id.equals(id)) {
                 return o;
             }
@@ -176,7 +203,8 @@ public final class Behendigheid {
     static boolean gedaan(ServerPlayer p, Obstakel o) {
         int v = VOLGENDE.getOrDefault(p.getUUID(), 0);
         int nieuw = o.nr == v ? v + 1 : o.nr == 0 ? 1 : -1;
-        if (o.nr == OBSTAKELS.size() - 1 && v == o.nr) {
+        List<Obstakel> lijst = MINI.contains(o) ? MINI : OBSTAKELS;
+        if (o.nr == lijst.size() - 1 && v == o.nr) {
             VOLGENDE.put(p.getUUID(), 0);
             return true;
         }
@@ -266,10 +294,11 @@ public final class Behendigheid {
     /** Obstacle done: XP, the lap, maybe a golden feather. */
     static void klaar(ServerPlayer p, DorpPlekken.Plek pl, Obstakel o) {
         GsSkills.geefXp(p, GsSkill.BEHENDIGHEID, o.xp);
+        nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.meld(p, "obstakel." + o.id);   // (golf 3 tutorial: listening hook)
         if (gedaan(p, o)) {
             GsSkills.geefXp(p, GsSkill.BEHENDIGHEID, RONDE_XP);
             GsBericht.stuur(p, "gui.guhs.guhscape.dorp.baan.ronde");
-            if (p.level() instanceof ServerLevel sl && p.getRandom().nextInt(3) == 0) {
+            if (p.level() instanceof ServerLevel sl && pl.plaats != DorpPlekken.Plaats.GS && p.getRandom().nextInt(3) == 0) {
                 veertje(sl, pl.plaats);
             }
         }

@@ -28,7 +28,8 @@ import nl.juiced.guhs.feature.guhscape.stad.GsStad;
  * Nothing here is in the town's NBT: {@link DorpBouw} places it all with its own code. To move a group, change its anchor here.
  */
 public final class DorpPlekken {
-    public enum Plaats { KS, TEST }
+    /** GS = the Guhschool island (golf 3 tutorial): positions from guhschool.GsTutorialPlekken, built with the island. */
+    public enum Plaats { KS, TEST, GS }
 
     public enum Soort {
         MOESTUIN, BLOEM, KRUID, COMPOSTBAK, GEREEDSCHAP, KRUIDENTAFEL, WATERBAK, KIKKERDRIL, BRANDNETEL, KRAAM, KIST, OBSTAKEL;
@@ -138,11 +139,11 @@ public final class DorpPlekken {
     }
 
     public static BlockPos tuin(Plaats p) {
-        return p == Plaats.KS ? ksTuin() : TEST_TUIN;
+        return p == Plaats.KS ? ksTuin() : p == Plaats.GS ? nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.moestuin(0)[0].above() : TEST_TUIN;
     }
 
     public static BlockPos baan(Plaats p) {
-        return p == Plaats.KS ? ksBaan() : TEST_BAAN;
+        return p == Plaats.KS ? ksBaan() : p == Plaats.GS ? nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.parcours() : TEST_BAAN;
     }
 
     // =====================================================================================================================
@@ -156,7 +157,11 @@ public final class DorpPlekken {
             voorOorsprong = o;
             List<Plek> l = new ArrayList<>();
             for (Plaats p : Plaats.values()) {
-                tuin(l, p, tuin(p));
+                if (p == Plaats.GS) {
+                    gs(l);   // (golf 3 tutorial: only two patches, no free tools/flasks)
+                } else {
+                    tuin(l, p, tuin(p));
+                }
                 baan(l, p, baan(p));
             }
             for (Dieverij.KraamPlek k : Dieverij.kraamPlekken()) {
@@ -216,6 +221,14 @@ public final class DorpPlekken {
         l.add(blok(p, pre + "brandnetels", Soort.BRANDNETEL, "brandnetels", f.offset(15, 0, 6), f.offset(16, 0, 7), null, 0));
     }
 
+    /** GS (the Guhschool island): its two small vegetable patches. */
+    private static void gs(List<Plek> l) {
+        for (int i = 0; i < nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.MOESTUINEN.size(); i++) {
+            BlockPos[] v = nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.moestuin(i);
+            l.add(vak(Plaats.GS, nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.MOESTUINEN.get(i), Soort.MOESTUIN, v[0], v[1]));
+        }
+    }
+
     /** The frogspawn lies ON the water channel: reach it from the path beside the channel. Same for the water itself. */
     private static Plek blok(Plaats p, String id, Soort s, String type, BlockPos a, BlockPos b, @Nullable GsSkill sk, int lv) {
         BlockPos min = new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
@@ -265,7 +278,7 @@ public final class DorpPlekken {
 
     /** The agility course: one plek per obstacle (start tile = its only "reach" tile). */
     private static void baan(List<Plek> l, Plaats p, BlockPos a) {
-        for (Behendigheid.Obstakel o : Behendigheid.OBSTAKELS) {
+        for (Behendigheid.Obstakel o : Behendigheid.baan(p)) {
             BlockPos min = a.offset(o.doos[0], o.doos[1], o.doos[2]), max = a.offset(o.doos[3], o.doos[4], o.doos[5]);
             BlockPos start = a.offset(o.start[0], o.start[1], o.start[2]);
             Set<Long> s = new HashSet<>();
