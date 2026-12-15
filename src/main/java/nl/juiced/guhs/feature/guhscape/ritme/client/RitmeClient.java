@@ -79,7 +79,7 @@ public final class RitmeClient {
                 return;
             }
         }
-        int level = hud != null && hud.mika() == m.getId() ? RitmeNiveau.values()[hud.niveau()].level : m.niveau.level;
+        int level = hud != null && hud.mika() == m.getId() ? RitmeNiveau.values()[hud.niveau()].level : m.gsStats().gevechtsLevel();
         MutableComponent naam = Component.translatable("entity.guhs.gs_ritme_mika").withColor(GEEL);
         naam.append(Component.translatable("gui.guhs.guhscape.level", level).withColor(ROOD));
         int id = m.getId();

@@ -56,6 +56,8 @@ public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
     public static final double SLAG_LENGTE = 4.2, SLAG_RAAK = 2.4;
     /** The beat (game ticks between slams), known on the client too: the slams are played at speed 7 / beat. */
     private static final EntityDataAccessor<Integer> MAAT = SynchedEntityData.defineId(RitmeMika.class, EntityDataSerializers.INT);
+    /** The chosen level (ordinal of RitmeNiveau), so the client's menu line and tooltip show the right combat level. */
+    private static final EntityDataAccessor<Integer> NIVEAU = SynchedEntityData.defineId(RitmeMika.class, EntityDataSerializers.INT);
     /** Server: ticks until it rises (a moment after joining, so the clients already know it), ticks until a fallen one is gone. */
     private int opduikenOver = -1, wegOver = -1;
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -90,6 +92,7 @@ public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
         snapTo(voeten.x, voeten.y, voeten.z, 0f, 0f);
         kijkRecht();
         entityData.set(MAAT, n.interval);
+        entityData.set(NIVEAU, n.ordinal());
         opduikenOver = 3;
     }
 
@@ -98,6 +101,7 @@ public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
         super.defineSynchedData(builder);
         builder.define(MAAT, 7);
         builder.define(MODUS, GEWOON);
+        builder.define(NIVEAU, RitmeNiveau.MAKKELIJK.ordinal());
     }
 
     /** How fast the slams play for a beat of this many game ticks: the model's 7-tick slam fills exactly one beat. */
@@ -180,7 +184,8 @@ public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
 
     @Override
     public GsMonsterStats gsStats() {
-        return new GsMonsterStats("entity.guhs.gs_ritme_mika", niveau.level, niveau.hp, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0);
+        RitmeNiveau n = level().isClientSide() ? RitmeNiveau.values()[Math.max(0, Math.min(RitmeNiveau.values().length - 1, entityData.get(NIVEAU)))] : niveau;
+        return new GsMonsterStats("entity.guhs.gs_ritme_mika", n.level, n.hp, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0);
     }
 
     @Override

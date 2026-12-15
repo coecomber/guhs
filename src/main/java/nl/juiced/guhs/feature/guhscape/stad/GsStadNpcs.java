@@ -87,9 +87,15 @@ public final class GsStadNpcs {
             if (!level.isPositionEntityTicking(x.plek())) {
                 continue;
             }
-            List<GsStadGuh> daar = level.getEntitiesOfClass(GsStadGuh.class, new AABB(x.plek()).inflate(3), g -> x.id().equals(g.npcId) && !g.isRemoved());
+            // (golf 3 afronding: a wider look, as for the town guhs, and doubles removed: an extra guh that had wandered more than 3
+            // tiles from its spot got a twin, which showed as two name tags)
+            List<GsStadGuh> daar = level.getEntitiesOfClass(GsStadGuh.class, new AABB(x.plek()).inflate(12), g -> x.id().equals(g.npcId) && !g.isRemoved());
             if (daar.isEmpty()) {
                 spawn(level, x.id(), x.plek(), x.yaw());
+            } else {
+                for (int k = 1; k < daar.size(); k++) {
+                    daar.get(k).discard();
+                }
             }
         }
     }

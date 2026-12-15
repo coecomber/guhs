@@ -1,0 +1,111 @@
+# 1.14 Guhscape golf 3, afronding round 2: the ritme arena's practice kit. Own things first (a berg kit, some XP), then into the arena
+# (kit: level 70, steel, willow bow, staff, salmon, potions), a fight with sidesteps on the floor and a few melee hits, then out:
+# own levels, bag and equipment back. Last: the proefveld guhs after a while (one name tag each).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_oefenset.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> skip the Guhschool
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+press Overslaan
+gui close
+wait 60
+
+section own things: a berg kit in the bag, Mijnbouw XP, a bronze helmet worn
+/guhs guhscape berg kit
+/guhs guhscape xp mijnbouw 5000
+/guhs guhscape berg geef gs_erts_koper 3
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer draag 1
+wait 10
+/guhs guhscape berg kit
+wait 10
+mouse 850 340
+shot oef_01_eigen_tas gui
+/guhs guhscape gevecht tab 1
+wait 6
+shot oef_02_eigen_uitrusting gui
+/guhs guhscape gevecht tab 2
+wait 6
+shot oef_03_eigen_skills gui
+
+section into the arena (makkelijk): the kit
+/guhs guhscape ritme makkelijk
+wait 10
+waitrender 400
+wait 10
+/guhs guhscape gevecht tab 0
+wait 6
+mouse 850 340
+shot oef_04_kit_tas gui
+/guhs guhscape gevecht tab 1
+wait 6
+shot oef_05_kit_uitrusting gui
+/guhs guhscape gevecht tab 2
+wait 6
+shot oef_06_kit_skills gui
+/guhs guhscape gevecht tab 0
+
+section the fight: melee hits, sidesteps on the floor
+/guhs guhscape ritme aanval
+wait 100
+mouse 10 400
+shot oef_07_gevecht gui
+rclick 300 330 0
+wait 40
+shot oef_08_opzij_links gui
+rclick 660 330 0
+wait 40
+shot oef_09_opzij_rechts gui
+/guhs guhscape ritme aanval
+wait 80
+shot oef_10_weer_meppen gui
+
+section out: own things back
+/guhs guhscape ritme uit
+wait 60
+waitrender 300
+wait 10
+/guhs guhscape gevecht tab 0
+wait 6
+mouse 850 340
+shot oef_11_terug_tas gui
+/guhs guhscape gevecht tab 1
+wait 6
+shot oef_12_terug_uitrusting gui
+/guhs guhscape gevecht tab 2
+wait 6
+shot oef_13_terug_skills gui
+
+section the proefveld guhs after a while (no doubles)
+/guhs guhscape quest proefveld
+wait 60
+waitrender 300
+wait 400
+mouse 10 400
+shot oef_14_proefveld_namen gui
+quit

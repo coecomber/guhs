@@ -234,6 +234,7 @@ public final class RitmeArena {
         zorg(level, slot);
         Sessie s = new Sessie(p.getUUID(), slot, n, terug, terugHp);
         SESSIES.put(p.getUUID(), s);
+        RitmeOefenset.aan(p);   // (user decision: the practice kit; own things kept, back on the way out)
         ververs(level);
         GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.welkom", niveauNaam(n), tijd(LIMIET)));
         opnieuw(level, s, p);
@@ -264,6 +265,7 @@ public final class RitmeArena {
             if (terug) {
                 zetSpeler(p, s.terug);
             }
+            RitmeOefenset.terug(p);
             GsSpelerData.van(p).hp = Math.min(Math.max(1, s.terugHp), GsGevecht.maxHp(p));
         }
     }
@@ -280,12 +282,16 @@ public final class RitmeArena {
         }
         if (p != null) {
             RitmePayloads.stuur(p, RitmePayloads.Hud.uit());
+            RitmeOefenset.terug(p);
             GsSpelerData.van(p).hp = Math.min(Math.max(1, s.terugHp), GsGevecht.maxHp(p));
         }
     }
 
     /** Logged in standing in an arena (the server restarted during a fight): to Knabbelstede. */
     public static void naLogin(ServerPlayer p) {
+        if (SESSIES.get(p.getUUID()) == null && RitmeOefenset.terug(p)) {   // (crashed / stopped during a fight: own things back)
+            GsSpelerData.van(p).hp = Math.min(GsSpelerData.van(p).hp, GsGevecht.maxHp(p));
+        }
         if (GsKern.isInGuhscape(p) && SESSIES.get(p.getUUID()) == null && slotVan(GsTick.loper(p).tile) >= 0) {
             ServerLevel level = GsKern.level(p.level().getServer());
             if (level != null) {
@@ -314,6 +320,7 @@ public final class RitmeArena {
         s.opruimen = -1;
         s.animMc = -1;
         zetSpeler(p, start(s.slot));
+        RitmeOefenset.vul(p);   // (every attempt starts with the full practice kit)
         GsGevecht.heel(p);
         if (s.mika != null && (!s.mika.isAlive() || s.mika.isRemoved())) {
             s.mika.discard();
@@ -403,6 +410,10 @@ public final class RitmeArena {
             ServerPlayer p = server.getPlayerList().getPlayer(s.speler);
             if (p == null || !GsKern.isInGuhscape(p)) {
                 weg(s.speler, p, server);
+                continue;
+            }
+            if (slotVan(p.blockPosition()) != s.slot) {   // (teleported out, a spell, fainted elsewhere: the fight ends, own things back)
+                stop(p, s, false);
                 continue;
             }
             try {

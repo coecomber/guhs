@@ -48,6 +48,7 @@ public final class RitmeFeature {
 
     public static void register(IEventBus modBus) {
         ENTITY_TYPES.register(modBus);
+        RitmeOefenset.register(modBus);   // (the practice kit's saved own things)
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(RITME_MIKA.get(), RitmeMika.attributen().build()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> commando(e));
         nl.juiced.guhs.world.TikWacht.post("GsRitme", e -> RitmeArena.serverTick(e.getServer()));   // (after GsTick: registered later)

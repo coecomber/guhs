@@ -469,4 +469,52 @@ public class RitmeGameTests {
         }
         h.succeed();
     }
+
+    /**
+     * Golf 3 afronding, the practice kit: in = level 70 + the set, XP gained in the arena is thrown away, and the own things come back
+     * exactly; also after a "crash" (the saved backup read back into a fresh attachment, then the login hook).
+     */
+    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 100)
+    public static void oefensetHeenEnTerug(GameTestHelper h) {
+        ServerPlayer p = GuhMockPlayer.of(h);
+        nl.juiced.guhs.feature.guhscape.skill.GsSkills.zetXp(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.AANVALLEN, 5000);
+        long kracht = nl.juiced.guhs.feature.guhscape.skill.GsSkills.xp(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.KRACHT);
+        nl.juiced.guhs.feature.guhscape.inv.GsInventaris.leeg(p);
+        net.minecraft.world.item.Item dolk = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("guhs:gs_brons_dolk")).orElseThrow();
+        net.minecraft.world.item.Item helm = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("guhs:gs_brons_helm")).orElseThrow();
+        net.minecraft.world.item.Item pijl = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("guhs:gs_brons_pijl")).orElseThrow();
+        nl.juiced.guhs.feature.guhscape.inv.GsInventaris.zet(p, 3, new net.minecraft.world.item.ItemStack(dolk));
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData d = nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p);
+        d.zet(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.HOOFD, new net.minecraft.world.item.ItemStack(helm));
+        d.zet(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.MUNITIE, new net.minecraft.world.item.ItemStack(pijl, 140));
+        d.gebedPunten = 5;
+        // in
+        RitmeOefenset.aan(p);
+        h.assertTrue(RitmeOefenset.actief(p), "kit on");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.skill.GsSkills.level(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.AANVALLEN) == RitmeOefenset.LEVEL, "Aanvallen 70");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.skill.GsSkills.level(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.GEBED) == RitmeOefenset.LEVEL, "Gebed 70");
+        h.assertTrue(!d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.WAPEN).isEmpty(), "a weapon in the hand");
+        h.assertTrue(d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.MUNITIE).getCount() == 300, "300 steel arrows");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.inv.GsInventaris.vrijeVakken(p) == 2, "a full bag but 2 slots");
+        nl.juiced.guhs.feature.guhscape.skill.GsSkills.geefXp(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.KRACHT, 1000);
+        // "crash": the saved backup read back into a fresh attachment, then the login hook
+        net.minecraft.world.level.storage.TagValueOutput out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess());
+        RitmeOefenset.van(p).serialize(out);
+        RitmeOefenset.Bewaard kopie = new RitmeOefenset.Bewaard();
+        kopie.deserialize(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+                h.getLevel().registryAccess(), out.buildResult()));
+        p.setData(RitmeOefenset.BEWAARD, kopie);
+        RitmeArena.naLogin(p);
+        h.assertTrue(!RitmeOefenset.actief(p), "kit off after login");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.skill.GsSkills.xp(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.AANVALLEN) == 5000, "own Aanvallen XP back");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.skill.GsSkills.xp(p, nl.juiced.guhs.feature.guhscape.skill.GsSkill.KRACHT) == kracht, "no XP from the arena");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.inv.GsInventaris.vak(p, 3).is(dolk), "own dagger back in slot 3");
+        h.assertTrue(nl.juiced.guhs.feature.guhscape.inv.GsInventaris.vrijeVakken(p) == 27, "only the own things in the bag");
+        h.assertTrue(d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.HOOFD).is(helm), "own helmet back");
+        h.assertTrue(d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.MUNITIE).getCount() == 140, "own 140 arrows back");
+        h.assertTrue(d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.WAPEN).isEmpty(), "no practice weapon left");
+        h.assertTrue(d.gebedPunten == 5, "own prayer points back");
+        h.succeed();
+    }
 }
