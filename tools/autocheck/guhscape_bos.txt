@@ -1,0 +1,115 @@
+# 1.14 Guhscape golf 3, skills-bos: Vissen, Koken, Vuurmaken, Pijlmaken and Jagen in Knabbelstede (and the test area copy).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_bos.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+# (1920x1080 at GUI scale 2 = 960x540 gui pixels; the guh stands about in the middle)
+# The bag of "/guhs guhscape bos spullen": 0 net, 1 hengel, 2 vliegvishengel, 3 kreeftenkooi, 4 tondeldoos, 5 mes, 6 strik,
+# 7 kooival, 8 aas, 9 veren, 10-13 gewone blokken, 14-15 eikenblokken; catches go to 16 and on.
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+/guhs guhscape in
+wait 80
+waitrender 400
+wait 40
+/guhs guhscape bos spullen
+wait 10
+
+section Vissen: the Knabbel south-west of the town (netten)
+/guhs guhscape bos tp knabbel_west
+wait 40
+waitrender 300
+wait 40
+mouse 900 30
+rscroll 480 270 -2
+wait 20
+shot bos_01_visplek_west gui
+/guhs guhscape bos vis
+wait 160
+shot bos_02_netten gui
+/guhs guhscape bos info
+
+section Vissen: by the Hertogsbrug (vliegvissen) and the steiger (kooien)
+/guhs guhscape bos tp knabbel_brug
+wait 40
+waitrender 300
+wait 30
+/guhs guhscape bos vis
+wait 120
+shot bos_03_vliegvissen gui
+/guhs guhscape bos tp knabbel_steiger
+wait 40
+waitrender 300
+wait 30
+/guhs guhscape bos vis
+wait 120
+shot bos_04_kooien gui
+
+section Vuurmaken on the north bank, then Koken on that fire
+/guhs guhscape bos tp schapenwei_noord
+wait 40
+waitrender 300
+/guhs guhscape bos gebruik 4 10
+wait 80
+shot bos_05_vuur gui
+/guhs guhscape bos kook
+wait 100
+shot bos_06_koken_vuur gui
+
+section Koken on the outdoor fornuis of the Kookhuis
+/guhs guhscape bos tp fornuis_stad
+wait 40
+waitrender 300
+wait 20
+shot bos_07_fornuis gui
+/guhs guhscape bos kook
+wait 80
+shot bos_08_koken_fornuis gui
+
+section Pijlmaken: mes on a log asks what to carve
+mouse 480 300
+/guhs guhscape bos gebruik 5 11
+wait 10
+shot bos_09_pijl_keuze gui
+rclick 480 318 0
+wait 60
+shot bos_10_schachten gui
+
+section Jagen: a snare at the edge of the Schapenwei
+/guhs guhscape bos tp schapenwei_west
+wait 40
+waitrender 300
+/guhs guhscape bos zet
+wait 10
+mouse 900 30
+shot bos_11_strik gui
+/guhs guhscape bos val
+wait 4
+shot bos_12_strik_vol gui
+rclick 480 270 1
+wait 4
+shot bos_13_menu gui
+rclick 900 30 0
+/guhs guhscape bos val
+wait 20
+shot bos_14_gevangen gui
+
+section the test area copy: pond (3 spots), fornuis, meadow
+/guhs guhscape tp testgebied
+wait 40
+/guhs guhscape bos tp test_vijver
+wait 40
+waitrender 300
+wait 40
+rscroll 480 270 -4
+wait 20
+shot bos_15_test_vijver gui
+/guhs guhscape bos info
+wait 10
+shot bos_16_info gui
+
+section out
+/guhs guhscape uit
+wait 40
+quit

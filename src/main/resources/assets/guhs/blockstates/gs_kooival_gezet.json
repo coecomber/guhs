@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "vol=false": {
+      "model": "guhs:block/gs_kooival_gezet"
+    },
+    "vol=true": {
+      "model": "guhs:block/gs_kooival_gezet_vol"
+    }
+  }
+}

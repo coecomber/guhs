@@ -266,6 +266,7 @@ public final class GsInventaris {
                 }
             }
             case ONDERZOEK -> GsBericht.stuur(p, onderzoek(s));
+            case ZETTEN -> nl.juiced.guhs.feature.guhscape.skill.bos.GsJagen.zetVanuit(p, vak);   // (golf 3 skills-bos)
         }
     }
 

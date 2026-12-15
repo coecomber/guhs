@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
  */
 public enum GsItemActie {
     EET("eet"),
+    ZETTEN("zetten"),   // (golf 3 skills-bos: lay a trap)
     BEGRAAF("begraaf"),
     GEBRUIK("gebruik"),
     LAAT_VALLEN("laat_vallen"),
@@ -47,6 +48,9 @@ public enum GsItemActie {
         }
         if (eetbaar(st)) {
             l.add(EET);
+        }
+        if (nl.juiced.guhs.feature.guhscape.skill.bos.GsJagen.ValSoort.van(st.getItem()) != null) {
+            l.add(ZETTEN);   // (golf 3 skills-bos)
         }
         if (st.is(Items.BONE)) {
             l.add(BEGRAAF);

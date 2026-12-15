@@ -68,8 +68,7 @@ public final class GsKlikken {
             }
             case "onderzoek" -> onderzoek(p, level, e, k.pos());
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
-            default -> {
-            }
+            default -> nl.juiced.guhs.feature.guhscape.skill.bos.GsBosKlik.klik(p, level, k.actie(), e, k.pos());   // (golf 3 skills-bos: bos_*)
         }
     }
 
