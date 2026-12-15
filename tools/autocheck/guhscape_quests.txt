@@ -31,6 +31,7 @@ waitrender 300
 wait 40
 /guhs guhscape quest reset
 /guhs guhscape quest bouw
+/guhs guhscape rennen aan
 wait 20
 
 section the tracker before the first quest: Kok Puddingbeen
@@ -89,13 +90,16 @@ shot q3_08_dagboek gui
 
 section the farm: an egg (Gerda first), the cows, grain -> hopper -> lever -> flour
 /guhs guhscape quest naar kippenhof
+rscroll 480 270 6
 wait 30
 waitrender 200
 shot q3_09_nest_markering gui
 /guhs guhscape quest doe ei
-wait 40
+wait 60
 /guhs guhscape quest doe ei
-wait 40
+wait 60
+/guhs guhscape quest doe ei
+wait 60
 shot q3_10_ei gui
 /guhs guhscape quest naar koeien
 wait 30
@@ -108,21 +112,23 @@ wait 30
 waitrender 200
 shot q3_12_maalhoek gui
 /guhs guhscape quest doe pluk
-wait 160
+wait 260
 /guhs guhscape quest doe trechter
-wait 120
+wait 220
 /guhs guhscape quest doe hendel
-wait 40
+wait 60
 shot q3_13_hendel gui
 /guhs guhscape quest doe schep
-wait 40
+wait 60
 shot q3_14_meel gui
+/guhs guhscape quest status
 
 section hand in, the twist, the scroll
 /guhs guhscape quest naar kok
+rscroll 480 270 -6
 wait 30
 /guhs guhscape quest praat kok_puddingbeen
-wait 50
+wait 60
 /guhs guhscape quest antwoord -1
 /guhs guhscape quest antwoord -1
 /guhs guhscape quest antwoord -1

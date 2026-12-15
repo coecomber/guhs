@@ -198,11 +198,15 @@ public final class GsQuestClient {
         int x = (int) Math.round(s[0]), y = (int) Math.round(s[1]);
         // a soft glow behind it
         int puls = (int) (40 + 30 * (0.5 + 0.5 * Math.sin(t * 4)));
-        for (int r = 9; r >= 3; r -= 2) {
-            int alfa = puls * (10 - r) / 10;
-            g.fill(x - r, y - r - 4, x + r + 1, y + r - 3, (alfa << 24) | 0xFFE070);
+        for (int r = 13; r >= 3; r -= 2) {
+            int alfa = puls * (14 - r) / 14;
+            g.fill(x - r, y - r - 10, x + r + 1, y + r - 9, (alfa << 24) | 0xFFE070);
         }
-        g.blit(RenderPipelines.GUI_TEXTURED, PIJL, x - 8, y - 16, 0f, 0f, 16, 16, 16, 16);
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(1.5f, 1.5f);
+        g.blit(RenderPipelines.GUI_TEXTURED, PIJL, -8, -16, 0f, 0f, 16, 16, 16, 16);
+        g.pose().popMatrix();
     }
 
     // =====================================================================================================================

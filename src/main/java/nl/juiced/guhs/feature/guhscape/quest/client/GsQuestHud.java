@@ -141,6 +141,7 @@ public final class GsQuestHud {
         }
         minimap(g);
         if (GsQuestClient.gesprek != null) {
+            g.nextStratum();   // (over the chat panel's text, which is drawn in the stratum before)
             gesprek(g, GsQuestClient.gesprek, mx, my);
         }
         if (GsQuestClient.voltooid != null) {
@@ -341,10 +342,10 @@ public final class GsQuestHud {
             l.scale = 1f;
         }
         float s = GsUiBrug.schaal();
-        float blokMaat = maat * 1.35f;   // (a chathead: the guh is shown big, its head fills the box)
+        float blokMaat = maat * 0.5f;   // (a chathead: head and shoulders fill the box)
         Quaternionf kantel = new Quaternionf().rotateX((float) Math.toRadians(knik));
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI + (float) Math.toRadians(kantelZ)).mul(kantel);
-        Vector3f naar = new Vector3f(0, state.boundingBoxHeight * 0.62f, 0);
+        Vector3f naar = new Vector3f(0, state.boundingBoxHeight * 0.58f, 0);
         int x0 = Math.round((x + dx) * s), y0 = Math.round((y + dy) * s), x1 = Math.round((x + maat + dx) * s), y1 = Math.round((y + maat + dy) * s);
         g.entity(state, blokMaat * s, naar, rot, kantel, x0, y0, x1, y1);
         Font f = GsUiBrug.font();

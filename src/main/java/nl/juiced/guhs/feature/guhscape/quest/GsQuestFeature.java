@@ -132,7 +132,7 @@ public final class GsQuestFeature {
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     int[] s = switch (StringArgumentType.getString(c, "waar")) {
-                        case "kippenhof" -> new int[] {84, 7, 55};
+                        case "kippenhof" -> new int[] {84, 7, 51};
                         case "molen" -> new int[] {50, 7, 66};
                         case "koeien" -> new int[] {66, 7, 20};
                         case "schapen" -> new int[] {44, 8, 38};
