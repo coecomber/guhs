@@ -77,6 +77,7 @@ public final class GsTreffers {
                     geefXp(p, soort, echt);
                 }
                 GsGevechtData.van(p).gevechtTot = nu + 8;
+                GsGevechtData.van(p).laatsteVijand = doel.getId();   // (single combat: others leave this player alone)
                 v.gsGeraakt(p, echt);
                 if (naLanden != null) {
                     naLanden.accept(p, echt);
