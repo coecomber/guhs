@@ -138,6 +138,8 @@ public class GsBergGameTests {
             GsBergPayloads.Optie punt = optie(GsBergActies.scherm(p, Station.AAMBEELD, aambeeld), "smeed_brons_pijlpunt");
             h.assertTrue(punt.kan() == 0 && !punt.eisen().get(1).ok(), "no hammer: red");
             geef(p, "gs_hamer", 1);
+            h.assertTrue(!optie(GsBergActies.scherm(p, Station.AAMBEELD, aambeeld), "smeed_brons_pijlpunt").levelOk(), "tips need Smeden 6");
+            level(p, GsSkill.SMEDEN, 6);
             GsBergPayloads.Scherm s = GsBergActies.scherm(p, Station.AAMBEELD, aambeeld);
             h.assertTrue("brons".equals(s.eerste()), "the anvil opens on bronze: " + s.eerste());
             h.assertTrue(optie(s, "smeed_brons_pijlpunt").kan() == 2, "tips: 2 bars, so 2 times");
