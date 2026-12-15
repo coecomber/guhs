@@ -74,6 +74,8 @@ public final class GsKlikken {
             default -> {
                 if (k.actie().startsWith("dorp:")) {
                     nl.juiced.guhs.feature.guhscape.skill.dorp.DorpKlik.klik(p, k.actie(), e, k.pos());   // (golf 3, skills-dorp)
+                } else {
+                    nl.juiced.guhs.feature.guhscape.skill.bos.GsBosKlik.klik(p, level, k.actie(), e, k.pos());   // (golf 3 skills-bos: bos_*)
                 }
             }
         }

@@ -219,6 +219,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.instellingen.GsInstellingenFeature.register(modBus);   // 1.14 Guhscape golf 3: instellingen (tick for the hulpjes)
         nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.register(modBus);   // 1.14 Guhscape golf 3: het Guhschool-eiland (guhscape/rapporten/RAPPORT_g3_guhschool.md)
         nl.juiced.guhs.feature.guhscape.skill.dorp.DorpFeature.register(modBus);   // 1.14 Guhscape golf 3, skills-dorp: Landbouw, Kruidenkunde, Dieverij, Behendigheid
+        nl.juiced.guhs.feature.guhscape.skill.bos.GsBos.register(modBus);   // 1.14 Guhscape golf 3, skills-bos (Vissen, Koken, Vuurmaken, Pijlmaken, Jagen)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -359,6 +360,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.instellingen.GsInstellingenFeature.payloads(registrar);   // 1.14 Guhscape golf 3: instellingen
         nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.payloads(registrar);   // 1.14 Guhscape golf 3: Guhschool
         nl.juiced.guhs.feature.guhscape.skill.dorp.DorpFeature.payloads(registrar);   // 1.14 Guhscape golf 3, skills-dorp
+        nl.juiced.guhs.feature.guhscape.skill.bos.GsBos.payloads(registrar);   // 1.14 Guhscape golf 3, skills-bos
     }
 
     public static void creative(Consumer<ItemStack> output) {
