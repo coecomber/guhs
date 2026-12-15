@@ -79,8 +79,6 @@ public final class RitmeArena {
     public static final int LIMIET = 300;
     /** Count-down ticks and the ticks between the end and being sent back. */
     public static final int AFTEL = 3, NA = 5;
-    /** The tag on our own entities in Guhscape (the kern lets mobs with this tag in; see the report: no hook in GsKern needed). */
-    public static final String TAG = nl.juiced.guhs.feature.guhscape.stad.GsStad.TAG;
     public static final String BORD_TAG = "gs_ritme_bord";
 
     public enum Fase {
@@ -317,7 +315,7 @@ public final class RitmeArena {
             return;
         }
         BlockPos a = anker(s.slot);
-        if (!level.isPositionEntityTicking(a)) {
+        if (proefOorsprong == null && !level.isPositionEntityTicking(a)) {   // (a game test's arena is loaded right next to the test)
             return;
         }
         s.mika = maakMika(level, s);
@@ -335,7 +333,6 @@ public final class RitmeArena {
         BlockPos a = anker(s.slot);
         int midZ = (RitmeKegel.LIJF_Z0 + RitmeKegel.LIJF_Z1) / 2;
         m.zet(new Vec3(a.getX() + 0.5, a.getY(), a.getZ() + midZ + 0.5), s.niveau, s.speler);
-        m.addTag(TAG);
         if (!level.addFreshEntity(m)) {
             LOG.warn("Guhscape ritme: the ritme-Mika of slot {} was not let into the level", s.slot);
             return null;

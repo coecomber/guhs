@@ -17,8 +17,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
@@ -33,8 +33,11 @@ import nl.juiced.guhs.feature.guhscape.ritme.RitmeKegel.Kant;
  * walls (barriers) so nobody stands under it. It has its own Levenspunten ({@link #hp}; the vanilla health is only a big buffer for
  * the red hurt flash) and is a {@link GsVechter}: players hit it with "Aanvallen". Only the player whose fight it is may attack it,
  * and only while the fight runs. Never saved (an arena fight does not survive a restart).
+ * <p>
+ * A {@link LivingEntity}, not a Mob: it needs no AI, and the kern turns every unknown Mob away in Guhscape, also on the client
+ * (where entity tags are not known), so a Mob would never be drawn.
  */
-public class RitmeMika extends PathfinderMob implements GeoEntity, GsVechter {
+public class RitmeMika extends LivingEntity implements GeoEntity, GsVechter {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.gs_ritme_mika.idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -49,15 +52,14 @@ public class RitmeMika extends PathfinderMob implements GeoEntity, GsVechter {
     @Nullable
     private Vec3 plek;
 
-    public RitmeMika(EntityType<? extends PathfinderMob> type, Level level) {
+    public RitmeMika(EntityType<? extends LivingEntity> type, Level level) {
         super(type, level);
         setNoGravity(true);
         noPhysics = true;
     }
 
     public static AttributeSupplier.Builder attributen() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 1000.0).add(Attributes.MOVEMENT_SPEED, 0.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+        return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 1000.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
     /** Sit here (feet), facing +z (south), for this level. */
@@ -81,8 +83,8 @@ public class RitmeMika extends PathfinderMob implements GeoEntity, GsVechter {
     }
 
     @Override
-    protected void registerGoals() {
-        // (no goals: it acts on the beat, RitmeArena)
+    public HumanoidArm getMainArm() {
+        return HumanoidArm.RIGHT;
     }
 
     @Override
@@ -169,11 +171,6 @@ public class RitmeMika extends PathfinderMob implements GeoEntity, GsVechter {
 
     @Override
     public boolean isPushedByFluid() {
-        return false;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distSqr) {
         return false;
     }
 
