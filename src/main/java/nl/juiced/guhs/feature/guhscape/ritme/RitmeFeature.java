@@ -33,14 +33,14 @@ import nl.juiced.guhs.feature.guhscape.kern.GsTick;
  * ("ritme_aanval" / "ritme_onderzoek" -> {@link #klik}).
  * <p>
  * Commands ({@code /guhs guhscape ritme ...}, creative players or operators only): {@code makkelijk | medium | moeilijk} (into the
- * arena), {@code uit}; test helpers: {@code pauze} (stop / go on with the beat), {@code toon <links|midden|rechts>} (show that cone red),
+ * arena), {@code uit}; test helpers: {@code pauze} (stop / go on with the beat), {@code toon <links|midden|rechts|beide>} (show that cone red + play its slam),
  * {@code aanval} (attack the Mika, as the menu line).
  */
 public final class RitmeFeature {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, Guhs.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<RitmeMika>> RITME_MIKA = ENTITY_TYPES.register("gs_ritme_mika",
-            () -> EntityType.Builder.of(RitmeMika::new, MobCategory.MISC).sized(2.7f, 2.4f).eyeHeight(1.65f).clientTrackingRange(10)
+            () -> EntityType.Builder.of(RitmeMika::new, MobCategory.MISC).sized(4.9f, 5.3f).eyeHeight(4.2f).clientTrackingRange(10)
                     .updateInterval(2).noSave().build(ResourceKey.create(Registries.ENTITY_TYPE, Guhs.id("gs_ritme_mika"))));
 
     private RitmeFeature() {
@@ -72,8 +72,15 @@ public final class RitmeFeature {
         RitmePayloads.register(registrar);
     }
 
-    /** The kern's click actions for the Mika ("ritme_aanval", "ritme_onderzoek"): one line in GsKlikken.klik. */
-    public static void klik(ServerPlayer p, String actie, Entity e) {
+    /** The kern's click actions for the Mika ("ritme_aanval", "ritme_onderzoek") and the siphons ("ritme_sifon"): one line in GsKlikken.klik. */
+    public static void klik(ServerPlayer p, String actie, @javax.annotation.Nullable Entity e, net.minecraft.core.BlockPos pos) {
+        if ("ritme_sifon".equals(actie)) {
+            RitmeArena.Sessie s = RitmeArena.sessie(p);
+            if (s != null && s.sifons.contains(pos)) {
+                GsTick.vervang(p, new RitmeSifonActie(pos.immutable()));
+            }
+            return;
+        }
         if (!(e instanceof RitmeMika m) || !m.levend()) {
             return;
         }
@@ -85,7 +92,7 @@ public final class RitmeFeature {
             GsBericht.stuur(p, "gui.guhs.guhscape.ritme.niet_jouw");
             return;
         }
-        GsTick.vervang(p, new RitmeVecht(m));
+        nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, m);   // (golf 3 afronding: gevecht's real attack, bow and magic too)
     }
 
     // =====================================================================================================================
@@ -95,6 +102,18 @@ public final class RitmeFeature {
     /** Creative players and operators. */
     private static boolean mag(CommandSourceStack s) {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(s) || (s.getEntity() instanceof ServerPlayer p && p.isCreative());
+    }
+
+    private static int zetHp(ServerPlayer p, double deel) {
+        RitmeArena.Sessie s = RitmeArena.sessie(p);
+        if (s == null || s.mika == null) {
+            return 0;
+        }
+        s.mika.hp = Math.max(1, (int) Math.floor(s.niveau.hp * deel));
+        if (deel <= RitmeFasen.WOEDE_DEEL) {
+            s.drempel = RitmeFasen.DREMPELS.length;   // (straight to the enrage: the siphon phases count as done)
+        }
+        return 1;
     }
 
     private static void commando(RegisterCommandsEvent event) {
@@ -121,6 +140,9 @@ public final class RitmeFeature {
                 }
                 RitmeArena.herstel(sl, s, p);
                 RitmeArena.toon(sl, s, p, k, Blocks.RED_CONCRETE.defaultBlockState());
+                if (s.mika != null) {
+                    s.mika.slag(k);   // (and the model's slam for it, to check which paw goes with which cone)
+                }
                 return 1;
             })));
         }
@@ -134,8 +156,23 @@ public final class RitmeFeature {
             RitmeMika m = s.mika;
             String mika = m == null ? "geen" : "id " + m.getId() + " hp " + m.hp + " levend " + m.levend() + " in wereld " + (m.level().getEntity(m.getId()) == m)
                     + " op " + m.blockPosition().toShortString();
-            c.getSource().sendSuccess(() -> Component.literal("Ritme: slot " + s.slot + ", " + s.niveau.id() + ", fase " + s.fase + ", tick " + GsTick.nu()
+            c.getSource().sendSuccess(() -> Component.literal("Ritme: slot " + s.slot + ", " + s.niveau.id() + ", fase " + s.fase + (s.woest ? " (woest)" : "")
+                    + ", sifons " + s.sifonsOm.size() + "/" + s.sifons.size() + ", ingestort " + s.ingestort.size() + ", tick " + GsTick.nu()
                     + ", volgende " + s.volgende + " " + s.kant + ", poging " + s.pogingen + ", geraakt " + s.geraakt + ", mika " + mika), false);
+            return 1;
+        }));
+        // test helpers for the phases: his Levenspunten to a threshold (the next tick starts it), all siphons turned
+        r.then(Commands.literal("fase").then(Commands.literal("sifon").executes(c -> zetHp(c.getSource().getPlayerOrException(), 0.8)))
+                .then(Commands.literal("woede").executes(c -> zetHp(c.getSource().getPlayerOrException(), RitmeFasen.WOEDE_DEEL))));
+        r.then(Commands.literal("draai").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            RitmeArena.Sessie s = RitmeArena.sessie(p);
+            if (s == null || !(p.level() instanceof ServerLevel sl)) {
+                return 0;
+            }
+            for (net.minecraft.core.BlockPos t : new java.util.ArrayList<>(s.sifons)) {
+                RitmeFasen.draaiOm(sl, s, p, t);
+            }
             return 1;
         }));
         r.then(Commands.literal("aanval").executes(c -> {
@@ -144,7 +181,7 @@ public final class RitmeFeature {
             if (s == null || s.mika == null) {
                 return 0;
             }
-            klik(p, "ritme_aanval", s.mika);
+            klik(p, "ritme_aanval", s.mika, s.mika.blockPosition());
             return 1;
         }));
         event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(r)));

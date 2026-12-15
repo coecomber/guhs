@@ -1,0 +1,172 @@
+# 1.14 Guhscape golf 3, slice gevecht: the combat tabs, the orbs and a few fights in the test area.
+# Logs in through the retro guh-pc ("Maak je guh!" -> Klaar!), then /guhs guhscape gevecht arena (the test monsters east/south of
+# the bank), melee test set -> equip -> tabs Uitrusting (+ bonuses), Gevecht, Gebeden; fights a wolf with the special attack and the
+# Distelkobold with Scherm tegen Toverij; then the bow and magic sets (Spreuken tab, autocast on a staff).
+# AutoCheck "click" needs a screen, so tabs and tab clicks go through dev commands: "gevecht tab <n> [1 = bonuses, 2 = quick choice]"
+# (client) and "gevecht invoer <soort> <a>" (exactly what a click in the tab sends).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_gevecht.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+# (1920x1080 at GUI scale 2 = 960x540 logical: side panel 818,293, content 825,323; minimap 854,2: prayer orb 838,50, special orb 846,106)
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Klaar!
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+click 713 463
+gui close
+wait 80
+waitrender 300
+wait 40
+mouse 10 10
+
+section arena + melee set, equip (dagger, helm, body, legs, shield)
+/guhs guhscape gevecht arena
+wait 30
+waitrender 200
+/guhs guhscape gevecht alles 40
+/guhs guhscape gevecht stats gebed 70
+/guhs guhscape gevecht stats verdediging 70
+/guhs guhscape gevecht boeken
+/guhs guhscape gevecht monsters
+/guhs guhscape gevecht testset melee
+wait 20
+/guhs guhscape gevecht invoer hanteer 0
+/guhs guhscape gevecht invoer draag 6
+/guhs guhscape gevecht invoer draag 7
+/guhs guhscape gevecht invoer draag 8
+/guhs guhscape gevecht invoer draag 9
+wait 20
+mouse 850 340
+wait 4
+shot gevecht_01_inventaris gui
+
+section tab Uitrusting + bonuses
+/guhs guhscape gevecht tab 1
+wait 6
+mouse 888 393
+wait 4
+shot gevecht_02_uitrusting gui
+/guhs guhscape gevecht tab 1 1
+wait 6
+mouse 10 10
+shot gevecht_03_bonussen gui
+
+section tab Gevecht (hover the second style)
+/guhs guhscape gevecht tab 8
+wait 6
+mouse 916 370
+wait 4
+shot gevecht_04_gevecht_tab gui
+
+section tab Gebeden: Scherm tegen Klappen + IJzeren Vacht on, hover Vadsheiligheid
+/guhs guhscape gevecht tab 4
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape gevecht invoer gebed 13
+wait 10
+mouse 936 454
+wait 4
+shot gevecht_05_gebeden gui
+mouse 838 50
+wait 3
+shot gevecht_06_gebedsorb gui
+/guhs guhscape gevecht tab 4 2
+wait 6
+mouse 10 10
+shot gevecht_06b_snelkiezen gui
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape gevecht invoer gebed 13
+
+section fight a wolf with the special attack (Dubbele Prik)
+/guhs guhscape gevecht tab 8
+/guhs guhscape rennen aan
+/guhs guhscape gevecht val wolf
+wait 200
+/guhs guhscape gevecht invoer spec 0
+wait 6
+mouse 846 106
+shot gevecht_07_wolf gui
+wait 30
+mouse 10 10
+shot gevecht_08_wolf2 gui
+wait 200
+shot gevecht_09_wolf3 gui
+/guhs guhscape gevecht heel
+
+section the Distelkobold: Scherm tegen Toverij (index 16)
+/guhs guhscape gevecht arena
+wait 20
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape gevecht val distelkobold
+wait 80
+mouse 10 10
+shot gevecht_10_kobold gui
+wait 150
+shot gevecht_11_kobold2 gui
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape gevecht heel
+
+section bow set: Pijlenpikker, eiken kortboog, ijzeren pijlen, rats
+/guhs guhscape gevecht arena
+wait 10
+/guhs guhscape gevecht testset boog
+wait 10
+/guhs guhscape gevecht invoer hanteer 1
+/guhs guhscape gevecht invoer draag 4
+/guhs guhscape gevecht invoer draag 7
+/guhs guhscape gevecht invoer draag 9
+wait 10
+/guhs guhscape gevecht tab 1
+wait 6
+mouse 888 393
+shot gevecht_12_boog_uitrusting gui
+/guhs guhscape gevecht tab 8
+/guhs guhscape gevecht val rat
+wait 40
+mouse 10 10
+shot gevecht_13_boog_rat gui
+wait 120
+shot gevecht_14_boog_rat2 gui
+
+section magic set: Spreuken tab, autocast
+/guhs guhscape gevecht heel
+/guhs guhscape gevecht arena
+wait 10
+/guhs guhscape gevecht stats magie 60
+/guhs guhscape gevecht testset magie
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+wait 6
+/guhs guhscape gevecht tab 5
+wait 6
+mouse 912 354
+wait 4
+shot gevecht_15_spreuken gui
+/guhs guhscape gevecht invoer autocast 3
+wait 4
+/guhs guhscape gevecht tab 8
+wait 6
+mouse 10 10
+shot gevecht_16_autocast_tab gui
+/guhs guhscape gevecht val reuzenspin
+wait 60
+shot gevecht_17_magie gui
+wait 100
+shot gevecht_18_magie2 gui
+/guhs guhscape gevecht val rat kluwen
+wait 40
+shot gevecht_19_kluwen gui

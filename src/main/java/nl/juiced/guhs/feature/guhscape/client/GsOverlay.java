@@ -222,16 +222,9 @@ public final class GsOverlay {
         }
         double mx = mc.mouseHandler.getScaledXPos(mc.getWindow()), my = mc.mouseHandler.getScaledYPos(mc.getWindow());
         Font font = mc.font;
-        // the hover text, top left
+        // the hover text, top left, and the tooltip box at the mouse (golf 3 wereldbeeld)
         if (!GsContextMenu.isOpen()) {
-            List<GsMenuRegel> r = GsInvoer.hover();
-            if (!r.isEmpty()) {
-                net.minecraft.network.chat.MutableComponent t = r.get(0).tekst().copy();
-                if (r.size() > 1) {
-                    t.append(net.minecraft.network.chat.Component.translatable("gui.guhs.guhscape.meer_opties", r.size() - 1).withColor(0xFFFFFFFF));
-                }
-                g.text(font, t, 4, 4, 0xFFFFFFFF, true);
-            }
+            nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsTooltip.teken(g, font, GsInvoer.hover(), mx, my);
         }
         // the click cross: 4 frames, getting smaller
         long leeftijd = System.currentTimeMillis() - kruisTijd;

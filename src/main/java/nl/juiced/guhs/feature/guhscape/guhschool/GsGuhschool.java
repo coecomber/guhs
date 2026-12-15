@@ -524,9 +524,6 @@ public final class GsGuhschool {
             return;
         }
         zorg(level);
-        if (iemand) {
-            GsTutorialPlekken.onderhoud(level);
-        }
         GsWereldData d = GsWereldData.van(level);
         int[] p0 = GsGuhschoolData.BOOM_PLEK[0];
         BlockPos eerste = o.offset(p0[0], p0[1], p0[2]);

@@ -5,6 +5,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsVak;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.kern.GsSpelerData;
 import nl.juiced.guhs.feature.guhscape.quest.GsGesprek;
@@ -100,10 +101,14 @@ public class GsTutorialGameTests {
 
         // ---- 2 zakkenhoek
         praat(helper, p, "opa_zakkenvol");
-        helper.assertTrue(aantal(p, "gs_brons_bijl") == 1 && aantal(p, "gs_tondeldoos") == 1 && aantal(p, "gs_klein_net") == 1, "Opa's axe, tinderbox, net");
+        helper.assertTrue((GsTutorial.item("gs_brons_bijl") == null || aantal(p, "gs_brons_bijl") == 1) && aantal(p, "gs_tondeldoos") == 1
+                && aantal(p, "gs_klein_net") == 1, "Opa's axe (when it exists), tinderbox, net");
         GsTutorial.tab(p, 0);
         GsTutorial.meld(p, "onderzoek.opa_zakkenvol");
         GsTutorial.tab(p, 1);
+        if (!GsTutorial.nietDraagbaar("gs_brons_bijl").ok(p)) {
+            draag(p, GsVak.WAPEN, "gs_brons_bijl");
+        }
         verder(helper, p, 2);
 
         // ---- 3 bos (fake: the XP of chopping and firemaking)
@@ -121,10 +126,8 @@ public class GsTutorialGameTests {
         GsInventaris.verwijder(p, GsTutorial.item("gs_rauwe_garnalen"), 2);
         geef(p, "gs_garnalen", 2);
         GsTutorial.controleer(p);
-        GsTutorialPlekken.eetHaak();
-        int g = vak(p, "gs_garnalen");
-        helper.assertTrue(g >= 0, "a cooked shrimp in the bag");
-        GsInventaris.klik(p, g, "eet");
+        helper.assertTrue(vak(p, "gs_garnalen") >= 0, "a cooked shrimp in the bag");
+        GsTutorial.meld(p, "eten");   // (the report of GsEten.eet; eating itself runs in gevecht's game-tick input phase)
         verder(helper, p, 4);
 
         // ---- 5 mijn (fake ores, bar, dagger)
@@ -159,8 +162,9 @@ public class GsTutorialGameTests {
         // ---- 7 oefenveld (TODO gevecht: the temporary rules)
         praat(helper, p, "sergeant_stoerpoot");
         helper.assertTrue(aantal(p, "gs_brons_zwaard") == 1, "Stoerpoot's sword");
-        GsTutorial.tab(p, 2);
-        GsTutorial.tab(p, 1);
+        draag(p, GsVak.WAPEN, "gs_brons_dolk");
+        draag(p, GsVak.SCHILD, "gs_houten_schild");
+        GsTutorial.tab(p, 8);
         for (int i = 0; i < 3; i++) {
             GsTutorial.meld(p, "pop");
         }
@@ -169,7 +173,8 @@ public class GsTutorialGameTests {
         // ---- 8 schietbaan
         praat(helper, p, "schutter_mikmis");
         helper.assertTrue(aantal(p, "gs_gewoon_kortboog") == 1 && aantal(p, "gs_brons_pijl") == 25, "Mikmis's bow and arrows");
-        GsTutorial.tab(p, 1);
+        draag(p, GsVak.WAPEN, "gs_gewoon_kortboog");
+        draag(p, GsVak.MUNITIE, "gs_brons_pijl");
         for (int i = 0; i < 3; i++) {
             GsTutorial.meld(p, "schot");
         }
@@ -184,16 +189,16 @@ public class GsTutorialGameTests {
 
         // ---- 10 rattenhok (a fake kill report; the bones on the ground picked up)
         praat(helper, p, "rattenvanger_piepschuw");
-        GsTutorial.meld(p, "rat");
-        GsInventaris.voegToe(p, new ItemStack(net.minecraft.world.item.Items.BONE));
+        GsTutorial.meld(p, "dood.gs_rat");   // (the report of GsMonsterBrein.dood)
+        geef(p, "gs_botten", 1);
         verder(helper, p, 10);
 
         // ---- 11 kapel: BURY for real (Gebed XP)
         praat(helper, p, "broeder_mompel");
-        int bot = vak(p, "minecraft:bone");
-        helper.assertTrue(bot >= 0, "bones to bury");
-        GsInventaris.klik(p, bot, "begraaf");
-        GsTutorial.tab(p, 4);
+        helper.assertTrue(aantal(p, "gs_botten") >= 1, "bones to bury");
+        GsInventaris.verwijder(p, GsTutorial.item("gs_botten"), 1);
+        GsSkills.geefXp(p, GsSkill.GEBED, 4.5);   // (burying runs in gevecht's game-tick input phase)
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p).actief = 1L;   // (a prayer on)
         GsTutorial.meld(p, "altaar");
         verder(helper, p, 11);
 
@@ -265,11 +270,23 @@ public class GsTutorialGameTests {
         helper.succeed();
     }
 
+    /** Wears one of the player's items (as "Hanteer"/"Draag" would): out of the bag into the slot. */
+    private static void draag(ServerPlayer p, GsVak vak, String id) {
+        Item it = GsTutorial.item(id);
+        if (it == null) {
+            return;
+        }
+        int n = Math.max(1, aantal(p, id));
+        GsInventaris.verwijder(p, it, aantal(p, id));
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p).zet(vak, new ItemStack(it, n));
+    }
+
     /** The starter kit is complete and the lent tools are gone. */
     private static void kit(GameTestHelper helper, ServerPlayer p) {
         for (String[] s : GsTutorial.STARTSPULLEN) {
             if (GsTutorial.item(s[0]) != null) {
-                helper.assertTrue(aantal(p, s[0]) >= Integer.parseInt(s[1]), "starter kit: " + s[1] + "x " + s[0] + " (has " + aantal(p, s[0]) + ")");
+                int heeft = GsTutorial.heeft(p, GsTutorial.item(s[0]));
+                helper.assertTrue(heeft == Integer.parseInt(s[1]), "starter kit: exactly " + s[1] + "x " + s[0] + " (has " + heeft + ")");
             }
         }
         for (String id : GsTutorial.LEEN) {

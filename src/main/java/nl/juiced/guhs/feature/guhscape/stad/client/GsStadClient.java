@@ -65,12 +65,13 @@ public final class GsStadClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level,   // (wereldbeeld: through hidden roofs)
+                new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         GsStadGuh best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (GsStadGuh g : level.getEntitiesOfClass(GsStadGuh.class, zoek, g -> !g.isRemoved())) {
+        for (GsStadGuh g : level.getEntitiesOfClass(GsStadGuh.class, zoek, g -> !g.isRemoved() && !nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.entityVerborgen(g))) {
             AABB doos = g.getBoundingBox().inflate(0.2);
             Optional<Vec3> raak = doos.clip(van, naar);
             if (raak.isPresent()) {

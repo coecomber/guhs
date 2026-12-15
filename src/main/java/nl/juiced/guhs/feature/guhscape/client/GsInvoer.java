@@ -238,6 +238,7 @@ public final class GsInvoer {
         nl.juiced.guhs.feature.guhscape.quest.client.GsQuestClient.regels(uit, gx, gy);   // (golf 3 quests: the farm)
         nl.juiced.guhs.feature.guhscape.skill.berg.client.GsBergClient.regels(uit, gx, gy);   // (golf 3 berg: rocks, stations, altars)
         nl.juiced.guhs.feature.guhscape.ritme.client.RitmeClient.regels(uit, gx, gy);   // (golf 3 ritme: "Aanvallen" the ritme-Mika)
+        nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.regels(uit, r.doelen());   // (gevecht: a chosen spell -> "Werpen")
         return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 
@@ -256,10 +257,7 @@ public final class GsInvoer {
     private static Component naam(GsPicker.Doel d) {
         Minecraft mc = Minecraft.getInstance();
         return switch (d.soort()) {
-            case KIP -> {
-                MutableComponent c = Component.translatable("entity.guhs.gs_kip").withColor(GEEL);
-                yield c.append(Component.translatable("gui.guhs.guhscape.level", GsKip.LEVEL).withColor(GROEN));
-            }
+            case KIP -> nl.juiced.guhs.feature.guhscape.gevecht.client.GsGevechtClient.naam(d.entity());   // (gevecht: name + level in colour)
             case ITEM -> {
                 ItemEntity it = (ItemEntity) d.entity();
                 MutableComponent c = it.getItem().getHoverName().copy().withColor(ORANJE);

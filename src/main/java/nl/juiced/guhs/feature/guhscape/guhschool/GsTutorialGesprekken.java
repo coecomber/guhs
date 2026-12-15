@@ -196,8 +196,8 @@ public final class GsTutorialGesprekken {
                 b.npc(Gezicht.SLAPERIG, T("kapel.1", "Ah. Jij. Mompel mompel. Welkom in mijn kapelletje. Het heeft geen voordeur. Dat is gastvrij. En tochtig."));
                 b.npc(T("kapel.2", "Begraaf je botjes. Rechtsklik, Begraven. Elk botje maakt je een beetje vromer. Of in elk geval een beetje vuiler aan je pootjes."));
                 b.doe(x -> {
-                    // (no bones left from the rat pen: Mompel has a spare one, so nobody gets stuck. TODO gevecht: gs_rattenbotten.)
-                    if (!GsTutorial.items(1, "minecraft:bone", "gs_botten", "gs_rattenbotten").ok(x.speler())) {
+                    // (no bones left from the rat pen: Mompel has a spare one, so nobody gets stuck)
+                    if (!GsTutorial.items(1, "gs_botten", "gs_rattenbotten", "minecraft:bone").ok(x.speler()) && !GsTutorial.geef(x.speler(), "gs_botten", 1)) {
                         GsTutorial.geef(x.speler(), "minecraft:bone", 1);
                     }
                 });
@@ -381,6 +381,7 @@ public final class GsTutorialGesprekken {
     @Nullable
     static Component hint(String stap) {
         return switch (stap) {
+            case "inventaris.uitrusting" -> T("inventaris.h1", "Rechtsklik op je bijltje: Hanteer. Dan heb je hem in je poot en je zakken vrij.");
             case "besturing.camera", "besturing.zoom" -> T("besturing.h1", "Houd het muiswieltje ingedrukt en sleep, of gebruik de pijltjes. Met het wieltje zelf zoom je in en uit.");
             case "besturing.rechtsklik" -> T("besturing.h2", "Rechtsklik op mij. Ja, op mij. Ik bijt niet. Ik wijs alleen.");
             case "besturing.rennen" -> T("besturing.h3", "Het bolletje met het laarsje naast de kaart. Klik erop, of druk op R.");
@@ -396,16 +397,17 @@ public final class GsTutorialGesprekken {
             case "werkplaats.potje" -> T("werkplaats.h1", "De draaischijf, met de zachte klei in je tas. Draaien. Niet te hard.");
             case "werkplaats.schachten" -> T("werkplaats.h2", "Mes, Gebruik, op het blok hout. Kies pijlschachten.");
             case "werkplaats.veren" -> T("werkplaats.h3", "Veertjes, Gebruik, op de schachten. Precies werk. Mijn soort werk.");
-            case "oefenveld.aantrekken", "oefenveld.stijl" -> T("oefenveld.h1", "Tabblad Uitrusting! En dan een pop slaan! Precies, hard of veilig!");
+            case "oefenveld.aantrekken" -> T("oefenveld.h1", "Rechtsklik op je dolk: Hanteer! Op je schildje: Draag! In de rij!");
+            case "oefenveld.stijl" -> T("oefenveld.h1b", "Het tabblad met de gekruiste zwaardjes! Precies, hard of veilig!");
             case "oefenveld.pop" -> T("oefenveld.h2", "Klik op een strooien pop, Slaan. Drie keer. Hij kan het hebben.");
-            case "schietbaan.boog" -> T("schietbaan.h1", "Boog en pijlen in je tas, en kijk in het tabblad Uitrusting. Hup.");
+            case "schietbaan.boog" -> T("schietbaan.h1", "Rechtsklik op je boog, Hanteer. Op je pijlen, Draag. Dan zitten ze in je koker.");
             case "schietbaan.schieten" -> T("schietbaan.h2", "Klik op een schijf, Schieten-op. Je stapt vanzelf naar de schuttersplek.");
             case "toverkring.boek" -> T("toverkring.h1", "Het tabblad met het boekje met sterretjes. Of lees het boek op de lessenaar.");
             case "toverkring.spreuk" -> T("toverkring.h2", "Klik op Gerrit, Betoveren. Een zuchtrune en een pruttelrune per keer.");
             case "rattenhok.rat" -> T("rattenhok.h1", "Klik op een rat, Aanvallen. Ik kijk wel. Van hieruit.");
             case "rattenhok.loot" -> T("rattenhok.h2", "Daar liggen botjes. Klik erop, Pakken. Ik raak ze niet aan.");
             case "kapel.begraven" -> T("kapel.h1", "Rechtsklik op je botjes. Begraven. Mompel.");
-            case "kapel.gebed" -> T("kapel.h2", "Het tabblad met de gevouwen pootjes. Daar wonen de gebeden.");
+            case "kapel.gebed" -> T("kapel.h2", "Het tabblad met de gevouwen pootjes. Klik op een gebed, dan staat hij aan. Mompel.");
             case "kapel.altaar" -> T("kapel.h3", "Klik op het altaar, Bidden. Ogen dicht mag.");
             case "runen.steen" -> T("runen.h1", "Hoopje. Houweel. Hakken. Vijf.");
             case "runen.maken" -> T("runen.h2", "Altaar. Klik. Runen.");

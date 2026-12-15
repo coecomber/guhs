@@ -27,8 +27,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *   in the middle of the tile: an open gate or an open door at the side of a tile is fine, a fence post or a closed gate is not;
  *   carpets and pressure plates are ignored;</li>
  *   <li>a straight step also needs the EDGE between the two tiles free (a closed door is a thin panel on an edge); height may
- *   differ by at most one block (slab = 0.5, stair = 1.0), but a stair is only climbed over its low front: its tall back and
- *   sides are a wall (the "halve stapjes": never a full-block jump onto or off a stair);</li>
+ *   differ by at most half a block, or one block over the low front of a stair: its tall back and sides are a wall, and so is
+ *   every plain one-block step (the "halve stapjes", ontwerp ronde 11: routes go up and down by slabs and stairs only);</li>
  *   <li>a diagonal step needs both straight neighbours free and reachable both ways round (no cutting corners), and all four
  *   tiles within half a block of each other;</li>
  *   <li>{@link #zoek} is a breadth-first search (every step costs 1, also a diagonal one) in a fixed neighbour order, so the same
@@ -223,11 +223,15 @@ public final class GsPad {
             return vrij(t, x0, x1, z0, z1, 0.1) && vrij(t.above(), x0, x1, z0, z1, 0);
         }
 
-        /** A full block up onto {@code hoog} going (dx, dz): only over the low front of a (bottom) stair. */
+        /**
+         * A full block up onto {@code hoog} going (dx, dz) (or down from it the other way): only over the low front of a (bottom)
+         * stair. "Halve stapjes" (ontwerp ronde 11): a plain one-block step (block, upside-down stair, the tall back or side of a
+         * stair) is a wall; routes go up and down by slabs and stairs only.
+         */
         private boolean trapOk(BlockPos hoog, int dx, int dz) {
             BlockState s = level.getBlockState(hoog.below());
             if (!(s.getBlock() instanceof StairBlock) || s.getValue(StairBlock.HALF) != Half.BOTTOM) {
-                return true;   // (a plain one-block step: allowed by MECHANIEK 2.5, the builders avoid them)
+                return false;   // (a plain one-block step: never, only half steps)
             }
             Direction f = s.getValue(StairBlock.FACING);
             return f.getStepX() == dx && f.getStepZ() == dz;

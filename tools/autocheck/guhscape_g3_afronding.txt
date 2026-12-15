@@ -1,0 +1,144 @@
+# 1.14 Guhscape golf 3, afronding (lead merge): one round over the merged slices. A new player logs in (retro guh-pc -> creator),
+# skips the Guhschool, then in the test area: hover + click a tree, a chicken (attack), a copper rock (mine), a quest NPC on the
+# proefveld (talk), tab 8 (Gevecht), tab 7 (instellingen) and the zone name under the minimap with the spec orb.
+# "clientcmd gsbeeld muis <x y z>|kip" puts the cursor on a world point; "rclick hier [button]" clicks right there.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g3_afronding.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=20
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Klaar! -> the Guhschool island
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 40
+shot afr_01_guhschool_keuze gui
+press Overslaan
+gui close
+wait 60
+waitrender 300
+mouse 10 10
+shot afr_02_binnenplaats gui
+
+section test area: the oak (hover: Hakken + Vereist 15 Houthakken) and a chop click on it
+/guhs guhscape tp testgebied
+wait 40
+waitrender 300
+/guhs guhscape loop -17 -9
+wait 120
+clientcmd gsbeeld muis -20.5 65.6 -12.5
+wait 10
+shot afr_03_boom_hover gui
+rclick hier 1
+wait 6
+shot afr_04_boom_menu gui
+rclick 10 10 0
+wait 4
+/guhs guhscape xp houthakken 30000
+wait 10
+clientcmd gsbeeld muis -20.5 65.6 -12.5
+wait 4
+rclick hier 0
+wait 60
+mouse 10 10
+shot afr_05_boom_hakken gui
+
+section a chicken: hover (Kip level-1), right-click menu, attack (drops: bones, raw chicken, feathers)
+/guhs guhscape loop 8 -3
+wait 160
+clientcmd gsbeeld muis kip
+wait 4
+shot afr_06_kip_hover gui
+clientcmd gsbeeld muis kip
+rclick hier 1
+wait 6
+shot afr_07_kip_menu gui
+rclick 10 10 0
+wait 4
+clientcmd gsbeeld muis kip
+rclick hier 0
+wait 100
+mouse 10 10
+shot afr_08_kip_gevecht gui
+
+section the copper rock in the berg test corner (Mijnen), with the pickaxe wielded (GsBerg.gedragen)
+/guhs guhscape berg kit
+/guhs guhscape berg tp test
+wait 40
+waitrender 300
+wait 10
+mouse 850 340
+wait 4
+shot afr_09_inventaris_houweel gui
+clientcmd gsbeeld muis 42.5 64.6 -35.5
+wait 6
+shot afr_10_rots_hover gui
+rclick hier 1
+wait 6
+shot afr_11_rots_menu gui
+rclick 10 10 0
+wait 4
+clientcmd gsbeeld muis 42.5 64.6 -35.5
+rclick hier 0
+wait 160
+mouse 10 10
+shot afr_12_rots_gemijnd gui
+
+section the iron rock (Mijnbouw 15): tooltip red
+clientcmd gsbeeld muis 56.5 64.6 -35.5
+wait 6
+shot afr_13_ijzer_tooltip gui
+
+section a quest NPC on the proefveld: Praten-met Boerin Kluwen
+/guhs guhscape quest proefveld
+wait 60
+waitrender 300
+wait 20
+mouse 10 10
+shot afr_14_proefveld gui
+clientcmd gsbeeld muis 108.5 65.0 -9.5
+wait 6
+shot afr_15_npc_hover gui
+rclick hier 0
+wait 80
+shot afr_16_npc_gesprek gui
+rkey 256
+wait 10
+
+section tab 8 Gevecht, tab 7 instellingen, tab 3 quests, minimap orbs + zone name
+/guhs guhscape gevecht tab 8
+wait 8
+mouse 10 10
+shot afr_17_tab8_gevecht gui
+/guhs guhscape gevecht tab 7
+wait 8
+shot afr_18_tab7_instellingen gui
+/guhs guhscape gevecht tab 3
+wait 8
+shot afr_19_tab3_quests gui
+/guhs guhscape tp knabbelstede
+wait 60
+waitrender 300
+wait 40
+mouse 10 10
+shot afr_20_knabbelstede_zonenaam gui
+quit

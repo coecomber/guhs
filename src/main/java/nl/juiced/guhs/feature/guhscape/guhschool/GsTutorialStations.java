@@ -19,6 +19,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsVak;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.Check;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.Stap;
 import nl.juiced.guhs.feature.guhscape.guhschool.GsTutorial.Station;
@@ -87,8 +88,9 @@ final class GsTutorialStations {
                 .stap("tab", T("inventaris.tab", "Open je inventaris (het tabblad met het rugzakje)."), tab(0), null)
                 .stap("onderzoek", T("inventaris.onderzoek", "Onderzoek Opa Zakkenvol (rechtsklik, Onderzoeken)."), meld("onderzoek.opa_zakkenvol"), null,
                         T("inventaris.r.onderzoek", "Klopt. Zakje veertien piept. Laat maar."))
-                // TODO gevecht: echt "Hanteer" op het bijltje (uitrusting); nu is het tabblad openen genoeg.
-                .stap("uitrusting", T("inventaris.uitrusting", "Open het tabblad Uitrusting."), tab(1), null)
+                // het bijltje vasthouden (Hanteer); zolang niemand een draagbaar bijltje registreert: het tabblad Uitrusting openen
+                .stap("uitrusting", T("inventaris.uitrusting", "Houd je bijltje vast (Hanteer), en kijk in het tabblad Uitrusting."),
+                        of(GsTutorial.gedragen(GsVak.WAPEN, "gs_brons_bijl"), en(tab(1), GsTutorial.nietDraagbaar("gs_brons_bijl"))), null)
                 .klaar(T("inventaris.klaar", "Hup, naar het bos. Zakje veertien, stil jij.")).maak());
 
         // 3. Splinterbosje: Houthakker Splinter (Houthakken + Vuurmaken)
@@ -129,20 +131,21 @@ final class GsTutorialStations {
 
         // 7. Oefenveld: Sergeant Stoerpoot (melee)
         l.add(new B("oefenveld", "sergeant_stoerpoot", T("oefenveld.praten", "Praat met Sergeant Stoerpoot."))
-                // TODO gevecht: echt aantrekken (dolk + schildje in de uitrusting); nu: dolk in je tas en het tabblad Uitrusting open.
-                .stap("aantrekken", T("oefenveld.aantrekken", "Bekijk je dolk in het tabblad Uitrusting."), en(items(1, "gs_brons_dolk"), tab(1)), null)
-                // TODO gevecht: een stijl kiezen in tabblad 8 (Gevecht); nu: tabblad 8 open, of je eerste slag (stijl Precies).
-                .stap("stijl", T("oefenveld.stijl", "Kies een aanvalsstijl (tabblad Gevecht)."), of(tab(8), meld("pop")), null)
-                // TODO gevecht: een echte oefenpop (GsVechter) met "Aanvallen"; nu: de tijdelijke actie "Slaan" (GsTutorialPlekken).
+                // dolk hanteren en het schildje dragen (agent gevecht); het houten schildje bestaat nog niet: dan alleen de dolk
+                .stap("aantrekken", T("oefenveld.aantrekken", "Hanteer je dolk en draag je schildje."),
+                        en(GsTutorial.gedragen(GsVak.WAPEN, "gs_brons_dolk", "gs_brons_zwaard"),
+                                of(GsTutorial.gedragen(GsVak.SCHILD, "gs_houten_schild"), GsTutorial.nietDraagbaar("gs_houten_schild"))), null)
+                .stap("stijl", T("oefenveld.stijl", "Kies een aanvalsstijl (tabblad Gevecht)."), tab(8), null)
+                // TODO gevecht: een echte oefenpop (een GsVechter die niet terugslaat) met "Aanvallen"; nu: de tijdelijke actie "Slaan".
                 .stap("pop", T("oefenveld.pop", "Sla een oefenpop drie keer."), meld("pop", 3),
                         dichtste("oefenveld_pop_1", "oefenveld_pop_2", "oefenveld_pop_3", "oefenveld_pop_4", "oefenveld_pop_5"))
                 .klaar(T("oefenveld.klaar", "Goed geslagen. De pop vergeeft het je. Ga nu naar Mikmis, de schietbaan. Blijf wel áchter hem staan. Altijd áchter hem.")).maak());
 
         // 8. Schietbaan: Schutter Mikmis (Boogschieten)
         l.add(new B("schietbaan", "schutter_mikmis", T("schietbaan.praten", "Praat met Schutter Mikmis."))
-                // TODO gevecht: boog hanteren + pijlen in het munitievak; nu: boog in je tas en het tabblad Uitrusting open.
-                .stap("boog", T("schietbaan.boog", "Pak je boog en pijlen (tabblad Uitrusting)."), en(items(1, "gs_gewoon_kortboog", "gs_eiken_kortboog"), tab(1)), null)
-                // TODO gevecht: echt schieten (afstand, munitie) op een schijf; nu: de tijdelijke actie "Schieten-op" (GsTutorialPlekken).
+                .stap("boog", T("schietbaan.boog", "Hanteer je boog en draag je pijlen."),
+                        en(GsTutorial.gedragen(GsVak.WAPEN, "gs_gewoon_kortboog", "gs_eiken_kortboog"), GsTutorial.gedragen(GsVak.MUNITIE, "gs_brons_pijl")), null)
+                // TODO gevecht: een schietschijf als echt doelwit (een GsVechter); nu: de tijdelijke actie "Schieten-op" (kost een pijl).
                 .stap("schieten", T("schietbaan.schieten", "Schiet drie keer op een schijf."), meld("schot", 3), anker("schietbaan_doel_2"),
                         T("schietbaan.r.schieten", "RAAK! Was dat raak? Dat was raak! Ik heb het gezien! Met mijn goede oog!"))
                 .klaar(T("schietbaan.klaar", "Drie keer raak. Dat is drie meer dan ik deze week. Ga maar naar Sputter. Neem je wenkbrauwen in acht.")).maak());
@@ -150,15 +153,15 @@ final class GsTutorialStations {
         // 9. Toverkring: Tovenaar Sputter (Magie)
         l.add(new B("toverkring", "tovenaar_sputter", T("toverkring.praten", "Praat met Tovenaar Sputter."))
                 .stap("boek", T("toverkring.boek", "Open je spreukenboek (tabblad Spreuken, of het boek op de lessenaar)."), of(tab(5), meld("boek")), anker("magie_boek"))
-                // TODO gevecht: de echte Zuchtprik uit het spreukenboek op een oefenpop; nu: de tijdelijke actie "Betoveren" (GsTutorialPlekken).
+                // TODO gevecht: Gerrit als echt doelwit voor de Zuchtprik uit het spreukenboek; nu: de tijdelijke actie "Betoveren" (kost de runen).
                 .stap("spreuk", T("toverkring.spreuk", "Betover de oefenpop met een Zuchtprik."), meld("spreuk"), anker("magie_pop"),
                         T("toverkring.r.spreuk", "Ooh! Hij brandt niet! Goed zo. De vorige keer brandde Gerrit wel. Gerrit is de derde Gerrit."))
                 .klaar(T("toverkring.klaar", "Je bent een natuurtalent. Je wenkbrauwen zitten er nog allebei. Ga nu maar naar het rattenhok. Daar wordt het echt.")).maak());
 
         // 10. Rattenhok: Rattenvanger Piepschuw (gevecht in het echt)
         l.add(new B("rattenhok", "rattenvanger_piepschuw", T("rattenhok.praten", "Praat met Rattenvanger Piepschuw."))
-                // TODO gevecht: de echte kelderrat (GsMonsterSoort RAT) in het hok; nu: de POC-melee op de "ratten" (GsKip) van het hok.
-                .stap("rat", T("rattenhok.rat", "Versla een kelderrat."), meld("rat"), GsTutorial.rat(),
+                // de echte kelderratten van agent gevecht (spawnpunt GsMonsters.EXTRA), melding uit GsMonsterBrein.dood
+                .stap("rat", T("rattenhok.rat", "Versla een kelderrat."), meld("dood.gs_rat"), GsTutorial.rat(),
                         T("rattenhok.r.rat", "Is hij weg? Echt weg? In Oud-Guhland is weg ook echt weg. Dus kies goed wie je slaat. Ongedierte en monsters, prima. Een guh? NOOIT."))
                 .stap("loot", T("rattenhok.loot", "Raap de botjes op (Pakken)."), items(1, "minecraft:bone", "gs_botten", "gs_rattenbotten"), GsTutorial.rat(),
                         T("rattenhok.r.loot", "Botjes. Broeder Mompel weet wat je ermee doet. Ik wil het niet weten."))
@@ -167,9 +170,8 @@ final class GsTutorialStations {
         // 11. Kapelletje: Broeder Mompel (Gebed)
         l.add(new B("kapel", "broeder_mompel", T("kapel.praten", "Praat met Broeder Mompel."))
                 .stap("begraven", T("kapel.begraven", "Begraaf de botjes (rechtsklik, Begraven)."), xp(GsSkill.GEBED), anker("gebed_graf"))
-                // TODO gevecht: een gebed echt aanzetten in tabblad 4; nu: tabblad Gebeden openen.
-                .stap("gebed", T("kapel.gebed", "Open je gebeden (het tabblad met de gevouwen pootjes)."), tab(4), null)
-                // TODO gevecht: gebedspunten bijvullen bij het altaar; nu: de tijdelijke actie "Bidden-bij" (GsTutorialPlekken).
+                .stap("gebed", T("kapel.gebed", "Zet een gebed aan (het tabblad met de gevouwen pootjes)."), GsTutorial.gebedAan(), null)
+                // "Bidden-bij" het altaar van het eiland vult de echte gebedspunten bij (GsGebeden.herstel)
                 .stap("altaar", T("kapel.altaar", "Bid bij het altaar."), meld("altaar"), anker("gebed_altaar"))
                 .klaar(T("kapel.klaar", "Mooi gebeden. Ik heb het niet gezien, ik had mijn ogen dicht. Dat hoort zo. Mompel.")).maak());
 

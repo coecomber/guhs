@@ -505,6 +505,14 @@ public final class AutoCheck {
         switch (a[0].toLowerCase(Locale.ROOT)) {
             case "cmd":
                 return command(rest.startsWith("/") ? rest.substring(1) : rest);
+            case "clientcmd":
+                // clientcmd <command>: a CLIENT command (RegisterClientCommandsEvent), e.g. Guhscape's /gsbeeld (golf 3 wereldbeeld)
+                return mc2 -> {
+                    if (!net.neoforged.neoforge.client.ClientCommandHandler.runCommand(rest.startsWith("/") ? rest.substring(1) : rest)) {
+                        problem("clientcmd: unknown client command " + rest);
+                    }
+                    return true;
+                };
             case "wait":
                 return waitTicks(Integer.parseInt(a[1]));
             case "herlog":
@@ -757,11 +765,16 @@ public final class AutoCheck {
                 // rclick <guiX> <guiY> [button] [shift]: a REAL click: the cursor moves there and the press + release go through the
                 // game's own mouse handler (NeoForge's screen events and every mod's listeners included: the Vadsrijk-menu's scaling,
                 // JEI). x/y = gui pixels of the window (not a scaled screen's logical ones). "click" calls the screen directly.
+                // "rclick hier [button]" (1.14 golf 3 afronding): click where the cursor already is (after "clientcmd gsbeeld muis ...").
                 return mc2 -> {
-                    double s = mc2.getWindow().getGuiScale();
-                    setCursor(mc2, Double.parseDouble(a[1]) * s, Double.parseDouble(a[2]) * s);
-                    int b = a.length > 3 ? Integer.parseInt(a[3]) : 0;
-                    int mods = a.length > 4 && a[4].equalsIgnoreCase("shift") ? org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT : 0;
+                    boolean hier = a[1].equalsIgnoreCase("hier");
+                    int o = hier ? -1 : 0;
+                    if (!hier) {
+                        double s = mc2.getWindow().getGuiScale();
+                        setCursor(mc2, Double.parseDouble(a[1]) * s, Double.parseDouble(a[2]) * s);
+                    }
+                    int b = a.length > 3 + o ? Integer.parseInt(a[3 + o]) : 0;
+                    int mods = a.length > 4 + o && a[4 + o].equalsIgnoreCase("shift") ? org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT : 0;
                     try {
                         var m = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onButton", long.class,
                                 net.minecraft.client.input.MouseButtonInfo.class, int.class);

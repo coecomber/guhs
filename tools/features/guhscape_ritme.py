@@ -1,8 +1,8 @@
 """
 1.14 Guhscape, golf 3, agent ritme: the ritme arena. Java: feature/guhscape/ritme (RitmeArena, RitmeKegel, RitmeMika, ...).
 
-  build(h)    the ritme-Mika's animations (geckolib/animations/entity/gs_ritme_mika.animation.json: idle + a slam to the left,
-              the middle and the right, for the normal Mika model drawn 3x as large) and the texts (nl_nl and en_us both Dutch).
+  build(h)    the ritme-Mika's model files (the user's own, copied from inspiration/guhscape models/ritme_mika) and the texts
+              (nl_nl and en_us both Dutch).
 
 Standalone (from the project root): python tools/features/guhscape_ritme.py
 """
@@ -32,65 +32,36 @@ TEKSTEN = {
     "gui.guhs.guhscape.ritme.bord.leeg": "%s: nog niemand",
     "gui.guhs.guhscape.ritme.hud.kop": "Ritme-Mika (%s)",
     "gui.guhs.guhscape.ritme.hud.tijd": "Tijd %s / %s",
+    "gui.guhs.guhscape.ritme.hud.kop_woest": "Ritme-Mika (%s) - WOEDEND",
+    "gui.guhs.guhscape.ritme.hud.sifons": "Sifons omgedraaid: %s / %s  (nog %s ticks)",
+    "gui.guhs.guhscape.ritme.sifon": "Sifon",
+    "gui.guhs.guhscape.ritme.actie.omdraaien": "Omdraaien",
+    "gui.guhs.guhscape.ritme.sifon.begin": "De Ritme-Mika houdt de maat in en zuigt energie uit de vloer! Draai de %s sifons om, je hebt %s.",
+    "gui.guhs.guhscape.ritme.sifon.gelukt": "De sifons slaan terug! De Ritme-Mika hapert even. Tik... tak... au.",
+    "gui.guhs.guhscape.ritme.sifon.mislukt": "Te laat! De Ritme-Mika klapt in zijn pootjes en de schokgolf rolt over het zand.",
+    "gui.guhs.guhscape.ritme.woede": "De Ritme-Mika raakt helemaal uit de maat! Rode bliksem, en de vloer brokkelt af. Vahoeg!",
 }
 
 
-def _kf(**kw):
-    return kw
+# The ritme-Mika's model, texture, glowmask and animations are the user's own (made in Blockbench):
+# MineScapeStory/inspiration/guhscape models/ritme_mika/ -> assets (gs_ritme_mika.*). build() copies them when that folder is there.
+BRON = os.path.join("..", "inspiration", "guhscape models", "ritme_mika")
+KOPIE = {
+    "ritme_mika.geo.json": os.path.join(A, "geckolib", "models", "entity", "gs_ritme_mika.geo.json"),
+    "ritme_mika.animation.json": os.path.join(A, "geckolib", "animations", "entity", "gs_ritme_mika.animation.json"),
+    "ritme_mika.png": os.path.join(A, "textures", "entity", "gs_ritme_mika.png"),
+    "ritme_mika_glowmask.png": os.path.join(A, "textures", "entity", "gs_ritme_mika_glowmask.png"),
+}
 
 
-def _idle():
-    """The guh idle (breathing, ear flicks, tail) a little slower: a big cat is a calm cat, until the beat."""
-    return {
-        "loop": True,
-        "animation_length": 4.0,
-        "bones": {
-            "body": {"scale": {"0.0": [1, 1, 1], "2.0": [1.03, 1.05, 1.0], "4.0": [1, 1, 1]}},
-            "head": {"rotation": {"0.0": [0, 0, 0], "2.0": [-2, 0, 0], "4.0": [0, 0, 0]}},
-            "ear_left": {"rotation": {"0.0": [0, 0, 0], "2.6": [0, 0, 0], "2.75": [0, 0, -14], "2.9": [0, 0, 0], "4.0": [0, 0, 0]}},
-            "ear_right": {"rotation": {"0.0": [0, 0, 0], "3.1": [0, 0, 0], "3.25": [0, 0, 14], "3.4": [0, 0, 0], "4.0": [0, 0, 0]}},
-            "tail": {"rotation": {"0.0": [0, -12, 0], "1.0": [0, 12, 0], "2.0": [0, -12, 0], "3.0": [0, 12, 0], "4.0": [0, -12, 0]}},
-        },
-    }
-
-
-# the slam: wind up (0 - 0.30 s: rear up, paw(s) high, ears back), down on the beat (0.45 s: squash), back (0.80 s).
-# It is started one game tick (0.6 s) before the slam lands, so the squash comes just before the hit.
-OP, NEER, TERUG = "0.3", "0.45", "0.8"
-
-
-def _slag(kant):
-    poot = {"links": ["leg_front_left"], "rechts": ["leg_front_right"], "midden": ["leg_front_left", "leg_front_right"]}[kant]
-    draai = {"links": 28, "rechts": -28, "midden": 0}[kant]
-    bones = {
-        "root": {
-            "position": {"0.0": [0, 0, 0], OP: [0, 2.5, 1.5], NEER: [0, -0.5, -1.5], TERUG: [0, 0, 0]},
-            "rotation": {"0.0": [0, 0, 0], OP: [-14, draai * 0.6, 0], NEER: [8, draai, 0], TERUG: [0, 0, 0]},
-        },
-        "body": {"scale": {"0.0": [1, 1, 1], OP: [0.96, 1.08, 1.0], NEER: [1.1, 0.88, 1.06], "0.6": [1, 1, 1]}},
-        "head": {"rotation": {"0.0": [0, 0, 0], OP: [-12, 0, 0], NEER: [14, 0, 0], TERUG: [0, 0, 0]}},
-        "ear_left": {"rotation": {"0.0": [0, 0, 0], OP: [28, 0, -18], NEER: [-6, 0, 6], TERUG: [0, 0, 0]}},
-        "ear_right": {"rotation": {"0.0": [0, 0, 0], OP: [28, 0, 18], NEER: [-6, 0, -6], TERUG: [0, 0, 0]}},
-        "tail": {"rotation": {"0.0": [0, 0, 0], OP: [-25, 0, 0], NEER: [10, 0, 0], TERUG: [0, 0, 0]}},
-    }
-    for p in poot:
-        bones[p] = {
-            "rotation": {"0.0": [0, 0, 0], OP: [-95, 0, 0], NEER: [12, 0, 0], TERUG: [0, 0, 0]},
-            "position": {"0.0": [0, 0, 0], OP: [0, 4, -1], NEER: [0, 0, -1.5], TERUG: [0, 0, 0]},
-        }
-    return {"loop": False, "animation_length": float(TERUG), "bones": bones}
-
-
-def animaties():
-    return {
-        "format_version": "1.8.0",
-        "animations": {
-            "animation.gs_ritme_mika.idle": _idle(),
-            "animation.gs_ritme_mika.slag_links": _slag("links"),
-            "animation.gs_ritme_mika.slag_midden": _slag("midden"),
-            "animation.gs_ritme_mika.slag_rechts": _slag("rechts"),
-        },
-    }
+def model():
+    import shutil
+    if not os.path.isdir(BRON):
+        return 0
+    for naam, doel in KOPIE.items():
+        os.makedirs(os.path.dirname(doel), exist_ok=True)
+        shutil.copyfile(os.path.join(BRON, naam), doel)
+    return len(KOPIE)
 
 
 def _w(path, data):
@@ -101,7 +72,7 @@ def _w(path, data):
 
 
 def build(h=None):
-    _w(os.path.join(A, "geckolib", "animations", "entity", "gs_ritme_mika.animation.json"), animaties())
+    model()
     if h is not None:
         for k, nl in TEKSTEN.items():
             h.lang(k, nl, nl)
@@ -118,7 +89,7 @@ def _direct():
         with open(p, "w", encoding="utf-8", newline="\n") as f:
             json.dump(d, f, indent=2, ensure_ascii=False)
             f.write("\n")
-    print(f"guhscape_ritme: animations (idle + 3 slams), {len(TEKSTEN)} texts")
+    print(f"guhscape_ritme: model files copied from {BRON}, {len(TEKSTEN)} texts")
 
 
 if __name__ == "__main__":

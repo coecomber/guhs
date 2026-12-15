@@ -29,7 +29,11 @@ import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.kern.GsKern;
 import nl.juiced.guhs.feature.guhscape.kern.GsSpelerData;
-import nl.juiced.guhs.feature.guhscape.mob.GsKip;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsUitrusting;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsVak;
+import nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity;
+import nl.juiced.guhs.feature.guhscape.mob.GsMonsterSoort;
 import nl.juiced.guhs.feature.guhscape.quest.GsQuest;
 import nl.juiced.guhs.feature.guhscape.quest.GsQuestBeloning;
 import nl.juiced.guhs.feature.guhscape.quest.GsQuestStatus;
@@ -183,6 +187,33 @@ public final class GsTutorial {
         };
     }
 
+    /** One of these items is worn in this slot of the equipment (agent gevecht). */
+    static Check gedragen(GsVak vak, String... ids) {
+        return p -> {
+            ItemStack st = GsGevechtData.van(p).vak(vak);
+            for (String id : ids) {
+                Item it = item(id);
+                if (it != null && st.is(it)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+    }
+
+    /** This item cannot be worn at all (or does not exist): then a step about wearing it falls back to another rule. */
+    static Check nietDraagbaar(String id) {
+        return p -> {
+            Item it = item(id);
+            return it == null || !GsUitrusting.draagbaar(new ItemStack(it));
+        };
+    }
+
+    /** At least one prayer is on (agent gevecht). */
+    static Check gebedAan() {
+        return p -> GsGevechtData.van(p).actief != 0;
+    }
+
     /** Run is switched on. */
     static Check rennen() {
         return p -> GsSpelerData.van(p).rennen;
@@ -249,14 +280,15 @@ public final class GsTutorial {
         };
     }
 
-    /** The nearest live "rat" of the rat pen (TODO gevecht: the real kelderrat), else the pen's middle. */
+    /** The nearest live kelderrat of the rat pen (agent gevecht's monster), else the pen's middle. */
     static Function<ServerPlayer, GsQuest.Doel> rat() {
         return p -> {
             BlockPos a = GsGuhschool.anker("rattenhok_midden");
             if (a == null) {
                 return null;
             }
-            GsKip k = p.level().getEntitiesOfClass(GsKip.class, new net.minecraft.world.phys.AABB(a).inflate(8, 3, 8), e -> e.levend() && !e.isRemoved())
+            Entity k = p.level().getEntities((Entity) null, new net.minecraft.world.phys.AABB(a).inflate(10, 3, 10),
+                    e -> e instanceof GsMonsterEntity m && m.gsBrein().soort == GsMonsterSoort.RAT && m.gsBrein().levend())
                     .stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).orElse(null);
             return k != null ? new GsQuest.Doel(k.position().add(0, k.getBbHeight(), 0), k.getId()) : GsQuest.Doel.op(Vec3.atBottomCenterOf(a).add(0, 1, 0));
         };
@@ -482,6 +514,17 @@ public final class GsTutorial {
         return iets;
     }
 
+    /** How many the player has: in the 28 slots and worn (equipment of agent gevecht, e.g. the arrows in the quiver). */
+    public static int heeft(ServerPlayer p, Item it) {
+        int n = GsInventaris.aantal(p, it);
+        for (ItemStack st : GsGevechtData.van(p).uitrusting) {
+            if (st.is(it)) {
+                n += st.getCount();
+            }
+        }
+        return n;
+    }
+
     /** {@code /guhs guhscape kit} and the end of the school: the starter kit, topped up to the numbers above. */
     public static void startspullen(ServerPlayer p) {
         neemTerug(p, LEEN);
@@ -492,7 +535,7 @@ public final class GsTutorial {
             if (it == null) {
                 continue;   // (an item of a slice that is not there yet, e.g. the wooden shield of agent gevecht)
             }
-            int mist = n - GsInventaris.aantal(p, it);
+            int mist = n - heeft(p, it);
             if (mist > 0) {
                 GsQuestBeloning.geefOfLeg(p, new ItemStack(it, mist));
                 gekregen++;
@@ -535,7 +578,7 @@ public final class GsTutorial {
         if (it == null) {
             return false;
         }
-        int mist = n - GsInventaris.aantal(p, it);
+        int mist = n - heeft(p, it);
         return mist > 0 && geef(p, id, mist);
     }
 

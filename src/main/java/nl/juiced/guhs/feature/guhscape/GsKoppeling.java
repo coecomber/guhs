@@ -44,6 +44,26 @@ public final class GsKoppeling {
         };
         GsInventaris.eetHaak = GsKoppeling::eet;
         GsInventaris.gebruikOpHaak = (p, a, b) -> false;   // (POC: nothing combines yet; the ui says "Daar gebeurt niks.")
+        golf3();
+    }
+
+    /**
+     * Golf 3 (afronding): Mijnbouw/Smeden look at what you wear (gevecht's equipment: a wielded pickaxe, later the Smeltring), and
+     * every pickaxe can be wielded like a small crushing weapon (Aanvallen = its Mijnbouw level - 1, as in the genre).
+     */
+    static void golf3() {
+        nl.juiced.guhs.feature.guhscape.skill.berg.GsBerg.gedragen =
+                p -> new java.util.ArrayList<>(nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p).uitrusting);
+        int i = 0;
+        for (nl.juiced.guhs.feature.guhscape.skill.berg.GsRots.Houweel h : nl.juiced.guhs.feature.guhscape.skill.berg.GsRots.Houweel.values()) {
+            int steek = 2 + 2 * i, plet = 1 + 2 * i, kracht = 3 + 2 * i;
+            int[] b = {steek, -2, plet, 0, 0, 0, 1, 0, 0, 0, kracht, 0, 0, 0};
+            nl.juiced.guhs.feature.guhscape.gevecht.GsUitrusting.registreer("guhs:" + h.item,
+                    nl.juiced.guhs.feature.guhscape.gevecht.GsItemStats.wapen(nl.juiced.guhs.feature.guhscape.gevecht.GsWapenSoort.KNOTS, b,
+                            h.level <= 2 ? java.util.Map.of() : java.util.Map.of(nl.juiced.guhs.feature.guhscape.skill.GsSkill.AANVALLEN, h.level - 1),
+                            false, null));
+            i++;
+        }
     }
 
     /** On the player's own tile, lying still; clickable with "Pakken" like a drop of a chicken. */

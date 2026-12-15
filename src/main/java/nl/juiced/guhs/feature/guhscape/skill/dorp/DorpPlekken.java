@@ -213,8 +213,8 @@ public final class DorpPlekken {
         l.add(vak(p, pre + "bloem", Soort.BLOEM, f.offset(8, -1, 3), f.offset(9, -1, 5)));
         l.add(vak(p, pre + "kruid", Soort.KRUID, f.offset(12, -1, 3), f.offset(13, -1, 4)));
         l.add(enkel(p, Soort.COMPOSTBAK, "compostbak", f.offset(10, 0, 8), GsSkill.LANDBOUW, 1, pre + "compostbak"));
-        l.add(enkel(p, Soort.GEREEDSCHAP, "gereedschap", f.offset(-2, 0, 4), null, 0, pre + "gereedschap"));
-        l.add(enkel(p, Soort.KRUIDENTAFEL, "kruidentafel", f.offset(15, 0, 1), null, 0, pre + "kruidentafel"));
+        // (golf 3 afronding, user decision: no free starter kit in the world; the tool barrel and the herb table with free flasks and
+        // the booklet are gone. The starter set comes after the tutorial; the slice's test command keeps giving the tools.)
         BlockPos w0 = f.offset(0, -1, 4), w1 = f.offset(5, -1, 4);
         l.add(blok(p, pre + "waterbak", Soort.WATERBAK, "waterbak", w0, w1, null, 0));
         l.add(blok(p, pre + "kikkerdril", Soort.KIKKERDRIL, "kikkerdril", f.offset(0, 0, 4), f.offset(5, 0, 4), null, 0));

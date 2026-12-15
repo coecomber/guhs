@@ -54,9 +54,11 @@ import nl.juiced.guhs.feature.guhscape.ritme.RitmeKegel.Kant;
  *   <li>AFTELLEN: 3, 2, 1 (the Mika can't be hit yet);</li>
  *   <li>VECHT: every {@link RitmeNiveau#interval} ticks the Mika slams one cone ({@link RitmeKegel}) in the order of
  *   {@link RitmePatroon}. {@link RitmeNiveau#waarschuwing} ticks before, the cone's floor turns red (only for this player: fake
- *   block updates, the world itself never changes), with a hi-hat; one tick before, the slam animation winds up; on the beat it
+ *   block updates, the world itself never changes), with a hi-hat. The model's slam animation (7 ticks at speed 1, hit at 2.4 s)
+ *   plays at speed 7 / interval and starts {@link RitmeMika#voorsprong} server ticks early, so it fills one beat and its hit lands
+ *   on the beat (the red warning falls inside its wind-up); on the beat it
  *   lands (drum + thump, dust): whoever stands in the cone then takes {@link RitmeNiveau#schade} (typeless, {@code ONWEERBAAR}),
- *   the floor flashes and is sand again a tick later. In between you hit him back (melee: {@link RitmeVecht}).
+ *   the floor flashes and is sand again a tick later. In between you hit him back (gevecht's "Aanvallen", melee spots from {@link RitmeKegel#melee}).
  *   Beaten within {@link #LIMIET} ticks: your time goes on the scoreboard ({@link RitmeData}, the board by the entrance, a chat
  *   line for a record). Too late: the fight ends.</li>
  *   <li>Fainting in the arena (a slam that would take your last Levenspunten) costs nothing: back to the start of the arena with
@@ -76,13 +78,13 @@ public final class RitmeArena {
     /** Raise to have every slot built again. */
     public static final int VERSIE = 2;
     /** Time limit of a fight (game ticks: 3 minutes). */
-    public static final int LIMIET = 300;
+    public static final int LIMIET = 500;
     /** Count-down ticks and the ticks between the end and being sent back. */
-    public static final int AFTEL = 3, NA = 5;
+    public static final int AFTEL = 5, NA = 5;   // (count-down: the model's "opduiken", 3 s; "3, 2, 1" on its last three ticks)
     public static final String BORD_TAG = "gs_ritme_bord";
 
     public enum Fase {
-        AFTELLEN, VECHT, KLAAR
+        AFTELLEN, VECHT, SIFON, WOEDE, KLAAR
     }
 
     /** One player's fight. */
@@ -106,10 +108,28 @@ public final class RitmeArena {
         long opruimen = -1;
         public int pogingen = 1;
         public boolean gewonnen;
+        /** The server tick at which the next slam animation starts, and its side (-1: none planned). */
+        long animMc = -1;
+        Kant animKant = Kant.MIDDEN;
         /** Test/screenshot helper: no beats while paused. */
         public boolean pauze;
-        /** For the game tests: slams that hit this player (count) and the last one's damage. */
-        public int geraakt, laatsteSchade;
+        /** For the game tests: slams / lightning / shockwaves that hit this player (count) and the last slam's damage. */
+        public int geraakt, laatsteSchade, bliksemGeraakt, schokgolfGeraakt;
+        // ---- the phases (RitmeFasen) ----
+        /** The next siphon threshold (index into RitmeFasen.DREMPELS); enraged yet? */
+        public int drempel;
+        public boolean woest;
+        /** The siphons standing now, the ones turned, until when they stand; the outcome animation's end and its shockwave tick. */
+        public final List<BlockPos> sifons = new ArrayList<>();
+        public final Set<BlockPos> sifonsOm = new HashSet<>();
+        int sifonTotaal;
+        long sifonEinde, uitkomstTot = -1, schokgolfOp = -1;
+        /** Lightning strikes on their way; the collapsed floor tiles, the one cracking now (and when it falls). */
+        final List<RitmeFasen.Inslag> inslagen = new ArrayList<>();
+        public final Set<BlockPos> ingestort = new HashSet<>();
+        @Nullable
+        BlockPos instortend;
+        long instortOp, volgendeBliksem, volgendeInstort;
 
         Sessie(UUID speler, int slot, RitmeNiveau niveau, BlockPos terug, int terugHp) {
             this.speler = speler;
@@ -125,6 +145,8 @@ public final class RitmeArena {
     @Nullable
     public static BlockPos proefOorsprong;
     private static long laatsteNu = Long.MIN_VALUE;
+    /** The server tick at which the current game tick began. */
+    private static long nuMc;
     /** Seed of the next fight's song (tests fix it). */
     public static long zaad = -1;
 
@@ -150,7 +172,7 @@ public final class RitmeArena {
         return midden(slot).offset(0, 0, START_Z);
     }
 
-    /** A tile in the Mika's frame -> the world (the Mika faces +z: its left is +x). */
+    /** A tile in the Mika's frame -> the world (the Mika faces +z; frame +x = east = his left). */
     public static BlockPos wereld(int slot, int x, int z) {
         return anker(slot).offset(x, 0, z);
     }
@@ -288,7 +310,9 @@ public final class RitmeArena {
     /** (Re)start the fight from the top: at the start tile, full Levenspunten, a fresh Mika, counting down. */
     static void opnieuw(ServerLevel level, Sessie s, ServerPlayer p) {
         herstel(level, s, p);
+        RitmeFasen.ruimOp(level, s, p);
         s.opruimen = -1;
+        s.animMc = -1;
         zetSpeler(p, start(s.slot));
         GsGevecht.heel(p);
         if (s.mika != null && (!s.mika.isAlive() || s.mika.isRemoved())) {
@@ -298,6 +322,7 @@ public final class RitmeArena {
         if (s.mika != null) {
             s.mika.hp = s.niveau.hp;
             s.mika.open = false;
+            s.mika.duikOp();   // (rises again from the sand)
         }
         zorgMika(level, s);
         s.fase = Fase.AFTELLEN;
@@ -342,6 +367,7 @@ public final class RitmeArena {
 
     private static void ruimOp(ServerLevel level, Sessie s, @Nullable ServerPlayer p) {
         herstel(level, s, p);
+        RitmeFasen.ruimOp(level, s, p);
         if (s.mika != null) {
             s.mika.discard();
             s.mika = null;
@@ -358,11 +384,17 @@ public final class RitmeArena {
             return;   // (a game test drives its fight itself)
         }
         long nu = GsTick.nu();
-        if (nu == laatsteNu || SESSIES.isEmpty()) {
+        int mc = server.getTickCount();
+        if (SESSIES.isEmpty()) {
             laatsteNu = nu;
             return;
         }
+        animaties(mc);
+        if (nu == laatsteNu) {
+            return;
+        }
         laatsteNu = nu;
+        nuMc = mc;
         ServerLevel level = GsKern.level(server);
         if (level == null) {
             return;
@@ -382,6 +414,27 @@ public final class RitmeArena {
         }
     }
 
+    /**
+     * Every server tick: a planned slam animation starts when its server tick has come ({@link Sessie#animMc}), so that the model's
+     * hit (2.4 s into it, played at 7 / beat) lands exactly on the beat, also when that is between two game ticks' worth of frames.
+     */
+    private static void animaties(int mc) {
+        for (Sessie s : SESSIES.values()) {
+            if (s.animMc >= 0 && mc >= s.animMc && !s.pauze) {
+                s.animMc = -1;
+                if (s.mika != null && s.mika.levend() && s.fase == Fase.VECHT) {
+                    s.mika.slag(s.animKant);
+                }
+            }
+        }
+    }
+
+    /** The next slam is planned (beat {@link Sessie#volgende}, side {@link Sessie#kant}): plan its animation's start too. */
+    static void planAnimatie(Sessie s, long nu) {
+        s.animKant = s.kant;
+        s.animMc = nuMc + (s.volgende - nu) * GsTick.SERVER_TICKS - RitmeMika.voorsprong(s.niveau.interval);
+    }
+
     /** One game tick of one fight (also called directly by the game tests). */
     public static void spelTick(ServerLevel level, Sessie s, ServerPlayer p, long nu) {
         if (s.fase != Fase.KLAAR) {
@@ -398,14 +451,17 @@ public final class RitmeArena {
                     // (not yet: the count starts next game tick)
                 } else if (t < AFTEL) {
                     int getal = (int) (AFTEL - t);
-                    GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.aftel", getal).withStyle(ChatFormatting.YELLOW));
-                    geluid(level, s, SoundEvents.NOTE_BLOCK_PLING.value(), 0.9f, 1.0f);
+                    if (getal <= 3) {
+                        GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.aftel", getal).withStyle(ChatFormatting.YELLOW));
+                        geluid(level, s, SoundEvents.NOTE_BLOCK_PLING.value(), 0.9f, 1.0f);
+                    }
                 } else {
                     s.fase = Fase.VECHT;
                     s.faseTick = nu;
                     s.begin = nu;
                     s.volgende = nu + s.niveau.interval;
                     s.kant = s.patroon.volgende();
+                    planAnimatie(s, nu);
                     s.accent = s.patroon.eersteVanMaat();
                     if (s.mika != null) {
                         s.mika.open = true;
@@ -414,7 +470,25 @@ public final class RitmeArena {
                     geluid(level, s, SoundEvents.NOTE_BLOCK_PLING.value(), 1f, 2.0f);
                 }
             }
-            case VECHT -> vecht(level, s, p, nu);
+            case VECHT, SIFON, WOEDE -> {
+                if (nu - s.begin >= LIMIET) {
+                    herstel(level, s, p);
+                    RitmeFasen.weg(level, s);
+                    RitmeFasen.wisInslagen(level, s, p);
+                    GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.te_laat").withStyle(ChatFormatting.RED));
+                    geluid(level, s, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 1f, 0.6f);
+                    klaar(s, nu);
+                } else {
+                    switch (s.fase) {
+                        case VECHT -> vecht(level, s, p, nu);
+                        case SIFON -> RitmeFasen.tickSifon(level, s, p, nu);
+                        default -> RitmeFasen.tickWoede(level, s, p, nu);
+                    }
+                    if (s.fase == Fase.VECHT || s.fase == Fase.SIFON || s.fase == Fase.WOEDE) {
+                        RitmeFasen.tickInslagen(level, s, p, nu);
+                    }
+                }
+            }
             case KLAAR -> {
                 if (nu - s.faseTick >= NA) {
                     stop(p, s, true);
@@ -430,22 +504,18 @@ public final class RitmeArena {
             herstel(level, s, p);
             s.opruimen = -1;
         }
-        if (nu - s.begin >= LIMIET) {
-            herstel(level, s, p);
-            GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.te_laat").withStyle(ChatFormatting.RED));
-            geluid(level, s, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 1f, 0.6f);
-            klaar(s, nu);
-            return;
+        if (RitmeFasen.controleer(level, s, p, nu)) {
+            return;   // (a siphon phase or the enrage begins: no beat now)
         }
         if (nu == s.volgende - s.niveau.waarschuwing) {
             toon(level, s, p, s.kant, Blocks.RED_CONCRETE.defaultBlockState());
             geluid(level, s, SoundEvents.NOTE_BLOCK_HAT.value(), s.accent ? 1.0f : 0.7f, toonhoogte(s.kant) * 1.4f);
         }
-        if (nu == s.volgende - 1 && s.mika != null) {
-            s.mika.slag(s.kant);
-        }
         if (nu >= s.volgende) {
             slag(level, s, p, nu);
+        }
+        if (s.fase == Fase.VECHT) {
+            RitmeFasen.tickWoest(level, s, p, nu);
         }
     }
 
@@ -464,27 +534,33 @@ public final class RitmeArena {
         }
         s.volgende = nu + s.niveau.interval;
         s.kant = s.patroon.volgende();
+        planAnimatie(s, nu);
         s.accent = s.patroon.eersteVanMaat();
+        RitmeFasen.verweg(s, p, nu);   // (far away: a lightning shadow on your own tile)
         BlockPos tile = GsTick.loper(p).tile;
         BlockPos a = anker(s.slot);
         if (RitmeKegel.in(k, tile.getX() - a.getX(), tile.getZ() - a.getZ())) {
-            raak(level, s, p);
+            int schade = s.niveau.schade(GsGevecht.maxHp(p));
+            s.geraakt++;
+            s.laatsteSchade = schade;
+            raakSpeler(level, s, p, schade);
         }
     }
 
-    /** A slam hits the player: a share of their max Levenspunten; the last ones = back to the start (it is practice). */
-    private static void raak(ServerLevel level, Sessie s, ServerPlayer p) {
-        int schade = s.niveau.schade(GsGevecht.maxHp(p));
-        s.geraakt++;
-        s.laatsteSchade = schade;
+    /**
+     * Damage on the player (typeless, {@code ONWEERBAAR}); the last Levenspunten = fainted, back to the start of the arena (it is
+     * practice). True = fainted (the fight started over).
+     */
+    static boolean raakSpeler(ServerLevel level, Sessie s, ServerPlayer p, int schade) {
         if (schade >= GsGevecht.hp(p)) {
             GsGevecht.splat(p, GsGevecht.hp(p), nl.juiced.guhs.feature.guhscape.kern.GsPayloads.SPLAT_RAAK, 0, GsGevecht.maxHp(p));
             GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.ritme.plat").withStyle(ChatFormatting.RED));
             s.pogingen++;
             opnieuw(level, s, p);
-            return;
+            return true;
         }
         GsSchade.opSpeler(p, s.mika, schade, GsAanvalType.ONWEERBAAR);
+        return false;
     }
 
     /** The Mika's Levenspunten reached 0 ({@link RitmeMika#gsDood}): the time counts. */
@@ -495,8 +571,14 @@ public final class RitmeArena {
         }
         ServerLevel level = (ServerLevel) m.level();
         long nu = GsTick.nu();
+        if (!s.woest) {
+            m.hp = 1;   // (no dying before the enrage: the killing blow starts it)
+            RitmeFasen.startWoede(level, s, p, nu);
+            return;
+        }
         int ticks = (int) Math.max(1, nu - s.begin);
         herstel(level, s, p);
+        RitmeFasen.wisInslagen(level, s, p);
         m.open = false;
         m.val();
         s.gewonnen = true;
@@ -562,7 +644,12 @@ public final class RitmeArena {
             case LINKS -> 0.7f;
             case MIDDEN -> 0.9f;
             case RECHTS -> 1.15f;
+            case BEIDE -> 0.8f;
         };
+    }
+
+    static void geluidOp(ServerLevel level, Sessie s, SoundEvent e, float volume, float pitch) {
+        geluid(level, s, e, volume, pitch);
     }
 
     private static void geluid(ServerLevel level, Sessie s, SoundEvent e, float volume, float pitch) {
@@ -574,14 +661,17 @@ public final class RitmeArena {
         int fase = switch (s.fase) {
             case AFTELLEN -> RitmePayloads.AFTELLEN;
             case VECHT -> RitmePayloads.VECHT;
+            case SIFON -> RitmePayloads.SIFON;
+            case WOEDE -> RitmePayloads.WOEDE;
             case KLAAR -> RitmePayloads.KLAAR;
         };
-        int totSlag = s.fase == Fase.VECHT ? (int) Math.max(0, s.volgende - nu) : 0;
+        int totSlag = s.fase == Fase.VECHT ? (int) Math.max(0, s.volgende - nu)
+                : s.fase == Fase.SIFON && s.uitkomstTot < 0 ? (int) Math.max(0, s.sifonEinde - nu) : 0;
         int kant = s.fase == Fase.VECHT && !s.getoond.isEmpty() && s.opruimen < 0 && s.kant != null ? s.kant.ordinal() : -1;
         int verstreken = s.fase == Fase.AFTELLEN ? 0 : (int) Math.max(0, (s.fase == Fase.KLAAR ? s.faseTick : nu) - s.begin);
         int aftel = s.fase == Fase.AFTELLEN ? (int) Math.max(0, AFTEL - (nu - s.faseTick)) : 0;
         RitmePayloads.stuur(p, new RitmePayloads.Hud(s.mika != null ? s.mika.getId() : -1, fase, totSlag, kant, s.niveau.interval, verstreken,
-                LIMIET, s.niveau.ordinal(), aftel));
+                LIMIET, s.niveau.ordinal(), aftel, s.sifonsOm.size(), s.sifonTotaal, s.woest));
     }
 
     public static Component niveauNaam(RitmeNiveau n) {
@@ -681,6 +771,22 @@ public final class RitmeArena {
     static final int[] BORD = {5, -12};
     /** Its height above the feet level (over the back wall, right of the Mika). */
     static final int BORD_Y = 5;
+
+    /** The sand (or ring / face tile) that belongs at this middle-relative tile. */
+    static BlockState vloerBlok(int dx, int dz) {
+        return vloerBlok(dx, dz, Math.sqrt(dx * dx + dz * dz), Blocks.SAND.defaultBlockState(), Blocks.CUT_SANDSTONE.defaultBlockState(),
+                Blocks.PINK_TERRACOTTA.defaultBlockState());
+    }
+
+    /** A pillar on the plain or the board here (middle-relative)? */
+    static boolean bezet(int dx, int dz) {
+        for (int[] z : ZUILEN) {
+            if (z[0] == dx && z[1] == dz) {
+                return true;
+            }
+        }
+        return BORD[0] == dx && BORD[1] == dz;
+    }
 
     private static BlockState vloerBlok(int dx, int dz, double d, BlockState zand, BlockState ring, BlockState roze) {
         if (d >= 9.0 && d < 9.9) {

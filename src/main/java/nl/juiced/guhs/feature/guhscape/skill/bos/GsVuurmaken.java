@@ -174,7 +174,7 @@ public final class GsVuurmaken {
             if (GsInventaris.aantal(p, log) <= 0 || GsInventaris.aantal(p, GsBosItems.TONDELDOOS.get()) <= 0) {
                 return Stand.KLAAR;
             }
-            if (p.getRandom().nextDouble() >= GsEis.kans(blok.laag, blok.hoog, GsSkills.level(p, GsSkill.VUURMAKEN))) {
+            if (p.getRandom().nextDouble() >= GsEis.kans(blok.laag, blok.hoog, nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.VUURMAKEN))) {
                 return Stand.BEZIG;
             }
             if (!(p.level() instanceof ServerLevel sl) || magVuur(sl, tile) != null) {

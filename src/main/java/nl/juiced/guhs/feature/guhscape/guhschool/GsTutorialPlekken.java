@@ -15,12 +15,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import nl.juiced.guhs.feature.guhscape.actie.GsActie;
 import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
@@ -28,14 +28,15 @@ import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
 import nl.juiced.guhs.feature.guhscape.kern.GsPad;
 import nl.juiced.guhs.feature.guhscape.kern.GsTick;
-import nl.juiced.guhs.feature.guhscape.mob.GsKip;
+import nl.juiced.guhs.feature.guhscape.gevecht.GsGebeden;
+import nl.juiced.guhs.feature.guhscape.mob.GsMonsterSoort;
+import nl.juiced.guhs.feature.guhscape.mob.GsMonsters;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkill;
 import nl.juiced.guhs.feature.guhscape.skill.GsSkills;
 import nl.juiced.guhs.feature.guhscape.skill.berg.GsBergPlekken;
 import nl.juiced.guhs.feature.guhscape.skill.berg.GsRecept;
 import nl.juiced.guhs.feature.guhscape.skill.berg.GsRots;
 import nl.juiced.guhs.feature.guhscape.skill.berg.GsRune;
-import nl.juiced.guhs.feature.guhscape.wereld.GsWereldData;
 
 /**
  * WHERE the Guhschool's skill objects are, in ONE list ({@link #PLEKKEN}: what goes on which anchor of the island; the anchors' own
@@ -48,10 +49,10 @@ import nl.juiced.guhs.feature.guhscape.wereld.GsWereldData;
  *   the cooking fire is the island's own lit campfire, the trees are kern trees;</li>
  *   <li>skills-dorp: place GS in DorpPlekken (two vegetable patches, the practice stall, the practice chest, the mini course; built by
  *   DorpBouw.bouw(GS)), positions from {@link #moestuin}, {@link #kraam}, {@link #kist}, {@link #parcours};</li>
- *   <li>kern: a chicken pen as the rat pen (TODO gevecht: the real kelderrat).</li>
+ *   <li>gevecht: a spawn point of real kelderratten on the rat pen ({@link #ratten}, GsMonsters.EXTRA).</li>
  * </ul>
- * Also the tutorial's own STAND-IN actions for what the combat slice brings later ({@link Oefen}: hitting a straw dummy, shooting a
- * target, casting at Gerrit, praying at the altar; and reading the spell book, picking a herb), the rat-kill report, and the eat report.
+ * Also the tutorial's own STAND-IN actions where the island has no monster to fight ({@link Oefen}: hitting a straw dummy, shooting a
+ * target, casting at Gerrit; praying at the altar refills the real prayer points; reading the spell book, picking a herb).
  */
 public final class GsTutorialPlekken {
     /** One skill object: what, on which anchor. */
@@ -79,8 +80,15 @@ public final class GsTutorialPlekken {
     }
 
     static void register() {
-        NeoForge.EVENT_BUS.addListener((LivingDeathEvent e) -> ratDood(e));
-        NeoForge.EVENT_BUS.addListener((ServerStartingEvent e) -> eetHaak());
+        NeoForge.EVENT_BUS.addListener((ServerStartingEvent e) -> ratten());
+    }
+
+    /** The rat pen: a spawn point of agent gevecht's real kelderratten (GsMonsters.EXTRA), on the pen's anchor. */
+    static synchronized void ratten() {
+        BlockPos h = GsGuhschool.anker("rattenhok_midden");
+        if (h != null && GsMonsters.EXTRA.stream().noneMatch(x -> x.id().equals("guhschool_rat"))) {
+            GsMonsters.EXTRA.add(new GsMonsters.Spawn("guhschool_rat", GsMonsterSoort.RAT, h, 4, 3));
+        }
     }
 
     // =====================================================================================================================
@@ -150,15 +158,6 @@ public final class GsTutorialPlekken {
                     GsBergPlekken.zetAltaar(level, p, GsRune.ZUCHT);
                     level.setBlock(p.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);   // (the island's crystal on top)
                 }
-                case "rattenhok" -> {
-                    if (echt) {
-                        GsWereldData d = GsWereldData.van(level);
-                        if (d.hokken.stream().noneMatch(h -> h.midden.equals(p))) {
-                            d.hokken.add(new GsWereldData.Hok(p, 4, 3));   // TODO gevecht: the real kelderrat spawn instead of chickens
-                            d.vuil();
-                        }
-                    }
-                }
                 default -> {
                 }
             }
@@ -199,51 +198,6 @@ public final class GsTutorialPlekken {
     private static BlockPos opEiland(BlockPos o, String anker) {
         BlockPos s = scene(anker);
         return s == null ? null : o.offset(s);
-    }
-
-    /** Every few seconds while someone is on the island: the "rats" of the pen get their name (TODO gevecht: real kelderratten). */
-    static void onderhoud(ServerLevel level) {
-        BlockPos h = GsGuhschool.anker("rattenhok_midden");
-        if (h == null || !level.isLoaded(h)) {
-            return;
-        }
-        for (GsKip k : level.getEntitiesOfClass(GsKip.class, new AABB(h).inflate(8, 3, 8), k -> !k.hasCustomName())) {
-            k.setCustomName(T("rat.naam", "Kelderrat"));
-        }
-    }
-
-    // =====================================================================================================================
-    // report hooks
-    // =====================================================================================================================
-
-    /** A "rat" of the pen died: its attacker gets the report (TODO gevecht: GsVechter.gsDood of the real kelderrat). */
-    private static void ratDood(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof GsKip k) || k.level().isClientSide()) {
-            return;
-        }
-        BlockPos h = GsGuhschool.anker("rattenhok_midden");
-        if (h == null || !new AABB(h).inflate(8, 3, 8).contains(k.position())) {
-            return;
-        }
-        ServerPlayer p = GsTutorial.spelerVan(k, k.doelwit);
-        if (p != null) {
-            GsTutorial.meld(p, "rat");
-        }
-    }
-
-    private static boolean eetGekoppeld;
-
-    /** GsInventaris.eetHaak gets a link in the chain: "eten" for the tutorial (the hook that was there keeps working). */
-    static synchronized void eetHaak() {
-        if (eetGekoppeld) {
-            return;
-        }
-        eetGekoppeld = true;
-        var oud = GsInventaris.eetHaak;
-        GsInventaris.eetHaak = (p, st) -> {
-            oud.accept(p, st);
-            GsTutorial.meld(p, "eten");
-        };
     }
 
     // =====================================================================================================================
@@ -344,11 +298,20 @@ public final class GsTutorialPlekken {
             switch (soort) {
                 case "schijf" -> {
                     Item pijl = GsTutorial.item("gs_brons_pijl");
-                    if (pijl == null || GsInventaris.aantal(p, pijl) == 0 || !GsTutorial.items(1, "gs_gewoon_kortboog", "gs_eiken_kortboog").ok(p)) {
+                    boolean boog = GsTutorial.of(GsTutorial.items(1, "gs_gewoon_kortboog", "gs_eiken_kortboog"),
+                            GsTutorial.gedragen(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.WAPEN, "gs_gewoon_kortboog", "gs_eiken_kortboog")).ok(p);
+                    var d = nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtData.van(p);
+                    ItemStack koker = d.vak(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.MUNITIE);
+                    if (pijl == null || !boog || GsInventaris.aantal(p, pijl) == 0 && !koker.is(pijl)) {
                         GsBericht.stuur(p, T("oefen.geen_pijl", "Je hebt een boog en pijlen nodig. Schutter Mikmis heeft ze."));
                         return false;
                     }
-                    GsInventaris.verwijder(p, pijl, 1);
+                    if (koker.is(pijl)) {
+                        koker.shrink(1);   // (from the ammo slot first, as when shooting for real)
+                        d.zet(nl.juiced.guhs.feature.guhscape.gevecht.GsVak.MUNITIE, koker.isEmpty() ? ItemStack.EMPTY : koker);
+                    } else {
+                        GsInventaris.verwijder(p, pijl, 1);
+                    }
                     p.level().playSound(null, p.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.8f, 1.1f);
                 }
                 case "magiepop" -> {
@@ -393,6 +356,7 @@ public final class GsTutorialPlekken {
                     GsTutorial.meld(p, "spreuk");
                 }
                 case "gebedsaltaar" -> {
+                    GsGebeden.herstel(p, GsGebeden.max(p));   // (the real prayer points of agent gevecht)
                     GsBericht.stuur(p, T("oefen.bidden", "Je bidt bij het altaar. Je voelt je weer helemaal vol. Zoals een kopje thee."));
                     GsTutorial.meld(p, "altaar");
                 }

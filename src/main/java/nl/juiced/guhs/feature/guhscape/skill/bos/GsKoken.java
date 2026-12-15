@@ -42,7 +42,7 @@ public final class GsKoken {
     /** A fornuis counts as this many levels higher for burning (it burns less). */
     public static final int FORNUIS_BONUS = 5;
     /** Item ids of other agents: the meel (molen, quests) and the buckets. */
-    public static final String MEEL = "guhs:gs_meel", EMMER_WATER = "guhs:gs_emmer_water", EMMER = "guhs:gs_emmer";
+    public static final String MEEL = "guhs:gs_pot_meel", POT = "guhs:gs_pot", EMMER_WATER = "guhs:gs_emmer_water", EMMER = "guhs:gs_emmer";
 
     /**
      * A dish: id (GsBosItems.GERECHTEN), Koken level, the level from which it never burns (fire; a fornuis reaches it
@@ -242,7 +242,7 @@ public final class GsKoken {
                 return;
             }
             p.swing(InteractionHand.MAIN_HAND, true);
-            int lv = GsSkills.level(p, GsSkill.KOKEN);
+            int lv = nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.KOKEN);
             boolean gelukt = p.getRandom().nextDouble() < gerecht.kans(lv, b == Bron.FORNUIS);
             GsInventaris.voegToe(p, new ItemStack(gelukt ? gerecht.gaar() : gerecht.verbrand()));
             if (gelukt) {
@@ -273,9 +273,12 @@ public final class GsKoken {
             GsInventaris.verwijder(p, meel, 1);
             GsInventaris.verwijder(p, water, 1);
             GsInventaris.voegToe(p, new ItemStack(GsBosItems.BROODDEEG.get()));
-            Item emmer = GsBosItems.item(EMMER);
+            Item emmer = GsBosItems.item(EMMER), pot = GsBosItems.item(POT);
             if (emmer != null) {
                 GsInventaris.voegToe(p, new ItemStack(emmer));
+            }
+            if (pot != null) {
+                GsInventaris.voegToe(p, new ItemStack(pot));   // (the pot of flour leaves an empty pot)
             }
             GsBericht.stuur(p, "gui.guhs.guhscape.bos.koken.deeg");
             return true;
@@ -283,7 +286,7 @@ public final class GsKoken {
         Item deeg = GsBosItems.BROODDEEG.get();
         Item vis = a == deeg ? b : b == deeg ? a : null;
         if (vis != null && pasteivis(vis)) {
-            if (GsSkills.level(p, GsSkill.KOKEN) < Gerecht.VISPASTEITJE.level) {
+            if (nl.juiced.guhs.feature.guhscape.gevecht.GsBoosts.effectief(p, GsSkill.KOKEN) < Gerecht.VISPASTEITJE.level) {
                 GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.bos.koken.te_laag", Gerecht.VISPASTEITJE.level,
                         GsBosItems.naam(Gerecht.VISPASTEITJE.gaar())));
                 return true;

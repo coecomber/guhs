@@ -15,6 +15,9 @@ import net.minecraft.world.item.Items;
  */
 public enum GsItemActie {
     EET("eet"),
+    DRINK("drink"),
+    HANTEER("hanteer"),
+    DRAAG("draag"),
     ZETTEN("zetten"),   // (golf 3 skills-bos: lay a trap)
     BEGRAAF("begraaf"),
     SCHOONMAKEN("schoonmaken"),   // (golf 3, skills-dorp: a dirty herb)
@@ -47,13 +50,14 @@ public enum GsItemActie {
         if (st.isEmpty()) {
             return l;
         }
-        if (eetbaar(st)) {
+        if (eetbaar(st) || nl.juiced.guhs.feature.guhscape.gevecht.GsEten.isEten(st)) {
             l.add(EET);
         }
+        nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtItems.acties(st, l);   // (gevecht: Drinken / Hanteren / Dragen)
         if (nl.juiced.guhs.feature.guhscape.skill.bos.GsJagen.ValSoort.van(st.getItem()) != null) {
             l.add(ZETTEN);   // (golf 3 skills-bos)
         }
-        if (st.is(Items.BONE)) {
+        if (st.is(Items.BONE) || nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtItems.isBot(st)) {
             l.add(BEGRAAF);
         }
         if (nl.juiced.guhs.feature.guhscape.skill.dorp.Kruidenkunde.isVuilKruid(st)) {

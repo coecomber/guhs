@@ -54,9 +54,7 @@ public final class GsKlikken {
                 }
             }
             case "aanval" -> {
-                if (e instanceof GsKip kip && kip.levend()) {
-                    GsTick.vervang(p, new GsActies.Vecht(kip));
-                }
+                nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, e);   // (gevecht: every GsVechter)
             }
             case "pak" -> {
                 if (e instanceof ItemEntity it && !it.isRemoved()) {
@@ -71,7 +69,7 @@ public final class GsKlikken {
             }
             case "onderzoek" -> onderzoek(p, level, e, k.pos());
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
-            case "ritme_aanval", "ritme_onderzoek" -> nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.klik(p, k.actie(), e);   // (golf 3: ritme arena)
+            case "ritme_aanval", "ritme_onderzoek", "ritme_sifon" -> nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.klik(p, k.actie(), e, k.pos());   // (golf 3: ritme arena)
             default -> {
                 if (k.actie().startsWith("dorp:")) {
                     nl.juiced.guhs.feature.guhscape.skill.dorp.DorpKlik.klik(p, k.actie(), e, k.pos());   // (golf 3, skills-dorp)
@@ -87,8 +85,10 @@ public final class GsKlikken {
     }
 
     private static void onderzoek(ServerPlayer p, ServerLevel level, Entity e, BlockPos pos) {
-        if (e instanceof GsKip) {
-            GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek.kip");
+        if (e instanceof nl.juiced.guhs.feature.guhscape.mob.GsMonsterEntity m) {
+            GsBericht.stuur(p, m.gsBrein().soort.onderzoek());   // (gevecht: every monster's own examine text)
+        } else if (e instanceof nl.juiced.guhs.feature.guhscape.ritme.RitmeMika) {
+            GsBericht.stuur(p, "gui.guhs.guhscape.ritme.onderzoek");   // (golf 3 afronding: the ritme-Mika)
         } else if (e instanceof ItemEntity it) {
             GsBericht.stuur(p, "gui.guhs.guhscape.onderzoek.item." + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.getItem().getItem()).getPath());
         } else {
