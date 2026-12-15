@@ -169,7 +169,9 @@ final class GsDierentuin {
         int n = 0;
         for (List<Plek> rij : rijen()) {
             for (Plek p : rij) {
-                for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(p.tile()).inflate(1.5, 3, 1.5), e -> e.entityTags().contains(TAG))) {
+                Vec3 plek = Vec3.atBottomCenterOf(p.tile());
+                for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(p.tile()).inflate(2, 3, 2),
+                        e -> e.entityTags().contains(TAG) && e.position().subtract(plek).horizontalDistance() < 1.2)) {   // (an older one on this very spot; not a big neighbour)
                     e.discard();
                 }
                 Entity e = p.stuk().maak().apply(level, p.tile());

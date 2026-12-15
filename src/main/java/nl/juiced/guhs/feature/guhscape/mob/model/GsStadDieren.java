@@ -35,7 +35,11 @@ public final class GsStadDieren {
         return false;
     }
 
-    public static class Koe extends Cow implements GeoEntity {
+    /** The town's animals (GsStad.magErin lets them in on both sides; the client knows no entity tags). */
+    public interface Dier {
+    }
+
+    public static class Koe extends Cow implements GeoEntity, Dier {
         private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
         public Koe(EntityType<? extends Koe> type, Level level) {
@@ -53,7 +57,7 @@ public final class GsStadDieren {
         }
     }
 
-    public static class Schaap extends Sheep implements GeoEntity {
+    public static class Schaap extends Sheep implements GeoEntity, Dier {
         private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
         public Schaap(EntityType<? extends Schaap> type, Level level) {

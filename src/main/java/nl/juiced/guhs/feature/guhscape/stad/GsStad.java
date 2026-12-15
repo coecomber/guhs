@@ -170,7 +170,8 @@ public final class GsStad {
 
     /** Is this entity one of the town's own (the kern turns every other mob away in Guhscape)? One line in GsKern. */
     public static boolean magErin(Entity e) {
-        return e instanceof GsStadGuh || e.entityTags().contains(TAG);
+        return e instanceof GsStadGuh || e.entityTags().contains(TAG)
+                || e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsStadDieren.Dier;   // (golf 4: the town's cows / sheep, also client side: tags are not synced)
     }
 
     // =====================================================================================================================
