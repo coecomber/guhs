@@ -33,7 +33,7 @@ final class RitmeBord {
         CompoundTag transform = new CompoundTag();
         transform.put("translation", floats(0, 0, 0));
         transform.put("left_rotation", floats(0, 0, 0, 1));
-        transform.put("scale", floats(0.9f, 0.9f, 0.9f));
+        transform.put("scale", floats(1.3f, 1.3f, 1.3f));
         transform.put("right_rotation", floats(0, 0, 0, 1));
         tag.put("transformation", transform);
         Nbt.load(d, tag);

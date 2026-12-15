@@ -148,7 +148,7 @@ public final class RitmeClient {
         boolean rood = h.kant() >= 0;
         String getal = Integer.toString(h.totSlag());
         int cellen = Math.max(1, h.interval()), cel = cellen > 6 ? 4 : 6;
-        int bw = Math.max(cellen * (cel + 1) + 1, 22), x0 = cx - bw / 2, y0 = cy - 24;
+        int bw = Math.max(cellen * (cel + 1) + 1, 22), x0 = cx - bw / 2, y0 = Math.max(32, cy - 24);   // (never over the top box)
         g.fill(x0 - 1, y0 - 1, x0 + bw + 1, y0 + 23, rood ? 0xFFB01818 : RAND);
         g.fill(x0, y0, x0 + bw, y0 + 22, HOUT);
         g.pose().pushMatrix();

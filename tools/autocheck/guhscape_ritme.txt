@@ -66,16 +66,19 @@ shot ritme_06_beat_k gui
 wait 6
 shot ritme_06_beat_l gui
 
-section hover over the Mika (menu line top left)
-mouse 213 60
+section hover over the Mika (menu line top left) and its right-click menu
+mouse 213 37
 wait 4
 shot ritme_07_hover gui
-mouse 213 80
-wait 4
-shot ritme_07_hover2 gui
+rclick 213 37
+wait 6
+shot ritme_07_menu gui
 mouse 400 20
+wait 4
 
-section attack: walk to a melee spot, hit him between the slams
+section attack: walk to a melee spot, hit him between the slams (strong: level 99 Aanvallen + Kracht)
+/guhs guhscape xp aanvallen 1000000
+/guhs guhscape xp kracht 1000000
 /guhs guhscape rennen aan
 /guhs guhscape ritme aanval
 wait 50
@@ -92,6 +95,13 @@ wait 24
 shot ritme_09_dichtbij_b gui
 wait 24
 shot ritme_09_dichtbij_c gui
+
+section the Mika falls: time + record on the board, back where we came from
+wait 140
+shot ritme_09_gewonnen gui
+/guhs guhscape ritme info
+wait 100
+shot ritme_09_terug_na_winst gui
 
 section hard
 /guhs guhscape ritme moeilijk

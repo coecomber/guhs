@@ -74,7 +74,7 @@ public final class RitmeArena {
     /** Where the Mika's front row lies (middle-relative z: the Mika's frame z 0) and where you start (middle-relative z). */
     public static final int ANKER_Z = -6, START_Z = 8;
     /** Raise to have every slot built again. */
-    public static final int VERSIE = 1;
+    public static final int VERSIE = 2;
     /** Time limit of a fight (game ticks: 3 minutes). */
     public static final int LIMIET = 300;
     /** Count-down ticks and the ticks between the end and being sent back. */
@@ -612,7 +612,7 @@ public final class RitmeArena {
     /**
      * The arena: a sandstone base, the sand circle ({@link #STRAAL}) with a cut-sandstone ring and a pink guh face in the middle, a low
      * wall round it with 12 pillars (guh ears on top), a high back wall behind the Mika, four pillars on the plain (out of reach of
-     * the slams), barriers where the Mika's body is, and the scoreboard on the ring wall left of the start.
+     * the slams), barriers where the Mika's body is, and the scoreboard above the back wall.
      */
     public static void bouw(ServerLevel level, int slot) {
         BlockPos m = midden(slot);
@@ -672,15 +672,15 @@ public final class RitmeArena {
                 }
             }
         }
-        // the scoreboard floats above the ring wall, left of the start
-        level.setBlock(m.offset(BORD[0], 1, BORD[1]), roze, f);
-        bord(level, slot);
+        bord(level, slot);   // (the scoreboard floats above the back wall, right of the Mika)
     }
 
     /** The pillars on the plain (middle-relative x, z). */
     static final int[][] ZUILEN = {{-7, 3}, {7, 3}, {-4, 7}, {4, 7}};
     /** The scoreboard's pedestal (middle-relative x, z). */
-    static final int[] BORD = {-8, 9};
+    static final int[] BORD = {5, -12};
+    /** Its height above the feet level (over the back wall, right of the Mika). */
+    static final int BORD_Y = 5;
 
     private static BlockState vloerBlok(int dx, int dz, double d, BlockState zand, BlockState ring, BlockState roze) {
         if (d >= 9.0 && d < 9.9) {
@@ -742,10 +742,10 @@ public final class RitmeArena {
 
     static void bord(ServerLevel level, int slot) {
         BlockPos m = midden(slot);
-        BlockPos plek = m.offset(BORD[0], 2, BORD[1]);   // (on top of the ring wall's pink cap)
+        BlockPos plek = m.offset(BORD[0], BORD_Y, BORD[1]);
         level.getChunk(plek);
         for (net.minecraft.world.entity.Display.TextDisplay oud : level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
-                new net.minecraft.world.phys.AABB(plek).inflate(3), e -> e.entityTags().contains(BORD_TAG))) {
+                new net.minecraft.world.phys.AABB(m).inflate(20), e -> e.entityTags().contains(BORD_TAG))) {
             oud.discard();
         }
         net.minecraft.world.entity.Display.TextDisplay bord = RitmeBord.maak(level, bordTekst(level));

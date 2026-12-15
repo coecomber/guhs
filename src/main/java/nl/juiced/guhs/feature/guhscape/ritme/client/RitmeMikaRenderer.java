@@ -21,4 +21,10 @@ public class RitmeMikaRenderer extends GeoEntityRenderer<RitmeMika, LivingEntity
         withScale(SCHAAL);
         this.shadowRadius = 0.45f * SCHAAL;
     }
+
+    /** No name above his head (the menu line and the HUD name him, as in the genre). */
+    @Override
+    public boolean shouldShowName(RitmeMika mika, double afstandSq) {
+        return false;
+    }
 }
