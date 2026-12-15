@@ -234,6 +234,7 @@ public final class GsUiClient {
         GsZijpaneel.teken(g, hx, hy, tip);
         GsMinimap.teken(g, hx, hy, tip);
         GsXpDruppels.teken(g);
+        nl.juiced.guhs.feature.guhscape.quest.client.GsQuestHud.teken(g, hx, hy, tip);   // (golf 3 quests: tracker, conversation box, minimap arrow, scroll)
         Component muis = GsZijpaneel.muisTekst(hx, hy);
         if (muis != null) {
             GsUiTeken.tekst(g, muis, 4, 4, GsUiTeken.TEKST);
@@ -270,7 +271,7 @@ public final class GsUiClient {
     }
 
     static boolean raakt(double mx, double my) {
-        return GsZijpaneel.raakt(mx, my) || GsMinimap.raakt(mx, my) || GsChatPaneel.raakt(mx, my);
+        return GsZijpaneel.raakt(mx, my) || GsMinimap.raakt(mx, my) || GsChatPaneel.raakt(mx, my) || nl.juiced.guhs.feature.guhscape.quest.client.GsQuestHud.raakt(mx, my);
     }
 
     /** Kern ({@code GsInvoer.uiRaakt}): is this point (GUI-scaled coordinates) on the interface? */
@@ -316,6 +317,11 @@ public final class GsUiClient {
             INGEDRUKT.add(knop);
             return;
         }
+        if (nl.juiced.guhs.feature.guhscape.quest.client.GsQuestHud.druk(mx, my, knop, raakt(mx, my))) {   // (golf 3 quests: conversation box first)
+            e.setCanceled(true);
+            INGEDRUKT.add(knop);
+            return;
+        }
         if (GsZijpaneel.raakt(mx, my)) {
             GsZijpaneel.druk(mx, my, knop);
         } else if (GsMinimap.raakt(mx, my)) {
@@ -344,6 +350,9 @@ public final class GsUiClient {
         if (GsChatPaneel.raakt(mx, my)) {
             GsChatPaneel.scroll(delta);
             return true;
+        }
+        if (GsZijpaneel.raakt(mx, my) && nl.juiced.guhs.feature.guhscape.quest.client.GsQuestTab.scroll(delta)) {
+            return true;   // (golf 3 quests: the journal scrolls)
         }
         return raakt(mx, my);
     }

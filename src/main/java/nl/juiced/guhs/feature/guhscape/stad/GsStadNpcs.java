@@ -2,6 +2,8 @@ package nl.juiced.guhs.feature.guhscape.stad;
 
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 
 import javax.annotation.Nullable;
 
@@ -42,10 +44,24 @@ public final class GsStadNpcs {
     /** How many sample lines each NPC has (lang ...stad.npc.&lt;id&gt;.zin1..N). */
     static final int ZINNEN = 2;
 
+    /** An extra townsguh placed by another slice (golf 3 quests: Molenaar Wiekewaai, the inventor, the proefveld copies). */
+    public record Extra(String id, BlockPos plek, float yaw, List<GuhClothes> kleren, String naamSleutel) {
+    }
+
+    /** Extra townsguhs, kept at their spots like the town's own ({@link #onderhoud}); world positions. */
+    public static final List<Extra> EXTRA = new CopyOnWriteArrayList<>();
+    /** golf 3 quests: "Praten-met" opens the conversation box instead of a chat line (true = handled). */
+    public static volatile BiPredicate<ServerPlayer, GsStadGuh> praatHaak = (p, g) -> false;
+
     private GsStadNpcs() {
     }
 
     public static String naamSleutel(String id) {
+        for (Extra x : EXTRA) {
+            if (x.id().equals(id)) {
+                return x.naamSleutel();
+            }
+        }
         return "gui.guhs.guhscape.stad.npc." + id;
     }
 
@@ -67,6 +83,15 @@ public final class GsStadNpcs {
                 }
             }
         }
+        for (Extra x : EXTRA) {
+            if (!level.isPositionEntityTicking(x.plek())) {
+                continue;
+            }
+            List<GsStadGuh> daar = level.getEntitiesOfClass(GsStadGuh.class, new AABB(x.plek()).inflate(3), g -> x.id().equals(g.npcId) && !g.isRemoved());
+            if (daar.isEmpty()) {
+                spawn(level, x.id(), x.plek(), x.yaw());
+            }
+        }
     }
 
     @Nullable
@@ -80,7 +105,13 @@ public final class GsStadNpcs {
         g.snapTo(plek.getX() + 0.5, plek.getY(), plek.getZ() + 0.5, yaw, 0f);
         g.setYHeadRot(yaw);
         g.setYBodyRot(yaw);
-        for (GuhClothes c : KLEREN.getOrDefault(id, List.of())) {
+        List<GuhClothes> kleren = KLEREN.get(id);
+        for (Extra x : EXTRA) {
+            if (kleren == null && x.id().equals(id)) {
+                kleren = x.kleren();
+            }
+        }
+        for (GuhClothes c : kleren == null ? List.<GuhClothes>of() : kleren) {
             g.wear(c);
         }
         g.setCustomName(Component.translatable(naamSleutel(id)));
@@ -137,7 +168,9 @@ public final class GsStadNpcs {
                 return Stand.KLAAR;
             }
             GsTick.loper(p).kijkNaar(Vec3.atCenterOf(plek));
-            zeg(p, guh);
+            if (!praatHaak.test(p, guh)) {
+                zeg(p, guh);
+            }
             return Stand.KLAAR;
         }
     }

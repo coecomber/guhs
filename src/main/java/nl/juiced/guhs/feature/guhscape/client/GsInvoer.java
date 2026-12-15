@@ -235,6 +235,7 @@ public final class GsInvoer {
         nl.juiced.guhs.feature.guhscape.guhschool.client.GsGuhschoolClient.regels(uit, gx, gy);   // (golf 3 guhschool: guides, "Instappen" the boat)
         nl.juiced.guhs.feature.guhscape.skill.dorp.client.DorpClient.regels(uit, gx, gy);   // (golf 3, skills-dorp)
         nl.juiced.guhs.feature.guhscape.skill.bos.client.GsBosClient.regels(uit, gx, gy);   // (golf 3 skills-bos: fishing spots, fires, traps)
+        nl.juiced.guhs.feature.guhscape.quest.client.GsQuestClient.regels(uit, gx, gy);   // (golf 3 quests: the farm)
         return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 
