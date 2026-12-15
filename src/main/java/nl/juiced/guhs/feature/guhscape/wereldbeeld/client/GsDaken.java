@@ -37,6 +37,8 @@ import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
  * {@code snede = 69 + 6e} up: on the street the roofs and the castle's battlements go, the walls stay; up a staircase to an upper
  * floor (feet 68+) the cut moves to 75, so that floor stays visible. A fixed grid (not "your feet + n") means the same place
  * always looks the same, and small steps (a stair onto the bridge, the courtyard one up) never change anything.
+ * <b>Indoors</b> ({@link #binnen}: a ceiling over you) the cut drops to your feet + {@link #BINNEN}, so only two rows of wall
+ * stay: from the slanted camera a full-height front wall would hide your guh inside the room.
  * <p><b>What is hidden</b> above the cut ({@link #verborgen}): with {@code daken.verbergen} every block that is not terrain
  * (dirt/grass/stone/sand/gravel/ores/snow/ice/clay/natural sandstone, any liquid) and not a tree, plus plants that stood on
  * something hidden; with {@code daken.boomkruinen} the leaves of trees too (trunks always stay: you chop them).
@@ -54,6 +56,8 @@ public final class GsDaken {
     public static final int BASIS = 62, HOOGTE = 6;
     /** How far (chunks, each way) sections are re-meshed when the setting changes. */
     public static final int STRAAL = 5;
+    /** Indoors the cut is this far above your feet (two rows of wall stay), lower than the storey's own when that is higher. */
+    public static final int BINNEN = 2;
     /** The section band re-meshed: from {@code snede - ONDER} (light and neighbour faces under the cut) to {@code snede + BOVEN}. */
     private static final int ONDER = 12, BOVEN = 64;
     private static final BlockState LUCHT = Blocks.AIR.defaultBlockState();
@@ -286,7 +290,12 @@ public final class GsDaken {
         }
         int nieuw = 0;
         if (p != null && lv != null && GsCamera.actief() && (daken || kruinen)) {
-            nieuw = maak(snedeVoor(etage(Mth.floor(p.getY() + 1e-3))), daken, kruinen);
+            int voet = Mth.floor(p.getY() + 1e-3);
+            int snede = snedeVoor(etage(voet));
+            if (daken && binnen(lv, p.getBlockX(), voet, p.getBlockZ())) {
+                snede = Math.min(snede, voet + BINNEN);   // (indoors: walls cut low, else the near wall hides your guh)
+            }
+            nieuw = maak(snede, daken, kruinen);
         }
         int oud = sig;
         if (nieuw != oud) {
@@ -296,6 +305,26 @@ public final class GsDaken {
         } else if (++teller % 4 == 0 && nieuw != 0) {
             ververs(p, nieuw, nieuw);
         }
+    }
+
+    /**
+     * Is the player indoors: a ceiling (something built, not leaves or terrain) within 10 blocks above at least 7 of the 9
+     * columns round them? (A market stall's canopy is not a ceiling; a room, a gate passage or a staircase is.)
+     */
+    static boolean binnen(Level lv, int x, int voet, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        int gedekt = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int y = voet + 2; y <= voet + 10; y++) {
+                    if (soort(lv.getBlockState(m.set(x + dx, y, z + dz))) == GEWOON) {
+                        gedekt++;
+                        break;
+                    }
+                }
+            }
+        }
+        return gedekt >= 7;
     }
 
     /** Marks the sections near the player in the band of {@code band}'s cut whose stamp is not {@code s}. */

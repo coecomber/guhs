@@ -79,10 +79,13 @@ clientcmd gsbeeld muis -20.5 65.6 -12.5
 wait 12
 shot wb_10_tooltip_eik_groen gui
 /guhs guhscape loop 8 -3
-wait 160
+wait 200
 clientcmd gsbeeld muis kip
-wait 10
+wait 2
 shot wb_11_tooltip_kip gui
+clientcmd gsbeeld muis kip
+wait 2
+shot wb_11b_tooltip_kip gui
 
 section a two-storey test house (x 18..28, z -32..-24): ground floor, stairs inside, upper floor at y 69 (feet 70)
 /fill 17 63 -33 29 77 -23 minecraft:air
@@ -112,10 +115,10 @@ section a two-storey test house (x 18..28, z -32..-24): ground floor, stairs ins
 /setblock 22 70 -26 minecraft:lantern
 wait 20
 /guhs guhscape loop 23 -21
-wait 120
+wait 240
 shot wb_12_huis_buiten_daken_weg gui
 /guhs guhscape loop 23 -27
-wait 80
+wait 200
 clientcmd gsbeeld info
 shot wb_13_huis_beneden_daken_weg gui
 clientcmd gsbeeld daken.verbergen uit
@@ -126,10 +129,12 @@ wait 40
 
 section up the stairs (two walks: the stair middle, then the upper floor)
 /guhs guhscape loop 19 -28
-wait 80
+wait 200
+/guhs guhscape info
+shot wb_15a_huis_trap gui
 clientcmd gsbeeld info
 /guhs guhscape loop 23 -28
-wait 100
+wait 200
 clientcmd gsbeeld info
 wait 40
 shot wb_15_huis_boven gui
