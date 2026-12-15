@@ -31,7 +31,7 @@ import nl.juiced.guhs.feature.guhscape.stad.GsStad;
  * {@code /guhs guhscape dorp bouw} builds both anew.
  */
 public final class DorpBouw {
-    public static final int VERSIE = 1;
+    public static final int VERSIE = 2;   // (2: the invisible walls two high: one high you could step up onto them)
     static final String TAG = "gs_dorp";
     private static final int VLAG = Block.UPDATE_CLIENTS;
 
@@ -158,7 +158,6 @@ public final class DorpBouw {
     }
 
     private static void zetNeer(ServerLevel level, Entity e, BlockPos p, float yaw) {
-        e.addTag(GsStad.TAG);   // (the kern only lets the town's own creatures into Guhscape)
         e.addTag(TAG);
         e.snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw, 0f);
         e.setYHeadRot(yaw);
@@ -384,6 +383,7 @@ public final class DorpBouw {
             for (BlockPos g : pl.grond()) {
                 zet(level, g, Blocks.COARSE_DIRT.defaultBlockState());
                 zet(level, g.above(), Blocks.BARRIER.defaultBlockState());
+                zet(level, g.above(2), Blocks.BARRIER.defaultBlockState());
             }
             // paths round it
             for (int x = pl.min.getX() - 1; x <= pl.max.getX() + 1; x++) {
@@ -492,6 +492,7 @@ public final class DorpBouw {
         for (int x = 18; x <= 26; x++) {
             zet(level, a.offset(x, -1, 0), Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
             zet(level, a.offset(x, 0, 0), Blocks.BARRIER.defaultBlockState());
+            zet(level, a.offset(x, 1, 0), Blocks.BARRIER.defaultBlockState());
         }
         for (int[] lelie : new int[][] {{20, -3}, {23, 2}, {24, -2}, {21, 3}}) {
             zet(level, a.offset(lelie[0], 0, lelie[1]), Blocks.LILY_PAD.defaultBlockState());
@@ -519,6 +520,7 @@ public final class DorpBouw {
                 zet(level, a.offset(x, 3, z), Blocks.SPRUCE_PLANKS.defaultBlockState());
                 if (z != 0) {
                     zet(level, a.offset(x, 4, z), Blocks.BARRIER.defaultBlockState());
+                    zet(level, a.offset(x, 5, z), Blocks.BARRIER.defaultBlockState());
                 }
             }
         }

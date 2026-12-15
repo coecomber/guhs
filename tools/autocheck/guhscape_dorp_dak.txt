@@ -1,0 +1,27 @@
+# skills-dorp: the barn roof must only be crossed via the chimney obstacle (2-high invisible walls).
+section setup
+/gamemode creative
+/time set noon
+guiscale 2
+wait 40
+/guhs guhscape in
+wait 100
+waitrender 300
+/guhs guhscape dorp bouw
+wait 60
+
+section roof
+/guhs guhscape dorp tp ks behendigheid
+wait 40
+/guhs guhscape dorp klik ks_obstakel_ladder:over
+wait 900
+/guhs guhscape dorp klik ks_obstakel_hooiberg:over
+wait 200
+mouse 10 10
+shot dorp_20_dak_geblokt gui
+/guhs guhscape dorp klik ks_obstakel_schoorsteen:over
+wait 120
+/guhs guhscape dorp klik ks_obstakel_hooiberg:over
+wait 160
+shot dorp_21_dak_ronde gui
+quit

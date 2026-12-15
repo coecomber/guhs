@@ -150,6 +150,7 @@ public final class DorpClient {
                 for (BlockPos g : pl.grond()) {
                     zet(level, g, grond);
                     zet(level, g.above(), plant);
+                    zet(level, g.above(2), Blocks.AIR.defaultBlockState());   // (the upper invisible wall: not in the way of your clicks)
                 }
             } else if (pl.soort == DorpPlekken.Soort.COMPOSTBAK) {
                 int n = 0;

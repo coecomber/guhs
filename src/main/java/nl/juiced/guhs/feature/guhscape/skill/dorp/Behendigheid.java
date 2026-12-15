@@ -108,7 +108,7 @@ public final class Behendigheid {
                             f(3.5, 4.7, 0, 0), f(4, 5.2, 0, 0), f(4.5, 6, 1.3, 0), f(5, 6.8, 0, 0), f(6, 8, 0, 0)},
                     p(11, 0, 0), new double[][] {f(0, 0, 0, 0), f(1, 1.2, 0, 0), f(1.5, 2, 1.3, 0), f(2, 2.8, 0, 0), f(2.5, 3.3, 0, 0),
                             f(3, 3.7, 0.6, 0), f(3.5, 3.4, 0.15, 0), f(4, 3, 0, 0)}),
-            new Obstakel("molenbalk", 2, "balanceren_over", 1, 10, 170, 300, 1, 3, p(18, -1, 0, 26, 0, 0), p(17, 0, 0), p(27, 0, 0),
+            new Obstakel("molenbalk", 2, "balanceren_over", 1, 10, 170, 300, 1, 3, p(18, -1, 0, 26, 1, 0), p(17, 0, 0), p(27, 0, 0),
                     new double[][] {f(0, 0, 0, 0), f(1, 1.1, 0, 0.08), f(2, 2.2, 0, -0.1), f(3, 3.3, 0, 0.1), f(4, 4.4, 0, -0.08), f(5, 5.5, 0, 0.1),
                             f(6, 6.6, 0, -0.1), f(7, 7.7, 0, 0.08), f(8, 8.8, 0, 0), f(9, 10, 0, 0)},
                     p(22, 0, 5), new double[][] {f(0, 0, 0, 0), f(1, 1.1, 0, 0.08), f(2, 2.2, 0, -0.1), f(3, 3.3, 0, 0.18), f(3.5, 3.8, -0.2, 0.5),
@@ -253,7 +253,7 @@ public final class Behendigheid {
         public void gestopt(ServerPlayer p) {
             if (tickNr >= 0 && basis != null) {
                 // (never left halfway: something stopped the script, e.g. logging out: put the guh on the end tile)
-                GsBeweging.zet(p, pl.anker.offset(rel(o.eind, o.start)));
+                GsBeweging.zet(p, pl.anker.offset(rel(faalt ? o.faalEind : o.eind, o.start)));
                 DorpBezig.vrij(p);
             }
         }

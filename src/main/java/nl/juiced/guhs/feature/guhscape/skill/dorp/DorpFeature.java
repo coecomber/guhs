@@ -95,6 +95,11 @@ public final class DorpFeature {
         });
     }
 
+    /** Our own NPCs may be in Guhscape (one line in GsKern's mob filter; that filter also runs on the client, where tags are unknown). */
+    public static boolean magErin(net.minecraft.world.entity.Entity e) {
+        return e instanceof DorpMika || e instanceof DorpKraamGuh;
+    }
+
     public static void payloads(PayloadRegistrar registrar) {
         DorpPayloads.register(registrar);
     }
@@ -171,6 +176,9 @@ public final class DorpFeature {
         dorp.then(Commands.literal("klik").then(Commands.argument("actie", StringArgumentType.greedyString()).executes(c -> {
             // (test helper: the same as a menu line "dorp:<plek>:<option>")
             ServerPlayer p = c.getSource().getPlayerOrException();
+            if (DorpBezig.weigert(p)) {
+                return 0;   // (like a real click: ignored while busy)
+            }
             DorpKlik.klik(p, "dorp:" + StringArgumentType.getString(c, "actie"), null, p.blockPosition());
             return 1;
         })));

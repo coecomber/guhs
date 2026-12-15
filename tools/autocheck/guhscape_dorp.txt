@@ -23,16 +23,16 @@ wait 20
 mouse 10 10
 shot dorp_01_tuin gui
 /guhs guhscape dorp klik ks_moestuin_1:harken
-wait 160
+wait 300
 shot dorp_02_geharkt gui
 /guhs guhscape dorp klik ks_moestuin_1:planten
 wait 60
 /guhs guhscape dorp klik ks_bloem:harken
-wait 160
+wait 300
 /guhs guhscape dorp klik ks_bloem:planten
 wait 60
 /guhs guhscape dorp klik ks_kruid:harken
-wait 160
+wait 300
 /guhs guhscape dorp klik ks_kruid:planten
 wait 60
 /guhs guhscape dorp groei 4
@@ -56,6 +56,8 @@ wait 60
 waitrender 300
 mouse 10 10
 shot dorp_07_kramen gui
+/execute if entity @e[type=guhs:gs_dorp_mika]
+/execute if entity @e[type=guhs:gs_dorp_kraam_guh]
 /guhs guhscape dorp klik ks_kraam_koekkraam:stelen
 wait 40
 shot dorp_08_gestolen gui
@@ -71,31 +73,31 @@ rscroll 480 270 2
 wait 10
 shot dorp_10_baan gui
 /guhs guhscape dorp klik ks_obstakel_hooibalen:over
-wait 30
+wait 60
 shot dorp_11_hooibalen gui
-wait 50
+wait 60
 /guhs guhscape dorp klik ks_obstakel_hekjes:over
-wait 30
+wait 60
 shot dorp_12_hekjes gui
-wait 60
+wait 80
 /guhs guhscape dorp klik ks_obstakel_molenbalk:over
-wait 40
-shot dorp_13_molenbalk gui
-wait 90
-/guhs guhscape dorp klik ks_obstakel_touw:over
-wait 26
-shot dorp_14_touw gui
 wait 60
-/guhs guhscape dorp klik ks_obstakel_ladder:over
-wait 30
-shot dorp_15_ladder gui
-wait 40
-/guhs guhscape dorp klik ks_obstakel_schoorsteen:over
-wait 40
-/guhs guhscape dorp klik ks_obstakel_hooiberg:over
-wait 18
-shot dorp_16_springen gui
+shot dorp_13_molenbalk gui
+wait 120
+/guhs guhscape dorp klik ks_obstakel_touw:over
 wait 50
+shot dorp_14_touw gui
+wait 100
+/guhs guhscape dorp klik ks_obstakel_ladder:over
+wait 50
+shot dorp_15_ladder gui
+wait 80
+/guhs guhscape dorp klik ks_obstakel_schoorsteen:over
+wait 80
+/guhs guhscape dorp klik ks_obstakel_hooiberg:over
+wait 30
+shot dorp_16_springen gui
+wait 80
 shot dorp_17_ronde gui
 
 section the dorpsveld next to the test area
