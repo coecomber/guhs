@@ -129,14 +129,18 @@ public final class GsBosWereld {
                 List.of(GsJagen.Beest.KWETTERPIEPER, GsJagen.Beest.PATRIJS, GsJagen.Beest.WOLPLUISJE)));
         // the Guhschool island (golf 3 tutorial; positions: guhschool.GsTutorialPlekken): the pond (nets) and the snare field
         int[] v = nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.vijverDoos();
-        groep("guhschool_vijver", false, v[0], v[1], v[2], v[3], NET);
+        if (!nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.doorWereld()) {   // (golf 4 lader: on the new island the csv's school_vis group)
+            groep("guhschool_vijver", false, v[0], v[1], v[2], v[3], NET);
+        }
         GsJagen.VELDEN.add(new GsJagen.Jaagveld("guhschool_strikken", nl.juiced.guhs.feature.guhscape.guhschool.GsTutorialPlekken.strikveld(),
                 List.of(GsJagen.Beest.KWETTERPIEPER)));
         // the POC test area (around 0, 64, 0): the pond, an oven by the path, a meadow south-east
-        groep("test_vijver", false, -16, 4, -4, 15, NET, VLIEG, KOOI);
-        FORNUIZEN.add(new Fornuis(new BlockPos(13, 64, 3), Direction.NORTH, false));
-        GsJagen.VELDEN.add(new GsJagen.Jaagveld("test_wei", new AABB(14, 60, 12, 29, 70, 29),
-                List.of(GsJagen.Beest.KWETTERPIEPER, GsJagen.Beest.PATRIJS, GsJagen.Beest.WOLPLUISJE)));
+        if (!nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied.onderWereld()) {   // (golf 4 lader: the new world lies there)
+            groep("test_vijver", false, -16, 4, -4, 15, NET, VLIEG, KOOI);
+            FORNUIZEN.add(new Fornuis(new BlockPos(13, 64, 3), Direction.NORTH, false));
+            GsJagen.VELDEN.add(new GsJagen.Jaagveld("test_wei", new AABB(14, 60, 12, 29, 70, 29),
+                    List.of(GsJagen.Beest.KWETTERPIEPER, GsJagen.Beest.PATRIJS, GsJagen.Beest.WOLPLUISJE)));
+        }
     }
 
     /**

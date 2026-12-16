@@ -11,7 +11,6 @@ import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
-import nl.juiced.guhs.Guhs;
 import nl.juiced.guhs.feature.guhscape.actie.GsActie;
 import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
@@ -241,8 +239,9 @@ public final class GsOvergangen {
         }
     }
 
+    /** The guhlden: guhs:gs_munten once a slice registers it, else gold nuggets (as dorp, quest and the POC; never air). */
     private static Item munten() {
-        return BuiltInRegistries.ITEM.getValue(Guhs.id("gs_munten"));
+        return nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.munten();
     }
 
     /** Through the way: pay, then to the target plek's feet tile / the code place / the other side of a gate; a shut way says so. */

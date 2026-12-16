@@ -258,8 +258,10 @@ public final class GsWereldLader {
                 return null;
             }
             WACHT.remove(beste);
-            boolean wissen = DWING.remove(beste) || d.cellen.containsKey(beste);
-            Bezig b = new Bezig(beste, wissen);
+            DWING.remove(beste);
+            // always cleared first (also a first placement): old code-built things in the frame (the POC test area, the old
+            // Knabbelstede scene, the old Guhschool island of an existing world) must not poke out of the new terrain
+            Bezig b = new Bezig(beste, true);
             b.plakken.addAll(plakken(p, GsWereldPakket.celI(beste), GsWereldPakket.celJ(beste)));
             return b;
         }
@@ -299,7 +301,7 @@ public final class GsWereldLader {
 
     /**
      * One slice ({@code s} = block x0, z0, x1, z1 of cell i, j) moved by {@code schuif} (game tests; ZERO in the world): the layers of
-     * the cell's pieces, or the sea. {@code wissen}: first everything in the slice's height range becomes air (a new version).
+     * the cell's pieces, or the sea. {@code wissen}: first everything in the slice's height range becomes air (the world always does: old builds go).
      */
     public static void plaatsPlak(ServerLevel level, GsWereldPakket p, int i, int j, int[] s, BlockPos schuif, boolean wissen) {
         java.util.TreeSet<Integer> lagen = p.stukken.get(GsWereldPakket.cel(i, j));
@@ -424,7 +426,7 @@ public final class GsWereldLader {
 
     /** A cell at once (also when it is in the queue or half done). */
     private static void zetCel(ServerLevel level, GsWereldPakket p, Data d, long c) {
-        boolean wissen = d.cellen.containsKey(c);
+        boolean wissen = true;   // (see volgende: a first placement clears too)
         synchronized (WACHT) {
             WACHT.remove(c);
             DWING.remove(c);

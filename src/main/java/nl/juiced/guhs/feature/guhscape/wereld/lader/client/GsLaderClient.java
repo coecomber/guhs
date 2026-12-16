@@ -51,12 +51,58 @@ public final class GsLaderClient {
         ClientPacketDistributor.sendToServer(new GsPayloads.Klik(actie, -1, pos));
     }
 
+    /**
+     * The block under this GUI point. Through hidden roofs (as GsPicker); and under a ceiling (a cave, the Molshopengangen) the
+     * camera sits inside the rock above, so everything from 3 above your feet up is skipped: else the ray hits the ceiling first.
+     */
     @Nullable
     private static BlockPos blokOnder(double gx, double gy) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(90));
-        BlockHitResult blok = mc.level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        ClipContext ctx = new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player);
+        int voet = mc.player.getBlockY();
+        BlockHitResult blok = onderPlafond(mc.level, mc.player.blockPosition()) ? new ZonderPlafond(mc.level, voet + 3).clip(ctx)
+                : nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(mc.level, ctx);
         return blok.getType() == HitResult.Type.MISS ? null : blok.getBlockPos();
+    }
+
+    /** Is there something solid over your head (2..12 above the feet)? */
+    private static boolean onderPlafond(net.minecraft.world.level.Level level, BlockPos voet) {
+        for (int dy = 2; dy <= 12; dy++) {
+            if (level.getBlockState(voet.above(dy)).isSolidRender()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The level without everything from {@code plafond} up. */
+    private record ZonderPlafond(net.minecraft.world.level.Level level, int plafond) implements net.minecraft.world.level.BlockGetter {
+        @Override
+        public net.minecraft.world.level.block.state.BlockState getBlockState(BlockPos pos) {
+            return pos.getY() >= plafond ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
+        }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
+            return getBlockState(pos).getFluidState();
+        }
+
+        @Override
+        @Nullable
+        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos) {
+            return pos.getY() >= plafond ? null : level.getBlockEntity(pos);
+        }
+
+        @Override
+        public int getHeight() {
+            return level.getHeight();
+        }
+
+        @Override
+        public int getMinY() {
+            return level.getMinY();
+        }
     }
 }

@@ -88,10 +88,13 @@ public final class GsMonsters {
     /** Every spawn point right now. */
     public static List<Spawn> alle(ServerLevel level) {
         List<Spawn> l = new ArrayList<>();
+        boolean poc = !nl.juiced.guhs.feature.guhscape.wereld.GsTestgebied.onderWereld();   // (golf 4 lader: in the new world no POC monsters, no old hokken)
         for (GsWereldData.Hok h : GsWereldData.van(level).hokken) {
-            l.add(new Spawn(hokId(h.midden), GsMonsterSoort.KIP, h.midden, h.straal, h.aantal));
+            if (poc) {
+                l.add(new Spawn(hokId(h.midden), GsMonsterSoort.KIP, h.midden, h.straal, h.aantal));
+            }
         }
-        if (GsWereldData.van(level).gebouwd > 0) {
+        if (poc && GsWereldData.van(level).gebouwd > 0) {
             l.addAll(VAST);
         }
         l.addAll(EXTRA);

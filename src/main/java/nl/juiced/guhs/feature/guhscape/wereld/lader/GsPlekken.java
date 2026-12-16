@@ -81,6 +81,7 @@ public final class GsPlekken {
             for (GsPlek x : p.plekken) {
                 m.computeIfAbsent(x.soort(), s -> new ArrayList<>()).add(x);
             }
+            GsSchoolEiland.voegToe(p, m);   // (the Guhschool's other stations on the new island, until the csv has their lines)
         }
         perSoort = m;
     }
@@ -207,7 +208,7 @@ public final class GsPlekken {
     /**
      * The Guhschool's old anchors (GsGuhschoolData.ANKER_ID) on the island of the world package: {@code anker,<id>} / a plek with
      * that id first, else this table (old anchor -> kind, id; a "#n" suffix = the n-th of that kind on the island, nearest the
-     * start first). Anchors not in the table have no place on the new island yet (see {@link #ANKER_ONTBREEKT}).
+     * start first; the island + 8 for its jetties). The other stations' anchors come from {@link GsSchoolEiland} (added as {@code anker} plekken).
      */
     public static final Map<String, String[]> ANKER_KAART = Map.ofEntries(
             Map.entry("besturing_start", new String[] {"respawn", "guhschool_start"}),
@@ -225,11 +226,8 @@ public final class GsPlekken {
             Map.entry("bos_boom_3", new String[] {"boom", "#2"}), Map.entry("bos_boom_4", new String[] {"boom", "#3"}),
             Map.entry("bos_boom_5", new String[] {"boom", "#0"}), Map.entry("bos_boom_6", new String[] {"boom", "#1"}),
             Map.entry("bos_boom_7", new String[] {"boom", "#2"}), Map.entry("bos_boom_8", new String[] {"boom", "#3"}));
-    /** The old anchors without a place on the new island (for the report and the status). */
-    public static final List<String> ANKER_ONTBREEKT = List.of("besturing_hekje", "inventaris_kist", "bos_eik", "mijn_gangetje", "ambacht_werkbank",
-            "ambacht_pottenbak", "pijlmaken_tafel", "oefenveld_pop_1..5", "schietbaan_doel_1..3", "schietbaan_stand", "magie_pop", "magie_boek",
-            "gebed_graf", "runen_altaar", "runen_steenhoop", "parcours_start/balk/stapstenen/zigzag/eind", "landbouw_vak_1/2", "kruiden_bed",
-            "kruiden_tafel", "dieverij_kraam", "dieverij_kist", "jagen_strik_1/2", "jagen_hol", "bouwen_kavel");
+    /** The old anchors without a place on the new island (decoration only; the other stations' spots: {@link GsSchoolEiland}). */
+    public static final List<String> ANKER_ONTBREEKT = GsSchoolEiland.ZONDER_PLEK;
 
     /** A Guhschool anchor from the register (see {@link #ANKER_KAART}), else null. */
     @Nullable
@@ -252,8 +250,8 @@ public final class GsPlekken {
             kid = kid.substring(0, hekje);
         }
         String kidF = kid;
-        List<GsPlek> l = new ArrayList<>(van(soort).stream().filter(x -> (kidF.isEmpty() || x.id().equals(kidF)) && x.x() >= eiland.x0()
-                && x.x() <= eiland.x1() && x.z() >= eiland.z0() && x.z() <= eiland.z1()).toList());
+        List<GsPlek> l = new ArrayList<>(van(soort).stream().filter(x -> (kidF.isEmpty() || x.id().equals(kidF)) && x.x() >= eiland.x0() - 8
+                && x.x() <= eiland.x1() + 8 && x.z() >= eiland.z0() - 8 && x.z() <= eiland.z1() + 8).toList());
         if (l.isEmpty()) {
             return null;
         }

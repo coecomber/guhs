@@ -1,7 +1,7 @@
-# 1.14 Guhscape golf 4, agent lader: the world builder's test area through the lader. A new player logs in (retro guh-pc ->
-# creator), skips the Guhschool and lands on the respawn of plekken.csv in Knabbelstede (placed from the package); the status
-# command; the Stierenwei, the Keienhol, Laatste Lantaarn (oven from the register) and the molehill: "Binnengaan" -> the arena
-# below, "Naar buiten" back up; the zone names of gebieden.csv under the minimap.
+# 1.14 Guhscape golf 4, agent lader: the FULL world v4 through the lader. A new player logs in (retro guh-pc -> creator) and lands
+# on the new Guhschool island (respawn guhschool_start); a walk past the 19 stations on the 9 places (the extra ones from
+# GsSchoolEiland); skip -> the respawn of plekken.csv in Knabbelstede; the status command; the ferry at the Knabbelkade (5 guhlden)
+# to Snorrehaven; the riool entrance in Tikkerdam (menu); the molehill: "Binnengaan" -> the arena below, "Naar buiten" back up.
 # Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_lader.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
 section setup
 /gamemode creative
@@ -18,7 +18,7 @@ wait 40
 /guhs guhscape poppetje vergeet
 wait 10
 
-section login -> creator -> skip the Guhschool -> the respawn of plekken.csv
+section login -> creator -> the new Guhschool island
 gui keep
 use 2 121 0
 wait 10
@@ -30,40 +30,87 @@ gui close
 gui keep
 wait 100
 waitrender 400
-wait 40
+wait 200
+waitrender 400
+mouse 10 10
+shot g4l_01_guhschool_start gui
+gui close
+
+section the stations of the island
+/guhs guhscape loop 895 858
+wait 160
+waitrender 300
+mouse 10 10
+shot g4l_02_schoolplein_hekje gui
+/guhs guhscape loop 913 856
+wait 160
+waitrender 300
+mouse 10 10
+shot g4l_03_parcours_strikken gui
+/guhs guhscape loop 922 864
+wait 140
+waitrender 300
+mouse 10 10
+shot g4l_04_moestuin_werkplaats gui
+/guhs guhscape loop 906 870
+wait 160
+waitrender 300
+mouse 10 10
+shot g4l_05_oefenveld_schietbaan gui
+/guhs guhscape loop 923 880
+wait 160
+waitrender 300
+mouse 10 10
+shot g4l_06_kraam_runen gui
+
+section skip -> the respawn of plekken.csv, status
 /guhs guhscape guhschool debug_overslaan
 gui close
 wait 80
 waitrender 400
 mouse 10 10
-shot g4l_01_respawn gui
+shot g4l_07_respawn gui
 /guhs guhscape wereld status
 wait 20
-shot g4l_02_status gui
+shot g4l_08_status gui
 
-section Knabbelstede from the package: walk to the Stierenwei gate
-/guhs guhscape loop 676 488
-wait 200
+section the ferry: Instappen for 5 guhlden -> Snorrehaven
+/guhs guhscape inv demo
+/guhs guhscape wereld tp 13 18
+wait 60
+waitrender 400
+/guhs guhscape loop 686 530
+wait 600
 waitrender 300
-mouse 10 10
-shot g4l_03_stierenwei gui
-
-section Laatste Lantaarn and the Keienhol (Noordkam)
-/guhs guhscape wereld tp 11 9
-wait 60
-waitrender 400
-mouse 10 10
-shot g4l_04_laatste_lantaarn gui
-/guhs guhscape loop 571 92
-wait 160
-clientcmd gsbeeld muis 572.5 64.5 94.5
+clientcmd gsbeeld muis 685.5 63.95 529.5
 wait 10
-shot g4l_05_oven_hover gui
-/guhs guhscape wereld tp 10 8
-wait 60
+rclick hier 1
+wait 6
+shot g4l_09_veerpont_menu gui
+rclick 10 10 0
+wait 4
+clientcmd gsbeeld muis 685.5 63.95 529.5
+wait 4
+rclick hier 0
+wait 160
 waitrender 400
 mouse 10 10
-shot g4l_06_noordkam gui
+shot g4l_10_snorrehaven gui
+
+section the riool entrance in Tikkerdam (menu)
+/guhs guhscape wereld tp 9 18
+wait 60
+waitrender 400
+/guhs guhscape loop 471 514
+wait 240
+waitrender 300
+clientcmd gsbeeld muis 470.5 63.2 512.5
+wait 10
+rclick hier 1
+wait 6
+shot g4l_11_riool_menu gui
+rclick 10 10 0
+wait 4
 
 section the molehill: Binnengaan -> the arena, Naar buiten -> back
 /guhs guhscape wereld tp 9 22
@@ -76,7 +123,7 @@ clientcmd gsbeeld muis 470.5 66.6 700.5
 wait 10
 rclick hier 1
 wait 6
-shot g4l_07_molshoop_menu gui
+shot g4l_12_molshoop_menu gui
 rclick 10 10 0
 wait 4
 clientcmd gsbeeld muis 470.5 66.6 700.5
@@ -85,18 +132,18 @@ rclick hier 0
 wait 120
 waitrender 300
 mouse 10 10
-shot g4l_08_molshopengangen gui
-clientcmd gsbeeld muis 470.5 51.6 710.5
+shot g4l_13_molshopengangen gui
+clientcmd gsbeeld muis 471.5 51.95 709.5
 wait 10
 rclick hier 1
 wait 6
-shot g4l_09_uitgang_menu gui
+shot g4l_14_uitgang_menu gui
 rclick 10 10 0
 wait 4
-clientcmd gsbeeld muis 470.5 51.6 710.5
+clientcmd gsbeeld muis 471.5 51.95 709.5
 wait 4
 rclick hier 0
 wait 120
 waitrender 300
 mouse 10 10
-shot g4l_10_weer_boven gui
+shot g4l_15_weer_boven gui

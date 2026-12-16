@@ -1,4 +1,9 @@
 naam,x1,z1,x2,z2,ouder
+Goblinkamp,598,452,620,480,Knabbelstede
+Hooibalenbaan,788,526,832,562,Knabbelstede
+Kiezelkuil,594,660,612,677,Knabbelstede
+Pluisaltaar,607,700,617,710,Knabbelstede
+Bouwerf Nieuwstede,612,398,648,426,Knabbelstede
 Knabbelstede,615,490,764,639,
 Hertogsburcht,713,520,746,551,Knabbelstede
 Koeienwei,677,493,703,508,Knabbelstede
@@ -7,10 +12,101 @@ Schapenwei,627,512,657,536,Knabbelstede
 Kookhuis,691,550,703,557,Knabbelstede
 Kerkje van Sint-Hooi,672,579,685,587,Knabbelstede
 Moestuin,714,586,723,596,Knabbelstede
+Knabbelkade,678,522,692,534,Knabbelstede
 Stierenwei,661,457,689,485,Knabbelstede
-Hooilanden,450,650,500,750,
+Markt,414,456,450,488,Tikkerdam
+Paleis,340,404,392,446,Tikkerdam
+Paleispark,340,448,396,500,Tikkerdam
+Westbank,320,478,334,490,Tikkerdam
+Oostbank,482,452,496,463,Tikkerdam
+Dom van Sint-Pluis,440,400,476,424,Tikkerdam
+Vonkenschool,463,533,477,547,Tikkerdam
+Grachtkwartier,456,480,500,522,Tikkerdam
+De Warme Chocomel,459,486,469,497,Grachtkwartier
+Smidse Deukje,350,523,361,531,Tikkerdam
+Smidse,365,523,375,531,Tikkerdam
+Looierij,380,523,392,531,Tikkerdam
+Gildekeuken,398,523,412,531,Tikkerdam
+Juweliersgilde,350,539,362,550,Tikkerdam
+Pijlmakerij,366,539,378,550,Tikkerdam
+Apotheek,382,539,394,550,Tikkerdam
+Smedenstraat,345,521,416,552,Tikkerdam
+Waterpoort,390,386,406,404,Tikkerdam
+Tikkerdam,314,386,506,562,
+Schuttersgilde,270,438,300,468,Tikkerdam
+Rioolmond,512,525,525,535,Tikkerdam
+Hooilanden,288,575,568,790,
+Vlasveld,300,690,345,745,Hooilanden
+Hooilanden-moestuinen,490,592,525,616,Hooilanden
+Hooiboerderij,516,640,545,654,Hooilanden
 Molshopengangen,454,684,486,716,Hooilanden
-De Noordkam,450,0,600,60,
+Prutselkring,547,599,573,625,Hooilanden
+Steenpoot,286,286,364,352,Het Knorrewoud
+Bergmijn,288,288,306,304,Steenpoot
+De Gloeiende Neus,314,323,324,331,Steenpoot
+De Knaagberg,88,58,372,300,
+Hoge Groeve,174,130,200,156,De Knaagberg
+Bergtopaltaar,222,158,242,178,De Knaagberg
+De Wormgangen,120,100,340,300,De Knaagberg
+Bovengang,175,215,285,300,De Wormgangen
+Middengang,170,160,315,245,De Wormgangen
+Wormnest,160,115,305,185,De Wormgangen
+Het Wormgat,198,284,232,316,De Knaagberg
+De Noordkam,450,0,600,60,Het Knorrewoud
 Keienhol,500,10,526,36,De Noordkam
-Dichte Pas,556,20,577,40,De Noordkam
-Laatste Lantaarn,540,75,595,100,
+Dichte Pas,554,20,578,40,De Noordkam
+Laatste Lantaarn,540,72,598,108,Het Knorrewoud
+De Overwoekerde Kas,410,188,452,224,Het Knorrewoud
+Hut van Bosbes,388,156,408,175,Het Knorrewoud
+Huize Bloedworst,85,360,155,410,Het Knorrewoud
+Crypte van Huize Bloedworst,96,368,138,398,Huize Bloedworst
+Toverbomenkring,50,478,94,522,Het Knorrewoud
+Stropersbivak,465,315,495,345,Het Knorrewoud
+Aardaltaar,420,100,440,120,Het Knorrewoud
+Het Knorrewoud,0,36,706,640,
+Bloemenweide,530,145,590,192,Het Knorrewoud
+Esdoornbos,410,245,470,300,Het Knorrewoud
+Woudtakkenpad,490,220,525,265,Het Knorrewoud
+Marterbos,160,420,225,470,Het Knorrewoud
+Westbos,0,400,300,640,Het Knorrewoud
+Gloeikeverspleten,135,238,165,266,De Knaagberg
+Bergmeertje,322,242,362,270,De Knaagberg
+Snorrehaven,760,370,905,436,De Zilte Kust
+Overzee-steiger,846,429,905,431,Snorrehaven
+De Droge Kluis,822,380,832,388,Snorrehaven
+Glasblazerij,776,380,786,388,Snorrehaven
+Vuurtoren De Knipoog,859,141,873,155,De Zilte Kust
+Kliffengrot,843,179,861,193,Meeuwenklif
+Bronaltaar-grot,853,254,865,266,Meeuwenklif
+Meeuwenklif,815,120,905,280,De Zilte Kust
+Dutkrabbenstrand,830,281,905,335,De Zilte Kust
+Meeuwenrotsen,935,225,1010,295,De Zilte Kust
+Waaiheuvel,700,350,740,380,De Zilte Kust
+Het Pruttelmoeras,701,641,840,810,De Zilte Kust
+Guhschool-eiland,878,832,946,892,De Zilte Kust
+Rattenkuil,915,870,921,876,Guhschool-eiland
+Guhschool-kapel,886,876,892,882,Guhschool-eiland
+Smidje van Bonk,928,864,942,873,Guhschool-eiland
+Snotrots,1070,60,1230,190,De Verre Eilanden
+Hatsjoeraks ijsveld,1128,100,1172,144,Snotrots
+Roetrots,1080,450,1270,690,De Verre Eilanden
+De Roetkrater,1175,525,1205,555,Roetrots
+De Zilte Kust,700,120,905,810,
+De Verre Eilanden,935,60,1270,690,
+Pitjesbron,175,790,255,865,De Dorre Rand
+De Leengilde,214,795,226,805,Pitjesbron
+Tolpoort,250,794,275,815,De Dorre Rand
+Zandsteengroeve,276,876,324,924,De Dorre Rand
+Zandtrappen,86,881,134,929,De Dorre Rand
+Rovershol,412,916,449,954,De Dorre Rand
+Vuuraltaar,52,742,72,762,De Dorre Rand
+Tombe in het Diepe Zand,140,966,186,999,De Dorre Rand
+De Dorre Rand,0,630,700,999,
+Fort Fronsel,690,-176,720,-146,De Grommarken
+Asruïne,335,-395,385,-345,De Grommarken
+Drakenkuil,794,-348,860,-292,De Grommarken
+De Bevroren Hoek,0,-400,220,-180,De Grommarken
+De Grommarken,0,-400,860,-1,
+Grommarken (gevaar 1-10),0,-130,860,-6,De Grommarken
+Grommarken (gevaar 10-20),0,-260,860,-131,De Grommarken
+Grommarken (gevaar 20+),0,-400,860,-261,De Grommarken

@@ -78,6 +78,12 @@ public final class GsGidsen {
                 continue;
             }
             List<GsGids> daar = level.getEntitiesOfClass(GsGids.class, new AABB(plek).inflate(12), g -> id.equals(g.gidsId()) && !g.isRemoved());
+            if (GsGuhschool.doorWereld()) {   // (golf 4 lader: this guide still standing on the old island of an existing world goes)
+                AABB oud = new AABB(o.getX(), o.getY() - 8, o.getZ(), o.getX() + GsGuhschoolData.BREED, o.getY() + GsGuhschoolData.HOOG, o.getZ() + GsGuhschoolData.DIEP);
+                for (GsGids g : level.getEntitiesOfClass(GsGids.class, oud, g -> id.equals(g.gidsId()) && !g.isRemoved() && !daar.contains(g))) {
+                    g.discard();
+                }
+            }
             if (daar.isEmpty()) {
                 spawn(level, id, plek, nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.npcYaw(id, GsGuhschoolData.GIDS_YAW[i]));
             } else {

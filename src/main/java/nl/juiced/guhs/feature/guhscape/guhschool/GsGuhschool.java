@@ -165,9 +165,10 @@ public final class GsGuhschool {
     }
 
     public static AABB doos(BlockPos o) {
-        var eiland = doorWereld() ? nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.gebied("Guhschool-eiland") : null;   // (golf 4 lader: the island of the world package)
+        // (golf 4 lader: the island of the world package, with its jetties (+8); an island built elsewhere, e.g. a game test, keeps its own box)
+        var eiland = doorWereld() && o.equals(oorsprong()) ? nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.gebied("Guhschool-eiland") : null;
         if (eiland != null) {
-            return new AABB(eiland.x0(), Y0 - 17, eiland.z0(), eiland.x1() + 1, Y0 + GsGuhschoolData.HOOG, eiland.z1() + 1);
+            return new AABB(eiland.x0() - 8, Y0 - 17, eiland.z0() - 8, eiland.x1() + 9, Y0 + GsGuhschoolData.HOOG, eiland.z1() + 9);
         }
         return new AABB(o.getX(), o.getY(), o.getZ(), o.getX() + GsGuhschoolData.BREED, o.getY() + GsGuhschoolData.HOOG,
                 o.getZ() + GsGuhschoolData.DIEP);
@@ -549,8 +550,10 @@ public final class GsGuhschool {
             return;
         }
         zorg(level);
-        if (doorWereld()) {   // (golf 4 lader: trees from plekken.csv; the practice targets' old places are not on the new island)
+        if (doorWereld()) {   // (golf 4 lader: trees from plekken.csv; the other stations' spots and props: GsSchoolEiland)
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsSchoolEiland.zorg(level);
             GsGidsen.onderhoud(level, o);
+            GsTutorialPlekken.onderhoudDoelen(level);
             return;
         }
         GsWereldData d = GsWereldData.van(level);

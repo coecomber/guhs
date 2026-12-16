@@ -34,13 +34,24 @@ public final class GsTestgebied {
 
     /** Builds the area when it is not there yet (or an older version). */
     public static void zorg(ServerLevel level) {
+        if (onderWereld()) {
+            return;   // (golf 4 lader: the world package covers it; building it would cut a flat square out of the new world)
+        }
         if (GsWereldData.van(level).gebouwd < VERSIE) {
             herbouw(level);
         }
     }
 
+    /** Golf 4 lader: does the world package's frame cover the test area (x/z -38..37)? Then it is never built. */
+    public static boolean onderWereld() {
+        return nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.bedekt(-HALF - 2, -HALF - 2, HALF + 1, HALF + 1);
+    }
+
     /** Clears the area and builds it from scratch (trees standing, the chickens new). */
     public static void herbouw(ServerLevel level) {
+        if (onderWereld()) {
+            return;   // (golf 4 lader)
+        }
         GsWereldData d = GsWereldData.van(level);
         AABB doos = new AABB(-HALF - 2, GROND - 8, -HALF - 2, HALF + 2, GROND + 30, HALF + 2);
         for (var e : level.getEntitiesOfClass(GsKip.class, doos)) {
