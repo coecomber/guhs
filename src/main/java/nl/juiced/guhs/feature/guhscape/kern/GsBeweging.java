@@ -51,6 +51,9 @@ public final class GsBeweging {
             l.pad.clear();
             l.padSleutel = sleutel;
             l.padZienNieuw = true;
+            if ((pad == null || pad.isEmpty()) && herstelTile(p, l)) {
+                pad = GsPad.zoek(level, l.tile, doel, richting);   // (golf 5, tp: the logical tile was not a floor; again from the real one)
+            }
             l.padVast = pad == null || pad.isEmpty() || !doel.test(pad.get(pad.size() - 1));
             if (pad == null || pad.isEmpty()) {
                 return Uitkomst.VAST;
@@ -114,15 +117,71 @@ public final class GsBeweging {
         l.padKlaar = true;
     }
 
-    /** Teleported (entry, fainting): the logical tile jumps along and the client jumps too. */
+    /**
+     * Teleported (entry, fainting): the logical tile jumps along and the client jumps too. (golf 5, tp) The server's player is put
+     * on the tile as well when it is not there yet (callers that only called this, e.g. an obstacle stopped halfway, left the
+     * server's player behind: clicks were then measured from the old spot).
+     */
     public static void zet(ServerPlayer p, BlockPos tile) {
         GsLoper l = GsTick.loper(p);
+        Vec3 pos = stand(p.level(), tile);
         l.tile = tile.immutable();
         l.pad.clear();
         l.padSleutel = null;
         l.stappen.clear();
-        l.stappen.add(stand(p.level(), tile));
+        l.stappen.add(pos);
         l.reset = true;
         l.stopSchuif();
+        if (!p.isPassenger() && pos.distanceToSqr(p.position()) > 1e-4) {
+            p.teleportTo(pos.x, pos.y, pos.z);
+        }
+        l.bekend = p.position();
+    }
+
+    /**
+     * (golf 5, tp) Is the step from {@code van} to {@code naar} a jump that our own walk did not make? More than one block sideways
+     * or more than 1.25 up/down within one server tick (the walk does at most 1/6 block per server tick).
+     */
+    static boolean isSprong(Vec3 van, Vec3 naar) {
+        double dx = naar.x - van.x, dz = naar.z - van.z;
+        return dx * dx + dz * dz > 1.0 || Math.abs(naar.y - van.y) > 1.25;
+    }
+
+    /**
+     * (golf 5, tp) The player was moved by something outside the tile walk (vanilla {@code /tp}, another mod): the same as one of our
+     * own teleports. Whatever they were doing stops, the world package there is put down, the logical tile becomes the floor under
+     * (or nearest above/below) the new spot, server and client jump there at once. Before, the logical tile stayed on the old spot:
+     * every click planned from there (unreachable, or 64+ tiles away) and the server's smooth walk dragged the player back, so the
+     * guh could not walk any more after a {@code /tp}.
+     */
+    public static void naSprong(ServerPlayer p) {
+        Vec3 pos = p.position();
+        BlockPos b = BlockPos.containing(pos.x, pos.y + 0.01, pos.z);
+        if (p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.nu(sl, b);   // (a far /tp: the cells there stand now)
+        }
+        GsTick.stop(p);
+        nl.juiced.guhs.feature.guhscape.skill.dorp.DorpBezig.vrij(p);   // (a /tp off an obstacle: not busy any more)
+        BlockPos tile = GsPad.grondRuim(p.level(), b.getX(), b.getY(), b.getZ());
+        zet(p, tile != null ? tile : b);   // (no floor at all: stay; the walk looks again, see herstelTile)
+        GsTick.verstuur(p);   // (the client hears the jump now, not at the next game tick)
+    }
+
+    /**
+     * (golf 5, tp) The logical tile is no floor (a {@code /tp} into the air, or into a cell that was not put down yet): take the
+     * floor under / nearest to where the player really is. True when the tile changed.
+     */
+    static boolean herstelTile(ServerPlayer p, GsLoper l) {
+        BlockGetter level = p.level();
+        if (GsPad.staanbaar(level, l.tile)) {
+            return false;
+        }
+        BlockPos b = BlockPos.containing(p.getX(), p.getY() + 0.01, p.getZ());
+        BlockPos g = GsPad.grondRuim(level, b.getX(), b.getY(), b.getZ());
+        if (g == null || g.equals(l.tile)) {
+            return false;
+        }
+        l.tile = g;
+        return true;
     }
 }

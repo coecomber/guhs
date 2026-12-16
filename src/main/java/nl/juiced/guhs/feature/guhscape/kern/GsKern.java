@@ -64,8 +64,8 @@ public final class GsKern {
         nl.juiced.guhs.world.TikWacht.post("GsTick", e -> GsTick.serverTick(e.getServer()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
-                if (e.getFrom() == DIM) {
-                    GsTick.vergeet(p.getUUID());
+                if (e.getFrom() == DIM || e.getTo() == DIM) {
+                    GsTick.vergeet(p.getUUID());   // (golf 5, tp: also coming in, e.g. a vanilla /tp: a fresh walking state on the new spot)
                 }
                 verzoen(p);
             }

@@ -86,7 +86,7 @@ public final class GsTick {
     public static GsLoper loper(ServerPlayer p) {
         return LOPERS.computeIfAbsent(p.getUUID(), u -> {
             BlockPos b = p.blockPosition();
-            BlockPos g = GsPad.grond(p.level(), b.getX(), b.getY(), b.getZ());
+            BlockPos g = GsPad.grondRuim(p.level(), b.getX(), b.getY(), b.getZ());   // (golf 5, tp: also a spot well above the floor)
             return new GsLoper(g != null ? g : b);
         });
     }
@@ -98,12 +98,50 @@ public final class GsTick {
     }
 
     static void serverTick(MinecraftServer server) {
+        sprongen(server);   // (golf 5, tp: before the game tick, so it never walks from the old spot)
         if (++teller >= SERVER_TICKS) {
             teller = 0;
             spelTick(server);
         }
         schuif(server);
         GsPadZien.elkeTick(server);   // (dev frame log only; nothing when nobody measures)
+    }
+
+    /**
+     * (golf 5, tp) Every server tick: a player in Guhscape who stands somewhere else than our own walk left them (vanilla
+     * {@code /tp @s x y z}, {@code /tp} to another player, anything that moves players without {@link GsBeweging#zet}) gets the
+     * walking state put on the new spot ({@link GsBeweging#naSprong}).
+     */
+    private static void sprongen(MinecraftServer server) {
+        ServerLevel level = GsKern.level(server);
+        if (level == null || LOPERS.isEmpty()) {
+            return;
+        }
+        for (ServerPlayer p : new ArrayList<>(level.players())) {
+            try {
+                sprong(p);
+            } catch (RuntimeException e) {
+                LOG.error("Guhscape: teleport check of {} failed", p.getScoreboardName(), e);
+            }
+        }
+    }
+
+    /** (golf 5, tp) One player's jump check (also called by the game tests). True: a jump was found and handled. */
+    static boolean sprong(ServerPlayer p) {
+        GsLoper l = LOPERS.get(p.getUUID());
+        if (l == null) {
+            return false;
+        }
+        if (p.isPassenger() || l.bekend == null) {
+            l.bekend = p.position();
+            return false;
+        }
+        if (!GsBeweging.isSprong(l.bekend, p.position())) {
+            return false;
+        }
+        LOG.debug("Guhscape: {} jumped from {} to {} outside the walk (a /tp?): walking state moved along", p.getScoreboardName(), l.bekend, p.position());
+        GsBeweging.naSprong(p);
+        return true;
     }
 
     /**
@@ -129,6 +167,7 @@ public final class GsTick {
                 p.resetFallDistance();
                 level.getChunkSource().move(p);
             }
+            l.bekend = p.position();   // (golf 5, tp)
         }
     }
 

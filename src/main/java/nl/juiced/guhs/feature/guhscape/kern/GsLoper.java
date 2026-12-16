@@ -38,6 +38,13 @@ public final class GsLoper {
     /** For {@code /guhs guhscape pad zien}: a new path was planned / how long the last one sent was / the goal can't be reached. */
     boolean padZienNieuw, padVast;
     int padZienVorig;
+    /**
+     * (golf 5, tp) Where the server's player stood after the last server tick (our own walk / jump put it there). Anything else that
+     * moves the player (vanilla {@code /tp}) shows up as a difference: {@code GsTick.sprongen} then puts the walking state on the new
+     * spot (null: not measured yet).
+     */
+    @Nullable
+    Vec3 bekend;
     /** The last status sent (hp, max, run) to send only changes. */
     int laatsteHp = Integer.MIN_VALUE, laatsteMax, laatsteRen = -1;
 

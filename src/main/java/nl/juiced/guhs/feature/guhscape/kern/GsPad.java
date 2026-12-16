@@ -79,6 +79,31 @@ public final class GsPad {
         return null;
     }
 
+    /** How far up and down {@link #grondRuim} looks for a floor (a {@code /tp} to a rough height, a spot in the air). */
+    public static final int ZOEK_HOOGTE = 48;
+
+    /**
+     * (golf 5, tp) Like {@link #grond}, but when there is nothing within 3 blocks it looks further: down first, then up, up to
+     * {@link #ZOEK_HOOGTE} blocks (nearest first). For a player put somewhere by hand ({@code /tp @s x 64 z} on a hill or in a cave).
+     */
+    @Nullable
+    public static BlockPos grondRuim(BlockGetter level, int x, int y, int z) {
+        BlockPos g = grond(level, x, y, z);
+        if (g != null) {
+            return g;
+        }
+        Raster r = new Raster(level);
+        for (int d = 4; d <= ZOEK_HOOGTE; d++) {
+            for (int dy : new int[] {-d, d}) {
+                BlockPos p = new BlockPos(x, y + dy, z);
+                if (r.staanbaar(p)) {
+                    return p;
+                }
+            }
+        }
+        return null;
+    }
+
     /** The tile one step from {@code van} in direction (dx, dz), or null when that step is not allowed. */
     @Nullable
     public static BlockPos stap(BlockGetter level, BlockPos van, int dx, int dz) {

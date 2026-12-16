@@ -32,6 +32,9 @@ public final class GsLoopClient {
     /** How much the pace may change per game tick, and its limits (normal / when far behind after a lag spike). */
     private static final double BIJSTUUR = 0.02, TEMPO_MIN = 0.8, TEMPO_MAX = 1.15, TEMPO_INHAAL = 1.5;
 
+    /** (golf 5, tp) Moved further than this (squared, blocks) between two client ticks by something else: a teleport. */
+    private static final double SPRONG = 0.25;
+
     private static final Deque<Stuk> RIJ = new ArrayDeque<>();
     @Nullable
     private static Vec3 van, naar, kijk;
@@ -121,6 +124,16 @@ public final class GsLoopClient {
     static void tick(LocalPlayer p) {
         if (gezet != null && wie == p && gezet.distanceToSqr(p.position()) > 1e-8) {
             terugGezet++;
+            if (gezet.distanceToSqr(p.position()) > SPRONG) {
+                // (golf 5, tp) the server put the guh somewhere else (a /tp, a spell): walk on from here, never back to the old
+                // spot (before, a jump under 6 blocks pulled the guh back until the next game tick)
+                naar = p.position();
+                RIJ.clear();
+                bezig = false;
+                doelTile = null;
+                tempo = 1.0;
+                wacht = 0;
+            }
         }
         if (wie != p) {
             wie = p;
