@@ -71,6 +71,7 @@ public final class GsKlikken {
             case "praat", "stad_onderzoek" -> nl.juiced.guhs.feature.guhscape.stad.GsStadNpcs.klik(p, k.actie(), e);   // (slice stad: townsguhs)
             case "ritme_aanval", "ritme_onderzoek", "ritme_sifon" -> nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.klik(p, k.actie(), e, k.pos());   // (golf 3: ritme arena)
             case "riool_trap", "riool_pak", "riool_onderzoek" -> nl.juiced.guhs.feature.guhscape.riool.KaasActie.klik(p, k.actie(), e);   // (riool: cheese)
+            case "baas2_por" -> nl.juiced.guhs.feature.guhscape.baas2.Baas2.klik(p, k.actie(), e);   // (golf 4 bazenB: "Aanporren" a sleeping boss)
             default -> {
                 if (k.actie().startsWith("dorp:")) {
                     nl.juiced.guhs.feature.guhscape.skill.dorp.DorpKlik.klik(p, k.actie(), e, k.pos());   // (golf 3, skills-dorp)
