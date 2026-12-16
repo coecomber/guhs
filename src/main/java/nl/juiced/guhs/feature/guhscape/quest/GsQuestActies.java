@@ -83,21 +83,24 @@ public final class GsQuestActies {
                 }
             }
             case "q_melk" -> {
-                if (e instanceof Cow koe && isOnze(e)) {
+                if (e != null && GsBoerderij.isKoe(e) && isOnze(e)) {
+                    final Entity koe = e;
                     GsTick.vervang(p, new NaarDier(koe, x -> GsBoerderij.melk(x, koe)));
                 }
             }
             case "q_scheer" -> {
-                if (e instanceof Sheep schaap && isOnze(e)) {
+                if (e != null && GsBoerderij.isSchaap(e) && isOnze(e)) {
+                    final Entity schaap = e;
                     GsTick.vervang(p, new NaarDier(schaap, x -> GsBoerderij.scheer(x, schaap)));
                 }
             }
             case "q_dier_onderzoek" -> {
-                if (e instanceof Cow koe) {
-                    GsBoerderij.onderzoekKoe(p, koe);
-                } else if (e instanceof Sheep schaap) {
+                if (e != null && GsBoerderij.isKoe(e)) {
+                    GsBoerderij.onderzoekKoe(p, e);
+                } else if (e != null && GsBoerderij.isSchaap(e)) {
+                    Entity schaap = e;
                     GsBericht.stuur(p, GsBoerderij.isWolkje(schaap) ? T("wol.wolkje_onderzoek", "Schaap Wolkje. Een extra wollig schaap. Er zit vast een schaap in.")
-                            : schaap.isSheared() ? T("wol.kaal_onderzoek", "Een kaal schaap. Het kijkt je verwijtend aan.")
+                            : GsBoerderij.geschoren(schaap) ? T("wol.kaal_onderzoek", "Een kaal schaap. Het kijkt je verwijtend aan.")
                             : T("wol.schaap_onderzoek", "Een wollig schaap. Het denkt aan niks. Het is er goed in."));
                 }
             }
@@ -113,8 +116,10 @@ public final class GsQuestActies {
         }
     }
 
+    /** The town's animals, the proefveld's, and (golf 4 samenvoeg) every model koe / ram of Oud-Guhland. */
     static boolean isOnze(Entity e) {
-        return e.entityTags().contains(GsStad.TAG);
+        return e.entityTags().contains(GsStad.TAG) || e.entityTags().contains("gs_q_dier")
+                || e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster;
     }
 
     static net.minecraft.network.chat.Component onderzoek(GsQuestPlekken.Soort s) {

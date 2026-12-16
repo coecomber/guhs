@@ -55,8 +55,7 @@ public final class GsPicker {
         }
         Vec3[] s = GsCamera.straal(guiX, guiY);
         Vec3 van = s[0], naar = van.add(s[1].scale(BEREIK));
-        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level,   // (wereldbeeld: through hidden roofs)
-                new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, mc.player));
+        BlockHitResult blok = clip(level, new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, mc.player), mc.player.blockPosition());
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? BEREIK : blok.getLocation().distanceTo(van);
         List<Doel> doelen = new ArrayList<>();
         BlockPos tile = null;
@@ -95,6 +94,57 @@ public final class GsPicker {
         // creatures first, then items, then things in the world; nearest first within a kind
         doelen.sort(Comparator.comparingInt((Doel d) -> d.soort == Soort.KIP ? 0 : d.soort == Soort.ITEM ? 1 : 2).thenComparingDouble(Doel::afstand));
         return new Resultaat(doelen, tile);
+    }
+
+    /**
+     * The ray against the world as the player sees it: through hidden roofs (wereldbeeld), and (golf 4 samenvoeg, as lader's
+     * GsLaderClient) under a ceiling (a cave, the Molshopengangen, the Wormgangen) everything from 3 above the feet up is skipped: the
+     * camera sits inside the rock above, so else "Lopen hier" aims at a tile on top of the ceiling.
+     */
+    public static BlockHitResult clip(ClientLevel level, ClipContext ctx, BlockPos voet) {
+        if (onderPlafond(level, voet)) {
+            return new ZonderPlafond(level, voet.getY() + 3).clip(ctx);
+        }
+        return nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level, ctx);
+    }
+
+    /** Is there something solid over the head (2..12 above the feet)? */
+    public static boolean onderPlafond(net.minecraft.world.level.Level level, BlockPos voet) {
+        for (int dy = 2; dy <= 12; dy++) {
+            if (level.getBlockState(voet.above(dy)).isSolidRender()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The level without everything from {@code plafond} up. */
+    private record ZonderPlafond(net.minecraft.world.level.Level level, int plafond) implements net.minecraft.world.level.BlockGetter {
+        @Override
+        public BlockState getBlockState(BlockPos pos) {
+            return pos.getY() >= plafond ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
+        }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
+            return getBlockState(pos).getFluidState();
+        }
+
+        @Override
+        @Nullable
+        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos) {
+            return pos.getY() >= plafond ? null : level.getBlockEntity(pos);
+        }
+
+        @Override
+        public int getHeight() {
+            return level.getHeight();
+        }
+
+        @Override
+        public int getMinY() {
+            return level.getMinY();
+        }
     }
 
     /** A tree, a stump or the bank booth? */

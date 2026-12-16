@@ -169,6 +169,7 @@ public final class GsSchoolEiland {
             return 0;
         }
         int n = repareer(level, BlockPos.ZERO);
+        kooi();
         for (String id : ANKERS.keySet()) {
             BlockPos a = anker(id);
             if (a == null || !level.isLoaded(a)) {
@@ -184,6 +185,17 @@ public final class GsSchoolEiland {
      * the Rattenkuil (918,63,871, inside the open gate) faces south, so its tall back is a wall to GsPad and nobody gets in to the
      * rats; facing north it is a half step from the gate down to the pit floor. Returns how many were fixed.
      */
+    /**
+     * Golf 4 samenvoeg (lead): the Rattenkuil is a cage for its rats (the csv's and the tour's): they stay on the pit floor (x 916..920,
+     * z 871..875, below the fence ring 915..921 / 870..876) and only fight a guh who came down into the pit; nobody walking past is hit.
+     */
+    public static final nl.juiced.guhs.feature.guhscape.mob.GsMonsterBrein.Kooi RATTENKUIL = new nl.juiced.guhs.feature.guhscape.mob.GsMonsterBrein.Kooi(
+            916, 871, 920, 875, 60, 66);
+
+    static void kooi() {
+        nl.juiced.guhs.feature.guhscape.mob.GsMonsterBrein.zetKooi("rattenkuil", RATTENKUIL);
+    }
+
     static int repareer(ServerLevel level, BlockPos schuif) {
         BlockPos trede = new BlockPos(918, 63, 871).offset(schuif);
         if (!level.isLoaded(trede)) {

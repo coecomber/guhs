@@ -307,12 +307,7 @@ public final class Riool {
         Vec3 plek = GsBeweging.stand(level, k.tile);
         RandomSource r = k.getRandom();
         leg(level, plek, "guhs:gs_koningsbotje", null, 1);
-        Item munt = item("guhs:gs_munten");
-        if (munt != null && munt != Items.AIR) {
-            leg(level, plek, "guhs:gs_munten", null, 500 + r.nextInt(1501));
-        } else {
-            leg(level, plek, "minecraft:gold_nugget", null, 20 + r.nextInt(41));   // (until the guhlden exist)
-        }
+        leg(level, plek, nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.MUNTEN, null, 500 + r.nextInt(1501));   // (the Guhlden)
         ServerPlayer eigenaar = wie == null ? null : level.getServer().getPlayerList().getPlayer(wie);
         if (r.nextInt(KROON_KANS) == 0) {
             leg(level, plek, "guhs:gs_kroonkurkenkroontje", null, 1);

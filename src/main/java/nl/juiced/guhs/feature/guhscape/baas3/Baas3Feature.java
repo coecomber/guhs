@@ -89,6 +89,8 @@ public final class Baas3Feature {
         // the silver sword: an iron-like sword without requirements; on Prutsel every hit counts twice (Prutsel.gsGeraakt)
         GsUitrusting.registreer("guhs:gs_zilveren_zwaard", GsItemStats.wapen(GsWapenSoort.ZWAARD, GsItemStats.b(6, 5, -2, 0, 0, 0, 3, 2, 0, 0, 7, 0, 0, 0),
                 Map.of(), false, null));
+        // golf 4 samenvoeg: in the world these bosses keep their own arena at their csv place (WereldVak); the lader leaves them to us
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.addAll(Bazen3.PLEK_IDS.keySet());
         // the boss register of plekken.csv (lader): a boss on its own at that place, not in an arena (lader's places take over later)
         for (Map.Entry<String, String> e : Bazen3.PLEK_IDS.entrySet()) {
             Bazen3.Soort s = Bazen3.SOORTEN.get(e.getValue());

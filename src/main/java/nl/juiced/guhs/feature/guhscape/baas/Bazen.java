@@ -116,6 +116,50 @@ public final class Bazen {
         }
     }
 
+    /**
+     * Golf 4 samenvoeg: the bosses at their {@code plekken.csv} place in the world ({@code baas,<id>,x,y,z,x1;z1;x2;z2}), the
+     * rectangle as their room ({@link WereldVak}). Made when the world package is there; the lader leaves these ids to us
+     * ({@code GsPlekkenWereld.ZELF}). Fainting there is the ordinary Guhscape faint (no practice).
+     */
+    public static final List<Bazen> WERELD = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static Object wereldVan;
+
+    /** The world bosses of the current package (rebuilt when the package changes). */
+    public static List<Bazen> wereld() {
+        List<nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek> l = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("baas");
+        if (l != wereldVan) {
+            wereldVan = l;
+            List<Bazen> nieuw = new ArrayList<>();
+            for (var pl : l) {
+                Soort s = SOORTEN.get(pl.id());
+                if (s != null) {
+                    nieuw.add(new Bazen(s, BaasArena.wereld(s.id(), new WereldVak(pl)), false));
+                    nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.add(pl.id());
+                }
+            }
+            for (Bazen b : WERELD) {
+                if (b.baas != null) {
+                    b.baas.discard();
+                }
+            }
+            WERELD.clear();
+            WERELD.addAll(nieuw);
+        }
+        return WERELD;
+    }
+
+    /** The world boss of this id whose place this guh is at (or nearest to), else null. */
+    @Nullable
+    public static Bazen wereldBij(String id, BlockPos p) {
+        Bazen best = null;
+        for (Bazen b : wereld()) {
+            if (b.soort.id().equals(id) && (best == null || b.arena.midden().distSqr(p) < best.arena.midden().distSqr(p))) {
+                best = b;
+            }
+        }
+        return best;
+    }
+
     public final Soort soort;
     public final BaasArena arena;
     /** A game test's arena: spawns without waiting for entity ticking. */
@@ -194,11 +238,18 @@ public final class Bazen {
         return it == null || it == Items.AIR ? 0 : GsInventaris.aantal(p, it);
     }
 
+    /** Into the bag; when it is full the guh is told what did not fit (golf 4 samenvoeg: no silent nothing). */
     static void geef(ServerPlayer p, String id, int n) {
         Item it = item(id);
         if (it != null && it != Items.AIR) {
+            int mis = 0;
             for (int i = 0; i < n; i++) {
-                GsInventaris.voegToe(p, new ItemStack(it));
+                if (!GsInventaris.voegToe(p, new ItemStack(it))) {
+                    mis++;
+                }
+            }
+            if (mis > 0) {
+                GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.baas.oefen_tas_vol", new ItemStack(it).getHoverName(), mis), GsBericht.LET_OP);
             }
         }
     }
@@ -279,6 +330,13 @@ public final class Bazen {
             }
             b.tick(level, binnen, nu);
         }
+        for (Bazen b : wereld()) {   // (golf 4 samenvoeg: in the world the boss is there as soon as a guh is near enough to see it)
+            List<ServerPlayer> binnen = b.arena.wereld().dichtbij(level);
+            if (binnen.isEmpty() && b.baas == null && b.tellerAan.isEmpty()) {
+                continue;
+            }
+            b.tick(level, binnen, nu);
+        }
     }
 
     /** One game tick of this arena; {@code binnen}: the guhs anywhere in it. */
@@ -323,6 +381,9 @@ public final class Bazen {
         GsBaas b = soort.type().get().create(level, EntitySpawnReason.EVENT);
         if (b == null) {
             return null;
+        }
+        if (arena.wereld() != null) {
+            arena.wereld().meet(level);   // (golf 4 samenvoeg: the floor of the world's room, read now)
         }
         b.plaats(arena);
         b.reset(level);

@@ -96,7 +96,7 @@ final class GsUiCommando {
         GsInventaris.voegToe(p, new ItemStack(Items.CHICKEN, 2));
         GsInventaris.voegToe(p, new ItemStack(Items.COOKED_CHICKEN));
         GsInventaris.voegToe(p, new ItemStack(Items.BONE, 3));
-        GsInventaris.voegToe(p, new ItemStack(Items.GOLD_NUGGET, 25));
+        GsInventaris.voegToe(p, new ItemStack(nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.munten(), 25));
         if (GsSkills.xp(p, GsSkill.HOUTHAKKEN) == 0) {
             GsSkills.zetXp(p, GsSkill.HOUTHAKKEN, 1_300);
             GsSkills.zetXp(p, GsSkill.AANVALLEN, 420);

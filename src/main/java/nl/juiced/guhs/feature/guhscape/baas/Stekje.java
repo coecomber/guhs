@@ -67,6 +67,9 @@ public class Stekje extends GsRat {
         return st != null && st.wapen() == GsWapenSoort.STRIJDBIJL;
     }
 
+    /** The server time it was cut off (-1: alive); Mosmoeke clears it away after its {@code gesnoeid} (golf 4 samenvoeg). */
+    public long doodOp = -1;
+
     @Override
     public void tick() {
         super.tick();
@@ -114,6 +117,7 @@ public class Stekje extends GsRat {
             return;
         }
         triggerAnim("actie", "gesnoeid");
+        doodOp = level().getGameTime();
         if (level() instanceof ServerLevel sl) {
             sl.sendParticles(ParticleTypes.COMPOSTER, getX(), getY() + 0.5, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
             sl.playSound(null, getX(), getY(), getZ(), SoundEvents.SHEEP_SHEAR, net.minecraft.sounds.SoundSource.HOSTILE, 1.0f, 1.2f);

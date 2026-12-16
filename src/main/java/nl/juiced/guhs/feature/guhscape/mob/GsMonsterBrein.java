@@ -52,6 +52,49 @@ import nl.juiced.guhs.feature.guhscape.skill.GsSkills;
  * </ul>
  */
 public final class GsMonsterBrein {
+    /**
+     * Golf 4 samenvoeg: a cage (a pit, a pen; x/z inclusive, feet y range). A monster whose home is in a cage never steps out of it
+     * and only picks a fight with a guh standing inside it (a passer-by outside the fence is never hit). E.g. the Guhschool's Rattenkuil.
+     */
+    public record Kooi(int x1, int z1, int x2, int z2, int y1, int y2) {
+        public boolean in(BlockPos p) {
+            return p.getX() >= x1 && p.getX() <= x2 && p.getZ() >= z1 && p.getZ() <= z2 && p.getY() >= y1 && p.getY() <= y2;
+        }
+    }
+
+    /** The cages by name (whoever owns the place registers it; {@link #zetKooi}). */
+    public static final Map<String, Kooi> KOOIEN = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void zetKooi(String naam, Kooi k) {
+        KOOIEN.put(naam, k);
+    }
+
+    /** The cage this home lies in, or null. */
+    @Nullable
+    public static Kooi kooiVan(@Nullable BlockPos thuis) {
+        if (thuis == null || KOOIEN.isEmpty()) {
+            return null;
+        }
+        for (Kooi k : KOOIEN.values()) {
+            if (k.in(thuis)) {
+                return k;
+            }
+        }
+        return null;
+    }
+
+    /** May a monster at home on {@code thuis} stand on {@code t} (no cage, or inside its cage)? */
+    public static boolean magInKooi(@Nullable BlockPos thuis, BlockPos t) {
+        Kooi k = kooiVan(thuis);
+        return k == null || k.in(t);
+    }
+
+    /** A step from {@code hier} to {@code q} is fine for the cage (always when it stands outside it already: then it may walk back in). */
+    private boolean kooiStap(BlockPos hier, BlockPos q) {
+        Kooi k = kooiVan(thuis);
+        return k == null || k.in(q) || !k.in(hier);
+    }
+
     public static final int DOOD_SERVER_TICKS = 3 * GsTick.SERVER_TICKS;
 
     public final Mob mob;
@@ -215,6 +258,11 @@ public final class GsMonsterBrein {
     private void vecht(ServerLevel level, ServerPlayer doel, BlockPos hier, long nu) {
         wandelDoel = null;
         BlockPos daar = GsTick.loper(doel).tile;
+        Kooi kooi = kooiVan(thuis);
+        if (kooi != null && !kooi.in(daar)) {   // (golf 4 samenvoeg: caged monsters only fight inside their cage)
+            laatLos(nu, false);
+            return;
+        }
         int lijn = soort.leiband();
         if (thuis != null && (GsPad.afstand(hier, thuis) > lijn || GsPad.afstand(daar, thuis) > lijn + 4)) {
             laatLos(nu, true);
@@ -338,6 +386,9 @@ public final class GsMonsterBrein {
             if (GsPad.afstand(daar, hier) > bereik || (thuis != null && GsPad.afstand(daar, thuis) > soort.leiband())) {
                 continue;
             }
+            if (!magInKooi(thuis, daar)) {
+                continue;   // (golf 4 samenvoeg: a caged monster never goes for a guh outside its cage)
+            }
             int cb = GsSkills.gevechtsLevel(GsSkills.alle(p));
             if (!soort.altijdAgressief() && cb > 2 * soort.stats().gevechtsLevel()) {
                 continue;
@@ -364,7 +415,7 @@ public final class GsMonsterBrein {
                 continue;
             }
             BlockPos q = GsPad.stap(level, hier, pg[0], pg[1]);
-            if (q != null && (!binnenBlijven || binnen(q)) && !bezet(level, q)) {
+            if (q != null && (!binnenBlijven || binnen(q)) && kooiStap(hier, q) && !bezet(level, q)) {
                 stapNaar(q);
                 return true;
             }
@@ -377,7 +428,7 @@ public final class GsMonsterBrein {
         java.util.Collections.shuffle(r, new java.util.Random(mob.getRandom().nextLong()));
         for (Direction d : r) {
             BlockPos q = GsPad.stap(level, hier, d.getStepX(), d.getStepZ());
-            if (q != null && !bezet(level, q)) {
+            if (q != null && kooiStap(hier, q) && !bezet(level, q)) {
                 stapNaar(q);
                 return;
             }

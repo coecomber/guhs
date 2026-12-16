@@ -143,7 +143,7 @@ public final class GsBoerderij {
     // milk
     // =====================================================================================================================
 
-    public static void melk(ServerPlayer p, Cow koe) {
+    public static void melk(ServerPlayer p, Entity koe) {
         if (!heeft(p, GsQuestItems.EMMER.get())) {
             zeg(p, T("melk.geen_emmer", "Met je pootjes alleen lukt dat niet. Je hebt een lege emmer nodig."));
             return;
@@ -157,7 +157,7 @@ public final class GsBoerderij {
         }
     }
 
-    public static void onderzoekKoe(ServerPlayer p, Cow koe) {
+    public static void onderzoekKoe(ServerPlayer p, Entity koe) {
         if (isDientje(koe)) {
             zeg(p, T("melk.dientje_onderzoek", "Dientje. Een tevreden koe. Op haar rug zit een vlekje deeg."));
             if (GsQuests.status(p, KokQuest.ID) == GsQuestStatus.BEZIG) {
@@ -169,11 +169,75 @@ public final class GsBoerderij {
     }
 
     static boolean isDientje(Entity e) {
-        return e.entityTags().contains("gs_stad_dier_0") || e.entityTags().contains("gs_q_dier") && e instanceof Cow;
+        return e.entityTags().contains(DIENTJE) || e.entityTags().contains("gs_stad_dier_0") || e.entityTags().contains("gs_q_dier") && e instanceof Cow;
     }
 
     static boolean isWolkje(Entity e) {
-        return e instanceof Sheep s && s.getColor() == DyeColor.PINK;
+        return e.entityTags().contains(WOLKJE) || e instanceof Sheep s && s.getColor() == DyeColor.PINK;
+    }
+
+    // ---- golf 4 samenvoeg: the models' koe and ram of plekken.csv are the farm animals now (the town's own Cow/Sheep are gone) --
+
+    /** Tags of the two named animals among the csv's model animals (the koe / ram of the first {@code monster,koe} / {@code monster,ram} plek). */
+    public static final String DIENTJE = "gs_dientje", WOLKJE = "gs_wolkje";
+
+    /** A cow that gives milk: a vanilla-based Cow (the proefveld, game tests) or a model koe (not a calf). */
+    public static boolean isKoe(Entity e) {
+        return e instanceof Cow || e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && "koe".equals(m.gsModel())
+                && !m.gsVariantKey().contains("kalf");
+    }
+
+    /** A sheep that can be shorn: a vanilla-based Sheep or a model ram. */
+    public static boolean isSchaap(Entity e) {
+        return e instanceof Sheep || e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && "ram".equals(m.gsModel());
+    }
+
+    public static boolean geschoren(Entity e) {
+        if (e instanceof Sheep s) {
+            return s.isSheared();
+        }
+        return e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && m.gsVariantKey().contains("geschoren");
+    }
+
+    static void zetGeschoren(Entity e, boolean kaal) {
+        if (e instanceof Sheep s) {
+            s.setSheared(kaal);
+        } else if (e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && "ram".equals(m.gsModel()) && geschoren(m) != kaal) {
+            m.zetVariant(kaal ? "geschoren" : "basis");
+        }
+    }
+
+    /** The model koe / ram of the first csv plek of its kind gets Dientje's / Wolkje's name and tag (once per animal). */
+    private static void noemDieren(ServerLevel level) {
+        noem(level, "koe", DIENTJE, T("naam.dientje", "Dientje"));
+        noem(level, "ram", WOLKJE, T("naam.wolkje", "Wolkje"));
+    }
+
+    private static void noem(ServerLevel level, String soort, String tag, Component naam) {
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek pl = null;
+        for (nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek x : nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("monster")) {
+            if (x.id().equals(soort)) {
+                pl = x;
+                break;
+            }
+        }
+        if (pl == null || !level.isLoaded(pl.voet())) {
+            return;
+        }
+        String spawn = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.PLEK + pl.id() + "@" + pl.x() + "," + pl.y() + "," + pl.z();
+        AABB doos = new AABB(pl.voet()).inflate(24, 8, 24);
+        java.util.List<nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster> l = level.getEntitiesOfClass(
+                nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster.class, doos, m -> soort.equals(m.gsModel()) && m.isAlive());
+        if (l.stream().anyMatch(m -> m.entityTags().contains(tag))) {
+            return;
+        }
+        for (nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m : l) {
+            if (spawn.equals(m.gsBrein().spawnId)) {
+                m.addTag(tag);
+                m.setCustomName(naam);
+                return;
+            }
+        }
     }
 
     // =====================================================================================================================
@@ -270,12 +334,12 @@ public final class GsBoerderij {
     }
 
     /** "Scheren": 3 in 4 times it works; Wolkje gives three tufts and runs a round. */
-    public static void scheer(ServerPlayer p, Sheep s) {
+    public static void scheer(ServerPlayer p, Entity s) {
         if (!heeft(p, GsQuestItems.SCHAAR.get())) {
             zeg(p, T("wol.geen_schaar", "Met je pootjes trek je alleen plukjes gras. Je hebt de schapenschaar nodig."));
             return;
         }
-        if (s.isSheared()) {
+        if (geschoren(s)) {
             zeg(p, T("wol.kaal", "Dit schaap is al kaal. Het heeft het al koud genoeg."));
             return;
         }
@@ -293,12 +357,12 @@ public final class GsBoerderij {
         for (int i = 0; i < n; i++) {
             GsInventaris.voegToe(p, new ItemStack(GsQuestItems.WOLPLUK.get()));
         }
-        s.setSheared(true);
+        zetGeschoren(s, true);
         SCHAAP_TERUG.put(s.getUUID(), GsTick.nu() + WOL_TERUG);
         p.level().playSound(null, s.blockPosition(), SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1f, 1f);
         if (wolkje) {
             zeg(p, T("wol.wolkje", "Je knipt Wolkje. Er komt een heel wolkje af. Daaronder zit een verrassend klein schaap."));
-            s.getNavigation().moveTo(s.getX() + 4 - p.getRandom().nextInt(9), s.getY(), s.getZ() + 4 - p.getRandom().nextInt(9), 1.6);
+            if (s instanceof PathfinderMob pm && s instanceof Sheep) pm.getNavigation().moveTo(s.getX() + 4 - p.getRandom().nextInt(9), s.getY(), s.getZ() + 4 - p.getRandom().nextInt(9), 1.6);
         } else {
             zeg(p, T("wol.geknipt", "Je knipt het schaap. Het schaap kijkt opgelucht."));
         }
@@ -377,6 +441,7 @@ public final class GsBoerderij {
                 NEST_TERUG.put(voet.asLong(), nu + EI_TERUG);
             }
         }
+        modelDieren(level, nu);   // (golf 4 samenvoeg)
         BlockPos o = GsStad.oorsprong();
         AABB stad = GsStad.doos(o).inflate(4);
         for (Entity e : level.getEntitiesOfClass(Entity.class, stad, x -> x.entityTags().contains(GsStad.TAG) && (x instanceof Cow || x instanceof Sheep))) {
@@ -407,14 +472,33 @@ public final class GsBoerderij {
     }
 
     private static void terugWol(Entity e, long nu) {
-        if (e instanceof Sheep s && s.isSheared()) {
-            Long t = SCHAAP_TERUG.get(s.getUUID());
+        if (isSchaap(e) && geschoren(e)) {
+            Long t = SCHAAP_TERUG.get(e.getUUID());
             if (t == null) {
-                SCHAAP_TERUG.put(s.getUUID(), nu + WOL_TERUG);
+                SCHAAP_TERUG.put(e.getUUID(), nu + WOL_TERUG);
             } else if (nu >= t) {
-                s.setSheared(false);
-                SCHAAP_TERUG.remove(s.getUUID());
+                zetGeschoren(e, false);
+                SCHAAP_TERUG.remove(e.getUUID());
             }
         }
+    }
+
+    /** The model rams (anywhere in Oud-Guhland) get their wool back; Dientje and Wolkje get their names. */
+    private static void modelDieren(ServerLevel level, long nu) {
+        for (Iterator<Map.Entry<UUID, Long>> it = SCHAAP_TERUG.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<UUID, Long> e = it.next();
+            Entity d = level.getEntity(e.getKey());
+            if (d == null) {
+                if (nu >= e.getValue() + 6000) {
+                    it.remove();   // (gone for good: killed, or never came back)
+                }
+                continue;
+            }
+            if (d instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster && nu >= e.getValue()) {
+                zetGeschoren(d, false);
+                it.remove();
+            }
+        }
+        noemDieren(level);
     }
 }

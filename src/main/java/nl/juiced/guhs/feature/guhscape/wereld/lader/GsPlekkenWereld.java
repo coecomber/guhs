@@ -75,7 +75,7 @@ public final class GsPlekkenWereld {
     // =====================================================================================================================
 
     /** Bosses that have no boss code at all yet (model or fight still to come): skipped with one log line. */
-    public static final Set<String> GEEN_BAASCODE = Set.of("mijnworm", "prutsel", "demon/prutsel", "roetsnoet", "draak/roetsnoet");
+    public static final Set<String> GEEN_BAASCODE = Set.of();   // (golf 4 samenvoeg: bazenC brought the Mijnworm, Roetsnoet and Prutsel)
 
     /**
      * The GsSpawnRegister id of a csv id: the id itself, else for {@code model/variant} (e.g. {@code demon/prutsel},
@@ -194,7 +194,7 @@ public final class GsPlekkenWereld {
             case "jaagveld" -> "jaagveld (GsJagen)";
             case "monster" -> registerId(p.id(), false) != null ? "monster via GsSpawnRegister" : oudeSoort(p.id()) != null ? "monster " + p.id() + " (oud)"
                     : "NIET (nog): monster " + p.id() + " niet in GsSpawnRegister";
-            case "baas" -> registerId(p.id(), true) != null ? "baas via GsSpawnRegister" : GEEN_BAASCODE.contains(p.id())
+            case "baas" -> ZELF.contains(p.id()) ? "baas in eigen arena (csv-rechthoek)" : registerId(p.id(), true) != null ? "baas via GsSpawnRegister" : GEEN_BAASCODE.contains(p.id())
                     ? "NIET: baas " + p.id() + " heeft nog geen baas-code" : "NIET (nog): baas " + p.id() + " niet in GsSpawnRegister";
             case "jaagplek" -> "NIET: jaagplek (" + p.extra() + ") heeft nog geen beest/val-code";
             case "ingang", "uitgang", "klimmen", "boot" -> GsOvergangen.doelTekst(p);

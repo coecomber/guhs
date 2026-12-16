@@ -145,7 +145,8 @@ public final class GsTooltip {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = GsDaken.clip(level, new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player),
+                mc.player.blockPosition());   // (golf 4 samenvoeg: also under a ceiling)
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         Entity beste = null;

@@ -136,12 +136,15 @@ public final class GsSchade {
         GsGevechtData d = GsGevechtData.van(p);
         d.specAan = false;
         d.gevechtTot = 0;
-        GsBericht.stuur(p, "gui.guhs.guhscape.flauw");
+        // (golf 4 samenvoeg: one message only: a place of its own (riool, practice arena, Guhschool) tells where you wake, else the general one)
         if (GsKern.isInGuhscape(p)) {
             if (FLAUW_PLEKKEN.stream().noneMatch(f -> f.test(p))) {   // (e.g. the riool: back at its entrance)
-                GsKern.naarSpawn(p);
+                if (!GsKern.naarSpawn(p)) {
+                    GsBericht.stuur(p, "gui.guhs.guhscape.flauw");
+                }
             }
         } else {
+            GsBericht.stuur(p, "gui.guhs.guhscape.flauw");
             GsGevecht.heel(p);
         }
         d.gebedPunten = -1;

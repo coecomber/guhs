@@ -58,11 +58,18 @@ public final class GsModelClient {
     static GsModelRenderer.Blik blik(GsModelMonster m) {
         GsModelData.Variant v = m.uiterlijk();
         Set<String> extra = m.extraVerborgen();
-        if (extra.isEmpty()) {
+        int kleur = wolkje(m) ? 0xFFFFB4D2 : -1;   // (golf 4 samenvoeg: Schaap Wolkje of Knabbelstede is pink)
+        if (extra.isEmpty() && kleur == -1) {
             return GsModelRenderer.Blik.van(v);
         }
         Set<String> alle = new HashSet<>(v.verborgen);
         alle.addAll(extra);
-        return new GsModelRenderer.Blik(v, alle, -1);
+        return new GsModelRenderer.Blik(v, alle, kleur);
+    }
+
+    /** The model ram named Wolkje (the name is synced; the tag is not). Not when shorn: then the pink wool is gone. */
+    private static boolean wolkje(GsModelMonster m) {
+        return "ram".equals(m.gsModel()) && !m.gsVariantKey().contains("geschoren") && m.getCustomName() != null
+                && "Wolkje".equals(m.getCustomName().getString());
     }
 }

@@ -71,6 +71,18 @@ public final class Baas2Commando {
         LiteralArgumentBuilder<CommandSourceStack> r = Commands.literal(id);
         r.executes(c -> Baas2.in(c.getSource().getPlayerOrException(), id) ? 1 : 0);
         r.then(Commands.literal("uit").executes(c -> Baas2.uit(c.getSource().getPlayerOrException()) ? 1 : 0));
+        r.then(Commands.literal("wereld").executes(c -> {   // (golf 4 samenvoeg: to the boss's place in the world, on the edge of its fight)
+            net.minecraft.server.level.ServerPlayer p = c.getSource().getPlayerOrException();
+            ServerLevel level = GsKern.level(c.getSource().getServer());
+            Baas2Arena w = level == null ? null : Baas2.wereldBij(id, nl.juiced.guhs.feature.guhscape.kern.GsTick.loper(p).tile);
+            if (w == null || !GsKern.isInGuhscape(p) && !GsKern.inloggen(p)) {
+                return zeg(c.getSource(), id + ": geen plek in de wereld.");
+            }
+            w.meet(level);
+            net.minecraft.core.BlockPos t = w.ingang();
+            zeg(c.getSource(), id + ": " + w.wereld + ", " + w.zeePlekken().size() + " zeeplekken, jij op " + t.toShortString());
+            return GsKern.zetOp(p, t) ? 1 : 0;
+        }));
         r.then(Commands.literal("herbouw").executes(c -> {
             ServerLevel level = GsKern.level(c.getSource().getServer());
             Baas2Arena a = Baas2.ECHT.get(id);
@@ -87,7 +99,7 @@ public final class Baas2Commando {
             return zeg(c.getSource(), id + ": opnieuw gebouwd.");
         }));
         r.then(Commands.literal("hp").then(Commands.argument("procent", IntegerArgumentType.integer(1, 100)).executes(c -> {
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null) {
                 return zeg(c.getSource(), "Geen " + id + " (ga eerst de arena in).");
             }
@@ -95,7 +107,7 @@ public final class Baas2Commando {
             return zeg(c.getSource(), id + ": " + b.hp + "/" + b.max);
         })));
         r.then(Commands.literal("pauze").executes(c -> {
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null) {
                 return 0;
             }
@@ -108,7 +120,7 @@ public final class Baas2Commando {
             return zeg(c.getSource(), id + ": taai " + (aan ? "aan" : "uit"));
         }));
         r.then(Commands.literal("info").executes(c -> {
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null) {
                 return zeg(c.getSource(), "Geen " + id + ".");
             }
@@ -123,7 +135,7 @@ public final class Baas2Commando {
         }));
         r.then(Commands.literal("aanval").executes(c -> {   // (AutoCheck: to a melee tile and "Aanvallen")
             ServerPlayer p = c.getSource().getPlayerOrException();
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null || b.arena == null) {
                 return 0;
             }
@@ -133,7 +145,7 @@ public final class Baas2Commando {
         }));
         r.then(Commands.literal("por").executes(c -> {   // (AutoCheck: "Aanporren")
             ServerPlayer p = c.getSource().getPlayerOrException();
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null || b.arena == null) {
                 return 0;
             }
@@ -142,7 +154,7 @@ public final class Baas2Commando {
             return 1;
         }));
         r.then(Commands.literal("doe").then(Commands.argument("aanval", StringArgumentType.word()).executes(c -> {
-            Baas2Baas b = baas(id);
+            Baas2Baas b = baas(c, id);
             if (b == null) {
                 return 0;
             }
@@ -160,6 +172,17 @@ public final class Baas2Commando {
     static Baas2Baas baas(String id) {
         Baas2Arena a = Baas2.ECHT.get(id);
         return a == null ? null : a.baas;
+    }
+
+    /** The boss of this id: the world one when the guh stands at its place (golf 4 samenvoeg), else the practice one. */
+    static Baas2Baas baas(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String id) {
+        if (c.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+            Baas2Arena w = Baas2.wereldBij(id, nl.juiced.guhs.feature.guhscape.kern.GsTick.loper(p).tile);
+            if (w != null && w.inArena(nl.juiced.guhs.feature.guhscape.kern.GsTick.loper(p).tile)) {
+                return w.baas;
+            }
+        }
+        return baas(id);
     }
 
     /** A floor tile straight next to its body, toward the entrance (south). */

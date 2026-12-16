@@ -30,8 +30,8 @@ public final class DorpItems {
     /** The ids that stack in one inventory slot (seeds, golden feathers). */
     static final List<String> STAPEL = new ArrayList<>();
 
-    /** Coins (the guhlden) of whoever registers them; gold nuggets meanwhile (as the POC did). */
-    public static final String MUNTEN = "guhs:gs_munten";
+    /** The one coin of Guhscape: the Guhlden (golf 4 samenvoeg: registered here, stacks in one slot). */
+    public static final String MUNTEN = "guhs:gs_guhlden";
 
     static {
         for (String t : new String[] {"gs_hark", "gs_plantschepje", "gs_gieter", "gs_snoeischaar", "gs_compost", "gs_supercompost", "gs_onkruid"}) {
@@ -61,6 +61,7 @@ public final class DorpItems {
             }
         }
         maak("gs_gouden_veertje", true);
+        maak("gs_guhlden", true);   // (golf 4 samenvoeg: the one coin item)
     }
 
     private DorpItems() {
@@ -102,9 +103,9 @@ public final class DorpItems {
         return i != null ? i : anders;
     }
 
-    /** The coins item (see {@link #MUNTEN}). */
+    /** The coins item, the Guhlden (see {@link #MUNTEN}). */
     public static Item munten() {
-        return itemOf(MUNTEN, Items.GOLD_NUGGET);
+        return eigen("gs_guhlden");
     }
 
     /** Seeds and feathers stack in the Guhscape inventory (kern's list is open for content). */
@@ -112,7 +113,6 @@ public final class DorpItems {
         for (String id : STAPEL) {
             GsInventaris.STAPELBAAR.add(eigen(id));
         }
-        GsInventaris.STAPELBAAR.add(munten());
     }
 
     /** The id path of an item ("gs_hark"), for messages and checks. */

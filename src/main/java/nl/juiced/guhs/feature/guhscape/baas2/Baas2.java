@@ -63,6 +63,49 @@ public final class Baas2 {
         }
     }
 
+    /**
+     * Golf 4 samenvoeg: the bosses at their {@code plekken.csv} place in the world, the rectangle as their fight
+     * ({@link Baas2Arena#wereld}). Made when the world package is there; the lader leaves these ids to us
+     * ({@code GsPlekkenWereld.ZELF}). Fainting there is the ordinary Guhscape faint (no practice).
+     */
+    public static final List<Baas2Arena> WERELD = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static Object wereldVan;
+
+    /** The world arenas of the current package (rebuilt when the package changes). */
+    public static List<Baas2Arena> wereld() {
+        List<nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek> l = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("baas");
+        if (l != wereldVan) {
+            wereldVan = l;
+            List<Baas2Arena> nieuw = new ArrayList<>();
+            for (var pl : l) {
+                if (IDS.contains(pl.id())) {
+                    nieuw.add(new Baas2Arena(pl.id(), new nl.juiced.guhs.feature.guhscape.baas.WereldVak(pl)));
+                    nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.add(pl.id());
+                }
+            }
+            for (Baas2Arena a : WERELD) {
+                if (a.baas != null) {
+                    a.baas.discard();
+                }
+            }
+            WERELD.clear();
+            WERELD.addAll(nieuw);
+        }
+        return WERELD;
+    }
+
+    /** The world arena of this boss nearest to this tile, else null. */
+    @Nullable
+    public static Baas2Arena wereldBij(String id, BlockPos p) {
+        Baas2Arena best = null;
+        for (Baas2Arena a : wereld()) {
+            if (a.id.equals(id) && (best == null || a.o.distSqr(p) < best.o.distSqr(p))) {
+                best = a;
+            }
+        }
+        return best;
+    }
+
     /** Arenas made by {@link nl.juiced.guhs.feature.guhscape.wereld.lader.GsSpawnRegister} (plekken.csv), ticked like the practice ones. */
     public static final List<Baas2Arena> LOS = new java.util.concurrent.CopyOnWriteArrayList<>();
     /** Ordinary dutkrabs made by the register (their brains think here). */
@@ -193,6 +236,11 @@ public final class Baas2 {
                 return true;
             }
         }
+        for (Baas2Arena a : WERELD) {
+            if (a.baas instanceof Hatsjoerak h && h.bevroren(p) && a.binnen(GsTick.loper(p).tile)) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -222,6 +270,13 @@ public final class Baas2 {
                 }
             }
             if (binnen.isEmpty() && a.baas == null && a.krabjes.isEmpty()) {
+                continue;
+            }
+            nuAan.addAll(tick(level, a, binnen, nu));
+        }
+        for (Baas2Arena a : wereld()) {   // (golf 4 samenvoeg: in the world the boss is there as soon as a guh is near enough to see it)
+            List<ServerPlayer> binnen = a.wereld.dichtbij(level);
+            if (binnen.isEmpty() && a.baas == null) {
                 continue;
             }
             nuAan.addAll(tick(level, a, binnen, nu));
@@ -267,7 +322,7 @@ public final class Baas2 {
 
     /** One game tick of an arena; {@code binnen}: the guhs anywhere in it. Returns who got the boss bar. */
     public static Set<UUID> tick(ServerLevel level, Baas2Arena a, List<ServerPlayer> binnen, long nu) {
-        if (a.id.equals(DUTKRAB) && !binnen.isEmpty()) {
+        if (a.id.equals(DUTKRAB) && !binnen.isEmpty() && a.wereld == null) {   // (the world's dutkrabs are monster plekken)
             krabjes(level, a, nu);
         }
         if (a.baas != null && a.baas.isRemoved()) {
@@ -312,6 +367,7 @@ public final class Baas2 {
         if (b == null) {
             return null;
         }
+        a.meet(level);   // (golf 4 samenvoeg: a world arena reads its floor now)
         b.plaats(a);
         b.reset(level);
         b.naDood = (bb, wie) -> dood(level, a, bb, wie);

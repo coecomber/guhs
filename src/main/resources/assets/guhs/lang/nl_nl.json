@@ -68730,5 +68730,8 @@
   "gui.guhs.guhscape.baas3.status.mijnworm_onder": "Onder de grond",
   "gui.guhs.guhscape.baas3.status.mijnworm_alles": "ALLES IS MIJN!",
   "gui.guhs.guhscape.baas3.status.prutsel_verzwakt": "Verzwakt... verban hem!",
-  "gui.guhs.guhscape.baas3.actie.verbannen": "Verbannen"
+  "gui.guhs.guhscape.baas3.actie.verbannen": "Verbannen",
+  "item.guhs.gs_guhlden": "Guhlden",
+  "gui.guhs.guhscape.onderzoek.item.gs_guhlden": "Guhlden! Het geld van Oud-Guhland. Er staan oortjes op, dus het is echt. Rinkel rinkel.",
+  "gui.guhs.guhscape.baas.oefen_tas_vol": "Je tas zit vol: %s past er niet in (%s keer). Maak ruimte en kom nog eens binnen, njeg."
 }

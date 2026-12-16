@@ -29,6 +29,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import nl.juiced.guhs.feature.guhscape.baas.WereldVak;
 import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
 import nl.juiced.guhs.feature.guhscape.inv.GsInventaris;
 import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
@@ -95,6 +96,51 @@ public final class Bazen3 {
         for (String id : SOORTEN.keySet()) {
             ECHT.put(id, new Bazen3(SOORTEN.get(id), arena(id, PLEKKEN.get(id)), false));
         }
+    }
+
+    /**
+     * Golf 4 samenvoeg: the bosses at their {@code plekken.csv} place in the world ({@code baas,<id>,x,y,z,x1;z1;x2;z2}; the csv ids
+     * of {@link #PLEK_IDS}), the rectangle as their room ({@link WereldVak}). Made when the world package is there; the lader leaves
+     * these ids to us ({@code GsPlekkenWereld.ZELF}). Fainting there is the ordinary Guhscape faint (no practice).
+     */
+    public static final List<Bazen3> WERELD = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static Object wereldVan;
+
+    /** The world bosses of the current package (rebuilt when the package changes). */
+    public static List<Bazen3> wereld() {
+        List<nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlek> l = nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekken.van("baas");
+        if (l != wereldVan) {
+            wereldVan = l;
+            List<Bazen3> nieuw = new ArrayList<>();
+            for (var pl : l) {
+                String id = PLEK_IDS.get(pl.id());
+                Soort s = id == null ? null : SOORTEN.get(id);
+                if (s != null) {
+                    nieuw.add(new Bazen3(s, Baas3Arena.wereld(s.id(), new WereldVak(pl)), false));
+                    nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.add(pl.id());
+                }
+            }
+            for (Bazen3 b : WERELD) {
+                if (b.baas != null) {
+                    b.baas.discard();
+                }
+            }
+            WERELD.clear();
+            WERELD.addAll(nieuw);
+        }
+        return WERELD;
+    }
+
+    /** The world boss of this id nearest to this tile, else null. */
+    @Nullable
+    public static Bazen3 wereldBij(String id, BlockPos p) {
+        Bazen3 best = null;
+        for (Bazen3 b : wereld()) {
+            if (b.soort.id().equals(id) && (best == null || b.arena.midden().distSqr(p) < best.arena.midden().distSqr(p))) {
+                best = b;
+            }
+        }
+        return best;
     }
 
     public final Soort soort;
@@ -164,11 +210,18 @@ public final class Bazen3 {
         return it == null || it == Items.AIR ? 0 : GsInventaris.aantal(p, it);
     }
 
+    /** Into the bag; when it is full the guh is told what did not fit (golf 4 samenvoeg: no silent nothing). */
     static void geef(ServerPlayer p, String id, int n) {
         Item it = item(id);
         if (it != null && it != Items.AIR) {
+            int mis = 0;
             for (int i = 0; i < n; i++) {
-                GsInventaris.voegToe(p, new ItemStack(it));
+                if (!GsInventaris.voegToe(p, new ItemStack(it))) {
+                    mis++;
+                }
+            }
+            if (mis > 0) {
+                GsBericht.stuur(p, Component.translatable("gui.guhs.guhscape.baas.oefen_tas_vol", new ItemStack(it).getHoverName(), mis), GsBericht.LET_OP);
             }
         }
     }
@@ -252,6 +305,13 @@ public final class Bazen3 {
             }
             b.tick(level, binnen, nu);
         }
+        for (Bazen3 b : wereld()) {   // (golf 4 samenvoeg: in the world the boss is there as soon as a guh is near enough to see it)
+            List<ServerPlayer> binnen = b.arena.wereld().dichtbij(level);
+            if (binnen.isEmpty() && b.baas == null && b.tellerAan.isEmpty()) {
+                continue;
+            }
+            b.tick(level, binnen, nu);
+        }
     }
 
     /** One game tick of this arena; {@code binnen}: the guhs anywhere in it. */
@@ -296,6 +356,9 @@ public final class Bazen3 {
         GsBaas3 b = soort.type().get().create(level, EntitySpawnReason.EVENT);
         if (b == null) {
             return null;
+        }
+        if (arena.wereld() != null) {
+            arena.wereld().meet(level);   // (golf 4 samenvoeg: the floor of the world's room, read now)
         }
         b.plaats(arena);
         b.reset(level);

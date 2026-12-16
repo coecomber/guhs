@@ -199,10 +199,9 @@ public final class GsQuestFeature {
         net.minecraft.core.BlockPos bij = p.blockPosition();
         switch (wat) {
             case "melk", "scheer" -> {
-                Class<? extends net.minecraft.world.entity.Entity> soort = wat.equals("melk") ? net.minecraft.world.entity.animal.cow.Cow.class
-                        : net.minecraft.world.entity.animal.sheep.Sheep.class;
-                var e = level.getEntitiesOfClass(soort, p.getBoundingBox().inflate(48), x -> GsQuestActies.isOnze(x)
-                                && !(x instanceof net.minecraft.world.entity.animal.sheep.Sheep s && s.isSheared()))
+                boolean melk = wat.equals("melk");
+                var e = level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, p.getBoundingBox().inflate(48), x -> GsQuestActies.isOnze(x)
+                                && (melk ? GsBoerderij.isKoe(x) : GsBoerderij.isSchaap(x) && !GsBoerderij.geschoren(x)))
                         .stream().min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
                 if (e == null) {
                     return false;

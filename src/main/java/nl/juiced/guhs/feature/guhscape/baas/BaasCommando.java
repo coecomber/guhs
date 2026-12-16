@@ -54,7 +54,14 @@ public final class BaasCommando {
         };
     }
 
+    /** The boss of this id: the world one when the guh stands at its place (golf 4 samenvoeg), else the practice one. */
     private static GsBaas baas(CommandContext<CommandSourceStack> c, String id) {
+        if (c.getSource().getEntity() instanceof ServerPlayer p) {
+            Bazen w = Bazen.wereldBij(id, GsTick.loper(p).tile);
+            if (w != null && w.arena.inArena(GsTick.loper(p).tile)) {
+                return w.baas;
+            }
+        }
         return Bazen.ECHT.get(id).baas;
     }
 
@@ -65,6 +72,17 @@ public final class BaasCommando {
             LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal(id);
             b.executes(c -> Bazen.in(c.getSource().getPlayerOrException(), id) ? 1 : 0);
             b.then(Commands.literal("kamer").executes(c -> Bazen.naarKamer(c.getSource().getPlayerOrException(), id) ? 1 : 0));
+            b.then(Commands.literal("wereld").executes(c -> {   // (golf 4 samenvoeg: to the boss's place in the world, on the edge of its room)
+                ServerPlayer p = c.getSource().getPlayerOrException();
+                ServerLevel level = GsKern.level(c.getSource().getServer());
+                Bazen w = level == null ? null : Bazen.wereldBij(id, GsTick.loper(p).tile);
+                if (w == null || !GsKern.isInGuhscape(p) && !GsKern.inloggen(p)) {
+                    return zeg(c.getSource(), id + ": geen plek in de wereld.");
+                }
+                w.arena.wereld().meet(level);
+                net.minecraft.core.BlockPos t = WereldVak.rand(w.arena.wereld());
+                return GsKern.zetOp(p, t) ? zeg(c.getSource(), id + ": " + w.arena.wereld() + ", jij op " + t.toShortString()) : 0;
+            }));
             b.then(Commands.literal("herbouw").executes(c -> {
                 ServerLevel level = GsKern.level(c.getSource().getServer());
                 if (level == null) {

@@ -282,14 +282,16 @@ public final class GsKern {
     }
 
     /** For the faint: back to the respawn in the starter town (Knabbelstede's courtyard) with full Levenspunten. */
-    public static void naarSpawn(ServerPlayer p) {
+    /** Back to the respawn (fainted). True when a place of its own already told the guh where they woke (the Guhschool). */
+    public static boolean naarSpawn(ServerPlayer p) {
         ServerLevel level = level(p.level().getServer());
         if (level == null || !isInGuhscape(p)) {
-            return;
+            return false;
         }
         BlockPos school = nl.juiced.guhs.feature.guhscape.guhschool.GsGuhschool.flauwPlek(p);   // (golf 3 tutorial: on the island you wake on the schoolplein)
         zetOp(p, school != null ? school : nl.juiced.guhs.feature.guhscape.stad.GsStad.respawn(level));
         GsGevecht.heel(p);
+        return school != null;
     }
 
     /** Put a player who is in Guhscape on this tile (stops their action; test helpers and the respawn). */

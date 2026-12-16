@@ -53,7 +53,7 @@ public final class Dieverij {
     record Buit(String id, @Nullable Item anders, int min, int max, int gewicht) {
         @Nullable
         Item item() {
-            if (id.equals(DorpItems.MUNTEN)) {
+            if (id.equals(DorpItems.MUNTEN) || id.equals("guhs:gs_munten")) {
                 return DorpItems.munten();
             }
             Item i = DorpItems.item(id);

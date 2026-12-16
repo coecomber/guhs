@@ -99,6 +99,8 @@ public final class Baas2Feature {
                 GsUitrusting.registreer(hoed, GsItemStats.pantser(GsVak.HOOFD, new int[GsItemStats.AANTAL], Map.of()));
             }
             GsUitrusting.registreer("guhs:gs_drakensjaal", GsItemStats.pantser(GsVak.NEK, new int[GsItemStats.AANTAL], Map.of()));
+            // golf 4 samenvoeg: in the world these bosses keep their own fight at their csv place (Baas2.wereld); the lader leaves them to us
+            nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.addAll(Baas2.IDS);
             // contract golf 4: plekken.csv finds them by id (the lader agent's register; a stub until it is merged)
             for (String id : Baas2.IDS) {
                 GsSpawnRegister.registreer(id, (l, p) -> Baas2.losseBaas(l, id, p));

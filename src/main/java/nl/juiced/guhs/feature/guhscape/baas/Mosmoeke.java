@@ -44,6 +44,43 @@ public class Mosmoeke extends GsBaas {
     public static Boolean roepTest = null;
 
     public final List<Stekje> stekjes = new ArrayList<>();
+    /**
+     * Golf 4 samenvoeg: every Stekje she grew that still exists. A cut-off one goes {@link #STEKJE_WEG} server ticks after its
+     * {@code gesnoeid}; all of them go when she dies or is gone (they were left standing as a green ball before).
+     */
+    private final List<Stekje> alleStekjes = new ArrayList<>();
+    static final int STEKJE_WEG = 40;
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide()) {
+            ruimStekjes(false);
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reden) {
+        ruimStekjes(true);
+        super.remove(reden);
+    }
+
+    private void ruimStekjes(boolean alles) {
+        long nu = level().getGameTime();
+        for (java.util.Iterator<Stekje> it = alleStekjes.iterator(); it.hasNext();) {
+            Stekje s = it.next();
+            boolean gevallen = !s.gsBrein().levend() || s.gsHp() <= 0;
+            if (gevallen && s.doodOp < 0) {
+                s.doodOp = nu;
+            }
+            if (s.isRemoved() || alles || dood || isRemoved() || gevallen && nu - s.doodOp >= STEKJE_WEG) {
+                if (!s.isRemoved()) {
+                    s.discard();
+                }
+                it.remove();
+            }
+        }
+    }
     private long roepTot = -1, rustTot = -1;
     private boolean roepGevraagd;
 
@@ -268,6 +305,7 @@ public class Mosmoeke extends GsBaas {
                     s.gsBrein().geraakt(inKamer.get(i % inKamer.size()), 0);   // (each one goes for a guh)
                 }
                 stekjes.add(s);
+                alleStekjes.add(s);
             }
         }
         zeg(inKamer, "gui.guhs.guhscape.baas.mosmoeke.stekjes");

@@ -3,6 +3,8 @@ package nl.juiced.guhs.feature.guhscape.baas;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
 
 /**
@@ -14,12 +16,24 @@ import net.minecraft.core.BlockPos;
  *   z  6 .. 5 + lengte    the boss room (x -halfB..halfB), flat: feet o.y + 1; obstakels are blocked tiles (troughs, pillars)
  * </pre>
  * No roof (the camera looks from above). Everything is walkable without a step up (flat), so the half-step rule holds by itself.
+ * <p>
+ * {@code wereld} (golf 4 samenvoeg): a boss in the real world: then the room is the csv rectangle ({@link WereldVak}), and
+ * entrance, opening and middle are the boss's own place.
  */
-public record BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]> obstakels) {
+public record BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]> obstakels, @Nullable WereldVak wereld) {
     public static final int KAMER_Z = 6;
 
+    public BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]> obstakels) {
+        this(id, o, halfB, lengte, obstakels, null);
+    }
+
+    /** A boss in the world (golf 4 samenvoeg): the csv rectangle is the room. */
+    public static BaasArena wereld(String id, WereldVak v) {
+        return new BaasArena(id, v.plek.below(), 0, 0, List.of(), v);
+    }
+
     public int voetY() {
-        return o.getY() + 1;
+        return wereld != null ? wereld.voetY() : o.getY() + 1;
     }
 
     /** A tile (feet) relative to the origin. */
@@ -28,11 +42,17 @@ public record BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]
     }
 
     public BlockPos ingang() {
+        if (wereld != null) {
+            return wereld.start();
+        }
         return tegel(0, 2);
     }
 
     /** The opening into the room (the "kamer" test helper stands just inside it). */
     public BlockPos poort() {
+        if (wereld != null) {
+            return wereld.start();
+        }
         return tegel(0, KAMER_Z);
     }
 
@@ -42,6 +62,9 @@ public record BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]
 
     /** The middle of the room (where the boss sleeps). */
     public BlockPos midden() {
+        if (wereld != null) {
+            return wereld.start();
+        }
         return tegel(0, KAMER_Z + lengte / 2);
     }
 
@@ -56,23 +79,35 @@ public record BaasArena(String id, BlockPos o, int halfB, int lengte, List<int[]
 
     /** In the room (the fight is on while somebody is). */
     public boolean binnen(BlockPos t) {
+        if (wereld != null) {
+            return wereld.binnen(t);
+        }
         int dx = t.getX() - o.getX(), dz = t.getZ() - o.getZ();
         return Math.abs(dx) <= halfB && dz >= KAMER_Z && dz <= zMax() && Math.abs(t.getY() - voetY()) <= 2;
     }
 
     /** A walkable floor tile of the room. */
     public boolean vloer(BlockPos t) {
+        if (wereld != null) {
+            return wereld.vloer(t);
+        }
         int dx = t.getX() - o.getX(), dz = t.getZ() - o.getZ();
         return binnen(t) && Math.abs(t.getY() - voetY()) <= 1 && !obstakel(dx, dz);
     }
 
     /** Anywhere in the arena (entrance included, with its walls). */
     public boolean inArena(BlockPos p) {
+        if (wereld != null) {
+            return wereld.inArena(p);
+        }
         int dx = p.getX() - o.getX(), dz = p.getZ() - o.getZ();
         return Math.abs(dx) <= halfB + 2 && dz >= -2 && dz <= zMax() + 2 && p.getY() >= o.getY() - 4 && p.getY() <= o.getY() + 12;
     }
 
     public List<BlockPos> vloerTegels() {
+        if (wereld != null) {
+            return wereld.vloerTegels();
+        }
         List<BlockPos> l = new ArrayList<>();
         for (int dx = -halfB; dx <= halfB; dx++) {
             for (int dz = KAMER_Z; dz <= zMax(); dz++) {

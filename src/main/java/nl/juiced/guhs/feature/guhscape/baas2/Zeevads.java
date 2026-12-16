@@ -104,7 +104,7 @@ public class Zeevads extends Baas2Baas {
         if (arena == null) {
             return;
         }
-        Baas2Arena.ZeePlek z = Baas2Arena.ZEE_PLEKKEN.get(i);
+        Baas2Arena.ZeePlek z = arena.zeePlekken().get(Math.min(i, arena.zeePlekken().size() - 1));
         hoogte = DIEPTE + 3;
         zetOp(arena.tegel(z.dx(), z.dz()));
         draai(z.kijkX(), z.kijkZ());
@@ -142,9 +142,10 @@ public class Zeevads extends Baas2Baas {
                 if (nu >= doenTot) {
                     doen = Doen.ONDER;
                     zetHouding(WEG);
-                    int nieuw = plek;
-                    while (nieuw == plek) {
-                        nieuw = getRandom().nextInt(Baas2Arena.ZEE_PLEKKEN.size());
+                    int n = arena == null ? Baas2Arena.ZEE_PLEKKEN.size() : arena.zeePlekken().size();
+                    int nieuw = n <= 1 ? 0 : plek;
+                    while (n > 1 && nieuw == plek) {
+                        nieuw = getRandom().nextInt(n);
                     }
                     naarPlek(nieuw);
                     doenTot = nu + 3;

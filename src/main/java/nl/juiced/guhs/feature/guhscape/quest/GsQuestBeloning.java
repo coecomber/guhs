@@ -19,8 +19,8 @@ import nl.juiced.guhs.feature.guhscape.skill.GsXp;
  * by id (looked up at runtime, so items of other slices work), guhlden, or just a line ("Je mag de oven gebruiken.").
  */
 public sealed interface GsQuestBeloning {
-    /** The coin item: the own {@code guhs:gs_guhlden} once a slice registers it, else the POC's gold nugget. */
-    String MUNT = "guhs:gs_guhlden";
+    /** The coin item: the Guhlden ({@code guhs:gs_guhlden}, registered by skills-dorp's DorpItems). */
+    String MUNT = nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.MUNTEN;
 
     void geef(ServerPlayer p);
 
@@ -52,8 +52,7 @@ public sealed interface GsQuestBeloning {
     }
 
     static Item munt() {
-        Item m = itemVan(MUNT);
-        return m != null ? m : Items.GOLD_NUGGET;
+        return nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.munten();
     }
 
     /** Into the 28 slots, or on the ground at the player's feet when they are full. */

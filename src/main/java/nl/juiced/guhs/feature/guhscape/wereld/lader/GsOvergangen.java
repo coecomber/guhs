@@ -32,7 +32,7 @@ import nl.juiced.guhs.feature.guhscape.kern.GsTick;
  * buiten"), {@code klimmen} ("Klimmen", ladders and stairs between floors) and {@code boot} ("Instappen").
  * <p>
  * The target is the first word of the extra (before {@code ;} or a space); the rest may hold a price ("5 guhlden": paid in
- * {@code guhs:gs_munten}, the Guhlden) or a note ("na de quest": open for now, the quest does not exist yet; "eenmalig"). Finding
+ * {@code guhs:gs_guhlden}, the Guhlden) or a note ("na de quest": open for now, the quest does not exist yet; "eenmalig"). Finding
  * the plek you arrive at ({@link #doel}), in this order:
  * <ol>
  *   <li>a plek with exactly that id (the counterpart kind first: ingang &lt;-&gt; uitgang);</li>
@@ -239,7 +239,7 @@ public final class GsOvergangen {
         }
     }
 
-    /** The guhlden: guhs:gs_munten once a slice registers it, else gold nuggets (as dorp, quest and the POC; never air). */
+    /** The Guhlden (guhs:gs_guhlden, DorpItems). */
     private static Item munten() {
         return nl.juiced.guhs.feature.guhscape.skill.dorp.DorpItems.munten();
     }

@@ -62,7 +62,7 @@ public record GsMonsterSoort(String id, GsMonsterStats stats, List<Aanval> aanva
     /** Reuzenspin (cb 5): fast, so it hates arrows. No bones. */
     public static final GsMonsterSoort REUZENSPIN = new GsMonsterSoort("gs_reuzenspin", st("gs_reuzenspin", 5, 7, 6, 5, 4, 0, 0, 2, 2, 0, -10, 0),
             List.of(new Aanval(GsAanvalType.STEEK, 2, 4, 1)), true, false, 3, 3, 0, 30,
-            List.of(new Loot("guhs:gs_munten", "minecraft:gold_nugget", 2, 8, 4)), "gui.guhs.guhscape.gevecht.onderzoek.reuzenspin");
+            List.of(new Loot("guhs:gs_guhlden", "", 2, 8, 4)), "gui.guhs.guhscape.gevecht.onderzoek.reuzenspin");
 
     /** Wolf (cb 18): a proper fight for a fresh guh in bronze. Weak to arrows. */
     public static final GsMonsterSoort WOLF = new GsMonsterSoort("gs_wolf", st("gs_wolf", 18, 22, 15, 16, 12, 0, 0, 6, 5, 4, -15, 4),

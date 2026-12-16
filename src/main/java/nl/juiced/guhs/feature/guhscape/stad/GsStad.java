@@ -316,6 +316,14 @@ public final class GsStad {
     static int dieren(ServerLevel level, BlockPos o, boolean wachtOpLaden) {
         int n = 0;
         AABB doos = doos(o).inflate(4);
+        if (doorWereld()) {
+            // (golf 4 samenvoeg, lead: the town's own Cow/Sheep go; the models' koe and ram of plekken.csv are the farm animals now,
+            // milking and shearing work on them, Dientje and Wolkje are named by GsBoerderij)
+            for (Entity e : level.getEntitiesOfClass(Entity.class, doos, x -> x.entityTags().contains(TAG) && (x instanceof Cow || x instanceof Sheep))) {
+                e.discard();
+            }
+            return 0;
+        }
         for (int i = 0; i < GsKnabbelstedeData.DIER_SOORT.length; i++) {
             String soort = GsKnabbelstedeData.DIER_SOORT[i];
             double[] p = GsKnabbelstedeData.DIER_PLEK[i];

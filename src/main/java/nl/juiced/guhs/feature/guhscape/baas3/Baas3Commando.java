@@ -59,7 +59,14 @@ public final class Baas3Commando {
         };
     }
 
-    private static GsBaas3 baas(String id) {
+    /** The boss of this id: the world one when the guh stands at its place (golf 4 samenvoeg), else the practice one. */
+    private static GsBaas3 baas(CommandContext<CommandSourceStack> c, String id) {
+        if (c.getSource().getEntity() instanceof ServerPlayer p) {
+            Bazen3 w = Bazen3.wereldBij(id, GsTick.loper(p).tile);
+            if (w != null && w.arena.inArena(GsTick.loper(p).tile)) {
+                return w.baas;
+            }
+        }
         return Bazen3.ECHT.get(id).baas;
     }
 
@@ -93,6 +100,20 @@ public final class Baas3Commando {
         b.executes(c -> Bazen3.in(c.getSource().getPlayerOrException(), id) ? 1 : 0);
         b.then(Commands.literal("uit").executes(c -> Bazen3.uit(c.getSource().getPlayerOrException()) ? 1 : 0));
         b.then(Commands.literal("kamer").executes(c -> Bazen3.naarKamer(c.getSource().getPlayerOrException(), id) ? 1 : 0));
+        b.then(Commands.literal("wereld").executes(c -> {   // (golf 4 samenvoeg: to the boss's place in the world, on the edge of its room)
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            ServerLevel level = GsKern.level(c.getSource().getServer());
+            Bazen3 w = level == null ? null : Bazen3.wereldBij(id, GsTick.loper(p).tile);
+            if (w == null || !GsKern.isInGuhscape(p) && !GsKern.inloggen(p)) {
+                c.getSource().sendFailure(Component.literal(id + ": geen plek in de wereld."));
+                return 0;
+            }
+            w.arena.wereld().meet(level);
+            BlockPos t = nl.juiced.guhs.feature.guhscape.baas.WereldVak.rand(w.arena.wereld());
+            String m = id + ": " + w.arena.wereld() + ", jij op " + t.toShortString();
+            c.getSource().sendSuccess(() -> Component.literal(m), false);
+            return GsKern.zetOp(p, t) ? 1 : 0;
+        }));
         b.then(Commands.literal("herbouw").executes(c -> {
             ServerLevel level = GsKern.level(c.getSource().getServer());
             if (level == null) {
@@ -109,7 +130,7 @@ public final class Baas3Commando {
             return zeg(c.getSource(), id + ": arena opnieuw gebouwd.");
         }));
         b.then(Commands.literal("hp").then(Commands.argument("procent", IntegerArgumentType.integer(1, 100)).executes(c -> {
-            GsBaas3 k = baas(id);
+            GsBaas3 k = baas(c, id);
             if (k == null) {
                 return zeg(c.getSource(), "Geen baas (ga eerst de arena in).");
             }
@@ -117,7 +138,7 @@ public final class Baas3Commando {
             return zeg(c.getSource(), id + ": " + k.hp + "/" + k.max);
         })));
         b.then(Commands.literal("pauze").executes(c -> {
-            GsBaas3 k = baas(id);
+            GsBaas3 k = baas(c, id);
             if (k == null) {
                 return 0;
             }
@@ -127,7 +148,7 @@ public final class Baas3Commando {
         b.then(Commands.literal("info").executes(c -> info(c, id)));
         b.then(Commands.literal("aanval").executes(c -> {   // (AutoCheck: next to the boss and "Aanvallen")
             ServerPlayer p = c.getSource().getPlayerOrException();
-            GsBaas3 k = baas(id);
+            GsBaas3 k = baas(c, id);
             if (k == null) {
                 return 0;
             }
@@ -141,7 +162,7 @@ public final class Baas3Commando {
         LiteralArgumentBuilder<CommandSourceStack> doe = Commands.literal("doe");
         for (String a : aanvallen(id)) {
             doe.then(Commands.literal(a).executes(c -> {
-                GsBaas3 k = baas(id);
+                GsBaas3 k = baas(c, id);
                 if (k == null) {
                     return 0;
                 }
@@ -152,7 +173,7 @@ public final class Baas3Commando {
         b.then(doe);
         if ("prutsel".equals(id)) {   // (AutoCheck: the menu action, as a click would queue it)
             b.then(Commands.literal("actie").then(Commands.literal("verban").executes(c -> {
-                GsBaas3 k = baas(id);
+                GsBaas3 k = baas(c, id);
                 if (k == null) {
                     return 0;
                 }
@@ -171,7 +192,7 @@ public final class Baas3Commando {
     }
 
     private static int info(CommandContext<CommandSourceStack> c, String id) {
-        GsBaas3 k = baas(id);
+        GsBaas3 k = baas(c, id);
         if (k == null) {
             return zeg(c.getSource(), id + ": geen baas");
         }

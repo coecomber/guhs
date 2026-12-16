@@ -65,8 +65,8 @@ public final class GsStadClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level,   // (wereldbeeld: through hidden roofs)
-                new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level,   // (hidden roofs; golf 4 samenvoeg: under a ceiling)
+                new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player), mc.player.blockPosition());
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         GsStadGuh best = null;

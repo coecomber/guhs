@@ -29,7 +29,7 @@ public class Rioolrat extends GsRat {
     public static final GsMonsterSoort RIOOLRAT = new GsMonsterSoort("gs_rioolrat", st("gs_rioolrat", 15, 12, 14, 14, 10),
             List.of(new GsMonsterSoort.Aanval(GsAanvalType.STEEK, 3, 4, 1)), true, false, 4, 2, 0, 30,
             List.of(new GsMonsterSoort.Loot("guhs:gs_rattenbotten", "minecraft:bone", 1, 1, 1),
-                    new GsMonsterSoort.Loot("guhs:gs_munten", "minecraft:gold_nugget", 3, 12, 3)),
+                    new GsMonsterSoort.Loot("guhs:gs_guhlden", "", 3, 12, 3)),
             "gui.guhs.guhscape.riool.onderzoek.rioolrat");
     /** A swarm rat (SKILLS 26: 3 Levenspunten); bites everybody, never comes back on its own. */
     public static final GsMonsterSoort ZWERMRAT = new GsMonsterSoort("gs_zwermratje", st("gs_zwermratje", 8, 3, 20, 8, 1),

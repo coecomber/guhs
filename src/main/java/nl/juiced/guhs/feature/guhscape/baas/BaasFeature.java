@@ -100,6 +100,8 @@ public final class BaasFeature {
         // the Reuzenknots: a giant's club (crush), Aanvallen 50
         GsUitrusting.registreer("guhs:gs_reuzenknots", GsItemStats.wapen(GsWapenSoort.KNOTS, GsItemStats.b(0, 0, 38, 0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0),
                 Map.of(GsSkill.AANVALLEN, 50), false, null));
+        // golf 4 samenvoeg: in the world these bosses keep their own arena at their csv place (WereldVak); the lader leaves them to us
+        nl.juiced.guhs.feature.guhscape.wereld.lader.GsPlekkenWereld.ZELF.addAll(Bazen.SOORTEN.keySet());
         // the boss register of plekken.csv (lader): a boss on its own, not in an arena (lader's places take over later)
         for (Bazen.Soort s : Bazen.SOORTEN.values()) {
             GsSpawnRegister.registreer(s.id(), (level, pos) -> {

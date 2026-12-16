@@ -153,7 +153,7 @@ public final class GsMonsters {
             int x = s.midden().getX() + r.nextInt(s.straal() * 2 + 1) - s.straal();
             int z = s.midden().getZ() + r.nextInt(s.straal() * 2 + 1) - s.straal();
             BlockPos t = GsPad.grond(level, x, s.midden().getY(), z);
-            if (t == null) {
+            if (t == null || !GsMonsterBrein.magInKooi(s.midden(), t)) {   // (golf 4 samenvoeg: a caged spawn point spawns inside its cage)
                 continue;
             }
             return maak(level, s, t);

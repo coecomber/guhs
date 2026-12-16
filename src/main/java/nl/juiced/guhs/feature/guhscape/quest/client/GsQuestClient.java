@@ -229,7 +229,7 @@ public final class GsQuestClient {
         Entity dier = null;
         double best = Double.MAX_VALUE;
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
-        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof Cow || e instanceof Sheep)) {
+        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof Cow || e instanceof Sheep || modelKoe(e) || modelRam(e))) {
             Optional<Vec3> raak = e.getBoundingBox().inflate(0.1).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);
@@ -242,10 +242,11 @@ public final class GsQuestClient {
         if (dier != null) {
             final Entity d = dier;
             Component naam = dier.getCustomName() != null ? dier.getCustomName().copy().withColor(GEEL)
+                    : modelKoe(dier) || modelRam(dier) ? dier.getType().getDescription().copy().withColor(GEEL)
                     : Component.translatable(dier instanceof Cow ? "entity.minecraft.cow" : "entity.minecraft.sheep").withColor(GEEL);
             int id = d.getId();
             BlockPos pos = d.blockPosition();
-            boolean koe = d instanceof Cow;
+            boolean koe = d instanceof Cow || modelKoe(d);
             uit.add(0, new GsMenuRegel(koe ? GsQT.T("menu.melken", "Melken") : GsQT.T("menu.scheren", "Scheren"), naam,
                     () -> klik(koe ? "q_melk" : "q_scheer", id, pos, gx, gy)));
             uit.add(new GsMenuRegel(Component.translatable("gui.guhs.guhscape.actie.onderzoeken"), naam, () -> klik("q_dier_onderzoek", id, pos, gx, gy)));
@@ -301,5 +302,14 @@ public final class GsQuestClient {
 
     private static void klik(String actie, int entity, BlockPos pos, double gx, double gy) {
         ClientPacketDistributor.sendToServer(new GsPayloads.Klik(actie, entity, pos));
+    }
+
+    /** Golf 4 samenvoeg: the models' koe (not a calf) gives milk, the models' ram can be shorn (the farm animals of Oud-Guhland). */
+    static boolean modelKoe(Entity e) {
+        return e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && "koe".equals(m.gsModel()) && !m.gsVariantKey().contains("kalf");
+    }
+
+    static boolean modelRam(Entity e) {
+        return e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonster m && "ram".equals(m.gsModel());
     }
 }

@@ -20,7 +20,7 @@ final class GsModelLoot {
             Map.entry("botten", new Soort("guhs:gs_botten", "minecraft:bone", 1, 1)),
             Map.entry("grote botten", new Soort("guhs:gs_grote_botten", "minecraft:bone", 1, 1)),
             Map.entry("drakenbotten", new Soort("guhs:gs_drakenbotten", "minecraft:bone", 1, 1)),
-            Map.entry("munten", new Soort("guhs:gs_munten", "minecraft:gold_nugget", 3, 18)),
+            Map.entry("munten", new Soort("guhs:gs_guhlden", "", 3, 18)),
             Map.entry("rauwe kip", new Soort("guhs:gs_rauwe_kip", "minecraft:chicken", 1, 1)),
             Map.entry("veren", new Soort("guhs:gs_veer", "minecraft:feather", 5, 15)),
             Map.entry("rauw rundvlees", new Soort("guhs:gs_rauw_vlees", "minecraft:beef", 1, 1)),
