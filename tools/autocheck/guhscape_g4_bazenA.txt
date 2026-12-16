@@ -1,0 +1,175 @@
+# 1.14 Guhscape golf 4, agent bazenA: every boss fought once in its practice arena. A level-90 melee guh (the melee test set) goes in,
+# watches the intro, attacks, sees each special / mechanic (forced with 'doe' / 'actie' so the shot catches it), then finishes it
+# (hp 0 = 1 LP) for the death animation and the loot; the bag is emptied before each boss so the loot and the practice gear fit. Gebed 18 = Scherm tegen Klappen, 17 = Scherm tegen Pijlen, 16 = Toverij (toggles).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_bazenA.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section in, a level-90 melee guh
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 90
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+wait 4
+
+section takkenkroon: Het Keienhol
+/guhs guhscape baas takkenkroon
+wait 60
+waitrender 300
+wait 20
+mouse 10 400
+shot bzA_tk_01_ingang gui
+/guhs guhscape baas takkenkroon kamer
+wait 14
+shot bzA_tk_02_brul gui
+wait 30
+/guhs guhscape baas takkenkroon aanval
+wait 30
+shot bzA_tk_03_gevecht gui
+/guhs guhscape baas takkenkroon doe kei
+wait 20
+shot bzA_tk_04_kei_a gui
+wait 8
+shot bzA_tk_04_kei_b gui
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape baas takkenkroon doe knots
+wait 24
+shot bzA_tk_05_knots_a gui
+wait 10
+shot bzA_tk_05_knots_b gui
+/guhs guhscape gevecht invoer gebed 18
+/guhs guhscape baas takkenkroon info
+/guhs guhscape baas takkenkroon hp 0
+/guhs guhscape baas takkenkroon aanval
+wait 130
+shot bzA_tk_06_dood gui
+wait 40
+shot bzA_tk_07_loot gui
+/guhs guhscape baas takkenkroon info
+wait 10
+
+section spierbal: De Stierenwei
+/guhs guhscape gevecht heel
+/guhs guhscape inv leeg
+/guhs guhscape baas spierbal
+wait 60
+waitrender 300
+wait 20
+shot bzA_sb_01_ingang gui
+/guhs guhscape baas spierbal kamer
+wait 20
+shot bzA_sb_02_flex gui
+wait 30
+/guhs guhscape baas spierbal aanval
+wait 30
+shot bzA_sb_03_kopstoot gui
+/guhs guhscape baas spierbal doe slam
+wait 24
+shot bzA_sb_04_slam_markering gui
+wait 30
+shot bzA_sb_05_slam_neer gui
+/guhs guhscape baas spierbal pauze
+wait 30
+/guhs guhscape baas spierbal pauze
+/guhs guhscape baas spierbal doe charge
+wait 20
+shot bzA_sb_06_charge_baan gui
+wait 26
+shot bzA_sb_07_charge gui
+/guhs guhscape baas spierbal info
+/guhs guhscape baas spierbal hp 0
+/guhs guhscape baas spierbal aanval
+wait 130
+shot bzA_sb_08_dood gui
+wait 40
+shot bzA_sb_09_loot gui
+wait 10
+
+section mosmoeke: De Overwoekerde Kas
+/guhs guhscape gevecht heel
+/guhs guhscape inv leeg
+/guhs guhscape baas mosmoeke
+wait 60
+waitrender 300
+wait 20
+shot bzA_mm_01_ingang gui
+/guhs guhscape baas mosmoeke kamer
+wait 30
+/guhs guhscape baas mosmoeke aanval
+wait 30
+shot bzA_mm_02_gevecht gui
+/guhs guhscape baas mosmoeke doe magie
+wait 22
+shot bzA_mm_03_magie gui
+/guhs guhscape baas mosmoeke hp 70
+/guhs guhscape baas mosmoeke doe roep
+wait 40
+shot bzA_mm_04_roep gui
+wait 30
+shot bzA_mm_05_stekjes_beschermd gui
+/guhs guhscape baas mosmoeke info
+/guhs guhscape baas mosmoeke aanval
+wait 40
+shot bzA_mm_06_beschermd_raak gui
+/guhs guhscape baas mosmoeke actie snoei
+wait 40
+shot bzA_mm_07_snoei1 gui
+/guhs guhscape baas mosmoeke actie snoei
+wait 40
+/guhs guhscape baas mosmoeke actie snoei
+wait 40
+shot bzA_mm_08_gesnoeid gui
+/guhs guhscape baas mosmoeke info
+/guhs guhscape baas mosmoeke hp 0
+/guhs guhscape baas mosmoeke aanval
+# (defence 100 + 40: the test set misses her often, so give the last hit time)
+wait 300
+shot bzA_mm_09_dood gui
+wait 40
+shot bzA_mm_10_loot gui
+wait 10
+
+section baron_bloedworst: de crypte
+/guhs guhscape gevecht heel
+/guhs guhscape inv leeg
+/guhs guhscape baas baron_bloedworst
+wait 60
+waitrender 300
+wait 20
+shot bzA_bb_01_kist gui
+/guhs guhscape baas baron_bloedworst kamer
+wait 20
+shot bzA_bb_02_opstaan gui
+wait 40
+/guhs guhscape baas baron_bloedworst aanval
+wait 30
+shot bzA_bb_03_gevecht gui
+/guhs guhscape baas baron_bloedworst actie knoflook
+wait 20
+shot bzA_bb_04_knoflook gui
+/guhs guhscape baas baron_bloedworst info
+/guhs guhscape baas baron_bloedworst hp 5
+/guhs guhscape baas baron_bloedworst aanval
+wait 40
+shot bzA_bb_05_herstel gui
+/guhs guhscape baas baron_bloedworst info
+/guhs guhscape baas baron_bloedworst actie staak
+wait 30
+shot bzA_bb_06_gestaakt gui
+wait 50
+shot bzA_bb_07_loot gui
+/guhs guhscape baas baron_bloedworst info
+wait 10
+
+section out
+/guhs guhscape baas uit
+wait 40
+quit
