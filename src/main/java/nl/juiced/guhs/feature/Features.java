@@ -227,6 +227,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.riool.RioolFeature.register(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (guhscape/rapporten/RAPPORT_g3_rattenkoning.md)
         nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.register(modBus);   // 1.14 Guhscape golf 4: monsters (guhscape/rapporten/RAPPORT_g4_monsters.md)
         nl.juiced.guhs.feature.guhscape.baas.BaasFeature.register(modBus);   // 1.14 Guhscape golf 4: bazenA (guhscape/rapporten/RAPPORT_g4_bazenA.md)
+        nl.juiced.guhs.feature.guhscape.baas2.Baas2Feature.register(modBus);   // 1.14 Guhscape golf 4, bazenB: Molshoop, Zeevads, Opa Dutkrab, Hatsjoerak (RAPPORT_g4_bazenB.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -374,6 +375,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.payloads(registrar);   // 1.14 Guhscape golf 3: gevecht
         nl.juiced.guhs.feature.guhscape.riool.RioolFeature.payloads(registrar);   // 1.14 Guhscape golf 3: riool + Rattenkoning
         nl.juiced.guhs.feature.guhscape.baas.BaasFeature.payloads(registrar);   // 1.14 Guhscape golf 4: bazenA
+        nl.juiced.guhs.feature.guhscape.baas2.Baas2Feature.payloads(registrar);   // 1.14 Guhscape golf 4, bazenB: boss bar + counter
     }
 
     public static void creative(Consumer<ItemStack> output) {

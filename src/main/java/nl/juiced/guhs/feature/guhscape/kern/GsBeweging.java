@@ -23,6 +23,9 @@ public final class GsBeweging {
         VAST
     }
 
+    /** (golf 4, bazenB) Players that may not take a step now (frozen by a boss); attacking what is in reach still works. */
+    public static final java.util.List<Predicate<ServerPlayer>> VAST = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     private GsBeweging() {
     }
 
@@ -39,6 +42,9 @@ public final class GsBeweging {
                 l.padKlaar = true;
             }
             return Uitkomst.AANGEKOMEN;
+        }
+        if (!VAST.isEmpty() && VAST.stream().anyMatch(f -> f.test(p))) {
+            return Uitkomst.ONDERWEG;   // (golf 4: frozen, no step this tick)
         }
         if (!Objects.equals(sleutel, l.padSleutel) || l.pad.isEmpty()) {
             List<BlockPos> pad = GsPad.zoek(level, l.tile, doel, richting);

@@ -182,6 +182,7 @@ public final class FeaturesClient {
         nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.init(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (renderers, boss bar, cheese menu)
         nl.juiced.guhs.feature.guhscape.mob.model.client.GsModelClient.init(modBus);   // 1.14 Guhscape golf 4: monsters (renderers of the models)
         nl.juiced.guhs.feature.guhscape.baas.client.BaasClient.init(modBus);   // 1.14 Guhscape golf 4: bazenA (renderers, boss bar, menu lines)
+        nl.juiced.guhs.feature.guhscape.baas2.client.Baas2Client.init(modBus);   // 1.14 Guhscape golf 4, bazenB: boss renderers, boss bar, "Aanporren"
     }
 
     private FeaturesClient() {

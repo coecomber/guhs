@@ -1,0 +1,187 @@
+# 1.14 Guhscape golf 4, agent bazenB: the four bosses in their practice arenas, each fought once for real (gevecht's own attack).
+# A level-90 melee guh (testset melee: stalen dolk in hand, ijzeren knots in slot 4), Gebed 70, 'taai' (never faints here). Arenas (Baas2Arena.PLEKKEN): mol 28000, zeevads 28200, dutkrab 28400,
+# hatsjoerak 28600 (y 64, z -28000). Gebed 16 = Scherm tegen Toverij, 17 = Scherm tegen Pijlen, 18 = Scherm tegen Klappen (toggles).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_bazenB.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=30
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section in, a level-90 melee guh
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 90
+/guhs guhscape gevecht stats gebed 70
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+wait 10
+# (test switch for every boss of bazenB: a hit that would floor the guh fills him up first; the dragon is level 260)
+/guhs guhscape baas reuzenmol taai
+
+section Ouwe Molshoop: the cave, the fight, a clod, digging in, up again
+/guhs guhscape baas reuzenmol
+wait 40
+waitrender 300
+wait 20
+mouse 10 400
+shot b2_mol_01_grot gui
+/guhs guhscape baas reuzenmol aanval
+wait 50
+shot b2_mol_02_gevecht gui
+/guhs guhscape baas reuzenmol doe kluit
+wait 30
+shot b2_mol_03_kluit gui
+/guhs guhscape baas reuzenmol hp 74
+wait 16
+shot b2_mol_04_duik gui
+wait 24
+shot b2_mol_05_trilt gui
+wait 50
+shot b2_mol_06_op gui
+/guhs guhscape baas reuzenmol info
+/guhs guhscape baas reuzenmol hp 2
+wait 300
+/guhs guhscape baas reuzenmol info
+/guhs guhscape baas reuzenmol hp 1
+/guhs guhscape baas reuzenmol aanval
+wait 240
+shot b2_mol_07_dood gui
+/guhs guhscape baas reuzenmol info
+wait 10
+
+section de Zeevads: the rocks, he surfaces, water jet with Scherm tegen Toverij, the tail wave, diving
+/guhs guhscape baas zeevads
+wait 40
+waitrender 300
+wait 20
+shot b2_zee_01_rotsen gui
+/guhs guhscape baas zeevads aanval
+wait 60
+shot b2_zee_02_boven gui
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape baas zeevads doe straal
+wait 50
+shot b2_zee_03_straal gui
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape baas zeevads doe golf
+wait 30
+shot b2_zee_04_golf gui
+wait 30
+shot b2_zee_05_golf_raak gui
+/guhs guhscape baas zeevads hp 65
+wait 30
+shot b2_zee_06_duik gui
+wait 100
+shot b2_zee_07_elders gui
+/guhs guhscape baas zeevads info
+/guhs guhscape baas zeevads hp 2
+wait 140
+/guhs guhscape baas zeevads hp 1
+/guhs guhscape baas zeevads aanval
+wait 240
+shot b2_zee_08_dood gui
+/guhs guhscape baas zeevads info
+wait 10
+
+section Opa Dutkrab: the beach, sleeping rocks, the menu says Aanporren, waking, hiding, a mace knocks him out
+/guhs guhscape baas reuzendutkrab
+wait 40
+waitrender 300
+wait 20
+shot b2_krab_01_strand gui
+clientcmd gsbeeld muis 28400.5 64.8 -28000.5
+wait 6
+rclick hier 1
+wait 10
+shot b2_krab_02_aanporren gui
+mouse 10 400
+wait 4
+/guhs guhscape baas reuzendutkrab por
+wait 50
+shot b2_krab_03_wakker gui
+/guhs guhscape baas reuzendutkrab aanval
+wait 40
+/guhs guhscape baas reuzendutkrab hp 74
+wait 16
+shot b2_krab_04_schuilt gui
+/guhs guhscape baas reuzendutkrab info
+/guhs guhscape gevecht invoer hanteer 4
+wait 4
+/guhs guhscape baas reuzendutkrab aanval
+wait 60
+shot b2_krab_05_uitgetikt gui
+/guhs guhscape baas reuzendutkrab info
+/guhs guhscape baas reuzendutkrab hp 2
+wait 10
+/guhs guhscape baas reuzendutkrab aanval
+wait 100
+/guhs guhscape baas reuzendutkrab hp 1
+/guhs guhscape baas reuzendutkrab aanval
+wait 240
+shot b2_krab_06_dood gui
+/guhs guhscape baas reuzendutkrab info
+wait 10
+
+section the ordinary dutkrabs in the cove: stones until you come next to one
+/guhs guhscape baas reuzendutkrab uit
+wait 20
+/guhs guhscape baas reuzendutkrab
+wait 40
+shot b2_krabje_01_stenen gui
+clientcmd gsbeeld muis 28397.5 64.4 -27989.5
+wait 6
+rclick hier
+wait 60
+shot b2_krabje_02_wakker gui
+wait 10
+
+section Hatsjoerak: the island, asleep, poked awake, ordinary attacks, the cough syrup, the sneeze with a Snotje, asleep again
+/guhs guhscape baas hatsjoerak
+wait 40
+waitrender 300
+wait 20
+# (the dagger back in hand: the knots from the beach went to slot 4; he is weak against stabs)
+/guhs guhscape gevecht invoer hanteer 4
+shot b2_draak_01_eiland gui
+/guhs guhscape baas hatsjoerak por
+wait 70
+shot b2_draak_02_wakker gui
+/guhs guhscape baas hatsjoerak aanval
+wait 40
+shot b2_draak_03_gevecht gui
+/guhs guhscape baas hatsjoerak doe vuurbal
+wait 40
+shot b2_draak_04_vuurbal gui
+/guhs guhscape baas hatsjoerak doe zuur
+wait 50
+shot b2_draak_05_siroop gui
+wait 60
+shot b2_draak_06_salvo gui
+/guhs guhscape baas hatsjoerak info
+wait 260
+/guhs guhscape baas hatsjoerak doe nies
+wait 60
+shot b2_draak_07_nies gui
+/guhs guhscape baas hatsjoerak info
+wait 30
+shot b2_draak_08_snotje gui
+/guhs guhscape baas hatsjoerak info
+wait 24
+shot b2_draak_08b_snotje_dichtbij gui
+/guhs guhscape baas hatsjoerak info
+wait 100
+/guhs guhscape baas hatsjoerak aanval
+/guhs guhscape baas hatsjoerak hp 1
+wait 450
+shot b2_draak_09_slaapt_weer gui
+/guhs guhscape baas hatsjoerak info
+
+section out
+/guhs guhscape baas uit
+wait 40
+quit

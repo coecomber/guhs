@@ -242,6 +242,7 @@ public final class GsInvoer {
         nl.juiced.guhs.feature.guhscape.riool.client.RioolClient.regels(uit, gx, gy);   // (riool: "Wegtrappen" / "Oppakken" a cheese chunk)
         nl.juiced.guhs.feature.guhscape.wereld.lader.client.GsLaderClient.regels(uit, gx, gy);   // (golf 4 lader: "Binnengaan" / "Klimmen" / "Instappen" of plekken.csv)
         nl.juiced.guhs.feature.guhscape.baas.client.BaasClient.regels(uit, gx, gy);   // (golf 4 bazenA: "Snoeien" a Stekje, the baron's garlic / stake)
+        nl.juiced.guhs.feature.guhscape.baas2.client.Baas2Client.regels(uit, gx, gy);   // (golf 4 bazenB: "Aanporren" instead of "Aanvallen" a sleeping boss)
         return nl.juiced.guhs.feature.guhscape.client.instellingen.GsLinksklik.orden(uit);   // (golf 3: the player's left-click choices)
     }
 
