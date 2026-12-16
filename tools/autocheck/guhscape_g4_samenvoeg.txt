@@ -1,0 +1,151 @@
+# 1.14 Guhscape golf 4, lead merge (samenvoeg4): the merged world. A new player logs in (retro guh-pc -> creator) and lands on the
+# Guhschool island of the new world; debug_overslaan -> Knabbelstede; then four boss places of plekken.csv (Stierenwei, Keienhol,
+# Molshopengangen, Wormgangen): the boss stands there, the menu says "Aanvallen", and the fight starts; then the zoo.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_samenvoeg.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=30
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> the Guhschool island of the new world
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 200
+waitrender 400
+mouse 10 10
+shot sv_01_guhschool_start gui
+gui close
+
+section skip -> Knabbelstede (starter set with guhlden)
+/guhs guhscape guhschool debug_overslaan
+gui close
+wait 80
+waitrender 400
+mouse 10 10
+shot sv_02_knabbelstede gui
+/guhs guhscape wereld status
+wait 20
+shot sv_03_status gui
+
+section fight gear
+/guhs guhscape gevecht alles 90
+/guhs guhscape gevecht testset melee
+wait 10
+
+section Spierbal in the Stierenwei
+/guhs guhscape baas spierbal wereld
+wait 80
+waitrender 400
+mouse 10 10
+shot sv_10_spierbal_wei gui
+clientcmd gsbeeld muis 675.5 65.5 471.5
+wait 10
+rclick hier 1
+wait 6
+shot sv_11_spierbal_menu gui
+rclick 10 10 0
+wait 4
+/guhs guhscape baas spierbal aanval
+wait 60
+mouse 10 10
+shot sv_12_spierbal_gevecht gui
+/guhs guhscape baas spierbal info
+wait 10
+shot sv_13_spierbal_info gui
+
+section Takkenkroon in het Keienhol
+/guhs guhscape baas takkenkroon wereld
+wait 80
+waitrender 400
+mouse 10 10
+shot sv_20_takkenkroon_hol gui
+clientcmd gsbeeld muis 513.0 65.8 23.0
+wait 10
+rclick hier 1
+wait 6
+shot sv_21_takkenkroon_menu gui
+rclick 10 10 0
+wait 4
+/guhs guhscape baas takkenkroon aanval
+wait 60
+mouse 10 10
+shot sv_22_takkenkroon_gevecht gui
+
+section Ouwe Molshoop in de Molshopengangen
+/guhs guhscape baas reuzenmol wereld
+wait 80
+waitrender 400
+mouse 10 10
+shot sv_30_molshoop_gangen gui
+clientcmd gsbeeld muis 470.5 53.0 700.5
+wait 10
+rclick hier 1
+wait 6
+shot sv_31_molshoop_menu gui
+rclick 10 10 0
+wait 4
+/guhs guhscape baas reuzenmol aanval
+wait 60
+mouse 10 10
+shot sv_32_molshoop_gevecht gui
+
+section de Mijnworm in de Wormgangen
+/guhs guhscape baas mijnworm wereld
+wait 80
+waitrender 400
+mouse 10 10
+shot sv_40_mijnworm_gangen gui
+clientcmd gsbeeld muis 232.5 23.5 140.5
+wait 10
+rclick hier 1
+wait 6
+shot sv_41_mijnworm_menu gui
+rclick 10 10 0
+wait 4
+/guhs guhscape baas mijnworm aanval
+wait 60
+mouse 10 10
+shot sv_42_mijnworm_gevecht gui
+
+section the zoo
+/guhs guhscape monster dierentuin
+wait 60
+/guhs guhscape monster dierentuin 1
+wait 60
+waitrender 400
+mouse 10 10
+shot sv_50_dierentuin_rij1 gui
+/guhs guhscape monster dierentuin 5
+wait 40
+waitrender 300
+mouse 10 10
+shot sv_51_dierentuin_rij5 gui
+/guhs guhscape monster dierentuin 10
+wait 40
+waitrender 300
+mouse 10 10
+shot sv_52_dierentuin_rij10 gui
+/guhs guhscape monster dierentuin 14
+wait 40
+waitrender 300
+mouse 10 10
+shot sv_53_dierentuin_rij14 gui

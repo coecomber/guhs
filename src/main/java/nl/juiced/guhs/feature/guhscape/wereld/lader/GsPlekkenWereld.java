@@ -92,6 +92,9 @@ public final class GsPlekkenWereld {
             if (GsSpawnRegister.heeft(variant)) {
                 return variant;
             }
+            if (GsSpawnRegister.heeft(model + "_" + variant)) {   // (golf 4 samenvoeg: mika_schurk/stroper -> mika_schurk_stroper)
+                return model + "_" + variant;
+            }
             if (!baas && GsSpawnRegister.heeft(model)) {
                 return model;
             }

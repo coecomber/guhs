@@ -78,9 +78,14 @@ public final class Baas2Arena {
 
     /** A boss in the world (golf 4 samenvoeg). */
     public Baas2Arena(String id, WereldVak v) {
+        this(id, v, false);
+    }
+
+    /** {@code proef}: a game test's world arena (spawns without waiting for entity ticking). */
+    public Baas2Arena(String id, WereldVak v, boolean proef) {
         this.id = id;
         this.o = v.plek;
-        this.proef = false;
+        this.proef = proef;
         this.wereld = v;
     }
 

@@ -126,7 +126,7 @@ public class GsSamenvoegGameTests {
 
             // bazenB: Ouwe Molshoop
             GsPlek pl2 = kamer(h, Baas2.MOL);
-            Baas2Arena a = new Baas2Arena(Baas2.MOL, new WereldVak(pl2, false));
+            Baas2Arena a = new Baas2Arena(Baas2.MOL, new WereldVak(pl2, false), true);
             zet(p, pl2.voet().offset(0, 0, 9));
             Baas2.tick(level, a, ps, t++);
             h.assertTrue(a.baas != null && a.baas.tile.equals(pl2.voet()), "Ouwe Molshoop on his csv place: " + (a.baas == null ? null : a.baas.tile));
@@ -147,6 +147,7 @@ public class GsSamenvoegGameTests {
             h.assertTrue(c.baas.wakker, "Prutsel wakes when the guh walks in");
             c.baas.discard();
         } finally {
+            nl.juiced.guhs.feature.guhscape.gevecht.GsTreffers.landen(level, t + 100);   // (no hit of these bosses stays planned for other tests)
             GsTick.vergeet(p.getUUID());
             p.discard();
         }
