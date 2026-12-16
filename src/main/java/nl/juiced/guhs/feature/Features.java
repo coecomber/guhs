@@ -225,6 +225,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.register(modBus);   // 1.14 Guhscape golf 3: ritme arena (guhscape/rapporten/RAPPORT_g3_ritme.md)
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.register(modBus);   // 1.14 Guhscape golf 3: gevecht (guhscape/rapporten/RAPPORT_g3_gevecht.md)
         nl.juiced.guhs.feature.guhscape.riool.RioolFeature.register(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (guhscape/rapporten/RAPPORT_g3_rattenkoning.md)
+        nl.juiced.guhs.feature.guhscape.baas3.Baas3Feature.register(modBus);   // 1.14 Guhscape golf 4: bazenC (guhscape/rapporten/RAPPORT_g4_bazenC.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {
@@ -371,6 +372,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.payloads(registrar);   // 1.14 Guhscape golf 3: ritme arena
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.payloads(registrar);   // 1.14 Guhscape golf 3: gevecht
         nl.juiced.guhs.feature.guhscape.riool.RioolFeature.payloads(registrar);   // 1.14 Guhscape golf 3: riool + Rattenkoning
+        nl.juiced.guhs.feature.guhscape.baas3.Baas3Feature.payloads(registrar);   // 1.14 Guhscape golf 4: bazenC
     }
 
     public static void creative(Consumer<ItemStack> output) {
