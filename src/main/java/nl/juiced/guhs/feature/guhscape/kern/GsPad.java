@@ -98,20 +98,20 @@ public final class GsPad {
 
     /**
      * The tile rules for one search, with everything it looked at remembered (a search asks the same tiles many times).
-     * Package-visible for the tests.
+     * Public for the reachability scan and the stapjes pass of the world lader (same rules, wereld/lader/GsBereik, GsStapjes).
      */
-    static final class Raster {
+    public static final class Raster {
         private final BlockGetter level;
         private final Map<Long, Boolean> staan = new HashMap<>();
         private final Map<Long, Double> hoogte = new HashMap<>();
         private final Map<Long, BlockPos> stappen = new HashMap<>();
         private static final BlockPos GEEN = new BlockPos(0, Integer.MIN_VALUE / 2, 0);
 
-        Raster(BlockGetter level) {
+        public Raster(BlockGetter level) {
             this.level = level;
         }
 
-        boolean staanbaar(BlockPos voet) {
+        public boolean staanbaar(BlockPos voet) {
             return staan.computeIfAbsent(voet.asLong(), k -> {
                 // the guh's column in the middle of the tile: feet (above carpets / plates) and head
                 if (!vrij(voet, 0.5 - HALF, 0.5 + HALF, 0.5 - HALF, 0.5 + HALF, 0.1) || !vrij(voet.above(), 0.5 - HALF, 0.5 + HALF, 0.5 - HALF, 0.5 + HALF, 0)) {
@@ -128,12 +128,12 @@ public final class GsPad {
             });
         }
 
-        double h(BlockPos voet) {
+        public double h(BlockPos voet) {
             return hoogte.computeIfAbsent(voet.asLong(), k -> standY(level, voet));
         }
 
         /** Is the box [x0,x1] x [y0,1] x [z0,z1] (block-local) of this block free of collision and fluid? */
-        boolean vrij(BlockPos p, double x0, double x1, double z0, double z1, double y0) {
+        public boolean vrij(BlockPos p, double x0, double x1, double z0, double z1, double y0) {
             if (!level.getFluidState(p).isEmpty()) {
                 return false;
             }
@@ -150,7 +150,7 @@ public final class GsPad {
         }
 
         @Nullable
-        BlockPos stap(BlockPos van, int dx, int dz) {
+        public BlockPos stap(BlockPos van, int dx, int dz) {
             long sleutel = van.asLong() * 9 + (dx + 1) * 3 + (dz + 1);
             BlockPos q = stappen.get(sleutel);
             if (q == null) {
@@ -179,6 +179,21 @@ public final class GsPad {
 
         @Nullable
         private BlockPos recht(BlockPos van, int dx, int dz) {
+            return recht(van, dx, dz, false);
+        }
+
+        /**
+         * A "hard edge": the straight step (dx, dz) from {@code van} that is refused ONLY because it is a plain full block up or
+         * down (everything else, both tiles, the edge and the headroom, is fine). Null when the step is allowed or refused for
+         * another reason. What the reachability scan counts and what the stapjes pass of the world lader fixes.
+         */
+        @Nullable
+        public BlockPos hardeRand(BlockPos van, int dx, int dz) {
+            return dx * dz != 0 || stap(van, dx, dz) != null ? null : recht(van, dx, dz, true);
+        }
+
+        @Nullable
+        private BlockPos recht(BlockPos van, int dx, int dz, boolean hard) {
             double hier = h(van);
             for (int dy : new int[] {0, 1, -1}) {
                 BlockPos q = van.offset(dx, dy, dz);
@@ -186,8 +201,8 @@ public final class GsPad {
                     continue;
                 }
                 double daar = h(q);
-                if (Math.abs(daar - hier) > 1.01) {
-                    continue;
+                if (Math.abs(daar - hier) > 1.07) {
+                    continue;   // (1.07: a dirt path or farmland (15/16 high) in front of a stair is still one step)
                 }
                 if (dy == 1 && !vrij(van.above(2), 0.5 - HALF, 0.5 + HALF, 0.5 - HALF, 0.5 + HALF, 0)) {
                     continue;   // (no headroom to step up)
@@ -198,8 +213,9 @@ public final class GsPad {
                 if (!rand(van, dx, dz, true) || !rand(q, dx, dz, false)) {
                     continue;   // (a door panel or a wall on the edge between the tiles)
                 }
-                if (Math.abs(daar - hier) > 0.75 && !trapOk(daar > hier ? q : van, daar > hier ? dx : -dx, daar > hier ? dz : -dz)) {
-                    continue;   // (a full block up or down that is not the front of a stair)
+                boolean hoog = Math.abs(daar - hier) > 0.75 && !trapOk(daar > hier ? q : van, daar > hier ? dx : -dx, daar > hier ? dz : -dz);
+                if (hoog != hard) {
+                    continue;   // (a full block up or down that is not the front of a stair; hard: only those)
                 }
                 return q;
             }

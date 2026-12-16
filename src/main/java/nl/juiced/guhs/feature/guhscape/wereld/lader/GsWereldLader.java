@@ -106,6 +106,7 @@ public final class GsWereldLader {
                 bezig = null;
             }
             GsPlekken.vergeet();
+            GsStapjes.vergeet();
         });
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> {
             if (e.getLevel() instanceof ServerLevel level && level.dimension() == GsKern.DIM) {
@@ -162,14 +163,22 @@ public final class GsWereldLader {
         int oud = 0;
         for (long c : p.cellen()) {
             Integer v = d.cellen.get(c);
-            if (v != null && v < p.versie) {
+            if (v != null && v < doel(p)) {
                 wacht(c);
                 oud++;
             }
         }
         if (oud > 0) {
-            LOG.info("[GsWereldLader] wereldversie {}: {} cellen gaan opnieuw", p.versie, oud);
+            LOG.info("[GsWereldLader] wereldversie {} (stapjes {}): {} cellen gaan opnieuw", p.versie, GsStapjes.REVISIE, oud);
         }
+    }
+
+    /**
+     * The version a cell is placed with: the package's wereldversie and the revision of the stapjes pass ({@link GsStapjes#REVISIE}),
+     * so a new pass places the cells again too (an old save holds the bare wereldversie: lower, so its cells go again).
+     */
+    public static int doel(GsWereldPakket p) {
+        return p.versie * 100 + GsStapjes.REVISIE;
     }
 
     // =====================================================================================================================
@@ -192,7 +201,7 @@ public final class GsWereldLader {
         int j0 = p.celVanZ(chunk.getMinBlockZ()), j1 = p.celVanZ(chunk.getMaxBlockZ());
         for (int i = i0; i <= i1; i++) {
             for (int j = j0; j <= j1; j++) {
-                if (p.inRaam(i, j) && d.cellen.getOrDefault(GsWereldPakket.cel(i, j), 0) < p.versie) {
+                if (p.inRaam(i, j) && d.cellen.getOrDefault(GsWereldPakket.cel(i, j), 0) < doel(p)) {
                     wacht(GsWereldPakket.cel(i, j));
                 }
             }
@@ -238,7 +247,7 @@ public final class GsWereldLader {
                 int i = GsWereldPakket.celI(c), j = GsWereldPakket.celJ(c);
                 Integer v = d.cellen.get(c);
                 boolean dwing = DWING.contains(c);
-                if (!p.inRaam(i, j) || (!dwing && v != null && v >= p.versie)) {
+                if (!p.inRaam(i, j) || (!dwing && v != null && v >= doel(p))) {
                     it.remove();
                     continue;
                 }
@@ -289,9 +298,10 @@ public final class GsWereldLader {
     }
 
     private static void klaar(ServerLevel level, GsWereldPakket p, Data d, long c) {
-        d.cellen.put(c, p.versie);
+        d.cellen.put(c, doel(p));
         d.setDirty();
         vergeetTemplates(level, p, GsWereldPakket.celI(c), GsWereldPakket.celJ(c));
+        GsStapjes.zet(level, p, GsWereldPakket.celI(c), GsWereldPakket.celJ(c), BlockPos.ZERO);   // (golf 5: half steps over the 1-block edges)
         GsPlekkenWereld.naCel(level, p, GsWereldPakket.celI(c), GsWereldPakket.celJ(c), BlockPos.ZERO);
     }
 
@@ -414,7 +424,7 @@ public final class GsWereldLader {
         for (int i = p.celVanX(Math.min(xa, xb)); i <= p.celVanX(Math.max(xa, xb)); i++) {
             for (int j = p.celVanZ(Math.min(za, zb)); j <= p.celVanZ(Math.max(za, zb)); j++) {
                 long c = GsWereldPakket.cel(i, j);
-                if (!p.inRaam(i, j) || d.cellen.getOrDefault(c, 0) >= p.versie) {
+                if (!p.inRaam(i, j) || d.cellen.getOrDefault(c, 0) >= doel(p)) {
                     continue;
                 }
                 zetCel(level, p, d, c);
@@ -488,20 +498,83 @@ public final class GsWereldLader {
             for (long cel : p.cellen()) {
                 int v = d.cellen.getOrDefault(cel, 0);
                 per.merge(v, 1, Integer::sum);
-                if (v > 0 && v < p.versie) {
+                if (v > 0 && v < doel(p)) {
                     wacht(cel);
                     oud++;
                 }
             }
             int o = oud;
-            c.getSource().sendSuccess(() -> Component.literal("Wereldversie " + p.versie + "; cellen per geplaatste versie (0 = nog niet): " + per
+            c.getSource().sendSuccess(() -> Component.literal("Wereldversie " + p.versie + " (lader " + doel(p) + ", stapjes revisie " + GsStapjes.REVISIE + "); cellen per geplaatste versie (0 = nog niet): " + per
                     + (o > 0 ? "; " + o + " oude cellen in de rij (wachten als er spelers dichtbij zijn)" : "")), true);
             return 1;
         }));
+        // golf 5: the reachability scan (rauw = the package as delivered, stapjes = with the lader's half steps, echt = the placed level)
+        for (String modus : new String[] {"rauw", "stapjes", "echt"}) {
+            w.then(Commands.literal("bereik").then(Commands.literal(modus).executes(c -> bereik(c.getSource(), modus))));
+        }
+        w.then(Commands.literal("stapjes").then(Commands.literal("aan").executes(c -> {
+            GsStapjes.aan = true;
+            c.getSource().sendSuccess(() -> Component.literal("Stapjes van de lader aan (geldt voor cellen die vanaf nu geplaatst worden; herplaats i j)."), true);
+            return 1;
+        })).then(Commands.literal("uit").executes(c -> {
+            GsStapjes.aan = false;
+            c.getSource().sendSuccess(() -> Component.literal("Stapjes van de lader UIT (alleen om te vergelijken; herplaats i j)."), true);
+            return 1;
+        })).then(Commands.literal("rand").executes(c -> {
+            GsStapjes.ELKE_TEGEL = !GsStapjes.ELKE_TEGEL;
+            c.getSource().sendSuccess(() -> Component.literal("Stapjes: " + (GsStapjes.ELKE_TEGEL ? "een trede op elke tegel van een rand" : "een trede per paar tegels van een rand")), true);
+            return 1;
+        })));
+        w.then(Commands.literal("naar").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
+                .executes(c -> naar(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "x"), IntegerArgumentType.getInteger(c, "z"))))));
         w.then(Commands.literal("tp").executes(c -> tp(c.getSource().getPlayerOrException(), null, null))
                 .then(Commands.argument("i", IntegerArgumentType.integer()).then(Commands.argument("j", IntegerArgumentType.integer())
                         .executes(c -> tp(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "i"), IntegerArgumentType.getInteger(c, "j"))))));
         event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(w)));
+    }
+
+    /** {@code bereik rauw|stapjes|echt}: the scan of {@link GsBereik}, the report to {@code <server dir>/guhscape_bereik_<modus>.md}. */
+    private static int bereik(CommandSourceStack bron, String modus) {
+        GsWereldPakket p = GsPlekken.pakket();
+        ServerLevel level = GsKern.level(bron.getServer());
+        if (p == null || p.raam == null || level == null) {
+            bron.sendFailure(Component.literal("Geen wereldpakket."));
+            return 0;
+        }
+        long t0 = System.currentTimeMillis();
+        net.minecraft.world.level.BlockGetter b = switch (modus) {
+            case "echt" -> level;
+            case "stapjes" -> new GsPakketBlik(bron.getServer(), p).metStapjes();
+            default -> new GsPakketBlik(bron.getServer(), p);
+        };
+        GsBereik.Uitslag u = GsBereik.scan(b, p, modus);
+        java.nio.file.Path pad = bron.getServer().getServerDirectory().resolve("guhscape_bereik_" + modus + ".md");
+        try {
+            u.schrijf(pad);
+        } catch (IOException e) {
+            LOG.warn("[GsWereldLader] bereik: {} niet te schrijven", pad, e);
+        }
+        long ms = System.currentTimeMillis() - t0;
+        for (String r : u.kort()) {
+            bron.sendSuccess(() -> Component.literal(r + " (" + ms + " ms) -> " + pad.toAbsolutePath()), false);
+            LOG.info("[GsWereldLader] bereik {}", r);
+        }
+        return 1;
+    }
+
+    /** Test helper ({@code naar <x> <z>}): onto the highest standable tile of column x, z (its cells placed first). */
+    private static int naar(ServerPlayer pl, int x, int z) {
+        ServerLevel level = GsKern.level(pl.level().getServer());
+        if (level == null || !GsKern.isInGuhscape(pl)) {
+            return 0;
+        }
+        zetDoos(level, x, z, x, z);
+        for (int y = 140; y > 14; y--) {
+            if (nl.juiced.guhs.feature.guhscape.kern.GsPad.staanbaar(level, new BlockPos(x, y, z))) {
+                return GsKern.zetOp(pl, new BlockPos(x, y, z)) ? 1 : 0;
+            }
+        }
+        return 0;
     }
 
     /** Test helper: to the respawn of the package, or the middle of a cell (on the highest standable ground). */
@@ -538,7 +611,7 @@ public final class GsWereldLader {
             Data d = Data.van(level);
             int stuk = 0, zee = 0, open = 0;
             for (long c : p.cellen()) {
-                if (d.cellen.getOrDefault(c, 0) >= p.versie) {
+                if (d.cellen.getOrDefault(c, 0) >= doel(p)) {
                     if (p.stukken.containsKey(c)) {
                         stuk++;
                     } else {

@@ -1,0 +1,97 @@
+# 1.14 Guhscape golf 5 (stapjes): the Koeienwei of Knabbelstede before / after the stapjes pass of the world lader.
+# Before: the four Koeienwei cells placed again with the pass OFF (the package as delivered); after: with the pass (tredes: the high top block becomes a stair, one every few tiles), and
+# for comparison a trede on every tile (stapjes rand). In each: the guh is asked to walk onto the higher half of the field.
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g5_stapjes.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=30
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Guhschool island -> Knabbelstede
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+/guhs guhscape guhschool debug_overslaan
+gui close
+wait 80
+waitrender 400
+
+section before: the Koeienwei as delivered (pass off)
+/guhs guhscape wereld stapjes uit
+/guhs guhscape wereld herplaats 13 17
+/guhs guhscape wereld herplaats 13 18
+/guhs guhscape wereld herplaats 14 17
+/guhs guhscape wereld herplaats 14 18
+wait 200
+/guhs guhscape wereld naar 690 506
+wait 40
+rscroll 480 270 -1
+rscroll 480 270 -1
+rscroll 480 270 -1
+rscroll 480 270 -1
+rscroll 480 270 -1
+rscroll 480 270 -1
+wait 20
+waitrender 400
+mouse 10 10
+shot g5_01_koeienwei_voor gui
+/guhs guhscape loop 690 498
+wait 60
+mouse 10 10
+shot g5_02_koeienwei_voor_lopen gui
+
+section after: tredes (a stair every few tiles of a ledge)
+/guhs guhscape wereld stapjes aan
+/guhs guhscape wereld herplaats 13 17
+/guhs guhscape wereld herplaats 13 18
+/guhs guhscape wereld herplaats 14 17
+/guhs guhscape wereld herplaats 14 18
+wait 200
+/guhs guhscape wereld naar 690 506
+wait 40
+waitrender 400
+mouse 10 10
+shot g5_03_koeienwei_na gui
+/guhs guhscape loop 690 498
+wait 60
+mouse 10 10
+shot g5_04_koeienwei_na_lopen gui
+
+section compare: a trede on every tile of the ledges
+/guhs guhscape wereld stapjes rand
+/guhs guhscape wereld herplaats 13 17
+/guhs guhscape wereld herplaats 13 18
+/guhs guhscape wereld herplaats 14 17
+/guhs guhscape wereld herplaats 14 18
+wait 200
+/guhs guhscape wereld naar 690 506
+wait 40
+waitrender 400
+mouse 10 10
+shot g5_05_koeienwei_rand gui
+/guhs guhscape loop 690 498
+wait 60
+mouse 10 10
+shot g5_06_koeienwei_rand_lopen gui
+/guhs guhscape wereld stapjes rand
+/guhs guhscape wereld versie
+wait 10
+shot g5_07_versie gui
