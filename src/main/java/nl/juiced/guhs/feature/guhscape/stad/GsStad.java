@@ -177,7 +177,8 @@ public final class GsStad {
 
     /** Is this entity one of the town's own (the kern turns every other mob away in Guhscape)? One line in GsKern. */
     public static boolean magErin(Entity e) {
-        return e instanceof GsStadGuh || e.entityTags().contains(TAG);
+        return e instanceof GsStadGuh || e.entityTags().contains(TAG)
+                || e instanceof nl.juiced.guhs.feature.guhscape.mob.model.GsStadDieren.Dier;   // (golf 4: the town's cows / sheep, also client side: tags are not synced)
     }
 
     // =====================================================================================================================
@@ -324,13 +325,15 @@ public final class GsStad {
             }
             String eigen = "gs_stad_dier_" + i;
             List<Entity> al = level.getEntitiesOfClass(Entity.class, doos, x -> x.entityTags().contains(eigen) && !x.isRemoved());
+            al.removeIf(nl.juiced.guhs.feature.guhscape.mob.model.GsStadDieren::weg);   // (golf 4: old vanilla look -> new)
             for (int k = 1; k < al.size(); k++) {
                 al.get(k).discard();
             }
             if (!al.isEmpty()) {
                 continue;
             }
-            Entity e = soort.equals("koe") ? EntityType.COW.create(level, EntitySpawnReason.EVENT) : EntityType.SHEEP.create(level, EntitySpawnReason.EVENT);
+            Entity e = soort.equals("koe") ? nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.STAD_KOE.get().create(level, EntitySpawnReason.EVENT)
+                    : nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.STAD_SCHAAP.get().create(level, EntitySpawnReason.EVENT);   // (golf 4: the models' koe / ram)
             if (e == null) {
                 continue;
             }

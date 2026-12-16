@@ -225,6 +225,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.ritme.RitmeFeature.register(modBus);   // 1.14 Guhscape golf 3: ritme arena (guhscape/rapporten/RAPPORT_g3_ritme.md)
         nl.juiced.guhs.feature.guhscape.gevecht.GsGevechtFeature.register(modBus);   // 1.14 Guhscape golf 3: gevecht (guhscape/rapporten/RAPPORT_g3_gevecht.md)
         nl.juiced.guhs.feature.guhscape.riool.RioolFeature.register(modBus);   // 1.14 Guhscape golf 3: riool + Rattenkoning (guhscape/rapporten/RAPPORT_g3_rattenkoning.md)
+        nl.juiced.guhs.feature.guhscape.mob.model.GsModelMonsters.register(modBus);   // 1.14 Guhscape golf 4: monsters (guhscape/rapporten/RAPPORT_g4_monsters.md)
     }
 
     public static void payloads(PayloadRegistrar registrar) {

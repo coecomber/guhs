@@ -48,6 +48,16 @@ public interface GsMonsterEntity extends GsVechter {
         return SoundEvents.PLAYER_ATTACK_WEAK;
     }
 
+    /** Golf 4: an attack starts (its sound; a model monster also plays the attack's animation). */
+    default void gsAanvalStart(GsMonsterSoort.Aanval a) {
+        gsAanvalGeluid();
+    }
+
+    /** Golf 4: does it hit back when a player hits it? (a peaceful animal only with an attack in its data) */
+    default boolean gsVechtTerug() {
+        return true;
+    }
+
     default void gsAanvalGeluid() {
         GsMonsterBrein b = gsBrein();
         b.mob.level().playSound(null, b.mob.getX(), b.mob.getY(), b.mob.getZ(), gsAanvalSound(), net.minecraft.sounds.SoundSource.HOSTILE, 0.6f,

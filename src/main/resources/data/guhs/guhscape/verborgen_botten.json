@@ -1,0 +1,214 @@
+{
+ "takkenkroon": {
+  "standaard_verborgen": [
+   "kei"
+  ]
+ },
+ "baron_bloedworst": {
+  "standaard_verborgen": [
+   "doodskist"
+  ]
+ },
+ "reuzenmol": {
+  "standaard_verborgen": [
+   "kluit"
+  ]
+ },
+ "rattenzwerm_ratje": {
+  "standaard_verborgen": [],
+  "optioneel_verbergen": [
+   "kurkje"
+  ],
+  "textures": {
+   "zombie": "rattenzwerm_ratje_zombie.png"
+  }
+ },
+ "kaasbrok": {
+  "standaard_verborgen": [],
+  "optioneel_verbergen": [
+   "hap_1",
+   "hap_2",
+   "hap_3",
+   "hap_4"
+  ]
+ },
+ "koe": {
+  "standaard_verborgen": [],
+  "optioneel_verbergen": [
+   "hoorns",
+   "bel"
+  ]
+ },
+ "ram": {
+  "standaard_verborgen": [],
+  "textures": {
+   "geschoren": "ram_geschoren.png"
+  }
+ },
+ "kikker": {
+  "standaard_verborgen": [],
+  "textures": {
+   "reuzen": "kikker_reuzen.png"
+  }
+ },
+ "everzwijn": {
+  "standaard_verborgen": [],
+  "textures": {
+   "woest": "everzwijn_woest.png"
+  }
+ },
+ "beer": {
+  "standaard_verborgen": [],
+  "textures": {
+   "grizzly": "beer_grizzly.png"
+  }
+ },
+ "wolf": {
+  "standaard_verborgen": [],
+  "textures": {
+   "wit": "wolf_wit.png"
+  }
+ },
+ "eenhoorn": {
+  "standaard_verborgen": [],
+  "textures": {
+   "zwart": "eenhoorn_zwart.png"
+  }
+ },
+ "schorpioen": {
+  "standaard_verborgen": [
+   "kroontje"
+  ],
+  "textures": {
+   "koning": "schorpioen_koning.png"
+  }
+ },
+ "spin": {
+  "standaard_verborgen": [],
+  "textures": {
+   "reuzen": "spin_reuzen.png",
+   "rood": "spin_rood.png"
+  }
+ },
+ "goblin": {
+  "standaard_verborgen": [],
+  "optioneel_verbergen": [
+   "helmpje"
+  ]
+ },
+ "dwerg": {
+  "standaard_verborgen": [],
+  "textures": {
+   "donker": "dwerg_donker.png"
+  }
+ },
+ "heuvelreus": {
+  "standaard_verborgen": [],
+  "textures": {
+   "mos": "heuvelreus_mos.png",
+   "ijs": "heuvelreus_ijs.png"
+  }
+ },
+ "ogress": {
+  "standaard_verborgen": [
+   "staf"
+  ],
+  "textures": {
+   "sjamaan": "ogress_sjamaan.png"
+  }
+ },
+ "ijskrijger": {
+  "standaard_verborgen": [],
+  "textures": {
+   "aarde": "ijskrijger_aarde.png"
+  }
+ },
+ "golem": {
+  "standaard_verborgen": [],
+  "textures": {
+   "blauw": "golem_blauw.png",
+   "rood": "golem_rood.png"
+  }
+ },
+ "demon": {
+  "standaard_verborgen": [],
+  "textures": {
+   "grotere": "demon_grotere.png",
+   "prutsel": "demon_prutsel.png"
+  }
+ },
+ "draak": {
+  "standaard_verborgen": [],
+  "textures": {
+   "roetsnoet": "draak_roetsnoet.png"
+  }
+ },
+ "spook": {
+  "standaard_verborgen": [],
+  "textures": {
+   "schim": "spook_schim.png"
+  }
+ },
+ "mika_schurk": {
+  "standaard_verborgen": [
+   "look_barbaar",
+   "look_barbaar_vacht",
+   "look_heks",
+   "look_monnik",
+   "look_monnik_pij",
+   "look_piraat",
+   "look_smokkelaar",
+   "look_smokkelaar_ton",
+   "look_stroper",
+   "look_tovenaar",
+   "look_zandrover",
+   "wapen_bezem",
+   "wapen_bijl",
+   "wapen_kromzwaard",
+   "wapen_net",
+   "wapen_sabel",
+   "wapen_staf"
+  ],
+  "outfits": {
+   "donkere_ridder": [
+    "look_zwarte_ridder",
+    "look_zwarte_ridder_harnas",
+    "wapen_zwaard"
+   ],
+   "duistere_tovenaar": [
+    "look_tovenaar",
+    "wapen_staf"
+   ],
+   "barbaar": [
+    "look_barbaar",
+    "look_barbaar_vacht",
+    "wapen_bijl"
+   ],
+   "piraat": [
+    "look_piraat",
+    "wapen_sabel"
+   ],
+   "monnik": [
+    "look_monnik",
+    "look_monnik_pij"
+   ],
+   "heks": [
+    "look_heks",
+    "wapen_bezem"
+   ],
+   "stroper": [
+    "look_stroper",
+    "wapen_net"
+   ],
+   "smokkelaar": [
+    "look_smokkelaar",
+    "look_smokkelaar_ton"
+   ],
+   "zandrover": [
+    "look_zandrover",
+    "wapen_kromzwaard"
+   ]
+  },
+  "uitleg": "Toon alleen de botten van de gekozen outfit; verberg alle andere look_*/wapen_*-botten."
+ }
+}

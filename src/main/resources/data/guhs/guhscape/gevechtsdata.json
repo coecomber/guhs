@@ -1,0 +1,4121 @@
+{
+ "_uitleg": {
+  "sleutel": "mapnaam van het model in GuhScape_modellen/",
+  "raakTick": "ticks (0,6 s) na de start van de animatie; automatisch uit 'raak op x s' in notitie.md. Bij projectiel=true is dit het moment van loslaten.",
+  "bereik": "in tegels; 99 = arena-breed / speciaal",
+  "varianten": "zelfde geo en animaties; velden in een variant overschrijven die van het basismodel. 'verborgen' = botten verbergen, 'toon' = botten tonen.",
+  "fases.bijHpProcent": "null = niet hp-gebonden (patroon of trigger, zie 'wat')"
+ },
+ "rattenkoning": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "de Rattenkoning",
+  "examine": "Zijn kroon is van kroonkurken. Zijn adviseurs zitten aan zijn staart vastgeknoopt.",
+  "stats": {
+   "gevechtsLevel": 95,
+   "maxHp": 250,
+   "aanval": 80,
+   "kracht": 75,
+   "verdediging": 55,
+   "boog": 70,
+   "magie": 70,
+   "verdSteek": 20,
+   "verdHak": 20,
+   "verdPlet": 10,
+   "verdBoog": 35,
+   "verdMagie": 35
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_bijt",
+    "type": "melee_steek",
+    "maxHit": 13,
+    "bereik": 1,
+    "telegraaf": "komt overeind, klauwen omhoog, bek open",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   },
+   {
+    "anim": "aanval_staart",
+    "type": "melee_plet",
+    "maxHit": 13,
+    "bereik": 2,
+    "telegraaf": "draait zijn lijf, staart zwaait naar achteren",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   },
+   {
+    "anim": "aanval_magie",
+    "type": "magie",
+    "maxHit": 14,
+    "bereik": 10,
+    "telegraaf": "magie-ratje op de staart steekt een gloeiende groene staf omhoog",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_boog",
+    "type": "boog",
+    "maxHit": 13,
+    "bereik": 10,
+    "telegraaf": "boog-ratje op de staart zwaait zijn katapult",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "stenen_sprong",
+    "type": "onweerbaar",
+    "maxHit": 22,
+    "bereik": 99,
+    "telegraaf": "springt op de plek; schaduwen op de grond waar stenen vallen (1 op jouw tegel)",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 100,
+    "anim": "aanval_bijt",
+    "wat": "fase 1: vooral melee + af en toe stenen_sprong"
+   },
+   {
+    "bijHpProcent": 80,
+    "anim": "ren",
+    "wat": "rent naar de kaasbrok en speelt `eet` (10 happen, 5 heals van ~10 hp); intussen alleen magie/boog/stenen"
+   },
+   {
+    "bijHpProcent": 30,
+    "anim": "fase3",
+    "wat": "naar het midden; alleen magie en boog, sneller; elke ~30 ticks `roep` = 6 zwermratten"
+   }
+  ],
+  "agressief": true,
+  "leash": 20,
+  "loot": [
+   {
+    "item_omschrijving": "munten (veel)",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "Kroonkurkenkroontje",
+    "kans": "1/250"
+   },
+   {
+    "item_omschrijving": "Rattenstaartzweepje",
+    "kans": "1/100"
+   },
+   {
+    "item_omschrijving": "kaas",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "rattenkoning-huisdier (een miniratje met kroonkurk)",
+    "kans": "1/1000"
+   }
+  ],
+  "plek": "Tikkerdamse Riolen, bezinkbassin onder het Paleis"
+ },
+ "hatsjoerak": {
+  "rol": "baas",
+  "grootte": 7,
+  "naam_nl": "Hatsjoerak",
+  "examine": "Een oeroude ondode ijsdraak. Hij heeft al eeuwen een snotneus.",
+  "stats": {
+   "gevechtsLevel": 260,
+   "maxHp": 750,
+   "aanval": 170,
+   "kracht": 170,
+   "verdediging": 190,
+   "boog": 170,
+   "magie": 160,
+   "verdSteek": 30,
+   "verdHak": 110,
+   "verdPlet": 110,
+   "verdBoog": 30,
+   "verdMagie": 260
+  },
+  "aanvalsSnelheid": 5,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 32,
+    "bereik": 1,
+    "telegraaf": "klauw hoog (alleen als je naast hem staat)",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_magie",
+    "type": "magie",
+    "maxHit": 30,
+    "bereik": 12,
+    "telegraaf": "vleugels wijd, kop omhoog, bek open",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_boog",
+    "type": "boog",
+    "maxHit": 32,
+    "bereik": 12,
+    "telegraaf": "kop trekt terug, spuugt een ijspegel",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "vuur",
+    "type": "magie",
+    "maxHit": 70,
+    "bereik": 12,
+    "telegraaf": "borst zwelt op (inademen); kleur: oranje = normaal, roze = zet je gebed uit, groen = gif",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "vuurbal",
+    "type": "onweerbaar",
+    "maxHit": 120,
+    "bereik": 12,
+    "telegraaf": "kop laag, dan hoog weggeslingerd; landt op de tegel waar je stond (2 tegels weg = veilig)",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "zuur_salvo",
+    "type": "onweerbaar",
+    "maxHit": 30,
+    "bereik": 12,
+    "telegraaf": "tijdens de hoestsiroop-fase: elke tick een snelle vuurbal op je tegel",
+    "projectiel": true,
+    "raakTick": 0,
+    "raakSeconde": 0.3
+   },
+   {
+    "anim": "bevries",
+    "type": "onweerbaar",
+    "maxHit": 0,
+    "bereik": 12,
+    "telegraaf": "kop achterover, snotbel groeit (HATSJOE!): bevriest je en niest een Snotje weg",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "ontwaken",
+    "wat": "slaapt tot je hem aanport (`slaap` -> `ontwaken`)"
+   },
+   {
+    "bijHpProcent": null,
+    "anim": "zuur_start",
+    "wat": "na 6 gewone aanvallen special A: hoestsiroop-plassen + `zuur_salvo` x ~25; hij neemt 50% minder schade"
+   },
+   {
+    "bijHpProcent": null,
+    "anim": "bevries",
+    "wat": "na de volgende 6 aanvallen special B: niesbui + Snotje; onkwetsbaar tot het Snotje dood/ontploft is"
+   },
+   {
+    "bijHpProcent": 0,
+    "anim": "dood",
+    "wat": "zakt terug in slaap (kan meteen opnieuw)"
+   }
+  ],
+  "agressief": false,
+  "leash": 30,
+  "loot": [
+   {
+    "item_omschrijving": "ijsdrakenbotten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "hoestsiroop",
+    "kans": "1/8"
+   },
+   {
+    "item_omschrijving": "zakdoek",
+    "kans": "1/20"
+   },
+   {
+    "item_omschrijving": "ijzige schub",
+    "kans": "1/3"
+   },
+   {
+    "item_omschrijving": "Gebreide drakensjaal",
+    "kans": "1/500"
+   },
+   {
+    "item_omschrijving": "Snotje-huisdier",
+    "kans": "1/3000"
+   }
+  ],
+  "plek": "Ijzig eilandje met een ijsgrot (boot vanaf de kust)"
+ },
+ "snotje": {
+  "rol": "helper",
+  "grootte": 1,
+  "naam_nl": "Snotje",
+  "examine": "Een weggeniesd snotje met een sjaaltje. Hij lijkt boos.",
+  "stats": {
+   "gevechtsLevel": 40,
+   "maxHp": 38,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "ontplof",
+    "type": "onweerbaar",
+    "maxHit": 60,
+    "bereik": 1,
+    "telegraaf": "zwelt op als hij naast je staat; schade = zijn resterende hp",
+    "raakTick": 2,
+    "raakSeconde": 1.05
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "landen",
+    "wat": "landt ~10 tegels van de speler en kruipt naar hem toe"
+   },
+   {
+    "bijHpProcent": 0,
+    "anim": "dood",
+    "wat": "één brokkel-spreuk doodt hem meteen"
+   }
+  ],
+  "agressief": true,
+  "leash": 20,
+  "loot": [],
+  "plek": "Ijsgrot van Hatsjoerak"
+ },
+ "ritme_mika": {
+  "rol": "baas",
+  "grootte": 5,
+  "naam_nl": "de Ritme-Mika",
+  "examine": "Hij houdt de maat met zijn staart. Het farao-baardje is duidelijk nep.",
+  "stats": {
+   "gevechtsLevel": 300,
+   "maxHp": 880,
+   "aanval": 150,
+   "kracht": 150,
+   "verdediging": 150,
+   "boog": 150,
+   "magie": 150,
+   "verdSteek": 40,
+   "verdHak": 40,
+   "verdPlet": 40,
+   "verdBoog": 40,
+   "verdMagie": 40
+  },
+  "aanvalsSnelheid": 7,
+  "aanvallen": [
+   {
+    "anim": "slam_rechts",
+    "type": "onweerbaar",
+    "maxHit": 40,
+    "bereik": 99,
+    "telegraaf": "rechterpoot hoog met gloeiende rune; schokgolf naar zijn rechterkant: sta links",
+    "raakTick": 4,
+    "raakSeconde": 2.4
+   },
+   {
+    "anim": "slam_links",
+    "type": "onweerbaar",
+    "maxHit": 40,
+    "bereik": 99,
+    "telegraaf": "linkerpoot hoog met gloeiende rune; schokgolf naar links: sta rechts",
+    "raakTick": 4,
+    "raakSeconde": 2.4
+   },
+   {
+    "anim": "slam_beide",
+    "type": "onweerbaar",
+    "maxHit": 40,
+    "bereik": 99,
+    "telegraaf": "beide poten hoog en naar buiten: sta in de 3 middelste kolommen",
+    "raakTick": 4,
+    "raakSeconde": 2.4
+   },
+   {
+    "anim": "slam_midden",
+    "type": "onweerbaar",
+    "maxHit": 40,
+    "bereik": 99,
+    "telegraaf": "poten samen boven de kop: kegel recht vooruit, sta opzij",
+    "raakTick": 4,
+    "raakSeconde": 2.4
+   },
+   {
+    "anim": "bliksem",
+    "type": "onweerbaar",
+    "maxHit": 25,
+    "bereik": 99,
+    "telegraaf": "poten naar de lucht; rode schaduwen op tegels waar bliksem inslaat",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "sifon_schokgolf",
+    "type": "onweerbaar",
+    "maxHit": 60,
+    "bereik": 99,
+    "telegraaf": "als sifons niet omgedraaid zijn: klapt in het midden",
+    "raakTick": 3,
+    "raakSeconde": 1.8
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 100,
+    "anim": "slam_rechts",
+    "wat": "volgorde rechts -> links -> beide, elke 7 ticks (moeilijker: 6/4/3 ticks, speel de animatie sneller)"
+   },
+   {
+    "bijHpProcent": 80,
+    "anim": "sifon_pauze",
+    "wat": "sifons verschijnen; omdraaien = `sifon_treffer` (~5% hp), anders `sifon_schokgolf`"
+   },
+   {
+    "bijHpProcent": 60,
+    "anim": "sifon_pauze",
+    "wat": "idem"
+   },
+   {
+    "bijHpProcent": 40,
+    "anim": "sifon_pauze",
+    "wat": "idem"
+   },
+   {
+    "bijHpProcent": 20,
+    "anim": "sifon_pauze",
+    "wat": "idem"
+   },
+   {
+    "bijHpProcent": 5,
+    "anim": "enrage",
+    "wat": "schudt, eenmalige heal 20%; daarna `enrage_idle` + herhaald `bliksem`, de vloer stort rij voor rij in"
+   }
+  ],
+  "agressief": true,
+  "leash": 40,
+  "loot": [
+   {
+    "item_omschrijving": "raid-kist (rolt aparte buit)",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "Metronoomstaartje (cosmetisch)",
+    "kans": "1/150"
+   },
+   {
+    "item_omschrijving": "Nep-farao-baardje (cosmetisch)",
+    "kans": "1/150"
+   }
+  ],
+  "plek": "Raid-arena (de speler staat vóór hem)"
+ },
+ "ritmesifon": {
+  "rol": "helper",
+  "grootte": 1,
+  "naam_nl": "ritmesifon",
+  "examine": "Hij kijkt je aan. Draai hem om.",
+  "stats": {
+   "gevechtsLevel": 1,
+   "maxHp": 3,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 999,
+   "verdMagie": 999
+  },
+  "aanvalsSnelheid": 0,
+  "aanvallen": [],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "omdraaien",
+    "wat": "raak hem met melee om hem 180 graden te draaien"
+   },
+   {
+    "bijHpProcent": null,
+    "anim": "ontploffen",
+    "wat": "ontploft na de sifon-fase"
+   }
+  ],
+  "agressief": false,
+  "leash": 0,
+  "loot": [],
+  "plek": "Raid-arena"
+ },
+ "kaasbrok": {
+  "rol": "helper",
+  "grootte": 2,
+  "naam_nl": "kaasbrok",
+  "examine": "Een gigantische brok gatenkaas. 'Voor de ratten', staat op het vlaggetje.",
+  "stats": null,
+  "aanvalsSnelheid": 0,
+  "aanvallen": [],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "hap",
+    "wat": "verberg hap_1..4 één voor één als de Rattenkoning eet"
+   },
+   {
+    "bijHpProcent": 0,
+    "anim": "op",
+    "wat": "kaas is op"
+   }
+  ],
+  "agressief": false,
+  "leash": 0,
+  "loot": [],
+  "plek": "Bazenkamer van de Rattenkoning"
+ },
+ "takkenkroon": {
+  "rol": "baas",
+  "grootte": 2,
+  "naam_nl": "Takkenkroon",
+  "examine": "Hij kroonde zichzelf met een vogelnestje. Het vogeltje woont er nog.",
+  "stats": {
+   "gevechtsLevel": 100,
+   "maxHp": 140,
+   "aanval": 90,
+   "kracht": 100,
+   "verdediging": 60,
+   "boog": 80,
+   "magie": 1,
+   "verdSteek": 30,
+   "verdHak": 30,
+   "verdPlet": 40,
+   "verdBoog": 50,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 22,
+    "bereik": 1,
+    "telegraaf": "knots hoog boven de kop; 25% kans op terugduwen",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_boog",
+    "type": "boog",
+    "maxHit": 26,
+    "bereik": 10,
+    "telegraaf": "pakt een kei van de grond en zwaait hem achter zijn kop",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 100,
+    "anim": "brul",
+    "wat": "intro; naast hem vooral slam, ver weg vooral keien; na 4 ticks niet naast hem loopt hij naar je toe"
+   }
+  ],
+  "agressief": true,
+  "leash": 15,
+  "loot": [
+   {
+    "item_omschrijving": "grote botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "keien",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "Reuzenknots",
+    "kans": "1/120"
+   },
+   {
+    "item_omschrijving": "Takkenkroontje (cosmetisch)",
+    "kans": "1/400"
+   },
+   {
+    "item_omschrijving": "vogeltje-huisdier",
+    "kans": "1/2000"
+   }
+  ],
+  "plek": "Het Keienhol (kuil in een grot)"
+ },
+ "mosmoeke": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "Mosmoeke",
+  "examine": "Ze houdt al honderd jaar deze kas bij. Niet op haar plantjes gaan staan.",
+  "stats": {
+   "gevechtsLevel": 120,
+   "maxHp": 300,
+   "aanval": 100,
+   "kracht": 100,
+   "verdediging": 100,
+   "boog": 1,
+   "magie": 110,
+   "verdSteek": 40,
+   "verdHak": 40,
+   "verdPlet": 40,
+   "verdBoog": 40,
+   "verdMagie": 60
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 16,
+    "bereik": 1,
+    "telegraaf": "staf hoog boven de kop",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_magie",
+    "type": "magie",
+    "maxHit": 10,
+    "bereik": 10,
+    "telegraaf": "staf zijwaarts omhoog, de groene knop zwelt op",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 75,
+    "anim": "roep_stekjes",
+    "wat": "vanaf hier: elke aanval/treffer 1/5 kans op 3 Stekjes (cooldown ~20 ticks); daarna `beschermd` (onkwetsbaar) tot ze gesnoeid zijn"
+   }
+  ],
+  "agressief": true,
+  "leash": 15,
+  "loot": [
+   {
+    "item_omschrijving": "zaadjes (gemengd)",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "mosbollen",
+    "kans": "1/3"
+   },
+   {
+    "item_omschrijving": "Schorsstaf-knop",
+    "kans": "1/120"
+   },
+   {
+    "item_omschrijving": "Bloemenkransje van Mosmoeke",
+    "kans": "1/400"
+   }
+  ],
+  "plek": "De Overwoekerde Kas (onder de grond)"
+ },
+ "stekje": {
+  "rol": "helper",
+  "grootte": 1,
+  "naam_nl": "Stekje",
+  "examine": "Een stekje dat te hard is gegroeid.",
+  "stats": {
+   "gevechtsLevel": 35,
+   "maxHp": 12,
+   "aanval": 30,
+   "kracht": 30,
+   "verdediging": 15,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 999,
+   "verdMagie": 999
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 4,
+    "bereik": 1,
+    "telegraaf": "kopstootje met blaadjes naar achteren",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "opduiken",
+    "wat": "groeit uit de grond"
+   },
+   {
+    "bijHpProcent": 0,
+    "anim": "gesnoeid",
+    "wat": "alleen te doden met snoeischaar of bijl"
+   }
+  ],
+  "agressief": true,
+  "leash": 10,
+  "loot": [],
+  "plek": "De Overwoekerde Kas"
+ },
+ "spierbal": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "Spierbal",
+  "examine": "Deze stier slaat nooit een beendag over.",
+  "stats": {
+   "gevechtsLevel": 35,
+   "maxHp": 80,
+   "aanval": 30,
+   "kracht": 30,
+   "verdediging": 15,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 10,
+   "verdHak": 10,
+   "verdPlet": 10,
+   "verdBoog": 10,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 5,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "kop omlaag, kopstoot",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "charge_windup",
+    "type": "onweerbaar",
+    "maxHit": 19,
+    "bereik": 4,
+    "telegraaf": "gromt, kop omlaag, krabt 3 ticks met de hoef; daarna stormt hij 4 tegels vooruit (stap opzij)",
+    "raakTick": 3
+   },
+   {
+    "anim": "slam",
+    "type": "onweerbaar",
+    "maxHit": 19,
+    "bereik": 3,
+    "telegraaf": "4 ticks gesnuif en steigeren; landt op een lijn of L van 3 tegels (1-3x)",
+    "raakTick": 4,
+    "raakSeconde": 2.4
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "flex",
+    "wat": "intro; na 4-5 kopstoten willekeurig charge of slam (negeert gebed, schaalt met jouw hp)"
+   }
+  ],
+  "agressief": true,
+  "leash": 20,
+  "loot": [
+   {
+    "item_omschrijving": "rauwe biefstuk",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "melk",
+    "kans": "1/2"
+   },
+   {
+    "item_omschrijving": "Zweetbandje (cosmetisch)",
+    "kans": "1/64"
+   },
+   {
+    "item_omschrijving": "Kampioensriem (cosmetisch)",
+    "kans": "1/400"
+   }
+  ],
+  "plek": "De Stierenwei (omheinde wei met voerbakken)"
+ },
+ "baron_bloedworst": {
+  "rol": "baas",
+  "grootte": 1,
+  "naam_nl": "Baron Bloedworst",
+  "examine": "Een sjieke vampier. Hij ruikt een beetje naar bloedworst.",
+  "stats": {
+   "gevechtsLevel": 35,
+   "maxHp": 40,
+   "aanval": 30,
+   "kracht": 25,
+   "verdediging": 30,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 10,
+   "verdHak": 10,
+   "verdPlet": 0,
+   "verdBoog": 10,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "cape zwiept, hij buigt voorover (beet)",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "opstaan",
+    "wat": "rijst uit zijn kist als je de crypte in komt"
+   },
+   {
+    "bijHpProcent": null,
+    "anim": "knoflook",
+    "wat": "knoflook: eenmalig 10 schade + verzwakt hem flink"
+   },
+   {
+    "bijHpProcent": 0,
+    "anim": "herstel",
+    "wat": "zonder houten staak heelt hij terug tot vol (+1 hp per 5 ticks); met staak: `dood`"
+   }
+  ],
+  "agressief": true,
+  "leash": 10,
+  "loot": [
+   {
+    "item_omschrijving": "bloedworst",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "knoflookteen",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "Vampiercape (cosmetisch)",
+    "kans": "1/50"
+   }
+  ],
+  "plek": "Crypte onder een vervallen herenhuis"
+ },
+ "reuzenmol": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "Ouwe Molshoop",
+  "examine": "Hij is bijziend, maar gooit verbazend precies met aarde.",
+  "stats": {
+   "gevechtsLevel": 110,
+   "maxHp": 200,
+   "aanval": 90,
+   "kracht": 90,
+   "verdediging": 110,
+   "boog": 80,
+   "magie": 1,
+   "verdSteek": 60,
+   "verdHak": 80,
+   "verdPlet": 40,
+   "verdBoog": 60,
+   "verdMagie": 50
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 21,
+    "bereik": 1,
+    "telegraaf": "beide schoppoten hoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_boog",
+    "type": "boog",
+    "maxHit": 15,
+    "bereik": 8,
+    "telegraaf": "schept een aardkluit en zwaait hem naar achteren",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 75,
+    "anim": "onderduiken",
+    "wat": "graaft zich in; molshopen bobbelen; na 3-5 ticks `opduiken` elders; heelt een beetje"
+   },
+   {
+    "bijHpProcent": 50,
+    "anim": "onderduiken",
+    "wat": "idem"
+   },
+   {
+    "bijHpProcent": 25,
+    "anim": "onderduiken",
+    "wat": "idem"
+   }
+  ],
+  "agressief": true,
+  "leash": 25,
+  "loot": [
+   {
+    "item_omschrijving": "grote botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "fluwelen mollenvel",
+    "kans": "1/3"
+   },
+   {
+    "item_omschrijving": "aardappels",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "Strohoedje van Molshoop (cosmetisch)",
+    "kans": "1/150"
+   },
+   {
+    "item_omschrijving": "Gouden brilletje (cosmetisch)",
+    "kans": "1/400"
+   }
+  ],
+  "plek": "Onder de akkers van de Hooilanden (ingang: een enorme molshoop)"
+ },
+ "zeevads": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "de Zeevads",
+  "examine": "Hij staat op elke kaart. Niemand geloofde het. Hij heeft oortjes.",
+  "stats": {
+   "gevechtsLevel": 150,
+   "maxHp": 400,
+   "aanval": 120,
+   "kracht": 120,
+   "verdediging": 100,
+   "boog": 1,
+   "magie": 130,
+   "verdSteek": 60,
+   "verdHak": 60,
+   "verdPlet": 60,
+   "verdBoog": 90,
+   "verdMagie": 40
+  },
+  "aanvalsSnelheid": 5,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 25,
+    "bereik": 2,
+    "telegraaf": "kop trekt naar achteren (alleen aan de rand)",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_magie",
+    "type": "magie",
+    "maxHit": 30,
+    "bereik": 12,
+    "telegraaf": "bek open, kop zwelt op: waterstraal",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_golf",
+    "type": "onweerbaar",
+    "maxHit": 35,
+    "bereik": 99,
+    "telegraaf": "staart komt hoog uit het water; daarna overspoelt een golf een rij tegels",
+    "raakTick": 3,
+    "raakSeconde": 1.8
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 66,
+    "anim": "onderduiken",
+    "wat": "duikt onder en komt elders boven (`opduiken`); staartgolven erbij"
+   },
+   {
+    "bijHpProcent": 33,
+    "anim": "onderduiken",
+    "wat": "idem, en hij valt sneller aan"
+   }
+  ],
+  "agressief": true,
+  "leash": 30,
+  "loot": [
+   {
+    "item_omschrijving": "rauwe zeevis",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "Zeevads-schub",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "parel",
+    "kans": "1/32"
+   },
+   {
+    "item_omschrijving": "Guh-oortje van de Zeevads (cosmetisch)",
+    "kans": "1/500"
+   }
+  ],
+  "plek": "De zee bij de Meeuwenrotsen (vecht vanaf de rotsen/steiger)"
+ },
+ "reuzendutkrab": {
+  "rol": "baas",
+  "grootte": 3,
+  "naam_nl": "Opa Dutkrab",
+  "examine": "Er groeit zeewier op zijn rug. Zo lang slaapt hij al.",
+  "stats": {
+   "gevechtsLevel": 75,
+   "maxHp": 250,
+   "aanval": 60,
+   "kracht": 60,
+   "verdediging": 140,
+   "boog": 1,
+   "magie": 60,
+   "verdSteek": 120,
+   "verdHak": 120,
+   "verdPlet": 10,
+   "verdBoog": 150,
+   "verdMagie": 60
+  },
+  "aanvalsSnelheid": 5,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 18,
+    "bereik": 1,
+    "telegraaf": "scharen open en omhoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "aanval_magie",
+    "type": "magie",
+    "maxHit": 12,
+    "bereik": 8,
+    "telegraaf": "zwelt op, oogjes omhoog: bubbels",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "ontwaken",
+    "wat": "slaapt (`slaap`) tot je hem aanport"
+   },
+   {
+    "bijHpProcent": 75,
+    "anim": "schuilen",
+    "wat": "kruipt in zijn schild: onkwetsbaar en heelt, tenzij je hem met een stomp wapen (plet) uit zijn schild tikt"
+   },
+   {
+    "bijHpProcent": 50,
+    "anim": "schuilen",
+    "wat": "idem"
+   },
+   {
+    "bijHpProcent": 25,
+    "anim": "schuilen",
+    "wat": "idem"
+   }
+  ],
+  "agressief": false,
+  "leash": 15,
+  "loot": [
+   {
+    "item_omschrijving": "krabbenvlees",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "zeepokken",
+    "kans": "1/3"
+   },
+   {
+    "item_omschrijving": "Slaapmutsje (cosmetisch)",
+    "kans": "1/200"
+   }
+  ],
+  "plek": "Dutkrabbenstrand (de grootste 'rots')",
+  "varianten": {
+   "dutkrab": {
+    "texture": "reuzendutkrab.png",
+    "schaal": 0.35,
+    "verborgen": [
+     "slaapmuts"
+    ],
+    "rol": "monster",
+    "naam_nl": "dutkrab",
+    "examine": "Een steen. Of toch niet?",
+    "stats": {
+     "gevechtsLevel": 20,
+     "maxHp": 60,
+     "aanval": 1,
+     "kracht": 1,
+     "verdediging": 1,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvalsSnelheid": 4,
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 1,
+      "bereik": 1,
+      "telegraaf": "scharen open",
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ],
+    "fases": [
+     {
+      "bijHpProcent": null,
+      "anim": "ontwaken",
+      "wat": "ligt als steen tot je dichtbij komt"
+     }
+    ],
+    "agressief": true,
+    "leash": 8,
+    "loot": [
+     {
+      "item_omschrijving": "krabbenvlees",
+      "kans": "1/2"
+     }
+    ]
+   }
+  }
+ },
+ "rattenzwerm_ratje": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "zwermrat",
+  "examine": "Een ratje met een kroonkurk-hoedje. Hofpersoneel.",
+  "stats": {
+   "gevechtsLevel": 20,
+   "maxHp": 20,
+   "aanval": 20,
+   "kracht": 15,
+   "verdediging": 10,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 4,
+    "bereik": 1,
+    "telegraaf": "pootjes omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 20,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Bazenkamer van de Rattenkoning (opgeroepen)",
+  "varianten": {
+   "rat": {
+    "texture": "rattenzwerm_ratje.png",
+    "verborgen": [
+     "kurkje"
+    ],
+    "naam_nl": "rat",
+    "examine": "Een gewoon ratje.",
+    "stats": {
+     "gevechtsLevel": 3,
+     "maxHp": 5,
+     "aanval": 1,
+     "kracht": 1,
+     "verdediging": 1,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     }
+    ]
+   },
+   "reuzenrat": {
+    "texture": "rattenzwerm_ratje.png",
+    "schaal": 1.5,
+    "verborgen": [
+     "kurkje"
+    ],
+    "naam_nl": "reuzenrat",
+    "examine": "Een heel groot ratje.",
+    "stats": {
+     "gevechtsLevel": 12,
+     "maxHp": 15,
+     "aanval": 8,
+     "kracht": 8,
+     "verdediging": 6,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "rauw rattenvlees",
+      "kans": "1/2"
+     }
+    ]
+   },
+   "zombierat": {
+    "texture": "rattenzwerm_ratje_zombie.png",
+    "verborgen": [
+     "kurkje"
+    ],
+    "naam_nl": "zombierat",
+    "examine": "Dit ratje is al een tijdje niet meer helemaal levend.",
+    "stats": {
+     "gevechtsLevel": 8,
+     "maxHp": 10,
+     "aanval": 6,
+     "kracht": 6,
+     "verdediging": 4,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     }
+    ]
+   }
+  }
+ },
+ "kip": {
+  "rol": "dier",
+  "grootte": 1,
+  "naam_nl": "kip",
+  "examine": "Ze kijkt altijd een beetje verbaasd.",
+  "stats": {
+   "gevechtsLevel": 1,
+   "maxHp": 3,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "vleugels wijd",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "rauwe kip",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "veren",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Boerderijen en erven"
+ },
+ "koe": {
+  "rol": "dier",
+  "grootte": 2,
+  "naam_nl": "koe",
+  "examine": "Boe. Haar bel is te groot.",
+  "stats": {
+   "gevechtsLevel": 2,
+   "maxHp": 8,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "kop omlaag",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "rauw rundvlees",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "koeienhuid",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Weides",
+  "varianten": {
+   "kalf": {
+    "texture": "koe.png",
+    "schaal": 0.6,
+    "verborgen": [
+     "hoorns",
+     "bel"
+    ],
+    "naam_nl": "kalfje",
+    "examine": "Een klein koetje zonder bel.",
+    "stats": {
+     "gevechtsLevel": 2,
+     "maxHp": 6,
+     "aanval": 1,
+     "kracht": 1,
+     "verdediging": 1,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "eend": {
+  "rol": "dier",
+  "grootte": 1,
+  "naam_nl": "eend",
+  "examine": "Kwak.",
+  "stats": {
+   "gevechtsLevel": 1,
+   "maxHp": 3,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "vleugels wijd",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "veren",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Vijvers en parken",
+  "varianten": {
+   "eendje": {
+    "texture": "eend.png",
+    "schaal": 0.5,
+    "naam_nl": "eendje",
+    "examine": "Piep."
+   }
+  }
+ },
+ "meeuw": {
+  "rol": "dier",
+  "grootte": 1,
+  "naam_nl": "meeuw",
+  "examine": "Hij wil je broodje.",
+  "stats": {
+   "gevechtsLevel": 2,
+   "maxHp": 6,
+   "aanval": 2,
+   "kracht": 2,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "vleugels wijd",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "veren",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Kust en havens"
+ },
+ "ram": {
+  "rol": "dier",
+  "grootte": 1,
+  "naam_nl": "ram",
+  "examine": "Wollig en eigenwijs.",
+  "stats": {
+   "gevechtsLevel": 2,
+   "maxHp": 8,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "kop omlaag",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "wol",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Schapenweides",
+  "varianten": {
+   "geschoren": {
+    "texture": "ram_geschoren.png",
+    "naam_nl": "geschoren ram",
+    "examine": "Hij voelt zich beledigd.",
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     }
+    ]
+   }
+  }
+ },
+ "kikker": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "grote kikker",
+  "examine": "Hij bolt zijn keel op als hij je ziet.",
+  "stats": {
+   "gevechtsLevel": 10,
+   "maxHp": 18,
+   "aanval": 8,
+   "kracht": 6,
+   "verdediging": 6,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "keel bolt op, dan schiet de tong uit",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "kikkerbil",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Moerassen",
+  "varianten": {
+   "reuzenkikker": {
+    "texture": "kikker_reuzen.png",
+    "schaal": 1.6,
+    "naam_nl": "reuzenkikker",
+    "examine": "Een kikker zo groot als een kalf.",
+    "stats": {
+     "gevechtsLevel": 20,
+     "maxHp": 32,
+     "aanval": 16,
+     "kracht": 14,
+     "verdediging": 12,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "everzwijn": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "everzwijn",
+  "examine": "Zijn krulstaartje gaat sneller als hij boos is.",
+  "stats": {
+   "gevechtsLevel": 12,
+   "maxHp": 20,
+   "aanval": 10,
+   "kracht": 10,
+   "verdediging": 8,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 5,
+   "verdHak": 5,
+   "verdPlet": 5,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "kop omlaag",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   },
+   {
+    "anim": "stormloop",
+    "type": "melee_plet",
+    "maxHit": 5,
+    "bereik": 4,
+    "telegraaf": "krabt met de voorpoten, dan stormt hij",
+    "raakTick": 3
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "rauw zwijnenvlees",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "slagtand",
+    "kans": "1/16"
+   }
+  ],
+  "plek": "Bossen",
+  "varianten": {
+   "woest": {
+    "texture": "everzwijn_woest.png",
+    "naam_nl": "woest everzwijn",
+    "examine": "Rode oogjes. Niet aaien.",
+    "stats": {
+     "gevechtsLevel": 25,
+     "maxHp": 35,
+     "aanval": 22,
+     "kracht": 22,
+     "verdediging": 18,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 10,
+     "verdHak": 10,
+     "verdPlet": 10,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "beer": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "zwarte beer",
+  "examine": "Hij kijkt alsof hij een knuffel wil. Wil hij niet.",
+  "stats": {
+   "gevechtsLevel": 19,
+   "maxHp": 27,
+   "aanval": 15,
+   "kracht": 15,
+   "verdediging": 15,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 5,
+   "verdHak": 5,
+   "verdPlet": 5,
+   "verdBoog": 5,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 4,
+    "bereik": 1,
+    "telegraaf": "gaat rechtop met de klauwen omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "berenvacht",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "rauw berenvlees",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Bossen en bergen",
+  "varianten": {
+   "grizzly": {
+    "texture": "beer_grizzly.png",
+    "naam_nl": "grizzlybeer",
+    "stats": {
+     "gevechtsLevel": 24,
+     "maxHp": 32,
+     "aanval": 20,
+     "kracht": 20,
+     "verdediging": 18,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "wolf": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "wolf",
+  "examine": "Stoere wenkbrauwen, roze oortjes.",
+  "stats": {
+   "gevechtsLevel": 25,
+   "maxHp": 34,
+   "aanval": 22,
+   "kracht": 20,
+   "verdediging": 18,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 5,
+   "verdHak": 5,
+   "verdPlet": 5,
+   "verdBoog": 5,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 5,
+    "bereik": 1,
+    "telegraaf": "duikt in",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 10,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "wolvenvacht",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Bossen, bergen en kerkers",
+  "varianten": {
+   "witte_wolf": {
+    "texture": "wolf_wit.png",
+    "naam_nl": "witte wolf",
+    "stats": {
+     "gevechtsLevel": 30,
+     "maxHp": 40,
+     "aanval": 26,
+     "kracht": 24,
+     "verdediging": 22,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   },
+   "grote_wolf": {
+    "texture": "wolf.png",
+    "schaal": 1.3,
+    "naam_nl": "grote wolf",
+    "stats": {
+     "gevechtsLevel": 35,
+     "maxHp": 46,
+     "aanval": 30,
+     "kracht": 28,
+     "verdediging": 26,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "eenhoorn": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "eenhoorn",
+  "examine": "Haar hoorn glimt verdacht veel.",
+  "stats": {
+   "gevechtsLevel": 15,
+   "maxHp": 19,
+   "aanval": 12,
+   "kracht": 12,
+   "verdediging": 12,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "steigert",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "eenhoornhoorn",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Bloemenweides",
+  "varianten": {
+   "zwart": {
+    "texture": "eenhoorn_zwart.png",
+    "naam_nl": "zwarte eenhoorn",
+    "examine": "Paarse manen, slecht humeur.",
+    "stats": {
+     "gevechtsLevel": 27,
+     "maxHp": 29,
+     "aanval": 22,
+     "kracht": 22,
+     "verdediging": 20,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "agressief": true
+   }
+  }
+ },
+ "aap": {
+  "rol": "dier",
+  "grootte": 1,
+  "naam_nl": "aap",
+  "examine": "Hij valt aan met een banaan.",
+  "stats": {
+   "gevechtsLevel": 2,
+   "maxHp": 6,
+   "aanval": 2,
+   "kracht": 2,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "arm omhoog met banaan",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "banaan",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Jungle-eilanden"
+ },
+ "mammoet": {
+  "rol": "monster",
+  "grootte": 3,
+  "naam_nl": "mammoet",
+  "examine": "Hij heeft het niet koud. De sjaal is voor de stijl.",
+  "stats": {
+   "gevechtsLevel": 60,
+   "maxHp": 130,
+   "aanval": 50,
+   "kracht": 60,
+   "verdediging": 55,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 20,
+   "verdHak": 20,
+   "verdPlet": 30,
+   "verdBoog": 20,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 12,
+    "bereik": 1,
+    "telegraaf": "kop opzij en slurf omhoog; raakt ook de tegel naast je",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "grote botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "mammoetwol",
+    "kans": "1/2"
+   },
+   {
+    "item_omschrijving": "slagtand",
+    "kans": "1/32"
+   }
+  ],
+  "plek": "Besneeuwde top van de Knaagberg"
+ },
+ "krokodil": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "krokodil",
+  "examine": "Hij is op vakantie. Niet storen.",
+  "stats": {
+   "gevechtsLevel": 35,
+   "maxHp": 60,
+   "aanval": 30,
+   "kracht": 32,
+   "verdediging": 30,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 20,
+   "verdHak": 20,
+   "verdPlet": 20,
+   "verdBoog": 10,
+   "verdMagie": 5
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 7,
+    "bereik": 1,
+    "telegraaf": "bek wijd open",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "duik",
+    "wat": "duikt soms onder en komt naast je weer boven"
+   }
+  ],
+  "agressief": true,
+  "leash": 6,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "krokodillenleer",
+    "kans": "1/3"
+   }
+  ],
+  "plek": "Oase-vijver van Pitjesbron"
+ },
+ "schorpioen": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "schorpioen",
+  "examine": "Knip knip.",
+  "stats": {
+   "gevechtsLevel": 14,
+   "maxHp": 17,
+   "aanval": 12,
+   "kracht": 12,
+   "verdediging": 10,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 10,
+   "verdHak": 10,
+   "verdPlet": 5,
+   "verdBoog": 10,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "scharen open",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   },
+   {
+    "anim": "aanval_steek",
+    "type": "melee_steek",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "staart naar achteren",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Woestijn en mijnen",
+  "varianten": {
+   "koning": {
+    "texture": "schorpioen_koning.png",
+    "schaal": 1.4,
+    "toon": [
+     "kroontje"
+    ],
+    "verborgen": [],
+    "naam_nl": "koningsschorpioen",
+    "examine": "Zijn kroontje staat scheef. Dat doen koningen hier.",
+    "stats": {
+     "gevechtsLevel": 32,
+     "maxHp": 30,
+     "aanval": 28,
+     "kracht": 28,
+     "verdediging": 24,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 20,
+     "verdHak": 20,
+     "verdPlet": 10,
+     "verdBoog": 20,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "spin": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "spin",
+  "examine": "Hij kijkt vooral verlegen.",
+  "stats": {
+   "gevechtsLevel": 2,
+   "maxHp": 2,
+   "aanval": 2,
+   "kracht": 2,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "voorpoten omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [],
+  "plek": "Kelders, bossen en kerkers",
+  "varianten": {
+   "reuzenspin": {
+    "texture": "spin_reuzen.png",
+    "schaal": 1.6,
+    "naam_nl": "reuzenspin",
+    "stats": {
+     "gevechtsLevel": 27,
+     "maxHp": 33,
+     "aanval": 22,
+     "kracht": 22,
+     "verdediging": 20,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "agressief": true
+   },
+   "rode_spin": {
+    "texture": "spin_rood.png",
+    "naam_nl": "rode spin",
+    "examine": "Rood betekent: niet aanraken.",
+    "stats": {
+     "gevechtsLevel": 34,
+     "maxHp": 35,
+     "aanval": 30,
+     "kracht": 30,
+     "verdediging": 25,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "agressief": true
+   }
+  }
+ },
+ "goblin": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "goblin",
+  "examine": "Zijn helm is een oud pannetje.",
+  "stats": {
+   "gevechtsLevel": 5,
+   "maxHp": 5,
+   "aanval": 1,
+   "kracht": 1,
+   "verdediging": 1,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "knots omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 5,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   },
+   {
+    "item_omschrijving": "kraaltjes",
+    "kans": "1/16"
+   }
+  ],
+  "plek": "Bossen en goblinkampen"
+ },
+ "hobgoblin": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "hobgoblin",
+  "examine": "Groter dan een goblin. Net zo rafelig.",
+  "stats": {
+   "gevechtsLevel": 28,
+   "maxHp": 29,
+   "aanval": 22,
+   "kracht": 24,
+   "verdediging": 22,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 5,
+   "verdHak": 5,
+   "verdPlet": 5,
+   "verdBoog": 5,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 5,
+    "bereik": 1,
+    "telegraaf": "draait in met de speer",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   },
+   {
+    "item_omschrijving": "speer",
+    "kans": "1/32"
+   }
+  ],
+  "plek": "Kerkers en gevaarlijk gebied"
+ },
+ "imp": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "imp",
+  "examine": "Hij teleporteert weg net als je hem bijna hebt.",
+  "stats": {
+   "gevechtsLevel": 7,
+   "maxHp": 8,
+   "aanval": 4,
+   "kracht": 4,
+   "verdediging": 4,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 1,
+    "bereik": 1,
+    "telegraaf": "klauwtje omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 25,
+    "anim": "teleport",
+    "wat": "teleporteert weg (kans 1/4)"
+   }
+  ],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "kraaltje",
+    "kans": "1/8"
+   },
+   {
+    "item_omschrijving": "as",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Overal een beetje"
+ },
+ "dwerg": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "dwerg",
+  "examine": "Zijn baard is groter dan hij.",
+  "stats": {
+   "gevechtsLevel": 10,
+   "maxHp": 16,
+   "aanval": 8,
+   "kracht": 8,
+   "verdediging": 8,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 5,
+   "verdHak": 5,
+   "verdPlet": 5,
+   "verdBoog": 5,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 2,
+    "bereik": 1,
+    "telegraaf": "houweel omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": false,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "erts",
+    "kans": "1/4"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Mijnen en bergen",
+  "varianten": {
+   "donker": {
+    "texture": "dwerg_donker.png",
+    "naam_nl": "donkere dwerg",
+    "examine": "Hij gooit met hete kolen.",
+    "stats": {
+     "gevechtsLevel": 48,
+     "maxHp": 61,
+     "aanval": 40,
+     "kracht": 40,
+     "verdediging": 40,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 20,
+     "verdHak": 20,
+     "verdPlet": 20,
+     "verdBoog": 20,
+     "verdMagie": 0
+    },
+    "agressief": true,
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_steek",
+      "maxHit": 8,
+      "bereik": 1,
+      "telegraaf": "houweel omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ]
+   }
+  }
+ },
+ "heuvelreus": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "heuvelreus",
+  "examine": "Aan zijn knots zit nog een blaadje.",
+  "stats": {
+   "gevechtsLevel": 28,
+   "maxHp": 35,
+   "aanval": 18,
+   "kracht": 22,
+   "verdediging": 26,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 4,
+    "bereik": 1,
+    "telegraaf": "knots hoog boven de kop",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "grote botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "reuzensleutel",
+    "kans": "1/128"
+   }
+  ],
+  "plek": "Heuvels",
+  "varianten": {
+   "mosreus": {
+    "texture": "heuvelreus_mos.png",
+    "naam_nl": "mosreus",
+    "examine": "Er groeien paddenstoelen achter zijn oren.",
+    "stats": {
+     "gevechtsLevel": 42,
+     "maxHp": 60,
+     "aanval": 30,
+     "kracht": 30,
+     "verdediging": 30,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "loot": [
+     {
+      "item_omschrijving": "grote botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "mossige sleutel",
+      "kans": "1/128"
+     }
+    ]
+   },
+   "ijsreus": {
+    "texture": "heuvelreus_ijs.png",
+    "naam_nl": "ijsreus",
+    "examine": "Koude handjes.",
+    "stats": {
+     "gevechtsLevel": 53,
+     "maxHp": 70,
+     "aanval": 40,
+     "kracht": 40,
+     "verdediging": 38,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_plet",
+      "maxHit": 7,
+      "bereik": 1,
+      "telegraaf": "knots hoog boven de kop",
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ]
+   }
+  }
+ },
+ "ogress": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "ogress-krijger",
+  "examine": "Het botje in haar knot is netjes gepoetst.",
+  "stats": {
+   "gevechtsLevel": 82,
+   "maxHp": 82,
+   "aanval": 60,
+   "kracht": 70,
+   "verdediging": 60,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 20,
+   "verdHak": 20,
+   "verdPlet": 20,
+   "verdBoog": 20,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 15,
+    "bereik": 1,
+    "telegraaf": "knots hoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 10,
+  "loot": [
+   {
+    "item_omschrijving": "grote botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Kustgrotten",
+  "varianten": {
+   "sjamaan": {
+    "texture": "ogress_sjamaan.png",
+    "naam_nl": "ogress-sjamaan",
+    "verborgen": [
+     "knots"
+    ],
+    "toon": [
+     "staf"
+    ],
+    "stats": {
+     "gevechtsLevel": 82,
+     "maxHp": 82,
+     "aanval": 40,
+     "kracht": 40,
+     "verdediging": 50,
+     "boog": 1,
+     "magie": 75,
+     "verdSteek": 20,
+     "verdHak": 20,
+     "verdPlet": 20,
+     "verdBoog": 20,
+     "verdMagie": 40
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_magie",
+      "type": "magie",
+      "maxHit": 18,
+      "bereik": 10,
+      "telegraaf": "staf omhoog, schedeltje gloeit groen",
+      "projectiel": true,
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ]
+   }
+  }
+ },
+ "ijskrijger": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "ijskrijger",
+  "examine": "Onder het vizier zitten twee heel kleine oogjes.",
+  "stats": {
+   "gevechtsLevel": 57,
+   "maxHp": 59,
+   "aanval": 47,
+   "kracht": 47,
+   "verdediging": 47,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 30,
+   "verdHak": 30,
+   "verdPlet": 30,
+   "verdBoog": 30,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 7,
+    "bereik": 1,
+    "telegraaf": "ijszwaard omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "ijssplinter",
+    "kans": "1/4"
+   }
+  ],
+  "plek": "Ijsgrotten",
+  "varianten": {
+   "aardkrijger": {
+    "texture": "ijskrijger_aarde.png",
+    "naam_nl": "aardkrijger",
+    "examine": "Hij is van modder. En boos.",
+    "stats": {
+     "gevechtsLevel": 51,
+     "maxHp": 54,
+     "aanval": 42,
+     "kracht": 42,
+     "verdediging": 42,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "golem": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "gebrekkige golem",
+  "examine": "Een beetje kapot, maar nog steeds een golem.",
+  "stats": {
+   "gevechtsLevel": 30,
+   "maxHp": 40,
+   "aanval": 25,
+   "kracht": 28,
+   "verdediging": 30,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 40,
+   "verdHak": 40,
+   "verdPlet": 0,
+   "verdBoog": 40,
+   "verdMagie": 20
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 5,
+    "bereik": 1,
+    "telegraaf": "beide vuisten hoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "steenbrokken",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Ruïnes onder de berg",
+  "varianten": {
+   "blauw": {
+    "texture": "golem_blauw.png",
+    "naam_nl": "blauwe golem",
+    "examine": "Zijn runen gloeien blauw. Slim ding.",
+    "stats": {
+     "gevechtsLevel": 45,
+     "maxHp": 60,
+     "aanval": 35,
+     "kracht": 35,
+     "verdediging": 40,
+     "boog": 1,
+     "magie": 40,
+     "verdSteek": 40,
+     "verdHak": 40,
+     "verdPlet": 0,
+     "verdBoog": 40,
+     "verdMagie": 60
+    }
+   },
+   "rood": {
+    "texture": "golem_rood.png",
+    "naam_nl": "rode golem",
+    "examine": "Zijn runen gloeien rood. Sterk ding.",
+    "stats": {
+     "gevechtsLevel": 60,
+     "maxHp": 75,
+     "aanval": 55,
+     "kracht": 60,
+     "verdediging": 50,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 60,
+     "verdHak": 60,
+     "verdPlet": 10,
+     "verdBoog": 60,
+     "verdMagie": 20
+    }
+   }
+  }
+ },
+ "minotaurus": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "minotaurus",
+  "examine": "Hij bewaakt een belangrijke kerker, met een gouden neusring.",
+  "stats": {
+   "gevechtsLevel": 27,
+   "maxHp": 30,
+   "aanval": 22,
+   "kracht": 22,
+   "verdediging": 20,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 10,
+   "verdHak": 10,
+   "verdPlet": 10,
+   "verdBoog": 10,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 5,
+    "bereik": 1,
+    "telegraaf": "bijl omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "hoorn",
+    "kans": "1/8"
+   }
+  ],
+  "plek": "Kerkers en doolhoven"
+ },
+ "ent": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "ent",
+  "examine": "Een boom die een rondje loopt.",
+  "stats": {
+   "gevechtsLevel": 70,
+   "maxHp": 105,
+   "aanval": 60,
+   "kracht": 65,
+   "verdediging": 70,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 60,
+   "verdHak": 20,
+   "verdPlet": 40,
+   "verdBoog": 80,
+   "verdMagie": 10
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 12,
+    "bereik": 1,
+    "telegraaf": "tak hoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   },
+   {
+    "anim": "wortelstamp",
+    "type": "melee_plet",
+    "maxHit": 10,
+    "bereik": 1,
+    "telegraaf": "wortelvoet omhoog; raakt alle tegels om hem heen",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": 0,
+    "anim": "dood",
+    "wat": "laat een stronk achter waar je extra blokken van hakt"
+   }
+  ],
+  "agressief": true,
+  "leash": 6,
+  "loot": [
+   {
+    "item_omschrijving": "blokken (roosbloesem)",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "roosbloesemzaadje",
+    "kans": "1/32"
+   }
+  ],
+  "plek": "Toverbomenkring in het Westbos"
+ },
+ "bobbelkruiper": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "bobbelkruiper",
+  "examine": "Eén groot oog. Hij knipoogt als je hem raakt.",
+  "stats": {
+   "gevechtsLevel": 35,
+   "maxHp": 25,
+   "aanval": 30,
+   "kracht": 30,
+   "verdediging": 20,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 5,
+    "bereik": 1,
+    "telegraaf": "rekt zich op, springt",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 6,
+  "loot": [
+   {
+    "item_omschrijving": "bobbelslijm",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Diepe kerkers"
+ },
+ "slaapbuffel": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "slaapbuffel",
+  "examine": "Zijn kop is zo zwaar dat hij nooit verder kijkt dan zijn hoeven.",
+  "stats": {
+   "gevechtsLevel": 49,
+   "maxHp": 40,
+   "aanval": 40,
+   "kracht": 40,
+   "verdediging": 40,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 6,
+    "bereik": 1,
+    "telegraaf": "zware kop omlaag",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 6,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "buffelhuid",
+    "kans": "1/3"
+   }
+  ],
+  "plek": "Diepe kerkers en drassige vlaktes"
+ },
+ "demon": {
+  "rol": "monster",
+  "grootte": 2,
+  "naam_nl": "mindere demon",
+  "examine": "Zijn buikje is roze. Dat helpt niet.",
+  "stats": {
+   "gevechtsLevel": 82,
+   "maxHp": 79,
+   "aanval": 68,
+   "kracht": 70,
+   "verdediging": 71,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 6,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 8,
+    "bereik": 1,
+    "telegraaf": "klauw en vleugels hoog",
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 10,
+  "loot": [
+   {
+    "item_omschrijving": "demonenas",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Vulkanen, torens met een kooi, diepe kerkers",
+  "varianten": {
+   "grotere": {
+    "texture": "demon_grotere.png",
+    "schaal": 1.25,
+    "naam_nl": "grotere demon",
+    "examine": "Nog groter. Nog bozer.",
+    "stats": {
+     "gevechtsLevel": 92,
+     "maxHp": 87,
+     "aanval": 76,
+     "kracht": 78,
+     "verdediging": 81,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 9,
+      "bereik": 1,
+      "telegraaf": "klauw en vleugels hoog",
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ]
+   },
+   "prutsel": {
+    "texture": "demon_prutsel.png",
+    "rol": "baas",
+    "naam_nl": "Prutsel",
+    "examine": "Per ongeluk opgeroepen door een tovenaar die zich versprak.",
+    "stats": {
+     "gevechtsLevel": 30,
+     "maxHp": 60,
+     "aanval": 25,
+     "kracht": 25,
+     "verdediging": 25,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_plet",
+      "maxHit": 3,
+      "bereik": 1,
+      "telegraaf": "klauw en vleugels hoog",
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ],
+    "fases": [
+     {
+      "bijHpProcent": 0,
+      "anim": "verzwakt",
+      "wat": "gaat niet dood maar zakt in elkaar (optie 'Verban'); met het zilveren zwaard dubbele schade"
+     },
+     {
+      "bijHpProcent": null,
+      "anim": "verbannen",
+      "wat": "tolt en zakt de grond in"
+     }
+    ],
+    "agressief": true,
+    "leash": 12,
+    "loot": [
+     {
+      "item_omschrijving": "Prutsels hoorntje (cosmetisch)",
+      "kans": "altijd"
+     }
+    ],
+    "plek": "Steencirkel (opgeroepen door een tovenaar)"
+   }
+  }
+ },
+ "draak": {
+  "rol": "monster",
+  "grootte": 4,
+  "naam_nl": "groene draak",
+  "examine": "Zelfs draken hebben hier blosjes.",
+  "stats": {
+   "gevechtsLevel": 79,
+   "maxHp": 75,
+   "aanval": 68,
+   "kracht": 68,
+   "verdediging": 68,
+   "boog": 1,
+   "magie": 68,
+   "verdSteek": 40,
+   "verdHak": 50,
+   "verdPlet": 50,
+   "verdBoog": 40,
+   "verdMagie": 30
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 8,
+    "bereik": 1,
+    "telegraaf": "klauw omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   },
+   {
+    "anim": "vuur",
+    "type": "magie",
+    "maxHit": 50,
+    "bereik": 8,
+    "telegraaf": "inademen: borst zwelt, vleugels op (schild/drankje tegen vuur helpt)",
+    "projectiel": true,
+    "raakTick": 2,
+    "raakSeconde": 1.2
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 12,
+  "loot": [
+   {
+    "item_omschrijving": "drakenbotten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "groen drakenleer",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Gevaarlijk gebied",
+  "varianten": {
+   "roetsnoet": {
+    "texture": "draak_roetsnoet.png",
+    "schaal": 1.1,
+    "rol": "baas",
+    "naam_nl": "Roetsnoet",
+    "examine": "Hij heeft per ongeluk zijn eigen eiland in brand gestoken.",
+    "stats": {
+     "gevechtsLevel": 85,
+     "maxHp": 90,
+     "aanval": 70,
+     "kracht": 70,
+     "verdediging": 70,
+     "boog": 1,
+     "magie": 70,
+     "verdSteek": 40,
+     "verdHak": 50,
+     "verdPlet": 50,
+     "verdBoog": 40,
+     "verdMagie": 30
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 8,
+      "bereik": 1,
+      "telegraaf": "klauw omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     },
+     {
+      "anim": "vuur",
+      "type": "magie",
+      "maxHit": 70,
+      "bereik": 8,
+      "telegraaf": "inademen: borst zwelt, vleugels op",
+      "projectiel": true,
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ],
+    "fases": [
+     {
+      "bijHpProcent": 100,
+      "anim": "brul",
+      "wat": "intro"
+     },
+     {
+      "bijHpProcent": 0,
+      "anim": "eindval",
+      "wat": "valt dramatisch op zijn zij"
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "drakenbotten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "Roetsnoets geblakerde schub",
+      "kans": "altijd"
+     }
+    ],
+    "plek": "Uitgebrand vulkaaneilandje (boot na een quest)"
+   }
+  }
+ },
+ "skelet": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "skelet",
+  "examine": "Zijn kaak klappert. Van de kou, zegt hij.",
+  "stats": {
+   "gevechtsLevel": 21,
+   "maxHp": 24,
+   "aanval": 17,
+   "kracht": 17,
+   "verdediging": 17,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 10,
+   "verdHak": 10,
+   "verdPlet": -10,
+   "verdBoog": 10,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "zwaard omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "opstaan",
+    "wat": "kruipt uit de grond (spawn)"
+   }
+  ],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "1/2"
+   }
+  ],
+  "plek": "Kerkers, crypten en kerkhoven"
+ },
+ "zombie": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "zombie",
+  "examine": "Hij is verbaasd dat hij ondood is.",
+  "stats": {
+   "gevechtsLevel": 13,
+   "maxHp": 22,
+   "aanval": 10,
+   "kracht": 10,
+   "verdediging": 8,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 5,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 2,
+    "bereik": 1,
+    "telegraaf": "beide armen omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "opstaan",
+    "wat": "kruipt uit de grond (spawn)"
+   }
+  ],
+  "agressief": true,
+  "leash": 6,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Riolen, crypten en kerkhoven"
+ },
+ "spook": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "spook",
+  "examine": "Het engste aan hem is hoe hard hij 'boe' roept.",
+  "stats": {
+   "gevechtsLevel": 19,
+   "maxHp": 25,
+   "aanval": 15,
+   "kracht": 15,
+   "verdediging": 15,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 20,
+   "verdHak": 20,
+   "verdPlet": 20,
+   "verdBoog": 20,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_plet",
+    "maxHit": 2,
+    "bereik": 1,
+    "telegraaf": "armpjes omhoog: BOE!",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [],
+  "plek": "Spookhuizen en crypten",
+  "varianten": {
+   "schim": {
+    "texture": "spook_schim.png",
+    "naam_nl": "schim",
+    "examine": "Een spook dat het licht vergeten is.",
+    "stats": {
+     "gevechtsLevel": 30,
+     "maxHp": 40,
+     "aanval": 25,
+     "kracht": 25,
+     "verdediging": 25,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 20,
+     "verdHak": 20,
+     "verdPlet": 20,
+     "verdBoog": 20,
+     "verdMagie": 0
+    }
+   }
+  }
+ },
+ "ankou": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "ankou",
+  "examine": "Hij neemt overal een nachtlampje mee.",
+  "stats": {
+   "gevechtsLevel": 75,
+   "maxHp": 60,
+   "aanval": 60,
+   "kracht": 60,
+   "verdediging": 60,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 30,
+   "verdHak": 30,
+   "verdPlet": 30,
+   "verdBoog": 30,
+   "verdMagie": 30
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_hak",
+    "maxHit": 9,
+    "bereik": 1,
+    "telegraaf": "klauw omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [],
+  "agressief": true,
+  "leash": 10,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "lantaarnolie",
+    "kans": "1/8"
+   }
+  ],
+  "plek": "Diepe kerkers en kerkhoven"
+ },
+ "bandiet_mika": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "bandiet",
+  "examine": "Het masker bedekt alleen een streepje. Iedereen ziet dat het een Mika is.",
+  "stats": {
+   "gevechtsLevel": 20,
+   "maxHp": 24,
+   "aanval": 18,
+   "kracht": 18,
+   "verdediging": 14,
+   "boog": 1,
+   "magie": 1,
+   "verdSteek": 0,
+   "verdHak": 0,
+   "verdPlet": 0,
+   "verdBoog": 0,
+   "verdMagie": 0
+  },
+  "aanvalsSnelheid": 4,
+  "aanvallen": [
+   {
+    "anim": "aanval_melee",
+    "type": "melee_steek",
+    "maxHit": 3,
+    "bereik": 1,
+    "telegraaf": "mesje omhoog",
+    "raakTick": 1,
+    "raakSeconde": 0.6
+   }
+  ],
+  "fases": [
+   {
+    "bijHpProcent": null,
+    "anim": "steel",
+    "wat": "steelt munten als hij je raakt (kans)"
+   }
+  ],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "munten",
+    "kans": "altijd"
+   },
+   {
+    "item_omschrijving": "buidel",
+    "kans": "1/16"
+   }
+  ],
+  "plek": "Wegen, woestijn en achterafstraatjes"
+ },
+ "mika_schurk": {
+  "rol": "monster",
+  "grootte": 1,
+  "naam_nl": "Mika-schurk (kies een outfit-variant)",
+  "examine": "Een Mika die iets van plan is.",
+  "stats": null,
+  "aanvalsSnelheid": 4,
+  "aanvallen": [],
+  "fases": [],
+  "agressief": true,
+  "leash": 8,
+  "loot": [
+   {
+    "item_omschrijving": "botten",
+    "kans": "altijd"
+   }
+  ],
+  "plek": "Rovershol, kampen, forten en torens van schurken",
+  "varianten": {
+   "donkere_ridder": {
+    "texture": "mika_schurk.png",
+    "outfit": "donkere_ridder",
+    "naam_nl": "donkere ridder",
+    "examine": "Een Mika in een te grote helm.",
+    "stats": {
+     "gevechtsLevel": 33,
+     "maxHp": 42,
+     "aanval": 28,
+     "kracht": 28,
+     "verdediging": 30,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 30,
+     "verdHak": 30,
+     "verdPlet": 30,
+     "verdBoog": 30,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 5,
+      "bereik": 1,
+      "telegraaf": "zwaard omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf"
+    ],
+    "toon": [
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_zwaard"
+    ]
+   },
+   "duistere_tovenaar": {
+    "texture": "mika_schurk.png",
+    "outfit": "duistere_tovenaar",
+    "naam_nl": "duistere tovenaar",
+    "examine": "Zijn hoed heeft sterretjes. Zijn humeur niet.",
+    "stats": {
+     "gevechtsLevel": 20,
+     "maxHp": 24,
+     "aanval": 5,
+     "kracht": 5,
+     "verdediging": 8,
+     "boog": 1,
+     "magie": 25,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_magie",
+      "type": "magie",
+      "maxHit": 6,
+      "bereik": 8,
+      "telegraaf": "staf omhoog, kristal gloeit paars",
+      "projectiel": true,
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_tovenaar",
+     "wapen_staf"
+    ]
+   },
+   "barbaar": {
+    "texture": "mika_schurk.png",
+    "outfit": "barbaar",
+    "naam_nl": "barbaar",
+    "examine": "Hij heeft zijn helm zelf gemaakt.",
+    "stats": {
+     "gevechtsLevel": 15,
+     "maxHp": 20,
+     "aanval": 14,
+     "kracht": 14,
+     "verdediging": 10,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 3,
+      "bereik": 1,
+      "telegraaf": "bijl omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "wapen_bijl"
+    ]
+   },
+   "piraat": {
+    "texture": "mika_schurk.png",
+    "outfit": "piraat",
+    "naam_nl": "piraat",
+    "examine": "Hij zegt 'arrr' tegen alles.",
+    "stats": {
+     "gevechtsLevel": 26,
+     "maxHp": 30,
+     "aanval": 22,
+     "kracht": 22,
+     "verdediging": 20,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_steek",
+      "maxHit": 4,
+      "bereik": 1,
+      "telegraaf": "sabel omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_piraat",
+     "wapen_sabel"
+    ]
+   },
+   "monnik": {
+    "texture": "mika_schurk.png",
+    "outfit": "monnik",
+    "naam_nl": "duistere monnik",
+    "examine": "Hij bidt vooral voor zichzelf.",
+    "stats": {
+     "gevechtsLevel": 22,
+     "maxHp": 26,
+     "aanval": 16,
+     "kracht": 16,
+     "verdediging": 18,
+     "boog": 1,
+     "magie": 18,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_plet",
+      "maxHit": 3,
+      "bereik": 1,
+      "telegraaf": "poot omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_monnik",
+     "look_monnik_pij"
+    ]
+   },
+   "heks": {
+    "texture": "mika_schurk.png",
+    "outfit": "heks",
+    "naam_nl": "heks",
+    "examine": "Haar bezem is van de bezemkast van iemand anders.",
+    "stats": {
+     "gevechtsLevel": 25,
+     "maxHp": 28,
+     "aanval": 8,
+     "kracht": 8,
+     "verdediging": 12,
+     "boog": 1,
+     "magie": 30,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_magie",
+      "type": "magie",
+      "maxHit": 6,
+      "bereik": 8,
+      "telegraaf": "staf/bezem omhoog",
+      "projectiel": true,
+      "raakTick": 2,
+      "raakSeconde": 1.2
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_heks",
+     "wapen_bezem"
+    ]
+   },
+   "stroper": {
+    "texture": "mika_schurk.png",
+    "outfit": "stroper",
+    "naam_nl": "Mika-stroper",
+    "examine": "Hij jaagt zonder vergunning.",
+    "stats": {
+     "gevechtsLevel": 30,
+     "maxHp": 34,
+     "aanval": 24,
+     "kracht": 24,
+     "verdediging": 22,
+     "boog": 30,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_steek",
+      "maxHit": 4,
+      "bereik": 1,
+      "telegraaf": "net omhoog (kan je 2 ticks vastzetten)",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_stroper",
+     "wapen_net"
+    ]
+   },
+   "smokkelaar": {
+    "texture": "mika_schurk.png",
+    "outfit": "smokkelaar",
+    "naam_nl": "Mika-smokkelaar",
+    "examine": "Wat zit er in dat tonnetje? Niet vragen.",
+    "stats": {
+     "gevechtsLevel": 20,
+     "maxHp": 26,
+     "aanval": 16,
+     "kracht": 18,
+     "verdediging": 16,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 0,
+     "verdHak": 0,
+     "verdPlet": 0,
+     "verdBoog": 0,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_plet",
+      "maxHit": 3,
+      "bereik": 1,
+      "telegraaf": "poot omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zandrover",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_kromzwaard",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_smokkelaar",
+     "look_smokkelaar_ton"
+    ]
+   },
+   "zandrover": {
+    "texture": "mika_schurk.png",
+    "outfit": "zandrover",
+    "naam_nl": "Mika-zandrover",
+    "examine": "Zand in zijn tulband, zand in zijn hart.",
+    "stats": {
+     "gevechtsLevel": 45,
+     "maxHp": 50,
+     "aanval": 40,
+     "kracht": 40,
+     "verdediging": 36,
+     "boog": 1,
+     "magie": 1,
+     "verdSteek": 20,
+     "verdHak": 20,
+     "verdPlet": 20,
+     "verdBoog": 20,
+     "verdMagie": 0
+    },
+    "aanvallen": [
+     {
+      "anim": "aanval_melee",
+      "type": "melee_hak",
+      "maxHit": 7,
+      "bereik": 1,
+      "telegraaf": "kromzwaard omhoog",
+      "raakTick": 1,
+      "raakSeconde": 0.6
+     }
+    ],
+    "loot": [
+     {
+      "item_omschrijving": "botten",
+      "kans": "altijd"
+     },
+     {
+      "item_omschrijving": "munten",
+      "kans": "1/2"
+     }
+    ],
+    "verborgen": [
+     "look_barbaar",
+     "look_barbaar_vacht",
+     "look_heks",
+     "look_monnik",
+     "look_monnik_pij",
+     "look_piraat",
+     "look_smokkelaar",
+     "look_smokkelaar_ton",
+     "look_stroper",
+     "look_tovenaar",
+     "look_zwarte_ridder",
+     "look_zwarte_ridder_harnas",
+     "wapen_bezem",
+     "wapen_bijl",
+     "wapen_net",
+     "wapen_sabel",
+     "wapen_staf",
+     "wapen_zwaard"
+    ],
+    "toon": [
+     "look_zandrover",
+     "wapen_kromzwaard"
+    ]
+   }
+  }
+ }
+}
