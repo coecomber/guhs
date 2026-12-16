@@ -53,7 +53,7 @@ public interface GsMonsterEntity extends GsVechter {
         gsAanvalGeluid();
     }
 
-    /** Golf 4: does it hit back when a player hits it? (the peaceful animals: no) */
+    /** Golf 4: does it hit back when a player hits it? (a peaceful animal only with an attack in its data) */
     default boolean gsVechtTerug() {
         return true;
     }

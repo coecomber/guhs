@@ -35,7 +35,6 @@ TEKSTEN = {
     "gui.guhs.guhscape.monster.dierentuin": "Welkom in de dierentuin: %s beesten op een rij. Niet voeren, njeg.",
     "gui.guhs.guhscape.monster.dierentuin.rij": "Rij %s van %s.",
     "gui.guhs.guhscape.monster.dierentuin.weg": "De dierentuin is leeg geveegd (%s beesten).",
-    "gui.guhs.guhscape.monster.vredig": "Dat beestje doet niemand kwaad. Laat het maar lekker scharrelen.",
     "entity.guhs.gs_stad_koe": "Koe",
     "entity.guhs.gs_stad_schaap": "Schaap",
 }

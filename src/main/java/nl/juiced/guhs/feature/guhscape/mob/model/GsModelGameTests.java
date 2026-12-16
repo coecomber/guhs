@@ -28,7 +28,7 @@ import nl.juiced.guhs.gametest.GuhTest;
 /**
  * Game tests of agent monsters (golf 4; run with {@code -Pgt=GsModelGameTests}): the data loads without a problem for every spawn
  * id (stats, attacks with existing animations, textures, hidden bones that exist, an entity of the right type), a monster's melee
- * hit lands exactly on its raakTick (not before), and a peaceful animal never attacks.
+ * hit lands exactly on its raakTick (not before), and a peaceful animal never attacks on its own.
  */
 public class GsModelGameTests {
     private static final String BATCH = "gs_monsters";
@@ -129,20 +129,26 @@ public class GsModelGameTests {
         helper.succeed();
     }
 
+    /** The user (2026-12-16): peaceful animals can be attacked (XP, loot), but never start a fight themselves. */
     @GuhTest(template = "empty", batch = BATCH + "_vredig", timeoutTicks = 200)
-    public static void vredigDierValtNietAan(GameTestHelper helper) {
+    public static void vredigDierValtNietUitZichzelfAan(GameTestHelper helper) {
         ServerPlayer p = GuhMockPlayer.of(helper);
         ServerLevel level = helper.getLevel();
+        BlockPos plek = helper.absolutePos(new BlockPos(2, 1, 2));
+        p.teleportTo(plek.getX() + 1.5, plek.getY(), plek.getZ() + 0.5);   // (right next to it)
         try {
             for (String id : new String[] {"eend", "meeuw", "ram", "kikker", "aap", "eendje", "reuzenkikker"}) {
-                GsModelMonster d = GsModelMonsters.maak(id, level, helper.absolutePos(new BlockPos(2, 1, 2)));
+                GsModelMonster d = GsModelMonsters.maak(id, level, plek);
                 helper.assertTrue(d != null && d.vredig(), id + " is peaceful");
-                helper.assertTrue(!d.soort().agressief() && !d.gsVechtTerug() && !d.gsAanvalbaar(p), id + ": never starts, never hits back, no attack option");
-                d.gsGeraakt(p, 1);   // (even when hit)
-                for (long t = 60_000; t < 60_010; t++) {
+                helper.assertTrue(!d.soort().agressief() && d.gsAanvalbaar(p), id + ": never aggressive, but attackable");
+                helper.assertTrue(d.gsVechtTerug(), id + ": hits back once attacked (all five have an attack in their data)");
+                if (!id.equals("eendje") && !id.equals("reuzenkikker")) {
+                    helper.assertTrue(!d.soort().loot().isEmpty(), id + ": loot from the data");
+                }
+                for (long t = 60_000; t < 60_020; t++) {   // (a player next to it, nobody hits it)
                     d.gsBrein().tick(level, t);
                 }
-                helper.assertTrue(GsTreffers.open() == 0, id + ": no hit on its way");
+                helper.assertTrue(GsTreffers.open() == 0, id + ": does not attack on its own");
                 d.discard();
             }
             // koe and kip stay attackable (and hit back, like before)

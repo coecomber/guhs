@@ -87,38 +87,8 @@ wait 30
 waitrender 200
 wait 10
 shot mon_rij14 gui
-/guhs guhscape monster dierentuin 15
-wait 30
-waitrender 200
-wait 10
-shot mon_rij15 gui
-/guhs guhscape monster dierentuin 16
-wait 30
-waitrender 200
-wait 10
-shot mon_rij16 gui
-/guhs guhscape monster dierentuin 17
-wait 30
-waitrender 200
-wait 10
-shot mon_rij17 gui
-/guhs guhscape monster dierentuin 18
-wait 30
-waitrender 200
-wait 10
-shot mon_rij18 gui
-/guhs guhscape monster dierentuin 19
-wait 30
-waitrender 200
-wait 10
-shot mon_rij19 gui
-/guhs guhscape monster dierentuin 20
-wait 30
-waitrender 200
-wait 10
-shot mon_rij20 gui
 
-section one live monster next to you (an aggressive goblin attacks a level-3 guh), and the menu on a peaceful duck
+section one live monster next to you (an aggressive goblin attacks a level-3 guh)
 /guhs guhscape gevecht alles 1
 /guhs guhscape monster dierentuin 1
 wait 30

@@ -3,7 +3,6 @@ package nl.juiced.guhs.feature.guhscape.mob.model.client;
 import java.util.HashSet;
 import java.util.Set;
 
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -20,7 +19,7 @@ import nl.juiced.guhs.feature.guhscape.mob.model.GsStadDieren;
  * Guhscape golf 4, agent monsters, client side: the renderers ({@link GsModelRenderer}) of every model monster, of Knabbelstede's
  * cow and sheep, and (two hooks: {@code GsGevechtClient.renderers}, {@code GsKernClient}) of the golf 3 placeholders: the test
  * area's rat ({@code rattenzwerm_ratje} without its cork hat), giant spider, wolf, Distelkobold (goblin without its helmet) and
- * the chicken. Plus the menu hook {@link #vredig} (GsInvoer: no "Aanvallen" on a peaceful animal).
+ * the chicken.
  */
 public final class GsModelClient {
     private GsModelClient() {
@@ -65,10 +64,5 @@ public final class GsModelClient {
         Set<String> alle = new HashSet<>(v.verborgen);
         alle.addAll(extra);
         return new GsModelRenderer.Blik(v, alle, -1);
-    }
-
-    /** GsInvoer hook: a peaceful animal gets no "Aanvallen" line (only "Onderzoeken"). */
-    public static boolean vredig(Entity e) {
-        return e instanceof GsModelMonster m && m.vredig();
     }
 }

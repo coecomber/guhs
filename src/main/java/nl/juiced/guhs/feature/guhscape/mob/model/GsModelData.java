@@ -52,7 +52,10 @@ public final class GsModelData {
             "baron_bloedworst", "reuzenmol", "zeevads", "reuzendutkrab", "snotje", "ritmesifon", "kaasbrok", "stekje");
     /** Models whose base is no monster of its own: the Rattenkoning's swarm rat (only its variants), mika_schurk (needs an outfit). */
     public static final Set<String> GEEN_BASIS = Set.of("rattenzwerm_ratje", "mika_schurk");
-    /** Peaceful animals: never aggressive, never hit back, and no "Aanvallen" (the user: koe and kip stay attackable). */
+    /**
+     * Peaceful animals (the user, 2026-12-16, as in the genre): attackable, XP and loot from the data, but never aggressive. They
+     * only hit back when their data has an attack; without one they do nothing. Koe and kip were never on this list.
+     */
     public static final Set<String> VREDIG = Set.of("eend", "meeuw", "ram", "kikker", "aap");
     /** These models already had an entity type of golf 3 with the same name ({@code guhs:gs_kip}, {@code guhs:gs_wolf}): reused. */
     public static final Set<String> EIGEN_TYPE = Set.of("kip", "wolf");
@@ -115,10 +118,12 @@ public final class GsModelData {
         public final float schaal;
         public final Set<String> verborgen;
         public final boolean vredig;
+        /** Does it hit back when attacked (every non-peaceful one; a peaceful one only with an attack in its data)? */
+        public final boolean vechtTerug;
         public final GsMonsterSoort soort;
 
         Variant(Model model, String key, String spawnId, String naam, String rol, String texture, float schaal, Set<String> verborgen,
-                boolean vredig, GsMonsterSoort soort) {
+                boolean vredig, boolean vechtTerug, GsMonsterSoort soort) {
             this.model = model;
             this.key = key;
             this.spawnId = spawnId;
@@ -128,6 +133,7 @@ public final class GsModelData {
             this.schaal = schaal;
             this.verborgen = verborgen;
             this.vredig = vredig;
+            this.vechtTerug = vechtTerug;
             this.soort = soort;
         }
 
@@ -331,8 +337,11 @@ public final class GsModelData {
             aanvallen.add(new GsMonsterSoort.Aanval(type(str(a, "type", "melee_plet")), int_(a, "maxHit", 1), snelheid, Math.max(1, int_(a, "bereik", 1)),
                     anim, Math.max(0, int_(a, "raakTick", 1)), a.has("projectiel") && a.get("projectiel").getAsBoolean()));
         }
+        boolean vechtTerug = !vredig || !aanvallen.isEmpty();
         if (aanvallen.isEmpty()) {
-            FOUTEN.add(sid + ": geen aanvallen");
+            if (!vredig) {
+                FOUTEN.add(sid + ": geen aanvallen");
+            }
             aanvallen.add(new GsMonsterSoort.Aanval(GsAanvalType.PLET, 1, snelheid, 1, "aanval_melee", 1, false));
         }
         boolean agressief = !vredig && e.has("agressief") && e.get("agressief").getAsBoolean();
@@ -350,7 +359,7 @@ public final class GsModelData {
         GsMonsterSoort soort = new GsMonsterSoort("gs_" + sid, stats, List.copyOf(aanvallen), agressief, false,
                 Math.min(8, Math.max(3, leash / 2)), model.grootte > 2 ? 2 : 3, leash, Math.min(100, 25 + cb / 2), List.copyOf(loot),
                 "gui.guhs.guhscape.monster.onderzoek." + sid);
-        return new Variant(model, key, sid, str(e, "naam_nl", m), rol, tex, schaal, Collections.unmodifiableSet(verborgen), vredig, soort);
+        return new Variant(model, key, sid, str(e, "naam_nl", m), rol, tex, schaal, Collections.unmodifiableSet(verborgen), vredig, vechtTerug, soort);
     }
 
     static GsAanvalType type(String t) {

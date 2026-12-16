@@ -41,7 +41,7 @@ import nl.juiced.guhs.feature.guhscape.mob.GsMonsterSoort;
  *   middle, the body stands in the middle of the square ({@link GsMonsterBrein#midden}).</li>
  *   <li>Animations: idle / loop / dood by state, every other animation of the model (attacks, geraakt, opstaan, ...) is triggered
  *   ({@link GsModelAnim}).</li>
- *   <li>Peaceful animals ({@link GsModelData#VREDIG}): not attackable, never hit back.</li>
+ *   <li>Peaceful animals ({@link GsModelData#VREDIG}): attackable, never aggressive; they only hit back with an attack in their data.</li>
  *   <li>{@link #tentoon}: the zoo's specimens stand still and never think.</li>
  *   <li>Subclasses (the golf 3 test monsters, the chicken) keep their own {@link GsMonsterSoort} (stats the game tests lean on) and
  *   only borrow a model's look ({@link #eigenUiterlijk}), until {@link #zetVariant} gives them a data variant.</li>
@@ -134,7 +134,7 @@ public class GsModelMonster extends PathfinderMob implements GsMonsterEntity, Ge
         return uiterlijk().soort;
     }
 
-    /** A peaceful animal (no "Aanvallen", never hits back)? */
+    /** A peaceful animal (never starts a fight)? */
     public boolean vredig() {
         return !(gsVariantKey().isEmpty() && eigen != null) && uiterlijk().vredig;
     }
@@ -215,13 +215,8 @@ public class GsModelMonster extends PathfinderMob implements GsMonsterEntity, Ge
     }
 
     @Override
-    public boolean gsAanvalbaar(ServerPlayer p) {
-        return !vredig() && GsMonsterEntity.super.gsAanvalbaar(p);
-    }
-
-    @Override
     public boolean gsVechtTerug() {
-        return !vredig();
+        return !vredig() || uiterlijk().vechtTerug;
     }
 
     @Override
