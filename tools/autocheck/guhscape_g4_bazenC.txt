@@ -1,0 +1,154 @@
+# 1.14 Guhscape golf 4, agent bazenC: every boss fought once in its practice arena. A level-90 melee guh (the melee test set) goes in,
+# watches the wake-up, attacks, sees each special / mechanic (forced with 'doe' / 'actie' so the shot catches it), then finishes it
+# (hp to 5 %) for the death animation and the loot. Gebed 18 = Scherm tegen Klappen, 17 = Scherm tegen Pijlen, 16 = Toverij (toggles).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_bazenC.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+wait 40
+
+section in, a level-90 melee guh
+/guhs guhscape in
+wait 60
+waitrender 300
+wait 20
+/guhs guhscape gevecht alles 90
+/guhs guhscape gevecht testset melee
+wait 10
+/guhs guhscape gevecht invoer hanteer 0
+wait 4
+
+section mijnworm: de wormkamer
+/guhs guhscape baas mijnworm
+wait 60
+waitrender 300
+wait 20
+mouse 10 400
+rscroll 480 270 -4
+wait 20
+shot bzC_mw_01_ingang gui
+/guhs guhscape baas mijnworm kamer
+wait 20
+shot bzC_mw_02_wakker gui
+/guhs guhscape baas mijnworm aanval
+wait 30
+shot bzC_mw_03_gevecht gui
+/guhs guhscape baas mijnworm doe spuug
+wait 14
+shot bzC_mw_04_spuug_gruis gui
+wait 14
+shot bzC_mw_04_spuug_los gui
+/guhs guhscape baas mijnworm hp 60
+/guhs guhscape baas mijnworm doe erts
+wait 18
+shot bzC_mw_05_erts_schaduw gui
+wait 22
+shot bzC_mw_06_erts_blokken gui
+/guhs guhscape baas mijnworm doe duik
+wait 26
+shot bzC_mw_07_onderduiken gui
+wait 12
+shot bzC_mw_08a_trilplek gui
+wait 12
+shot bzC_mw_08b_trilplek gui
+wait 12
+shot bzC_mw_09a_opduiken gui
+wait 12
+shot bzC_mw_09b_opduiken gui
+/guhs guhscape baas mijnworm info
+/guhs guhscape baas mijnworm hp 30
+/guhs guhscape baas mijnworm doe duik
+wait 40
+shot bzC_mw_10a_twee_plekken gui
+wait 12
+shot bzC_mw_10b_twee_plekken gui
+wait 12
+shot bzC_mw_10c_twee_plekken gui
+wait 30
+/guhs guhscape gevecht heel
+/guhs guhscape baas mijnworm info
+/guhs guhscape baas mijnworm hp 1
+/guhs guhscape baas mijnworm aanval
+wait 90
+shot bzC_mw_11_dood gui
+wait 100
+shot bzC_mw_12_loot gui
+/guhs guhscape baas mijnworm info
+wait 10
+
+section roetsnoet: het uitgebrande eilandje
+/guhs guhscape gevecht heel
+/guhs guhscape baas roetsnoet
+wait 60
+waitrender 300
+wait 20
+shot bzC_rs_01_ingang gui
+/guhs guhscape baas roetsnoet kamer
+wait 24
+shot bzC_rs_02_brul gui
+wait 30
+/guhs guhscape baas roetsnoet aanval
+wait 30
+shot bzC_rs_03_klauw gui
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape baas roetsnoet doe vuur
+wait 20
+shot bzC_rs_04_vuur gui
+/guhs guhscape baas roetsnoet doe straal
+wait 12
+shot bzC_rs_05a_straal gui
+wait 10
+shot bzC_rs_05b_straal gui
+wait 10
+shot bzC_rs_05c_straal gui
+wait 10
+shot bzC_rs_05d_straal gui
+wait 10
+shot bzC_rs_05e_straal gui
+/guhs guhscape gevecht invoer gebed 16
+/guhs guhscape gevecht heel
+/guhs guhscape baas roetsnoet info
+/guhs guhscape baas roetsnoet hp 1
+/guhs guhscape baas roetsnoet pauze
+/guhs guhscape baas roetsnoet aanval
+wait 120
+shot bzC_rs_07a_eindval gui
+wait 40
+shot bzC_rs_07b_eindval gui
+wait 120
+shot bzC_rs_08_loot gui
+/guhs guhscape baas roetsnoet info
+wait 10
+
+section prutsel: de steencirkel
+/guhs guhscape gevecht heel
+/guhs guhscape baas prutsel
+wait 60
+waitrender 300
+wait 20
+shot bzC_pr_01_ingang gui
+/guhs guhscape baas prutsel kamer
+wait 20
+shot bzC_pr_02_wakker gui
+/guhs guhscape baas prutsel aanval
+wait 40
+shot bzC_pr_03_gevecht gui
+/guhs guhscape baas prutsel hp 5
+/guhs guhscape baas prutsel aanval
+wait 150
+shot bzC_pr_04_verzwakt gui
+/guhs guhscape baas prutsel info
+/guhs guhscape baas prutsel actie verban
+wait 30
+shot bzC_pr_05_verbannen gui
+wait 120
+shot bzC_pr_06_loot gui
+/guhs guhscape baas prutsel info
+wait 10
+
+section out
+/guhs guhscape baas uit
+wait 40
+quit
