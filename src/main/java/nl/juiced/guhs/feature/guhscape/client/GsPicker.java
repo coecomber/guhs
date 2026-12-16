@@ -76,7 +76,7 @@ public final class GsPicker {
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(BEREIK, blokAfstand + 2)))).inflate(1.5);
         for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof nl.juiced.guhs.feature.guhscape.gevecht.GsVechter || e instanceof ItemEntity)) {
             if (e instanceof net.minecraft.world.entity.LivingEntity k && (k.isDeadOrDying() || k.isRemoved())
-                    || nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.entityVerborgen(e)) {   // (wereldbeeld: above your storey)
+                    || !zichtbaar(e)) {   // (wereldbeeld: above your storey)
                 continue;
             }
             AABB doos = e.getBoundingBox().inflate(e instanceof ItemEntity ? 0.3 : 0.12);
@@ -97,15 +97,40 @@ public final class GsPicker {
     }
 
     /**
-     * The ray against the world as the player sees it: through hidden roofs (wereldbeeld), and (golf 4 samenvoeg, as lader's
-     * GsLaderClient) under a ceiling (a cave, the Molshopengangen, the Wormgangen) everything from 3 above the feet up is skipped: the
-     * camera sits inside the rock above, so else "Lopen hier" aims at a tile on top of the ceiling.
+     * The ray against the world as the player sees it (EVERY Guhscape picker uses this, golf 5 invoer): straight through every
+     * block that is not drawn (wereldbeeld's hidden roofs / upper floors / leaves, the exact rule of the mesh), and (golf 4
+     * samenvoeg, as lader) under a ceiling (a cave, the Molshopengangen, the Wormgangen) also through everything from 3 above the
+     * feet up: the camera sits inside the rock above, so else "Lopen hier" aims at a tile on top of the ceiling. Both at once
+     * (indoors with daken verbergen the cut is feet + 2: that row of wall is not drawn, so not clickable either).
      */
     public static BlockHitResult clip(ClientLevel level, ClipContext ctx, BlockPos voet) {
-        if (onderPlafond(level, voet)) {
-            return new ZonderPlafond(level, voet.getY() + 3).clip(ctx);
-        }
-        return nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level, ctx);
+        return nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(level, ctx, plafond(level, voet));
+    }
+
+    /** {@link #clip} from your own feet. */
+    public static BlockHitResult clip(ClientLevel level, ClipContext ctx) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player == null ? level.clip(ctx) : clip(level, ctx, mc.player.blockPosition());
+    }
+
+    /** {@link #clip} along a ray from {@code van} to {@code naar}: outlines, no fluids (most pickers). */
+    public static BlockHitResult clip(ClientLevel level, Vec3 van, Vec3 naar) {
+        return clip(level, van, naar, ClipContext.Fluid.NONE);
+    }
+
+    public static BlockHitResult clip(ClientLevel level, Vec3 van, Vec3 naar, ClipContext.Fluid vloeistof) {
+        Minecraft mc = Minecraft.getInstance();
+        return clip(level, new ClipContext(van, naar, ClipContext.Block.OUTLINE, vloeistof, mc.player));
+    }
+
+    /** May the mouse hit this creature / item? Not when it is not drawn (it stands on a hidden floor). */
+    public static boolean zichtbaar(Entity e) {
+        return !nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.entityVerborgen(e);
+    }
+
+    /** The first y that is see-through because of a ceiling over your head, or MAX_VALUE. */
+    static int plafond(net.minecraft.world.level.Level level, BlockPos voet) {
+        return onderPlafond(level, voet) ? voet.getY() + 3 : Integer.MAX_VALUE;
     }
 
     /** Is there something solid over the head (2..12 above the feet)? */
@@ -116,35 +141,6 @@ public final class GsPicker {
             }
         }
         return false;
-    }
-
-    /** The level without everything from {@code plafond} up. */
-    private record ZonderPlafond(net.minecraft.world.level.Level level, int plafond) implements net.minecraft.world.level.BlockGetter {
-        @Override
-        public BlockState getBlockState(BlockPos pos) {
-            return pos.getY() >= plafond ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
-        }
-
-        @Override
-        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
-            return getBlockState(pos).getFluidState();
-        }
-
-        @Override
-        @Nullable
-        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos) {
-            return pos.getY() >= plafond ? null : level.getBlockEntity(pos);
-        }
-
-        @Override
-        public int getHeight() {
-            return level.getHeight();
-        }
-
-        @Override
-        public int getMinY() {
-            return level.getMinY();
-        }
     }
 
     /** A tree, a stump or the bank booth? */

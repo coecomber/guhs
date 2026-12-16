@@ -187,12 +187,12 @@ public final class Baas3Client {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         T best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (T k : level.getEntitiesOfClass(soort, zoek, k -> !k.isRemoved())) {
+        for (T k : level.getEntitiesOfClass(soort, zoek, k -> !k.isRemoved() && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(k))) {
             Optional<Vec3> raak = k.getBoundingBox().inflate(0.25).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);

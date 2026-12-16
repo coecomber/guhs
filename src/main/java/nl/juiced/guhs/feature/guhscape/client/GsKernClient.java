@@ -68,6 +68,7 @@ public final class GsKernClient {
         });
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> GsCamera.fov(e));
         NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Post e) -> GsOverlay.tekenBoven(e.getGuiGraphics()));
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (InputEvent.MouseButton.Pre e) -> GsInvoer.middelKnop(e));   // (first: the camera's)
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (InputEvent.MouseButton.Pre e) -> GsInvoer.menuKlik(e));
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, (InputEvent.MouseButton.Pre e) -> GsInvoer.wereldKlik(e));
         NeoForge.EVENT_BUS.addListener((InputEvent.MouseScrollingEvent e) -> GsInvoer.scroll(e));

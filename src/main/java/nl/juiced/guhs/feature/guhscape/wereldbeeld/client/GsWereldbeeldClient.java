@@ -52,6 +52,7 @@ public final class GsWereldbeeldClient {
                     info();
                     return 1;
                 }))
+                .then(Commands.literal("raak").executes(c -> raak()))
                 .then(Commands.literal("titel").executes(c -> {
                     GsZonenaam.toonTitel();
                     return 1;
@@ -118,6 +119,57 @@ public final class GsWereldbeeldClient {
             // (GLFW alone then)
         }
         return 1;
+    }
+
+    /**
+     * Test hook (golf 5 invoer): does the mouse go through what is not drawn? Casts the plain ray (the real world) and the
+     * pickers' ray (GsPicker.clip) through a grid of screen points; where the plain ray first hits a hidden block (a roof that
+     * is not drawn), the pickers' ray must hit a drawn one behind it. Puts the mouse on the first such point (for a screenshot
+     * of the hover line) and reports the counts.
+     */
+    private static int raak() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || !GsCamera.actief()) {
+            meld("gsbeeld raak: niet in Guhscape");
+            return 0;
+        }
+        var w = mc.getWindow();
+        var zicht = GsDaken.zicht(mc.level, Integer.MAX_VALUE);
+        int punten = 0, voorDak = 0, fout = 0;
+        Vec3 eerste = null;
+        String eersteTekst = "";
+        for (int i = 1; i < 32; i++) {
+            for (int j = 1; j < 18; j++) {
+                double gx = w.getGuiScaledWidth() * i / 32.0, gy = w.getGuiScaledHeight() * j / 18.0;
+                Vec3[] st = GsCamera.straal(gx, gy);
+                Vec3 van = st[0], naar = van.add(st[1].scale(90));
+                var echt = mc.level.clip(new net.minecraft.world.level.ClipContext(van, naar, net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                        net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+                if (echt.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                    continue;
+                }
+                punten++;
+                if (!zicht.verborgen(echt.getBlockPos())) {
+                    continue;
+                }
+                voorDak++;
+                var pick = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(mc.level, van, naar);
+                if (pick.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && zicht.verborgen(pick.getBlockPos())) {
+                    fout++;
+                }
+                if (eerste == null && pick.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                    eerste = pick.getLocation();
+                    eersteTekst = " eerste: echt " + echt.getBlockPos().toShortString() + " " + mc.level.getBlockState(echt.getBlockPos()).getBlock().getName().getString()
+                            + " -> muis " + pick.getBlockPos().toShortString() + " " + mc.level.getBlockState(pick.getBlockPos()).getBlock().getName().getString();
+                }
+            }
+        }
+        meld("gsbeeld raak: " + punten + " punten, " + voorDak + " met een verborgen blok voor de straal, " + fout + " keer raakt de muis toch een verborgen blok"
+                + eersteTekst);
+        if (eerste != null) {
+            muis(eerste);
+        }
+        return fout == 0 ? 1 : 0;
     }
 
     private static void info() {

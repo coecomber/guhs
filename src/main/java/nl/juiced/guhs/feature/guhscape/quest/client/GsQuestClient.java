@@ -223,13 +223,13 @@ public final class GsQuestClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         // an animal of the farm (nearest along the ray, not behind a block)
         Entity dier = null;
         double best = Double.MAX_VALUE;
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
-        for (Entity e : level.getEntities((Entity) null, zoek, e -> e instanceof Cow || e instanceof Sheep || modelKoe(e) || modelRam(e))) {
+        for (Entity e : level.getEntities((Entity) null, zoek, e -> (e instanceof Cow || e instanceof Sheep || modelKoe(e) || modelRam(e)) && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(e))) {
             Optional<Vec3> raak = e.getBoundingBox().inflate(0.1).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);

@@ -29,8 +29,9 @@ import nl.juiced.guhs.feature.guhscape.wereld.GsBoom;
  *   <li>the mouse is free (not grabbed, see {@code mixin.client.GsMuisMixin}); WASD, jumping, sneaking and mouse-look do nothing
  *   (an empty {@link ClientInput});</li>
  *   <li>left click = the default action of what is under the cursor (the top line of the menu: "Aanvallen Kip", "Hakken Boom",
- *   "Lopen hier"); right click = the menu ({@link GsContextMenu}); middle button drag / arrow keys = rotate the camera; scroll =
- *   zoom; R = run on/off;</li>
+ *   "Lopen hier"); right click = the menu ({@link GsContextMenu}); middle button drag / arrow keys = rotate the camera (the
+ *   middle button is taken first of all, {@link #middelKnop}, and never reaches a panel, menu or conversation); scroll = zoom;
+ *   R = run on/off;</li>
  *   <li>the ui slice's panels get clicks first: they listen to {@code InputEvent.MouseButton.Pre} at a HIGHER priority and cancel
  *   what they used, and set {@link #uiRaakt} so no hover text shows through them.</li>
  * </ul>
@@ -117,10 +118,33 @@ public final class GsInvoer {
     // mouse
     // =====================================================================================================================
 
-    /** First of all clicks (highest priority): an open menu eats the click. */
+    /**
+     * The very first listener of all (golf 5 invoer): the middle mouse button is the camera's, always, and nothing else's. Its press
+     * starts the drag (in the world, over a panel, with a menu or a conversation open) and is cancelled, so no panel, menu or
+     * conversation box ever sees it (it used to close a conversation); its release ends the drag whatever is open by then. A
+     * missed release is caught by GsCamera every frame (the real button state).
+     */
+    static void middelKnop(InputEvent.MouseButton.Pre e) {
+        if (e.getButton() != GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (e.getAction() == GLFW.GLFW_RELEASE) {
+            GsCamera.sleep(false);
+        }
+        if (!GsCamera.actief() || mc.screen != null && !(mc.screen instanceof nl.juiced.guhs.feature.guhscape.client.ui.GsUiDoorlaat)) {
+            return;   // (a shop, the bank, chat: the screen's own)
+        }
+        if (e.getAction() == GLFW.GLFW_PRESS) {
+            GsCamera.sleep(true);
+        }
+        e.setCanceled(true);
+    }
+
+    /** First of all clicks (highest priority, after the middle button): an open menu eats the click. */
     static void menuKlik(InputEvent.MouseButton.Pre e) {
         Minecraft mc = Minecraft.getInstance();
-        if (!GsCamera.actief() || mc.screen != null || !GsContextMenu.isOpen()) {
+        if (!GsCamera.actief() || mc.screen != null || !GsContextMenu.isOpen() || e.getButton() == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
             return;
         }
         if (e.getAction() == GLFW.GLFW_PRESS) {
@@ -139,8 +163,7 @@ public final class GsInvoer {
         boolean druk = e.getAction() == GLFW.GLFW_PRESS;
         int knop = e.getButton();
         if (knop == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
-            GsCamera.sleep(druk);
-            return;
+            return;   // (the camera's: middelKnop)
         }
         if (!druk || uiRaakt.test(muisX(), muisY())) {
             return;

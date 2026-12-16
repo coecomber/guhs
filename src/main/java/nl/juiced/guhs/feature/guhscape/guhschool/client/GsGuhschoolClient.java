@@ -175,12 +175,12 @@ public final class GsGuhschoolClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         GsGids best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (GsGids g : level.getEntitiesOfClass(GsGids.class, zoek, g -> !g.isRemoved())) {
+        for (GsGids g : level.getEntitiesOfClass(GsGids.class, zoek, g -> !g.isRemoved() && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(g))) {
             Optional<Vec3> raak = g.getBoundingBox().inflate(0.2).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);
@@ -199,7 +199,7 @@ public final class GsGuhschoolClient {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(90));
-        BlockHitResult blok = mc.level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(mc.level, van, naar);
         return blok.getType() == HitResult.Type.MISS ? null : blok.getBlockPos();
     }
 

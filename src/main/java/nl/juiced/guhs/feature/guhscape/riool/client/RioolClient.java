@@ -190,12 +190,12 @@ public final class RioolClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         AABB zoek = new AABB(van, van.add(s[1].scale(Math.min(bereik, blokAfstand + 2)))).inflate(1.5);
         Kaasbrok best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (Kaasbrok k : level.getEntitiesOfClass(Kaasbrok.class, zoek, k -> !k.isRemoved() && k.over() > 0)) {
+        for (Kaasbrok k : level.getEntitiesOfClass(Kaasbrok.class, zoek, k -> !k.isRemoved() && k.over() > 0 && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(k))) {
             Optional<Vec3> raak = k.getBoundingBox().inflate(0.25).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);
