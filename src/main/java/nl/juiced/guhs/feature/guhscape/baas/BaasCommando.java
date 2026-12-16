@@ -80,7 +80,7 @@ public final class BaasCommando {
                 }
                 return zeg(c.getSource(), id + ": arena opnieuw gebouwd.");
             }));
-            b.then(Commands.literal("hp").then(Commands.argument("procent", IntegerArgumentType.integer(1, 100)).executes(c -> {
+            b.then(Commands.literal("hp").then(Commands.argument("procent", IntegerArgumentType.integer(0, 100)).executes(c -> {
                 GsBaas k = baas(c, id);
                 if (k == null) {
                     return zeg(c.getSource(), "Geen baas (ga eerst de arena in).");

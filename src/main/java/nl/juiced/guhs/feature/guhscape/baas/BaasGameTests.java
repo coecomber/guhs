@@ -32,7 +32,8 @@ import nl.juiced.guhs.gametest.GuhTest;
  * (prayer clicks, the player's queue, then the boss). Every test has its own batch (the arenas must not overlap).
  * <ul>
  *   <li>{@link #takkenkroonGebed}: the club with Scherm tegen Klappen = 0, without = the rolled damage, the rock with Scherm tegen
- *   Pijlen = 0; far away always a rock; next to him he picks by your prayer; a push moves you 2 tiles and knocks you down.</li>
+ *   Pijlen = 0; next to him always the club, far away a rock (whatever you pray) and then he comes to you; a push moves you 2
+ *   tiles and knocks you down.</li>
  *   <li>{@link #spierbalSpecial}: the head butt with Scherm tegen Klappen = 0; the hoof slam and the charge hurt through it; one step
  *   out of the marked tiles = nothing.</li>
  *   <li>{@link #mosmoekeStekjes}: below 75 % three Stekjes; while they live she takes nothing; a sword leaves a Stekje on 1, pruning
@@ -165,30 +166,38 @@ public class BaasGameTests {
                 GsGevecht.heel(p);
             }
             h.assertTrue(tel[0] >= 2 && tel[1] >= 1 && tel[2] >= 1, "blocked clubs " + tel[0] + ", clubs through " + tel[1] + ", rocks blocked " + tel[2]);
-            // his choice: far away always a rock; next to him by your prayer
-            h.assertTrue("kei".equals(k.kies(p, false)), "far away: a rock");
-            int[] knots = new int[3];
-            GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_PIJLEN, false);
+            // his choice: next to him the club, further away a rock, whatever you pray
+            boolean[][] gebeden = {{false, false}, {true, false}, {false, true}, {true, true}};
+            for (boolean[] g : gebeden) {
+                GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_KLAPPEN, g[0]);
+                GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_PIJLEN, g[1]);
+                for (int i = 0; i < 50; i++) {
+                    h.assertTrue("knots".equals(k.kies(p, true)), "next to him always the club (prayer " + g[0] + "/" + g[1] + ")");
+                    h.assertTrue("kei".equals(k.kies(p, false)), "far away always a rock (prayer " + g[0] + "/" + g[1] + ")");
+                }
+            }
             GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_KLAPPEN, false);
-            for (int i = 0; i < 400; i++) {
-                knots[0] += "knots".equals(k.kies(p, true)) ? 1 : 0;
-            }
-            GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_KLAPPEN, true);
-            for (int i = 0; i < 400; i++) {
-                knots[1] += "knots".equals(k.kies(p, true)) ? 1 : 0;
-            }
-            GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_PIJLEN, true);
-            for (int i = 0; i < 400; i++) {
-                knots[2] += "knots".equals(k.kies(p, true)) ? 1 : 0;
-            }
-            h.assertTrue(knots[1] < knots[0] && knots[0] < knots[2] && knots[1] < 220 && knots[2] > 320,
-                    "praying melee makes rocks likelier, praying ranged clubs: " + knots[0] + " / " + knots[1] + " / " + knots[2] + " of 400");
+            GsGebeden.zetVoorTest(p, GsGebeden.Gebed.SCHERM_PIJLEN, false);
             // a push: 2 tiles straight away, knocked down
             BlockPos van = GsTick.loper(p).tile;
             Takkenkroon.duwTest = true;
             k.duw(level, p);
             BlockPos na = GsTick.loper(p).tile;
             h.assertTrue(na.getZ() - van.getZ() == 2 && na.getX() == van.getX() && DorpBezig.bezig(p), "pushed 2 tiles back and knocked down: " + van + " -> " + na);
+            Takkenkroon.duwTest = false;
+            DorpBezig.vrij(p);
+            GsGevecht.heel(p);
+            // further away he throws rocks and after a few ticks he walks to you
+            zet(p, m.offset(0, 0, 4));
+            h.assertTrue(!k.naast(GsTick.loper(p).tile), "the guh stands away from him");
+            String eerst = totAanval(level, z, ps, t, 12);
+            h.assertTrue("kei".equals(eerst), "from a distance: a rock, got " + eerst);
+            for (int i = 0; i < 24 && !k.naast(GsTick.loper(p).tile); i++) {
+                tik(level, z, ps, ++t[0]);
+            }
+            h.assertTrue(k.naast(GsTick.loper(p).tile), "after a few ticks he came to the guh");
+            String dichtbij = totAanval(level, z, ps, t, 12);
+            h.assertTrue("knots".equals(dichtbij), "next to him: the club, got " + dichtbij);
         } finally {
             ruim(z, ps);
         }
@@ -326,6 +335,20 @@ public class BaasGameTests {
             voor = k.hp;
             k.gsZetHp(k.hp - 20);
             h.assertTrue(k.hp == voor - 20, "the hit comes through");
+            // and a real attack by the guh lands again after the pruning
+            GsSkills.zetXp(p, GsSkill.AANVALLEN, GsXp.xpVoor(99));
+            GsSkills.zetXp(p, GsSkill.KRACHT, GsXp.xpVoor(99));
+            zet(p, m.offset(0, 0, 2));
+            voor = k.hp;
+            nl.juiced.guhs.feature.guhscape.gevecht.GsSpelerAanval.klik(p, k);
+            for (int i = 0; i < 80 && k.hp == voor; i++) {
+                GsGevecht.heel(p);
+                tik(level, z, ps, ++t[0]);
+                // (the server clock stands still inside a test: land the guh's swing now and let it swing again)
+                nl.juiced.guhs.feature.guhscape.gevecht.GsTreffers.landen(level, GsTick.nu() + 100);
+                GsTick.loper(p).aanvalKlaar = 0;
+            }
+            h.assertTrue(k.hp < voor, "after the pruning the guh's own attacks hurt her again: " + voor + " -> " + k.hp);
         } finally {
             ruim(z, ps);
         }

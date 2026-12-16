@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.guhscape.bericht.GsBericht;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsAanvalType;
-import nl.juiced.guhs.feature.guhscape.gevecht.GsGebeden;
 import nl.juiced.guhs.feature.guhscape.gevecht.GsMonsterStats;
 import nl.juiced.guhs.feature.guhscape.kern.GsBeweging;
 import nl.juiced.guhs.feature.guhscape.kern.GsTick;
@@ -30,16 +29,13 @@ import nl.juiced.guhs.feature.guhscape.skill.dorp.DorpBezig;
  *   slams push you 2 tiles back; half of those knock you down (2 ticks you cannot act).</li>
  *   <li><b>Kei</b> ({@code aanval_boog}, ranged, max 26): he picks up a rock (bone {@code kei}, hidden otherwise), lets go at +2, it hits
  *   at +3.</li>
- *   <li><b>His choice</b> (the brief: "op basis van je gebed en of je naast hem staat"): far away always a rock; next to him mostly the
- *   club (75 %), but when you pray against melee he throws a rock at point-blank range more often (60 %), when you pray against
- *   ranged he slams almost always (90 %). Not next to him for 4 ticks: he walks to you.</li>
+ *   <li><b>His choice</b> (the user, 2026-12-16): next to him always the club, further away rocks; your prayer plays no part. Not
+ *   next to him for 4 ticks: he walks to you.</li>
  * </ul>
  */
 public class Takkenkroon extends GsBaas {
     public static final int LEVEL = 100, HP = 140, SNELHEID = 6, MAX_KNOTS = 22, MAX_KEI = 26, BEREIK_KEI = 10;
     public static final int BOT_KEI = 0;
-    /** Chances (percent) of the club next to him: normal, praying against melee, praying against ranged. */
-    public static final int KNOTS_GEWOON = 75, KNOTS_MELEEGEBED = 40, KNOTS_BOOGGEBED = 90;
     /** Push back: 1 in 4 slams; knocked down: half of those. */
     public static final int DUW_KANS = 25, VAL_KANS = 50, VAL_TICKS = 2;
     /** Game tests: always (true) / never (false) push; null = the dice. */
@@ -97,13 +93,9 @@ public class Takkenkroon extends GsBaas {
         nietNaastSinds = -1;
     }
 
-    /** Which attack he picks now (the brief: on your prayer and whether you stand next to him). */
+    /** Which attack he picks now: next to him the club, further away a rock (your prayer plays no part). */
     public String kies(ServerPlayer p, boolean naast) {
-        if (!naast) {
-            return "kei";
-        }
-        int kans = GsGebeden.beschermt(p, GsAanvalType.PLET) ? KNOTS_MELEEGEBED : GsGebeden.beschermt(p, GsAanvalType.BOOG) ? KNOTS_BOOGGEBED : KNOTS_GEWOON;
-        return getRandom().nextInt(100) < kans ? "knots" : "kei";
+        return naast ? "knots" : "kei";
     }
 
     @Override

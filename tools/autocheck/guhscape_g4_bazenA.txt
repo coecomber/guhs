@@ -1,6 +1,6 @@
 # 1.14 Guhscape golf 4, agent bazenA: every boss fought once in its practice arena. A level-90 melee guh (the melee test set) goes in,
 # watches the intro, attacks, sees each special / mechanic (forced with 'doe' / 'actie' so the shot catches it), then finishes it
-# (hp to 5 %) for the death animation and the loot. Gebed 18 = Scherm tegen Klappen, 17 = Scherm tegen Pijlen, 16 = Toverij (toggles).
+# (hp 0 = 1 LP) for the death animation and the loot; the bag is emptied before each boss so the loot and the practice gear fit. Gebed 18 = Scherm tegen Klappen, 17 = Scherm tegen Pijlen, 16 = Toverij (toggles).
 # Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g4_bazenA.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
 section setup
 /gamemode creative
@@ -47,9 +47,9 @@ wait 10
 shot bzA_tk_05_knots_b gui
 /guhs guhscape gevecht invoer gebed 18
 /guhs guhscape baas takkenkroon info
-/guhs guhscape baas takkenkroon hp 5
+/guhs guhscape baas takkenkroon hp 0
 /guhs guhscape baas takkenkroon aanval
-wait 60
+wait 130
 shot bzA_tk_06_dood gui
 wait 40
 shot bzA_tk_07_loot gui
@@ -58,6 +58,7 @@ wait 10
 
 section spierbal: De Stierenwei
 /guhs guhscape gevecht heel
+/guhs guhscape inv leeg
 /guhs guhscape baas spierbal
 wait 60
 waitrender 300
@@ -84,9 +85,9 @@ shot bzA_sb_06_charge_baan gui
 wait 26
 shot bzA_sb_07_charge gui
 /guhs guhscape baas spierbal info
-/guhs guhscape baas spierbal hp 5
+/guhs guhscape baas spierbal hp 0
 /guhs guhscape baas spierbal aanval
-wait 60
+wait 130
 shot bzA_sb_08_dood gui
 wait 40
 shot bzA_sb_09_loot gui
@@ -94,6 +95,7 @@ wait 10
 
 section mosmoeke: De Overwoekerde Kas
 /guhs guhscape gevecht heel
+/guhs guhscape inv leeg
 /guhs guhscape baas mosmoeke
 wait 60
 waitrender 300
@@ -126,9 +128,10 @@ wait 40
 wait 40
 shot bzA_mm_08_gesnoeid gui
 /guhs guhscape baas mosmoeke info
-/guhs guhscape baas mosmoeke hp 5
+/guhs guhscape baas mosmoeke hp 0
 /guhs guhscape baas mosmoeke aanval
-wait 60
+# (defence 100 + 40: the test set misses her often, so give the last hit time)
+wait 300
 shot bzA_mm_09_dood gui
 wait 40
 shot bzA_mm_10_loot gui
@@ -136,6 +139,7 @@ wait 10
 
 section baron_bloedworst: de crypte
 /guhs guhscape gevecht heel
+/guhs guhscape inv leeg
 /guhs guhscape baas baron_bloedworst
 wait 60
 waitrender 300
