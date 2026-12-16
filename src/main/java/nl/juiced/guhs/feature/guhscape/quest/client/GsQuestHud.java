@@ -89,7 +89,8 @@ public final class GsQuestHud {
 
     /**
      * A mouse press in the interface (before the side panel and the others). {@code opUi}: the point is on some interface panel.
-     * True = we took it. A click into the world while a conversation is open closes it (you walk away, as in the old game).
+     * True = we took it. A LEFT click into the world while a conversation is open closes it (you walk away, as in the old game);
+     * the right button (the menu) does not, and the middle button (the camera, GsInvoer.middelKnop) never even gets here.
      */
     public static boolean druk(double mx, double my, int knop, boolean opUi) {
         if (GsQuestClient.voltooid != null) {
@@ -118,8 +119,8 @@ public final class GsQuestHud {
                 }
                 return true;
             }
-            if (!opUi) {
-                GsQuestClient.antwoord(-2);
+            if (!opUi && knop == 0) {
+                GsQuestClient.antwoord(-2);   // (golf 5 invoer: only a LEFT click walks away; middle = camera, right = menu)
             }
         }
         int[] t = tracker();

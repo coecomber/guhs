@@ -75,7 +75,7 @@ public final class GsBosClient {
         }
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(BEREIK));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? BEREIK : blok.getLocation().distanceTo(van);
         List<GsMenuRegel> boven = new ArrayList<>(), onder = new ArrayList<>();
         // a fishing spot along the ray (on the water: the ray through it hits the river bed behind it, so it is in front)
@@ -131,7 +131,7 @@ public final class GsBosClient {
         AABB zoek = new AABB(van, van.add(richting.scale(Math.min(BEREIK, blokAfstand + 2)))).inflate(1.0);
         GsVisplek best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (GsVisplek v : level.getEntitiesOfClass(GsVisplek.class, zoek, v -> !v.isRemoved())) {
+        for (GsVisplek v : level.getEntitiesOfClass(GsVisplek.class, zoek, v -> !v.isRemoved() && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(v))) {
             AABB doos = v.getBoundingBox().inflate(0.15, 0.35, 0.15);
             Optional<Vec3> raak = doos.clip(van, naar);
             if (raak.isPresent()) {

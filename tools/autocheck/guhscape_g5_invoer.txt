@@ -1,0 +1,69 @@
+# 1.14 Guhscape golf 5, invoer: the mouse goes through hidden roofs. A new player logs in, skips the Guhschool to Knabbelstede,
+# zooms out over the roofs; "gsbeeld raak" casts the real ray and the pickers' ray through a grid of screen points and reports
+# how often a hidden roof stood in front (the mouse must then hit something drawn behind it: 0 misses) and puts the mouse on
+# the first such point (the hover line shows what is BELOW the roof). Then the same with daken verbergen off (the roof itself).
+# Run:  gradlew runAutocheckClient -PautocheckScript=tools/autocheck/guhscape_g5_invoer.txt -PautocheckWidth=1920 -PautocheckHeight=1080 -PautocheckTimeout=25
+section setup
+/gamemode creative
+/time set noon
+/weather clear
+guiscale 2
+/setblock 0 120 0 minecraft:glass
+/setblock 1 120 0 minecraft:glass
+/setblock 2 120 0 minecraft:glass
+/tp @s 0 121 0
+/setblock 2 121 0 guhs:retro_guhpc
+wait 40
+/guhs guhscape reset speler
+/guhs guhscape poppetje vergeet
+wait 10
+
+section login -> creator -> Guhschool -> skip to Knabbelstede
+gui keep
+use 2 121 0
+wait 10
+press Inloggen
+wait 20
+mouse 10 10
+click 713 463
+gui close
+gui keep
+wait 100
+waitrender 400
+wait 200
+waitrender 400
+/guhs guhscape guhschool debug_overslaan
+gui close
+wait 80
+waitrender 400
+wait 60
+
+section roofs hidden: the mouse goes through
+rscroll 480 270 -6
+wait 40
+waitrender 300
+clientcmd gsbeeld info
+clientcmd gsbeeld raak
+wait 10
+shot g5i_01_door_dak gui
+wait 10
+
+section roofs drawn: the mouse hits the roof
+clientcmd gsbeeld daken.verbergen uit
+wait 60
+waitrender 300
+clientcmd gsbeeld raak
+wait 10
+shot g5i_02_dak_zichtbaar gui
+clientcmd gsbeeld daken.verbergen weg
+wait 40
+
+section the market square (plekken.csv: kraam bakker 701 570)
+/guhs guhscape loop 703 566
+wait 600
+waitrender 300
+wait 40
+clientcmd gsbeeld info
+clientcmd gsbeeld raak
+wait 10
+shot g5i_03_straat_door_dak gui

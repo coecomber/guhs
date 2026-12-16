@@ -246,7 +246,7 @@ public final class DorpClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         double bereik = 90;
         Vec3 van = s[0], naar = van.add(s[1].scale(bereik));
-        BlockHitResult blok = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         double blokAfstand = blok.getType() == HitResult.Type.MISS ? bereik : blok.getLocation().distanceTo(van);
         List<GsMenuRegel> boven = new ArrayList<>();
         List<GsMenuRegel> onder = new ArrayList<>();
@@ -277,7 +277,7 @@ public final class DorpClient {
         }
         // an item chosen + water under the cursor (fill flasks anywhere: the channel, the well, the river)
         if (gekozen >= 0 && boven.isEmpty()) {
-            BlockHitResult nat = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, mc.player));
+            BlockHitResult nat = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar, ClipContext.Fluid.SOURCE_ONLY);
             if (nat.getType() == HitResult.Type.BLOCK && !level.getFluidState(nat.getBlockPos()).isEmpty()
                     && nat.getLocation().distanceTo(van) <= blokAfstand + 0.01) {
                 boven.add(gebruik(Component.translatable("gui.guhs.guhscape.dorp.plek.water").withColor(CYAAN), "dorp:water:gebruik:" + gekozen,
@@ -372,7 +372,7 @@ public final class DorpClient {
         AABB zoek = new AABB(van, naar).inflate(1.5);
         Entity best = null;
         double bestAfstand = Double.MAX_VALUE;
-        for (Entity e : level.getEntities((Entity) null, zoek, x -> (x instanceof DorpMika || x instanceof DorpKraamGuh) && !x.isRemoved())) {
+        for (Entity e : level.getEntities((Entity) null, zoek, x -> (x instanceof DorpMika || x instanceof DorpKraamGuh) && !x.isRemoved() && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(x))) {
             Optional<Vec3> raak = e.getBoundingBox().inflate(0.2).clip(van, naar);
             if (raak.isPresent()) {
                 double a = raak.get().distanceTo(van);

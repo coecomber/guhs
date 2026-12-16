@@ -8,25 +8,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CactusBlock;
-import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SugarCaneBlock;
-import net.minecraft.world.level.block.VegetationBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.common.Tags;
+import nl.juiced.guhs.feature.guhscape.wereldbeeld.GsDakRegel;
 import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
 
 /**
@@ -49,7 +39,9 @@ import nl.juiced.guhs.feature.guhscape.client.camera.GsCamera;
  * ({@link #stempel}); {@link #tick} only marks sections dirty within {@link #STRAAL} chunks whose stamp differs from the current
  * setting, so a rebuild happens only when your storey (or a setting) changes, and only near you; sections further away follow
  * when you get near. Entities standing on hidden blocks are not drawn either ({@link #entityVerborgen}).
- * <p><b>Picking</b>: {@link #clip} is a ray through the world without the hidden blocks (GsPicker, the town's NPC picker).
+ * <p><b>Picking</b>: {@link #clip} / {@link #zicht} is a ray through the world without the blocks that are not drawn, with
+ * exactly the rule of the mesh ({@link GsDakRegel}) and the setting each section was meshed with ({@link #sigVan}); every picker
+ * goes through {@code GsPicker.clip} (golf 5 invoer), so a hidden roof is never hovered or clicked.
  */
 public final class GsDaken {
     /** The storey grid: feet y {@code BASIS .. BASIS + HOOGTE - 1} = storey 0; storey e hides from {@code BASIS + HOOGTE * (e + 1) + 1}. */
@@ -60,7 +52,6 @@ public final class GsDaken {
     public static final int BINNEN = 2;
     /** The section band re-meshed: from {@code snede - ONDER} (light and neighbour faces under the cut) to {@code snede + BOVEN}. */
     private static final int ONDER = 12, BOVEN = 64;
-    private static final BlockState LUCHT = Blocks.AIR.defaultBlockState();
 
     /** The current setting: 0 = nothing hidden; else the cut and the two switches (see {@link #maak}). Read by the mesh threads. */
     private static volatile int sig;
@@ -70,10 +61,6 @@ public final class GsDaken {
     /** Per section (SectionPos.asLong): the setting it was last meshed with. */
     private static final ConcurrentHashMap<Long, Integer> STEMPEL = new ConcurrentHashMap<>();
 
-    // kinds of block, cached per state (the mesh threads ask for millions of blocks; only those above the cut get here)
-    private static final byte GEWOON = 0, TERREIN = 1, BLAD = 2, STAM = 3, PLANT = 4, LEEG = 5;
-    private static final ConcurrentHashMap<BlockState, Byte> SOORT = new ConcurrentHashMap<>();
-
     private GsDaken() {
     }
 
@@ -82,7 +69,7 @@ public final class GsDaken {
     // =====================================================================================================================
 
     static int maak(int snede, boolean daken, boolean kruinen) {
-        return ((snede + 4096) << 2) | (daken ? 1 : 0) | (kruinen ? 2 : 0);
+        return GsDakRegel.maak(snede, daken, kruinen);
     }
 
     /** The current setting (0 = nothing hidden). */
@@ -92,7 +79,7 @@ public final class GsDaken {
 
     /** The first hidden y of a setting. */
     public static int snede(int s) {
-        return (s >> 2) - 4096;
+        return GsDakRegel.snede(s);
     }
 
     /** The first hidden y now, or {@link Integer#MAX_VALUE} (nothing hidden). */
@@ -115,57 +102,12 @@ public final class GsDaken {
     // what is hidden
     // =====================================================================================================================
 
-    private static byte soort(BlockState st) {
-        Byte b = SOORT.get(st);
-        if (b == null) {
-            b = bepaal(st);
-            SOORT.put(st, b);
-        }
-        return b;
-    }
-
-    private static byte bepaal(BlockState st) {
-        if (st.isAir()) {
-            return LEEG;
-        }
-        if (st.getBlock() instanceof LiquidBlock) {
-            return TERREIN;
-        }
-        if (st.is(BlockTags.LEAVES)) {
-            return BLAD;
-        }
-        if (st.is(BlockTags.OVERWORLD_NATURAL_LOGS) && st.hasProperty(BlockStateProperties.AXIS)
-                && st.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y) {
-            return STAM;
-        }
-        if (st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.BASE_STONE_NETHER)
-                || st.is(BlockTags.SUBSTRATE_OVERWORLD) || st.is(BlockTags.ICE) || st.is(BlockTags.MOSS_BLOCKS) || st.is(Tags.Blocks.ORES)
-                || st.is(Tags.Blocks.GRAVELS) || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.POWDER_SNOW) || st.is(Blocks.CLAY)
-                || st.is(Blocks.SANDSTONE) || st.is(Blocks.RED_SANDSTONE) || st.is(Blocks.FARMLAND) || st.is(Blocks.DIRT_PATH)
-                || st.is(Blocks.GRASS_BLOCK) || st.is(Blocks.MYCELIUM) || st.is(Blocks.PODZOL)) {
-            return TERREIN;
-        }
-        if (st.getBlock() instanceof VegetationBlock || st.getBlock() instanceof SugarCaneBlock || st.getBlock() instanceof CactusBlock
-                || st.is(Blocks.SNOW) || st.is(BlockTags.REPLACEABLE_BY_TREES)) {
-            return PLANT;
-        }
-        return GEWOON;
-    }
-
     /**
      * Is this block hidden with setting {@code s}? {@code g} must answer the neighbours the same way (hidden = air): a plant is
-     * hidden when the block under it is.
+     * hidden when the block under it is. (The rule itself: {@link GsDakRegel#verborgen}, shared with the pickers.)
      */
     public static boolean verborgen(BlockGetter g, BlockPos pos, BlockState st, int s) {
-        if (s == 0 || pos.getY() < snede(s)) {
-            return false;
-        }
-        return switch (soort(st)) {
-            case GEWOON -> (s & 1) != 0;
-            case BLAD -> (s & 2) != 0;
-            case PLANT -> (s & 1) != 0 && g.getBlockState(pos.below()).isAir();
-            default -> false;
-        };
+        return GsDakRegel.verborgen(g, pos, st, s);
     }
 
     /**
@@ -217,56 +159,43 @@ public final class GsDaken {
         if (onder.getY() < snede(s)) {
             return false;   // (on a floor that is still drawn)
         }
-        Blik b = new Blik(e.level(), s);
-        return b.getBlockState(onder).isAir();
+        return new GsDakRegel.Zicht(e.level(), s, Integer.MAX_VALUE).getBlockState(onder).isAir();   // (as the entity mixin: the setting now)
+    }
+
+    /**
+     * The setting a chunk section is DRAWN with: the one it was last meshed with ({@link #stempel}), else the current one. Sections
+     * far away keep an older cut until you come near ({@link #STRAAL}); the mouse follows the picture, not the setting.
+     */
+    public static int sigVan(long sectie) {
+        Integer st = STEMPEL.get(sectie);
+        return st == null ? sig : st;
+    }
+
+    /**
+     * The world as the player sees it (golf 5 invoer: for every picker, the tooltip, the hover): a block that is not drawn is air,
+     * so the mouse goes straight through hidden roofs, upper floors and (with boomkruinen) leaves to the first drawn block or
+     * creature behind it. Everything from {@code plafond} up is air as well (a cave ceiling, see GsPicker; MAX_VALUE = none).
+     */
+    public static GsDakRegel.Zicht zicht(Level level, int plafond) {
+        return new GsDakRegel.Zicht(level, GsDaken::sigVan, plafond);
     }
 
     /** The world as the player sees it: hidden blocks are air (for rays and lookups). */
     public static BlockGetter blik(Level level) {
-        return sig == 0 ? level : new Blik(level, sig);
+        return zicht(level, Integer.MAX_VALUE);
     }
 
-    /** {@code level.clip(ctx)}, but straight through hidden blocks. */
+    /** {@code level.clip(ctx)}, but straight through every block that is not drawn. */
     public static BlockHitResult clip(Level level, ClipContext ctx) {
-        return sig == 0 ? level.clip(ctx) : new Blik(level, sig).clip(ctx);
+        return clip(level, ctx, Integer.MAX_VALUE);
     }
 
-    /** A level seen without its hidden blocks. */
-    static final class Blik implements BlockGetter {
-        private final Level level;
-        private final int s;
-
-        Blik(Level level, int s) {
-            this.level = level;
-            this.s = s;
+    /** {@code level.clip(ctx)}, but straight through every block that is not drawn and everything from {@code plafond} up. */
+    public static BlockHitResult clip(Level level, ClipContext ctx, int plafond) {
+        if (STEMPEL.isEmpty() && sig == 0 && plafond == Integer.MAX_VALUE) {
+            return level.clip(ctx);
         }
-
-        @Override
-        public BlockState getBlockState(BlockPos pos) {
-            BlockState st = level.getBlockState(pos);
-            return verborgen(this, pos, st, s) ? LUCHT : st;
-        }
-
-        @Override
-        public FluidState getFluidState(BlockPos pos) {
-            return getBlockState(pos).getFluidState();
-        }
-
-        @Override
-        @Nullable
-        public BlockEntity getBlockEntity(BlockPos pos) {
-            return getBlockState(pos).isAir() ? null : level.getBlockEntity(pos);
-        }
-
-        @Override
-        public int getHeight() {
-            return level.getHeight();
-        }
-
-        @Override
-        public int getMinY() {
-            return level.getMinY();
-        }
+        return zicht(level, plafond).clip(ctx);
     }
 
     // =====================================================================================================================
@@ -285,7 +214,7 @@ public final class GsDaken {
         LocalPlayer p = mc.player;
         if (lv != stempelLevel) {
             STEMPEL.clear();
-            SOORT.clear();   // (tags may differ per server)
+            GsDakRegel.wis();   // (tags may differ per server)
             stempelLevel = lv;
         }
         int nieuw = 0;
@@ -317,7 +246,7 @@ public final class GsDaken {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 for (int y = voet + 2; y <= voet + 10; y++) {
-                    if (soort(lv.getBlockState(m.set(x + dx, y, z + dz))) == GEWOON) {
+                    if (GsDakRegel.soort(lv.getBlockState(m.set(x + dx, y, z + dz))) == GsDakRegel.GEWOON) {
                         gedekt++;
                         break;
                     }

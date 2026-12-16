@@ -94,6 +94,9 @@ public final class GsCamera {
             yaw += lr * DRAAI_TOETS * pijl * dt;
             pitch = Mth.clamp(pitch + ud * KANTEL_TOETS * pijl * dt, PITCH_MIN, PITCH_MAX);
         }
+        if (slepen && !middelknopVast(mc)) {
+            slepen = false;   // (golf 5 invoer: the release was missed, e.g. alt-tab or a screen opened mid-drag: never keep turning)
+        }
         if (slepen) {
             double mx = mc.mouseHandler.xpos(), my = mc.mouseHandler.ypos();
             float muis = nl.juiced.guhs.feature.guhscape.client.instellingen.GsCameraOpties.muis();   // (golf 3: settings)
@@ -107,6 +110,17 @@ public final class GsCamera {
         yawNu += Mth.wrapDegrees(yaw - yawNu) * k;
         pitchNu += (pitch - pitchNu) * k;
         afstandNu += (afstand - afstandNu) * (1f - (float) Math.exp(-dt * 10.0));
+    }
+
+    /**
+     * Is the middle mouse button really held down in the game right now (asked of GLFW every frame, not from the press / release
+     * events, which can be missed)? Also false when the window lost focus or a screen that is not part of play is open.
+     */
+    static boolean middelknopVast(Minecraft mc) {
+        long h = mc.getWindow().handle();
+        return GLFW.glfwGetWindowAttrib(h, GLFW.GLFW_FOCUSED) != 0
+                && GLFW.glfwGetMouseButton(h, GLFW.GLFW_MOUSE_BUTTON_MIDDLE) == GLFW.GLFW_PRESS
+                && (mc.screen == null || mc.screen instanceof nl.juiced.guhs.feature.guhscape.client.ui.GsUiDoorlaat);
     }
 
     /** Middle mouse button down / up: drag to rotate. */

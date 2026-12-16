@@ -97,8 +97,7 @@ public final class RitmeClient {
             return null;
         }
         Vec3[] s = GsCamera.straal(gx, gy);
-        net.minecraft.world.phys.BlockHitResult b = mc.level.clip(new net.minecraft.world.level.ClipContext(s[0], s[0].add(s[1].scale(90)),
-                net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+        net.minecraft.world.phys.BlockHitResult b = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(mc.level, s[0], s[0].add(s[1].scale(90)));   // (golf 5 invoer: through hidden roofs)
         if (b.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
             return null;
         }
@@ -118,7 +117,7 @@ public final class RitmeClient {
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(90));
         AABB zoek = new AABB(van, naar).inflate(3);
-        for (RitmeMika m : level.getEntitiesOfClass(RitmeMika.class, zoek, x -> !x.isRemoved() && !x.isDeadOrDying())) {
+        for (RitmeMika m : level.getEntitiesOfClass(RitmeMika.class, zoek, x -> !x.isRemoved() && !x.isDeadOrDying() && nl.juiced.guhs.feature.guhscape.client.GsPicker.zichtbaar(x))) {
             Vec3 p = m.position();
             AABB lijf = new AABB(p.x - 2.5, p.y, p.z - 2.5, p.x + 2.5, p.y + 5.3, p.z + 2.5);
             Optional<Vec3> raak = lijf.clip(van, naar);

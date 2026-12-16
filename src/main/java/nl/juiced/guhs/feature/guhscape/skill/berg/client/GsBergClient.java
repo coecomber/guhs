@@ -49,7 +49,7 @@ public final class GsBergClient {
         }
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(90));
-        BlockHitResult hit = level.clip(new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+        BlockHitResult hit = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(level, van, naar);
         if (hit.getType() != HitResult.Type.BLOCK) {
             return;
         }

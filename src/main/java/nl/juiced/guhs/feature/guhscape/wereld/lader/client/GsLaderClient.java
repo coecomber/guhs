@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -52,57 +51,15 @@ public final class GsLaderClient {
     }
 
     /**
-     * The block under this GUI point. Through hidden roofs (as GsPicker); and under a ceiling (a cave, the Molshopengangen) the
-     * camera sits inside the rock above, so everything from 3 above your feet up is skipped: else the ray hits the ceiling first.
+     * The block under this GUI point: through every block that is not drawn and, under a ceiling, through the rock above (the one
+     * shared ray of all pickers, GsPicker.clip; golf 5 invoer).
      */
     @Nullable
     private static BlockPos blokOnder(double gx, double gy) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] s = GsCamera.straal(gx, gy);
         Vec3 van = s[0], naar = van.add(s[1].scale(90));
-        ClipContext ctx = new ClipContext(van, naar, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player);
-        int voet = mc.player.getBlockY();
-        BlockHitResult blok = onderPlafond(mc.level, mc.player.blockPosition()) ? new ZonderPlafond(mc.level, voet + 3).clip(ctx)
-                : nl.juiced.guhs.feature.guhscape.wereldbeeld.client.GsDaken.clip(mc.level, ctx);
+        BlockHitResult blok = nl.juiced.guhs.feature.guhscape.client.GsPicker.clip(mc.level, van, naar);
         return blok.getType() == HitResult.Type.MISS ? null : blok.getBlockPos();
-    }
-
-    /** Is there something solid over your head (2..12 above the feet)? */
-    private static boolean onderPlafond(net.minecraft.world.level.Level level, BlockPos voet) {
-        for (int dy = 2; dy <= 12; dy++) {
-            if (level.getBlockState(voet.above(dy)).isSolidRender()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** The level without everything from {@code plafond} up. */
-    private record ZonderPlafond(net.minecraft.world.level.Level level, int plafond) implements net.minecraft.world.level.BlockGetter {
-        @Override
-        public net.minecraft.world.level.block.state.BlockState getBlockState(BlockPos pos) {
-            return pos.getY() >= plafond ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : level.getBlockState(pos);
-        }
-
-        @Override
-        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
-            return getBlockState(pos).getFluidState();
-        }
-
-        @Override
-        @Nullable
-        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos) {
-            return pos.getY() >= plafond ? null : level.getBlockEntity(pos);
-        }
-
-        @Override
-        public int getHeight() {
-            return level.getHeight();
-        }
-
-        @Override
-        public int getMinY() {
-            return level.getMinY();
-        }
     }
 }
