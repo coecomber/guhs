@@ -151,7 +151,7 @@ public class GsTpGameTests {
         var gewoon = p.createCommandSourceStack().withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS);
         h.assertTrue(guhs != null && guhs.canUse(gewoon) && guhs.getChild("uit").canUse(gewoon), "everyone may log out");
         for (var kind : guhs.getChildren()) {
-            h.assertTrue(java.util.Set.of("uit", "muziek", "poppetje").contains(kind.getName()) || !kind.canUse(gewoon), "only for operators: " + kind.getName());
+            h.assertTrue(java.util.Set.of("uit", "poppetje", "pad").contains(kind.getName()) || !kind.canUse(gewoon), "only for operators: " + kind.getName());
         }
         h.succeed();
     }
