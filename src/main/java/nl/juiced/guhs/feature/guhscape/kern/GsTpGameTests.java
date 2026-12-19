@@ -139,4 +139,20 @@ public class GsTpGameTests {
         }
         h.succeed();
     }
+
+    /** The way in for survival players (1.14.0): the Guhpixel shop sells the retro guh-pc, and {@code /guhs guhscape in} is for operators only. */
+    @GuhTest(template = "empty", batch = BATCH)
+    public static void pcInDeWinkel(GameTestHelper h) {
+        ServerPlayer p = GuhMockPlayer.of(h);
+        var a = nl.juiced.guhs.feature.guhpixel.Winkel.van(nl.juiced.guhs.feature.guhscape.GuhscapeFeature.WINKEL_ID);
+        h.assertTrue(a != null && nl.juiced.guhs.feature.guhpixel.Winkel.prijs(p, a) == nl.juiced.guhs.feature.guhscape.GuhscapeFeature.PRIJS_PC, "the pc is for sale");
+        h.assertTrue(a.lever().test(p, a) && p.getInventory().countItem(nl.juiced.guhs.feature.guhscape.GuhscapeFeature.RETRO_GUHPC_ITEM.get()) == 1, "buying gives one pc");
+        var guhs = h.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("guhs").getChild("guhscape");
+        var gewoon = p.createCommandSourceStack().withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS);
+        h.assertTrue(guhs != null && guhs.canUse(gewoon) && guhs.getChild("uit").canUse(gewoon), "everyone may log out");
+        for (var kind : guhs.getChildren()) {
+            h.assertTrue(java.util.Set.of("uit", "muziek", "poppetje").contains(kind.getName()) || !kind.canUse(gewoon), "only for operators: " + kind.getName());
+        }
+        h.succeed();
+    }
 }

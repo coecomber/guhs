@@ -3,6 +3,21 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.14.0 — Minecraft 26.1.2
+
+- **Guhscape:** a whole old-school point-and-click game inside Guhs. Buy the Retro guh-pc in the Guhpixel shop (250 Guhpixel coins), put it down, log in, make your own guh and play in the medieval world Oud-Guhland. Guhscape has its own inventory, skills and progress; your survival things are stored safely while you are logged in and come back when you log out.
+- **Controls:** click to walk, right-click for a menu, middle mouse button to look around, scroll to zoom, everything in ticks of 0.6 s. F1-F4 open inventory, prayers, magic and equipment (can be changed; Shift+F = the normal Minecraft key). Many settings, among them hidden roofs, XP drops and helpers.
+- **The Guhschool:** a tutorial island with 19 stations that teaches every skill, with a quest tracker (panel, minimap arrow and marker).
+- **21 skills to level 99** (Bouwen and Monsterjacht are visible but come later), three quests in Knabbelstede, farming, thieving, agility, hunting, runes and more.
+- **Combat:** attack styles and weapon speeds, bows and magic, prayers you can switch per tick, special attacks, food and potions.
+- **12 bosses** in their own lairs, from the Rattenkoning in the sewers (a good first one, for practising prayers) to Hatsjoerak, the dragon with a cold. Dozens of other creatures. Guhs are never enemies.
+- **The world Oud-Guhland:** Knabbelstede, Tikkerdam, Knorrewoud and the Knaagberg, the Zilte Kust, the Dorre Rand, the Grommarken and islands, with ferries, dungeons and music per area.
+- **Not in yet:** a bank, shops, Bouwen and Monsterjacht; a few bosses need tools that can't be found in the world yet.
+
+## 1.13.1 — Minecraft 26.1.2
+
+- **GuhGuh GO link** (only app → Minecraft): `/guhs go koppel` gives a six-character code (valid 10 minutes) to enter in the phone game GuhGuh GO under Trainer → Minecraft koppelen; `/guhs go status` and `/guhs go ontkoppel`. Achievements in the app give six new titles (GuhGuh GO-pionier, Guhjager, Omvadser, Eierbroeder, Maatje voor altijd, and Kastelenridder for later) and a few plushies and bunting (no gameplay power). The server fetches them every minute and right after you log in; a full bag drops the gift at your feet. Off unless the server has the shared key file (server config `guhs-guhguhgo.toml`, default `/etc/guhs/go-mc.sleutel`); all calls run off the server thread with short timeouts, and a down API never lags or crashes the server.
+
 ## 1.13.0 — Minecraft 26.1.2
 
 - **Zone 10, De Holle Berg** (lv 84-92): a hollow mountain range with seven giant halls (the resistance town Onderdak, De Glimgrot with its underground lake and smuggling quay, the miners' valley Dieptal, a hidden hall, De Kristalkathedraal, the fortress De Grote Pers and De Grenspoort); 43 quests, 21 Gelukssteentjes for De Gelukswand, the smugglers' boat under the mountain to the outer ring of Het Keizerrijk, 15 creatures, field bosses De Grote Boorworm and De Kristalreus, the Bergeshart fight, the dungeon De Diepe Mijn (lift cage down, three bosses), the raid for 1-10 players, 5 pets, 3 mounts with two looks each (Mijnlorre that drives itself on rails, Rotsbok, Glimrups that climbs walls), four games (Lorrierace for up to 6, Echospel, Kristalstemmen, Koekjespers), town music and the miners' choir, gathering spots and deco recipes, return portals at De Duistere Steiger and Dieptal.

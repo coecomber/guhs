@@ -7264,6 +7264,15 @@
         "item.guhs.music_disc_dansje",
         "jukebox_song.guhs.dansje"
       ]
+    },
+    {
+      "id": "c521_guhguhgo",
+      "title": "1.13.1 The GuhGuh GO link: /guhs go (koppel, status, ontkoppel), the reward chat lines and the six GuhGuh GO titles (made by tools/features/guhguhgo.py, English included)",
+      "prefixes": [
+        "gui.guhs.guhguhgo.",
+        "gui.guhs.titels.naam.go_",
+        "gui.guhs.titels.hint.go_"
+      ]
     }
   ]
 }

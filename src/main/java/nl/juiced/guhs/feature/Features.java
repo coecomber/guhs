@@ -229,6 +229,7 @@ public final class Features {
         nl.juiced.guhs.feature.guhscape.baas.BaasFeature.register(modBus);   // 1.14 Guhscape golf 4: bazenA (guhscape/rapporten/RAPPORT_g4_bazenA.md)
         nl.juiced.guhs.feature.guhscape.baas2.Baas2Feature.register(modBus);   // 1.14 Guhscape golf 4, bazenB: Molshoop, Zeevads, Opa Dutkrab, Hatsjoerak (RAPPORT_g4_bazenB.md)
         nl.juiced.guhs.feature.guhscape.baas3.Baas3Feature.register(modBus);   // 1.14 Guhscape golf 4: bazenC (guhscape/rapporten/RAPPORT_g4_bazenC.md)
+        nl.juiced.guhs.feature.guhguhgo.GuhguhgoFeature.register(modBus);   // 1.13.1: the link with the app GuhGuh GO (titles + plushies)
     }
 
     public static void payloads(PayloadRegistrar registrar) {

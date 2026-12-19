@@ -401,6 +401,7 @@ FEATURES = ['beauty', 'race', 'meppen', 'disco', 'golf', 'smul', 'vissen', 'eila
             'vadsrijk_zone11_land4', 'vadsrijk_zone11_verhaal', 'vadsrijk_zone11_wezens', 'vadsrijk_zone11_raid', 'vadsrijk_zone11_finale',
             'vadsrijk_zone11_rijden', 'vadsrijk_zone11_spelen', 'vadsrijk_zone11_leven', 'vadsrijk_zone11_afwerking', 'vadsrijk_zone11_wiki',
             'vadsrijk_zone11_contract',
+            'guhguhgo',   # 1.13.1: the link with the app GuhGuh GO (texts only; feature/guhguhgo; append only)
             ]
 
 

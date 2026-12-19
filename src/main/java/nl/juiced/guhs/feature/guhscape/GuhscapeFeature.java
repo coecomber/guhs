@@ -54,6 +54,10 @@ public final class GuhscapeFeature {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<GsSpelerData>> SPELER = ATTACHMENTS.register("gs_speler",
             () -> AttachmentType.serializable(GsSpelerData::new).copyOnDeath().build());
 
+    /** The retro guh-pc in the Guhpixel shop (the price of a first speelkast). */
+    public static final String WINKEL_ID = "retro_guhpc";
+    public static final int PRIJS_PC = 250;
+
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
@@ -64,6 +68,13 @@ public final class GuhscapeFeature {
         GsKern.register();
         GsKoppeling.server();   // (integration: the hooks between kern and ui)
         nl.juiced.guhs.feature.guhscape.wereld.lader.GsWereldLader.register();   // (golf 4 lader: the world package, plekken register)
+        // the way in for survival players: the retro guh-pc from the Guhpixel shop (user, design round 8)
+        nl.juiced.guhs.feature.guhpixel.Winkel.aanbod(WINKEL_ID).groep("guhkade").icoon(() -> new ItemStack(RETRO_GUHPC_ITEM.get()))
+                .naam(net.minecraft.network.chat.Component.translatable("block.guhs.retro_guhpc"))
+                .uitleg(net.minecraft.network.chat.Component.translatable("gui.guhs.guhscape.winkel.uitleg"))
+                .prijs(PRIJS_PC)
+                .lever((speler, aanbod) -> nl.juiced.guhs.feature.guhpixel.Winkel.geef(speler, new ItemStack(RETRO_GUHPC_ITEM.get())))
+                .registreer();
     }
 
     public static void payloads(PayloadRegistrar registrar) {

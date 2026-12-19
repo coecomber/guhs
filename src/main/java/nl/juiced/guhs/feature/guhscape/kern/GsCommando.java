@@ -20,7 +20,7 @@ import nl.juiced.guhs.feature.guhscape.wereld.GsBoom;
 import nl.juiced.guhs.feature.guhscape.wereld.GsWereldData;
 
 /**
- * {@code /guhs guhscape in | uit} (everyone) and, for operators: {@code reset [speler]} (the test area anew; with "speler" also your
+ * {@code /guhs guhscape uit} (everyone; {@code in} is for operators, players use the retro guh-pc) and, for operators: {@code reset [speler]} (the test area anew; with "speler" also your
  * skills, inventory and HP), {@code info}, and test helpers that plan the same actions a click would: {@code loop <x> <z>},
  * {@code hak} (nearest standing tree), {@code aanval} (nearest chicken), {@code pak} (nearest item), {@code rennen aan|uit}.
  */
@@ -30,7 +30,7 @@ public final class GsCommando {
 
     public static void register(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> gs = Commands.literal("guhscape");
-        gs.then(Commands.literal("in").executes(c -> GsKern.inloggen(c.getSource().getPlayerOrException()) ? 1 : 0));
+        gs.then(Commands.literal("in").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> GsKern.inloggen(c.getSource().getPlayerOrException()) ? 1 : 0));
         gs.then(Commands.literal("uit").executes(c -> GsKern.uitloggen(c.getSource().getPlayerOrException()) ? 1 : 0));
         gs.then(Commands.literal("reset").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
