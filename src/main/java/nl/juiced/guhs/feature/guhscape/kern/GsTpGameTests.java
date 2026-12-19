@@ -147,12 +147,26 @@ public class GsTpGameTests {
         var a = nl.juiced.guhs.feature.guhpixel.Winkel.van(nl.juiced.guhs.feature.guhscape.GuhscapeFeature.WINKEL_ID);
         h.assertTrue(a != null && nl.juiced.guhs.feature.guhpixel.Winkel.prijs(p, a) == nl.juiced.guhs.feature.guhscape.GuhscapeFeature.PRIJS_PC, "the pc is for sale");
         h.assertTrue(a.lever().test(p, a) && p.getInventory().countItem(nl.juiced.guhs.feature.guhscape.GuhscapeFeature.RETRO_GUHPC_ITEM.get()) == 1, "buying gives one pc");
-        var guhs = h.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("guhs").getChild("guhscape");
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var guhscape = h.getLevel().getServer().getCommands().getDispatcher().getRoot().getChild("guhs").getChild("guhscape");
         var gewoon = p.createCommandSourceStack().withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS);
-        h.assertTrue(guhs != null && guhs.canUse(gewoon) && guhs.getChild("uit").canUse(gewoon), "everyone may log out");
-        for (var kind : guhs.getChildren()) {
-            h.assertTrue(java.util.Set.of("uit", "poppetje", "pad").contains(kind.getName()) || !kind.canUse(gewoon), "only for operators: " + kind.getName());
-        }
+        java.util.List<String> open = new java.util.ArrayList<>();
+        uitvoerbaar(guhscape, gewoon, "", open);
+        java.util.Collections.sort(open);
+        h.assertTrue(open.equals(java.util.List.of(" pad zien", " poppetje", " uit")), "a survival player can run: " + open);
         h.succeed();
+    }
+
+    /** Every command below this node that this source can really run (the whole path allowed). */
+    private static void uitvoerbaar(com.mojang.brigadier.tree.CommandNode<net.minecraft.commands.CommandSourceStack> knoop,
+                                    net.minecraft.commands.CommandSourceStack bron, String pad, java.util.List<String> uit) {
+        for (var kind : knoop.getChildren()) {
+            if (kind.canUse(bron)) {
+                if (kind.getCommand() != null) {
+                    uit.add(pad + " " + kind.getName());
+                }
+                uitvoerbaar(kind, bron, pad + " " + kind.getName(), uit);
+            }
+        }
     }
 }

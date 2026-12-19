@@ -102,7 +102,7 @@ public final class GsMuziekServer {
     // ---- dev commands ---------------------------------------------------------------------------------------------------------
 
     private static void commando(RegisterCommandsEvent event) {
-        LiteralArgumentBuilder<CommandSourceStack> m = Commands.literal("muziek");
+        LiteralArgumentBuilder<CommandSourceStack> m = Commands.literal("muziek").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         m.then(Commands.literal("alles").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             for (GsMuziekNummer n : GsMuziekNummer.values()) {
@@ -120,8 +120,7 @@ public final class GsMuziekServer {
         m.then(Commands.literal("vrij").then(Commands.argument("nummer", StringArgumentType.word())
                 .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(GsMuziekNummer.values()).map(GsMuziekNummer::id), b))
                 .executes(GsMuziekServer::vrij)));
-        event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(m)));
+        event.getDispatcher().register(Commands.literal("guhs").then(Commands.literal("guhscape").then(m)));
     }
 
     private static int vrij(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

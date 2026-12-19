@@ -43,13 +43,13 @@ final class GsUiCommando {
     }
 
     static void register(RegisterCommandsEvent event) {
-        LiteralArgumentBuilder<CommandSourceStack> g = Commands.literal("guhscape").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        g.then(Commands.literal("uitest").executes(c -> test(c, true))
+        LiteralArgumentBuilder<CommandSourceStack> g = Commands.literal("guhscape");   // (no permission here: Brigadier drops it when it merges the node; every child has its own)
+        g.then(Commands.literal("uitest").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> test(c, true))
                 .then(Commands.literal("aan").executes(c -> test(c, true)))
                 .then(Commands.literal("uit").executes(c -> test(c, false))));
-        g.then(Commands.literal("xp").then(Commands.argument("skill", StringArgumentType.word()).suggests(SKILLS)
+        g.then(Commands.literal("xp").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.argument("skill", StringArgumentType.word()).suggests(SKILLS)
                 .then(Commands.argument("xp", DoubleArgumentType.doubleArg(0.1, 1_000_000)).executes(GsUiCommando::xp))));
-        g.then(Commands.literal("inv")
+        g.then(Commands.literal("inv").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("vol").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     while (GsInventaris.heeftRuimte(p)) {
@@ -66,7 +66,7 @@ final class GsUiCommando {
                     demo(c.getSource().getPlayerOrException());
                     return 1;
                 })));
-        g.then(Commands.literal("skills").then(Commands.literal("reset").executes(c -> {
+        g.then(Commands.literal("skills").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.literal("reset").executes(c -> {
             GsSkills.reset(c.getSource().getPlayerOrException());
             return 1;
         })));
