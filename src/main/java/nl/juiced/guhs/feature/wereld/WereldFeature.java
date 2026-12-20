@@ -47,6 +47,7 @@ public final class WereldFeature {
         NeoForge.EVENT_BUS.addListener(Bescherming::opMobGriefing);
         NeoForge.EVENT_BUS.addListener(Bescherming::opZuiger);
         Protected.add(Bescherming::beschermd);   // (fire and fluids from outside)
+        EigenTassen.register();                                             // 1.14.1: straight from one own inventory into another
         NeoForge.EVENT_BUS.addListener(WereldFeature::commando);
     }
 

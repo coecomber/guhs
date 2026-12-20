@@ -31,7 +31,7 @@ import nl.juiced.guhs.feature.vadsrijk.klassen.ridder.Knuffelridder;
  * skills), the per-player upkeep in the dimension (HUD, energy, vanilla health/hunger frozen, areas), and the rules
  * (vanilla damage rerouted, no dying, no building, no ender chest, no vanilla sweep).
  */
-final class KernEvents {
+public final class KernEvents {
     private KernEvents() {
     }
 
@@ -166,7 +166,7 @@ final class KernEvents {
     }
 
     /** The live inventory must match the dimension the player is in. */
-    static void verzoen(ServerPlayer p) {
+    public static void verzoen(ServerPlayer p) {
         SpelerData d = Spelers.data(p);
         boolean in = Vadsrijk.in(p);
         if (in && !d.binnen) {

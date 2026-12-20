@@ -3,6 +3,10 @@
 All notable changes to Guhs. Versions follow `MAJOR.MINOR.PATCH`.
 (The history from before the first public release is in [CHANGELOG-DEV.md](CHANGELOG-DEV.md).)
 
+## 1.14.1 — Minecraft 26.1.2
+
+- **Fixed:** travelling straight from Guhscape or the Snuffeleiland to Het Vadsrijk could put your own survival items in the Vadsrijk inventory. Every place with an inventory of its own now gives everything back before the next one puts anything away.
+
 ## 1.14.0 — Minecraft 26.1.2
 
 - **Guhscape:** a whole old-school point-and-click game inside Guhs. Buy the Retro guh-pc in the Guhpixel shop (250 Guhpixel coins), put it down, log in, make your own guh and play in the medieval world Oud-Guhland. Guhscape has its own inventory, skills and progress; your survival things are stored safely while you are logged in and come back when you log out.
