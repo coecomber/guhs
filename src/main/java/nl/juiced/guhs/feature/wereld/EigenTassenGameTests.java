@@ -10,36 +10,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import nl.juiced.guhs.feature.guhpixel.Kluis;
 import nl.juiced.guhs.feature.guhscape.kern.GsInventarisWissel;
-import nl.juiced.guhs.feature.guhscape.kern.GsKern;
-import nl.juiced.guhs.feature.guhscape.kern.GsSpelerData;
 import nl.juiced.guhs.feature.guhwinter.lootjes.Bouwkist;
-import nl.juiced.guhs.feature.snuffel.Eiland;
 import nl.juiced.guhs.feature.snuffel.SnuffelKluis;
 import nl.juiced.guhs.feature.vadsrijk.kern.Inventaris;
-import nl.juiced.guhs.feature.vadsrijk.kern.Spelers;
-import nl.juiced.guhs.feature.vadsrijk.kern.Vadsrijk;
-import nl.juiced.guhs.feature.vadsrijk.kern.VadsrijkCommando;
 import nl.juiced.guhs.feature.vadsrijk.scheiding.Lichaam;
 import nl.juiced.guhs.gametest.GuhMockPlayer;
 import nl.juiced.guhs.gametest.GuhTest;
 
-/** 1.14.1: straight from one inventory of its own into another ({@link EigenTassen}): home things never end up on the wrong side. */
+/**
+ * 1.14.1: straight from one inventory of its own into another ({@link EigenTassen}): home things never end up on the wrong side.
+ * The real journeys (the test server has none of these worlds): tools/autocheck/eigen_tassen.txt.
+ */
 public class EigenTassenGameTests {
     private static final String BATCH = "eigen_tassen";
 
@@ -146,37 +139,5 @@ public class EigenTassenGameTests {
         }
         h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(BlockPos.ZERO)).inflate(12)).isEmpty(), "nothing on the ground");
         h.succeed();
-    }
-
-    /** The bug itself, with the real journeys and the real events: Guhscape or the Snuffeleiland straight into Het Vadsrijk, and home. */
-    @GuhTest(template = "empty", batch = BATCH, timeoutTicks = 1200)
-    public static void echteReis(GameTestHelper h) {
-        var server = h.getLevel().getServer();
-        ServerLevel vr = Vadsrijk.level(server), gs = GsKern.level(server), se = server.getLevel(Eiland.DIM);
-        h.assertTrue(vr != null && gs != null && se != null, "the three worlds exist on the test server: " + vr + ", " + gs + ", " + se);
-        for (ServerLevel van : List.of(gs, se)) {
-            String pad = van.dimension().identifier() + " > vadsrijk";
-            ServerPlayer p = speler(h);
-            vul(p);
-            List<ItemStack> foto = foto(p);
-            naar(p, van, new Vec3(0.5, 120, 0.5));
-            h.assertTrue(p.level() == van && vanThuis(p) == 0, pad + ": arrived, the home things are away");
-            h.assertTrue(van == gs ? GsSpelerData.van(p).binnen : SnuffelKluis.heeft(p), pad + ": that place holds them");
-            VadsrijkCommando.naarBinnen(p, false);
-            h.assertTrue(Vadsrijk.in(p) && Spelers.data(p).binnen, pad + ": inside Het Vadsrijk");
-            h.assertTrue(vanThuis(p) == 0, pad + ": no home things in the Vadsrijk bag");
-            h.assertTrue(!EigenTassen.andere(p, EigenTassen.VADSRIJK), pad + ": the place they came from holds nothing any more");
-            naar(p, h.getLevel(), Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, 2, 1))));
-            h.assertTrue(!EigenTassen.andere(p, null), pad + ": home, nothing packed");
-            h.assertTrue(verschil(foto, foto(p)).isEmpty(), pad + ": " + verschil(foto, foto(p)));
-            h.assertTrue(p.experienceLevel == 12, pad + ": the same levels, not " + p.experienceLevel);
-            weg(p);
-        }
-        h.succeed();
-    }
-
-    private static void naar(ServerPlayer p, ServerLevel level, Vec3 plek) {
-        level.getChunk(BlockPos.containing(plek));
-        p.teleport(new TeleportTransition(level, plek, Vec3.ZERO, 0f, 0f, Set.<Relative>of(), TeleportTransition.DO_NOTHING));
     }
 }

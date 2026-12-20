@@ -1,0 +1,231 @@
+# 1.14.1: straight from one place with an inventory of its own into another, walked for real (AutoCheck, dev only). Read with tools/eigen_tassen_vergelijk.py <client log>.
+#   gradlew runAutocheckClient -PautocheckScript=tools/autocheck/eigen_tassen.txt
+section fill
+guhstaal nl
+/gamemode survival
+/gamerule keep_inventory false
+/gamerule doMobSpawning false
+/difficulty peaceful
+/time set noon
+/clear @s
+/execute in minecraft:overworld run forceload add 0 0
+/execute in minecraft:overworld run fill -2 199 -2 2 199 2 minecraft:glass
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+/item replace entity @s container.0 with minecraft:diamond 64
+/item replace entity @s container.1 with minecraft:iron_ingot 63
+/item replace entity @s container.2 with minecraft:gold_ingot 62
+/item replace entity @s container.3 with minecraft:emerald 61
+/item replace entity @s container.4 with minecraft:coal 60
+/item replace entity @s container.5 with minecraft:redstone 59
+/item replace entity @s container.6 with minecraft:lapis_lazuli 58
+/item replace entity @s container.7 with minecraft:quartz 57
+/item replace entity @s container.8 with minecraft:apple 56
+/item replace entity @s container.9 with minecraft:bread 55
+/item replace entity @s container.10 with minecraft:carrot 54
+/item replace entity @s container.11 with minecraft:potato 53
+/item replace entity @s container.12 with minecraft:oak_log 52
+/item replace entity @s container.13 with minecraft:stone 51
+/item replace entity @s container.14 with minecraft:dirt 50
+/item replace entity @s container.15 with minecraft:sand 49
+/item replace entity @s container.16 with minecraft:gravel 48
+/item replace entity @s container.17 with minecraft:clay_ball 47
+/item replace entity @s container.18 with minecraft:string 46
+/item replace entity @s container.19 with minecraft:feather 45
+/item replace entity @s container.20 with minecraft:leather 44
+/item replace entity @s container.21 with minecraft:paper 43
+/item replace entity @s container.22 with minecraft:book 42
+/item replace entity @s container.23 with minecraft:bone 41
+/item replace entity @s container.24 with minecraft:arrow 40
+/item replace entity @s container.25 with minecraft:ender_pearl 16
+/item replace entity @s container.26 with minecraft:snowball 15
+/item replace entity @s container.27 with minecraft:egg 14
+/item replace entity @s container.28 with minecraft:cake 1
+/item replace entity @s container.29 with minecraft:bucket 13
+/item replace entity @s container.30 with minecraft:diamond_sword[damage=7,custom_name="Vadszwaard"] 1
+/item replace entity @s container.31 with minecraft:iron_pickaxe[damage=31] 1
+/item replace entity @s container.32 with minecraft:diamond_axe[enchantments={efficiency:5}] 1
+/item replace entity @s container.33 with minecraft:shulker_box[container=[{slot:3,item:{id:"minecraft:nether_star",count:5}}]] 1
+/item replace entity @s container.34 with guhs:kaas_knabbels 12
+/item replace entity @s container.35 with minecraft:compass 1
+/item replace entity @s armor.head with minecraft:iron_helmet[damage=5]
+/item replace entity @s armor.chest with minecraft:diamond_chestplate[enchantments={protection:4}]
+/item replace entity @s armor.legs with minecraft:golden_leggings
+/item replace entity @s armor.feet with minecraft:leather_boots
+/item replace entity @s weapon.offhand with minecraft:shield[damage=9]
+/experience set @s 27 levels
+/effect give @s minecraft:haste 1000000 1 true
+section guhscape_vadsrijk
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO guhscape_vadsrijk_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:guhscape run tp @s 0 120 0
+wait 100
+log KLUISFOTO guhscape_vadsrijk_stop1_guhscape
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs vadsrijk
+wait 160
+log KLUISFOTO guhscape_vadsrijk_stop2_vadsrijk
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO guhscape_vadsrijk_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+section snuffel_vadsrijk
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO snuffel_vadsrijk_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:snuffeleiland run tp @s 0 120 0
+wait 100
+log KLUISFOTO snuffel_vadsrijk_stop1_snuffeleiland
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs vadsrijk
+wait 160
+log KLUISFOTO snuffel_vadsrijk_stop2_vadsrijk
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO snuffel_vadsrijk_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+section snuffel_guhscape
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO snuffel_guhscape_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:snuffeleiland run tp @s 0 120 0
+wait 100
+log KLUISFOTO snuffel_guhscape_stop1_snuffeleiland
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:guhscape run tp @s 0 120 0
+wait 100
+log KLUISFOTO snuffel_guhscape_stop2_guhscape
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO snuffel_guhscape_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+section guhpixel_vadsrijk
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO guhpixel_vadsrijk_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs px speel skyblok
+wait 120
+log KLUISFOTO guhpixel_vadsrijk_stop1_guhpixel
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs vadsrijk
+wait 160
+log KLUISFOTO guhpixel_vadsrijk_stop2_vadsrijk
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO guhpixel_vadsrijk_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+section vadsrijk_guhscape
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO vadsrijk_guhscape_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs vadsrijk
+wait 160
+log KLUISFOTO vadsrijk_guhscape_stop1_vadsrijk
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:guhscape run tp @s 0 120 0
+wait 100
+log KLUISFOTO vadsrijk_guhscape_stop2_guhscape
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO vadsrijk_guhscape_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+section vadsrijk_snuffel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO vadsrijk_snuffel_voor
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/guhs vadsrijk
+wait 160
+log KLUISFOTO vadsrijk_snuffel_stop1_vadsrijk
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in guhs:snuffeleiland run tp @s 0 120 0
+wait 100
+log KLUISFOTO vadsrijk_snuffel_stop2_snuffeleiland
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
+/execute in minecraft:overworld run tp @s 0 200 0
+wait 60
+log KLUISFOTO vadsrijk_snuffel_na
+/data get entity @s Dimension
+/data get entity @s Inventory
+/data get entity @s equipment
+/data get entity @s XpLevel
